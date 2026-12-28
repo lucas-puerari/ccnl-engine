@@ -12,6 +12,12 @@
       "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477",
       "version": "Testo ufficiale 10 aprile 2026 con allegati",
       "signed_on": "2026-04-10"
+    },
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19",
+      "version": "Signed renewal of 4 December 2026, 22-page scan",
+      "signed_on": "2026-12-04"
     }
   ],
   "institutes": [
@@ -1411,6 +1417,171 @@
       "requirement_ids": [
         "sickness_interrupts_holiday"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "four_tranches",
+      "clause": "Art. 140",
+      "text": 2,
+      "page": "16",
+      "quote": "I minimi tabellari sono incrementati, a regime, di euro 201,00 lordi mensili per il 3° livello.",
+      "requirement_ids": [
+        "renewal_minimi_2027_2028"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_and_worker",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": "3-4",
+      "quote": "21 euro per 12 mensilità a CADIPROF.",
+      "requirement_ids": [
+        "renewal_funds_2027"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_adherent",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": "5",
+      "quote": "un importo pari ad euro 63 (sessantatré) corrisposto per 14 mensilità.",
+      "requirement_ids": [
+        "renewal_nonpayment_63"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_from_signing",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": "12",
+      "quote": "20% (venti per cento) per le ore di lavoro eccedenti gli orari di lavoro settimanali",
+      "requirement_ids": [
+        "renewal_overtime_weekday"
+      ]
+    },
+    {
+      "id": "night_shift",
+      "variant": "ordinary_night",
+      "clause": "Art. 95 bis",
+      "text": 2,
+      "page": "12",
+      "quote": "maggiorata del 30% (trenta per cento).",
+      "requirement_ids": [
+        "renewal_ordinary_night"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "ordinary_sunday_with_rest",
+      "clause": "Art. 95 bis",
+      "text": 2,
+      "page": "12",
+      "quote": "Le ore di lavoro ordinario prestate di domenica",
+      "requirement_ids": [
+        "renewal_ordinary_sunday"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "full_from_signature",
+      "clause": "Art. 113",
+      "text": 2,
+      "page": "13",
+      "quote": "verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda",
+      "requirement_ids": [
+        "renewal_maternity_full"
+      ]
+    },
+    {
+      "id": "sick_pay",
+      "variant": "serious_270_full",
+      "clause": "Arts. 120-121",
+      "text": 2,
+      "page": "15",
+      "quote": "per il periodo aggiuntivo di comporto di 90 giorni",
+      "requirement_ids": [
+        "renewal_sick_extra_ninety"
+      ]
+    },
+    {
+      "id": "sick_pay",
+      "variant": "disabled_360_pay_300",
+      "clause": "Arts. 120-121",
+      "text": 2,
+      "page": "15",
+      "quote": "il periodo di conservazione del posto è elevato fino a complessivi 360 (180 più 90 più 90) giorni",
+      "requirement_ids": [
+        "renewal_disability_protection"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "dual_apprentice_cohorts",
+      "clause": "Art. 28 and Annex B",
+      "text": 2,
+      "page": "8,18-19",
+      "quote": "Per i primi 12 mesi 65%",
+      "requirement_ids": [
+        "renewal_first_third_apprentices"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "welfare_2027",
+      "clause": "Art. 13 ter",
+      "text": 2,
+      "page": "5",
+      "quote": "una quota pari a euro 120 annui per ciascun lavoratore a decorrere dall’anno 2027.",
+      "requirement_ids": [
+        "renewal_welfare_august"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "eeg_2029",
+      "clause": "Art. 3 bis",
+      "text": 2,
+      "page": "1-2",
+      "quote": "L’EEG è riconosciuto con la retribuzione del mese di giugno di ciascun anno",
+      "requirement_ids": [
+        "renewal_eeg_june"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "annual_ipca",
+      "clause": "Art. 141 ter",
+      "text": 2,
+      "page": "17",
+      "quote": "In caso di scostamento incrementale, i minimi tabellari sono adeguati in misura corrispondente",
+      "requirement_ids": [
+        "renewal_ipca_unknown"
+      ]
+    },
+    {
+      "id": "tfr",
+      "variant": "publication_trigger",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": "18",
+      "quote": "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT",
+      "requirement_ids": [
+        "renewal_tfr_istat_deadline"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement_assembly",
+      "clause": "Arts. 102, 109, 19 bis",
+      "text": 2,
+      "page": "7,13,19",
+      "quote": "Giorni 3 lavorativi per lutti famigliari fino al terzo grado di parentela e di affinità.",
+      "requirement_ids": [
+        "renewal_bereavement_assembly"
+      ]
     }
   ],
   "exclusions": [
@@ -1927,6 +2098,6 @@
       "reason": "The protected choice of workplace and prohibition on transfer without consent concern job placement, not an additional monetary allowance; paid disability leave is inventoried separately."
     }
   ],
-  "perimeter_verified": true,
-  "perimeter_reason": "The signed CCNL of February 2024 (78 pages) and the official printing of April 2026 with Annexes A-F (162 pages) read and decided by hand, page by page, every decision reconciled with a census row or a quoted exclusion. In the tables of art. 140 (PDF pp. 124-126) the total printed for the staff of Confedertecnica is above the sum of its parts by 0.06 EUR at level 2 and 0.10 at level 3S in the first three tranches, and equal to it from 1 December 2026: the sum of the parts is paid, minimo and element of art. 141 (PDF p. 128), as the last table does."
+  "perimeter_verified": false,
+  "perimeter_reason": "Previous texts inventoried; signed 4 December 2026 renewal indexed by changed clause, with explicitly open rows. Not all provisions have an executable payroll rule."
 }

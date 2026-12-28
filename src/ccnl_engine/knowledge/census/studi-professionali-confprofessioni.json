@@ -2302,6 +2302,284 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[studi-professionali-confprofessioni-wednesday]"
       ],
       "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
+    },
+    {
+      "id": "renewal_minimi_2027_2028",
+      "institute": "base_salary",
+      "variant": "four_tranches",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 140"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "levels.base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_minimi_text.py::test_tabular_increase_before_and_after_each_tranche[day0-1726.37]"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_funds_2027",
+      "institute": "bilateral_funds",
+      "variant": "employer_and_worker",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_renewal_funds_text.py::test_contributions_and_in_pay_alternative[2027-1-31-63]"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_nonpayment_63",
+      "institute": "bilateral_funds",
+      "variant": "non_adherent",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_renewal_funds_text.py::test_contributions_and_in_pay_alternative[2027-1-31-63]"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday_from_signing",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_weekday_overtime_on_either_side_of_signature"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_ordinary_night",
+      "institute": "night_shift",
+      "variant": "ordinary_night",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "night_shift",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_ordinary_night_and_sunday_start_at_signature"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_ordinary_sunday",
+      "institute": "holiday_work",
+      "variant": "ordinary_sunday_with_rest",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_ordinary_night_and_sunday_start_at_signature"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_maternity_full",
+      "institute": "maternity_leave",
+      "variant": "full_from_signature",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 113"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.insured_absence.maternity",
+      "calculation": "maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_renewal_maternity_text.py::test_february_leave_before_and_after_signature[2027-1770.37-1542.19-228.18]"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_sick_extra_ninety",
+      "institute": "sick_pay",
+      "variant": "serious_270_full",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 120-121"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sick_pay",
+      "state": "implemented",
+      "scenarios": [],
+      "remediation": "Add payroll boundary tests for serious illness.",
+      "links": {}
+    },
+    {
+      "id": "renewal_disability_protection",
+      "institute": "sick_pay",
+      "variant": "disabled_360_pay_300",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 120-121"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.31",
+      "calculation": "sick_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_disability_comporto_360"
+        ]
+      }
+    },
+    {
+      "id": "renewal_first_third_apprentices",
+      "institute": "base_salary",
+      "variant": "dual_apprentice_cohorts",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 28 and Annex B"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.32",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_apprentice_dual_2026"
+        ]
+      }
+    },
+    {
+      "id": "renewal_welfare_august",
+      "institute": "base_salary",
+      "variant": "welfare_2027",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13 ter"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.29",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_welfare_august_2027"
+        ]
+      }
+    },
+    {
+      "id": "renewal_eeg_june",
+      "institute": "base_salary",
+      "variant": "eeg_2029",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 3 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.30",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_eeg_june_2029"
+        ]
+      }
+    },
+    {
+      "id": "renewal_ipca_unknown",
+      "institute": "base_salary",
+      "variant": "annual_ipca",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 141 ter"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.27",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Obtain the subsequent signed IPCA adjustment.",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_ipca_2027_unpublished"
+        ]
+      }
+    },
+    {
+      "id": "renewal_tfr_istat_deadline",
+      "institute": "tfr",
+      "variant": "publication_trigger",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 149"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.33",
+      "calculation": "tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_tfr_istat_deadline"
+        ]
+      }
+    },
+    {
+      "id": "renewal_bereavement_assembly",
+      "institute": "paid_leave",
+      "variant": "bereavement_assembly",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 102, 109, 19 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.34",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Paid days remain in monthly salary; caller checks entitlement.",
+      "links": {}
     }
   ]
 }

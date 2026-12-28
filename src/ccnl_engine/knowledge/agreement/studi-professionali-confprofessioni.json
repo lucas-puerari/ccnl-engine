@@ -33,6 +33,13 @@
         "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
         "pages": [],
         "published_on": "2024-02-16"
+      },
+      {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+        "kind": "associazione",
+        "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+        "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
       }
     ],
     "extraction": {
@@ -4177,7 +4184,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "e1b629b9d16906cf26da53aeff8d53747a6763a7b34e71d4a449e546d3e2adf2",
+    "source_hash": "43240ec77e1915399a2a8600be38d510956f11c0c752b8893153abd8de729eb6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8157,6 +8164,42 @@
         ],
         "findings": [
           "Worker-favourable provisional 4 December reading while the consultation result remains unknown; six monetary clauses stay open rather than silently miscomputed."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-census",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Inventory of signed renewal economic clauses, implemented and open, matched to survey rows and the scan.",
+        "independence": "same_process",
+        "checked": [
+          "census.renewal_minimi_2027_2028",
+          "census.renewal_funds_2027",
+          "census.renewal_nonpayment_63",
+          "census.renewal_overtime_weekday",
+          "census.renewal_ordinary_night",
+          "census.renewal_ordinary_sunday",
+          "census.renewal_maternity_full",
+          "census.renewal_sick_extra_ninety",
+          "census.renewal_disability_protection",
+          "census.renewal_first_third_apprentices",
+          "census.renewal_welfare_august",
+          "census.renewal_eeg_june",
+          "census.renewal_ipca_unknown",
+          "census.renewal_tfr_istat_deadline",
+          "census.renewal_bereavement_assembly"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "15 dated requirements inventoried; unsupported amounts link to open limitations and are not represented as implemented."
         ]
       }
     ],
