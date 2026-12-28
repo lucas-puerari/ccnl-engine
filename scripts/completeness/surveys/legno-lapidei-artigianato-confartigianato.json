@@ -922,6 +922,24 @@
     },
     {
       "id": "termination_notice",
+      "variant": "wood_manual_just_cause",
+      "clause": "Art. 90(1)",
+      "text": 0,
+      "page": 70,
+      "quote": "Il licenziamento con immediata risoluzione del rapporto di lavoro può essere inflitto, con la perdita dell'indennità di preavviso",
+      "requirement_ids": ["termination_notice_wood_manual_just_cause"]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "wood_office_recipient_waiver",
+      "clause": "Art. 86(3)",
+      "text": 0,
+      "page": 69,
+      "quote": "E' in facoltà della parte che riceve la disdetta ai sensi del 1° comma di troncare il rapporto, sia all'inizio o sia nel corso del preavviso senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto.",
+      "requirement_ids": ["termination_notice_wood_office_recipient_waiver"]
+    },
+    {
+      "id": "termination_notice",
       "variant": "wood_operai",
       "clause": "Art. 91 modificato",
       "text": 1,
@@ -952,6 +970,24 @@
       "requirement_ids": [
         "termination_tfr_wood_impiegati"
       ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "wood_office_earned_pay",
+      "clause": "Art. 87(3)-(4)",
+      "text": 0,
+      "page": 69,
+      "quote": "Le provvigioni saranno computate sugli affari andati a buon fine, conclusi prima della risoluzione del rapporto, anche se debbano avere esecuzione posteriormente. 1 premi di produzione si intendono riferiti alla produzione già effettuata e le compartecipazioni agli utili a quelli degli esercizi già chiusi al momento della risoluzione del rapporto.",
+      "requirement_ids": ["termination_tfr_wood_office_earned_pay"]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "wood_office_paid_notice",
+      "clause": "Art. 86(6)",
+      "text": 0,
+      "page": 69,
+      "quote": "Il periodo di preavviso se sostituito dalla corrispondente indennità, non è comp tabile nell'anzianità agli effetti del trattamento di fine rapporto.",
+      "requirement_ids": ["termination_tfr_wood_office_paid_notice"]
     },
     {
       "id": "termination_tfr",
@@ -2341,8 +2377,32 @@
       "clause": "Art. 93",
       "text": 0,
       "page": 72,
-      "quote": "concessa in dotazione individuale, annualmente, dalle rispettive aziende, una tuta da lavoro.",
-      "reason": "In-kind issue of work clothing, not a payroll-computed wage or cash allowance."
+      "quote": "A tutti i lavoratori, salvo quelli che usufruiscono di calzature concesse individualmente e annualmente dall'azienda a qualsiasi titolo, sarà annualmente somministrato gratuitamente un paio di scarpe da lavoro. | lavoratori sono tenuti a presentarsi al lavoro provvisti delle calzature. Inoltre a tutti i lavoratori, salvo quelli che già usufruiscono di analoga concessione aziendale, verrà concessa in dotazione individuale, annualmente, dalle rispettive aziende, una tuta da lavoro. Il presente articolo non trova applicazione nei confronti del personale che svolge normalmente lavoro di ufficio.",
+      "reason": "Employer supplies shoes and overalls annually in kind, except where equivalent equipment is already supplied; office staff are exempt. The employer's procurement expense is not a payslip cash allowance."
+    },
+    {
+      "institute": "wood_office_1982_seniority",
+      "clause": "Art. 87(5)",
+      "text": 0,
+      "page": 69,
+      "quote": "L'indennità di anzianità al 31 maggio 1982 sarà calcolata sulla retribuzione di fatto con l'esclusione della contingenza maturata dal 1° febbraio 1977.",
+      "reason": "Closed pre-June 1982 accrual, not a formula for a current payroll period; any surviving historic balance is supplied by the employer."
+    },
+    {
+      "institute": "wood_office_tfr_month_fraction",
+      "clause": "Art. 87(6)",
+      "text": 0,
+      "page": 69,
+      "quote": "Le frazioni di anno verranno conteggiate per dodicesimi, la frazione di mese pari o superiore ai 15 giorni sarà considerata mese intero.",
+      "reason": "The fifteen-day monthly service threshold and twelfths restate the mandatory post-1982 TFR rule of Civil Code art. 2120, not a distinct contractual payroll amount."
+    },
+    {
+      "institute": "wood_manual_1982_seniority",
+      "clause": "Art. 92, final paragraphs",
+      "text": 0,
+      "page": 72,
+      "quote": "L'indennità di anzianità al 31 maggio 1982 sarà calcolata sulla retribuzione di fatto con l'esclusione della contingenza maturata dal 1° febbraio 1977. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero.",
+      "reason": "The old seniority indemnity ceased accruing in May 1982; its balance is employer-supplied. The strict greater-than-fifteen threshold cannot displace the mandatory post-1982 Civil Code art. 2120 threshold of at least fifteen days."
     },
     {
       "institute": "discipline_stone",

@@ -3005,6 +3005,38 @@
           "The employer states indispensable home-work hours, prior manual service, equipment value and damage; the applicable premiums, notice service, recoveries and office fine now reflect those facts.",
           "Manual-to-office transfer settles the previous manual employment and starts an office employment anew."
         ]
+      },
+      {
+        "id": "2026-12-29-ai-wood-stone-exit-clauses",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL arts. 86, 87, 90, 92 and 93, PDF pp. 69-72; 2024 signed renewal art. 99 p. 6",
+        "checked": [
+          "work_rules.notice.early_end_indemnity",
+          "work_rules.notice.early_end_categories",
+          "census.termination_notice_wood_office_recipient_waiver",
+          "census.termination_tfr_wood_office_earned_pay",
+          "census.termination_tfr_wood_office_paid_notice",
+          "census.termination_notice_wood_manual_just_cause"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          }
+        ],
+        "findings": [
+          "The office notice recipient can end the notice without paying the unused period; the employer states who ended it.",
+          "The employer attests earned variable pay and serious misconduct before the run; an immediate dismissal for just cause owes no notice.",
+          "The later stone notice text already excludes paid notice from TFR service; historical balances and in-kind equipment do not add current payroll wages."
+        ]
       }
     ]
   },
@@ -10310,7 +10342,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "ce533f3ea9e413a6635b2fcc530f5020794e2189969930e41c3438483180cd92",
+    "source_hash": "269c4f92faed91c87c92d4f70cc658d7d1d816b8d202ee8a8e9d33be5a2f3ce2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17723,6 +17755,10 @@
           "review_id": "2026-12-16-ai-legno-lapidei-notice"
         }
       },
+      "early_end_indemnity": false,
+      "early_end_categories": [
+        "impiegato"
+      ],
       "prior_operaio_share": "0.50"
     },
     "insured_absence": {

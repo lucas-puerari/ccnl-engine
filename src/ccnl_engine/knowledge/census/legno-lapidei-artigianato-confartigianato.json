@@ -2564,6 +2564,30 @@
       "remediation": "2014 art. 86 p. 69 says 'dalla metà o dalla fine di ciascun mese': an office worker notified 10 March starts 16 March; one notified 20 March starts 1 April and finishes 30 April. The engine selects the next half-month boundary."
     },
     {
+      "id": "termination_notice_wood_manual_just_cause",
+      "institute": "termination_notice",
+      "variant": "wood_manual_just_cause",
+      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 90, PDF pp. 70-71"},
+      "discriminant": "employer-attested just cause on immediate dismissal",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_manual_dismissal_for_just_cause_has_no_notice_indemnity"],
+      "remediation": "Art. 90 pp. 70-71: 'con la perdita dell'indennità di preavviso' for grave misconduct. The employer attests just cause; immediate dismissal at wood D yields EUR 0 instead of EUR 1776.35 notice."
+    },
+    {
+      "id": "termination_notice_wood_office_recipient_waiver",
+      "institute": "termination_notice",
+      "variant": "wood_office_recipient_waiver",
+      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 86(3), PDF p. 69"},
+      "discriminant": "employer attests ending the notice received from an office worker",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice.early_end_indemnity",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_wood_office_notice_recipient_can_end_notice_without_indemnity"],
+      "remediation": "Art. 86(3) p. 69: 'senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto.' The employer states it ended notice received from the office worker; EUR 0 is due instead of EUR 1776.35."
+    },
+    {
       "id": "termination_notice_wood_operai",
       "institute": "termination_notice",
       "variant": "wood_operai",
@@ -2629,6 +2653,30 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_wood_tfr_includes_the_earned_thirteenth_at_full_rate[office]"
       ],
       "remediation": "Art. 87 counts 15 or more days of a year fraction as a full month for TFR; the test uses a full three-month employment period."
+    },
+    {
+      "id": "termination_tfr_wood_office_earned_pay",
+      "institute": "termination_tfr",
+      "variant": "wood_office_earned_pay",
+      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 87(3)-(4), PDF p. 69"},
+      "discriminant": "employer attests concluded successful orders, completed production and closed profit years",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_earned_variable_pay_enters_office_tfr"],
+      "remediation": "Art. 87(3)-(4) p. 69: 'affari andati a buon fine, conclusi prima della risoluzione' and 'produzione già effettuata' and 'esercizi già chiusi'. The employer attests earned individual pay: EUR 135 increases the monthly TFR quota from EUR 121.46 to EUR 131.46."
+    },
+    {
+      "id": "termination_tfr_wood_office_paid_notice",
+      "institute": "termination_tfr",
+      "variant": "wood_office_paid_notice",
+      "source": {"document_id": "cnel-83-legno-lapidei-2014", "section": "Art. 86(6), PDF p. 69"},
+      "discriminant": "employer states an immediate office dismissal with indemnity in place of notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_wood_paid_notice_does_not_extend_tfr_service"],
+      "remediation": "Art. 86(6) p. 69: 'Il periodo di preavviso se sostituito dalla corrispondente indennità, non è comp tabile nell'anzianità agli effetti del trattamento di fine rapporto.' The employer states immediate dismissal: EUR 1776.35 notice covers April, but only EUR 163.92 March TFR quota accrues, with no April service."
     },
     {
       "id": "termination_tfr_wood_operai",
