@@ -1381,11 +1381,13 @@
         "section": "Art. 44 c. 2, signed PDF p. 116"
       },
       "discriminant": "standby",
-      "rule": "ccnl/bancari-abi:on_call",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.standby_rules",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 44 c. 2, signed PDF p. 116: \"€ 30,68 ragguagliate ad una reperibilità per 24 ore, con un minimo di € 13,95\". Compute 30.68 per 24h with 13.95 floor; no test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_a_full_day_of_availability_has_its_own_pay"
+      ],
+      "remediation": "A full 24h pays EUR 30.68; shorter periods with a EUR 13.95 floor and callout transport are not computed."
     },
     {
       "id": "overtime_bank_first_50",

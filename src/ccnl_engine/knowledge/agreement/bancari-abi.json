@@ -15328,7 +15328,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "0e35045c5336a832131df14bafd8967675f5fec89c20c2f81c140ab495a92176",
+    "source_hash": "eae4401bf811874d789df9f3a5aa3a93b1c0173fb2403a60cfa4970d1d1b4356",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17787,6 +17787,45 @@
           }
         },
         "vertical_week_prorated": true
+      }
+    },
+    "standby_rules": {
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2023-07-01",
+            "valid_until": null,
+            "value": "30.68"
+          }
+        ]
+      },
+      "turn_hours": "24",
+      "minimum_turn_hours": "24",
+      "in_tfr_base": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          },
+          "page": "116",
+          "section": "Art. 44 c. 2 - Reperibilità e intervento",
+          "quote": "€ 30,68 ragguagliate ad una reperibilità per 24 ore, con un minimo di € 13,95"
+        },
+        "transformation": "A full 24 hours of availability pays EUR 30.68. Shorter periods cannot be modelled without the EUR 13.95 floor and are rejected rather than underpaid. The intervention itself has separate overtime and minimum pay.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-28T16:25:25+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T16:25:25+01:00",
+          "review_id": "2026-12-28-gpt-6-sol-standby"
+        }
       }
     }
   },
@@ -20747,6 +20786,28 @@
           "30 regular months and half of a 36-month completed apprenticeship reach 48 months; the 3A1 step is EUR 49.54/month. Without the new half-credit, the same run paid EUR 49.54 too little."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-standby",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.standby_rules",
+          "census.on_call_standby"
+        ],
+        "scope": "Compared the full-day standby of art. 44(2), signed PDF p. 116 at 2026-12-28T16:25:25+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "One complete 24-hour standby owes EUR 30.68 outside ordinary salary. The EUR 13.95 short-duration floor and intervention minimum EUR 18.42 are not modelled."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
