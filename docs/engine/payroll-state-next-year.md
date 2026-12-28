@@ -64,9 +64,11 @@ year_2027 = engine.calculate_competence_year(
 )
 ```
 
-`next_opening_state` is available only after the year closes. If runs are
-uncovered or blocked, inspect `period_results` and resolve their blockers
-before using the next-year state.
+`next_opening_state` is available even if a run is blocked or left
+uncomputed. It derives from the last computed closing state, or the opening
+state when no run ran. It does not certify that the year is complete.
+Check `year_2026.is_payable` and `year_2026.uncovered_runs` before carrying
+it into another plan. Resolve blockers and uncomputed runs first.
 
 ## Recovery carried into the next year
 

@@ -39,12 +39,12 @@ for current production paths.
 
 | Topic | Decision |
 |---|---|
-| Package root | `src/ccnl_engine/__init__.py` stays, with its docstring and its re-exports. |
+| Package root | `src/ccnl_engine/__init__.py` holds its docstring and public re-exports. |
 | Public API | The root and the namespaces `ccnl_engine.inputs`, `ccnl_engine.events`, `ccnl_engine.results`, `ccnl_engine.catalog` and `ccnl_engine.repository` keep their import paths, as pinned by `tests/integration/ccnl_engine/api/test_public_exports.py`. |
-| `catalog` | The package `catalog/` has its `__init__.py` holds the public namespace, like the package root, the only other `__init__.py` allowed to hold code; the catalog modules (`loaders`, `models`, `services`) sit next to it. |
+| `catalog` | The package `catalog/` has a public namespace in `__init__.py`. It and the package root are the only initializers allowed to hold code. The catalog modules (`loaders`, `models`, `services`) sit next to it. |
 | Root modules | `api`, `inputs`, `results`, `events`, `errors`, `version`, `types` and `validators`; collection validation lives in `collection/validators.py`. |
 | Deep imports | Paths below the six public modules (the root, `inputs`, `events`, `results`, `catalog`, `repository`) are not public. Moves carry no shim and no deprecation alias. |
-| Knowledge data | The JSON bundle stays in one tree, `knowledge/`, with its datasets named after the concepts that read them. |
+| Knowledge data | The JSON bundle lives in one tree, `knowledge/`, with datasets named after the concepts that read them. |
 
 ## Production tree
 
