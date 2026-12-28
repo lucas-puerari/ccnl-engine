@@ -2646,6 +2646,25 @@
           "The historical piecework amount is employer-stated; the transitory 2021/2022 minimum re-proportioning remains uncalculated. The employer's fund fee for non-members remains unposted by the enrolment mechanism."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-result-commencement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T20:11:50+0100: compared all ten result substitute allowance starts with Art. 24 cc. 5-6 and the final clarification on base PDF pp. 52 and 99.",
+        "checked": [
+          "levels[*].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "census.overtime_time_bank",
+          "census.base_salary_damage_deduction_limit"
+        ],
+        "sources": [],
+        "findings": [
+          "The general three-year substitute begins January 2022, not September 2020. Before then Art. 24 c. 5 still pays eligible small firms; the current allowance cannot distinguish that cohort, and apprentice exclusion is also unresolved.",
+          "The declared readings for expired banked hours and the monthly damage cap now state opposing interpretations and amounts."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -3517,7 +3536,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "30.00"
               }
@@ -3980,7 +3999,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "33.00"
               }
@@ -4320,7 +4339,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "35.00"
               }
@@ -4674,7 +4693,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "37.00"
               }
@@ -5028,7 +5047,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "39.00"
               }
@@ -5382,7 +5401,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "42.00"
               }
@@ -5736,7 +5755,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "43.00"
               }
@@ -6090,7 +6109,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "44.00"
               }
@@ -6444,7 +6463,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "47.00"
               }
@@ -6844,7 +6863,7 @@
           "monthly": {
             "periods": [
               {
-                "valid_from": "2020-09-16",
+                "valid_from": "2022-01-01",
                 "valid_until": null,
                 "value": "51.00"
               }
@@ -7060,7 +7079,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "b99ba421e8e974493be5eea25c8c88e2772a7395ccc717eaa899d089da3754fb",
+    "source_hash": "9e3b88b7ef5b18b049dd933d865168c45c632009feb9b83fccd1bdc8832203ff",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

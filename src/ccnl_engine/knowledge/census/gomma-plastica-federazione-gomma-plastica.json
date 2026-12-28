@@ -94,7 +94,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/employment/test_rubber_damages_text.py::test_two_damages_share_the_monthly_cap"
       ],
-      "remediation": "Signed base Art. 29 c. 2, PDF p. 59: \"Le trattenute per risarcimento danni devono essere rateizzate in modo che la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo.\" Caller states the cost; instalments share one 10% cap."
+      "remediation": "Signed base Art. 29 c. 2, PDF p. 59: \"Le trattenute per risarcimento danni devono essere rateizzate in modo che la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo.\" Caller states the cost; instalments share one 10% cap. DECLARED READING: 'la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo' uses regular monthly pay without variable earnings; the alternative includes EUR 100 of variable earnings and permits a larger deduction. For level D at EUR 2,162.08 regular monthly pay the cap is EUR 216.21 rather than EUR 226.21, a EUR 10.00 difference when the employer claims enough damage."
     },
     {
       "id": "base_salary_higher_duties",
@@ -732,7 +732,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_half_of_overtime_goes_to_the_bank_but_premium_is_paid"
       ],
-      "remediation": "Signed base Art. 8 cc. 14-16, PDF p. 32; verified premium; banked hours are stated by caller."
+      "remediation": "Signed base Art. 8 cc. 14-16, PDF p. 32: 'saranno al 50% recuperate entro l’anno successivo' and 'Le maggiorazioni verranno comunque corrisposte il mese successivo'. Banked hours are stated by caller. DECLARED READING: leftover banked hours after the following December are paid at the ordinary hourly quota; the other reading forfeits them because the text gives no explicit payout instruction. At level I in January 2026 half an hour is EUR 4.67 instead of EUR 0."
     },
     {
       "id": "overtime_weekday_41_48",
