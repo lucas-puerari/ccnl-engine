@@ -3599,9 +3599,11 @@
       "discriminant": "probation",
       "rule": "ccnl/tessile-smi:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement probation suspension for work injury and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_probation_injury_text.py::test_first_injury_days_are_paid_during_probation"
+      ],
+      "remediation": "Art. 30: EUR 213.83 first three days at level 3 during probation; test does not cover indirect accrual or occupational disease."
     },
     {
       "id": "workplace_injury_sales_reps_extra_insurance",

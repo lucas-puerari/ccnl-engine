@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "6ae066735da972db2fa47fb934344c8537c70b0a54970d8677839ae142837618",
+    "source_hash": "be659a85944aa3533e3462b8ac25a5eebb229b063d70c303a411f1c76242fb13",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5293,7 +5293,7 @@
             "quote": "Al lavoratore sarà riconosciuto inoltre, a partire dal primo giorno di assenza e fino a guarigione clinica, un trattamento assistenziale a integrazione dell’indennità corrisposta dall’INAIL, fino a raggiungere il 100% della retribuzione netta. Per la determinazione della stessa si fa riferimento a quanto disposto dall’art. 44 del presente contratto. Gli elementi di cui al punto 2.2 si prendono in considerazione se corrisposti mensilmente e comunque fatte salve diverse pattuizioni aziendali."
           },
           "transformation": "From first day of absence through clinical recovery, up to 100% net, hence covers absence during carenza; advance on worker request per separate clause quoted in notes. Top-up of the INAIL indemnity to 100% of the pay from the first day of absence.",
-          "note": "2024 signed renewal (PDF p. 34 for maternity) checked by OCR because it has no text layer; quotes from selectable 2022 signed text.",
+          "note": "2024 signed renewal (PDF p. 34 for maternity) checked by OCR because it has no text layer; quotes from selectable 2022 signed text. Renewal signed 11 November 2024, Art. 30, PDF p. 11, https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf, sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3: \"Il trattamento economico integrativo a carico dell'azienda e la maturazione degli istituti indiretti sono dovuti esclusivamente per i casi di sospensione del periodo di prova a seguito di infortunio sul lavoro e malattia professionale.\" Injury retains the first-three-day employer pay and its net integration in probation; sickness does not.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -8512,6 +8512,27 @@
           "A sick worker already on a full CIG suspension has no employer sickness top-up. A partial CIG entitlement is bounded by the stated net entitlement. EUR 100 net at 9.49% worker contributions is EUR 110.49 gross. An hour-level CIG split has not been verified."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-injury-probation",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:35:28.816270+01:00 Art. 30, signed renewal PDF p. 11, injury in probation.",
+        "independence": "same_process",
+        "checked": [
+          "census.workplace_injury_probation"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The signed renewal grants employer integration during probation only for workplace injury or occupational disease; first three injury days at level 3 pay EUR 213.83, and a later insurer day has a positive employer top-up. Indirect accrual not checked."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
