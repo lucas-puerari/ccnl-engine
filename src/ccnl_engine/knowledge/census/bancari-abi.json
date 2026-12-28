@@ -1407,9 +1407,10 @@
       "calculation": "on_call",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_a_full_day_of_availability_has_its_own_pay"
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_a_full_day_of_availability_has_its_own_pay",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_short_availability_has_its_minimum[1-13.95]"
       ],
-      "remediation": "A full 24h pays EUR 30.68; shorter periods with a EUR 13.95 floor and callout transport are not computed."
+      "remediation": "Art. 44(2): EUR 13.95 floor for shorter turns is paid; intervention EUR 18.42 floor remains absent (separate row)."
     },
     {
       "id": "overtime_bank_first_50",

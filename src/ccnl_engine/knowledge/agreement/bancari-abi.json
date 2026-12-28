@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "841f5351321ba363f715aebee7b34e53d10224151a7f495af5fad2acdc1f51f6",
+    "source_hash": "675e191f5837ae72f8b1e81d056c255484fc823453701d0a65326e7108994f3d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20717,7 +20717,7 @@
         ]
       },
       "turn_hours": "24",
-      "minimum_turn_hours": "24",
+      "minimum_turn_hours": "1",
       "in_tfr_base": false,
       "provenance": {
         "status": "verified",
@@ -20734,7 +20734,7 @@
           "section": "Art. 44 c. 2 - Reperibilità e intervento",
           "quote": "€ 30,68 ragguagliate ad una reperibilità per 24 ore, con un minimo di € 13,95"
         },
-        "transformation": "A full 24 hours of availability pays EUR 30.68. Shorter periods cannot be modelled without the EUR 13.95 floor and are rejected rather than underpaid. The intervention itself has separate overtime and minimum pay.",
+        "transformation": "A full 24 hours pays EUR 30.68; shorter turns pay EUR 30.68 times hours / 24 with a floor of EUR 13.95. Interventions have separate overtime and minimum pay.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-28T16:25:25+01:00",
@@ -20743,7 +20743,8 @@
           "verified_at": "2026-12-28T16:25:25+01:00",
           "review_id": "2026-12-28-gpt-6-sol-standby"
         }
-      }
+      },
+      "minimum_turn_pay": "13.95"
     },
     "apprentice_sickness_rules": {
       "carenza_integration_rate": "1",
@@ -24497,6 +24498,28 @@
         ],
         "findings": [
           "One hour is the smallest usable fraction; a half-hour worth EUR 6.69 at 3A1 is now refused."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-standby-floor",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Compared the short on-call turn floor with signed art. 44(2), PDF p. 116. Checked at 2026-12-28T19:25:10+01:00.",
+        "checked": [
+          "work_rules.standby_rules",
+          "census.on_call_standby"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A ten-hour turn pays EUR 13.95 instead of prorated EUR 12.78, an increase of EUR 1.17; twelve hours pay EUR 15.34."
         ],
         "outcome": "corrected"
       }

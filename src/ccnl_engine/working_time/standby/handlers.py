@@ -100,7 +100,9 @@ def _turn_pay(
     since = rules.short_turn_premium_from
     short = event.quantity < duration and (since is None or event.event_date >= since)
     multiplier = 1 + rules.short_turn_premium if short else 1
-    return rate, money(rate * event.quantity * multiplier)
+    return rate, money(
+        max(rate * event.quantity * multiplier, rules.minimum_turn_pay or _ZERO)
+    )
 
 
 def _flat_pay(
