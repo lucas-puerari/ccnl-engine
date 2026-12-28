@@ -865,7 +865,7 @@
     {
       "id": "piecework",
       "variant": "home_worker_expense_divisor_480",
-      "clause": "Protocollo 12 / Allegato A",
+      "clause": "Allegato A, 4(b)",
       "text": 0,
       "page": 199,
       "quote": "Le indennità accessorie giornaliere dovranno essere tradotte in quota minuto tramite il divisore 480.",
@@ -876,7 +876,7 @@
     {
       "id": "piecework",
       "variant": "home_worker_minute_rate",
-      "clause": "Protocollo 12 / Allegato A",
+      "clause": "Allegato A, 4(b)-(c)",
       "text": 0,
       "page": 199,
       "quote": "quota oraria operaio interno: 60 = quota minuto",
@@ -1627,7 +1627,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 171,
-      "quote": "la misura del TFR per l’anzianità maturata dopo il 1° giugno 1982 è",
+      "quote": "la misura del TFR per l’anzianità maturata dopo il 1° giugno 1982 è stabilita in 11,10/30 per lo scaglione dal 1° al 4° anno",
       "requirement_ids": [
         "termination_tfr_cotton_spinning_assistants_1982"
       ]
@@ -1899,9 +1899,9 @@
     {
       "id": "worker_category",
       "variant": "cotton_weaving_18_month",
-      "clause": "Capitolo VII Cotone L3",
+      "clause": "Capitolo VII, Cotone, livello 3",
       "text": 0,
-      "page": 158,
+      "page": 135,
       "quote": "dopo 18 mesi di permanenza al secondo livello",
       "requirement_ids": [
         "worker_category_cotton_weaving_18_month"

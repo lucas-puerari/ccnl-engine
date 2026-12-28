@@ -3548,7 +3548,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "09cd5a98b70c499a589014acb0b18cfd221a0332730956db5a544811629edbfa",
+    "source_hash": "a64c5bc55afbe3edc9bf171814cb7bef11bb9d4f383fc80f574189403fabc7b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9415,6 +9415,93 @@
         ],
         "findings": [
           "A CIG holiday needs the difference from the insurer for the first two weeks; 25 April and 1 May continue beyond. The cotton non-CIG employer-ordered suspension leaves monthly pay unreduced. Neither can be represented as a payable event by the current rules."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-cotton-tfr-g1",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T21:18:06+01:00 Capitolo VIII p. 171, cotton spinning assistant TFR",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_cotton_spinning_assistants_1982"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The historical 11.10/30 share for years 1-4 after 1 June 1982 can still affect a surviving worker; current TFR opening balances do not derive it from covered service."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-cotton-weaving-g1",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T21:18:06+01:00 Capitolo VII p. 135, cotton weaving machine level",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_cotton_weaving_18_month"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 3 applies after 18 months at level 2; level passages only warn and cannot price the promoted level."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-home-tariffs-g1",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T21:18:06+01:00 Allegato A pp. 199-200, minute tariff and ancillary divisor",
+        "independence": "same_process",
+        "checked": [
+          "census.piecework_home_worker_expense_divisor_480",
+          "census.piecework_home_worker_minute_rate"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Hourly wage divided by 60 prices a measured minute; daily ancillary amounts divide by 480. The tariff gain and daily ancillary amount remain caller facts."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-home-night-holiday-g1",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T21:18:06+01:00 Allegato A p. 201 and Art. 39 p. 59, indispensable home night and holiday work",
+        "independence": "same_process",
+        "checked": [
+          "census.night_work_home_worker",
+          "census.sunday_holiday_home_worker",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The caller attests indispensable hours; the inside-worker 44% night and 38% holiday rates apply only to those hours."
         ],
         "outcome": "confirmed"
       }

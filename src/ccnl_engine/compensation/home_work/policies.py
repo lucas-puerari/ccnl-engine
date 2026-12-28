@@ -97,6 +97,8 @@ class HomeWorkBasis(HourlyBasis):
     rules: HomeWorkRules
     facts: HomeWorkFacts | None
     fund_elements: frozenset[str] = frozenset()
+    night_rate: Decimal = _ZERO
+    holiday_rate: Decimal = _ZERO
 
     @property
     def by_hours(self) -> bool:
@@ -112,7 +114,13 @@ class HomeWorkBasis(HourlyBasis):
     def nothing_due(self) -> bool:
         """Whether the month has no work."""
         facts = self.facts
-        return facts is not None and not (facts.tariff_pay or facts.measured_hours)
+        return facts is not None and not (
+            facts.tariff_pay
+            or facts.measured_hours
+            or facts.tariff_minutes
+            or facts.night_hours
+            or facts.holiday_hours
+        )
 
     @property
     def missing(self) -> bool:
@@ -175,10 +183,20 @@ class HomeWorkBasis(HourlyBasis):
             minimum gain when higher.
         """
         gain = self.rules.minimum_gain
-        if gain is None or facts.measured_hours is None:
-            return money(facts.tariff_pay)
-        least = base * facts.measured_hours * (1 + gain) / self.divisor
-        return money(max(facts.tariff_pay, least))
+        tariff = facts.tariff_pay
+        if facts.tariff_minutes is not None:
+            minute = base / self.divisor / 60 * (1 + (facts.piecework_share or _ZERO))
+            minute += (facts.daily_ancillary or _ZERO) / 480
+            tariff += facts.tariff_minutes * minute
+        if gain is not None and facts.measured_hours is not None:
+            least = base * facts.measured_hours * (1 + gain) / self.divisor
+            tariff = max(tariff, least)
+        hourly = base / self.divisor
+        tariff += hourly * (
+            (facts.night_hours or _ZERO) * self.night_rate
+            + (facts.holiday_hours or _ZERO) * self.holiday_rate
+        )
+        return money(tariff)
 
     def apply(self, chain: MonthlyPayChain) -> MonthlyPayChain:
         """Return what the run pays of ``chain``, the table pay of a month.
@@ -245,7 +263,13 @@ def home_work_basis(
             )
         return None
     check_home_worker(request, category)
+    work = ccnl.work_rules
+    supplements = None if work is None else work.time_supplements
+    bands = () if supplements is None else supplements.supplement_bands
+    rates = {band.code: band.rate.value_at(day) for band in bands}
     return HomeWorkBasis(
+        night_rate=rates.get("TESS_NOTTE", _ZERO),
+        holiday_rate=rates.get("TESS_FESTIVO", _ZERO),
         hours=None,
         divisor=ccnl.parameters.hourly_divisor.value_at(day),
         rules=rules,

@@ -919,9 +919,11 @@
       "discriminant": "home_worker",
       "rule": "ccnl/tessile-smi:night_work",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker night premiums when delivery schedule requires 22–6 work; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[night-22-to-6]"
+      ],
+      "remediation": "Allegato A p. 201: indispensable hours between 22 and 6 receive the corresponding inside-worker 44% night premium, Art. 39 p. 59."
     },
     {
       "id": "night_work_ordinary_44",
@@ -1344,9 +1346,11 @@
       "discriminant": "home_worker_expense_divisor_480",
       "rule": "ccnl/tessile-smi:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker ancillary allowance minute rate divisor 480; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[expense-divisor-480]"
+      ],
+      "remediation": "Allegato A p. 199: daily ancillary allowance translated to minutes with divisor 480, on caller-attested amount and measured minutes."
     },
     {
       "id": "piecework_home_worker_minute_rate",
@@ -1359,9 +1363,11 @@
       "discriminant": "home_worker_minute_rate",
       "rule": "ccnl/tessile-smi:piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home worker piecework minute-rate based on internal employee hourly remuneration; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[minute-rate]"
+      ],
+      "remediation": "Allegato A pp. 199-200: inside-worker hourly wage divided by 60, increased by the attested piecework share and multiplied by measured minutes."
     },
     {
       "id": "piecework_lost_earnings",
@@ -2147,9 +2153,11 @@
       "discriminant": "home_worker",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker holiday work premium; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_home_tariff_text.py::test_home_worker_tariff_and_indispensable_premiums[holiday]"
+      ],
+      "remediation": "Allegato A p. 201: indispensable holiday hours receive the corresponding inside-worker 38% holiday premium, Art. 39 p. 59."
     },
     {
       "id": "sunday_holiday_impiegati_overlap_1_26",
@@ -2490,7 +2498,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement historical 11.10/30 TFR for covered assistants; collect variant-specific test."
+      "remediation": "EUR 57.14/month historical share at level 3: TFR needs cotton-assistant service tranches after 1 June 1982; no historical tranche calculator."
     },
     {
       "id": "termination_tfr_death_five_year_min",
@@ -2897,7 +2905,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement cotton textile machine L2 to L3 after 18 months and collect a variant-specific test."
+      "remediation": "EUR 93.15/month at level 3: level 2 weaving machine duty needs automatic level 3 after 18 months; passage notices do not price it."
     },
     {
       "id": "worker_category_cutter_18_month",
