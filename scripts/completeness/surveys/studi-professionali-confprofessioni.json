@@ -1582,6 +1582,17 @@
       "requirement_ids": [
         "renewal_bereavement_assembly"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "signing_month_boundary",
+      "clause": "Transitional paragraph 1",
+      "text": 2,
+      "page": 20,
+      "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo.",
+      "requirement_ids": [
+        "renewal_sickness_december_boundary"
+      ]
     }
   ],
   "exclusions": [

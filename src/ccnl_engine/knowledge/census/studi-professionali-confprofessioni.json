@@ -1932,6 +1932,26 @@
       "links": {}
     },
     {
+      "id": "renewal_sickness_december_boundary",
+      "institute": "sickness",
+      "variant": "signing_month_boundary",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Transitional paragraph 1"
+      },
+      "discriminant": "sick day before or after 4 December 2026",
+      "rule": "coverage.notes.35",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add day-specific illness rule selection in the signature month and test both sides.",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_sickness_december_boundary"
+        ]
+      }
+    },
+    {
       "id": "renewal_tfr_istat_deadline",
       "institute": "tfr",
       "variant": "publication_trigger",
@@ -2169,6 +2189,102 @@
         "tests/mutation/ccnl_engine/sickness/cumulation/year/test_serious_illness.py::test_studi_serious_month_nine_vs_ordinary"
       ],
       "remediation": "Recheck art. 121 (PDF p. 117) when the text changes."
+    },
+    {
+      "id": "studi_apprentice_dual_2026",
+      "institute": "base_salary",
+      "variant": "apprentice",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "First- and third-level apprenticeship contracts started from 4 December 2026 require new work percentages, 15% for employer-led training and zero for school hours, while older contracts retain older percentages. Current apprenticeship tracks lack contract-cohort selection and hours distinction for these contracts. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "absent",
+      "remediation": "Implement dated apprentice cohorts and dual hour-weighted pay, retaining earlier contracts until expiry.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_apprentice_dual_2026"
+        ]
+      }
+    },
+    {
+      "id": "studi_disability_comporto_360",
+      "institute": "sickness",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = outside_input",
+      "rule": "For certified serious disability-related illness, protection extends to 360 days but employer sick-pay integration only to 300. The current model protects at most 270; assigning 360 to the same sickness ceiling would improperly pay days 301-360. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "absent",
+      "remediation": "Implement a distinct certified disability protection limit of 360 and sick-pay integration limit of 300, without paying days 301-360.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_disability_comporto_360"
+        ]
+      }
+    },
+    {
+      "id": "studi_eeg_june_2029",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "EEG of EUR 100 Q/1/2, EUR 90 3S/3, EUR 80 4S/4/5, first paid June 2029 for 1 June 2028 to 31 May 2029, with offset only by economic second-level treatment. Existing equalisation model uses calendar years and cannot represent that reference interval. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "absent",
+      "remediation": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_eeg_june_2029"
+        ]
+      }
+    },
+    {
+      "id": "studi_ipca_2027_unpublished",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "IPCA-NEI annual check (Art. 141 ter, signed renewal p. 17): first check by June 2027, increases from the month after the actual check. No adjustment amounts are printed. From July 2027, the minima are projections with the printed tranches only; any later IPCA increase is not included. Signed text: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "unverified",
+      "remediation": "Obtain the signed annual IPCA-NEI verification and add dated increases to each level before paying runs from its effective month.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_ipca_2027_unpublished"
+        ]
+      }
+    },
+    {
+      "id": "studi_tfr_istat_deadline",
+      "institute": "tfr",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "TFR late-payment interest remains reference rate plus two points, but the 30-day deadline now runs from publication of the ISTAT index for the termination month, not termination day. The current field still measures the old 30 days from termination. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "absent",
+      "remediation": "Implement the ISTAT publication-day input and compute the 30-day late-payment deadline from it, while preserving the previous deadline before signature.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_tfr_istat_deadline"
+        ]
+      }
+    },
+    {
+      "id": "studi_welfare_august_2027",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "Annual welfare EUR 120 first due August 2027, eligibility at 31 July including probation, three months for fixed-term, prorated for part time, no TFR. Existing welfare_credit checks service at 1 January or year end, not 31 July: amount must not silently be omitted. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "absent",
+      "remediation": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "studi-professionali-confprofessioni/studi_welfare_august_2027"
+        ]
+      }
     },
     {
       "id": "sunday_holiday_holiday_work",

@@ -516,6 +516,51 @@
             "review_id": "2026-12-28-ai-studi-open-clauses"
           }
         }
+      },
+      {
+        "kind": "simplification",
+        "text": "DECEMBER 2026 SICKNESS BOUNDARY: the engine chooses the new illness rule on the last day of the run month, even for an illness paid on 1-3 December before signature. A qualifying sick day in the 241-270 band is overstated by 30% of its daily wage, EUR 20.43 at level 3 on 1,770.37/26. The whole December run is blocked until sickness integration can select the rate by day. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "capability": "sickness",
+        "monetary_impact": "yes",
+        "limitation": {
+          "variant": "studi_sickness_december_boundary",
+          "applies_when": {
+            "trigger": "run",
+            "effective_from": "2026-12-01",
+            "effective_until": "2027-01-01",
+            "run_kinds": [
+              "regular"
+            ]
+          },
+          "status": "open",
+          "remediation": "Select the serious sick-pay band separately on the days before 4 December and from 4 December, then test cross-date illnesses."
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "20",
+            "section": "Transitional paragraph 1",
+            "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo."
+          },
+          "transformation": "The current monthly sickness selector takes the last day of December for its full run. Blocks the December run until a per-day selector is implemented.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:44:21+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:44:21+01:00",
+            "review_id": "2026-12-28-ai-studi-sickness"
+          }
+        }
       }
     ]
   },
@@ -4184,7 +4229,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "4b201674dc448276c19693c20524d3eae5d791ae3ad88e4ca9e34c919caecf18",
+    "source_hash": "a756811e9bc4b2ed81488508bf9ab86f7cd782c5365f362dafa87e1ca5173505",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8080,7 +8125,8 @@
         "scope": "Arts. 120-121 pages 14-15, changed sick pay of added serious-illness days; disability protection and pay cap are open.",
         "independence": "same_process",
         "checked": [
-          "work_rules.sickness_rules"
+          "work_rules.sickness_rules",
+          "coverage.notes.35"
         ],
         "rechecks": [],
         "outcome": "confirmed",
@@ -8091,7 +8137,8 @@
           }
         ],
         "findings": [
-          "100% instead of 70% on days 241-270 of certified serious illness. Additional disability protection is not yet implemented."
+          "100% instead of 70% on days 241-270 of certified serious illness. Additional disability protection is not yet implemented.",
+          "Monthly sick-pay selection treats 1-3 December as renewed; December runs explicitly blocked pending per-day selection."
         ]
       },
       {
