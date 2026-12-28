@@ -1,0 +1,71 @@
+"""2013 art. 84, signed PDF p. 60, annual permits and January settlement.
+
+Five abolished holidays and the patron saint become six days. Guards receive
+six further days, or seven on 5+1, administrative staff three instead.
+A day at level 4 in April 2026 is 1,468.88 / 26 = EUR 56.50.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WorkerCategory
+from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from ccnl_engine.leave.types import LeaveBucket
+from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+
+pytestmark = pytest.mark.census("vigilanza-privata-assiv")
+
+
+@pytest.mark.parametrize(
+    ("roles", "ex_holiday", "rol"),
+    [
+        (frozenset({"gpg_5_1"}), "28.25", "32.96"),
+        (frozenset(), "28.25", "28.25"),
+        (frozenset({"amministrativo"}), "42.37", None),
+    ],
+    ids=["guard-5-plus-1", "guard-other", "administrative"],
+)
+def test_one_month_of_permits_on_exit(
+    roles: frozenset[str], ex_holiday: str, rol: str | None
+) -> None:
+    """One twelfth of 6+7, 6+6, or 6+3 days at the daily quota."""
+    result = commercio_run(
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(
+            date(2026, 4, 1), date(2026, 4, 30), TerminationCause.RESIGNATION
+        ),
+        month=4,
+        roles=roles,
+    )
+    assert amounts(result, "leave_ex_festivita") == [Decimal(ex_holiday)]
+    assert amounts(result, "leave_rol") == ([] if rol is None else [Decimal(rol)])
+
+
+def test_last_years_days_are_paid_with_january() -> None:
+    """Each unspent eight-hour day pays January's 1,418.88 / 26 = EUR 54.57."""
+    opening = PeriodState.zero()
+    account = LeaveAccount(
+        (
+            LeaveBalance(LeaveBucket.ROL, 2025, Decimal(96), Decimal(0)),
+            LeaveBalance(LeaveBucket.EX_FESTIVITA, 2025, Decimal(96), Decimal(0)),
+        )
+    )
+    opening = replace(opening, accrual=replace(opening.accrual, leave=account))
+    result = commercio_run(
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        month=1,
+        opening=opening,
+    )
+    assert amounts(result, "leave_ex_festivita") == [Decimal("54.57")]
+    assert amounts(result, "leave_rol") == [Decimal("54.57")]

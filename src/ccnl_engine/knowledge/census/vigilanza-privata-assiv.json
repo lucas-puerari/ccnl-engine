@@ -1110,11 +1110,14 @@
         "section": "Art. 84 B"
       },
       "discriminant": "administrative",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue ex-holiday/patron day plus three administrative leave days and settle unused by January.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.permits",
+      "calculation": "Employment.roles selects amministrativo: nine days in ex_festivita, no ROL; January pays unused days.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[administrative]",
+        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_last_years_days_are_paid_with_january"
+      ],
+      "remediation": "Employment.roles must state amministrativo; a worker with 39 or fewer weekly hours needs the art. 84 C locally applied difference.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1152,11 +1155,15 @@
         "section": "Arts. 76, 84"
       },
       "discriminant": "gpg_five_plus_one",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue seven 5+1 conguaglio days plus annual art.84 GPG permissions and pay unused entitlements by January.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.leave_rules.permits",
+      "calculation": "Employment.roles selects gpg_5_1: six ex-holiday and seven GPG days, otherwise six plus six; January pays unused days.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-5-plus-1]",
+        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_one_month_of_permits_on_exit[guard-other]",
+        "tests/knowledge/ccnl_engine/leave/test_assiv_permits_text.py::test_last_years_days_are_paid_with_january"
+      ],
+      "remediation": "Employment.roles must state gpg_5_1 for the seventh day; 39-hour local rota adjustment of art. 84 C is not tested.",
       "origin": "text",
       "links": {
         "limitations": [],
