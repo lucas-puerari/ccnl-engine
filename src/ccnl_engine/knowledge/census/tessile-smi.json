@@ -728,11 +728,13 @@
         "section": "Art. 55"
       },
       "discriminant": "bereavement",
-      "rule": "ccnl/tessile-smi:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 3 paid bereavement days and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_art55_paid_permits_text.py::test_three_days_of_bereavement_keep_the_month_whole"
+      ],
+      "remediation": "Art. 55 grants at most 3 paid days per year; the test does not enforce the annual cap or verify family relationship and documentation."
     },
     {
       "id": "leave_domestic_violence_extra_month",

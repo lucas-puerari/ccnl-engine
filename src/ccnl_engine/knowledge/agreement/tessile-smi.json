@@ -2699,7 +2699,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "2e6c865c30c95af310dd3ba9ca4a949fc5278af84415398737a1318d728c1523",
+    "source_hash": "f1a82a0511af774da3e8ccef195df76c6de056060741b5cc36ca8e5987cf62b7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5796,6 +5796,31 @@
         ],
         "findings": [
           "A worker can take up to 150 paid training hours in the year, contingent on the separate company pool; the existing right-to-study paid-permit mechanism checks only the individual ceiling. One March hour without the permit costs EUR 10.53 at level 3."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art55-bereavement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:01:20+01:00: signed 2022 art. 55 PDF p. 73 and renewal PDF p. 16, bereavement and grave illness paid days.",
+        "independence": "same_process",
+        "checked": [
+          "census.leave_bereavement"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Up to three days per year are paid for bereavement or documented grave illness. The renewal adds parents of the spouse or partner and children under the same three-day annual limit. March three unpaid days would cost EUR 252.71 at level 3; paid days preserve the EUR 1,853.17 monthly ERN. The engine does not validate kinship or the annual cap."
         ]
       }
     ]
