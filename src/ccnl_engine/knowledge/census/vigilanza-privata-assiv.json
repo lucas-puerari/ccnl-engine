@@ -184,6 +184,34 @@
       }
     },
     {
+      "id": "base_salary_renewal_minimum_before_all_levels",
+      "institute": "base_salary",
+      "variant": "renewal_minimum_before_all_levels",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "VIGILANZA PRIVATA, Paga Conglobata 01/06/23, p. 38; 2024 replacement p. 2"
+      },
+      "discriminant": "renewal_minimum_before_all_levels",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.renewals",
+      "calculation": "Five-percent substitute tax on the level-specific increase against the last signed pre-renewal minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[6-1108.06-242.38-12.12]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[5-1261.87-188.57-9.43]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[4-1328.88-200.00-10.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[3-1483.31-240.00-12.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[2-1660.38-285.71-14.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[1-1772.60-314.29-15.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[Q-2049.03-385.71-19.29]"
+      ],
+      "remediation": "Recheck the signed 2023 p. 38 baseline and the 2024 p. 2 replacement when amended.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "base_salary_third_element_pre_1996",
       "institute": "base_salary",
       "variant": "third_element_pre_1996",
@@ -444,6 +472,94 @@
       }
     },
     {
+      "id": "disciplinary_fine_four_hours",
+      "institute": "fine",
+      "variant": "four_hours",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 102"
+      },
+      "discriminant": "four_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.fine_caps",
+      "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_four_hours_cap_the_fine[over-cap]"
+      ],
+      "remediation": "Recheck the signed disciplinary clause if changed",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "disciplinary_suspension_six_days",
+      "institute": "disciplinary_suspension",
+      "variant": "six_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 102"
+      },
+      "discriminant": "six_days",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_six_days_are_the_maximum_disciplinary_suspension"
+      ],
+      "remediation": "Recheck the signed disciplinary clause if changed",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "drug_rehabilitation_family_unpaid_leave",
+      "institute": "drug_rehabilitation_leave",
+      "variant": "family_unpaid_three_months",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Congedo per tossicodipendenza"
+      },
+      "discriminant": "family_unpaid_three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.32",
+      "calculation": "unpaid absence with worker-favourable deferred accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_rehabilitation_text.py::test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual"
+      ],
+      "remediation": "Caller verifies certification and the non-repeatable three-month limit; revisit deferred accrual if an authoritative text resolves the silence.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "elected_office_leave_unpaid",
+      "institute": "elected_office_leave",
+      "variant": "unpaid",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Art. ... - Permessi sindacali non retribuiti (3), PDF p. 5"
+      },
+      "discriminant": "unpaid",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.36",
+      "calculation": "unpaid elected office day with continued deferred accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_elected_office_text.py::test_elected_office_leave_deducts_pay_but_preserves_extra_months"
+      ],
+      "remediation": "Caller must verify election, duration and entitlement before stating the named absence.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "election_leave_days_worked",
       "institute": "election_leave",
       "variant": "days_worked",
@@ -660,6 +776,28 @@
       }
     },
     {
+      "id": "licence_loss_unpaid_suspension",
+      "institute": "licence_loss",
+      "variant": "unpaid_suspension_180_calendar_days",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 120"
+      },
+      "discriminant": "unpaid_suspension_180_calendar_days",
+      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
+      "calculation": "Caller declares employer-elected unpaid absence; after 180 calendar days the employer may choose termination without notice unless local agreement changes the term",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid"
+      ],
+      "remediation": "2013 art. 120, PDF p. 82: \"il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore\"; \"Trascorso un periodo di 180 giorni di calendario ... potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva. Diversi termini potranno essere concordati in sede locale.\" Optional end and local term are employer facts, not an automatic payroll event; caller declares the end when exercised.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "marriage_leave_fifteen_days",
       "institute": "marriage_leave",
       "variant": "fifteen_days",
@@ -748,6 +886,26 @@
       }
     },
     {
+      "id": "military_recall_previous_agreement",
+      "institute": "military_recall",
+      "variant": "previous_agreement",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 137 - Richiamo alle armi - Servizio civile, PDF p. 96"
+      },
+      "discriminant": "previous_agreement",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.29",
+      "calculation": "No historical compulsory military service event in 2026",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Not applicable to 2026 runs: the referenced historical compulsory service and prior CCNL are outside the supplied period and texts; no 2026 pay rate can be inferred.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "night_work_fixed_watch_count_room",
       "institute": "night_work",
       "variant": "fixed_watch_count_room",
@@ -808,6 +966,46 @@
         "tests/knowledge/ccnl_engine/absence/test_assiv_nursing_rests_text.py::test_a_four_hour_shift_has_only_one_paid_nursing_rest_hour"
       ],
       "remediation": "Recheck the signed renewal and the ten-hour advance test if the rest changes.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "one_off_2013_historical",
+      "institute": "one_off",
+      "variant": "historical_2013",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 142"
+      },
+      "discriminant": "historical_2013",
+      "rule": "",
+      "calculation": "All instalments paid before 2026",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2013 art. 142, PDF p. 100: \"Euro 150     1 febbraio 2013\"; \"Euro 150     1 febbraio 2014\"; \"Euro 150     1 febbraio 2015\". Not applicable to 2026 runs: every instalment and its contractor-change settlement fell due before 2026; never treat it as the 2023 one-off.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "one_off_gpg_2023_2025",
+      "institute": "one_off",
+      "variant": "gpg_2023_2025",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "UNA TANTUM GPG; one-off 2 December 2024, clauses 2-6"
+      },
+      "discriminant": "GPG employed 30 May 2023; instalments September 2023, 2024 and 2025",
+      "rule": "",
+      "calculation": "Level 4 EUR 135 in September 2023 and 2024, EUR 130 in September 2025, subject to signed eligibility and contractor-transfer settlement",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Implement signed 2 December 2024 conditions, part time scaling and contractor-transfer settlement; do not infer payment from table alone",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1032,6 +1230,28 @@
       }
     },
     {
+      "id": "precautionary_suspension_paid",
+      "institute": "precautionary_suspension",
+      "variant": "paid",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 102, PDF p. 72"
+      },
+      "discriminant": "paid",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.37",
+      "calculation": "retain normal pay during precautionary suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_precautionary_text.py::test_precautionary_suspension_retains_pay"
+      ],
+      "remediation": "Caller verifies the absence is precautionary, not a disciplinary sanction.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "prenatal_leave_paid_visits",
       "institute": "prenatal_leave",
       "variant": "paid_visits",
@@ -1070,6 +1290,26 @@
         "tests/knowledge/ccnl_engine/compensation/test_assiv_presence_text.py::test_no_administrative_presence_without_qualifying_days"
       ],
       "remediation": "Verified against art. 108, PDF p. 75: \"Indennità presenza (giornaliera) Euro 0,63\".",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "relocation_protected_transfer_no_lump_sum",
+      "institute": "relocation",
+      "variant": "protected_transfer_no_lump_sum",
+      "source": {
+        "document_id": "cnel-229029-accord-2023-full",
+        "section": "Congedi violenza, PDF p. 28"
+      },
+      "discriminant": "protected_transfer_no_lump_sum",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.30",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "2023 Congedi violenza, PDF p. 28: \"Il dipendente inserito nei percorsi di protezione di cui alcomma 1, può presentare domanda di trasferimento presso altro servizio/ appalto, anche ubicato in altro comune. Entro 7 giorni dalla suddetta comunicazione, l’azienda, verificata la disponibilità di posizioni lavorative in altri servizi/appalti, si impegna a trasferire il dipendente.\" No contractual relocation payment is established: the clause regulates the worker request and the availability-dependent transfer, not an allowance.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1577,6 +1817,50 @@
       }
     },
     {
+      "id": "termination_just_cause_dismissal_no_notice",
+      "institute": "termination_just_cause",
+      "variant": "dismissal_no_notice",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 138 - Recesso, p. 96"
+      },
+      "discriminant": "dismissal_no_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.21",
+      "calculation": "Notice indemnity EUR 0 for dismissal for just cause.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_dismissal_for_just_cause_has_no_notice_indemnity"
+      ],
+      "remediation": "Recheck art. 138 and the termination test if the notice clause changes.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_just_cause_resignation_notice",
+      "institute": "termination_just_cause",
+      "variant": "resignation_notice",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Arts. 138-139, PDF p. 96"
+      },
+      "discriminant": "resignation_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.35",
+      "calculation": "Half a normal month at level 4 for the 15 days of notice not worked when resignation has just cause.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
+      ],
+      "remediation": "DECLARED READING: art. 138 does not explicitly say the indemnity is owed on resignation; use the worker-favourable general termination rule. EUR 734.44 difference for level 4 with no steps.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "termination_notice_mother_resignation",
       "institute": "termination_notice",
       "variant": "mother_resignation",
@@ -1660,6 +1944,28 @@
         "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_the_band_of_the_level_and_the_service[second]"
       ],
       "remediation": "Recheck art. 139 bands and the mid or end of month start at the next renewal",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "termination_probation_no_notice_and_accrual",
+      "institute": "termination",
+      "variant": "probation_no_notice_and_accrual",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "Periodo di prova, p. 22"
+      },
+      "discriminant": "probation_no_notice_and_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.notice",
+      "calculation": "termination in probation without notice, with additional months and ferie",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_assiv_probation_end_text.py::test_a_guard_leaving_during_probation_keeps_the_accrued_month"
+      ],
+      "remediation": "Recheck the linked test against the replacement clause when it changes.",
       "origin": "text",
       "links": {
         "limitations": [],
@@ -1879,28 +2185,6 @@
       }
     },
     {
-      "id": "workplace_injury_full_net_advance",
-      "institute": "workplace_injury",
-      "variant": "full_net_advance",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 127"
-      },
-      "discriminant": "full_net_advance",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.injury",
-      "calculation": "Full net injury wage, employer advances INAIL and pays carenza",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_injury_text.py::test_the_employer_advances_the_whole_net_injury_pay"
-      ],
-      "remediation": "Recheck the signed art. 127 if amended",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
       "id": "unpaid_absence_day",
       "institute": "unpaid_absence",
       "variant": "day",
@@ -1945,92 +2229,6 @@
       }
     },
     {
-      "id": "termination_probation_no_notice_and_accrual",
-      "institute": "termination",
-      "variant": "probation_no_notice_and_accrual",
-      "source": {
-        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
-        "section": "Periodo di prova, p. 22"
-      },
-      "discriminant": "probation_no_notice_and_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.notice",
-      "calculation": "termination in probation without notice, with additional months and ferie",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_probation_end_text.py::test_a_guard_leaving_during_probation_keeps_the_accrued_month"
-      ],
-      "remediation": "Recheck the linked test against the replacement clause when it changes.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "disciplinary_fine_four_hours",
-      "institute": "fine",
-      "variant": "four_hours",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 102"
-      },
-      "discriminant": "four_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.fine_caps",
-      "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_four_hours_cap_the_fine[over-cap]"
-      ],
-      "remediation": "Recheck the signed disciplinary clause if changed",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "disciplinary_suspension_six_days",
-      "institute": "disciplinary_suspension",
-      "variant": "six_days",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 102"
-      },
-      "discriminant": "six_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
-      "calculation": "Four hourly shares maximum fine or up to six unpaid suspension days",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_discipline_text.py::test_six_days_are_the_maximum_disciplinary_suspension"
-      ],
-      "remediation": "Recheck the signed disciplinary clause if changed",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "one_off_gpg_2023_2025",
-      "institute": "one_off",
-      "variant": "gpg_2023_2025",
-      "source": {
-        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
-        "section": "UNA TANTUM GPG; one-off 2 December 2024, clauses 2-6"
-      },
-      "discriminant": "GPG employed 30 May 2023; instalments September 2023, 2024 and 2025",
-      "rule": "",
-      "calculation": "Level 4 EUR 135 in September 2023 and 2024, EUR 130 in September 2025, subject to signed eligibility and contractor-transfer settlement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement signed 2 December 2024 conditions, part time scaling and contractor-transfer settlement; do not infer payment from table alone",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
       "id": "unpaid_family_leave_serious_reasons",
       "institute": "unpaid_family_leave",
       "variant": "serious_reasons",
@@ -2053,219 +2251,21 @@
       }
     },
     {
-      "id": "termination_just_cause_dismissal_no_notice",
-      "institute": "termination_just_cause",
-      "variant": "dismissal_no_notice",
+      "id": "workplace_injury_full_net_advance",
+      "institute": "workplace_injury",
+      "variant": "full_net_advance",
       "source": {
         "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 138 - Recesso, p. 96"
+        "section": "Art. 127"
       },
-      "discriminant": "dismissal_no_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.21",
-      "calculation": "Notice indemnity EUR 0 for dismissal for just cause.",
+      "discriminant": "full_net_advance",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.insured_absence.injury",
+      "calculation": "Full net injury wage, employer advances INAIL and pays carenza",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_dismissal_for_just_cause_has_no_notice_indemnity"
+        "tests/knowledge/ccnl_engine/absence/test_assiv_injury_text.py::test_the_employer_advances_the_whole_net_injury_pay"
       ],
-      "remediation": "Recheck art. 138 and the termination test if the notice clause changes.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "military_recall_previous_agreement",
-      "institute": "military_recall",
-      "variant": "previous_agreement",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 137 - Richiamo alle armi - Servizio civile, PDF p. 96"
-      },
-      "discriminant": "previous_agreement",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.29",
-      "calculation": "No historical compulsory military service event in 2026",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2013 art. 137, PDF p. 96: \"In caso di richiamo alle armi o di istituzione di un servizio civile obbligatorio tornano in essere le normative già previste nei precedenti CCNL per il servizio militare obbligatorio.\" Not applicable to 2026 runs: the referenced historical compulsory service and prior CCNL are outside the supplied period and texts; no 2026 pay rate can be inferred.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "relocation_protected_transfer_no_lump_sum",
-      "institute": "relocation",
-      "variant": "protected_transfer_no_lump_sum",
-      "source": {
-        "document_id": "cnel-229029-accord-2023-full",
-        "section": "Congedi violenza, PDF p. 28"
-      },
-      "discriminant": "protected_transfer_no_lump_sum",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.30",
-      "calculation": "",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2023 Congedi violenza, PDF p. 28: \"Il dipendente inserito nei percorsi di protezione di cui alcomma 1, può presentare domanda di trasferimento presso altro servizio/ appalto, anche ubicato in altro comune. Entro 7 giorni dalla suddetta comunicazione, l’azienda, verificata la disponibilità di posizioni lavorative in altri servizi/appalti, si impegna a trasferire il dipendente.\" No contractual relocation payment is established: the clause regulates the worker request and the availability-dependent transfer, not an allowance.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "licence_loss_unpaid_suspension",
-      "institute": "licence_loss",
-      "variant": "unpaid_suspension_180_calendar_days",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 120"
-      },
-      "discriminant": "unpaid_suspension_180_calendar_days",
-      "rule": "src/ccnl_engine/inputs.py#PeriodFacts.events",
-      "calculation": "Caller declares employer-elected unpaid absence; after 180 calendar days the employer may choose termination without notice unless local agreement changes the term",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_licence_loss_text.py::test_a_month_of_employer_elected_licence_suspension_is_unpaid"
-      ],
-      "remediation": "2013 art. 120, PDF p. 82: \"il datore di lavoro potrà sospendere dal servizio e dalla retribuzione il lavoratore\"; \"Trascorso un periodo di 180 giorni di calendario ... potrà risolvere il rapporto di lavoro per tale motivo senza preavviso o indennità sostitutiva. Diversi termini potranno essere concordati in sede locale.\" Optional end and local term are employer facts, not an automatic payroll event; caller declares the end when exercised.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "one_off_2013_historical",
-      "institute": "one_off",
-      "variant": "historical_2013",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 142"
-      },
-      "discriminant": "historical_2013",
-      "rule": "",
-      "calculation": "All instalments paid before 2026",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "2013 art. 142, PDF p. 100: \"Euro 150     1 febbraio 2013\"; \"Euro 150     1 febbraio 2014\"; \"Euro 150     1 febbraio 2015\". Not applicable to 2026 runs: every instalment and its contractor-change settlement fell due before 2026; never treat it as the 2023 one-off.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "base_salary_renewal_minimum_before_all_levels",
-      "institute": "base_salary",
-      "variant": "renewal_minimum_before_all_levels",
-      "source": {
-        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
-        "section": "VIGILANZA PRIVATA, Paga Conglobata 01/06/23, p. 38; 2024 replacement p. 2"
-      },
-      "discriminant": "renewal_minimum_before_all_levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.renewals",
-      "calculation": "Five-percent substitute tax on the level-specific increase against the last signed pre-renewal minimum",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[6-1108.06-242.38-12.12]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[5-1261.87-188.57-9.43]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[4-1328.88-200.00-10.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[3-1483.31-240.00-12.00]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[2-1660.38-285.71-14.29]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[1-1772.60-314.29-15.71]",
-        "tests/knowledge/ccnl_engine/compensation/test_assiv_renewal_text.py::test_five_percent_tax_on_signed_2024_increments[Q-2049.03-385.71-19.29]"
-      ],
-      "remediation": "Recheck the signed 2023 p. 38 baseline and the 2024 p. 2 replacement when amended.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "drug_rehabilitation_family_unpaid_leave",
-      "institute": "drug_rehabilitation_leave",
-      "variant": "family_unpaid_three_months",
-      "source": {
-        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
-        "section": "2023 Congedo per tossicodipendenza"
-      },
-      "discriminant": "family_unpaid_three_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.32",
-      "calculation": "unpaid absence with worker-favourable deferred accrual",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_rehabilitation_text.py::test_family_rehabilitation_month_is_unpaid_but_keeps_deferred_accrual"
-      ],
-      "remediation": "Caller verifies certification and the non-repeatable three-month limit; revisit deferred accrual if an authoritative text resolves the silence.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "termination_just_cause_resignation_notice",
-      "institute": "termination_just_cause",
-      "variant": "resignation_notice",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Arts. 138-139, PDF p. 96"
-      },
-      "discriminant": "resignation_notice",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.35",
-      "calculation": "Half a normal month at level 4 for the 15 days of notice not worked when resignation has just cause.",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_assiv_notice_text.py::test_a_resignation_for_just_cause_is_paid_the_notice"
-      ],
-      "remediation": "DECLARED READING: art. 138 does not explicitly say the indemnity is owed on resignation; use the worker-favourable general termination rule. EUR 734.44 difference for level 4 with no steps.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "elected_office_leave_unpaid",
-      "institute": "elected_office_leave",
-      "variant": "unpaid",
-      "source": {
-        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
-        "section": "2023 Art. ... - Permessi sindacali non retribuiti (3), PDF p. 5"
-      },
-      "discriminant": "unpaid",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.36",
-      "calculation": "unpaid elected office day with continued deferred accrual",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_elected_office_text.py::test_elected_office_leave_deducts_pay_but_preserves_extra_months"
-      ],
-      "remediation": "Caller must verify election, duration and entitlement before stating the named absence.",
-      "origin": "text",
-      "links": {
-        "limitations": [],
-        "rules": []
-      }
-    },
-    {
-      "id": "precautionary_suspension_paid",
-      "institute": "precautionary_suspension",
-      "variant": "paid",
-      "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "Art. 102, PDF p. 72"
-      },
-      "discriminant": "paid",
-      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#coverage.notes.37",
-      "calculation": "retain normal pay during precautionary suspension",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_assiv_precautionary_text.py::test_precautionary_suspension_retains_pay"
-      ],
-      "remediation": "Caller verifies the absence is precautionary, not a disciplinary sanction.",
+      "remediation": "Recheck the signed art. 127 if amended",
       "origin": "text",
       "links": {
         "limitations": [],

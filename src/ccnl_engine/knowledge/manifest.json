@@ -5138,7 +5138,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "96e2b682d3552e8e2f503f5950a8ca8bb08192fa60b909bbbdab843a9d6d7cb8",
+      "source_hash": "b4d5091595316349da6ed31dfb9b0ad8bb7cbf848c022fd3c3ee2739511a5299",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/vigilanza-privata-assiv.json.gz",
