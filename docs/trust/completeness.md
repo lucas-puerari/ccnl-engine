@@ -32,6 +32,8 @@ incomplete.
 
 **Complete: 36/137 CCNLs**; complete except declared residuals: 2. Bundle: 0 weak rules, 1 open limitations (1 with a monetary impact), 4 declared residuals.
 
+The census lists each contract requirement. A contract is complete when its survey covers the signed text and every requirement is closed. It must also have no weak payable rule, monetary open limitation, missing input or capability the engine cannot compute. A documented search may leave declared residuals; those runs remain not payable. This report checks model completeness, not whether an independent payroll matched the output. See the [validation matrix](validation-matrix.md) for comparisons.
+
 ## Declared window
 
 Every CCNL is assessed from 2026-01-01 to 2027-12-31, the supported tax years. Pay tables that start after the first day or end before the last are a gap of the CCNL. The history the engine reads from before the window (the INPS sickness base of the month before, the progressive amounts of the year) comes from the opening state and the prior-year facts of the request, not from the bundle.
