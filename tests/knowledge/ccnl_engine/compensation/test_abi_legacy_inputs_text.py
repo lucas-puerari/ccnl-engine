@@ -27,9 +27,7 @@ def _gross(
     *, personal: Decimal = Decimal(0), annual: Decimal = Decimal(0), month: int = 12
 ) -> Decimal:
     elements = (
-        (IndividualElement("preserved_1994_allowance", personal),)
-        if personal
-        else ()
+        (IndividualElement("preserved_1994_allowance", personal),) if personal else ()
     )
     events = (BonusEvent(date(2026, 12, 15), annual),) if annual else ()
     return ENGINE.calculate_period(

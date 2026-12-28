@@ -14,7 +14,13 @@ import pytest
 
 from ccnl_engine import Employment
 from ccnl_engine.events import BonusEvent
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource, WeeklyHours
+from ccnl_engine.inputs import (
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
+)
 from tests.knowledge.ccnl_engine.support import regular_period
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -30,7 +36,9 @@ def test_approved_half_time_generational_bridge_enters_gross() -> None:
         ccnl_id="bancari-abi",
         level_code="3A1",
         contract_type=Permanent(),
-        seniority=SeniorityFact.since(date(2024, 1, 1), SenioritySource.EMPLOYER_RECORDS),
+        seniority=SeniorityFact.since(
+            date(2024, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
         roles=frozenset(),
         weekly_hours=WeeklyHours(Decimal("18.5")),
         full_time_weekly_hours=WeeklyHours(Decimal(37)),

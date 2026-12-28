@@ -7,26 +7,35 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import PayrollRun, PeriodFacts, PeriodInput
+from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
+from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
 from tests.knowledge.ccnl_engine.employment.builders import amounts
 from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE, regular_period
-from ccnl_engine import Employment
-from ccnl_engine.inputs import NoPensionFund, Permanent, SeniorityFact, SenioritySource
 
 pytestmark = pytest.mark.census("bancari-abi")
 
 
 def _april(*, banked: bool = False) -> Decimal:
     worker = Employment(
-        ccnl_id="bancari-abi", level_code="3A1", contract_type=Permanent(),
-        seniority=SeniorityFact.since(date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS),
-        roles=frozenset(), pension_fund=NoPensionFund(), tfr_treasury_fund=False,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        contract_type=Permanent(),
+        seniority=SeniorityFact.since(
+            date(2026, 1, 1), SenioritySource.EMPLOYER_RECORDS
+        ),
+        roles=frozenset(),
+        pension_fund=NoPensionFund(),
+        tfr_treasury_fund=False,
     )
-    result = ENGINE.calculate_period(PeriodInput(
-        run=PayrollRun.regular(2027, 4), payment_date=date(2027, 4, 27),
-        employment=worker, employer=EMPLOYER,
-        facts=PeriodFacts(holidays_as_permit=("04-25",) if banked else ()),
-    ))
+    result = ENGINE.calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2027, 4),
+            payment_date=date(2027, 4, 27),
+            employment=worker,
+            employer=EMPLOYER,
+            facts=PeriodFacts(holidays_as_permit=("04-25",) if banked else ()),
+        )
+    )
     return sum(amounts(result, "sunday_holiday"), Decimal(0))
 
 
