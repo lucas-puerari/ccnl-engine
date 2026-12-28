@@ -51,9 +51,8 @@ _VERIFIED: dict[str, object] = {
         "effective_from": "2026-01-01",
     },
 }
-_PRODUCTION: dict[str, object] = {
-    "confidence": "verified",
-    "readiness": "production",
+_AI_VERIFIED: dict[str, object] = {
+    "readiness": "ai_verified",
     "owner": "owner",
     "reviews": [
         {
@@ -67,6 +66,17 @@ _PRODUCTION: dict[str, object] = {
     ],
     "review_due": "2027-03-02",
 }
+
+
+def _base_reviews() -> list[object]:
+    """Return the seed review log with an iterable type.
+
+    Returns:
+        The seed entries.
+    """
+    reviews = _AI_VERIFIED["reviews"]
+    assert isinstance(reviews, list)
+    return reviews
 
 
 def _note(variant: str, **extra: object) -> dict[str, object]:
@@ -264,7 +274,7 @@ def test_verified_rule_without_evidence_lists_each_gap(tmp_path: Path) -> None:
 
 def test_verified_ccnl_rule_names_an_entry_of_the_review_log(tmp_path: Path) -> None:
     """In a CCNL file a verified rule points to the review that checked it."""
-    root = _knowledge(tmp_path, _ccnl(verification=_PRODUCTION))
+    root = _knowledge(tmp_path, _ccnl(verification=_AI_VERIFIED))
     extraction = _VERIFIED["extraction"]
     assert isinstance(extraction, dict)
     linked = {**_VERIFIED, "extraction": {**extraction, "review_id": "r1"}}
@@ -285,58 +295,52 @@ def test_verified_ccnl_rule_names_an_entry_of_the_review_log(tmp_path: Path) -> 
     assert RuleProvenance.model_validate(linked).location is not None
 
 
-def test_production_ccnl_with_full_evidence_passes(tmp_path: Path) -> None:
+def test_verified_ccnl_with_full_evidence_passes(tmp_path: Path) -> None:
     """Owner, reviewer and review dates are present; the model accepts them."""
-    root = _knowledge(tmp_path, _ccnl(verification=_PRODUCTION))
+    root = _knowledge(tmp_path, _ccnl(verification=_AI_VERIFIED))
     assert schema_errors((), root) == []
-    assert CCNLVerification.model_validate(_PRODUCTION).owner == "owner"
+    assert CCNLVerification.model_validate(_AI_VERIFIED).owner == "owner"
 
 
 @pytest.mark.parametrize(
     ("verification", "expected"),
     [
         (
-            {"readiness": "production"},
+            {"readiness": "ai_verified"},
             [
-                "production without verification.owner",
-                "production without a valid verification.review_due",
-                "production without verification.reviews",
-                "production without confidence 'verified'",
+                "ai_verified without verification.owner",
+                "ai_verified without a valid verification.review_due",
+                "ai_verified without verification.reviews",
             ],
         ),
         (
-            {"readiness": "reviewed"},
+            {"readiness": "human_verified"},
             [
-                "reviewed without verification.owner",
-                "reviewed without a valid verification.review_due",
+                "human_verified without verification.owner",
+                "human_verified without a valid verification.review_due",
+                "human_verified without verification.reviews",
+                "human_verified without a review by a person",
             ],
         ),
+        ({"readiness": "draft"}, []),
         (
-            {**_PRODUCTION, "readiness": "reviewed", "confidence": "unverified"},
-            [],
-        ),
-        (
-            {"readiness": "exploratory"},
-            [],
-        ),
-        (
-            {**_PRODUCTION, "review_due": "2026-09-02"},
+            {**_AI_VERIFIED, "review_due": "2026-09-02"},
             ["verification.review_due is not after the last review"],
         ),
         (
-            {**_PRODUCTION, "review_due": "soon"},
-            ["production without a valid verification.review_due"],
+            {**_AI_VERIFIED, "review_due": "soon"},
+            ["ai_verified without a valid verification.review_due"],
         ),
         (
-            {**_PRODUCTION, "reviews": [{"id": "r1", "date": 20260902}]},
+            {**_AI_VERIFIED, "reviews": [{"id": "r1", "date": 20260902}]},
             [],
         ),
     ],
 )
-def test_production_ccnl_without_evidence_fails(
+def test_verified_ccnl_without_evidence_fails(
     tmp_path: Path, verification: dict[str, object], expected: list[str]
 ) -> None:
-    """Each missing field of a reviewed or production CCNL is listed."""
+    """Each missing field of a verified CCNL is listed."""
     root = _knowledge(tmp_path, _ccnl(verification=verification))
     assert schema_errors((), root) == [f"agreement/x.json: {e}" for e in expected]
 
@@ -357,25 +361,25 @@ _RECORDED: dict[str, object] = {
 @pytest.mark.parametrize(
     ("tier", "review", "expected"),
     [
-        ("production", _RECORDED, []),
-        ("reviewed", _RECORDED | {"independence": "same_process"}, []),
+        ("ai_verified", _RECORDED, []),
+        ("draft", _RECORDED | {"independence": "same_process"}, []),
         (
-            "production",
+            "ai_verified",
             _RECORDED | {"independence": "same_process"},
-            ["review r2: production reviewed by the process that extracted it"],
+            ["review r2: reviewed by the process that extracted the values"],
         ),
         (
-            "reviewed",
+            "ai_verified",
             {k: v for k, v in _RECORDED.items() if k not in {"checked", "sources"}},
             ["review r2 without sources", "review r2 without checked"],
         ),
         (
-            "production",
+            "ai_verified",
             {k: v for k, v in _RECORDED.items() if k != "independence"},
             ["review r2 without independence"],
         ),
         (
-            "production",
+            "ai_verified",
             {k: v for k, v in _RECORDED.items() if k != "checked"}
             | {"date": "2026-10-23"},
             [],
@@ -387,11 +391,11 @@ def test_a_new_review_records_what_it_checked_and_its_independence(
 ) -> None:
     """From 24 October 2026 a review states its sources, checks and distance.
 
-    A production CCNL cannot be cleared by the run that extracted it;
+    A verified CCNL cannot be cleared by the run that extracted it;
     entries written before the rule are read as they are.
     """
-    reviews = [*_PRODUCTION["reviews"], review]  # type: ignore[misc]
-    verification = _PRODUCTION | {"readiness": tier, "reviews": reviews}
+    reviews = [*_base_reviews(), review]
+    verification = _AI_VERIFIED | {"readiness": tier, "reviews": reviews}
     verification["review_due"] = "2027-06-01"
     root = _knowledge(tmp_path, _ccnl(verification=verification))
     assert schema_errors((), root) == [f"agreement/x.json: {e}" for e in expected]
@@ -402,10 +406,10 @@ _RECHECK = _RECORDED | {
     "id": "r3",
     "date": "2026-12-13",
     "independence": "separate_model",
-    "checked": [*_RECORDED["checked"], "levels[B].base_salary 2026-01-01"],  # type: ignore[misc]
+    "checked": ["levels[A].base_salary 2026-01-01", "levels[B].base_salary 2026-01-01"],
     "rechecks": ["r2"],
 }
-_SAME_FAILS = "review r2: production reviewed by the process that extracted it"
+_SAME_FAILS = "review r2: reviewed by the process that extracted the values"
 
 
 @pytest.mark.parametrize(
@@ -436,13 +440,69 @@ def test_an_independent_recheck_clears_a_same_process_review(
 ) -> None:
     """A later separate_model or human entry covering its checks clears it.
 
-    The log keeps the same_process entry; a production CCNL holds it only
+    The log keeps the same_process entry; a verified CCNL holds it only
     when an independent review compared every value it checked again.
     """
-    reviews = [*_PRODUCTION["reviews"], _SAME, recheck]  # type: ignore[misc]
-    verification = _PRODUCTION | {"reviews": reviews, "review_due": "2027-06-01"}
+    reviews = [*_base_reviews(), _SAME, recheck]
+    verification = _AI_VERIFIED | {"reviews": reviews, "review_due": "2027-06-01"}
     root = _knowledge(tmp_path, _ccnl(verification=verification))
     assert schema_errors((), root) == [f"agreement/x.json: {e}" for e in expected]
+
+
+@pytest.mark.parametrize(
+    ("person", "expected"),
+    [
+        (None, ["human_verified without a review by a person"]),
+        ({"rechecks": ["r2"]}, []),
+        ({"rechecks": []}, ["review r2: values not checked by a person"]),
+        (
+            {"rechecks": ["r2"], "reviewer_kind": "ai"},
+            ["human_verified without a review by a person"],
+        ),
+    ],
+)
+def test_human_verified_requires_a_person_to_recheck_new_entries(
+    tmp_path: Path, person: dict[str, object] | None, expected: list[str]
+) -> None:
+    """Only a person's complete recheck clears the recent AI entry."""
+    reviews = [*_base_reviews(), _RECORDED]
+    if person is not None:
+        reviews.append(
+            _RECORDED
+            | {
+                "id": "r3",
+                "date": "2026-11-01",
+                "reviewer": "Alice",
+                "reviewer_kind": "human",
+                "independence": "human",
+                **person,
+            }
+        )
+    verification = _AI_VERIFIED | {
+        "readiness": "human_verified",
+        "reviews": reviews,
+    }
+    root = _knowledge(tmp_path, _ccnl(verification=verification))
+    assert schema_errors((), root) == [f"agreement/x.json: {e}" for e in expected]
+
+
+def test_human_verified_does_not_require_rechecking_old_entries(
+    tmp_path: Path,
+) -> None:
+    """Entries before 24 October 2026 need not be rechecked by a person."""
+    old = _RECORDED | {"date": "2026-10-23", "id": "old"}
+    person = _RECORDED | {
+        "date": "2026-11-01",
+        "id": "person",
+        "reviewer_kind": "human",
+        "independence": "human",
+    }
+    verification = _AI_VERIFIED | {
+        "readiness": "human_verified",
+        "reviews": [old, person],
+    }
+    root = _knowledge(tmp_path, _ccnl(verification=verification))
+    assert schema_errors((), root) == []
 
 
 def test_ccnl_ruleset_id_carries_the_ccnl_prefix(tmp_path: Path) -> None:
@@ -480,7 +540,7 @@ def test_bundle_matches_the_committed_baseline() -> None:
 
 
 def test_bundle_meets_the_evidence_its_records_claim() -> None:
-    """No verified rule or production CCNL lacks its evidence."""
+    """No verified rule or verified CCNL lacks its evidence."""
     assert schema_errors(inventory()) == []
 
 

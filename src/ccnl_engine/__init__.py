@@ -53,7 +53,7 @@ Usage::
         print(blocker.code, blocker.feature, blocker.detail)
 
 ``PayrollEngine.bundled(mode="operational")`` also blocks payment from any
-ruleset that is not ``production``; :meth:`~PayrollEngine.list_contracts` and
+``draft`` ruleset; :meth:`~PayrollEngine.list_contracts` and
 :meth:`~PayrollEngine.inspect_ruleset` report readiness before any run.
 """
 

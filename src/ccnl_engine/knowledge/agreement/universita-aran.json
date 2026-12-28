@@ -1230,8 +1230,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "e364374b3ebe7de4a9e015b7393838b9ab431b0f8dfa0e0b4eac6126a4319a88",
+    "source_hash": "367c91741a546b1977e7cf8d27ece6a5fdba28bffe4cdb57fcca661ce295cca0",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2322,8 +2321,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {

@@ -1,4 +1,4 @@
-"""Rulesets a run read, with their identity, readiness and confidence.
+"""Rulesets a run read, with their identity and readiness.
 
 The CCNL ruleset is always reported: its levels, divisor and extra months
 shape every run.  Any other ruleset is reported when at least one payable

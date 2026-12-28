@@ -85,8 +85,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3896,8 +3895,7 @@
     "effective_from": "2024-12-31",
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
-    "verification_status": "verified",
-    "source_hash": "01d88d05947c3c1c761c73cdf2a15101cf2858bd79770750de4b5e24630da82d",
+    "source_hash": "d1f684499892a9c61405fcc2311ed2d388adb2c37cfda07c64eb9a876659119e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -173,8 +173,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "owner": "maintainer",
@@ -4059,8 +4058,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
-    "verification_status": "verified",
-    "source_hash": "5901a694cc36ac675dcfdd10f301695e4774c04b7200743c21e8e695280957b7",
+    "source_hash": "edfd2f9d1a46d2e6330be0c199524b810e80c03f1c6ef62915c2404c8b497cd5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

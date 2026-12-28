@@ -9,7 +9,8 @@
 | **Last renewal** | 2025-04-15 |
 | **Workers** | 215,950 |
 | **Ruleset version** | `2026.2` |
-| **Readiness** | 🏁 Production |
+| **Readiness** | 🤖 Verified by AI |
+| **Clauses modelled** | 157 of 157 |
 
 [← Contracts index](index.md)
 
@@ -35,17 +36,15 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ⚠️ |
 | **Limits of this contract** | base_salary |
 
-15 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+15 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
 
 ## Assurance
 
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 429 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
 
@@ -57,56 +56,419 @@ Derived from the capability registry. The scenario features and the ones outside
 
 ## Review history
 
-| Date | Reviewer | Scope | Outcome | Findings |
-|---|---|---|---|---|
-| 2026-10-13 | claude-opus-5-5 (ai) | Every payable rule read again in the signed texts: the ipotesi di rinnovo of 15 April 2025, the Intesa of 8 January 2024, the testo definitivo of 10 May 2006 and the renewals of 18 December 2009 and 19 July 2018, for the production tier. | corrected | 134 records verified, 4 derived. The tables cited an aggregator re-typing; they now cite the signed scan (read by OCR and on the page images) and the Intesa of 8 January 2024.<br>The first table is the TEM of 1 July 2024 (Intesa 8/1/2024), not of 1 June 2025: valid_from 2024-07-01 for the 15 levels.<br>The EDR from 1 July 2027 was inside base_salary; it is now the allowance EDR, outside the TFR base (art. 15 B 2): base_salary 2027-07 and 2028-06 lowered by 18 to 39 EUR.<br>Overtime: night 50/60/75% (not 35%), weekday 35% beyond the 48th hour, holiday 70% from the 45th hour, the 25% band from the 45th hour (threshold 4, not 8); categories A and B excluded.<br>Absences are deducted at 1/175 an hour (art. 20), not by 26: by_hourly with an 8-hour day (derived).<br>Sickness: 100% of the net pay for 3/4/5 months and 50% after, comporto 8/10/12 months over 36, not a flat 100% for 365 days (derived: the 2022 and 2025 texts differ on the hospital restart day).<br>Apprenticeship: one category below then the destination, at the minimo without IPO: not expressible, track removed and declared.<br>Fonchim: employer 2.3% from 1 January 2027 (2025 renewal p. 47), 2.55% with the fund's insurance share (derived).<br>Hourly divisor and additional months from the 2006 text (valid_from 2006-05-10); payment day of the tredicesima added.<br>No renewal or inflation verification after 15 April 2025 through October 2026 (CNEL B011 listing). |
-| 2026-10-17 | claude-opus-5-5 (ai) | Periodic review due 2026-12-01: the trattamento economico minimo of every category and tranche of the renewal of 15 April 2025, and a year and a termination of a D1 impiegato against a hand oracle. | confirmed | Allegato TEM (p. 48, scan read by OCR): the previgente minimo and IPO of the 15 categories plus the increments of July 2025, December 2025, July 2026, July 2027 and June 2028 rebuild the 75 amounts of the file; the A1 to A3 and B1 to B2 amounts add the EAR of 190 and 100 euro (art. 15 B 3), as their transformations state. Match.<br>Hand oracle (tests/knowledge/ccnl_engine/period/sector, scenarios chimica-year and chimica-june): a D1 impiegato hired on 1 January 2026 by an employer with 50 employees, across the tranche of July 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent. No owed amount blocks these runs.<br>The 5 derived rules stay derived: each reads its value from a cited text through a stated transformation, and this review found no primary text that states them directly. |
-| 2026-10-19 | claude-opus-5-5 (ai) | Hourly base of the time supplements and the supplements of ordinary night, holiday, Sunday, rest-day and shift work, read in the cited articles of the national text (text layer, or OCR of the scanned pages). AI review only: the same model extracted and checked the values. | corrected | hourly_base_method minimo_e_anzianita (was minimo_tabellare), now verified: the engine reads it to derive the hourly rate of an event without one.<br>Supplement bands added: CHIM_FESTIVO, CHIM_TURNO_DIURNO.<br>Bands left out where the rate depends on facts the request does not carry or the text is unconfirmed; listed in the coverage note HOURLY RATE AND SUPPLEMENTS. |
-| 2026-10-19 | claude-opus-5-5 (ai) | Leave accrual: the ferie twelfths and month rule, the hours of each permit bucket (ROL, ex festività or the pooled PAR), the new-hire ramps and the basis of the indemnity for the residual leave at termination, read on the text cited by each rule. An AI review: the extractor is also the verifier. | confirmed | The values stated are those of the quoted clauses; what the texts leave open (month fractions, termination divisors, schedules and shift patterns) is not modelled and is recorded in the coverage notes. |
-| 2026-10-20 | claude-opus-5-5 (ai) | The renewal within the window of L. 199/2025 art. 1 c. 7 and the minimo before its first tranche. | corrected | Ipotesi of 15 April 2025, first tranche from 1 July 2025: parameters.renewals.<br>p. 46: the July 2025 tranche also pays the last 20 EUR (D1) of the renewal of 13 June 2022, signed outside the window: the minimo before the renewal at D1 is 2239.26 + 20 = 2259.26. The 2022 tranche of the other categories is not printed in the 2025 text (its tables are announced, not attached): their increment stays unmeasured. |
-| 2026-10-20 | claude-opus-5-5 (ai) | The treatment of the compulsory maternity leave and of a work injury. | corrected | work_rules.insured_absence added from the articles cited in its provenance; statutory measures in absence/insured/rates.json (D.Lgs. 151/2001 artt. 22-23, D.P.R. 1124/1965 artt. 68, 73, 116-117). |
-| 2026-10-20 | claude-opus-5-5 (ai) | Whether the individual elements of the worker (superminimi, aumenti di merito, assegni ad personam) enter the hourly base of overtime and supplements (Art. 15 punto 1 - Elementi della retribuzione; Art. 9). | corrected | Art. 15 punto 1 - Elementi della retribuzione; Art. 9: individual elements included in the hourly base: work_rules.time_supplements.individual_elements. |
-| 2026-10-31 | claude-opus-5-5 (ai) | The basis of the indemnity for the leave not taken at the end of the employment, searched for a divisor of the daily pay in the testo definitivo of 10 May 2006 (Artt. 13, 14, 20) and in the OCR of the renewals of 2010, 2019 and 2025. | confirmed | The daily coefficient 1/25 of Art. 20 is restricted by its chiarimento a verbale to the festività on a Sunday and to the clauses that refer to it expressly; Art. 14 does not. No termination basis is recorded.<br>Names of 26 December 2026 for what the entry listed: 'work_rules.leave_rules.termination absent' is work_rules.leave_rules.termination; 'coverage.notes[LEAVE AT TERMINATION]' is coverage.notes.26.text. |
-| 2026-11-02 | claude-opus-5-5 (ai) | The premiums on ordinary hours of Art. 9 punti 4-6 in the CNEL text 579 (Word file). | corrected | Art. 9 punti 4, 5 b-c, 6: supplement_bands CHIM_NOTTURNO 50%, CHIM_TURNO_NOTTURNO 34%, CHIM_TURNO_NOTTURNO_3X7 46% and CHIM_DOMENICA_3X7 33% (role turno_3x7); punti 9-11 left as the narrowed limitation. |
-| 2026-11-08 | claude-opus-5-5 (ai) | Saturday premium of the signed text, found verbatim in the source (analysis by a separate model session, quote rechecked). | corrected | Added supplement band CHIM_SABATO. |
-| 2026-11-08 | claude-opus-5-5 (ai) | Art. 15 punti 1-2, art. 20 punto 4 and art. 9 of the CCNL of 10 May 2006 (CNEL 579), via a research report; the EAR amounts as already read in the base salaries. | corrected | Moved the EAR of categories A (190) and B (100) out of the base salary into the allowance EAR, outside the hourly quota.<br>Names of 26 December 2026 for what the entry listed: 'levels.fixed_allowances[EAR]' is levels.fixed_allowances.EAR. |
-| 2026-11-08 | claude-opus-5-5 (ai) | Art. 11, 12 and 20 of the CCNL 10 May 2006 (CNEL 579, Word file). | corrected | The holidays on a Sunday at 1/25 (art. 11, 20) were already paid: the limitation was stale for them.<br>Art. 12: Easter pays to every worker a daily quota (1/25) of the retribuzione globale di fatto: added to work_rules.sunday_holidays.holidays; the base stays the art. 15 monthly pay, a residual limitation. |
-| 2026-11-10 | claude-opus-5-5 (ai) | CNEL archive 579 DOC Art. 9(1), Art. 15(1), Art. 20(4) and scanned 2012, 2018, 2022 and 2025 amendments. | corrected | The 5% tier applies after 37h45 through 40 hours; the later amendments do not change point 1.<br>Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.12.text. |
-| 2026-12-07 | claude-opus-5-5 (ai) | The open limitations of the completeness report, read on the CNEL text 579 (Word file, artt. 8, 9, 11, 12, 13, 20) and the signed scans of the renewals of 18/12/2009 (pp. 39-45, 64), 15/10/2015 (pp. 9, 22), 19/7/2018 (pp. 14, 16) and 15/4/2025 (pp. 36-37, 45-47), page images and OCR. | corrected | Night shift: the amount in cifra of art. 9 H, 13.50 EUR per 8 hours from 1/4/2019 and 15.50 from 1/7/2027, is the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour.<br>EDR: never deducted for an absence nor counted in the sickness quota (absence_relevant false), as art. 15 B 2 reads.<br>Absences: art. 20 punto 3 and art. 8 chiarimento 3 verify the by_hourly rule on the scheduled hours of the day (was derived): the engine derives the deduction.<br>ROL: 76 hours for the turnisti 3x5 and 3x6 (role turno_semicontinuo) with 2 more rest days, none for the continuous cycle (turno_3x7, turno_2x7).<br>Overtime: rested hours keep the whole premium (art. 8 E 2, bank share 1); 10% on 37h45-40 for the non-collective hours of a multi-period schedule through the event multiplier; multi-period hours beyond the 8th or on Saturday 10% premium only; the premio presenza is abolished from 31/12/2016 (renewal of 2015 p. 9).<br>Una tantum withholding of July 2025: a net deduction for non-members, stated as a PersonalWithholding (general criterion for rare or historical cases).<br>Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) and the ex 4 November of art. 13 on the fixed retribuzione di fatto, EAR included; the shift supplements of the Easter base stay open.<br>Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo of the employers without them (2015 renewal, p. 22: A 41 to F 21 from 1/1/2018) is the allowance ELEMENTO_PEREQUATIVO, replaced by a second-level premium.<br>Names of 26 December 2026 for what the entry listed: 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text. |
-| 2026-12-07 | claude-opus-5-5 (ai) | The last open limitations of the completeness report and the trasferta, read on the stesura CNEL n. 468 (pp. 1, 16, 22, page images), the CNEL text 579 (Word file, artt. 25, 40), the Intesa of 8/1/2024 (CNEL n. 178786, p. 3, text layer) and the signed scan of the renewal of 15/4/2025 (pp. 36-37, 47-48, page images). | corrected | Elemento perequativo: paid by default with a non-blocking notice when the employer does not state second_level_premium (general criterion 4).<br>Easter: the quota of the retribuzione globale di fatto counts the night and shift supplements of the month (worker-favourable reading).<br>Apprenticeship: stesura CNEL 468 art. 3 A for every apprentice, one category below then the destination, at the minimo of the category without IPO; the minimo of each category and tranche checked against every level's IPO.<br>Injury: top-up in full for 90, 120 or 150 days and at half to day 240, 300 or 360 by seniority, apart from the sickness.<br>Sickness: short-contract scales by planned length, comporto +30% for a certified disability, therapy days out up to 100% of the comporto, stays out up to 40 days per continuous event, restart of an exhausted treatment on a stay over 10 days; the half pay ends with the scale.<br>Other sectors: Fibre on its July 2024 rows (sub-sector fibre); the post-July-2025 sector tables awaited, Abrasivi and Lubrificanti e GPL not modelled.<br>Trasferta (art. 25): 50% of 1/25 of the art. 15 punto 1 pay past 12 hours, 35% and 20% after the first and second month, 20% if frequent, the pay net of 232.41 without an overnight stay, no TFR.<br>Names of 26 December 2026 for what the entry listed: 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text. |
-| 2026-12-10 | claude-opus-5-5 (ai) | Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed. | corrected | The Sunday-holiday note kept a sentence naming the resolved limitation easter_and_sunday_holiday, contradicted by the decision of 2026-12-07 that follows it; removed. |
-| 2026-12-11 | pi (ai) | All four published comparto tables, each row cross-checked against pdftotext -layout and PDF sha256. | corrected | Fibre, Abrasivi and Lubrificanti/GPL TEM tables acquired for four effective dates; sector-specific non-monthly rules remain limited.<br>2006 text, art. 20 specificità settoriali: Ceramica e Abrasivi divide actual pay by 173; art. 52: Lubrificanti/GPL receive a fourteenth month at end of June (1 July to 30 June accrual).<br>Names of 26 December 2026 for what the entry listed: 'levels.subsectors' is levels.base_salary_by_subsector; 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text. |
-| 2026-12-13 | gpt-6-sol (ai) | Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked. | corrected | R1 — MATCH: null termination formula/limitation; actual daily divisor unverified. R2 — MATCH: 50/34/46/33% ordinary premiums (also 4/50% bands). R3 — MISMATCH: Saturday 10% wrongly restricted to `turno_3x7` (EUR 10 lost per EUR 100 hourly base hour). R4 — MATCH: A/B TEM excludes separate EUR 190/100 EAR from art. 20 quota. R5 — MISMATCH: Abrasivi exempt from Easter 1/25, JSON pays it (at least EUR 68.5112 on July-2026 F TEM alone). R6 — MATCH numerical 5%/overtime tiers; UNVERIFIABLE complete 2012–2022 amendment survey. R7 — UNVERIFIABLE completeness: 30% art. 9(11) abolition and Easter numerator not proven; R5 mismatch persists. R8 — MISMATCH at exactly 12h last travel fraction (conditional on strict engine boundary); apprenticeship add-ons and injury interpretation UNVERIFIABLE. R9 — MATCH stale-note removal; Easter night/shift inclusion remains UNVERIFIABLE. R10 — UNVERIFIABLE four-PDF assertion (December HTTP 403); 162/162 direct dated row matches and 54/54 December indirect matches.<br>Corrected: the Saturday 10% of art. 9 point 10 is every worker's, not the 3x7 only; no Easter quota in the abrasivi (art. 12, specificità settoriali); the last fraction of 12 hours or more of a mission over 24 hours is a day of trasferta (art. 25). Kept: no daily divisor of the leave at termination (art. 20 limits 1/25 to the Sunday holiday).<br>Said on 26 December 2026: the list of this entry is the sum of the lists of the entries it named, wider than what the model compared, which is in the scope and the findings. So it no longer counts as their second reading: 2026-10-31-ai-leave-termination, 2026-11-02-ai-ordinary-premiums, 2026-11-08-ai-chimica-farmaceutica-federchimica-saturday, 2026-11-08-ai-federchimica-ear-hourly-quota, 2026-11-08-ai-federchimica-easter, 2026-11-10-ai-excess-hours, 2026-12-07-ai-chimica-farmaceutica-federchimica-completeness, 2026-12-07-ai-chimica-farmaceutica-federchimica-closure, 2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes, 2026-12-11-federchimica-comparti are read again in 2026-12-26-gpt-chimica-read-values. |
-| 2026-12-13 | claude-opus-5-5 (ai) | The quattordicesima of the Lubrificanti e GPL sector (Capitolo XIV, art. 21 of the CNEL 579 text). | corrected | Capitolo XIV art. 21 grants a quattordicesima at the end of June for the period 1 July to 30 June; the sub-sector lubrificanti now pays fourteen months, the limitation lubrificanti_fourteenth_month resolved. |
-| 2026-12-13 | claude-opus-5-5 (ai) | The hourly divisor of the Abrasivi (art. 20 punto 4 of the CNEL 579 text). | corrected | Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi: the hourly pay divides the monthly pay by 173; the Abrasivi now use 173 in place of 175. |
-| 2026-12-16 | claude-opus-5-5 (ai) | The termination notice of art. 41 and of the Lubrificanti e GPL chapter XVII, from a proposal by gpt-6-sol on the coordinated signed text and the renewals of 2022 and 2025. | corrected | The tables match the text layer of the coordinated PDF (sha256 recorded), pp. 97-98 and 270-271; the 15 days of the operai apply to the resignation too, the halving only to the other groups.<br>The proposal gave the operai one band for both causes; split by cause, and the indemnity of the Lubrificanti noted as larger than the monthly pay. |
-| 2026-12-22 | claude-opus-5-6 (ai) | Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against the pension clause of the CCNL (2019 text, pp. 155-158). | corrected | The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 11 - Riposo settimanale - Giorni festivi, PDF p. n/a (Word text). | corrected | Art. 11 letter c) item 8) lists the 'giorno del S. Patrono del luogo ove ha sede lo stabilimento' and pays 'una delle festività di cui alle lettere b) e c)' on a Sunday, also 'nel caso che due delle festività [...] insieme coincidano con una giornata domenicale'; art. 20, divisor 25. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The two days art. 32 of the renewal of 15 April 2025 adds to the compulsory paternity leave, PDF pp. 1 and 38 (page images). | corrected | The file had no rule for the two days.<br>The clause gives no start date of its own: the start of the renewal, 1 July 2025. |
-| 2026-12-23 | claude-opus-5-6 (ai) | Art. 15 B 2 on the EDR, from the quote stored in the file (renewal of 19 July 2018, p. 14). Whether each is owed in a month wholly without pay. | corrected | EDR: The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.<br>Names of 26 December 2026 for what the entry listed: 'levels[*].fixed_allowances EDR' is levels.fixed_allowances.EDR. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The minimo before the renewal of 15 April 2025 of every level and sub-sector: tranche of June 2025 in the tables of the renewal of 13 June 2022, pp. 31, 33, 35 and 37, read on the page images. | corrected | Only D1 of the chemical sector had its minimo before the renewal, and a D1 of the fibre and abrasivi sectors was measured against it: increment of March 2026 41.00 instead of 96.00 (fibre) and 0.00 instead of 88.00 (abrasivi). Every level and sub-sector now has its own.<br>Names of 26 December 2026 for what the entry listed: 'renewals' is parameters.renewals. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The Sunday of a worker who rests on another day: art. 9 (PDF p. 49) and art. 11 (PDF p. 55) of the text of 19 July 2018, page images. | corrected | The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, 70% from the 45th hour of the week.<br>The ordinary hours of that Sunday had no rate out of the 3x7 cycle: 50%, art. 9 point 3. |
-| 2026-12-24 | claude-opus-5-6 (ai) | How long the maternity top-up lasts: Art. 32 - Trattamento per maternità e paternità, p. 38. | corrected | The clause says five months and the file counted 150 days: the top-up ended up to three days early.<br>The file cited art. 41 of the text of 2006: the renewal of 15 April 2025 has the clause at art. 32 (PDF p. 38). |
-| 2026-12-24 | claude-opus-5-6 (ai) | The holidays paid on a Sunday, Easter and the ex 4 November: arts. 11, 12 and 16 of the text of 19 July 2018 (PDF pp. 55-56, 71-72), its Abrasivi chapter (p. 214) and Lubrificanti e GPL chapter (p. 262), and the renewal of 15 October 2015 (PDF p. 12, page image). | corrected | Easter paid 1/25 of the monthly pay, abolished from 1 March 2017: a D1 was paid 94.41 EUR too much in April 2026.<br>August paid 8/173 of the monthly pay for the ex 4 November: a D1 was paid 111.92 EUR too much every year, a D1 of the Abrasivi 100.18. In the text of 2018 the clause is of the Abrasivi alone and ends with 2016.<br>The Abrasivi lacked the patron saint day among the holidays paid on a Sunday: they take the general art. 11. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The premiums of the Fibre (PDF p. 51), the festive night overtime of the general table (p. 52), of the Abrasivi (pp. 211-213) and of the Lubrificanti e GPL (pp. 258-262), the EAR of the quadri of the Lubrificanti e GPL (p. 269) and the elemento perequativo of the Abrasivi (p. 132), text of 19 July 2018. | corrected | The three sectors were paid the premiums of the chemical one. A night shift of 8 hours: Fibre D1 50.12 EUR instead of 41.62; Abrasivi D1 47.17 instead of 35.06; Lubrificanti e GPL D 52.12 instead of 6.82, or 17.04 on the 3x7.<br>The overtime of the Lubrificanti e GPL was refused at every level but F, which took the chemical 10%; two hours beyond the 40th are 30%.<br>The EAR of the quadri Q1 and Q2, 180 and 158 EUR a month, was missing.<br>Left open: the monthly shift premiums of the Lubrificanti e GPL (18.5%, 11.5%, 10.5%, 4.5% of the pay), and the allowances of the levels the sectors share: an Abrasivi of category B is paid the EAR of 100 EUR its table does not have.<br>Overtime that is both festive and at night was refused in every sector: the summary table of p. 52 pays 50% to the 44th weekly hour, 70% to the 48th and 75% beyond.<br>Names of 26 December 2026 for what the entry listed: 'levels[Q1].fixed_allowances' is levels.fixed_allowances; 'levels[Q2].fixed_allowances' is levels.fixed_allowances; 'levels[C3].fixed_allowances' is levels.fixed_allowances. |
-| 2026-12-24 | claude-opus-5-6 (ai) | What enters the TFR base: art. 42 (PDF p. 98) and art. 9 H (p. 50), text of 19 July 2018. | corrected | The shift premiums of 4%, 34% and 46% were out of the TFR base, which lists the indennità di turno.<br>The elemento perequativo was in the TFR base and is not in the closed list.<br>Names of 26 December 2026 for what the entry listed: 'levels[*].fixed_allowances ELEMENTO_PEREQUATIVO' is levels.fixed_allowances.ELEMENTO_PEREQUATIVO. |
-| 2026-12-24 | claude-opus-5-6 (ai) | Time off, travel, probation, part time and notice by sector, read again on the coordinated text of 19 July 2018 (pp. 11-12, 17, 22-25, 44, 56-58, 71-75, 85-89, 97-98, 214, 263, 269-270). | corrected | Art. 12 of the Abrasivi (p. 214): 64 hours of ROL and 32 of ex festivita, not 68 and 40.<br>Lubrificanti e GPL: ferie of 20, 23 and 27 days (p. 58), 72 hours and no further days for 3x5 and 3x6 (p. 263), trasferta at 25, 15 and 10% (p. 74), not the chemical figures.<br>Art. 13 point 3 (p. 57): 27 days for quadri, impiegati and QS in service on 31 August 1990, missing.<br>Art. 13 points 10 and 11 (p. 58): the ferie left at the end of the employment were not paid; a day is 8/175 of the monthly pay.<br>Art. 2 (pp. 11-12), art. 20 (p. 75), art. 3 A 10 (p. 17), art. 3 D 8 and 11 (p. 23): the pay of an exit in probation, the transfer allowance, the notice at the end of an apprenticeship and the part-time premiums, missing.<br>No sub-sector named the main sector, so the notice indemnity of a chemical employer was never computed: chimica is now one.<br>The rules that cited the text of 2006 now cite the text of 2018, whose words are the same.<br>Names of 26 December 2026 for what the entry listed: 'work_rules.leave_rules_by_level' is work_rules.subsector_rules.lubrificanti.leave_rules. |
-| 2026-12-24 | claude-opus-5-6 (ai) | Art. 27 B, the permits paid at 30%, on the text of 2018 (p. 83) and the renewal of 2025 (p. 34), which leaves letter B as it was. | corrected | The partly paid permits for a family need were deducted whole: D1 110.64 a day in September 2026 in place of 77.45. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The month of hire or end, the holidays on a Sunday by shift and the EDR of the apprentices: arts. 16, 11, 12, 8 B and 3 A 7 of the text of 19 July 2018 (PDF pp. 71, 55-56, 41-42, 16-17). | corrected | A month of hire or end paid the hours worked: a D1 employed until 12 February 2026 had 971.08 EUR in place of 1,173.39, one hired on 16 July 1,327.69 in place of 1,203.21.<br>Every worker had the 25th of a contractual holiday on a Sunday: a turnista D1 of 3x5, 3x6, 2x7 or 3x7 was paid 96.81 EUR too much on 1 November 2026.<br>The EDR of July 2027 was paid to the apprentices too: 26.00 EUR a month too much for a D1 in the second half.<br>Names of 26 December 2026 for what the entry listed: 'apprenticeship[0].excluded_elements' is apprenticeship. |
-| 2026-12-24 | claude-opus-5-6 (ai) | Fibre (EDR table, PDF p. 69), Abrasivi (chapter XVI, PDF pp. 214 and 219-220), Lubrificanti e GPL (chapter XVII, pp. 58, 263 and 269) and art. 50 (pp. 132-133): the allowances, the gratifica feriale and the leave of the three sectors. | corrected | The Abrasivi had no gratifica feriale: 22% of the TEM in July, 476.63 EUR for a D1 in 2026.<br>The Abrasivi had the elemento perequativo of the chemical sector: a D1 31.00 EUR a month in place of 28.00.<br>The category B of the Abrasivi had the EAR of 100.00 EUR a month, which the sector gives to the category A alone.<br>The GPL had no elemento perequativo but at level F, 21.00 EUR in place of 22.00; the Lubrificanti had it at level F, which art. 50 does not owe them.<br>From July 2027 the three sectors were paid the minimi of July 2026, with the EDR of the chemical sector in the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL. The renewal of 15 April 2025 leaves their tables to a later publication (PDF p. 47): those runs keep the minimi of July 2026, without the EDR, and are not payable until the tables are published.<br>The Abrasivi on 3x5 and 3x6 had 8 hours of permits too many; their day of ferie left at the end was the pay over 21.875 in place of 21.625.<br>The level F of the Lubrificanti e GPL had the leave of the chemical sector: 25 days past ten years in place of 23, and 27 past eighteen.<br>Names of 26 December 2026 for what the entry listed: 'levels[*].base_salary_by_subsector' is levels.base_salary_by_subsector; 'levels[*].base_salary (abrasivi, lubrificanti)' is levels.base_salary. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The minimi of the apprentices of the Fibre and the Abrasivi, on the sector tables of July 2024 to July 2026 the levels already cite. | corrected | CORRECTED: the apprentices of the two sectors were paid the chemical minimo, for category D from 1 July 2026 2,053.03 in place of 1,998.03 (Fibre) and 1,828.44 (Abrasivi).<br>Names of 26 December 2026 for what the entry listed: 'apprenticeship[1].minimum_by_group' is apprenticeship; 'apprenticeship[2].minimum_by_group' is apprenticeship. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The average shift premium of art. 10 (PDF p. 54), of the chapter of the Abrasivi (p. 213) and its place in the TFR (art. 42, p. 98). | corrected | CORRECTED: a shift worker was paid the holidays, the ferie, the sickness, the injury and the tredicesima without the average premium: D1 on the 3x7 from July 2026, 435.65 in the tredicesima and 398.31 on twenty days of ferie. |
-| 2026-12-25 | claude-opus-5-6 (ai) | The monthly shift indemnities of the Lubrificanti e GPL (PDF pp. 259-261), their place in the extra months (pp. 260, 269), in the notice (p. 271) and in the TFR (p. 98), and the fraction of a month that is a twelfth (p. 269). | corrected | CORRECTED: a shift worker of the sector was paid no monthly indemnity unless the caller stated it: a D from July 2026 459.73 EUR a month on the 3x7, 285.78 on the 3x5 and 3x6, 260.93 on the 2x7, 111.83 on the 2x5 and 2x6, fourteen times a year.<br>CORRECTED: a month of hire or end with exactly 15 days of service was no twelfth of the 13th and 14th: D 207.08 EUR each. |
-| 2026-12-25 | claude-opus-5-6 (ai) | The average shift premium in the notice indemnity, in the ferie left at the end and in the maternity (arts. 10, 13 c. 10, 32 and 41 of the text of 19 July 2018, PDF pp. 54, 58, 90 and 97; p. 213 for the Abrasivi) and the Sunday of the qualifiche speciali of the Abrasivi (p. 212). | corrected | CORRECTED: the average was in none of the three. D1 on the 3x7 from July 2026: a month of notice 3,093.90 in place of 2,621.95, a day of ferie left 130.56 in place of 110.64, a month of maternity 2,855.91 in place of 2,420.26.<br>CORRECTED: the Sunday with compensatory rest was refused to the qualifiche speciali of the Abrasivi stated as impiegati: 12%, 12.02 EUR for eight hours of a D1.<br>The judgment of the Court of Justice was read on a copy published by a third party: EUR-Lex did not answer an automated request.<br>Names of 26 December 2026 for what the entry listed: 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DOMENICA_QUALIFICHE_SPECIALI' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_QUALIFICHE_SPECIALI. |
-| 2026-12-25 | gpt-6-sol (ai) | Closed-text recheck, by a separate model that saw only the pages (text layer) and 42 questions without our answers: the part months and the discontinuous workers, the pay and the premiums by sector, the average shift premium, the monthly indemnity of the Lubrificanti e GPL and the TFR base (PDF pp. 11-12, 16-17, 22-25, 49-59, 68-72, 78-79, 88-90, 97-98, 132-133, 211-214, 219-220, 257-263 and 268-271). | flagged | MATCH: every amount it worked out is that of the file: the part months 1,203.21, 2,309.62 and 110.64; the premiums of the Fibre, the Abrasivi and the Lubrificanti e GPL; the averages of 18, 14 and 4% and of 15 and 1.5%; the indemnities of 459.73, 285.78, 260.93 and 111.83; the notice of an operaio D of six years, 10,306.54; the items of the TFR.<br>OPEN for it, and declared as our reading: the average in the notice indemnity, in the ferie left at the end and in the maternity. It finds the inclusion better grounded; the file now has it.<br>OPEN for it, with the reading of the file preferred: no average in the rests of art. 12; no pay for the 4 November of the Abrasivi.<br>OPEN for it, against the file: the elemento perequativo of the GPL, 27.00 or 42.00 EUR, and the EAR of the quadri Q1 and Q2 of the Lubrificanti, 180.00 and 158.00 EUR, in the 13th and 14th. It prefers to leave them out; the file pays them, the reading more favourable to the worker.<br>DIFFERENT: a worker of 55 years who also has 28 years of contributions keeps for it the sum less 25%; the file reads the 28 years as a second way in, the whole sum staying to whoever has the 55 years.<br>CORRECTED on its reading: the Sunday of the qualifiche speciali of the Abrasivi (p. 212, point 7), and the note on the 'dodicesimi interi' of the Lubrificanti e GPL.<br>Not compared: the minimi by sector, the travel and transfer allowances, the hire cohorts and the sickness periods.<br>Said on 26 December 2026: the list of this entry is the sum of the lists of the entries it named, wider than what the model compared, which is in the scope and the findings. So it no longer counts as their second reading: 2026-12-24-ai-chimica-farmaceutica-federchimica-sector-premiums, 2026-12-24-ai-chimica-farmaceutica-federchimica-tfr-items, 2026-12-24-ai-chimica-farmaceutica-federchimica-part-month, 2026-12-24-ai-chimica-shift-average, 2026-12-25-ai-chimica-lubrificanti-shift-indemnity are read again in 2026-12-26-gpt-chimica-read-values. |
-| 2026-12-26 | claude-opus-5-6 (ai) | The hours paid by the role of the worker, read on the text of 19 July 2018: art. 9 E and F and the scheme of p. 53, art. 21 point 9 and art. 22 (PDF pp. 43, 49-53, 77-79), chapter XVI art. 9 (pp. 211-213), chapter XVII artt. 9-11 (pp. 258-263). | corrected | CORRECTED: the overtime of the continuous cycle counts the hours added to the week: eight hours of a D1 130.00 in place of 121.70 with nothing stated, 123.78 after 37h45.<br>CORRECTED: a discontinuo with a week of 48 hours has the month of his hours, D1 3,077.42 in place of 2,420.26, and plain hours to the 48th.<br>CORRECTED: eight hours of a night watchman 11.06 in place of 55.32 (D1); a service of an A1 at night 133.54, or 66.77 under half a day, in place of 76.31 (eight hours) and 33.38 (three and a half); on a rest day it was refused.<br>CORRECTED: the hours added to a multi-period programme take 10% by the role orario_pluriperiodale, no longer by a multiplier of the caller.<br>Names of 26 December 2026 for what the entry listed: 'work_rules.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO' is work_rules.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO; 'work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE' is work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE; 'work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA' is work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_NOTTE' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_NOTTE; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_SOSTA' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_FESTIVO_LAVORATO no_premium_days' is work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_FESTIVO_LAVORATO. |
-| 2026-12-26 | claude-opus-5-6 (ai) | The apprentices of the Lubrificanti e GPL, the exit in the probation, the EAR, the money handling, the change of owner and the further ferie of the 3x7, read on the text of 19 July 2018 (PDF pp. 11-12, 16-17, 70, 76, 97, 261, 269, 364-366) and on the CCNL of 3 June 1994 (art. 22) and its renewal of 23 July 1998, both of the CNEL archive. | corrected | CORRECTED: an apprentice of the Lubrificanti e GPL is paid; the run refused him.<br>CORRECTED: a qualifica speciale dismissed in the probation past the first month is paid to the half or to the end of the month, as the quadri and the impiegati.<br>CORRECTED: the EAR the firm absorbs in the superminimo, the 6% of the money handling of the operatori di vendita, the third of the notice at a change of owner and the further ferie of the 3x7 of 2002 were not computed.<br>FOUND: the CCNL of the petrolio privato, lubrificanti e GPL of 1994 and its renewal of 1998 are in the CNEL archive under the code B251.<br>Names of 26 December 2026 for what the entry listed: 'apprenticeship professionalizzante_lubrificanti' is apprenticeship.professionalizzante_lubrificanti; 'apprenticeship professionalizzante_lubrificanti_h' is apprenticeship.professionalizzante_lubrificanti_h; 'levels B2-A1, Q1, Q2 fixed_allowances EAR' is levels.fixed_allowances.EAR; 'work_rules.subsector_rules.fibre.allowances_by_level EAR' is work_rules.subsector_rules.fibre.allowances_by_level.EAR; 'work_rules.subsector_rules.abrasivi.allowances_by_level.A1 EAR' is work_rules.subsector_rules.abrasivi.allowances_by_level.EAR; 'work_rules.subsector_rules.lubrificanti.allowances_by_level EAR' is work_rules.subsector_rules.lubrificanti.allowances_by_level.EAR; 'levels fixed_allowances INDENNITA_MANEGGIO_DENARO_VENDITA' is levels.fixed_allowances.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.fibre.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA' is work_rules.subsector_rules.fibre.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.abrasivi.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA' is work_rules.subsector_rules.abrasivi.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.lubrificanti.leave_rules.entitlement_tiers of the roles turno_3x7_oltre_15_anni and turno_3x7_oltre_22_anni' is work_rules.subsector_rules.lubrificanti.leave_rules. |
-| 2026-12-26 | claude-opus-5-6 (ai) | The incentives and the diaria of the operatori di vendita, read on the text of 19 July 2018 (PDF pp. 72, 74, 364). | corrected | CORRECTED: the ferie and the 13th of an operatore di vendita left out the average of the incentives; his diaria was priced as the trasferta of the others, and a day not travelled was refused. |
-| 2026-12-26 | claude-opus-5-6 (ai) | The part time, read on the text of 19 July 2018 (PDF pp. 22-26, 59, 72, 98). | corrected | CORRECTED: a part-time worker accrued the hours of reduction the text pays as a monthly allowance.<br>CORRECTED: the supplementary hours past the yearly limits were paid 10% and not 50%.<br>CORRECTED: the contracts of the Saturday and the Sunday had none of their premiums, and the comporto of a vertical part time went past 80% of the year. |
-| 2026-12-26 | claude-opus-5-6 (ai) | The points of a second reading, settled on the text of 19 July 2018 (PDF pp. 14, 16-17, 23-25, 49-53, 55, 70, 73-75, 78-79, 156-157, 211-214, 258-261, 364, 367) and on the Intesa of 8 January 2024 (pp. 2-4). | corrected | CORRECTED: the festive overtime of the workers on shifts left out the premium of the shift the table of p. 53 adds: 50% by day and at night, then 70 and 75% at night, in place of 54%, 84% and 96%.<br>CORRECTED: the night hours from 37h45 to 40 of a worker on shifts were paid 50% in place of 34%.<br>CORRECTED: the night of a Sunday or a holiday out of shifts had no band of its own, and as two events was paid 100% in place of the 50% of p. 52.<br>CORRECTED: the money handling of 2024 was measured on the minimi of July 2023 and not on those of 1 January 2024.<br>CORRECTED: an apprentice to the level H whose two thirds fall within a month was paid that month at the I.<br>CORRECTED: the notes on the apprentices, the categories out of the overtime, the holiday worked and the premio presenza followed older texts.<br>CORRECTED: in the Abrasivi the night of a Sunday or a holiday had no band of its own, and as two events was paid 57% or 95% in place of the 45% or 50% of pp. 211-212.<br>CORRECTED: the amount in cifra of the night shift (art. 9 H) was not paid on the night overtime of the workers on shifts; the text leaves it open.<br>OPEN: the insurance payment of FONCHIM for a member who pays in the TFR alone; the contract and the fund do not agree. |
-| 2026-12-26 | claude-opus-5-6 (ai) | Art. 62, the health fund FASCHIM, missing so far: the extract of the text 2025-2028 and the agreement of 15 July 2019 on the contributions, both published by the fund, and pp. 158-160 and 269 of the text of 19 July 2018. The overtime of the continuous cycle in the Abrasivi and the Lubrificanti e GPL: art. 8 B 3 (pp. 42-43), pp. 211-212 and 258. Who has overtime in them: pp. 77-78 and 238. The union dues: art. 56 (p. 140). | corrected | CORRECTED: FASCHIM was left out of the survey as a promotional leaflet of 2018, though art. 62 point 4 fixes the shares. It is now a fund the employer names for the worker who joined: 22.50 EUR a month of the firm and 4.00 of the worker.<br>The same agreement of 15 July 2019 raises the insurance of Fonchim by 0.05% from January 2020: with the 0.20% of the text of 2018 it is the 0.25% already in parameters.employer_funds.<br>CORRECTED: the weekday hours added to the programme of the continuous cycle, in the Abrasivi and the Lubrificanti e GPL, took 5% up to the 40th hour of the week; they are overtime from the first, 26 and 30%.<br>CORRECTED: note 12 cited letter E of art. 8 for letter F, and note 10 quoted words the opuscolo of Fonchim does not print; its p. 9 says the same more plainly.<br>CORRECTED: the level A of the Lubrificanti e GPL, 'lavoratori con funzioni direttive' (p. 238), had the overtime bands, which art. 21 (p. 78) denies it.<br>ADDED after a second reader went through the four texts article by article for forgotten clauses: the union dues of art. 56. The other clauses it named are computed already, or are paid permits of a monthly-paid worker, and have now a census row each; the 36 months of the new ISF at C1 or C2 are a rule on the level, which the caller states.<br>Names of 26 December 2026 for what the entry listed: 'coverage.notes[10]' is coverage.notes.10.text; 'coverage.notes[12]' is coverage.notes.12.text; 'coverage.notes[34]' is coverage.notes.34.text; 'coverage.notes[18]' is coverage.notes.18.text. |
-| 2026-12-26 | gpt-6-sol (ai) | What a second model compared with the sources on 26 December 2026, with our values and words in view as statements to be tried: the levels, the hours and premiums, the rest of the general rules, the chapters of the Fibre, the Abrasivi and the Lubrificanti e GPL, the 41 notes, the pay tables on their page images, and twelve notes again after their words changed. Entry written on 26 December 2026 at 16:18. The list is of the headings it was given. | corrected | CORRECTED on its reading: the festive and night overtime of the workers on shifts, the cash allowance of 2024 (6% of the pay in force on 1 January), the apprentices of the Lubrificanti and of level H, the night of a holiday or a Sunday in the Abrasivi, several notes. The corrected values and notes were read again, by another model, in 2026-12-26-claude-sonnet-chimica-corrected-values.<br>DISAGREEMENT, the discontinui: it reads 48 hours as the normal week, with no 37h45 to compare; the file pays the hours of the longer week over the 37h45 of the others, a reading declared in note 34.<br>DISAGREEMENT, the quadri and direttivi: it finds no words that make half a day four hours; declared in note 34.<br>DISAGREEMENT, the insurance of Fonchim for who pays in the TFR alone: the text says every member; the file follows the fund. Declared in note 10.<br>DISAGREEMENT, the ferie: exactly ten or eighteen years are for it not yet 'oltre'; the file counts from the day the years are complete, one day of difference.<br>DISAGREEMENT, the holiday work and the quota of a holiday on a Sunday: it would not leave out the elements the file leaves out of their base.<br>Its other objections are to how the file writes a value, not to the value: the fourteenth of the Lubrificanti, the notice of category C in the Abrasivi, the 0% bands, the ferie of who was hired by 31 August 1990 after eighteen years are where the text puts them.<br>The provider ended the packet of the hours after all its rows were written, and refused the one of the corrected values, which it did not read.<br>Not given to it: work_rules.parental_hourly, the health fund and the overtime of the continuous cycle in the Abrasivi and the Lubrificanti e GPL. |
-| 2026-12-26 | claude-sonnet-5-6 (ai) | What another model compared with the sources on 26 December 2026, with our values in view as statements to be tried and without the reports of the first reader: the values and notes corrected that day, the health fund, the overtime of the continuous cycle in two sectors. Entry written on 26 December 2026 at 16:18. The list is of the headings it was given. | corrected | CORRECTED on its reading: the hours added to the programme of the continuous cycle in the Abrasivi and the Lubrificanti e GPL are overtime from the first (art. 8 B 3); the letter of art. 8 cited in note 12; a quotation in note 10. It read the three again.<br>CHOICE, declared in the notes: the 46% of the night for the 2x7, though art. 9 names the 3x7 alone; the amount in cifra also on the night overtime of the workers on shifts; the added hours of a week in one count; the overtime of the shifts whole out of the TFR; the 10% of the night watchman in place of the 50%; the 232.41 taken off in the Lubrificanti too; the month of an apprentice that holds the passage, paid at the second period.<br>INCOMPLETE, conditions of the sectors the notes do not repeat: they are in the rules of the sector.<br>CORRECTED on its reading: the level A of the Lubrificanti e GPL had the overtime bands (p. 78). It read the levels again.<br>It went through the four texts in force article by article for a clause with no row: 18 named, the union dues added, the others computed already or paid permits; the profiles of the classification were skimmed.<br>CHOICE, declared: the 20 hours of FASCHIM as half of the legal week of 40; 26 and 30% on the hours added to the cycle below the 40th, for which the chapters print no rate of their own; the role of the 3x7 alone for them.<br>CHOICE, declared: the union dues on the twelve months alone and in proportion for a part time; the premiums of p. 258 for the level A and the quadri of the Lubrificanti; the EAR out of the hour of the Abrasivi.<br>The 10% INPS solidarity contribution on FASCHIM and the deduction of the share of the worker are of the law, not on the pages it was given.<br>DISAGREEMENT, the category B of the Abrasivi: for it the 'funzioni direttive' of p. 202 take the overtime from the B; the file keeps the rates, as the same category holds specialists who have it. Declared in note 18.<br>DISAGREEMENT, the night of the quadri and direttivi: for it the 1/25 is for the additional services alone, an ordinary night has the 50%; the file pays the 1/25 for both, the higher for a night of eight hours. Declared in note 18.<br>CORRECTED on its reading, and not read again: in note 18 the Sunday premium of the Abrasivi and the sentences on the two points above; the paragraph of the INPS circular 152/2015 on the leave by the hour (par. 1, not 2.1), whose rule in force in 2026 rests on art. 32 c. 1-ter D.Lgs. 151/2001 and not on the pages it was given. |
+| Date | Reviewer | Outcome |
+|---|---|---|
+| 2026-10-13 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-17 | claude-opus-5-5 (ai) | confirmed |
+| 2026-10-19 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-19 | claude-opus-5-5 (ai) | confirmed |
+| 2026-10-20 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-20 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-20 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-31 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-02 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-11 | pi (ai) | corrected |
+| 2026-12-13 | gpt-6-sol (ai) | corrected |
+| 2026-12-13 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-13 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-25 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-25 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-25 | gpt-6-sol (ai) | flagged |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-26 | gpt-6-sol (ai) | corrected |
+| 2026-12-26 | claude-sonnet-5-6 (ai) | corrected |
+
+??? note "Review 2026-10-13: claude-opus-5-5"
+    **Scope:** Every payable rule read again in the signed texts: the ipotesi di rinnovo of 15 April 2025, the Intesa of 8 January 2024, the testo definitivo of 10 May 2006 and the renewals of 18 December 2009 and 19 July 2018, for the production tier.
+
+    - 134 records verified, 4 derived. The tables cited an aggregator re-typing; they now cite the signed scan (read by OCR and on the page images) and the Intesa of 8 January 2024.
+    - The first table is the TEM of 1 July 2024 (Intesa 8/1/2024), not of 1 June 2025: valid_from 2024-07-01 for the 15 levels.
+    - The EDR from 1 July 2027 was inside base_salary; it is now the allowance EDR, outside the TFR base (art. 15 B 2): base_salary 2027-07 and 2028-06 lowered by 18 to 39 EUR.
+    - Overtime: night 50/60/75% (not 35%), weekday 35% beyond the 48th hour, holiday 70% from the 45th hour, the 25% band from the 45th hour (threshold 4, not 8); categories A and B excluded.
+    - Absences are deducted at 1/175 an hour (art. 20), not by 26: by_hourly with an 8-hour day (derived).
+    - Sickness: 100% of the net pay for 3/4/5 months and 50% after, comporto 8/10/12 months over 36, not a flat 100% for 365 days (derived: the 2022 and 2025 texts differ on the hospital restart day).
+    - Apprenticeship: one category below then the destination, at the minimo without IPO: not expressible, track removed and declared.
+    - Fonchim: employer 2.3% from 1 January 2027 (2025 renewal p. 47), 2.55% with the fund's insurance share (derived).
+    - Hourly divisor and additional months from the 2006 text (valid_from 2006-05-10); payment day of the tredicesima added.
+    - No renewal or inflation verification after 15 April 2025 through October 2026 (CNEL B011 listing).
+
+??? note "Review 2026-10-17: claude-opus-5-5"
+    **Scope:** Periodic review due 2026-12-01: the trattamento economico minimo of every category and tranche of the renewal of 15 April 2025, and a year and a termination of a D1 impiegato against a hand oracle.
+
+    - Allegato TEM (p. 48, scan read by OCR): the previgente minimo and IPO of the 15 categories plus the increments of July 2025, December 2025, July 2026, July 2027 and June 2028 rebuild the 75 amounts of the file; the A1 to A3 and B1 to B2 amounts add the EAR of 190 and 100 euro (art. 15 B 3), as their transformations state. Match.
+    - Hand oracle (tests/knowledge/ccnl_engine/period/sector, scenarios chimica-year and chimica-june): a D1 impiegato hired on 1 January 2026 by an employer with 50 employees, across the tranche of July 2026; every payment and the year (gross, contributions, tax, net, TFR, employer cost) match the engine to the cent. No owed amount blocks these runs.
+    - The 5 derived rules stay derived: each reads its value from a cited text through a stated transformation, and this review found no primary text that states them directly.
+
+??? note "Review 2026-10-19: claude-opus-5-5"
+    **Scope:** Hourly base of the time supplements and the supplements of ordinary night, holiday, Sunday, rest-day and shift work, read in the cited articles of the national text (text layer, or OCR of the scanned pages). AI review only: the same model extracted and checked the values.
+
+    - hourly_base_method minimo_e_anzianita (was minimo_tabellare), now verified: the engine reads it to derive the hourly rate of an event without one.
+    - Supplement bands added: CHIM_FESTIVO, CHIM_TURNO_DIURNO.
+    - Bands left out where the rate depends on facts the request does not carry or the text is unconfirmed; listed in the coverage note HOURLY RATE AND SUPPLEMENTS.
+
+??? note "Review 2026-10-19: claude-opus-5-5"
+    **Scope:** Leave accrual: the ferie twelfths and month rule, the hours of each permit bucket (ROL, ex festività or the pooled PAR), the new-hire ramps and the basis of the indemnity for the residual leave at termination, read on the text cited by each rule. An AI review: the extractor is also the verifier.
+
+    - The values stated are those of the quoted clauses; what the texts leave open (month fractions, termination divisors, schedules and shift patterns) is not modelled and is recorded in the coverage notes.
+
+??? note "Review 2026-10-20: claude-opus-5-5"
+    **Scope:** The renewal within the window of L. 199/2025 art. 1 c. 7 and the minimo before its first tranche.
+
+    - Ipotesi of 15 April 2025, first tranche from 1 July 2025: parameters.renewals.
+    - p. 46: the July 2025 tranche also pays the last 20 EUR (D1) of the renewal of 13 June 2022, signed outside the window: the minimo before the renewal at D1 is 2239.26 + 20 = 2259.26. The 2022 tranche of the other categories is not printed in the 2025 text (its tables are announced, not attached): their increment stays unmeasured.
+
+??? note "Review 2026-10-20: claude-opus-5-5"
+    **Scope:** The treatment of the compulsory maternity leave and of a work injury.
+
+    - work_rules.insured_absence added from the articles cited in its provenance; statutory measures in absence/insured/rates.json (D.Lgs. 151/2001 artt. 22-23, D.P.R. 1124/1965 artt. 68, 73, 116-117).
+
+??? note "Review 2026-10-20: claude-opus-5-5"
+    **Scope:** Whether the individual elements of the worker (superminimi, aumenti di merito, assegni ad personam) enter the hourly base of overtime and supplements (Art. 15 punto 1 - Elementi della retribuzione; Art. 9).
+
+    - Art. 15 punto 1 - Elementi della retribuzione; Art. 9: individual elements included in the hourly base: work_rules.time_supplements.individual_elements.
+
+??? note "Review 2026-10-31: claude-opus-5-5"
+    **Scope:** The basis of the indemnity for the leave not taken at the end of the employment, searched for a divisor of the daily pay in the testo definitivo of 10 May 2006 (Artt. 13, 14, 20) and in the OCR of the renewals of 2010, 2019 and 2025.
+
+    - The daily coefficient 1/25 of Art. 20 is restricted by its chiarimento a verbale to the festività on a Sunday and to the clauses that refer to it expressly; Art. 14 does not. No termination basis is recorded.
+    - Names of 26 December 2026 for what the entry listed: 'work_rules.leave_rules.termination absent' is work_rules.leave_rules.termination; 'coverage.notes[LEAVE AT TERMINATION]' is coverage.notes.26.text.
+
+??? note "Review 2026-11-02: claude-opus-5-5"
+    **Scope:** The premiums on ordinary hours of Art. 9 punti 4-6 in the CNEL text 579 (Word file).
+
+    - Art. 9 punti 4, 5 b-c, 6: supplement_bands CHIM_NOTTURNO 50%, CHIM_TURNO_NOTTURNO 34%, CHIM_TURNO_NOTTURNO_3X7 46% and CHIM_DOMENICA_3X7 33% (role turno_3x7); punti 9-11 left as the narrowed limitation.
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** Saturday premium of the signed text, found verbatim in the source (analysis by a separate model session, quote rechecked).
+
+    - Added supplement band CHIM_SABATO.
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** Art. 15 punti 1-2, art. 20 punto 4 and art. 9 of the CCNL of 10 May 2006 (CNEL 579), via a research report; the EAR amounts as already read in the base salaries.
+
+    - Moved the EAR of categories A (190) and B (100) out of the base salary into the allowance EAR, outside the hourly quota.
+    - Names of 26 December 2026 for what the entry listed: 'levels.fixed_allowances[EAR]' is levels.fixed_allowances.EAR.
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** Art. 11, 12 and 20 of the CCNL 10 May 2006 (CNEL 579, Word file).
+
+    - The holidays on a Sunday at 1/25 (art. 11, 20) were already paid: the limitation was stale for them.
+    - Art. 12: Easter pays to every worker a daily quota (1/25) of the retribuzione globale di fatto: added to work_rules.sunday_holidays.holidays; the base stays the art. 15 monthly pay, a residual limitation.
+
+??? note "Review 2026-11-10: claude-opus-5-5"
+    **Scope:** CNEL archive 579 DOC Art. 9(1), Art. 15(1), Art. 20(4) and scanned 2012, 2018, 2022 and 2025 amendments.
+
+    - The 5% tier applies after 37h45 through 40 hours; the later amendments do not change point 1.
+    - Names of 26 December 2026 for what the entry listed: 'coverage.notes' is coverage.notes.12.text.
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** The open limitations of the completeness report, read on the CNEL text 579 (Word file, artt. 8, 9, 11, 12, 13, 20) and the signed scans of the renewals of 18/12/2009 (pp. 39-45, 64), 15/10/2015 (pp. 9, 22), 19/7/2018 (pp. 14, 16) and 15/4/2025 (pp. 36-37, 45-47), page images and OCR.
+
+    - Night shift: the amount in cifra of art. 9 H, 13.50 EUR per 8 hours from 1/4/2019 and 15.50 from 1/7/2027, is the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour.
+    - EDR: never deducted for an absence nor counted in the sickness quota (absence_relevant false), as art. 15 B 2 reads.
+    - Absences: art. 20 punto 3 and art. 8 chiarimento 3 verify the by_hourly rule on the scheduled hours of the day (was derived): the engine derives the deduction.
+    - ROL: 76 hours for the turnisti 3x5 and 3x6 (role turno_semicontinuo) with 2 more rest days, none for the continuous cycle (turno_3x7, turno_2x7).
+    - Overtime: rested hours keep the whole premium (art. 8 E 2, bank share 1); 10% on 37h45-40 for the non-collective hours of a multi-period schedule through the event multiplier; multi-period hours beyond the 8th or on Saturday 10% premium only; the premio presenza is abolished from 31/12/2016 (renewal of 2015 p. 9).
+    - Una tantum withholding of July 2025: a net deduction for non-members, stated as a PersonalWithholding (general criterion for rare or historical cases).
+    - Sunday holidays: the holidays of art. 11 on the art. 15 punto 1 pay without EAR and EDR; Easter (art. 12) and the ex 4 November of art. 13 on the fixed retribuzione di fatto, EAR included; the shift supplements of the Easter base stay open.
+    - Premi: the premio di partecipazione and the premio variabile PMI are company-agreement facts; the elemento perequativo of the employers without them (2015 renewal, p. 22: A 41 to F 21 from 1/1/2018) is the allowance ELEMENTO_PEREQUATIVO, replaced by a second-level premium.
+    - Names of 26 December 2026 for what the entry listed: 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text.
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** The last open limitations of the completeness report and the trasferta, read on the stesura CNEL n. 468 (pp. 1, 16, 22, page images), the CNEL text 579 (Word file, artt. 25, 40), the Intesa of 8/1/2024 (CNEL n. 178786, p. 3, text layer) and the signed scan of the renewal of 15/4/2025 (pp. 36-37, 47-48, page images).
+
+    - Elemento perequativo: paid by default with a non-blocking notice when the employer does not state second_level_premium (general criterion 4).
+    - Easter: the quota of the retribuzione globale di fatto counts the night and shift supplements of the month (worker-favourable reading).
+    - Apprenticeship: stesura CNEL 468 art. 3 A for every apprentice, one category below then the destination, at the minimo of the category without IPO; the minimo of each category and tranche checked against every level's IPO.
+    - Injury: top-up in full for 90, 120 or 150 days and at half to day 240, 300 or 360 by seniority, apart from the sickness.
+    - Sickness: short-contract scales by planned length, comporto +30% for a certified disability, therapy days out up to 100% of the comporto, stays out up to 40 days per continuous event, restart of an exhausted treatment on a stay over 10 days; the half pay ends with the scale.
+    - Other sectors: Fibre on its July 2024 rows (sub-sector fibre); the post-July-2025 sector tables awaited, Abrasivi and Lubrificanti e GPL not modelled.
+    - Trasferta (art. 25): 50% of 1/25 of the art. 15 punto 1 pay past 12 hours, 35% and 20% after the first and second month, 20% if frequent, the pay net of 232.41 without an overnight stay, no TFR.
+    - Names of 26 December 2026 for what the entry listed: 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text.
+
+??? note "Review 2026-12-10: claude-opus-5-5"
+    **Scope:** Coverage notes and provenance texts that named a resolved or removed limitation, or called unmodelled what the file now models: wording only, no value changed.
+
+    - The Sunday-holiday note kept a sentence naming the resolved limitation easter_and_sunday_holiday, contradicted by the decision of 2026-12-07 that follows it; removed.
+
+??? note "Review 2026-12-11: pi"
+    **Scope:** All four published comparto tables, each row cross-checked against pdftotext -layout and PDF sha256.
+
+    - Fibre, Abrasivi and Lubrificanti/GPL TEM tables acquired for four effective dates; sector-specific non-monthly rules remain limited.
+    - 2006 text, art. 20 specificità settoriali: Ceramica e Abrasivi divide actual pay by 173; art. 52: Lubrificanti/GPL receive a fourteenth month at end of June (1 July to 30 June accrual).
+    - Names of 26 December 2026 for what the entry listed: 'levels.subsectors' is levels.base_salary_by_subsector; 'coverage.notes' is every note, coverage.notes.0.text to coverage.notes.40.text.
+
+??? note "Review 2026-12-13: gpt-6-sol"
+    **Scope:** Independent recheck, by a separate model, of the values the same-process reviews from 24 October 2026 checked.
+
+    - R1 — MATCH: null termination formula/limitation; actual daily divisor unverified. R2 — MATCH: 50/34/46/33% ordinary premiums (also 4/50% bands). R3 — MISMATCH: Saturday 10% wrongly restricted to `turno_3x7` (EUR 10 lost per EUR 100 hourly base hour). R4 — MATCH: A/B TEM excludes separate EUR 190/100 EAR from art. 20 quota. R5 — MISMATCH: Abrasivi exempt from Easter 1/25, JSON pays it (at least EUR 68.5112 on July-2026 F TEM alone). R6 — MATCH numerical 5%/overtime tiers; UNVERIFIABLE complete 2012–2022 amendment survey. R7 — UNVERIFIABLE completeness: 30% art. 9(11) abolition and Easter numerator not proven; R5 mismatch persists. R8 — MISMATCH at exactly 12h last travel fraction (conditional on strict engine boundary); apprenticeship add-ons and injury interpretation UNVERIFIABLE. R9 — MATCH stale-note removal; Easter night/shift inclusion remains UNVERIFIABLE. R10 — UNVERIFIABLE four-PDF assertion (December HTTP 403); 162/162 direct dated row matches and 54/54 December indirect matches.
+    - Corrected: the Saturday 10% of art. 9 point 10 is every worker's, not the 3x7 only; no Easter quota in the abrasivi (art. 12, specificità settoriali); the last fraction of 12 hours or more of a mission over 24 hours is a day of trasferta (art. 25). Kept: no daily divisor of the leave at termination (art. 20 limits 1/25 to the Sunday holiday).
+    - Said on 26 December 2026: the list of this entry is the sum of the lists of the entries it named, wider than what the model compared, which is in the scope and the findings. So it no longer counts as their second reading: 2026-10-31-ai-leave-termination, 2026-11-02-ai-ordinary-premiums, 2026-11-08-ai-chimica-farmaceutica-federchimica-saturday, 2026-11-08-ai-federchimica-ear-hourly-quota, 2026-11-08-ai-federchimica-easter, 2026-11-10-ai-excess-hours, 2026-12-07-ai-chimica-farmaceutica-federchimica-completeness, 2026-12-07-ai-chimica-farmaceutica-federchimica-closure, 2026-12-10-ai-chimica-farmaceutica-federchimica-stale-notes, 2026-12-11-federchimica-comparti are read again in 2026-12-26-gpt-chimica-read-values.
+
+??? note "Review 2026-12-13: claude-opus-5-5"
+    **Scope:** The quattordicesima of the Lubrificanti e GPL sector (Capitolo XIV, art. 21 of the CNEL 579 text).
+
+    - Capitolo XIV art. 21 grants a quattordicesima at the end of June for the period 1 July to 30 June; the sub-sector lubrificanti now pays fourteen months, the limitation lubrificanti_fourteenth_month resolved.
+
+??? note "Review 2026-12-13: claude-opus-5-5"
+    **Scope:** The hourly divisor of the Abrasivi (art. 20 punto 4 of the CNEL 579 text).
+
+    - Art. 20 punto 4, specificità settoriali Ceramica e Abrasivi: the hourly pay divides the monthly pay by 173; the Abrasivi now use 173 in place of 175.
+
+??? note "Review 2026-12-16: claude-opus-5-5"
+    **Scope:** The termination notice of art. 41 and of the Lubrificanti e GPL chapter XVII, from a proposal by gpt-6-sol on the coordinated signed text and the renewals of 2022 and 2025.
+
+    - The tables match the text layer of the coordinated PDF (sha256 recorded), pp. 97-98 and 270-271; the 15 days of the operai apply to the resignation too, the halving only to the other groups.
+    - The proposal gave the operai one band for both causes; split by cause, and the indemnity of the Lubrificanti noted as larger than the monthly pay.
+
+??? note "Review 2026-12-22: claude-opus-5-6"
+    **Scope:** Fonchim enrolment fee: the fund's manual for the employers 2026 (pp. 6-8), the scheda 'I costi' in force from 1 December 2026 (p. 1) and the circular 3/2026 (p. 1), against the pension clause of the CCNL (2019 text, pp. 155-158).
+
+    - The enrolment fee of Fonchim, 12 EUR of the employer and 4 of the worker, was not modelled; the fund charges it with the first contribution, the month after the joining.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** The holidays paid on a Sunday: Art. 11 - Riposo settimanale - Giorni festivi, PDF p. n/a (Word text).
+
+    - Art. 11 letter c) item 8) lists the 'giorno del S. Patrono del luogo ove ha sede lo stabilimento' and pays 'una delle festività di cui alle lettere b) e c)' on a Sunday, also 'nel caso che due delle festività [...] insieme coincidano con una giornata domenicale'; art. 20, divisor 25.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** The two days art. 32 of the renewal of 15 April 2025 adds to the compulsory paternity leave, PDF pp. 1 and 38 (page images).
+
+    - The file had no rule for the two days.
+    - The clause gives no start date of its own: the start of the renewal, 1 July 2025.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** Art. 15 B 2 on the EDR, from the quote stored in the file (renewal of 19 July 2018, p. 14). Whether each is owed in a month wholly without pay.
+
+    - EDR: The same clause settles a month wholly without pay: nothing is due 'per l'intero mese' that carries no pay, so the EDR is lost there and stays whole in a month with one day paid. The clauses on unpaid leave were not looked for.
+    - Names of 26 December 2026 for what the entry listed: 'levels[*].fixed_allowances EDR' is levels.fixed_allowances.EDR.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** The minimo before the renewal of 15 April 2025 of every level and sub-sector: tranche of June 2025 in the tables of the renewal of 13 June 2022, pp. 31, 33, 35 and 37, read on the page images.
+
+    - Only D1 of the chemical sector had its minimo before the renewal, and a D1 of the fibre and abrasivi sectors was measured against it: increment of March 2026 41.00 instead of 96.00 (fibre) and 0.00 instead of 88.00 (abrasivi). Every level and sub-sector now has its own.
+    - Names of 26 December 2026 for what the entry listed: 'renewals' is parameters.renewals.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** The Sunday of a worker who rests on another day: art. 9 (PDF p. 49) and art. 11 (PDF p. 55) of the text of 19 July 2018, page images.
+
+    - The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, 70% from the 45th hour of the week.
+    - The ordinary hours of that Sunday had no rate out of the 3x7 cycle: 50%, art. 9 point 3.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** How long the maternity top-up lasts: Art. 32 - Trattamento per maternità e paternità, p. 38.
+
+    - The clause says five months and the file counted 150 days: the top-up ended up to three days early.
+    - The file cited art. 41 of the text of 2006: the renewal of 15 April 2025 has the clause at art. 32 (PDF p. 38).
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The holidays paid on a Sunday, Easter and the ex 4 November: arts. 11, 12 and 16 of the text of 19 July 2018 (PDF pp. 55-56, 71-72), its Abrasivi chapter (p. 214) and Lubrificanti e GPL chapter (p. 262), and the renewal of 15 October 2015 (PDF p. 12, page image).
+
+    - Easter paid 1/25 of the monthly pay, abolished from 1 March 2017: a D1 was paid 94.41 EUR too much in April 2026.
+    - August paid 8/173 of the monthly pay for the ex 4 November: a D1 was paid 111.92 EUR too much every year, a D1 of the Abrasivi 100.18. In the text of 2018 the clause is of the Abrasivi alone and ends with 2016.
+    - The Abrasivi lacked the patron saint day among the holidays paid on a Sunday: they take the general art. 11.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The premiums of the Fibre (PDF p. 51), the festive night overtime of the general table (p. 52), of the Abrasivi (pp. 211-213) and of the Lubrificanti e GPL (pp. 258-262), the EAR of the quadri of the Lubrificanti e GPL (p. 269) and the elemento perequativo of the Abrasivi (p. 132), text of 19 July 2018.
+
+    - The three sectors were paid the premiums of the chemical one. A night shift of 8 hours: Fibre D1 50.12 EUR instead of 41.62; Abrasivi D1 47.17 instead of 35.06; Lubrificanti e GPL D 52.12 instead of 6.82, or 17.04 on the 3x7.
+    - The overtime of the Lubrificanti e GPL was refused at every level but F, which took the chemical 10%; two hours beyond the 40th are 30%.
+    - The EAR of the quadri Q1 and Q2, 180 and 158 EUR a month, was missing.
+    - Left open: the monthly shift premiums of the Lubrificanti e GPL (18.5%, 11.5%, 10.5%, 4.5% of the pay), and the allowances of the levels the sectors share: an Abrasivi of category B is paid the EAR of 100 EUR its table does not have.
+    - Overtime that is both festive and at night was refused in every sector: the summary table of p. 52 pays 50% to the 44th weekly hour, 70% to the 48th and 75% beyond.
+    - Names of 26 December 2026 for what the entry listed: 'levels[Q1].fixed_allowances' is levels.fixed_allowances; 'levels[Q2].fixed_allowances' is levels.fixed_allowances; 'levels[C3].fixed_allowances' is levels.fixed_allowances.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** What enters the TFR base: art. 42 (PDF p. 98) and art. 9 H (p. 50), text of 19 July 2018.
+
+    - The shift premiums of 4%, 34% and 46% were out of the TFR base, which lists the indennità di turno.
+    - The elemento perequativo was in the TFR base and is not in the closed list.
+    - Names of 26 December 2026 for what the entry listed: 'levels[*].fixed_allowances ELEMENTO_PEREQUATIVO' is levels.fixed_allowances.ELEMENTO_PEREQUATIVO.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** Time off, travel, probation, part time and notice by sector, read again on the coordinated text of 19 July 2018 (pp. 11-12, 17, 22-25, 44, 56-58, 71-75, 85-89, 97-98, 214, 263, 269-270).
+
+    - Art. 12 of the Abrasivi (p. 214): 64 hours of ROL and 32 of ex festivita, not 68 and 40.
+    - Lubrificanti e GPL: ferie of 20, 23 and 27 days (p. 58), 72 hours and no further days for 3x5 and 3x6 (p. 263), trasferta at 25, 15 and 10% (p. 74), not the chemical figures.
+    - Art. 13 point 3 (p. 57): 27 days for quadri, impiegati and QS in service on 31 August 1990, missing.
+    - Art. 13 points 10 and 11 (p. 58): the ferie left at the end of the employment were not paid; a day is 8/175 of the monthly pay.
+    - Art. 2 (pp. 11-12), art. 20 (p. 75), art. 3 A 10 (p. 17), art. 3 D 8 and 11 (p. 23): the pay of an exit in probation, the transfer allowance, the notice at the end of an apprenticeship and the part-time premiums, missing.
+    - No sub-sector named the main sector, so the notice indemnity of a chemical employer was never computed: chimica is now one.
+    - The rules that cited the text of 2006 now cite the text of 2018, whose words are the same.
+    - Names of 26 December 2026 for what the entry listed: 'work_rules.leave_rules_by_level' is work_rules.subsector_rules.lubrificanti.leave_rules.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** Art. 27 B, the permits paid at 30%, on the text of 2018 (p. 83) and the renewal of 2025 (p. 34), which leaves letter B as it was.
+
+    - The partly paid permits for a family need were deducted whole: D1 110.64 a day in September 2026 in place of 77.45.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The month of hire or end, the holidays on a Sunday by shift and the EDR of the apprentices: arts. 16, 11, 12, 8 B and 3 A 7 of the text of 19 July 2018 (PDF pp. 71, 55-56, 41-42, 16-17).
+
+    - A month of hire or end paid the hours worked: a D1 employed until 12 February 2026 had 971.08 EUR in place of 1,173.39, one hired on 16 July 1,327.69 in place of 1,203.21.
+    - Every worker had the 25th of a contractual holiday on a Sunday: a turnista D1 of 3x5, 3x6, 2x7 or 3x7 was paid 96.81 EUR too much on 1 November 2026.
+    - The EDR of July 2027 was paid to the apprentices too: 26.00 EUR a month too much for a D1 in the second half.
+    - Names of 26 December 2026 for what the entry listed: 'apprenticeship[0].excluded_elements' is apprenticeship.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** Fibre (EDR table, PDF p. 69), Abrasivi (chapter XVI, PDF pp. 214 and 219-220), Lubrificanti e GPL (chapter XVII, pp. 58, 263 and 269) and art. 50 (pp. 132-133): the allowances, the gratifica feriale and the leave of the three sectors.
+
+    - The Abrasivi had no gratifica feriale: 22% of the TEM in July, 476.63 EUR for a D1 in 2026.
+    - The Abrasivi had the elemento perequativo of the chemical sector: a D1 31.00 EUR a month in place of 28.00.
+    - The category B of the Abrasivi had the EAR of 100.00 EUR a month, which the sector gives to the category A alone.
+    - The GPL had no elemento perequativo but at level F, 21.00 EUR in place of 22.00; the Lubrificanti had it at level F, which art. 50 does not owe them.
+    - From July 2027 the three sectors were paid the minimi of July 2026, with the EDR of the chemical sector in the Fibre, the Abrasivi and the level F of the Lubrificanti e GPL. The renewal of 15 April 2025 leaves their tables to a later publication (PDF p. 47): those runs keep the minimi of July 2026, without the EDR, and are not payable until the tables are published.
+    - The Abrasivi on 3x5 and 3x6 had 8 hours of permits too many; their day of ferie left at the end was the pay over 21.875 in place of 21.625.
+    - The level F of the Lubrificanti e GPL had the leave of the chemical sector: 25 days past ten years in place of 23, and 27 past eighteen.
+    - Names of 26 December 2026 for what the entry listed: 'levels[*].base_salary_by_subsector' is levels.base_salary_by_subsector; 'levels[*].base_salary (abrasivi, lubrificanti)' is levels.base_salary.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The minimi of the apprentices of the Fibre and the Abrasivi, on the sector tables of July 2024 to July 2026 the levels already cite.
+
+    - CORRECTED: the apprentices of the two sectors were paid the chemical minimo, for category D from 1 July 2026 2,053.03 in place of 1,998.03 (Fibre) and 1,828.44 (Abrasivi).
+    - Names of 26 December 2026 for what the entry listed: 'apprenticeship[1].minimum_by_group' is apprenticeship; 'apprenticeship[2].minimum_by_group' is apprenticeship.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The average shift premium of art. 10 (PDF p. 54), of the chapter of the Abrasivi (p. 213) and its place in the TFR (art. 42, p. 98).
+
+    - CORRECTED: a shift worker was paid the holidays, the ferie, the sickness, the injury and the tredicesima without the average premium: D1 on the 3x7 from July 2026, 435.65 in the tredicesima and 398.31 on twenty days of ferie.
+
+??? note "Review 2026-12-25: claude-opus-5-6"
+    **Scope:** The monthly shift indemnities of the Lubrificanti e GPL (PDF pp. 259-261), their place in the extra months (pp. 260, 269), in the notice (p. 271) and in the TFR (p. 98), and the fraction of a month that is a twelfth (p. 269).
+
+    - CORRECTED: a shift worker of the sector was paid no monthly indemnity unless the caller stated it: a D from July 2026 459.73 EUR a month on the 3x7, 285.78 on the 3x5 and 3x6, 260.93 on the 2x7, 111.83 on the 2x5 and 2x6, fourteen times a year.
+    - CORRECTED: a month of hire or end with exactly 15 days of service was no twelfth of the 13th and 14th: D 207.08 EUR each.
+
+??? note "Review 2026-12-25: claude-opus-5-6"
+    **Scope:** The average shift premium in the notice indemnity, in the ferie left at the end and in the maternity (arts. 10, 13 c. 10, 32 and 41 of the text of 19 July 2018, PDF pp. 54, 58, 90 and 97; p. 213 for the Abrasivi) and the Sunday of the qualifiche speciali of the Abrasivi (p. 212).
+
+    - CORRECTED: the average was in none of the three. D1 on the 3x7 from July 2026: a month of notice 3,093.90 in place of 2,621.95, a day of ferie left 130.56 in place of 110.64, a month of maternity 2,855.91 in place of 2,420.26.
+    - CORRECTED: the Sunday with compensatory rest was refused to the qualifiche speciali of the Abrasivi stated as impiegati: 12%, 12.02 EUR for eight hours of a D1.
+    - The judgment of the Court of Justice was read on a copy published by a third party: EUR-Lex did not answer an automated request.
+    - Names of 26 December 2026 for what the entry listed: 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DOMENICA_QUALIFICHE_SPECIALI' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DOMENICA_QUALIFICHE_SPECIALI.
+
+??? note "Review 2026-12-25: gpt-6-sol"
+    **Scope:** Closed-text recheck, by a separate model that saw only the pages (text layer) and 42 questions without our answers: the part months and the discontinuous workers, the pay and the premiums by sector, the average shift premium, the monthly indemnity of the Lubrificanti e GPL and the TFR base (PDF pp. 11-12, 16-17, 22-25, 49-59, 68-72, 78-79, 88-90, 97-98, 132-133, 211-214, 219-220, 257-263 and 268-271).
+
+    - MATCH: every amount it worked out is that of the file: the part months 1,203.21, 2,309.62 and 110.64; the premiums of the Fibre, the Abrasivi and the Lubrificanti e GPL; the averages of 18, 14 and 4% and of 15 and 1.5%; the indemnities of 459.73, 285.78, 260.93 and 111.83; the notice of an operaio D of six years, 10,306.54; the items of the TFR.
+    - OPEN for it, and declared as our reading: the average in the notice indemnity, in the ferie left at the end and in the maternity. It finds the inclusion better grounded; the file now has it.
+    - OPEN for it, with the reading of the file preferred: no average in the rests of art. 12; no pay for the 4 November of the Abrasivi.
+    - OPEN for it, against the file: the elemento perequativo of the GPL, 27.00 or 42.00 EUR, and the EAR of the quadri Q1 and Q2 of the Lubrificanti, 180.00 and 158.00 EUR, in the 13th and 14th. It prefers to leave them out; the file pays them, the reading more favourable to the worker.
+    - DIFFERENT: a worker of 55 years who also has 28 years of contributions keeps for it the sum less 25%; the file reads the 28 years as a second way in, the whole sum staying to whoever has the 55 years.
+    - CORRECTED on its reading: the Sunday of the qualifiche speciali of the Abrasivi (p. 212, point 7), and the note on the 'dodicesimi interi' of the Lubrificanti e GPL.
+    - Not compared: the minimi by sector, the travel and transfer allowances, the hire cohorts and the sickness periods.
+    - Said on 26 December 2026: the list of this entry is the sum of the lists of the entries it named, wider than what the model compared, which is in the scope and the findings. So it no longer counts as their second reading: 2026-12-24-ai-chimica-farmaceutica-federchimica-sector-premiums, 2026-12-24-ai-chimica-farmaceutica-federchimica-tfr-items, 2026-12-24-ai-chimica-farmaceutica-federchimica-part-month, 2026-12-24-ai-chimica-shift-average, 2026-12-25-ai-chimica-lubrificanti-shift-indemnity are read again in 2026-12-26-gpt-chimica-read-values.
+
+??? note "Review 2026-12-26: claude-opus-5-6"
+    **Scope:** The hours paid by the role of the worker, read on the text of 19 July 2018: art. 9 E and F and the scheme of p. 53, art. 21 point 9 and art. 22 (PDF pp. 43, 49-53, 77-79), chapter XVI art. 9 (pp. 211-213), chapter XVII artt. 9-11 (pp. 258-263).
+
+    - CORRECTED: the overtime of the continuous cycle counts the hours added to the week: eight hours of a D1 130.00 in place of 121.70 with nothing stated, 123.78 after 37h45.
+    - CORRECTED: a discontinuo with a week of 48 hours has the month of his hours, D1 3,077.42 in place of 2,420.26, and plain hours to the 48th.
+    - CORRECTED: eight hours of a night watchman 11.06 in place of 55.32 (D1); a service of an A1 at night 133.54, or 66.77 under half a day, in place of 76.31 (eight hours) and 33.38 (three and a half); on a rest day it was refused.
+    - CORRECTED: the hours added to a multi-period programme take 10% by the role orario_pluriperiodale, no longer by a multiplier of the caller.
+    - Names of 26 December 2026 for what the entry listed: 'work_rules.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO' is work_rules.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO; 'work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE' is work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE; 'work_rules.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA' is work_rules.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_NOTTE' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_NOTTE; 'work_rules.subsector_rules.fibre.time_supplements.supplement_bands CHIM_DIRETTIVI_SOSTA' is work_rules.subsector_rules.fibre.time_supplements.supplement_bands.CHIM_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_NOTTE' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_NOTTE; 'work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands ABR_DIRETTIVI_SOSTA' is work_rules.subsector_rules.abrasivi.time_supplements.supplement_bands.ABR_DIRETTIVI_SOSTA; 'work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_GUARDIANO_NOTTURNO' is work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_GUARDIANO_NOTTURNO; 'work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands LUB_FESTIVO_LAVORATO no_premium_days' is work_rules.subsector_rules.lubrificanti.time_supplements.supplement_bands.LUB_FESTIVO_LAVORATO.
+
+??? note "Review 2026-12-26: claude-opus-5-6"
+    **Scope:** The apprentices of the Lubrificanti e GPL, the exit in the probation, the EAR, the money handling, the change of owner and the further ferie of the 3x7, read on the text of 19 July 2018 (PDF pp. 11-12, 16-17, 70, 76, 97, 261, 269, 364-366) and on the CCNL of 3 June 1994 (art. 22) and its renewal of 23 July 1998, both of the CNEL archive.
+
+    - CORRECTED: an apprentice of the Lubrificanti e GPL is paid; the run refused him.
+    - CORRECTED: a qualifica speciale dismissed in the probation past the first month is paid to the half or to the end of the month, as the quadri and the impiegati.
+    - CORRECTED: the EAR the firm absorbs in the superminimo, the 6% of the money handling of the operatori di vendita, the third of the notice at a change of owner and the further ferie of the 3x7 of 2002 were not computed.
+    - FOUND: the CCNL of the petrolio privato, lubrificanti e GPL of 1994 and its renewal of 1998 are in the CNEL archive under the code B251.
+    - Names of 26 December 2026 for what the entry listed: 'apprenticeship professionalizzante_lubrificanti' is apprenticeship.professionalizzante_lubrificanti; 'apprenticeship professionalizzante_lubrificanti_h' is apprenticeship.professionalizzante_lubrificanti_h; 'levels B2-A1, Q1, Q2 fixed_allowances EAR' is levels.fixed_allowances.EAR; 'work_rules.subsector_rules.fibre.allowances_by_level EAR' is work_rules.subsector_rules.fibre.allowances_by_level.EAR; 'work_rules.subsector_rules.abrasivi.allowances_by_level.A1 EAR' is work_rules.subsector_rules.abrasivi.allowances_by_level.EAR; 'work_rules.subsector_rules.lubrificanti.allowances_by_level EAR' is work_rules.subsector_rules.lubrificanti.allowances_by_level.EAR; 'levels fixed_allowances INDENNITA_MANEGGIO_DENARO_VENDITA' is levels.fixed_allowances.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.fibre.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA' is work_rules.subsector_rules.fibre.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.abrasivi.allowances_by_level INDENNITA_MANEGGIO_DENARO_VENDITA' is work_rules.subsector_rules.abrasivi.allowances_by_level.INDENNITA_MANEGGIO_DENARO_VENDITA; 'work_rules.subsector_rules.lubrificanti.leave_rules.entitlement_tiers of the roles turno_3x7_oltre_15_anni and turno_3x7_oltre_22_anni' is work_rules.subsector_rules.lubrificanti.leave_rules.
+
+??? note "Review 2026-12-26: claude-opus-5-6"
+    **Scope:** The incentives and the diaria of the operatori di vendita, read on the text of 19 July 2018 (PDF pp. 72, 74, 364).
+
+    - CORRECTED: the ferie and the 13th of an operatore di vendita left out the average of the incentives; his diaria was priced as the trasferta of the others, and a day not travelled was refused.
+
+??? note "Review 2026-12-26: claude-opus-5-6"
+    **Scope:** The part time, read on the text of 19 July 2018 (PDF pp. 22-26, 59, 72, 98).
+
+    - CORRECTED: a part-time worker accrued the hours of reduction the text pays as a monthly allowance.
+    - CORRECTED: the supplementary hours past the yearly limits were paid 10% and not 50%.
+    - CORRECTED: the contracts of the Saturday and the Sunday had none of their premiums, and the comporto of a vertical part time went past 80% of the year.
+
+??? note "Review 2026-12-26: claude-opus-5-6"
+    **Scope:** The points of a second reading, settled on the text of 19 July 2018 (PDF pp. 14, 16-17, 23-25, 49-53, 55, 70, 73-75, 78-79, 156-157, 211-214, 258-261, 364, 367) and on the Intesa of 8 January 2024 (pp. 2-4).
+
+    - CORRECTED: the festive overtime of the workers on shifts left out the premium of the shift the table of p. 53 adds: 50% by day and at night, then 70 and 75% at night, in place of 54%, 84% and 96%.
+    - CORRECTED: the night hours from 37h45 to 40 of a worker on shifts were paid 50% in place of 34%.
+    - CORRECTED: the night of a Sunday or a holiday out of shifts had no band of its own, and as two events was paid 100% in place of the 50% of p. 52.
+    - CORRECTED: the money handling of 2024 was measured on the minimi of July 2023 and not on those of 1 January 2024.
+    - CORRECTED: an apprentice to the level H whose two thirds fall within a month was paid that month at the I.
+    - CORRECTED: the notes on the apprentices, the categories out of the overtime, the holiday worked and the premio presenza followed older texts.
+    - CORRECTED: in the Abrasivi the night of a Sunday or a holiday had no band of its own, and as two events was paid 57% or 95% in place of the 45% or 50% of pp. 211-212.
+    - CORRECTED: the amount in cifra of the night shift (art. 9 H) was not paid on the night overtime of the workers on shifts; the text leaves it open.
+    - OPEN: the insurance payment of FONCHIM for a member who pays in the TFR alone; the contract and the fund do not agree.
+
+??? note "Review 2026-12-26: claude-opus-5-6"
+    **Scope:** Art. 62, the health fund FASCHIM, missing so far: the extract of the text 2025-2028 and the agreement of 15 July 2019 on the contributions, both published by the fund, and pp. 158-160 and 269 of the text of 19 July 2018. The overtime of the continuous cycle in the Abrasivi and the Lubrificanti e GPL: art. 8 B 3 (pp. 42-43), pp. 211-212 and 258. Who has overtime in them: pp. 77-78 and 238. The union dues: art. 56 (p. 140).
+
+    - CORRECTED: FASCHIM was left out of the survey as a promotional leaflet of 2018, though art. 62 point 4 fixes the shares. It is now a fund the employer names for the worker who joined: 22.50 EUR a month of the firm and 4.00 of the worker.
+    - The same agreement of 15 July 2019 raises the insurance of Fonchim by 0.05% from January 2020: with the 0.20% of the text of 2018 it is the 0.25% already in parameters.employer_funds.
+    - CORRECTED: the weekday hours added to the programme of the continuous cycle, in the Abrasivi and the Lubrificanti e GPL, took 5% up to the 40th hour of the week; they are overtime from the first, 26 and 30%.
+    - CORRECTED: note 12 cited letter E of art. 8 for letter F, and note 10 quoted words the opuscolo of Fonchim does not print; its p. 9 says the same more plainly.
+    - CORRECTED: the level A of the Lubrificanti e GPL, 'lavoratori con funzioni direttive' (p. 238), had the overtime bands, which art. 21 (p. 78) denies it.
+    - ADDED after a second reader went through the four texts article by article for forgotten clauses: the union dues of art. 56. The other clauses it named are computed already, or are paid permits of a monthly-paid worker, and have now a census row each; the 36 months of the new ISF at C1 or C2 are a rule on the level, which the caller states.
+    - Names of 26 December 2026 for what the entry listed: 'coverage.notes[10]' is coverage.notes.10.text; 'coverage.notes[12]' is coverage.notes.12.text; 'coverage.notes[34]' is coverage.notes.34.text; 'coverage.notes[18]' is coverage.notes.18.text.
+
+??? note "Review 2026-12-26: gpt-6-sol"
+    **Scope:** What a second model compared with the sources on 26 December 2026, with our values and words in view as statements to be tried: the levels, the hours and premiums, the rest of the general rules, the chapters of the Fibre, the Abrasivi and the Lubrificanti e GPL, the 41 notes, the pay tables on their page images, and twelve notes again after their words changed. Entry written on 26 December 2026 at 16:18. The list is of the headings it was given.
+
+    - CORRECTED on its reading: the festive and night overtime of the workers on shifts, the cash allowance of 2024 (6% of the pay in force on 1 January), the apprentices of the Lubrificanti and of level H, the night of a holiday or a Sunday in the Abrasivi, several notes. The corrected values and notes were read again, by another model, in 2026-12-26-claude-sonnet-chimica-corrected-values.
+    - DISAGREEMENT, the discontinui: it reads 48 hours as the normal week, with no 37h45 to compare; the file pays the hours of the longer week over the 37h45 of the others, a reading declared in note 34.
+    - DISAGREEMENT, the quadri and direttivi: it finds no words that make half a day four hours; declared in note 34.
+    - DISAGREEMENT, the insurance of Fonchim for who pays in the TFR alone: the text says every member; the file follows the fund. Declared in note 10.
+    - DISAGREEMENT, the ferie: exactly ten or eighteen years are for it not yet 'oltre'; the file counts from the day the years are complete, one day of difference.
+    - DISAGREEMENT, the holiday work and the quota of a holiday on a Sunday: it would not leave out the elements the file leaves out of their base.
+    - Its other objections are to how the file writes a value, not to the value: the fourteenth of the Lubrificanti, the notice of category C in the Abrasivi, the 0% bands, the ferie of who was hired by 31 August 1990 after eighteen years are where the text puts them.
+    - The provider ended the packet of the hours after all its rows were written, and refused the one of the corrected values, which it did not read.
+    - Not given to it: work_rules.parental_hourly, the health fund and the overtime of the continuous cycle in the Abrasivi and the Lubrificanti e GPL.
+
+??? note "Review 2026-12-26: claude-sonnet-5-6"
+    **Scope:** What another model compared with the sources on 26 December 2026, with our values in view as statements to be tried and without the reports of the first reader: the values and notes corrected that day, the health fund, the overtime of the continuous cycle in two sectors. Entry written on 26 December 2026 at 16:18. The list is of the headings it was given.
+
+    - CORRECTED on its reading: the hours added to the programme of the continuous cycle in the Abrasivi and the Lubrificanti e GPL are overtime from the first (art. 8 B 3); the letter of art. 8 cited in note 12; a quotation in note 10. It read the three again.
+    - CHOICE, declared in the notes: the 46% of the night for the 2x7, though art. 9 names the 3x7 alone; the amount in cifra also on the night overtime of the workers on shifts; the added hours of a week in one count; the overtime of the shifts whole out of the TFR; the 10% of the night watchman in place of the 50%; the 232.41 taken off in the Lubrificanti too; the month of an apprentice that holds the passage, paid at the second period.
+    - INCOMPLETE, conditions of the sectors the notes do not repeat: they are in the rules of the sector.
+    - CORRECTED on its reading: the level A of the Lubrificanti e GPL had the overtime bands (p. 78). It read the levels again.
+    - It went through the four texts in force article by article for a clause with no row: 18 named, the union dues added, the others computed already or paid permits; the profiles of the classification were skimmed.
+    - CHOICE, declared: the 20 hours of FASCHIM as half of the legal week of 40; 26 and 30% on the hours added to the cycle below the 40th, for which the chapters print no rate of their own; the role of the 3x7 alone for them.
+    - CHOICE, declared: the union dues on the twelve months alone and in proportion for a part time; the premiums of p. 258 for the level A and the quadri of the Lubrificanti; the EAR out of the hour of the Abrasivi.
+    - The 10% INPS solidarity contribution on FASCHIM and the deduction of the share of the worker are of the law, not on the pages it was given.
+    - DISAGREEMENT, the category B of the Abrasivi: for it the 'funzioni direttive' of p. 202 take the overtime from the B; the file keeps the rates, as the same category holds specialists who have it. Declared in note 18.
+    - DISAGREEMENT, the night of the quadri and direttivi: for it the 1/25 is for the additional services alone, an ordinary night has the 50%; the file pays the 1/25 for both, the higher for a night of eight hours. Declared in note 18.
+    - CORRECTED on its reading, and not read again: in note 18 the Sunday premium of the Abrasivi and the sentences on the two points above; the paragraph of the INPS circular 152/2015 on the leave by the hour (par. 1, not 2.1), whose rule in force in 2026 rests on art. 32 c. 1-ter D.Lgs. 151/2001 and not on the pages it was given.
 
 ## Salary table
 
@@ -143,28 +505,60 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Seniority increments
 
-**Cadence:** every 24 months  
+**Cadence:** every 24 months
+
 **Maximum:** 0 increments
 
 ## Apprenticeship
 
-**professionalizzante** (type: `under_classification`)  
+**professionalizzante** (type: `under_classification`)
+
 Destination levels: `E4`, `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, `A3`, `A2`, `A1`
 
-**professionalizzante_fibre** (type: `under_classification`)  
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | end of track | not applicable | 1 |
+| 0 | end of track | not applicable | 0 |
+
+**professionalizzante_fibre** (type: `under_classification`)
+
 Destination levels: `E4`, `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, `A3`, `A2`, `A1`
 
-**professionalizzante_abrasivi** (type: `under_classification`)  
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | end of track | not applicable | 1 |
+| 0 | end of track | not applicable | 0 |
+
+**professionalizzante_abrasivi** (type: `under_classification`)
+
 Destination levels: `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, `A1`
 
-**professionalizzante_lubrificanti** (type: `under_classification`)  
-Destination levels: `G`, `F`, `E`, `D`, `C`, `B`, `A`, `Q2`, `Q1`  
-under-level: `1`
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | end of track | not applicable | 1 |
+| 0 | end of track | not applicable | 0 |
 
-**professionalizzante_lubrificanti_h** (type: `under_classification`)  
+**professionalizzante_lubrificanti** (type: `under_classification`)
+
+Destination levels: `G`, `F`, `E`, `D`, `C`, `B`, `A`, `Q2`, `Q1`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | end of track | not applicable | 2 |
+| 0 | end of track | not applicable | 1 |
+
+**professionalizzante_lubrificanti_h** (type: `under_classification`)
+
 Destination levels: `H`
 
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 24 | not applicable | 1 |
+| 24 | end of track | not applicable | 0 |
+
 ## Known simplifications
+
+### CCNL-specific coverage notes
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
@@ -273,159 +667,9 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Read the tables of July 2027 of the three sectors when the parties publish them: the minimi of every level and of the apprentices, and the EDR of each sector, with page and hash (issue 3041 of the repository).
 
-!!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
+### Engine-wide limitations
 
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
-
-!!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
-    The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
-
-    **Applies when:** `irpef` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional ruleset of the year with the values of its published sources, drop its provisional flag, then resolve this limitation.
-
-!!! warning "provisional_inps_ruleset · inps_employer · impact unknown · awaiting_publication"
-    The run reads an INPS ruleset marked provisional: the INPS circulars of its year are not published yet, so the rates, the massimale and the minimale (and the hourly contributions of domestic work) are those of the year before, carried over. The indexed amounts change every January: the carried-over values understate them.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional INPS ruleset of the year with the values of the INPS circulars of the year, drop its provisional flag, then resolve this limitation.
-
-!!! note "tfr_compensation_apprentice_guarantee_fund · inps_employer · impact yes · resolved"
-    An apprentice whose TFR goes to a pension fund or to the Fondo Tesoreria takes the 0.28-point relief of D.L. 203/2005 art. 8 and no Fondo di garanzia exemption: the 10% apprentice rate of L. 296/2006 art. 1 c. 773 is split by the D.M. 28 marzo 2007 among FPLD 9.01, CUAF 0.11, malattia 0.53, maternità 0.05 and INAIL 0.30, with no Fondo di garanzia share to exempt.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Resolved: the apprentice rate holds no Fondo di garanzia share, so none is exempted.
-
-!!! note "maternity_daily_base · maternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `maternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "paternity_daily_base · paternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `paternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "gender_violence_daily_base · gender_violence_leave · impact unknown · resolved"
-    The INPS indemnity of the gender-violence leave is computed on the pay of the month before, its fixed and continuous items, as the maternity base (art. 24 c. 4 D.Lgs. 80/2015; art. 23 D.Lgs. 151/2001 by INPS circ. 65/2016 par. 1): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `gender_violence_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "parental_daily_base · parental_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! warning "parental_income_condition · parental_leave · impact unknown · awaiting_publication"
-    The days of parental leave beyond the indemnified months are paid 30% when the parent's individual income (ParentalLeaveEvent.individual_income) is below 2.5 times the yearly trattamento minimo di pensione (art. 34 c. 3 D.Lgs. 151/2001); a year whose minimum the INPS has not published yet (2027) pays them nothing.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Add the trattamento minimo of each new year to the parental rates when the INPS circular publishes it.
-
-!!! note "parental_month_split · parental_leave · impact unknown · resolved"
-    When a rate band or the indemnified months of the parental leave end inside a calendar month, the days of that month are paid in order at the rate of the period each falls in, one day of counter each, the last day what is left of the thirty. INPS attributes the rates to the periods of leave by day, within a month too: circ. 57/2024, example A, gives 30% to 21-31 December 2023 and 80% to 1-20 January 2024, and counts '10 giorni residui' of the further month after 20 days taken.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the rates follow the days of each period, as INPS circ. 57/2024.
-
-!!! note "parental_extra_month_share · parental_leave · impact unknown · resolved"
-    The days of parental leave accrue the 13th and the other extra months in full at the employer's charge: the leave does not reduce them (art. 34 c. 5 D.Lgs. 151/2001), and no source sets a netting of the share the INPS indemnity holds in its base (art. 23 c. 2); by the maintainer's decision of 2026-11-15 the employer pays the whole rateo, as the text reads.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the employer pays the whole rateo of the extra months.
-
-!!! note "disability_permit_tfr · disability_permits · impact unknown · resolved"
-    The days of permit under L. 104/1992 art. 33 c. 3 keep the TFR base. Art. 33 c. 4 refers to art. 43 D.Lgs. 151/2001, which applies art. 34 c. 5: the days are paid and counted in the seniority; no primary source states their TFR base, and by the maintainer's decision of 2026-11-15 they stay in it, as payroll practice holds.
-
-    **Applies when:** `disability_permits` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the permit days stay in the TFR base.
-
-!!! note "notice_indemnity_partial · termination_notice · impact unknown · resolved"
-    A notice partly worked pays the share of its calendar days left of the indemnity the CCNL band gives in monthly pays; the CCNL clause read (Federmeccanica Sez. Quarta Tit. VIII Art. 1) states the indemnity of the whole notice only, and practice also measures the rest by 30ths or 26ths of the monthly pay.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2118 c. 2 c.c. (https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2118&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0&, sha256 834213e542e77f0f1079835b14c444432e208be59a9d3d4c859ff5ede6c8e11d): 'un'indennità equivalente all'importo della retribuzione che sarebbe spettata per il periodo di preavviso'; a notice partly worked owes the pay of the days left, as the engine computes. How a day of that pay is measured stays the declared residual notice_indemnity_day_measure. Read on 2026-11-15.
-
-!!! note "notice_indemnity_extra_months · termination_notice · impact yes · resolved"
-    The indemnity is the monthly pays of the CCNL band on the monthly pay of art. 2121 c.c.; the 13th and 14th the notice would have accrued are not added, although art. 2121 counts 'ogni altro compenso di carattere continuativo', so the indemnity may be understated.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2121 c. 1 c.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2121&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0, sha256 d0e0175efc4dd4c7e4cc4d8431ed107547531932ccfc6dc5e078b94f0a45e7ec): 'L'indennità di cui all'articolo 2118 deve calcolarsi computando [...] ogni altro compenso di carattere continuativo'. The indemnity carries the rateo of the extra months; read on 2026-11-15.
-
-!!! note "notice_indemnity_tfr · termination_notice · impact yes · resolved"
-    The notice indemnity enters the TFR base only when the CCNL puts it there: the Cassazione holds that it is out of it, being referable to a period not worked after the end of the employment, and art. 2120 c. 2 c.c. leaves a different rule to the collective agreement.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the indemnity is out of the TFR base unless the CCNL notice sets tfr_base true.
-
-!!! note "notice_indemnity_day_measure · termination_notice · impact unknown · resolved"
-    A notice in calendar days is paid at the monthly pay over 30 for each calendar day ('la retribuzione che sarebbe spettata', art. 2118 c. 2 c.c.): no law sets a daily measure, and by the maintainer's decision of 2026-11-15 a calendar day is a thirtieth of the month unless the CCNL sets its own. A CCNL whose daily quota differs records its own limitation.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: a calendar day of notice is a thirtieth of the monthly pay.
-
-!!! note "extraordinary_leave_daily_base · extraordinary_leave · impact unknown · resolved"
-    The daily indemnity of the extraordinary leave is the last monthly pay of fixed and continuous items times the monthly payments of a year, over 365 days (366 in a leap year), as INPS circ. 64/2001 par. 4 sets for a month worked full time; for a vertical part time the circular divides the pay of the month by its paid days, rest days included, which ExtraordinaryLeaveEvent.last_month_paid_days states. A vertical or mixed part time that does not state them is paid on the full-time measure, so its indemnity may be misstated.
-
-    **Applies when:** `extraordinary_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: ExtraordinaryLeaveEvent.last_month_paid_days divides the pay of a vertical part time by its paid days (INPS circ. 64/2001 par. 4); a leave that does not state them is paid on the full-time measure with the provisional issue extraordinary_paid_days_unknown, which names the fact.
-
-!!! note "naspi_dismissal_exceptions · naspi_dismissal · impact unknown · resolved"
-    The NASpI contribution of the end of an employment that does not state its case (EmploymentPeriod.naspi_case) is read from the cause, the just cause and the contract type alone: a resignation in the protected period of maternity and a mutual agreement before the labour office or on a transfer over 50 km would owe it (INPS circ. 44/2013 par. 1), a collective dismissal would owe 82% for an employer owing the CIGS contribution (L. 205/2017 art. 1 c. 137) and three times without union agreement (L. 92/2012 art. 2 c. 35), the changes of contractor with a social clause and the closures of a construction site of c. 34 would leave it out. The service counts the fixed-term periods before the open-ended contract and leaves out the leave of art. 42 c. 5 D.Lgs. 151/2001 only through EmploymentPeriod.started_on.
-
-    **Applies when:** `naspi_dismissal` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: EmploymentPeriod.naspi_case states the cases that owe, leave out or multiply the contribution; an end that could be one and does not state it is decided from its cause alone with the provisional issue naspi_dismissal_case_unknown, which names the fact.
-
-!!! note "personal_withholding_same_kind · personal_withholdings · impact unknown · resolved"
-    Two garnishments of the same kind, or two salary assignments, share the measure of their kind (a fifth, or the tenth or seventh of the agente della riscossione) in the order of notification: art. 545 c. 4 c.p.c. sets 'un quinto per i tributi ... ed in eguale misura per ogni altro credito' and art. 5 DPR 180/1950 a cessione 'fino al quinto', but no text read says how two orders of the same kind split the measure, so the later order may be under- or overstated.
-
-    **Applies when:** `personal_withholdings` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 553 c. 1 c.p.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=4&art.idGruppo=93&art.flagTipoArticolo=1&art.codiceRedazionale=040U1443&art.idArticolo=553&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1940-10-28&art.progressivo=0&, sha256 b41bf831e63fcaacfe95231f9595da5d0e5619c162cc455a80632bba90c147cd): the judge 'le assegna in pagamento [...] ai creditori concorrenti' and 'L'obbligo di pagamento decorre, per il terzo, dalla notifica dell'ordinanza di assegnazione'. The amount each garnishment takes is the fact of its ordinanza: PersonalWithholding.installment, and two garnishments of one kind without it give the missing-fact issue personal_withholding_unassigned. Read on 2026-11-15.
-
-!!! note "mid_month_level_change · base_salary · impact unknown · resolved"
-    A promotion on a day other than the first of a month splits the monthly pay of the run between the level before and the new level by the payable days of the CCNL daily quota on each side of the promotion, component by component, as a month of hire or termination; the hourly quotas of the month read the same split chain. No source sets the split (art. 2103 c.c. gives the higher pay from the assignment): by the maintainer's decision of 2026-11-15 the partial-month rule of the CCNL applies.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the month is split by the partial-month rule of the CCNL.
-
-!!! note "arrears_unused_deductions · contract_renewal_arrears · impact yes · resolved"
-    The engine computes the rate of the separate taxation of arrears from PriorYearTaxFacts.net_income_biennio (art. 21 cc. 1, 3 TUIR) and reduces the tax by ArrearsEvent.unused_deductions, the deductions of artt. 12 and 13 cc. 1-2 the worker did not use in the years the arrears refer to (art. 21 c. 4). An arrears event that does not state them, among which the una tantum the engine pays itself, is taxed without the reduction, so the tax may be overstated.
-
-    **Applies when:** `contract_renewal_arrears` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
-
-!!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
-    A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
-
-    **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the extra deduction is an input of the enrolment.
+Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
 
 ## Sources
 

@@ -8,7 +8,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.comparison.ruleset.services import RuleChange, RulesDiff
+from ccnl_engine.comparison.ruleset.services import (
+    RegressionStatus,
+    RuleChange,
+    RulesDiff,
+)
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 
 
 def _change(
@@ -33,7 +38,7 @@ def _change(
 def _diff(
     changes: tuple[RuleChange, ...] = (),
     affected_scenarios: int = 0,
-    regression_status: str = "not_run",
+    regression_status: RegressionStatus = "not_run",
 ) -> RulesDiff:
     return RulesDiff(
         ccnl_id="test",
@@ -42,8 +47,8 @@ def _diff(
         changes=changes,
         affected_rules=len(changes),
         affected_scenarios=affected_scenarios,
-        regression_status=regression_status,  # type: ignore[arg-type]
-        verification_status="unverified",
+        regression_status=regression_status,
+        readiness=RulesetReadiness.DRAFT,
         generated_at=datetime(2026, 9, 1, 0, 0, tzinfo=UTC),
     )
 

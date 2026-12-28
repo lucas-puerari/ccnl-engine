@@ -146,8 +146,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -6326,8 +6325,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "verification_status": "unverified",
-    "source_hash": "5a553913d45fd5245bfcb397858484b7ccccaf0dfb176285adf6e77cdefa33d4",
+    "source_hash": "08519f781b295b036866ef2af896b26f1c3f180f452998b3493a7c0fb0131985",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

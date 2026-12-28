@@ -6,8 +6,8 @@ The ordinary month of the Metalmeccanico Federmeccanica validation packet
 The base of the premium is the gross of the run, 2,158.26: at 9.5 per mille
 the premium is 20.50, the whole difference between the two employer costs.
 A missing rate blocks the employer cost only: the net pay stays payable.
-No bundled CCNL is production until it is complete, so the repository reads
-Federmeccanica as production: the readiness blocker would hide the INAIL one.
+No bundled CCNL is verified until it is complete, so the repository reads
+Federmeccanica as verified: the readiness blocker would hide the INAIL one.
 """
 
 from __future__ import annotations

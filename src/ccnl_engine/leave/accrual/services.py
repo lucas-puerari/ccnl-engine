@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import calendar
 from datetime import date, timedelta
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.inputs import AbsenceEvent
@@ -44,6 +45,21 @@ def _idle_days(request: PeriodCalculationRequest) -> frozenset[date]:
     return pattern.idle_days(
         date(month.year, month.month, 1), date(month.year, month.month, last)
     )
+
+
+def _vertical_ratio(request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the share of the full-time week a vertical part time works.
+
+    Returns:
+        The days with hours over the days of the full-time week; ``None``
+        without a stated pattern or when every day is worked.
+    """
+    pattern = request.work_pattern
+    if pattern is None or pattern.weekday_hours is None:
+        return None
+    full = request.full_time_week_days or 5
+    worked = sum(hours > 0 for hours in pattern.weekday_hours)
+    return Decimal(worked) / Decimal(full) if worked < full else None
 
 
 def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
@@ -119,6 +135,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         else request.seniority.operaio_months,
         part_time_ratio=ratio,
         hours_ratio=None if rules.period_hours is None else ratio,
+        vertical_week_ratio=_vertical_ratio(request),
         full_time_week=None if week is None else week.value,
         subsector=request.employer.subsector,
         qualifying_shifts=request.qualifying_shifts,

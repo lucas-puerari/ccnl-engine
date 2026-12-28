@@ -8177,8 +8177,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
-    "verification_status": "verified",
-    "source_hash": "de9c42230ea13785550498e6d113f83758b63faf971e70d428e9014a8ce28b5e",
+    "source_hash": "828df8d9dcf09e84475f026b3198ea1a5fb062849f7fce5a739000527cdbb9b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12306,8 +12305,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-01-31",

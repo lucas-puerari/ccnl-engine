@@ -42,6 +42,7 @@ from ccnl_engine.capability.loaders import (
 from scripts.documentation.coverage.loaders import (
     IMPLEMENTATION_LEGEND,
     CoverageCells,
+    clauses_modelled,
     coverage_cells,
     latest_catalog_year,
 )
@@ -58,16 +59,10 @@ REPOSITORY_FILE_URL = (
 DATA_DIR = ROOT / "src" / "ccnl_engine" / "knowledge" / "agreement"
 OUT_DIR = ROOT / "docs" / "contracts"
 
-VERIFICATION_BADGE: dict[str, str] = {
-    "verified": "🟢 Verified",
-    "unverified": "🔴 Unverified",
-    "needs_review": "🟡 Needs review",
-}
-
 READINESS_BADGE: dict[str, str] = {
-    "exploratory": "🧪 Exploratory",
-    "reviewed": "🔍 Reviewed",
-    "production": "🏁 Production",
+    "draft": "📝 Draft",
+    "ai_verified": "🤖 Verified by AI",
+    "human_verified": "🧑 Verified by a person",
 }
 
 EXTRACTION_BADGE: dict[str, str] = {
@@ -154,7 +149,8 @@ def _render_seniority(params: dict[str, Any]) -> str:
     cadence = si.get("cadence_months", "?")
     maximum = si.get("maximum_count", "?")
     lines = [
-        f"**Cadence:** every {cadence} months  ",
+        f"**Cadence:** every {cadence} months",
+        "",
         f"**Maximum:** {maximum} increments",
     ]
     amounts = si.get("amount_by_level", {})
@@ -174,40 +170,46 @@ def _render_seniority(params: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _track_params_line(periods: list[Any]) -> str:
-    """Extract percentage/under-level params from the last period row.
+def _period_line(period: dict[str, Any]) -> str:
+    """Format the month range and remuneration of one phase.
 
     Returns:
-        A comma-separated params string, or empty string when nothing applies.
+        Markdown table row.
     """
-    if not periods:
-        return ""
-    prow = periods[-1]
-    parts = []
-    if prow.get("percentage"):
-        parts.append(f"percentage: {prow['percentage']}")
-    if prow.get("levels_below"):
-        parts.append(f"under-level: `{prow['levels_below']}`")
-    return ", ".join(parts)
+    end = period.get("months_until")
+    until = end if end is not None else "end of track"
+    return (
+        f"| {period.get('months_from', 'not stated')} | {until} | "
+        f"{period.get('percentage', 'not applicable')} | "
+        f"{period.get('levels_below', 'not applicable')} |"
+    )
 
 
 def _render_one_track(track: dict[str, Any]) -> str:
-    """Render a single apprenticeship track block.
+    """Render all periods of an apprenticeship track.
 
     Returns:
-        Markdown block for this track.
+        Markdown for the track.
     """
-    track_type = track.get("type", "?")
-    name = track.get("name", "")
-    dest = track.get("destination_levels", [])
-    dest_str = ", ".join(f"`{d}`" for d in dest) if dest else "—"
-    header = f"**{name or track_type}** (type: `{track_type}`)"
-    if dest:
-        header += f"  \nDestination levels: {dest_str}"
-    params = _track_params_line(track.get("periods", []))
-    if params:
-        header += f"  \n{params}"
-    return header
+    name = track.get("name") or track.get("type", "?")
+    levels = (
+        ", ".join(f"`{level}`" for level in track.get("destination_levels", []))
+        or "not stated"
+    )
+    lines = [
+        f"**{name}** (type: `{track.get('type', '?')}`)",
+        "",
+        f"Destination levels: {levels}",
+    ]
+    periods = track.get("periods", [])
+    if periods:
+        lines.extend([
+            "",
+            "| From month | Until month | Percentage | Under-level |",
+            "|---:|---:|---:|---|",
+        ])
+        lines.extend(_period_line(period) for period in periods)
+    return "\n".join(lines)
 
 
 def _render_apprenticeship(tracks: list[dict[str, Any]]) -> str:
@@ -279,7 +281,7 @@ def _header_section(data: dict[str, Any], ccnl_id: str) -> list[str]:
     )
     ruleset_version = ruleset.get("version") or ruleset.get("id") or "—"
     verification = data.get("verification", {})
-    readiness = verification.get("readiness", "exploratory")
+    readiness = verification.get("readiness", "draft")
     signatories = meta.get("signatories") or []
 
     lines: list[str] = [
@@ -295,6 +297,7 @@ def _header_section(data: dict[str, Any], ccnl_id: str) -> list[str]:
         f"| **Workers** | {workers} |",
         f"| **Ruleset version** | `{ruleset_version}` |",
         f"| **Readiness** | {READINESS_BADGE.get(readiness, readiness)} |",
+        f"| **Clauses modelled** | {clauses_modelled(ccnl_id)} |",
         "",
         "[← Contracts index](index.md)",
         "",
@@ -368,10 +371,10 @@ def _coverage_lines(cells: CoverageCells) -> list[str]:
 
 
 def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
-    """Build the five assurance axes, each with what it says.
+    """Build the assurance axes, each with what it says.
 
-    The axes are independent: an AI-assisted extraction can feed a reviewed
-    ruleset, and verified rules can sit in an exploratory one.
+    The axes are independent: an AI-assisted extraction can feed a
+    verified ruleset, and verified rules can sit in a draft.
 
     Returns:
         Markdown lines, from the section heading to a blank line.
@@ -379,9 +382,7 @@ def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
     verification = data.get("verification", {})
     extraction = data.get("meta", {}).get("extraction") or {}
     method = extraction.get("method") or "—"
-    review = data.get("ruleset", {}).get("verification_status") or "unverified"
-    confidence = verification.get("confidence", "unverified")
-    readiness = verification.get("readiness", "exploratory")
+    readiness = verification.get("readiness", "draft")
     return [
         "## Assurance",
         "",
@@ -392,23 +393,14 @@ def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
             " | How the values were read from the sources |"
         ),
         (
-            f"| **Extraction review** | {VERIFICATION_BADGE.get(review, review)}"
-            " | Whether a person checked the extracted file against its sources |"
-        ),
-        (
             f"| **Rule provenance** | {_provenance_cell(ccnl_id)}"
             " | Payable rules of the file by the evidence behind each value"
             " ([statuses](../trust/provenance.md#provenance-status)) |"
         ),
         (
-            "| **Ruleset confidence** |"
-            f" {VERIFICATION_BADGE.get(confidence, confidence)}"
-            " | The confidence the ruleset declares as a whole |"
-        ),
-        (
             f"| **Readiness** | {READINESS_BADGE.get(readiness, readiness)}"
-            " | Whether runs of this contract can be paid in `operational` mode"
-            " ([tiers](../trust/what-is-verified.md#the-three-tiers)) |"
+            " | Who checked the values; a draft is not paid in `operational` mode"
+            " ([levels](../trust/what-is-verified.md#the-three-levels)) |"
         ),
         "",
     ]
@@ -458,27 +450,38 @@ def _findings(review: dict[str, Any]) -> list[str]:
 
 
 def _review_lines(verification: dict[str, Any]) -> list[str]:
-    """Build the review history table from the review log, oldest first.
+    """Render a compact review table and one detail block per review.
 
     Returns:
-        Markdown lines, from the section heading to a blank line.
+        Markdown lines for the history.
     """
     reviews = verification.get("reviews") or []
     if not reviews:
         return ["## Review history", "", "No review is recorded.", ""]
-    rows = [
-        f"| {r['date']} | {r['reviewer']} ({r['reviewer_kind']}) | {r['scope']}"
-        f" | {r['outcome']} | {'<br>'.join(_findings(r)) or '—'} |"
-        for r in reviews
-    ]
-    return [
+    lines = [
         "## Review history",
         "",
-        "| Date | Reviewer | Scope | Outcome | Findings |",
-        "|---|---|---|---|---|",
-        *rows,
+        "| Date | Reviewer | Outcome |",
+        "|---|---|---|",
+        *[
+            f"| {review['date']} | {review['reviewer']} "
+            f"({review['reviewer_kind']}) | {review['outcome']} |"
+            for review in reviews
+        ],
         "",
     ]
+    for review in reviews:
+        lines.extend([
+            f'??? note "Review {review["date"]}: {review["reviewer"]}"',
+            f"    **Scope:** {review['scope']}",
+            "",
+        ])
+        findings = _findings(review)
+        lines.extend(f"    - {finding.strip()}" for finding in findings)
+        if not findings:
+            lines.append("    No findings recorded.")
+        lines.append("")
+    return lines
 
 
 def _simplification_summary(notes: list[dict[str, Any]]) -> list[str]:
@@ -492,7 +495,10 @@ def _simplification_summary(notes: list[dict[str, Any]]) -> list[str]:
     return [
         (
             f"{simplifications} documented simplification(s) and {missing}"
-            " missing feature(s): see [Known simplifications](#known-simplifications)."
+            " missing feature(s): see "
+            "[CCNL-specific coverage notes](#known-simplifications). "
+            "For engine-wide limitations, inspect the "
+            "[result](../trust/reading-a-result.md#model-limitations)."
         ),
         "",
     ]
@@ -530,7 +536,7 @@ def _info_notes_lines(notes_by_kind: dict[str, list[str]]) -> list[str]:
         return []
     lines: list[str] = ['??? note "Coverage notes"']
     for text in info_notes:
-        lines.extend([f"    {sub}" for sub in text.splitlines()])
+        lines.extend([f"    {sub.rstrip()}" for sub in text.splitlines()])
         lines.append("    ")
     lines.append("")
     return lines

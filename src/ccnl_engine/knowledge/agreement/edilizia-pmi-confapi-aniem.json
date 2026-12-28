@@ -5934,8 +5934,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
-    "verification_status": "verified",
-    "source_hash": "1e08c53c724adfb0144a8d16a9321bd138f422029c234e05e053e7c19767b16d",
+    "source_hash": "798f7b1528772dfac1f08aa74a4192a81af7c58765174401acc55c3c8e101caa",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -9325,8 +9324,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "owner": "maintainer",

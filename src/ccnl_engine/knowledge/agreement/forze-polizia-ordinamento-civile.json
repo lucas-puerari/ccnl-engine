@@ -7034,8 +7034,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "verification_status": "unverified",
-    "source_hash": "e67bab05a0cd1f764ae9757a0316082b603708737fdae41d6e3cfa1bf0882cd9",
+    "source_hash": "b73aa45916a5977bbaf4af3d82913f6a01e043f247ef9d081bf89d318af8e4b0",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16555,8 +16554,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {

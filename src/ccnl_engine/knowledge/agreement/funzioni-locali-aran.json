@@ -1358,8 +1358,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "verification_status": "unverified",
-    "source_hash": "743fc1d2c6b77c3269539286bf8e0695847d465370d191434c9c6e2a9342ac13",
+    "source_hash": "bb324a5068fd727eac2afa94f39957ab56916f086d7e6a2556d919a2cb75fe06",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2452,8 +2451,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "draft",
     "owner": "maintainer",
     "verified_cases": 0,
     "reviews": [

@@ -5147,8 +5147,7 @@
     "effective_from": "1993-11-01",
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-    "verification_status": "unverified",
-    "source_hash": "852114bc15042147640b7791333f66ac99fbe00b05132ef5d6f525fd32a78698",
+    "source_hash": "e43ea61d9b6b680dfa27cbffd513169343387b0233f2ebdf7b50d4acb6a0483d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10117,8 +10116,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 1,
     "reviews": [
       {

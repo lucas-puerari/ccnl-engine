@@ -15993,8 +15993,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "verification_status": "unverified",
-    "source_hash": "01739b8fe13d2d92c9e6fdfdf6d95ed4e93f6c366ea3e8c7866e1987da063335",
+    "source_hash": "f169790f88d319579fb648889db4be0a2a01efaff3ba5e04f031a5c4c0c71e26",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -40049,8 +40048,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-04-30",

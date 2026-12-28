@@ -20,7 +20,6 @@ from scripts.documentation.capability_matrix.generate import (
     capability_rows,
     latest_catalog_year,
 )
-from scripts.documentation.coverage.loaders import bundled_ccnls, coverage_cells
 
 _IMPL = CapabilityImplementation
 
@@ -73,20 +72,16 @@ def test_rows_show_the_registry_and_rule_counts() -> None:
     assert len(rows) == len(catalog.capabilities) + 2
 
 
-def test_page_holds_both_tables() -> None:
-    """The page lists every registry capability and every CCNL."""
+def test_page_links_to_contract_index() -> None:
+    """The page lists capabilities and links to the contract rows."""
     page = build_page(latest_catalog_year())
     assert "## Capabilities" in page
-    assert "## CCNL coverage" in page
+    assert "[CCNL coverage](index.md#matrix)" in page
+    assert "## CCNL coverage" not in page
     assert "| `base_salary` | Paga base contrattuale | core | gross | native |" in page
 
 
-def test_matrix_rows_are_the_index_cells() -> None:
-    """Each CCNL row of the matrix prints the cells of the contracts index."""
-    year = latest_catalog_year()
-    catalog = load_capability_catalog(year)
-    page = build_page(year)
-    for ccnl in bundled_ccnls():
-        cells = coverage_cells(catalog, ccnl)
-        link = f"[{ccnl.meta.name}]({ccnl.meta.ccnl_id}.md)"
-        assert f"| {link} | {cells.core} | {cells.limits} |" in page
+def test_matrix_does_not_repeat_contract_rows() -> None:
+    """The contract table belongs on the contracts index."""
+    page = build_page(latest_catalog_year())
+    assert "| # | CCNL | Core | Limits |" not in page

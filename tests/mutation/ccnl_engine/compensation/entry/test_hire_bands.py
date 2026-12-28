@@ -12,7 +12,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.entry.models import TransitionHireBand
-from ccnl_engine.compensation.entry.step.rules import hired_within_wait
+from ccnl_engine.compensation.entry.step.rules import hired_within_wait, steps_on_months
 
 _MARCH = date(2026, 3, 1)
 
@@ -45,3 +45,19 @@ def test_the_latest_band_sets_the_wait() -> None:
         assert not hired_within_wait(two, date(2025, 1, 1), _MARCH)
         assert hired_within_wait(two, date(2024, 12, 1), _MARCH)
         assert not hired_within_wait(two, date(2012, 1, 1), date(2012, 2, 1))
+
+
+def test_which_levels_step_after_plain_months_on_them() -> None:
+    """One wait for every hire; not two waits, a service count or a cutoff."""
+    level = load_ccnl("vigilanza-privata-assiv").level_by_code("5")
+    assert steps_on_months(level)
+    shorter = TransitionHireBand(hired_from=date(2025, 1, 1), after_months=12)
+    bands = (*level.transition_hire_bands, shorter)
+    for change in (
+        {"transition_hire_bands": bands},
+        {"transition_service_months": 18},
+        {"transition_by": date(2026, 1, 1)},
+        {"transition_to": None},
+        {"transition_after_months": None},
+    ):
+        assert not steps_on_months(level.model_copy(update=change))

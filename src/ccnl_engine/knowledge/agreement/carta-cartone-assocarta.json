@@ -120,8 +120,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3079,8 +3078,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
-    "verification_status": "unverified",
-    "source_hash": "38e918c46b0c7a46959e8cb1f32679a9dafc27115b8116f95430c28c89ce38b7",
+    "source_hash": "70df4d19e9e27443b24e6ce5ffce3aa46b256c9f89cbb427ff91467901513e52",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

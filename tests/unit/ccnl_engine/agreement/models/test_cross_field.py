@@ -158,19 +158,6 @@ class TestCoverage:
 class TestVerification:
     """CCNLVerification: defaults, field acceptance, and legacy coercion."""
 
-    def test_confidence_defaults_to_unverified(self) -> None:
-        """verification.confidence defaults to 'unverified' when block is absent."""
-        data = make_ccnl_dict()
-        result = _validate(data)
-        assert result.verification.confidence == "unverified"
-
-    def test_confidence_accepted(self) -> None:
-        """An explicit confidence value is stored as-is."""
-        data = make_ccnl_dict()
-        data["verification"] = {"confidence": "needs_review"}
-        result = _validate(data)
-        assert result.verification.confidence == "needs_review"
-
     def test_verified_cases_defaults_to_zero(self) -> None:
         """verified_cases defaults to 0 when not supplied."""
         data = make_ccnl_dict()

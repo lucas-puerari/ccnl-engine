@@ -73,7 +73,7 @@ class Agreement:
         slug: File name without extension.
         sector: Tax sector.
         workers: Estimated workers covered, 0 when not stated.
-        readiness: Readiness tier, ``exploratory`` when not stated.
+        readiness: Readiness tier, ``draft`` when not stated.
         review_due: Next review date, ``None`` when not set.
         owner: Who monitors the CCNL, ``None`` when not set.
         aggregator: Whether the main source is an aggregator.
@@ -122,7 +122,7 @@ def agreements() -> list[Agreement]:
                 slug=path.stem,
                 sector=data["meta"]["tax_sector"],
                 workers=workers(data["meta"].get("workers_estimate")),
-                readiness=verification.get("readiness", "exploratory"),
+                readiness=verification.get("readiness", "draft"),
                 review_due=verification.get("review_due"),
                 owner=verification.get("owner"),
                 aggregator=_host(data) in AGGREGATORS,
@@ -175,11 +175,16 @@ def build_page(items: list[Agreement]) -> str:
         "# Review plan",
         "",
         (
-            "The CCNLs of one tax sector share its INPS and tax rules, so the plan "
-            "groups them by sector: the shared rules are verified once for the "
-            "group, and the CCNL of the first review round anchors it. Before "
-            "rules derived from the same source are promoted for the other CCNLs "
-            "of a group, at least one more CCNL of the group is reviewed in full."
+            "CCNLs are grouped by tax sector because they share INPS and tax "
+            "rules. A first contract anchors each group's review. Before "
+            "promoting rules drawn from the same source for another contract, "
+            "review one more contract in that group in full. Groups and "
+            "contracts are ranked by workers covered, then by weak rules. "
+            "Worker counts are CNEL figures or estimates; repeated counts for "
+            "sections of one agreement make group totals unsuitable as unique "
+            "worker totals. An aggregator uses a table service instead of a "
+            "contracting party or official source and should be re-sourced "
+            "first."
         ),
         "",
         (
