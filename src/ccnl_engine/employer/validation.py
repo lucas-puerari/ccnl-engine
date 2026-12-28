@@ -252,6 +252,7 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         "provincial_pay_element",
         "second_level_premium",
         "cigs_indotto",
+        "building_reduction",
         "sickness_window_counting",
         "permit_carryover",
         "legacy_section_applicable",

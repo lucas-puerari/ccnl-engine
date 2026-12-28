@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.facade import PublicPensionFund
 from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
+from ccnl_engine.contribution.building.models import BuildingReduction
 from ccnl_engine.contribution.cigs.models import CigsIndotto
 from ccnl_engine.contribution.cuaf.models import CuafExemption
 from ccnl_engine.contribution.exemption.models import ReliefExclusion
@@ -137,6 +138,7 @@ class InpsRawRates(BaseModel):
     cigs_indotto: CigsIndotto | None = None
     base_whole_euro: bool = True
     zone_reduction: ZoneReduction | None = None
+    building_reduction: BuildingReduction | None = None
     sick_pay_supplements: dict[str, SickPaySupplement] = {}
     fpls: FplsRules | None = None
     insured_groups: dict[str, InsuredGroup] = {}

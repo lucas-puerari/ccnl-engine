@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, model_validator
 
 from ccnl_engine.agreement.facade import PublicPensionFund
 from ccnl_engine.contribution.additional_ivs.models import AdditionalIvsRule
+from ccnl_engine.contribution.building.models import BuildingReduction
 from ccnl_engine.contribution.cigs.models import CigsIndotto
 from ccnl_engine.contribution.cuaf.models import CuafExemption
 from ccnl_engine.contribution.exemption.models import ReliefExclusion
@@ -161,7 +162,8 @@ class InpsRates(BaseModel):
     ``employer_fixed_term_rate_by_category`` overrides the employer rate of
     a fixed-term worker of a category (the operai agricoli a tempo
     determinato owe no Fondo di garanzia TFR); ``zone_reduction`` is the cut
-    of the agricultural zones, ``zone_reduction_open`` flags an unsaid zone.
+    of the agricultural zones, ``zone_reduction_open`` flags an unsaid zone;
+    ``building_reduction`` the yearly cut of the building firms.
     ``sick_pay_supplements`` are the additional sickness contributions of
     the employers of an INPS sick-pay regime, by regime id;
     ``relief_excluded`` the part of the rate no exemption cuts.
@@ -204,6 +206,7 @@ class InpsRates(BaseModel):
     employer_fixed_term_rate_by_category: dict[WorkerCategory, NonNegativeRate] = {}
     zone_reduction: ZoneReduction | None = None
     zone_reduction_open: bool = False
+    building_reduction: BuildingReduction | None = None
     sick_pay_supplements: dict[str, SickPaySupplement] = {}
     fpls: FplsRules | None = None
     insured_groups: dict[str, InsuredGroup] = {}

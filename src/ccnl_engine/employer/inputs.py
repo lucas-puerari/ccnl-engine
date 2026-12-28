@@ -111,6 +111,12 @@ class EmployerProfile:
             and 75% in a zona particolarmente svantaggiata (INPS circ.
             43/2026 par. 7).  ``None`` means not known: an agricultural run
             is charged the full rates and has a ``missing_fact`` blocker.
+        building_reduction: Whether the INPS admitted the building firm to the
+            yearly cut of the contributions other than the pension ones on
+            its full-time operai (D.L. 244/1995 art. 29 c. 2, form Rid-Edil,
+            code 7N; INPS circ. 131/2026).  State ``False`` for a worker whose
+            hours a solidarity contract reduces.  ``None`` means not known:
+            the employer cost takes no cut, with a notice.
         inps_sector: INPS sector of the classification of the employer (art.
             49 L. 88/1989), by the activity it carries out: a CCNL applied
             by employers of more than one sector (Logistica: an autotrasporto
@@ -217,7 +223,7 @@ class EmployerProfile:
             ``activity`` is not an :class:`EmployerActivity` value,
             ``agricultural_zone`` not an :class:`AgriculturalZone` value,
             ``inps_sector`` not a :class:`TaxSector` value or
-            ``public_life_insurance``, ``fis_reduction``,
+            ``public_life_insurance``, ``fis_reduction``, ``building_reduction``,
             ``provincial_pay_element``, ``second_level_premium``,
             ``permit_carryover``, ``legacy_section_applicable``,
             ``solidarity_fund_covered``, ``extra_legem_fund_member`` or
@@ -241,6 +247,7 @@ class EmployerProfile:
     second_level_premium: bool | None = None
     subsector: str | None = None
     agricultural_zone: AgriculturalZone | None = None
+    building_reduction: bool | None = None
     inps_sector: TaxSector | None = None
     contractual_funds: frozenset[str] | None = None
     funds_joined_on: Mapping[str, date] = field(default_factory=FrozenDict[str, date])

@@ -10,7 +10,7 @@
 | **Workers** | 382,820 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 11 of 168 |
+| **Clauses modelled** | 12 of 169 |
 
 [← Contracts index](index.md)
 
@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2026-02-23 |
-| **Last review** | 2026-12-25 |
+| **Last review** | 2026-12-28 |
 | **Latest salary tranche** | 2027-01-01 |
 
 ## Review history
@@ -70,6 +70,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-09-18: maintainer"
     **Scope:** Whole file. The values checked were not recorded.
@@ -151,6 +152,11 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - The hours of one date had no limit: 7 hours and 12 minutes took off 94.69 where the day is 78.91. They stop at the day, our reading.
     - The strike shorter than the day keeps the price of each hour, as its clause says.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.
+
+    - The festive band also covers a Sunday worked with the weekly rest on another day. On a base of 14.025355 euro an hour: about 2.10 more by day, 2.81 at night.
 
 ## Salary table
 

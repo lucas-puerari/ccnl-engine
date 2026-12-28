@@ -24,6 +24,10 @@ from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
 from ccnl_engine.compensation.una_tantum.decisions import una_tantum_decisions
+from ccnl_engine.contribution.building.services import (
+    building_decisions,
+    building_reduced,
+)
 from ccnl_engine.contribution.ceiling.services import (
     IvsCeiling,
     ivs_ceiling_decision,
@@ -228,6 +232,7 @@ def _amounts_on(
     computed = _compute_amounts(inp)
     amounts, breakdown, tax, plan = computed
     amounts, breakdown = exempted(ctx, amounts, breakdown)
+    amounts, breakdown = building_reduced(ctx, amounts, breakdown)
     return RunAmounts(
         amounts, breakdown, tax, plan, ivs, minimum, whole_euro=whole_euro
     )
@@ -271,6 +276,7 @@ def run_decisions(
         + meal_benefit_decisions(ctx)
         + una_tantum_decisions(ctx)
         + exemption_decisions(ctx, run.contribution_breakdown)
+        + building_decisions(ctx, run.contribution_breakdown)
         + amounts.decisions
         + caller_supplied_decisions(
             request.events,
