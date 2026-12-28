@@ -1377,7 +1377,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-lapidei-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "ac71753874319d5d60e04e73746463db829282f151be22526e6d13b34185d04d",
+      "source_hash": "7f748e205ff42575621fa72bfa969a68c90a0f37cb6903594d106bd628063e89",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/legno-lapidei-artigianato-confartigianato.json.gz"
@@ -4018,7 +4018,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6f7a9d50db5d945a22ae10d457c05e34f34d7c1457283952d14a537fdccebec6",
+      "source_hash": "1f1f1354b571b967c7f71621b4b10dffa4ec8a72a4c19f4c8cca8e55580b466c",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/legno-lapidei-artigianato-confartigianato.json.gz",

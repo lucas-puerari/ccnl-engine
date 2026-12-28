@@ -1476,7 +1476,7 @@
       "clause": "Art. 56(5)",
       "text": 6,
       "page": 5,
-      "quote": "Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.",
+      "quote": "La retribuzione iniziale dell'apprendista che abbia già prestato altri periodi di tirocinio presso altre imprese è quella relativa al semestre nel quale il precedente periodo è stato interrotto.",
       "requirement_ids": [
         "prior_service_2018"
       ]
@@ -1523,6 +1523,72 @@
       "quote": "E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).",
       "requirement_ids": [
         "reinsertion_sickness_70_days_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "administrative_office",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "Per gli impiegati amministrativi la durata del periodo di apprendistato è fissata in 3 anni.",
+      "requirement_ids": [
+        "apprenticeship_office_duration_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "group_maximum",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "La durata massima del contratto professionalizzante è fissata sulla base delle seguenti misure in relazione al settore e alla qualificazione da raggiungere: durata: 5 anni; durata: 2 anni e 6 mesi.",
+      "requirement_ids": [
+        "apprenticeship_group_duration_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "net_ceiling",
+      "clause": "Art. 56(8)",
+      "text": 6,
+      "page": 6,
+      "quote": "La retribuzione dell'apprendista non potrà superare — per effetto delle minori trattenute contributive - là retribuzione netta del lavoratore non apprendista di analogo livello; la stessa regola si applica al lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per il periodo successivo qualificazione.",
+      "requirement_ids": [
+        "apprenticeship_net_ceiling_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "pmi_maximum",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.",
+      "requirement_ids": [
+        "apprenticeship_pmi_duration_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "prior_qualification_maximum",
+      "clause": "Art. 56(8)",
+      "text": 6,
+      "page": 7,
+      "quote": "Resta inteso che qualora la durata dell’apprendistato per la qualifica o il diploma professionale sia pari alla durata del contratto di apprendistato professionalizzante, l'apprendista dovrà comunque svolgere ulteriore periodo di apprendistato professionalizzante. In questo caso la durata massima è di 1 anno.",
+      "requirement_ids": [
+        "apprenticeship_extra_year_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "relevant_title",
+      "clause": "Art. 56(6)",
+      "text": 6,
+      "page": 5,
+      "quote": "Agli apprendisti in possesso di titolo di studio post-obbligo, o di attestato di qualifica professionale, attinenti le mansioni per le quali viene assunto con contratto di apprendistato, la durata è ridotta di sei mesi.",
+      "requirement_ids": [
+        "apprenticeship_qualification_reduction_2018"
       ]
     }
   ],
@@ -1766,6 +1832,14 @@
       "page": 25,
       "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018",
       "reason": "One-time June 2018 payroll deduction, not due in current payroll; union members and workers who opted out were exempt."
+    },
+    {
+      "institute": "apprenticeship_training_hours",
+      "clause": "Art. 56(11)",
+      "text": 6,
+      "page": 8,
+      "quote": "Per garantire un’idonea formazione tecnico-professionale all’apprendista, le parti concordano che l'impresa dovrà erogare, durante il periodo di apprendistato, 80 ore medie annue di formazione, ivi compresa la formazione in sicurezza prevista dall’Accordo Stato-Regioni del 21 dicembre 2011.",
+      "reason": "Employer training delivery obligation: eighty annual hours include safety training; the annual average does not itself specify a distinct payslip amount."
     }
   ],
   "perimeter_verified": false,

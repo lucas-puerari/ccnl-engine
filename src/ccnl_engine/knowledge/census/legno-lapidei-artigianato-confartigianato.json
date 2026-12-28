@@ -58,6 +58,108 @@
       "remediation": "Art. 41 p. 37: 'licenziamento o dimissioni' pays accrued twelfths; 'frazione di mese superiore ai 15 giorni' counts as a month. The engine pays EUR 0 for 15 January days and EUR 125.65 for 16 on termination at wood D, regardless of the caller's termination reason."
     },
     {
+      "id": "apprenticeship_extra_year_2018",
+      "institute": "apprenticeship",
+      "variant": "prior_qualification_maximum",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(8) PDF p. 7"
+      },
+      "discriminant": "prior_qualification_maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_perimeter_text.py::test_additional_year_ends_on_the_employer_stated_date"
+      ],
+      "remediation": "The employer states the previous qualification apprenticeship and twelve-month end: Art. 56(8) p. 7: \"ulteriore periodo di apprendistato professionalizzante. In questo caso la durata massima è di 1 anno.\"; wood D rises from EUR 1147.80 to EUR 1579.87 after the contributory net ceiling."
+    },
+    {
+      "id": "apprenticeship_group_duration_2018",
+      "institute": "apprenticeship",
+      "variant": "group_maximum",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(6) PDF p. 5"
+      },
+      "discriminant": "group_maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_perimeter_text.py::test_group_limits_are_reflected_in_the_training_tracks"
+      ],
+      "remediation": "Art. 56(6) p. 5: \"La durata massima del contratto professionalizzante è fissata sulla base delle seguenti misure in relazione al settore e alla qualificazione da raggiungere\"; both wood and stone set five years for the first two groups and \"durata: 2 anni e 6 mesi\" for the third. The employer states the qualifying group and agreed training end: wood D at month 59 earns EUR 1557.72 and wood E at month 29 EUR 1475.18."
+    },
+    {
+      "id": "apprenticeship_net_ceiling_2018",
+      "institute": "apprenticeship",
+      "variant": "net_ceiling",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(8) PDF p. 6"
+      },
+      "discriminant": "net_ceiling",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.apprentice_net_cap",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_perimeter_text.py::test_net_ceiling_applies_after_training"
+      ],
+      "remediation": "Art. 56(8) p. 6: \"La retribuzione dell'apprendista non potrà superare — per effetto delle minori trattenute contributive - là retribuzione netta del lavoratore non apprendista di analogo livello; la stessa regola si applica al lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per il periodo successivo qualificazione.\"; the qualified worker comparison caps the reduced-contribution gross after training. Wood D after completion receives EUR 1579.87 instead of EUR 1639.71 with reduced contributions."
+    },
+    {
+      "id": "apprenticeship_office_duration_2018",
+      "institute": "apprenticeship",
+      "variant": "administrative_office",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(6) PDF p. 5"
+      },
+      "discriminant": "administrative_office",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_perimeter_text.py::test_office_term_and_relevant_certificate_change_completion_pay"
+      ],
+      "remediation": "The employer records administrative duties and the agreed three-year completion. Art. 56(6) p. 5: \"Per gli impiegati amministrativi la durata del periodo di apprendistato è fissata in 3 anni.\"; wood E at month 30 earns EUR 1475.18 until completion."
+    },
+    {
+      "id": "apprenticeship_pmi_duration_2018",
+      "institute": "apprenticeship",
+      "variant": "pmi_maximum",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(6) PDF p. 5"
+      },
+      "discriminant": "pmi_maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_pmi_apprenticeship_ends_at_36_months_for_both_materials"
+      ],
+      "remediation": "The employer states PMI subsector and completion at 36 months: Art. 56(6) p. 5: \"Per le piccole e medie imprese la durata massima dell’apprendistato è ridotta a 3 anni a tutti gli effetti contrattuali, ivi compresi quelli retributivi.\"; wood PMI D moves from EUR 1485.64 to EUR 1650.71."
+    },
+    {
+      "id": "apprenticeship_qualification_reduction_2018",
+      "institute": "apprenticeship",
+      "variant": "relevant_title",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(6) PDF p. 5"
+      },
+      "discriminant": "relevant_title",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_perimeter_text.py::test_relevant_title_shortens_the_office_term"
+      ],
+      "remediation": "The employer documents the title relevant to the duties and moves the agreed end six months earlier: Art. 56(6) p. 5: \"Agli apprendisti in possesso di titolo di studio post-obbligo, o di attestato di qualifica professionale, attinenti le mansioni per le quali viene assunto con contratto di apprendistato, la durata è ridotta di sei mesi.\"; wood E at completion rises from EUR 1475.18 to EUR 1496.18 with the net ceiling."
+    },
+    {
       "id": "apprenticeship_suspension_end_2018",
       "institute": "apprenticeship",
       "variant": "suspension_end_2018",
@@ -1259,7 +1361,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_prior_service_text.py::test_documented_prior_service_starts_in_credited_semester"
       ],
-      "remediation": "2018 renewal Art. 56(5) PDF p. 5: \"Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.\" Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%."
+      "remediation": "2018 renewal Art. 56(5) PDF p. 5: \"Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.\" Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%. Art. 56(5) p. 5: \"La retribuzione iniziale dell'apprendista che abbia già prestato altri periodi di tirocinio presso altre imprese è quella relativa al semestre nel quale il precedente periodo è stato interrotto.\"; documented earlier service also places initial pay at the interrupted semester."
     },
     {
       "id": "probation_exit_lapidei_no_notice",
