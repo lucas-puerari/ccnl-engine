@@ -2095,9 +2095,11 @@
       "discriminant": "intermedi_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement intermedi overlap holiday 1/26 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_intermedio_gets_the_sunday_overlap_as_well"
+      ],
+      "remediation": "Art. 98 patron-saint coincidence with a second holiday (2/26) is not tested; November 2026 Sunday 1/26 is EUR 71.28."
     },
     {
       "id": "sunday_holiday_night_54",

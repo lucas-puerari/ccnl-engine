@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "c135277a0e133dc971d91112b40283ed2e045ad2f5332ba0839b010901eba28a",
+    "source_hash": "3d74c4128a557bd8768b8f989f2de81d254c32bb6926c9f688b2154e1d0aa3dd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8023,6 +8023,28 @@
         ],
         "findings": [
           "Art. 33: \"In caso di particolari esigenze di intensificazione dell’attività produttiva, i permessi per riduzione di orario annualmente spettanti potranno essere monetizzati, secondo modalità e limiti definiti a livello aziendale.\" Protocol: \"di monetizzare i permessi per ROL\" is conditional on a company agreement. No national cashout amount or date can be computed without that agreement. Keep ROL as leave in the national model; December without a company agreement pays no automatic cashout."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-intermedi-overlap",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:07:22.000190+01:00 Art. 98 PDF p. 100, Sunday overlap for intermedi.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "census.sunday_holiday_intermedi_overlap_1_26"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 98: \"Nel caso di coincidenza di uno dei giorni festivi di cui sopra con la domenica o con altro giorno festivo o con il sabato o con il periodo feriale, verrà corrisposto in aggiunta alla retribuzione un importo pari a 1/26 della retribuzione stessa.\" At level 3, 1853.17 / 26 rounds to EUR 71.28 for 1 November 2026. Intermedio uses the shared impiegato legal category."
         ]
       }
     ]

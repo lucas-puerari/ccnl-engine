@@ -68,6 +68,24 @@ def test_intermedio_christmas_month() -> None:
     ] == [Decimal("1853.17")]
 
 
+def test_intermedio_gets_the_sunday_overlap_as_well() -> None:
+    """Art. 98 p. 100: 1 November 2026 on Sunday adds 1853.17 / 26 = 71.28."""
+    result = run(
+        11,
+        ccnl="tessile-smi",
+        level="3",
+        category=WorkerCategory.IMPIEGATO,
+        hired=date(2026, 1, 1),
+        roles=frozenset({"intermedio"}),
+        funds=frozenset(),
+    )
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("sunday_holiday_")
+    ] == [Decimal("71.28")]
+
+
 @pytest.mark.parametrize(
     "category",
     [
