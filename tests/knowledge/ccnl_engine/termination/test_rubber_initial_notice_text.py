@@ -27,8 +27,11 @@ from ccnl_engine.inputs import (
 
 
 @pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
-def test_resignation_uses_starting_i_even_after_h_progression() -> None:
-    """The employer states initial I; H is paid today, but I owes two weeks."""
+@pytest.mark.parametrize(("initial", "days"), [("I", "14"), (None, "21")])
+def test_resignation_uses_starting_i_even_after_h_progression(
+    initial: str | None, days: str
+) -> None:
+    """Initial I owes two weeks, though paid at H; unstated, three as at H."""
     hired = date(2025, 1, 1)
     ended = date(2026, 6, 30)
     result = PayrollEngine.bundled().calculate_period(
@@ -40,7 +43,7 @@ def test_resignation_uses_starting_i_even_after_h_progression() -> None:
                 level_code="H",
                 contract_type=Apprentice(
                     months_elapsed=17,
-                    initial_level="I",
+                    initial_level=initial,
                     levels_below=1,
                 ),
                 employment_period=EmploymentPeriod(
@@ -57,4 +60,4 @@ def test_resignation_uses_starting_i_even_after_h_progression() -> None:
     (owed,) = (
         issue for issue in result.issues if issue.code == "notice_owed_by_worker"
     )
-    assert "14 unworked days" in owed.message
+    assert f"{days} unworked days" in owed.message

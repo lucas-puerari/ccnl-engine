@@ -17,6 +17,9 @@ from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.window.rules import day_after_months
 
+#: Categories whose seniority bands a CCNL states: executives have their own.
+_BANDED = (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO)
+
 
 class InjuryIntegrationBand(BaseModel):
     """Share of the pay the CCNL tops the INAIL indemnity up to, from a day.
@@ -240,14 +243,16 @@ class InjuryRules(BaseModel):
         return self
 
     def _check_categories(self) -> None:
-        for category in WorkerCategory:
+        if not self.seniority_bands:
+            return
+        for category in _BANDED:
             bands = [
                 b
                 for b in self.seniority_bands
                 if b.categories is None or category in b.categories
             ]
             starts = [b.seniority_months_from for b in bands]
-            if starts and (starts != sorted(set(starts)) or starts[0] != 0):
+            if starts != sorted(set(starts)) or starts[:1] != [0]:
                 msg = f"injury seniority bands overlap or lack month 0 for {category}"
                 raise ValueError(msg)
             if len({b.categories is None for b in bands}) > 1:

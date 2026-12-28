@@ -2136,7 +2136,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_rubber_initial_notice_text.py::test_resignation_uses_starting_i_even_after_h_progression"
+        "tests/knowledge/ccnl_engine/termination/test_rubber_initial_notice_text.py::test_resignation_uses_starting_i_even_after_h_progression[I-14]"
       ],
       "remediation": "Signed base Art. 2 A c. 15, PDF pp. 22-23: 'I termini saranno quelli corrispondenti al livello di inquadramento iniziale del rapporto di apprendistato'. The employer states initial I in Apprentice.initial_level even after H progression: the resignation owes 14 calendar days of notice rather than H's 21; current H pay remains unchanged."
     },
