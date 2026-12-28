@@ -811,6 +811,44 @@
           "section": "Art. 140 - Minimi tabellari, prima tranche, column 'Minimo tabellare in vigore al 29 febbraio 2024'",
           "quote": "5°            1.315,12         91,36               1.406,48"
         }
+      },
+      {
+        "signed_on": "2026-12-04",
+        "tables_from": "2027-03-01",
+        "source": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "16",
+          "section": "Art. 140, increments table",
+          "quote": "I minimi tabellari sono incrementati, a regime, di euro 201,00 lordi mensili per il 3° livello."
+        },
+        "minimum_before": {
+          "5": "1502.19",
+          "4": "1614.12",
+          "4S": "1674.10",
+          "3": "1726.37",
+          "3S": "1742.20",
+          "2": "1878.26",
+          "1": "2156.38",
+          "Q": "2436.76"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "16",
+          "section": "Art. 140, increments table",
+          "quote": "Per gli altri livelli di inquadramento l’incremento è determinato in proporzione al rapporto tra il minimo tabellare del livello e quello del 3° livello vigenti al 1° dicembre 2026."
+        }
       }
     ],
     "fourteenth_prior_extra_offset": {
@@ -1038,7 +1076,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1502.19",
             "provenance": {
               "status": "verified",
@@ -1064,6 +1102,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1563.41",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1502.19 + printed tranche 61.22 = 1563.41 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1589.65",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1563.41 + printed tranche 26.24 = 1589.65 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1650.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1589.65 + printed tranche 61.22 = 1650.87 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1677.09",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1650.87 + printed tranche 26.22 = 1677.09 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1198,7 +1360,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1614.12",
             "provenance": {
               "status": "verified",
@@ -1224,6 +1386,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1679.90",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1614.12 + printed tranche 65.78 = 1679.90 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1708.09",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1679.90 + printed tranche 28.19 = 1708.09 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1773.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1708.09 + printed tranche 65.78 = 1773.87 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1802.05",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1773.87 + printed tranche 28.18 = 1802.05 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1424,7 +1710,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1674.10",
             "provenance": {
               "status": "verified",
@@ -1450,6 +1736,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1742.32",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1674.10 + printed tranche 68.22 = 1742.32 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1771.56",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1742.32 + printed tranche 29.24 = 1771.56 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1839.78",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1771.56 + printed tranche 68.22 = 1839.78 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1869.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1839.78 + printed tranche 29.23 = 1869.01 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1682,7 +2092,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1726.37",
             "provenance": {
               "status": "verified",
@@ -1708,6 +2118,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1796.72",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1726.37 + printed tranche 70.35 = 1796.72 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1826.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1796.72 + printed tranche 30.15 = 1826.87 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1897.22",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1826.87 + printed tranche 70.35 = 1897.22 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1927.37",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1897.22 + printed tranche 30.15 = 1927.37 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1842,7 +2376,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1742.20",
             "provenance": {
               "status": "verified",
@@ -1868,6 +2402,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1813.19",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1742.20 + printed tranche 70.99 = 1813.19 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1843.62",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1813.19 + printed tranche 30.43 = 1843.62 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1914.61",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1843.62 + printed tranche 70.99 = 1914.61 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1945.04",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1914.61 + printed tranche 30.43 = 1945.04 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2045,7 +2703,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1878.26",
             "provenance": {
               "status": "verified",
@@ -2071,6 +2729,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1954.80",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 1878.26 + printed tranche 76.54 = 1954.80 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1987.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 1954.80 + printed tranche 32.80 = 1987.60 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "2064.14",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 1987.60 + printed tranche 76.54 = 2064.14 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "2096.94",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 2064.14 + printed tranche 32.80 = 2096.94 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2248,7 +3030,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "2156.38",
             "provenance": {
               "status": "verified",
@@ -2274,6 +3056,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "2244.25",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2156.38 + printed tranche 87.87 = 2244.25 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "2281.91",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2244.25 + printed tranche 37.66 = 2281.91 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "2369.78",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2281.91 + printed tranche 87.87 = 2369.78 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "2407.45",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2369.78 + printed tranche 37.67 = 2407.45 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2451,7 +3357,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "2436.76",
             "provenance": {
               "status": "verified",
@@ -2477,6 +3383,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "2536.06",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2436.76 + printed tranche 99.30 = 2536.06 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "2578.62",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2536.06 + printed tranche 42.56 = 2578.62 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "2677.92",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2578.62 + printed tranche 99.30 = 2677.92 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "2720.47",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2677.92 + printed tranche 42.55 = 2720.47 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2743,7 +3773,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "f96b7c1a472918f028279083982fad7df3c1549813f3581da547f4c9af37c295",
+    "source_hash": "c5537a7b5c20a114d9c1ae13b7ed7413afbe9d2af4cc2c2488c6812e431aa6f4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6252,6 +7282,29 @@
           "INCOMPLETE on its reading, corrected after it with the words of the page: the 70% is a ceiling, on the TFR at the date of the request, for four purposes and within 10% of the staff a year.",
           "CHOICE: 3,000.00 paid in January 2026 out of 15,000.00 with 1,000.00 of revaluations are taxed 644.37; its own count is 644.00, on the fund before the quota of the month. The law gives no formula for the share of the revaluations.",
           "PROGRAM, not shown by the runs it had: an advance without the TFR accrued before it, the limits not checked, TfrFundBalance and the end of the employment."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-minimi",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Four tabular increases checked against the signed scan, page 16; resulting minima are arithmetic, not printed.",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "parameters.renewals"
+        ],
+        "rechecks": [],
+        "outcome": "verified",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Eight printed rows reconcile to their totals; all 32 calculated minima are derived from the December 2026 minima."
         ]
       }
     ],
