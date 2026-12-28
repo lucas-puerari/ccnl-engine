@@ -2291,7 +2291,7 @@
       "institute": "base_salary",
       "variant": "all",
       "discriminant": "applies_when.trigger = owed",
-      "rule": "Annual welfare EUR 120 first due August 2027, eligibility at 31 July including probation, three months for fixed-term, prorated for part time, no TFR. Existing welfare_credit checks service at 1 January or year end, not 31 July: amount must not silently be omitted. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "rule": "Annual welfare EUR 120 first due August 2027, eligibility at 31 July after completion of probation, three months for fixed-term, prorated for part time, no TFR. Existing welfare_credit checks service at 1 January or year end, not 31 July: amount must not silently be omitted. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
       "state": "absent",
       "remediation": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules.",
