@@ -99,6 +99,11 @@
         "kind": "info",
         "capability": "equalisation_element",
         "text": "OPEN PAY GAP. Art. 12 F of the signed 2022 CCNL, PDF p. 17: 'Tale importo annuo, pari a 300 euro lordi, uguale per tutti i lavoratori, sarà erogato con la retribuzione dei mesi di gennaio di ogni anno'. Renewal signed 11 November 2024, PDF p. 4: 'Con decorrenza dal 1° gennaio 2025 l'importo dell’E.G.R. è elevato a 350,00 euro lordi annui, con corresponsione da gennaio 2026.' The January 2026 amount is EUR 350, NOT EUR 300; neither is computed yet. Sources: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1; https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3."
+      },
+      {
+        "kind": "info",
+        "capability": "board_lodging",
+        "text": "OPEN PAY GAP. Signed 2022 art. 64, PDF p. 80: \"L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro ferme restando le misure più elevate che fossero in atto aziendalmente o territorialmente per le aziende della categoria.\" EUR 0.34 per month with no canteen or unable to use it for service reasons is not computed. Higher local rates not read. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
       }
     ]
   },
@@ -2116,7 +2121,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "473e5698fa49b86417455a4d1456564d40ef15c2ebe1c07e672a0bd31eab3681",
+    "source_hash": "d9580bfc8306edd38228b5d342e978e45ef195c17eaeee9bce564add09acb5e1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4423,6 +4428,28 @@
         ],
         "findings": [
           "Art. 30: \"Durante il periodo di prova la risoluzione del rapporto di lavoro potrà essere richiesta, da ciascuna delle due parti, in qualsiasi momento, senza preavviso nè indennità sostitutiva.\" Both sides owe EUR 0 in lieu at level 3 on 10 March 2026."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-audit-41-80",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 14:45:56 CET. 2022 PDF pp. 41-80 page-by-page against the census; inspected art. 64 canteen rate.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.11",
+          "census.board_lodging_no_canteen_034"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 64 p. 80: \"L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro\". The EUR 0.34 monthly substitution remains absent; this audit does not claim computation. Other open rows are named per page in audit.md."
         ]
       }
     ]
