@@ -13,11 +13,13 @@ says so the average shift premiums of its year.
 from __future__ import annotations
 
 from dataclasses import replace
+from itertools import starmap
 from typing import TYPE_CHECKING
 
 from ccnl_engine.period.context.request.chain import base_chain
 from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.variable_pay.commission.rules import (
+    extra_month_chain,
     extra_month_commission,
     with_commission,
 )
@@ -58,9 +60,13 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
         )
         for chain, s in zip(whole, ctx.settlements, strict=True)
     )
-    if not any(paid) and held == whole:
+    floored = tuple(
+        extra_month_chain(chain, ccnl, request, settlement.kind.value)
+        for chain, settlement in zip(held, ctx.settlements, strict=True)
+    )
+    if not any(paid) and floored == whole:
         return chains
-    return tuple(map(with_commission, held, paid))
+    return tuple(starmap(with_commission, zip(floored, paid, strict=True)))
 
 
 def _level_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:

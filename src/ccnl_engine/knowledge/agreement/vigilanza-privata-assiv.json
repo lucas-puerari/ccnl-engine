@@ -2437,6 +2437,28 @@
           "The two GPG daily allowances enter only the thirteenth: ten nights at EUR 5.61 plus ten risk days at EUR 3.12 each month average EUR 87.30; administrative EUR 0.63 does not enter."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-assiv-commission-annual",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 34 p. 44 annual commission floor, checked 2026-12-28T14:32:05.899428+01:00",
+        "checked": [
+          "work_rules.commission_guarantee",
+          "census.base_salary_commission_producers"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Annual commissions EUR 12,000/12 below level 4 minimum EUR 1,468.88 in June 2026: fourteenth EUR 1,468.88, not EUR 2,000; two April ferie days add EUR 36.07 relative to fixed EUR 1,000."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5186,7 +5208,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "ae9669abb72ea9d0f6fa1fd05aebec68ff4ec8d3f669813066fc77112c7b9d28",
+    "source_hash": "131d1ed40044ec95eba4d918cad87f11f158aac5f5e6fd77943972b9ccb07e0f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6835,19 +6857,20 @@
           },
           "page": "44",
           "section": "Art. 34, subordinate producers and collectors",
-          "quote": "Tale inquadramento non produce effetti economici salvo, che il trattamento economico di fatto mensile, non risulti inferiore a quello dei livelli indicati al precedente comma che costituisce una retribuzione minima garantita. Il trattamento economico spettante a titolo di 13.ma e 14.ma mensilità o per il periodo di ferie, si determina dividendo l’ammontare delle provvigioni percepite nell’anno."
+          "quote": "Tale inquadramento non produce effetti economici salvo, che il trattamento economico di fatto mensile, non risulti inferiore a quello dei livelli indicati al precedente comma che costituisce una retribuzione minima garantita. Il trattamento economico spettante a titolo di 13.ma e 14.ma mensilità o per il periodo di ferie, si determina dividendo l’ammontare delle provvigioni percepite nell’anno. In caso di rapporto di lavoro inferiore all’anno l’ammontare delle provvigioni sarà diviso in dodicesimi, pari alla durata del rapporto stesso. Nel caso che la retribuzione mensile così determinata risulti inferiore al minimo garantito, si fa riferimento a tale minimo per la determinazione della retribuzione da prendere a base per le mensilità supplementari (13.ma e 14.ma) e per le ferie."
         },
-        "transformation": "A producer/collector whose agreed fixed monthly part and current commissions total less than the level table minimum receives the difference up to 100%; CommissionFacts.fixed_part names the agreed fixed amount. Extra months and ferie are not the sum of the fixed part and the commissions; art. 34 caps their base from below at the level minimum, a distinct rule still missing.",
+        "transformation": "For a subordinate producer with Employment.roles containing produttore_esattore, CommissionFacts.year_average is the annual commissions divided by the months of service (up to twelve). Extra months pay max(year_average, level minimum) alone, not fixed plus commissions. For ferie pay the difference between that floor and the fixed monthly pay for the leave days. The regular month keeps its 100% minimum.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-28T13:32:21.635684+01:00",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-28T13:32:21.635684+01:00",
+          "verified_at": "2026-12-28T14:32:05.899411+01:00",
           "verification_status": "verified",
-          "review_id": "2026-12-28-assiv-commission"
+          "review_id": "2026-12-28-assiv-commission-annual"
         }
-      }
+      },
+      "annual_floor_role": "produttore_esattore"
     }
   }
 }

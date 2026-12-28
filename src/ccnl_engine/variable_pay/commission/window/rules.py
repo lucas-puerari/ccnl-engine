@@ -144,6 +144,15 @@ def field_of(
         The name of a field of ``CommissionFacts``, ``None`` when the
         institute holds no commissions.
     """
+    rules = ccnl.work_rules
+    guarantee = None if rules is None else rules.commission_guarantee
+    role = None if guarantee is None else guarantee.annual_floor_role
+    if (
+        role is not None
+        and role in (request.roles or frozenset())
+        and window in {Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE}
+    ):
+        return "year_average"
     if commission_worker(ccnl, request):
         own = window not in {Window.FOURTEENTH, Window.OTHER}
         return (
@@ -201,6 +210,11 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
     else:
         extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
         read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
+    rules = ccnl.work_rules
+    guarantee = None if rules is None else rules.commission_guarantee
+    role = None if guarantee is None else guarantee.annual_floor_role
+    if role is not None and role in (request.roles or frozenset()):
+        read.add("year_average")
     for field in fields(facts):
         if field.name in read or field.name == "fixed_part":
             continue

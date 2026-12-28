@@ -37,6 +37,8 @@ if TYPE_CHECKING:
 
 __all__ = [
     "COMMISSION_AVERAGE",
+    "annual_floor",
+    "extra_month_chain",
     "extra_month_commission",
     "leave_commission",
     "monthly_commission",
@@ -107,7 +109,47 @@ def extra_month_commission(
         twelfths of the other elements; zero for another run.
     """
     window = _WINDOWS.get(kind)
-    return _ZERO if window is None else monthly_commission(ccnl, request, window)
+    if window is None or annual_floor(ccnl, request) is not None:
+        return _ZERO
+    return monthly_commission(ccnl, request, window)
+
+
+def annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the annual commission base for a producer's extra months and ferie.
+
+    Returns:
+        The greater of the level table minimum and the caller's annual
+        average; None for workers outside the clause or without that average.
+    """
+    work = ccnl.work_rules
+    guarantee = None if work is None else work.commission_guarantee
+    role = None if guarantee is None else guarantee.annual_floor_role
+    if guarantee is None or role is None or role not in (request.roles or frozenset()):
+        return None
+    facts = request.commission
+    if facts is None or facts.year_average is None:
+        return None
+    minimum = guarantee.annual_floor_minimum
+    if minimum is None:
+        minimum = ccnl.level_by_code(request.level_code).base_salary.value_at(
+            request.payment_date
+        )
+    return max(facts.year_average, minimum * guarantee.share)
+
+
+def extra_month_chain(
+    chain: MonthlyPayChain, ccnl: CCNL, request: PeriodCalculationRequest, kind: str
+) -> MonthlyPayChain:
+    """Replace producer fixed pay with the annual floor for an extra month.
+
+    Returns:
+        An unchanged chain when this clause does not apply; otherwise only
+        the larger of commissions and minimum, without adding the fixed part.
+    """
+    floor = annual_floor(ccnl, request)
+    if floor is None or kind not in _WINDOWS:
+        return chain
+    return replace(chain, base=floor, seniority=_ZERO, allowances=())
 
 
 def _ferie(event: object) -> bool:
@@ -124,6 +166,16 @@ def leave_commission(
         not read the average only are the amount stated for them, and those of a
         role of ``commission_levels`` the average alone.  Rounded.
     """
+    floor = annual_floor(ccnl, request)
+    if floor is not None:
+        facts = request.commission
+        fixed = None if facts is None else facts.fixed_part
+        if fixed is None:
+            fixed = ccnl.level_by_code(request.level_code).base_salary.value_at(
+                competence
+            )
+        taken = tuple(e for e in request.events if _ferie(e))
+        return money(day_off_pay(ccnl, request, competence, floor - fixed, taken))
     if not commission_worker(ccnl, request):
         taken = tuple(e for e in request.events if _ferie(e))
         own = role_leave_average(ccnl, request)

@@ -100,11 +100,16 @@
         "section": "Art. 34, produttori/esattori subordinati"
       },
       "discriminant": "commission_producers",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 34: monthly 100% minimum implemented, but extra months and ferie must pay max(annual average commissions, level minimum), not fixed plus average; add mechanism.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.commission_guarantee",
+      "calculation": "Monthly floor and annual commission floor for extra months and ferie",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_a_subordinate_producer_receives_the_monthly_minimum",
+        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_producer_extra_month_uses_annual_commissions_or_minimum[thirteenth-1000]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_producer_extra_month_uses_annual_commissions_or_minimum[fourteenth-1800]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_commission_text.py::test_producer_ferie_hold_annual_floor_instead_of_fixed_pay"
+      ],
+      "remediation": "The caller supplies annual commissions divided by the months of service (up to 12) as CommissionFacts.year_average; other annual windows not checked.",
       "origin": "text",
       "links": {
         "limitations": [],

@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.presence.rules import ferie_day_rate
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.commission.rules import (
+    extra_month_chain,
     extra_month_commission,
     leave_commission,
     monthly_commission,
@@ -96,6 +97,7 @@ def run_month_pay(
         tfr=False,
     )
     paid = extra_month_average(paid, ccnl, request, kind.value, fraction)
+    paid = extra_month_chain(paid, ccnl, request, kind.value)
     return with_commission(paid, extra_month_commission(ccnl, request, kind.value))
 
 
