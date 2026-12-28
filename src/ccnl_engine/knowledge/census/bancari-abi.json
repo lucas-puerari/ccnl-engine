@@ -214,15 +214,17 @@
       "institute": "base_salary",
       "variant": "complementary_post_2012",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 3 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Art. 3 c. 2, signed PDF pp. 11-12"
       },
       "discriminant": "complementary_post_2012",
-      "rule": "ccnl/bancari-abi:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 20% reduction to eligible complementary activity hires after 19 January 2012; test eligibility and amount."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#entry_pay",
+      "calculation": "Permanent.entry_pay selects 80% of tabular pay; employer certifies listed activity and hire after 19 January 2012.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_complementary_entry_text.py::test_a_new_complementary_hire_has_eighty_percent_of_the_table"
+      ],
+      "remediation": "Art. 3(2): EUR 548.47 difference at 3A1; entry_pay does not verify hire cutoff or assignment to a listed complementary activity."
     },
     {
       "id": "base_salary_conversion_ad_personam_absorbable",
