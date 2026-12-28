@@ -2476,6 +2476,28 @@
           "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py",
           "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-eleven-census-212507",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28 21:25:07 +0100: Compared the eleven census clauses to the supplied 2014, 2022 and 2024 texts and the changed cases.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "Notice boundaries, hourly absences and indirect accrual are exercised. Historical TFR and union delegation had completed cases. Firm activities, certification and leave approval are caller facts; the engine does not authenticate evidence."
+        ],
+        "checked": [
+          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py",
+          "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py",
+          "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py",
+          "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py",
+          "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py"
+        ]
       }
     ]
   },
@@ -9754,7 +9776,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "677a6f498e78778a39d108e68cc426b16a77dd4b9fe9dd618d0b751ca911d795",
+    "source_hash": "0a33c7a8a9f562867b7740dba55a231ef65137e8bdb36a79797a7ca9e9858ac8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

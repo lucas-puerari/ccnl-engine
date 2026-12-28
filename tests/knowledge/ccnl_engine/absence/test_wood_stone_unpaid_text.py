@@ -47,6 +47,17 @@ def test_unpaid_hour_uses_174_hourly_divisor() -> None:
     assert _run("1", None).unpaid_absence_deduction == Decimal("9.42")
 
 
+def test_half_hour_and_eight_separately_reported_hours() -> None:
+    """Art. 42 p. 37: 1,639.71 / 174 for the stated hourly absence.
+
+    Eight hourly absences without a stated full day use the hourly rate,
+    unlike one explicitly reported whole day under the declared /26 rule.
+    """
+    assert _run("0.5", None).unpaid_absence_deduction == Decimal("4.71")
+    assert _run("8", None).unpaid_absence_deduction == Decimal("75.39")
+    assert _run("8", 1).unpaid_absence_deduction == Decimal("63.07")
+
+
 def test_unpaid_day_uses_worker_favourable_daily_divisor() -> None:
     """Art. 72: one unpaid day; declared daily quota EUR 1,639.71 / 26."""
     assert _run("8", 1).unpaid_absence_deduction == Decimal("63.07")

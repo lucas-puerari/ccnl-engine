@@ -1784,9 +1784,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_seventh_level_notice_is_working_days"
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_seventh_level_notice_is_working_days",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_notice_skips_easter_monday"
       ],
-      "remediation": "The 2024 Art. 99 makes level 7 notice 15 working days; the test models three five-day weeks and does not cover a holiday within notice."
+      "remediation": "2024 art. 99 p. 6 says '15 giorni lavorativi': level 7 counts fifteen working days, skipping the national holiday on 6 April 2026; notice from 4 April ends 27 April rather than 24 April. The engine counts the stated five-day week and national holidays."
     },
     {
       "id": "termination_notice_wood_impiegati",
@@ -1801,9 +1802,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_office_notice_starts_on_half_month"
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_office_notice_starts_on_half_month",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_office_notice_after_midmonth_starts_at_month_end"
       ],
-      "remediation": "Art. 86 starts wood office notice at midmonth or month-end; the test starts after 10 March but does not exercise a notice at month-end."
+      "remediation": "2014 art. 86 p. 69 says 'dalla metà o dalla fine di ciascun mese': an office worker notified 10 March starts 16 March; one notified 20 March starts 1 April and finishes 30 April. The engine selects the next half-month boundary."
     },
     {
       "id": "termination_notice_wood_operai",
@@ -1818,9 +1820,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_manual_notice_can_start_any_day"
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_manual_notice_can_start_any_day",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_manual_f_has_fifteen_days_not_a_month"
       ],
-      "remediation": "The 2024 Art. 91 grants wood F 15 days instead of level D's one month; the any-day start test covers D only."
+      "remediation": "2024 art. 91 p. 5 says 'F 15 giorni', 'D 1 mese' and permits notice on any day of the week. The engine starts both 11 March 2026 after notice on 10 March; F ends 25 March while D ends 10 April."
     },
     {
       "id": "termination_tfr_stone_legacy",
@@ -1869,7 +1872,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_wood_manual_post_1990_full_thirtieths"
       ],
-      "remediation": "2014 signed CCNL art. 92 PDF p. 72: '- 30/30 della retribuzione giobale di fatto.' For service earned from 1 January 1990 the full annual continuous pay divided by 13.5 applies. Older accrued balances are not recalculated; caller must state historical entitlement as an individual balance."
+      "remediation": "2014 art. 92 p. 72 says '30/30 della retribuzione globale di fatto' from 1 January 1990. The engine uses full continuous pay / 13.5: March 2026 wood D accrues EUR 163.92; previously accrued balances remain caller-supplied, not recalculated."
     },
     {
       "id": "thirteenth_month_all",
@@ -1953,7 +1956,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_overnight_daily_allowance",
         "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_exactly_24_hours_has_no_discomfort_allowance"
       ],
-      "remediation": "2014 art. 48 bis PDF p. 47: the 20% daily discomfort allowance applies only after 24 hours; at exactly 24 hours it is EUR 0, at 25 hours it is EUR 13.22 for stone 5 January 2026 (EUR 1,718.71 / 26 x 20%); documented expense refunds are separate."
+      "remediation": "2014 art. 48 bis p. 47 says 'qualora questa superi le 24 ore': the engine pays EUR 0 at 24 hours and EUR 13.22 at 25 hours (stone 5, EUR 1,718.71 / 26 x 20%); expense refunds are separate."
     },
     {
       "id": "travel_allowance_wood_day",
@@ -1968,9 +1971,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_day_trip_worked_hours"
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_day_trip_worked_hours",
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_installation_firm_has_no_day_trip_work_premium"
       ],
-      "remediation": "Art. 48(A) excludes external-installation firms from the 15% worked-hour allowance; the eight-hour day-trip test does not state that exception."
+      "remediation": "2014 art. 48(A) p. 46 excludes external-installation firms from point 4's 15% worked-hour allowance. The caller supplies zero eligible hours for an installer: EUR 0 versus EUR 11.31 for eight eligible hours at wood D; the engine does not identify firm activities."
     },
     {
       "id": "travel_allowance_wood_overnight",
@@ -2059,7 +2063,7 @@
         "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_union_dues_text.py::test_signed_delegation_withholds_the_stated_january_amount",
         "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_union_dues_text.py::test_unknown_delegation_amount_blocks_withholding"
       ],
-      "remediation": "2022 renewal Art. 12 PDF p. 6: \"La delega dovrà specificare le generalità del lavoratore, l’indicazione dell’organizzazione sindacale cui l’azienda dovrà versare il contributo nonché la misura dello stesso che è commisurato all’1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno.\" The caller supplies EUR 16.40 for wood D in January 2026 (1% of EUR 1,639.71). Withhold only when a delegation exists; ask for an unstated amount."
+      "remediation": "2022 art. 12 p. 6 says 'la misura dello stesso ... commisurato all’1%' at 1 January. The caller supplies the signed delegation and EUR 16.40 (1% of wood D EUR 1,639.71); without delegation the engine deducts EUR 0 and with an unstated amount it blocks withholding. These cases are already covered."
     },
     {
       "id": "union_leave_assembly_10_hours",
@@ -2121,9 +2125,10 @@
       "calculation": "unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_hour_uses_174_hourly_divisor"
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_hour_uses_174_hourly_divisor",
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_half_hour_and_eight_separately_reported_hours"
       ],
-      "remediation": "Art. 42 fixes an hourly divisor of 174; the one-hour test does not cover a partial hour or a day reported as eight separate hours."
+      "remediation": "2014 art. 42 p. 37 fixes the divisor at 174: for wood D EUR 1,639.71, the engine deducts EUR 4.71 for half an hour and EUR 75.39 for eight hourly absences; one caller-stated whole day uses the declared /26 daily choice, EUR 63.07."
     },
     {
       "id": "unpaid_leave_education_both_sectors",
@@ -2177,7 +2182,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[lapidei-5]"
       ],
-      "remediation": "Art. 62 grants job retention for treatment up to three years to permanent employees with public-service documentation; the test only suspends March accrual."
+      "remediation": "2014 art. 62 pp. 63-64 preserves a permanent worker's job during documented rehabilitation up to three years and says the leave has no direct, indirect or deferred employer cost. The caller states certification and dates; a full month suspends EUR 1,654.01 wood D or EUR 1,731.46 stone 5 and 1.6667 ferie days, while ordinary service accrues them. Documents and job retention are caller facts."
     },
     {
       "id": "unpaid_leave_stone_personal_family",
@@ -2194,7 +2199,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_stone_personal_family_leave_excludes_ferie_and_tfr"
       ],
-      "remediation": "Art. 67 requires written request and documented grave personal or family need; the full-month absence test does not state those conditions."
+      "remediation": "2014 arts. 67 and 69 bis p. 65 require a written request for documented grave personal or family need and grant unpaid leave without TFR cost. The caller states the approved leave: stone 5 March 2026 earns zero ferie and TFR on absent wages; without it ordinary service earns 1.6667 ferie days. The engine cannot validate documents."
     },
     {
       "id": "violence_leave_additional_two_months",
@@ -2212,7 +2217,7 @@
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[10]",
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[11]"
       ],
-      "remediation": "The new 2024 article requires a certified protection path and excludes the 30% added-month indemnity from indirect and deferred benefits; tests check pay only."
+      "remediation": "2024 new violence-leave article p. 3 requires a certified protection path and says the additional two months' 30% tabular indemnity has no indirect or deferred effects. The caller states eligibility and prior days; October pays EUR 502.41 wood D with zero ferie and TFR from the leave. November's separate Sunday holiday yields EUR 1.98 TFR, not from the indemnity."
     },
     {
       "id": "worker_category_stone_entry_seven",

@@ -10,8 +10,11 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
+from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.events import GenderViolenceLeaveEvent
 from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.turismo_cases import run
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
@@ -37,3 +40,27 @@ def test_two_additional_months_pay_thirty_percent_of_the_table(month: int) -> No
         item.amount for item in result.pay_items if item.item_id.endswith("_evt0_own")
     ]
     assert paid == [Decimal("502.41")]
+    # The additional month has no indirect or deferred accrual under p. 3.
+    agreement = load_ccnl("legno-lapidei-artigianato-confartigianato")
+    assert all(
+        day
+        in unaccrued_days(
+            (GenderViolenceLeaveEvent(days=days, days_taken_before=Decimal(90)),),
+            agreement,
+        )
+        for day in days
+        if day.month == month
+    )
+    (ferie,) = (
+        balance
+        for balance in result.leave_balances
+        if balance.bucket is LeaveBucket.FERIE
+    )
+    assert ferie.accrued == Decimal(0)
+    (tfr,) = (
+        entry.amount
+        for entry in result.ledger_entries
+        if entry.account == "tfr_accrual"
+    )
+    # November retains TFR for the separate Sunday holiday payment, not for leave.
+    assert tfr == (Decimal(0) if month == 10 else Decimal("1.98"))

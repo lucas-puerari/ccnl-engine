@@ -108,3 +108,55 @@ def test_stone_seventh_level_notice_is_working_days() -> None:
     # Three five-day workweeks correspond to 21 calendar days of notice.
     assert due.inputs["notice_days"] == "21"
     assert due.inputs["notice_last_day"] == "2026-03-31"
+
+
+def test_stone_notice_skips_easter_monday() -> None:
+    """Art. 99 p. 6: fifteen working days skip Easter Monday, 6 April."""
+    due = decision(
+        terminate(
+            Leaver(
+                _ID, "7", date(2024, 1, 1), WorkerCategory.OPERAIO, subsector="lapidei"
+            ),
+            date(2026, 4, 3),
+        ),
+        "notice_indemnity_due",
+    )
+    assert due.inputs["notice_first_day"] == "2026-04-04"
+    assert due.inputs["notice_last_day"] == "2026-04-27"
+    assert due.inputs["notice_days"] == "24"
+
+
+def test_wood_office_notice_after_midmonth_starts_at_month_end() -> None:
+    """Art. 86 p. 69: disdetta on 20 March starts at the end of March."""
+    due = decision(
+        terminate(
+            Leaver(
+                _ID, "D", date(2024, 1, 1), WorkerCategory.IMPIEGATO, subsector="legno"
+            ),
+            date(2026, 3, 20),
+        ),
+        "notice_indemnity_due",
+    )
+    assert due.inputs["notice_first_day"] == "2026-04-01"
+    assert due.inputs["notice_last_day"] == "2026-04-30"
+
+
+def test_wood_manual_f_has_fifteen_days_not_a_month() -> None:
+    """2024 art. 91 p. 5: F gets fifteen days from any day, D a month."""
+
+    def worker(level: str) -> Leaver:
+        """Build a manual worker.
+
+        Returns:
+            The manual worker at the stated rank.
+        """
+        return Leaver(
+            _ID, level, date(2024, 1, 1), WorkerCategory.OPERAIO, subsector="legno"
+        )
+
+    f = decision(terminate(worker("F"), date(2026, 3, 10)), "notice_indemnity_due")
+    d = decision(terminate(worker("D"), date(2026, 3, 10)), "notice_indemnity_due")
+    assert f.inputs["notice_first_day"] == "2026-03-11"
+    assert f.inputs["notice_last_day"] == "2026-03-25"
+    assert f.inputs["notice_days"] == "15"
+    assert d.inputs["notice_days"] == "31"
