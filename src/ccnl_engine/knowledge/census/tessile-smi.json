@@ -645,14 +645,14 @@
       "variant": "home_worker_materials",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, punto 10 - Fornitura materiale"
       },
       "discriminant": "home_worker_materials",
-      "rule": "ccnl/tessile-smi:expense_reimbursement",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes",
       "calculation": "expense_reimbursement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement home-worker agreed ancillary supplies reimbursement; collect variant-specific test."
+      "remediation": "2022 PDF p. 202: \"facoltà di concordare, in base ai prezzi correnti, la misura del rimborso\"; employer supplies materials; exceptions locally agreed."
     },
     {
       "id": "expense_reimbursement_home_worker_two_percent",
