@@ -1121,9 +1121,9 @@
       "discriminant": "all",
       "rule": "ccnl/bancari-abi:long_term_care",
       "calculation": "long_term_care",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 72 c. 2, signed PDF p. 186: \"un contributo annuale pari, a far tempo dal 1° gennaio 2012, a € 100 pro capite a carico dell’impresa, da versare entro il mese di gennaio di ogni anno\". Still open: add signed-rule computation and payroll test."
+      "remediation": "Art. 72(2), p. 186: '€ 100 pro capite a carico dell’impresa, da versare entro il mese di gennaio': insurer premium, not worker pay."
     },
     {
       "id": "maternity_full_pay",
@@ -1677,15 +1677,15 @@
       "institute": "relocation_allowance",
       "variant": "areas_post_termination",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 115 comma 11, area move expenses upon termination"
+        "document_id": "cnel-221747",
+        "section": "Art. 119 c. 11, signed PDF p. 282"
       },
       "discriminant": "areas_post_termination",
       "rule": "ccnl/bancari-abi:relocation_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse travel/transport excluding per diem where area employee leaves within two years of relocation and resettles within six months at original or hiring location; test survivors too."
+      "remediation": "Art. 119(11), p. 282: 'rimborso delle spese di viaggio e di trasporto ... (escluse te diarie)': documented costs after exit, not wages."
     },
     {
       "id": "relocation_allowance_quadri_family",
@@ -1707,15 +1707,15 @@
       "institute": "relocation_allowance",
       "variant": "quadri_post_termination",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 93 comma 11, move expense on termination"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 c. 11, signed PDF p. 236"
       },
       "discriminant": "quadri_post_termination",
       "rule": "ccnl/bancari-abi:relocation_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Reimburse eligible post-termination travel/transport if employer transfer was within five years and new Italian residence obtained within one year; include qualifying survivors, exclude per diem; test."
+      "remediation": "Art. 97(11), p. 236: 'rimborso delle spese di viaggio e di trasporto ... (escluse le diarie)': post-exit costs, not wages."
     },
     {
       "id": "relocation_allowance_quadri_salary_percentage",
@@ -2536,15 +2536,15 @@
       "institute": "solidarity_fund",
       "variant": "extraordinary_lump",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Annex 10 art. 5 comma 1(b)"
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 5 c. 1(b), signed PDF p. 320"
       },
       "discriminant": "extraordinary_lump",
       "rule": "ccnl/bancari-abi:solidarity_fund",
       "calculation": "solidarity_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Determine whether this fund-administered one-off belongs in employer payroll; if so calculate 60% present value less correlated contributions using applicable ECB reference rate and test."
+      "remediation": "Annex 10 art. 5(1)(b), p. 320: 'Qualora l'erogazione avvenga su richiesta del lavoratore in unica soluzione': il Fondo eroga, not employer wages."
     },
     {
       "id": "solidarity_fund_generational_part_time",
@@ -3189,7 +3189,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "training",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/working_time/test_abi_retraining_text.py::test_a_month_with_in_shift_retraining_still_pays_the_whole_wage"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_retraining_text.py::test_a_month_with_in_shift_retraining_still_pays_the_whole_wage"
+      ],
       "remediation": "Art. 35(30-31), p. 78: PayrollRun.regular pays scheduled training normally, not EUR 90/day extra; test excludes out-of-shift training."
     },
     {
@@ -3524,7 +3526,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[complementary-area]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[complementary-area]"
+      ],
       "remediation": "Art. 2(3), p. 10: employer supplies level_code=1e2A after checking duties and hire date; test does not infer either fact."
     },
     {
@@ -3539,7 +3543,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_a_stably_assigned_higher_level_pays_the_new_grade"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_a_stably_assigned_higher_level_pays_the_new_grade"
+      ],
       "remediation": "Art. 99(7), p. 242: employer supplies assigned level_code or MonthSegment; test pays grade, not the 3h/day and 10-day threshold."
     },
     {
@@ -3554,7 +3560,12 @@
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-5]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-7]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-8]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-10]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-5]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-7]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-8]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[branch-10]"
+      ],
       "remediation": "Art. 91(4), p. 223: employer supplies level_code after staffing and duty assessment; test does not count part-timers or assess duties."
     },
     {
@@ -3569,7 +3580,11 @@
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-1]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-2]", "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-4]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-1]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-2]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[small-branch-4]"
+      ],
       "remediation": "Art. 101(5), p. 247: employer supplies level_code after headcount and reduced-operation classification; test does not validate staffing."
     },
     {
@@ -3584,7 +3599,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "worker_category",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[cashier]"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_classification_text.py::test_the_employer_classified_level_pays_its_signed_table[cashier]"
+      ],
       "remediation": "Art. 101(4), p. 246: employer supplies level_code=3A1 for cashier; test does not infer job profile from an unverified role."
     },
     {

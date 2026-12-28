@@ -1933,7 +1933,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "79e2799b0bd1284d3196a690c0a7f35c55dda3d8bdbdbd021f5e3a59cc4bdbc0",
+    "source_hash": "4109e96f177959e0c46fe5581ce48e57503829dc6609f132f0efedd1310d7547",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5876,6 +5876,30 @@
         ],
         "findings": [
           "Scheduled training retains the ordinary EUR 2,742.34 monthly wage at 3A1; the EUR 90 per person-day subsidy goes to the firm, not the employee."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-abi-post-exit-and-fund",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.relocation_allowance_areas_post_termination",
+          "census.relocation_allowance_quadri_post_termination",
+          "census.long_term_care_all",
+          "census.solidarity_fund_extraordinary_lump"
+        ],
+        "scope": "Compared signed post-exit expense, employer insurance and fund-payment provisions at 2026-12-28T13:38:08+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Arts. 97 and 119 reimburse documented expenses after termination. Art. 72 sends EUR 100 to the insurer; annex 10 states the fund pays the elected lump sum, outside employer wage runs."
         ],
         "outcome": "confirmed"
       }
