@@ -41,7 +41,7 @@ def test_elastic_premiums_already_due_in_2025() -> None:
     assert by_kind["elastica_aumento"]["rate"]["periods"][0]["valid_until"] == (
         "2026-01-01"
     )
-    assert by_kind["elastica_aumento"]["rate"]["periods"][1]["value"] == "0.16"
+    assert by_kind["elastica_aumento"]["rate"]["periods"][1]["value"] == "0.40"
     assert (Decimal("1614.73") / 173 * 4 * Decimal("0.10")).quantize(
         Decimal("0.01")
     ) == Decimal("3.73")

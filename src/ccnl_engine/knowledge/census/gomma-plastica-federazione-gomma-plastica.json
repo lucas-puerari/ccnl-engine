@@ -155,12 +155,17 @@
       "id": "base_salary_child_illness_extra_day",
       "institute": "base_salary",
       "variant": "child_illness_extra_day",
-      "source": {"document_id": "filctem-gomma-plastica-rinnovo-2023-2025", "section": "Art. 34 B c. 5-ter"},
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2023-2025",
+        "section": "Art. 34 B c. 5-ter"
+      },
       "discriminant": "employer-approved alternate parent's extra child illness day",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_extra_child_illness_day_is_unpaid"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_extra_child_illness_day_is_unpaid"
+      ],
       "remediation": "Renewal Art. 34 B c. 5-ter p. 17: 'una ulteriore giornata di permesso non retribuito all'anno per le malattie del figlio di età compresa fra i tre e i dieci anni'. Employer confirms illness, age, parent alternation and annual use, and reports eight unpaid hours: F EUR 2,021.12 / 176 x 8 = EUR 91.87 withheld instead of EUR 0."
     },
     {
@@ -284,6 +289,32 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_minima[2027]"
       ],
       "remediation": "Signed minimum table PDF p. 1: \"F          2.021,12            2.081,12\". Monthly F minimum effective January 2026 and April 2027, respectively. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf sha256 8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d."
+    },
+    {
+      "id": "base_salary_levels_2028",
+      "institute": "base_salary",
+      "variant": "levels_2028",
+      "source": {
+        "document_id": "filctem-gomma-plastica-tabelle-minimi-2026-2028",
+        "section": "Art. 17 c. 3 and minimum table p. 1"
+      },
+      "discriminant": "level and 2028 effective date",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[I-1710.59-1722.57]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[H-1902.75-1916.08]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[G-1995.27-2009.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[F-2141.12-2156.12]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[E-2198.03-2213.43]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[D-2290.44-2306.49]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[C-2319.60-2335.85]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[B-2350.48-2366.95]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[A-2491.49-2508.94]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[Q-2646.13-2664.67]"
+      ],
+      "remediation": "Renewal Art. 17 c. 3 p. 31: \"€ 60 dal 1/04/2028 € 15 dal 1/12/2028\" for F. Signed table p. 1: \"F 2.021,12 2.081,12 2.141,12 2.156,12\". The ten printed level minima for April and December are already applied directly, with no second allowance."
     },
     {
       "id": "base_salary_mixed_duties_grade",
@@ -573,6 +604,23 @@
       "remediation": "Signed 2025 renewal Art. 4 par. C, PDF p. 26: \"A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.\" The caller explicitly supplies the forklift logistics role and start at H; otherwise no passage is inferred. January 2027 G EUR 1,883.45 instead of H EUR 1,796.11; EUR 87.34 difference in minimum, EUR 89.34 including the result substitute. DECLARED READING: the specific January 2027 forklift date also applies at employers with 30 or fewer employees, despite the general deferral of new positions to June 2028; EUR 87.34 monthly minimum difference in January 2027."
     },
     {
+      "id": "classification_new_positions_dates",
+      "institute": "classification",
+      "variant": "new_positions_dates",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "section": "Art. 4 C p. 26"
+      },
+      "discriminant": "employer-stated position, hire date and workforce size",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_employer_stated_classification_changes_pay"
+      ],
+      "remediation": "Renewal Art. 4 C p. 26: \"Salvo i casi di nuove assunzioni, le nuove posizioni professionali individuate trovano applicazione a decorrere dal 1° gennaio 2027\"; \"Per le aziende con un numero di addetti/e fino a 30, le nuove posizioni professionali avranno effetto a decorrere dal 1° giugno 2028.\" Employer states workforce size, hiring status and applicable classification; payroll pays the stated level. January 2027 I EUR 1614.73 or H EUR 1796.11, conditional EUR 181.38 difference."
+    },
+    {
       "id": "disciplinary_deduction_fine_suspension",
       "institute": "disciplinary_deduction",
       "variant": "fine_suspension",
@@ -692,12 +740,17 @@
       "id": "healthcare_contribution_violence_leave",
       "institute": "healthcare_contribution",
       "variant": "violence_leave",
-      "source": {"document_id": "filctem-gomma-plastica-rinnovo-2026-2028", "section": "Titolo I E, contributo FasG&P"},
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "section": "Titolo I E, contributo FasG&P"
+      },
       "discriminant": "employer-approved violence leave and enrolled worker",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.health_funds",
       "calculation": "healthcare_contribution",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_health_contribution_continues_during_approved_leave"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_health_contribution_continues_during_approved_leave"
+      ],
       "remediation": "Renewal Titolo I E p. 10: 'il mantenimento della contribuzione mensile a carico dell’azienda al FasG&P per le lavoratrici iscritte durante il periodo di congedo'. Employer establishes approval, membership and the maximum four quarters after grant; an enrolled F worker with a stated unpaid leave day retains EUR 14 of employer fund contribution rather than EUR 0."
     },
     {
@@ -1267,9 +1320,10 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_elastic_part_time_premiums"
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_elastic_part_time_premiums",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_elastic_increase_uses_revised_premium"
       ],
-      "remediation": "Signed base Art. 10 cc. 5-6 and final clarification, PDF pp. 35-36; 2025 renewal Art. 10 c. 5, PDF p. 30. The 10%/16% c. 5 premium is NOT due when the worker requests a time change for personal need. For level I and four relocated hours this removes EUR 3.80 at the EUR 1,644.73 monthly Art. 19 c. 2 base. Added hours must still receive ordinary pay, not simply disappear from the event input. The 20% short-notice rate applies only to hours in the days between effective and normal seven-day notice: two qualifying and two later hours earn EUR 5.70 instead of EUR 7.61 when all four are incorrectly flagged short. Caller must supply the qualifying events; request origin and notice dates are not engine fields. Banked hours are also stated by caller. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00. The caller can omit the relocated-hours premium event when the worker requested the change for personal need."
+      "remediation": "Signed base Art. 10 cc. 5-6 and final clarification, PDF pp. 35-36; 2025 renewal Art. 10 c. 5, PDF p. 30. The 10%/16% c. 5 premium is NOT due when the worker requests a time change for personal need. For level I and four relocated hours this removes EUR 3.80 at the EUR 1,644.73 monthly Art. 19 c. 2 base. Added hours still receive ordinary pay, not simply disappear from the event input. The 20% short-notice rate applies only to hours in the days between effective and normal seven-day notice: two qualifying and two later hours earn EUR 5.70 instead of EUR 7.61 when all four are incorrectly flagged short. Caller supplies the qualifying events; request origin and notice dates are not engine fields. Banked hours are also stated by caller. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00. The caller can omit the relocated-hours premium event when the worker requested the change for personal need. Renewal Art. 10 c. 5 p. 30: \"è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2\". The revised 40% replaces 16%; on four level-I hours including EUR 30 result substitute, EUR 1644.73 / 173 * 4 * 1.40 = EUR 53.24 rather than EUR 44.11. Employer states increased hours and the annual 30% limit."
     },
     {
       "id": "part_time_supplemental_16_50",
@@ -2368,7 +2422,9 @@
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#apprenticeship",
       "calculation": "src/ccnl_engine: worker_category",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_apprentice_initial_classification_floor"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_apprentice_initial_classification_floor"
+      ],
       "remediation": "Signed 2025 renewal Art. 2 A p. 19: 'L'inquadramento dell'apprendista non potrà essere inferiore per più di due livelli'; Art. 2 cc. 6-7, 18-19 pp. 19, 21-22 and Art. 70 p. 38: at most two levels below destination; minimum alone during training; no professionalising destination at level I. New 2026 professionalising contracts last at most 36 months, reduced by 6 for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented months of prior same-qualification apprenticeship at another CCNL employer may instead reduce the term, but reductions do NOT add: take the greater. Apprentices already in force on 2026-01-01 retain the 26 January 2023 rules (the old three-year maximum without these reductions). At a stated D destination on the January 2026 minimum, six months earlier at the D minimum EUR 2162.08 rather than the F minimum EUR 2021.12 is a conditional EUR 140.96 per month; no automatic promotion from an unstated diploma, certification, cohort or training-end date. For apprentices headed to H or G who start at I, Art. 2 c. 6 of the 2025 renewal requires H after 12 months at I; January 2026 minimum I EUR 1,614.73 becomes H EUR 1,796.11, a conditional EUR 181.38 monthly increase, already encoded by the H/G apprenticeship stages. Previous apprenticeship counts toward the reduced term only when documented for the same qualification with another employer applying this CCNL. Hiring level and completion are employer facts, not inferred by payroll. Only an earlier apprenticeship ending before completion of its learning phase counts."
     },
     {

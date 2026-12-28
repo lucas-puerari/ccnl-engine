@@ -194,7 +194,9 @@
       "text": 1,
       "page": 17,
       "quote": "una ulteriore giornata di permesso non retribuito all'anno per le malattie del figlio di età compresa fra i tre e i dieci anni.",
-      "requirement_ids": ["base_salary_child_illness_extra_day"]
+      "requirement_ids": [
+        "base_salary_child_illness_extra_day"
+      ]
     },
     {
       "id": "base_salary",
@@ -324,7 +326,9 @@
       "text": 4,
       "page": 10,
       "quote": "il mantenimento della contribuzione mensile a carico dell’azienda al FasG&P per le lavoratrici iscritte durante il periodo di congedo di cui al comma 4 dell’art. 24 del D.Lgs. n. 80/2015, per un massimo di quattro trimestri successivi alla concessione dello stesso;",
-      "requirement_ids": ["healthcare_contribution_violence_leave"]
+      "requirement_ids": [
+        "healthcare_contribution_violence_leave"
+      ]
     },
     {
       "id": "healthcare_contribution",
@@ -671,9 +675,9 @@
       "id": "part_time",
       "variant": "elastic_10_20",
       "clause": "Art. 10 cc. 5-6",
-      "text": 0,
-      "page": 22,
-      "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10%",
+      "text": 4,
+      "page": 30,
+      "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10%. La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti.",
       "requirement_ids": [
         "part_time_elastic_10_20"
       ]
@@ -707,7 +711,9 @@
       "text": 4,
       "page": 12,
       "quote": "Fermo restando il contributo a carico del lavoratore/della lavoratrice pari all’1,56% della retribuzione annua utile per il TFR, il contributo a carico azienda è stabilito come segue: - con decorrenza dal 1° gennaio 2027 al 1,78%; - con decorrenza dal 1° gennaio 2028 al 2,00%.",
-      "requirement_ids": ["pension_contribution_aderenti"]
+      "requirement_ids": [
+        "pension_contribution_aderenti"
+      ]
     },
     {
       "id": "pension_contribution",
@@ -1675,6 +1681,39 @@
       "quote": "Nelle aziende con oltre 50 dipendenti il lavoratore in costanza di rapporto di lavoro può chiedere per una seconda volta un'anticipazione sul TFR maturato per le causali previste dalla legge e fermo restando il limite del 70% di cui all'art. 2120 codice civile della posizione individuale giacente in azienda all'atto della richiesta.",
       "requirement_ids": [
         "termination_tfr_second_advance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "levels_2028",
+      "clause": "Art. 17 c. 3 and minimum table",
+      "text": 2,
+      "page": 1,
+      "quote": "F 2.021,12 2.081,12 2.141,12 2.156,12",
+      "requirement_ids": [
+        "base_salary_levels_2028"
+      ]
+    },
+    {
+      "id": "classification",
+      "variant": "new_positions_dates",
+      "clause": "Art. 4 C",
+      "text": 4,
+      "page": 26,
+      "quote": "Salvo i casi di nuove assunzioni, le nuove posizioni professionali individuate trovano applicazione a decorrere dal 1° gennaio 2027, fermo fino a tale data un eventuale diverso inquadramento attualmente in essere. Per le aziende con un numero di addetti/e fino a 30, le nuove posizioni professionali avranno effetto a decorrere dal 1° giugno 2028.",
+      "requirement_ids": [
+        "classification_new_positions_dates"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "tranches_2028",
+      "clause": "Art. 17 c. 3",
+      "text": 4,
+      "page": 31,
+      "quote": "€ 60 dal 1/01/2026 € 60 dal 1/04/2027 € 60 dal 1/04/2028 € 15 dal 1/12/2028",
+      "requirement_ids": [
+        "base_salary_levels_2028"
       ]
     }
   ],
