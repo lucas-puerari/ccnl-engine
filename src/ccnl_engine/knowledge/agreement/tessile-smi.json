@@ -10213,7 +10213,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "0d74112b281825cb9f2fb6969808058f57e435480ca163a5c0be679f2ff8fa8e",
+    "source_hash": "1c093a9dec38206c524a20d6829398c264c9589b87a29baafc4eb3f8f8c2591a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12294,6 +12294,45 @@
               "review_id": "2026-12-28-ai-tessile-interruption-operai"
             }
           }
+        },
+        {
+          "reason": "intermedi_employer_interruption",
+          "shares": [
+            {
+              "valid_from": "2022-01-31",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "100",
+              "section": "Art. 97 - Sospensioni e riduzioni di lavoro",
+              "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni."
+            },
+            "transformation": "Through 31 December 2024 only: caller-stated non-CIG employer-ordered interruption for a worker holding the intermedio role retains the entire monthly salary. Renewal p. 27 abrogates chapter III from 1 January 2025 and replaces its rules.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:32:08+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:32:08+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-intermedi-interruption"
+            }
+          },
+          "valid_until": "2025-01-01"
         },
         {
           "reason": "marrow_donor_testing",
@@ -19170,6 +19209,32 @@
         ],
         "findings": [
           "2022 p. 91 pays to hour 72 at ordinary rate for lodged porters and custodians; the caller attests the 48-hour annual mean."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-intermedi-interruption",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:32:08+01:00 Art. 97, 2022 PDF p. 100, intermediate employer-ordered non-CIG downtime",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Art. 97 p. 100 retains full monthly pay during non-CIG employer-ordered suspension of intermedi through 2024. Renewal p. 27 abrogates chapter III from 1 January 2025. December 2024 level 3 ERN is EUR 1,798.45 (renewal p. 37): eight hours out of 176 retain EUR 81.75."
+        ],
+        "checked": [
+          "work_rules.absence_rules",
+          "census.working_time_intermedi_interruption_full"
         ]
       }
     ]

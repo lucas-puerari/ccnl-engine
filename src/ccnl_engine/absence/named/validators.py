@@ -23,7 +23,10 @@ __all__ = ["within_their_clause"]
 
 
 def within_their_clause(
-    events: tuple[WorkEvent, ...], ccnl: CCNL, category: WorkerCategory | None
+    events: tuple[WorkEvent, ...],
+    ccnl: CCNL,
+    category: WorkerCategory | None,
+    roles: frozenset[str] = frozenset(),
 ) -> tuple[WorkEvent, ...]:
     """Refuse an absence whose clause is not for the worker or for its days.
 
@@ -47,6 +50,10 @@ def within_their_clause(
         if clause.categories and category not in clause.categories:
             names = ", ".join(c.value for c in clause.categories)
             why = f"is for {names} alone, not for {category or 'an unstated category'}"
+        elif clause.roles and not clause.roles.intersection(roles):
+            why = f"is for roles {', '.join(sorted(clause.roles))} alone"
+        elif clause.valid_until is not None and event.days[-1] >= clause.valid_until:
+            why = f"ended before {clause.valid_until}"
         elif limit is not None and len(event.days) > limit:
             why = f"covers {limit} day(s), not the {len(event.days)} stated"
         else:

@@ -168,6 +168,7 @@ def build_context(
             with_named_leaves(request.events, contract.ccnl),
             contract.ccnl,
             worker_category,
+            request.held_roles,
         ),
     )
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year

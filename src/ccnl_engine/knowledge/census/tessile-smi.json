@@ -3692,11 +3692,15 @@
         "section": "Art. 97"
       },
       "discriminant": "intermedi_interruption_full",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.absence_rules",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full salary during employer-ordered interruption for intermedi and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_intermediate_keeps_full_monthly_pay_on_employer_interruption",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_other_worker_cannot_claim_intermediate_interruption",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_intermedi_interruption_text.py::test_superseded_intermediate_clause_cannot_be_used_in_2025"
+      ],
+      "remediation": "Art. 97, p. 100: “la retribuzione mensile non subirà riduzioni” for intermedi through 2024; renewal p. 27 abrogates chapter III in 2025."
     },
     {
       "id": "working_time_lost_hours_recovery",
