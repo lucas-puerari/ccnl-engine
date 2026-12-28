@@ -43,7 +43,9 @@ def test_actual_work_percentage_by_year(months: int, expected: str) -> None:
         pension_fund=NoPensionFund(),
     )
     result = regular_period(employment=employment, year=2026, month=3)
-    assert sum(
-        (item.amount for item in result.pay_items if item.item_id.startswith("base_salary")),
-        Decimal(0),
-    ) == Decimal(expected)
+    base = (
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("base_salary")
+    )
+    assert sum(base, Decimal(0)) == Decimal(expected)
