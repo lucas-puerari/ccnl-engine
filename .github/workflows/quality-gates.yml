@@ -117,7 +117,7 @@ jobs:
         run: |
           uv run python scripts/quality/test_shard/groups.py \
             --shard "$SHARD" > test-files.txt
-          uv run pytest -n auto --dist worksteal --cov-report= \
+          uv run pytest -n auto --dist worksteal --durations=40 --cov-report= \
             --cov-fail-under=0 @test-files.txt
 
       - name: Upload the coverage of the group
