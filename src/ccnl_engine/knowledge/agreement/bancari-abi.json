@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "1d6da6c2dc3abefec0a8dfedd39ba2d79b228866d9d42c1704528b33cf1dc270",
+    "source_hash": "90773617ec16e2006bd34cc37cb27ae85ff81ac5a4c28800c2870b45998a317c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17859,6 +17859,43 @@
           "verified_by": "gpt-6-sol",
           "verified_at": "2026-12-28T16:25:25+01:00",
           "review_id": "2026-12-28-gpt-6-sol-standby"
+        }
+      }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "after_probation": "apprentices",
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_days": 180
+        }
+      ],
+      "comporto_per_illness": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          },
+          "page": "86",
+          "section": "Art. 36 c. 6",
+          "quote": "In caso di assenza per malattia o infortunio accertato, l’impresa conserva il posto e, in considerazione delle indennità erogate dagli Enti previdenziali, integra il trattamento economico per la relativa differenza, fino alla misura intera, in favore della lavoratrice/lavoratore assunto con contratto di apprendistato, che abbia superato il periodo di prova, per un periodo complessivo pari a: 6 mesi in caso di comporto c.d. secco, 8 mesi in caso di comporto c.d. per sommatoria"
+        },
+        "transformation": "After probation pay the apprentice up to full wages through six 30-day months of one illness (180 days); the alternate eight-month aggregate of episodes still needs a separate counting selector. No INPS sickness indemnity is presumed for credit-sector workers.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-28T17:03:47+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T17:03:47+01:00",
+          "review_id": "2026-12-28-gpt-6-sol-apprentice-sickness"
         }
       }
     }
@@ -21084,6 +21121,28 @@
           "The EUR 60 excluded element does not enter the art. 90 quota; its EUR 0.30 effect arises solely from the separate 0.50% IVS deduction on contributory wages. Do not silently exempt it from IVS."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-apprentice-sickness",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.apprentice_sickness_rules",
+          "census.sickness_apprentice"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "scope": "Compared the six-month full-pay apprentice sickness to the signed clause; eight-month aggregate remains open. Checked at 2026-12-28T17:03:47+01:00.",
+        "findings": [
+          "Six 30-day months of one apprentice illness pay full wages after probation; the eight-month aggregate is not yet modelled."
+        ],
+        "outcome": "corrected",
+        "date": "2026-12-28"
       }
     ]
   }

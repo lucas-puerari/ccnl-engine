@@ -2490,11 +2490,13 @@
         "section": "Art. 36 comma 6"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/bancari-abi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up apprentice sickness/injury to full pay for 6 months continuous or 8 months aggregate. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_apprentice_sickness_text.py::test_an_apprentice_keeps_full_pay_for_six_months"
+      ],
+      "remediation": "Art. 36(6), p. 86: eight-month aggregate sickness option and pay on injury remain untested; six-month single illness is paid."
     },
     {
       "id": "sickness_dialysis_days_excluded",
