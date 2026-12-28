@@ -1250,6 +1250,23 @@
       "remediation": "Art. 29 bis p. 32: sixth-day overtime 'prime due ore: 28%; ore successive: 50%'. The engine pays the first two hours at 28% plus base and the third at 50% plus base, splitting one event at the boundary."
     },
     {
+      "id": "overtime_stone_weekday_holiday_threshold",
+      "institute": "overtime",
+      "variant": "stone_weekday_holiday_threshold",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 27 bis p. 31"
+      },
+      "discriminant": "stone_weekday_holiday_threshold",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_eight_clauses_text.py::test_stone_weekday_holiday_counts_toward_forty_hours"
+      ],
+      "remediation": "Art. 27 bis p. 31: 'Le ore non lavorate in dipendenza di festività nazionali e infrasettimanali, cadenti in giorno lavorativo, saranno computate al fine del raggiungimento dell'orario di lavoro contrattuale.' The employer reports 32 worked plus eight weekday-holiday hours as 40 before the additional hour; that stone hour earns EUR 12.64 at 28% instead of EUR 0 extra."
+    },
+    {
       "id": "overtime_wood_41_to_44",
       "institute": "overtime",
       "variant": "wood_41_to_44",
@@ -1267,6 +1284,25 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_weekly_event_crosses_hour_forty_four"
       ],
       "remediation": "Art. 27 p. 31: beyond 40 'sino a 44 ore settimanali' earns 25%; art. 29 p. 32 then pays 28% overtime. The engine splits a stated two-hour event starting at weekly hour 43 into one hour at each rate."
+    },
+    {
+      "id": "overtime_wood_combined",
+      "institute": "overtime",
+      "variant": "wood_combined",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29 p. 32"
+      },
+      "discriminant": "wood_combined",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_eight_clauses_text.py::test_wood_combined_overtime_rates[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_eight_clauses_text.py::test_wood_combined_overtime_rates[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_eight_clauses_text.py::test_wood_combined_overtime_rates[night-holiday]"
+      ],
+      "remediation": "Art. 29 p. 32: 'lavoro straordinario notturno 50%; lavoro straordinario festivo 50%; lavoro straordinario festivo notturno 60%'. Wood D at EUR 1639.71 / 174 earns EUR 14.14, 14.14 and 15.08 for one hour of each stated combination, rather than stacked premiums."
     },
     {
       "id": "overtime_wood_weekday",
@@ -1358,6 +1394,23 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
       ],
       "remediation": "Art. 27 bis p. 31: 'frazione di mese superiore a 15 giorni'. Stone ROL accrues 0 hours on day 15 and 16/12 hours on day 16; the engine settles unused hours by the next 31 January."
+    },
+    {
+      "id": "paid_leave_stone_rol_january_settlement",
+      "institute": "paid_leave",
+      "variant": "stone_rol_january_settlement",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 27 bis p. 31"
+      },
+      "discriminant": "stone_rol_january_settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_eight_clauses_text.py::test_stone_unused_rol_paid_in_january"
+      ],
+      "remediation": "Art. 27 bis p. 31: 'La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo.' Sixteen unused stone ROL hours from 2025 pay EUR 160.64 in January 2026 at the factual hourly rate; the employer supplies the prior-year leave balance."
     },
     {
       "id": "paid_leave_termination_rol",
@@ -1535,6 +1588,23 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[lapidei-5]"
       ],
       "remediation": "Art. 25 bis suspends stone probation during illness or injury up to the job-retention limit; the immediate-exit tests do not exercise suspension."
+    },
+    {
+      "id": "probation_exit_legno_impiegato_early_service",
+      "institute": "probation_exit",
+      "variant": "legno_impiegato_early_service",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 25 p. 30"
+      },
+      "discriminant": "legno_impiegato_early_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.probation_exit",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_eight_clauses_text.py::test_early_wood_office_probation_pays_only_service"
+      ],
+      "remediation": "Art. 25 p. 30: 'retribuire il solo periodo di servizio prestato' for dismissal during the first two months of Gruppo A or the first month of Gruppo B or C, and for resignation. A wood A dismissal on 10 March after a February hire pays eight payable service days, EUR 639.79 base salary, with no five-day probation extension; accrued thirteenth adds EUR 173.28."
     },
     {
       "id": "probation_exit_legno_impiegato_later",

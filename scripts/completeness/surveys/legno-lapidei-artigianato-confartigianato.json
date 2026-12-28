@@ -1755,6 +1755,50 @@
       "requirement_ids": [
         "flexibility_wood_constant_base_2018"
       ]
+    },
+    {
+      "id": "overtime",
+      "variant": "stone_weekday_holiday_threshold",
+      "clause": "Art. 27 bis",
+      "text": 0,
+      "page": 31,
+      "quote": "Le ore non lavorate in dipendenza di festività nazionali e infrasettimanali, cadenti in giorno lavorativo, saranno computate al fine del raggiungimento dell'orario di lavoro contrattuale.",
+      "requirement_ids": [
+        "overtime_stone_weekday_holiday_threshold"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "wood_combined",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro straordinario notturno 50%; - lavoro straordinario festivo 50%; - lavoro straordinario festivo notturno 60%.",
+      "requirement_ids": [
+        "overtime_wood_combined"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "stone_rol_january_settlement",
+      "clause": "Art. 27 bis",
+      "text": 0,
+      "page": 31,
+      "quote": "Tali permessi dovranno essere utilizzati nel corso dell'anno. La parte eventualmente non utilizzata sarà direttamente retribuita al lavoratore entro il 31 gennaio dell'anno successivo.",
+      "requirement_ids": [
+        "paid_leave_stone_rol_january_settlement"
+      ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "legno_impiegato_early_service",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 30,
+      "quote": "Per quanto concerne il compenso afferente al periodo di prova interrotto o non seguito da conferma, l'azienda è tenuta a retribuire il solo periodo di servizio prestato qualora la risoluzione sia avvenuta per dimissioni o qualora essa sia avvenuta per licenziamento durante i primi due mesi nel caso dell'impiegato di Gruppo A o durante il primo mese nel caso dell'impiegato di Gruppo B o C.",
+      "requirement_ids": [
+        "probation_exit_legno_impiegato_early_service"
+      ]
     }
   ],
   "exclusions": [
@@ -2133,6 +2177,14 @@
       "page": 9,
       "quote": "5 50€ 30€ 80€",
       "reason": "The May and September 2022 stone PMI increments were superseded by the later 2024 stone minima. They add EUR 0 to a current payroll run, rather than another EUR 80 to the applicable table."
+    },
+    {
+      "institute": "probation_tfr_wood_waiver",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 29,
+      "quote": "Nel corso del periodo di prova ia risoluzione del rapporto di impiego può aver luogo in qualsiasi momento ad iniziativa di ciascuna delle due parti e non fa corre il reciproco obbligo di preavviso nè l'obbligo del trattamento di fine rapporto.",
+      "reason": "The purported probation TFR waiver is superseded by mandatory Civil Code art. 2120, which grants accrued TFR on every termination; it cannot reduce the payable TFR to zero. The notice waiver is priced separately."
     }
   ],
   "perimeter_verified": false,

@@ -2741,6 +2741,36 @@
           "Direct bilateral benefits are employer-stated individual elements in addition to the non-absorbable, TFR-excluded EAR; the old half employer quota was superseded by the full later contribution.",
           "SAN.ARTI. initial-term eligibility was already computed from the employer-stated first end date; liability for lost benefits is not an ordinary payroll item."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-threshold-settlement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL arts. 24-25 pp. 26, 29-30, arts. 27-27 bis p. 31 and art. 29 p. 32; 2018 renewal art. 24 p. 19",
+        "checked": [
+          "census.overtime_stone_weekday_holiday_threshold",
+          "census.overtime_wood_combined",
+          "census.paid_leave_stone_rol_january_settlement",
+          "census.probation_exit_legno_impiegato_early_service"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "The later language-certificate grade, the wood sixth-day premium and the stone ROL twelfths already have named coverage.",
+          "Early probation service pay, weekday-holiday threshold, stone ROL January cash and the three combined wood premiums now have worked amounts and dedicated rows.",
+          "The 2014 probation TFR waiver is not applied against the mandatory TFR entitlement."
+        ]
       }
     ]
   },
@@ -10045,7 +10075,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "d973980ce49d184e396d04eac00201dbd7f83ecf5928cd695ca0d48167b9115e",
+    "source_hash": "2aa1bb858bcbf9fa2e6c1755737cfdc07189cdd8dc580ee0c1ff869a3e794152",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
