@@ -29,6 +29,7 @@ from ccnl_engine.balance.cash.account.models import (
 )
 from ccnl_engine.balance.cash.models import TaxCashState
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
+from ccnl_engine.balance.competence.month.models import ClosedMonth
 from ccnl_engine.balance.migrations import (
     FIRST_SCHEMA_VERSION,
     STATE_MIGRATIONS,
@@ -88,6 +89,7 @@ STATE_TYPES: Mapping[str, type] = MappingProxyType({
     cls.__name__: cls
     for cls in (
         AgriculturalDays,
+        ClosedMonth,
         DeferredShortfall,
         EarningsYtd,
         EmploymentAccrualState,

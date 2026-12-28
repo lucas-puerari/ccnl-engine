@@ -46,6 +46,7 @@ from ccnl_engine.extra_month.insurer.services import recorded_ratei
 from ccnl_engine.extra_month.liquidation.services import settlement_issues
 from ccnl_engine.extra_month.progress.services import run_extra_month_progress
 from ccnl_engine.fund.contractual.deferral.rules import deferral_issue
+from ccnl_engine.fund.contractual.deferral.services import waiting_months
 from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
 from ccnl_engine.ledger.models import AccountKind
@@ -118,6 +119,7 @@ def _closing(
             windows=recorded_ratei(ctx, run_windows(ctx), events.totals.insurer_ratei),
             notice_spans=notice_spans(ctx),
             tfr_advances=events.totals.tfr_advances,
+            closed_months=waiting_months(ctx),
         ),
     )
 

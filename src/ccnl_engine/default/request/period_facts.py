@@ -26,11 +26,13 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "pension_fund_contribution",
         "facts.earlier_ordinary_hours",
         _PERIOD_REPORTED,
-        "unknown hours of the earlier months of an operaio of the building "
-        "CCNLs hired from 1 October 2025: the Prevedi contribution of the first "
-        "four months, or the sum paid in its place at the end of an employment "
-        "of up to three, is left out with a missing_fact earlier_ordinary_hours "
-        "blocker; no other run reads them",
+        "the hours of the earlier months of an operaio of the building CCNLs "
+        "hired from 1 October 2025 are those of the runs the engine closed; "
+        "with a month closed elsewhere, or without its hours, the Prevedi "
+        "contribution of the first four months, or the sum paid in its place at "
+        "the end of an employment of up to three, is left out with a "
+        "missing_fact earlier_ordinary_hours blocker that names the month; no "
+        "other run reads them",
     ),
     "ContributableHours.services": requires_fact(
         "base_salary",

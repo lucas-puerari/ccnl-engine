@@ -408,8 +408,15 @@ hourly amount of their level (0.0685 to 0.1027 EUR, apprentices 0.0700)
 times `PeriodFacts.ordinary_hours_worked`, the ordinary hours actually
 worked in the month, rounded to the euro, and nothing on an extra month:
 an operaio qualificato of the industria with 160 hours owes 0.0801 x 160 =
-12.82, 13 EUR. Without the hours the run has the issue
-`contractual_fund_hours_unknown`; a level the table has no row for,
+12.82, 13 EUR. An operaio hired from 1 October 2025
+pays nothing for three months and four in the fourth, each on its own hours:
+the closing state of each run keeps them (`state.accrual.closed_months`), so
+a chain of runs needs nothing more. State
+`PeriodFacts.earlier_ordinary_hours` when another provider closed those
+months; what you state wins. A month that is missing, or closed without its
+hours, is named by the issue `contractual_fund_earlier_hours_unknown` and the
+contribution is left out. Without the hours of its own month the run has the
+issue `contractual_fund_hours_unknown`; a level the table has no row for,
 `contractual_fund_not_computed`; a level that leaves the category open,
 `contractual_fund_category_unknown`, or `pay_category_unknown` where the CCNL
 sets the pay itself by category.
