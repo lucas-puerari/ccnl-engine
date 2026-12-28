@@ -162,8 +162,10 @@ class CCNLWorkRules(BaseModel):
     the injury rules of a category (Metalmeccanica artigianato art. 65: the
     impiegati); ``injury_rules_by_level`` and
     ``leave_rules_by_level`` the injury and leave rules of a level (the same
-    protocol, arts. 12 and 6); ``leave_rules_by_category`` the leave rules of
-    a category (Pelli art. 94: the impiegati's fifth week);
+    protocol, arts. 12 and 6); ``injury_rules_by_role`` the injury rules
+    of a stated occupation (Tessile SMI, silk finishing specialists);
+    ``leave_rules_by_category`` the leave rules of a category (Pelli
+    art. 94: the impiegati's fifth week);
     ``absence_rules_by_category`` the absence of a category (Comunicazione
     artigianato art. 60: the operai, paid by the hour).
     ``legacy_section_sickness_rules`` replace ``sickness_rules`` for an
@@ -230,6 +232,7 @@ class CCNLWorkRules(BaseModel):
         default_factory=dict
     )
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
+    injury_rules_by_role: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
     apprentice_sickness_rules_by_category: Mapping[WorkerCategory, SicknessRules] = (
         Field(default_factory=dict)

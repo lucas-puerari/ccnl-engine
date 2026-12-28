@@ -2053,9 +2053,12 @@
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing specialised sickness 100% net for 180 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_waiting_days",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_ends_after_day_180"
+      ],
+      "remediation": "Chapter VIII p. 172: \"dal 1° al 180° giorno\" net 100% of normal pay, insurer indemnity deducted for the stated silk specialist role."
     },
     {
       "id": "sickness_unattended_medical_check",
@@ -2429,9 +2432,11 @@
       "discriminant": "category_transfer_seniority",
       "rule": "ccnl/tessile-smi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 53: notice uses stated recognised service; service as operaio/intermedio counted only for notice after category change remains unmodelled."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_category_transfer_text.py::test_original_hire_service_decides_notice_after_category_transfer"
+      ],
+      "remediation": "Art. 53 pp. 72-73: \"l’anzianità trascorsa come operaio o come intermedio deve valere agli effetti del preavviso\"; recognised service starts at original hire."
     },
     {
       "id": "termination_notice_cotton_spinning_assistants_month",
@@ -2567,7 +2572,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement five year deemed seniority on death of worker with spouse/children and collect a variant-specific test."
+      "remediation": "Art. 79 p. 88: EUR 594.84 a month at level 3 for four extra deemed years; engine lacks dependent eligibility and deemed service on death."
     },
     {
       "id": "termination_tfr_general",
@@ -2616,7 +2621,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement historical TFR accrual in 1982–88 by 8.32/12.49/16.65/30 monthly tranche; collect variant-specific test."
+      "remediation": "Annex F p. 215: EUR 513.95 at level 3 per year at 8.32/30; engine cannot accrue historical worker tranches in 1982-1988."
     },
     {
       "id": "termination_tfr_silk_finishing_superspecialists",
@@ -2631,7 +2636,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement historical silk finishing specialised TFR 18/30 through year 18; collect variant-specific test."
+      "remediation": "Chapter VIII p. 172: EUR 1,111.90 at level 3 per year at 18/30; historical TFR service tranches and role-specific accrual not computed."
     },
     {
       "id": "thirteenth_month_impiegati",
@@ -3803,9 +3808,12 @@
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing specialised injury 100% net for 180 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_injury_net_top_up",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_injury_top_up_ends_after_day_180"
+      ],
+      "remediation": "Chapter VIII p. 172: \"malattia e infortunio\" insurer top-up to net 100% on absence days 1-180 for the stated silk specialist role."
     }
   ]
 }

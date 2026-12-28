@@ -1297,7 +1297,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 172,
-      "quote": "fino al raggiungimento del 100% della retribuzione netta normale, dal 1° al 180° giorno.",
+      "quote": "sarà corrisposta un’integrazione dell’indennità riconosciuta dagli istituti assicuratori fino al raggiungimento del 100% della retribuzione netta normale, dal 1° al 180° giorno",
       "requirement_ids": [
         "sickness_silk_finishing_superspecialists"
       ]
@@ -2474,7 +2474,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 172,
-      "quote": "In caso di assenza dovuta a malattia e infortunio, sarà corrisposta un’integrazione",
+      "quote": "sarà corrisposta un’integrazione dell’indennità riconosciuta dagli istituti assicuratori fino al raggiungimento del 100% della retribuzione netta normale, dal 1° al 180° giorno",
       "requirement_ids": [
         "workplace_injury_silk_finishing_superspecialists"
       ]

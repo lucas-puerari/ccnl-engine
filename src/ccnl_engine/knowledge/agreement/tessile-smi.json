@@ -8915,7 +8915,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "4e3fa1dc04a2a27bc08059e9bd7001b78e8366758388562a9cf8c96067ea77af",
+    "source_hash": "2afb4dc3c0135a8070a94282c8fa37a77f83123e9272813cb832d22c8fa988b0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12986,6 +12986,78 @@
           "wage_guarantee": true
         },
         "after_probation": true
+      },
+      "silk_finishing_superspecialist": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
+        "max_duration_days": 394,
+        "disabled_comporto_days": 456,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394
+          }
+        ],
+        "net_basis": true,
+        "day_bands": [
+          {
+            "day_from": 181,
+            "integration_rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "172",
+            "section": "Capitolo VIII, Finimento serico, operai superspecializzati",
+            "quote": "sarà corrisposta un’integrazione dell’indennità riconosciuta dagli istituti assicuratori fino al raggiungimento del 100% della retribuzione netta normale, dal 1° al 180° giorno"
+          },
+          "transformation": "The named occupation is supplied in Employment.roles. Insurer indemnity is deducted from the net target on days 1-180; the special top-up ends after day 180."
+        },
+        "counted_indemnity": "monthly_pay",
+        "owed": {
+          "wage_guarantee": true
+        },
+        "after_probation": true,
+        "fixed_term_comporto_share": {
+          "divisor": 3,
+          "minimum_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "43",
+              "section": "Art. 29",
+              "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:00:53.452770+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:00:53.452770+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-fixed-term"
+            }
+          }
+        }
       }
     },
     "commission_levels": {
@@ -13232,6 +13304,41 @@
             "after_probation": true
           }
         }
+      }
+    },
+    "injury_rules_by_role": {
+      "silk_finishing_superspecialist": {
+        "carenza_rate": "1",
+        "advanced": true,
+        "advanced_permanent_only": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "172",
+            "section": "Capitolo VIII, Finimento serico, operai superspecializzati",
+            "quote": "sarà corrisposta un’integrazione dell’indennità riconosciuta dagli istituti assicuratori fino al raggiungimento del 100% della retribuzione netta normale, dal 1° al 180° giorno"
+          },
+          "transformation": "The named occupation is supplied in Employment.roles. Insurer indemnity is deducted from the net target on days 1-180; the special top-up ends after day 180."
+        },
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 181,
+            "rate": "0"
+          }
+        ],
+        "advanced_to_recovery": true
       }
     }
   },
@@ -16433,6 +16540,94 @@
           "Pp. 173-174: annual level awards pay monthly by completed tenure, or in full from hire for previous recipients."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28T222434-ai-textile-silk-absence",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T22:24:34.631969+01:00 Six-row clause review: silk-absence",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_role",
+          "work_rules.injury_rules_by_role",
+          "census.sickness_silk_finishing_superspecialists",
+          "census.workplace_injury_silk_finishing_superspecialists"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Chapter VIII p. 172: insurer top-up to 100% net for the first 180 days of sickness or injury for the named occupations."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28T222434-ai-textile-notice-transfer",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T22:24:34.631969+01:00 Six-row clause review: notice-transfer",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_notice_category_transfer_seniority"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 53 pp. 72-73: worker and intermediate service counts on transfer for notice, unless the employment was actually ended."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28T222434-ai-textile-historical-tfr",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T22:24:34.631969+01:00 Six-row clause review: historical-tfr",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_silk_finishing_superspecialists",
+          "census.termination_tfr_pre_1989_worker_tranches"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Chapter VIII p. 172 and annex F p. 215: distinct historical TFR rates require dated service accruals; no historical accrual mechanism is present."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28T222434-ai-textile-death-tfr",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T22:24:34.631969+01:00 Six-row clause review: death-tfr",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_death_five_year_min"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 79 p. 88: permanent employee past probation who dies before five years leaves a deemed five-year TFR and notice indemnity only to eligible spouse or dependent cohabiting minor children."
+        ],
+        "outcome": "flagged"
       }
     ]
   }

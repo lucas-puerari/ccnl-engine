@@ -223,6 +223,9 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         The terms; without a CCNL daily quota their pay is ``None`` and an
         absence posts nothing.  An employer of the legacy section takes the
         injury rules of its section, when the CCNL sets them apart.
+
+    Raises:
+        ValueError: More than one injury occupation rule applies.
     """
     sick = sickness_terms(ctx)
     ccnl = ctx.contract.ccnl
@@ -231,6 +234,17 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
     rules = of_section(
         None if work is None else work.insured_absence, ctx.request.employer
     )
+    if work is not None and rules is not None:
+        matched = [
+            work.injury_rules_by_role[role]
+            for role in (ctx.request.roles or ())
+            if role in work.injury_rules_by_role
+        ]
+        if len(matched) > 1:
+            msg = "more than one injury role applies"
+            raise ValueError(msg)
+        if matched:
+            rules = rules.model_copy(update={"injury": matched[0]})
     pay = None
     if sick.quota is not None and sick.chain is not None:
         months = ccnl.parameters.additional_months.value_at(competence)
