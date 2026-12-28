@@ -117,10 +117,17 @@ class MaternityRules(BaseModel):
     provenance: RuleProvenance
 
     def rate_on(self, day: date) -> Share | None:
-        """Return the dated top-up target on a day of leave."""
+        """Return the dated top-up target on a day of leave.
+
+        Returns:
+            The rate applicable to the day, or no top-up rate.
+        """
         return next(
-            (change.rate for change in reversed(self.integration_rate_changes)
-             if change.valid_from <= day),
+            (
+                change.rate
+                for change in reversed(self.integration_rate_changes)
+                if change.valid_from <= day
+            ),
             self.integration_rate,
         )
 
