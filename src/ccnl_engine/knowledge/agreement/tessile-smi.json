@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "760beadb739821c41512eb1f4ca7fc0337052af97c30f425494fd0fae5d71560",
+    "source_hash": "5079f7908a6f6e7b8f9a3567e777e5d0bc7a753db7a984b191b54287974b79fe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8597,6 +8597,27 @@
         ],
         "findings": [
           "Protocollo 5 assigns store duties to levels II-VI and to the named categories. It states no pay on top of the selected level; the worker’s classified level and category are explicit payroll inputs. This does not close the separate retail sickness or working-time rules."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-ltc-census",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T18:56:55.155946+01:00 Renewal Protocollo 12 and Art. 80, signed PDF p. 25: already-tested EUR 2 employer LTC census mapping, previously absent census row.",
+        "checked": [
+          "census.welfare_ltc_employer_2_eur_monthly"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The signed renewal says EUR 2 per addetto per month in 12 months, together with the health contribution. Existing Sanimoda LTC rule and payroll test pay EUR 2 without a worker election or part-time reduction."
         ],
         "outcome": "confirmed"
       }

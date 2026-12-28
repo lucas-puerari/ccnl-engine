@@ -2764,11 +2764,14 @@
         "section": "Protocollo 12 / Allegato A"
       },
       "discriminant": "employer_2_eur_monthly",
-      "rule": "ccnl/tessile-smi:welfare_ltc",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.health_funds",
       "calculation": "welfare_ltc",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Sanimoda LTC EUR 2 per worker for 12 months subject to equivalent existing scheme; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_ordinary_month_pays_both_employer_shares",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_health_funds_text.py::test_fund_share_is_not_reduced_for_half_time"
+      ],
+      "remediation": "Protocollo 12: tests cover EUR 2 each month in 2026 for full and half time; LTC contribution before renewal is not tested."
     },
     {
       "id": "worker_category_apprentice_qualifying_work",
