@@ -2116,7 +2116,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "82949d29a7d476da75916ec2602c1800f33dbcac8d8b86d2212048ade956e373",
+    "source_hash": "473e5698fa49b86417455a4d1456564d40ef15c2ebe1c07e672a0bd31eab3681",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4402,6 +4402,27 @@
         ],
         "findings": [
           "Full-year December 2026 extra month is EUR 1853.17 for operai and impiegati; 1 November Sunday at level 3 adds EUR 71.28. Intermediate-category cases remain open."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-probation-exit",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 14:44:28 CET. 2022 PDF p. 44 art. 30: probation exit for employer and worker.",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_notice_probation_zero"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 30: \"Durante il periodo di prova la risoluzione del rapporto di lavoro potrà essere richiesta, da ciascuna delle due parti, in qualsiasi momento, senza preavviso nè indennità sostitutiva.\" Both sides owe EUR 0 in lieu at level 3 on 10 March 2026."
         ]
       }
     ]

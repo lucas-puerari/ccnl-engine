@@ -2191,6 +2191,24 @@
       "remediation": "Risoluzione del rapporto e preavviso (PDF pp. 34-35), in place of art. 96; recheck at the next renewal."
     },
     {
+      "id": "termination_notice_probation_zero",
+      "institute": "termination_notice",
+      "variant": "probation_zero",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 30, PDF p. 44"
+      },
+      "discriminant": "probation_zero",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_probation_text.py::test_no_notice_on_end_during_probation[dismissal]",
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_probation_text.py::test_no_notice_on_end_during_probation[resignation]"
+      ],
+      "remediation": "Zero notice on March 10, 2026 tested for both sides; a probation suspension after illness remains untested."
+    },
+    {
       "id": "termination_notice_sales_reps_by_category_tenure",
       "institute": "termination_notice",
       "variant": "sales_reps_by_category_tenure",

@@ -132,7 +132,9 @@
       "text": 0,
       "page": 97,
       "quote": "Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro.",
-      "requirement_ids": ["annual_leave_operai_end_unused"]
+      "requirement_ids": [
+        "annual_leave_operai_end_unused"
+      ]
     },
     {
       "id": "annual_leave",
@@ -2409,6 +2411,17 @@
       "quote": "In caso di assenza dovuta a malattia e infortunio, sarà corrisposta un’integrazione",
       "requirement_ids": [
         "workplace_injury_silk_finishing_superspecialists"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_zero",
+      "clause": "Art. 30",
+      "text": 0,
+      "page": 44,
+      "quote": "Durante il periodo di prova la risoluzione del rapporto di lavoro potrà essere richiesta, da ciascuna delle due parti, in qualsiasi momento, senza preavviso nè indennità sostitutiva.",
+      "requirement_ids": [
+        "termination_notice_probation_zero"
       ]
     }
   ],
