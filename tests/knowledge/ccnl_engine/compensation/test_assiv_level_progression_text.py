@@ -103,7 +103,7 @@ def test_protected_pre_2013_junior_cohort_cannot_be_advanced_by_new_rule() -> No
     """
     for hire in (date(2012, 1, 1), date(2013, 4, 8)):
         with pytest.raises(
-            InvalidInputError, match="requires verified 2017 level history"
+            InvalidInputError, match="does not cover a hire before its first cohort"
         ):
             _base("5", hire, 2026, 4)
     assert _base("5", date(2013, 4, 9), 2026, 4) == Decimal("1468.88")
