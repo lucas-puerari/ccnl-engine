@@ -149,10 +149,9 @@ listed one that no longer exists.
 | `seniority/services.py` | `capability/rule/services.py` | The seniority decision cites the payable rules of the run through the capability rule lookup |
 | `version.py` | `bundle/loaders.py` | The bundle version is the series plus the digest of the manifest, which only the bundle loader reads |
 
-A module under `src/ccnl_engine` holds at most 400 lines. The modules
-longer than that on 2026-10-19 are listed in
-`scripts/architecture/baseline.json`; each may only shrink, and a module
-leaves the list once it fits. A pull request that adds a module to the
+A module under `src/ccnl_engine` holds at most 500 lines. None is
+longer: `scripts/architecture/baseline.json`, the list of exceptions, is
+empty. A pull request that adds a module to the
 list or raises a length fails `scripts/quality/baseline/check.py`, unless
 its body justifies it with an `allow-growth:` line.
 

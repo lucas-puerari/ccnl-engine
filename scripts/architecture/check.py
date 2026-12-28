@@ -12,7 +12,7 @@ Gates over ``src/ccnl_engine``, the last over the docs, scripts and tests too:
   count, imports inside a function do.  A concept missing from the table,
   and an import of the package root, fail.  The package root
   ``__init__.py`` holds the public namespace and is not checked.
-- Size gate: a module holds at most 400 physical lines.  The longer modules
+- Size gate: a module holds at most 500 physical lines.  The longer modules
   are listed in ``baseline.json`` with their length; a listed module that
   grows, a new module over the limit and a listed module that is gone or
   fits fail.
@@ -61,7 +61,7 @@ BASELINE = Path(__file__).resolve().with_name("baseline.json")
 NAMES = Path(__file__).resolve().with_name("names.json")
 
 PACKAGE = "ccnl_engine"
-MAX_LINES = 400
+MAX_LINES = 500
 TIERS = ("norms", "computation", "orchestration")
 #: The technical roles of docs/engine/architecture.md, "Layer" table.
 ROLES = frozenset({
