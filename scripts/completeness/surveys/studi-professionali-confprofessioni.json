@@ -1423,7 +1423,7 @@
       "variant": "four_tranches",
       "clause": "Art. 140",
       "text": 2,
-      "page": "16",
+      "page": 16,
       "quote": "I minimi tabellari sono incrementati, a regime, di euro 201,00 lordi mensili per il 3° livello.",
       "requirement_ids": [
         "renewal_minimi_2027_2028"
@@ -1434,7 +1434,7 @@
       "variant": "employer_and_worker",
       "clause": "Art. 13",
       "text": 2,
-      "page": "3-4",
+      "page": 4,
       "quote": "21 euro per 12 mensilità a CADIPROF.",
       "requirement_ids": [
         "renewal_funds_2027"
@@ -1445,7 +1445,7 @@
       "variant": "non_adherent",
       "clause": "Art. 13",
       "text": 2,
-      "page": "5",
+      "page": 5,
       "quote": "un importo pari ad euro 63 (sessantatré) corrisposto per 14 mensilità.",
       "requirement_ids": [
         "renewal_nonpayment_63"
@@ -1456,7 +1456,7 @@
       "variant": "weekday_from_signing",
       "clause": "Art. 95",
       "text": 2,
-      "page": "12",
+      "page": 12,
       "quote": "20% (venti per cento) per le ore di lavoro eccedenti gli orari di lavoro settimanali",
       "requirement_ids": [
         "renewal_overtime_weekday"
@@ -1467,7 +1467,7 @@
       "variant": "ordinary_night",
       "clause": "Art. 95 bis",
       "text": 2,
-      "page": "12",
+      "page": 12,
       "quote": "maggiorata del 30% (trenta per cento).",
       "requirement_ids": [
         "renewal_ordinary_night"
@@ -1478,7 +1478,7 @@
       "variant": "ordinary_sunday_with_rest",
       "clause": "Art. 95 bis",
       "text": 2,
-      "page": "12",
+      "page": 12,
       "quote": "Le ore di lavoro ordinario prestate di domenica",
       "requirement_ids": [
         "renewal_ordinary_sunday"
@@ -1489,7 +1489,7 @@
       "variant": "full_from_signature",
       "clause": "Art. 113",
       "text": 2,
-      "page": "13",
+      "page": 13,
       "quote": "verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda",
       "requirement_ids": [
         "renewal_maternity_full"
@@ -1500,7 +1500,7 @@
       "variant": "serious_270_full",
       "clause": "Arts. 120-121",
       "text": 2,
-      "page": "15",
+      "page": 15,
       "quote": "per il periodo aggiuntivo di comporto di 90 giorni",
       "requirement_ids": [
         "renewal_sick_extra_ninety"
@@ -1511,7 +1511,7 @@
       "variant": "disabled_360_pay_300",
       "clause": "Arts. 120-121",
       "text": 2,
-      "page": "15",
+      "page": 15,
       "quote": "il periodo di conservazione del posto è elevato fino a complessivi 360 (180 più 90 più 90) giorni",
       "requirement_ids": [
         "renewal_disability_protection"
@@ -1522,7 +1522,7 @@
       "variant": "dual_apprentice_cohorts",
       "clause": "Art. 28 and Annex B",
       "text": 2,
-      "page": "8,18-19",
+      "page": 18,
       "quote": "Per i primi 12 mesi 65%",
       "requirement_ids": [
         "renewal_first_third_apprentices"
@@ -1533,7 +1533,7 @@
       "variant": "welfare_2027",
       "clause": "Art. 13 ter",
       "text": 2,
-      "page": "5",
+      "page": 5,
       "quote": "una quota pari a euro 120 annui per ciascun lavoratore a decorrere dall’anno 2027.",
       "requirement_ids": [
         "renewal_welfare_august"
@@ -1544,7 +1544,7 @@
       "variant": "eeg_2029",
       "clause": "Art. 3 bis",
       "text": 2,
-      "page": "1-2",
+      "page": 1,
       "quote": "L’EEG è riconosciuto con la retribuzione del mese di giugno di ciascun anno",
       "requirement_ids": [
         "renewal_eeg_june"
@@ -1555,7 +1555,7 @@
       "variant": "annual_ipca",
       "clause": "Art. 141 ter",
       "text": 2,
-      "page": "17",
+      "page": 17,
       "quote": "In caso di scostamento incrementale, i minimi tabellari sono adeguati in misura corrispondente",
       "requirement_ids": [
         "renewal_ipca_unknown"
@@ -1566,7 +1566,7 @@
       "variant": "publication_trigger",
       "clause": "Art. 149",
       "text": 2,
-      "page": "18",
+      "page": 18,
       "quote": "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT",
       "requirement_ids": [
         "renewal_tfr_istat_deadline"
@@ -1577,7 +1577,7 @@
       "variant": "bereavement_assembly",
       "clause": "Arts. 102, 109, 19 bis",
       "text": 2,
-      "page": "7,13,19",
+      "page": 13,
       "quote": "Giorni 3 lavorativi per lutti famigliari fino al terzo grado di parentela e di affinità.",
       "requirement_ids": [
         "renewal_bereavement_assembly"
