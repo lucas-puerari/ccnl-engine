@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "c68975a0eb04fab7f5cbbf93b1566c26ff29ee90fdb81051f6e01f0f67a23a2c",
+    "source_hash": "a67dd7b36e09848178a3d130fdcb1b748a254a2dd9dd7328fd2866ccb7ed5b29",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4460,6 +4460,137 @@
               "verification_status": "verified"
             }
           }
+        },
+        {
+          "code": "OT_SIX_SIX_SUPPLEMENT",
+          "description": "Six by six shift: hour 37-40 ordinary",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "six_by_six",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "57",
+              "section": "Art. 36 - Chiarimento a verbale",
+              "quote": "Non sono considerate straordinarie le ore di lavoro prestate tra la 37.a e la 40.a ora settimanale nei regimi di orario basati su turni di 6 ore (6 x 6); tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art. 45 - 2° comma - del presente contratto."
+            },
+            "transformation": "On the six-by-six full-time schedule hours 37-40 earn the ordinary hourly quota, at the art. 45 divisor of 156. From hour 41 the first five earn 35%, and later hours 45%. The caller states the six_by_six role, weekly hours before and a 36-hour full-time six-day schedule.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:53:44.514702+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:53:44.514702+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "code": "OT_SIX_SIX_FIRST_FIVE",
+          "description": "Six by six shift: overtime beyond hour 40",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "six_by_six",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "57",
+              "section": "Art. 36 - Chiarimento a verbale",
+              "quote": "Non sono considerate straordinarie le ore di lavoro prestate tra la 37.a e la 40.a ora settimanale nei regimi di orario basati su turni di 6 ore (6 x 6); tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art. 45 - 2° comma - del presente contratto."
+            },
+            "transformation": "On the six-by-six full-time schedule hours 37-40 earn the ordinary hourly quota, at the art. 45 divisor of 156. From hour 41 the first five earn 35%, and later hours 45%. The caller states the six_by_six role, weekly hours before and a 36-hour full-time six-day schedule.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:53:44.514702+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:53:44.514702+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "hour_threshold_per_week": "40"
+        },
+        {
+          "code": "OT_SIX_SIX_AFTER_FIVE",
+          "description": "Six by six shift: overtime beyond hour 45",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "six_by_six",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "57",
+              "section": "Art. 36 - Chiarimento a verbale",
+              "quote": "Non sono considerate straordinarie le ore di lavoro prestate tra la 37.a e la 40.a ora settimanale nei regimi di orario basati su turni di 6 ore (6 x 6); tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art. 45 - 2° comma - del presente contratto."
+            },
+            "transformation": "On the six-by-six full-time schedule hours 37-40 earn the ordinary hourly quota, at the art. 45 divisor of 156. From hour 41 the first five earn 35%, and later hours 45%. The caller states the six_by_six role, weekly hours before and a 36-hour full-time six-day schedule.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:53:44.514702+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:53:44.514702+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "hour_threshold_per_week": "45"
         }
       ],
       "overtime_bank_share": "1",
@@ -7825,6 +7956,28 @@
         ],
         "findings": [
           "\"L’importo del risarcimento, in relazione all’entità del danno arrecato, sarà ratealmente trattenuto nella misura massima del 10% della retribuzione netta per ogni periodo di paga, salvo il caso di risoluzione del rapporto, nella quale ipotesi il saldo eventualmente sarà ritenuto su tutti i compensi ed indennità dovuti al lavoratore a qualsiasi titolo.\" Caller attests EUR 80 within 10% net; EUR 600 at employment end. The engine does not validate the net cap."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-six-six-supplement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:53:44.514702+01:00: signed art. 36, PDF p. 57, six-by-six 37th to 40th hour and overtime tiers.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.role_overtime_bands",
+          "census.overtime_six_by_six_37_to_40"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Non sono considerate straordinarie le ore di lavoro prestate tra la 37.a e la 40.a ora settimanale nei regimi di orario basati su turni di 6 ore (6 x 6); tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art. 45 - 2° comma - del presente contratto. Level 3 four hours earn EUR 47.52, rather than EUR 64.15 at the standard overtime premium."
         ]
       }
     ]
