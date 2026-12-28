@@ -70,3 +70,18 @@ def test_continuous_pay_enters_the_tfr(level: str) -> None:
     regular = _tfr(level)
     continuous = IndividualElement("continuous_allowance", Decimal(135))
     assert _tfr(level, continuous) - regular in {Decimal("9.32"), Decimal("9.33")}
+
+
+@pytest.mark.parametrize("level", ["3A1", "QD3"])
+def test_an_element_excluded_from_tfr_still_increases_the_ivs_deduction(
+    level: str,
+) -> None:
+    """Art. 90 p. 219 excludes the element from the quota, not the IVS base.
+
+    L. 297/1982 art. 3 c. 16 subtracts the employer's 0.50% IVS
+    contribution on EUR 60, or EUR 0.30, even when the element is outside
+    art. 90's annual remuneration. This is not a EUR 0.30 TFR quota bug.
+    """
+    regular = _tfr(level)
+    excluded = IndividualElement("one_off_personal", Decimal(60), tfr_relevant=False)
+    assert _tfr(level, excluded) == regular - Decimal("0.30")
