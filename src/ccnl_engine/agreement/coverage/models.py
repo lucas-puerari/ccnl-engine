@@ -278,6 +278,7 @@ class CCNLWorkRules(BaseModel):
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None
     regular_shift_premiums: RuleProvenance | None = None
+    thirteenth_presence_allowances: RuleProvenance | None = None
     shift_premiums_on_leave: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
     shift_averages: tuple[ShiftAverage, ...] = ()
@@ -290,7 +291,7 @@ class CCNLCoverage(BaseModel):
     the capability registry of the fiscal year and from the ``missing``
     notes, which lower the capability they name to partial for this CCNL
     (``ccnl_engine.capability.support.services``).  For human-review
-    confidence and traceability use :class:`CCNLVerification`.
+    who checked the values, use :class:`CCNLVerification`.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

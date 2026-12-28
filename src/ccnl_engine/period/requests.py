@@ -188,6 +188,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
+    thirteenth_presence_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
     solidarity_lost_tfr_pay: Decimal | None = None

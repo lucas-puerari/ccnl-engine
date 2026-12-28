@@ -37,6 +37,10 @@ class SicknessEpisode:
         started_on: First day of illness.
         ended_on: Last day of illness on the certificates known so far.  A
             later run may pass a later day when the illness is extended.
+        same_episode_certified_on: Date the same-illness classification was
+            certified, for an extended single-episode comporto. ``None`` keeps
+            the ordinary limit; a certificate after the ordinary limit does not
+            qualify.
         certified_until: Last day known when the episode was recorded; ``None``
             for legacy states or caller events. May exceed ``ended_on`` when
             the recorded episode was cut at the end of a run.
@@ -75,6 +79,11 @@ class SicknessEpisode:
             Art. 41 II: a listed grave pathology with current certification,
             certified L. 68/99 disability, or certified life-saving therapy
             related to either condition); ``None`` applies the ordinary rule.
+        intensive_support_disability_illness: Whether suitable certification
+            establishes both intensive-support disability under art. 3 c. 3
+            L. 104/1992 and that this absence is directly attributable to it
+            (Studi art. 120 c. 3). None means not established; the ordinary
+            treatment applies until documentation is supplied.
         excluded_comporto_days: Dates of day hospital or life-saving therapy
             (Studi), necessary dialysis (ABI) or the therapies of a serious
             illness (Igiene ambientale art. 43 B c. 4), within this episode.
@@ -148,7 +157,8 @@ class SicknessEpisode:
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
-            date, ``short_absence_exempt`` or ``in_wage_guarantee`` is not a bool,
+            date, ``short_absence_exempt``, ``in_wage_guarantee`` or
+            ``intensive_support_disability_illness`` is not a bool,
             ``prior_worked_days`` is not an int in [0, 366], ``inps_base``
             is not an :class:`InpsSicknessBase` or a
             :class:`SpettacoloSicknessBase`, ``agricultural_days`` is not an
@@ -171,6 +181,7 @@ class SicknessEpisode:
     convalescence: tuple[tuple[date, date], ...] | None = None
     serious_illness: bool | None = None
     serious_illness_kind: SeriousIllnessKind | None = None
+    intensive_support_disability_illness: bool | None = None
     excluded_comporto_days: tuple[date, ...] | None = None
     periodic_check: bool | None = None
     daily_contributions: int | None = None
@@ -179,6 +190,7 @@ class SicknessEpisode:
     inps_recognized: bool | None = None
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
     certified_until: date | None = None
+    same_episode_certified_on: date | None = None
     unjustified_absence_hours_before: Decimal | None = None
     thermal_cure: bool = False
     missed_check_on: date | None = None

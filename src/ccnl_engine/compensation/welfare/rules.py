@@ -22,6 +22,7 @@ from ccnl_engine.variable_pay.inputs import WelfareEvent
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.welfare.models import WelfareCredit
+    from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
@@ -43,6 +44,8 @@ def _named_in(request: PeriodCalculationRequest, clause: WelfareCredit) -> bool:
         and in the month a worker leaves in from September.
     """
     period_id, period = request.period_id, request.employment_period
+    if clause.eligibility_month is not None:
+        return period_id.month == clause.eligibility_month % 12 + 1
     if not clause.year_end:
         return period_id.month == _JANUARY
     ended = None if period is None else period.ended_on
@@ -75,8 +78,12 @@ def _too_short(
             return planned < clause.fixed_term_months
         served = months_after(period.started_on, clause.fixed_term_months) - _DAY
         return end is not None and end < served
-    if clause.year_end:
-        last = date(first.year, 12, 31)
+    if clause.year_end or clause.eligibility_month is not None:
+        last = (
+            date(first.year, clause.eligibility_month, clause.eligibility_day or 1)
+            if clause.eligibility_month is not None
+            else date(first.year, 12, 31)
+        )
         first, end = max(first, period.started_on), min(end or last, last)
     served = months_after(first, clause.fixed_term_months) - _DAY
     return end is not None and end < served
@@ -103,6 +110,37 @@ def _service_months(request: PeriodCalculationRequest) -> int:
     return months
 
 
+def _check_day(clause: WelfareCredit, first: date) -> date:
+    """Return the day of the year on which the clause looks at the worker.
+
+    Returns:
+        The day the clause names, else ``first``, 1 January.
+    """
+    if clause.eligibility_month is None:
+        return first
+    return date(first.year, clause.eligibility_month, clause.eligibility_day or 1)
+
+
+def _eligible(
+    clause: WelfareCredit, period: EmploymentPeriod | None, check: date
+) -> bool:
+    """Return whether the worker is in service on ``check``, past the probation.
+
+    Returns:
+        ``True`` without the employment period; a credit of the end of the
+        year takes who was hired later too.
+    """
+    if period is None:
+        return True
+    # Without a day of its own the clause takes who passes the probation in the year.
+    passed = check if clause.eligibility_month else date(check.year, _DECEMBER, 31)
+    return not (
+        (period.started_on > check and not clause.year_end)
+        or (period.ended_on is not None and period.ended_on < check)
+        or (period.probation_until is not None and period.probation_until >= passed)
+    )
+
+
 def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the notice of the welfare credit owed for the year.
 
@@ -121,13 +159,8 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
     first = date(request.period_id.year, 1, 1)
     period, credit = request.employment_period, clause.yearly.period_at(first)
     value = None if credit is None else credit.value
-    late = period is not None and period.started_on > first and not clause.year_end
-    still_on_trial = (
-        period is not None
-        and period.probation_until is not None
-        and period.probation_until >= date(first.year, 12, 31)
-    )
-    if value is None or late or still_on_trial:
+    check = _check_day(clause, first)
+    if value is None or not _eligible(clause, period, check):
         return None
     if clause.service_months_proportional:
         value = value * Decimal(_service_months(request)) / Decimal(12)
@@ -147,6 +180,13 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
             f"available for {first.year}, once the probation is over: it is no "
             "sum of the payslip and the run posts nothing; state the benefits "
             "given as WelfareEvent"
+            + (
+                f"; only if not on unpaid, unindemnified leave on {check}; "
+                "if that past-day fact is not available, confirm eligibility "
+                "outside this run"
+                if clause.eligibility_month is not None
+                else ""
+            )
         ),
         status=CalculationStatus.FINAL,
         source=clause.provenance.location,

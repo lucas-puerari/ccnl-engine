@@ -43,7 +43,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~30k",
+    "workers_estimate": "6169",
     "public_pension_fund": "ctps"
   },
   "parameters": {
@@ -731,8 +731,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-    "verification_status": "unverified",
-    "source_hash": "920dbc65d411ad8555015eb702021432ee6f0b264ec1dcecdebc36f2f4f41551",
+    "source_hash": "696e49c863bce3d4d3508a1e1fd3e6c9d7c779cbd321cd9b8c47fcaac0d07220",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -803,7 +802,8 @@
           },
           "applies_to_kinds": [
             "night",
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -819,7 +819,7 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Overtime on a holiday or at night (22-6): 30%. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime).",
+            "transformation": "Overtime on a holiday or at night (22-6): 30%. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime). Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 30.00 euro an hour: 4.50 more by day, 6.00 at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -850,7 +850,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -866,7 +867,7 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Overtime at night on a holiday: 50%, in force from the signing of the CCNL of 9 March 2020 like the other two rates of the same comma. The CCNL 2019-2021 and 2022-2024 do not replace art. 71. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime).",
+            "transformation": "Overtime at night on a holiday: 50%, in force from the signing of the CCNL of 9 March 2020 like the other two rates of the same comma. The CCNL 2019-2021 and 2022-2024 do not replace art. 71. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime). Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 30.00 euro an hour: 4.50 more by day, 6.00 at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -1599,6 +1600,27 @@
         ],
         "findings": [
           "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-dirigenza-funzioni-centrali-aran-sunday-rest",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+            "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+          }
+        ],
+        "findings": [
+          "The festive band also covers a Sunday worked with the weekly rest on another day. On a base of 30.00 euro an hour: 4.50 more by day, 6.00 at night."
         ]
       }
     ]

@@ -304,34 +304,24 @@ class TestDiffCcnlEmployerFundChange:
 
 
 # ---------------------------------------------------------------------------
-# diff_ccnl — ruleset verification_status
+# diff_ccnl — ruleset readiness
 # ---------------------------------------------------------------------------
 
 
-class TestDiffCcnlVerificationStatus:
-    """verification_status is inherited from the CCNL ruleset (or defaults)."""
+class TestDiffCcnlReadiness:
+    """The diff inherits the CCNL's readiness, or defaults to draft."""
 
-    def test_no_ruleset_defaults_to_unverified(self) -> None:
-        """CCNLs without a ruleset block use 'unverified'."""
+    def test_no_verification_defaults_to_draft(self) -> None:
+        """A CCNL without an explicit verification block is draft."""
         ccnl = CCNL.model_validate(make_ccnl_dict())
         result = diff_ccnl(ccnl, date(2022, 1, 1), date(2026, 1, 1))
-        assert result.verification_status == "unverified"
+        assert result.readiness == "draft"
 
-    def test_ruleset_verification_status_propagated(self) -> None:
-        """verification_status from ruleset is propagated to the diff."""
+    @pytest.mark.parametrize("readiness", ["ai_verified", "human_verified"])
+    def test_readiness_propagated(self, readiness: str) -> None:
+        """The diff reports the CCNL's declared verified tier."""
         data = make_ccnl_dict()
-        data["schema_version"] = "0.6"
-        data["ruleset"] = {
-            "id": "ccnl/test",
-            "version": "2026.1",
-            "effective_from": "2026-01-01",
-            "effective_until": None,
-            "published_at": "2026-09-01",
-            "source": "https://example.com",
-            "source_type": "official_primary",
-            "source_hash": "a" * 64,
-            "verification_status": "verified",
-        }
+        data["verification"] = {"readiness": readiness}
         ccnl = CCNL.model_validate(data)
         result = diff_ccnl(ccnl, date(2024, 1, 1), date(2026, 6, 1))
-        assert result.verification_status == "verified"
+        assert result.readiness == readiness

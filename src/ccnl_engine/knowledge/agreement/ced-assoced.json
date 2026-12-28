@@ -53,7 +53,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~22k",
+    "workers_estimate": "19712",
     "inps_sectors": [
       "terziario",
       "industria",
@@ -2850,8 +2850,7 @@
     "effective_from": "2025-09-01",
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
-    "verification_status": "unverified",
-    "source_hash": "3c4087b052c7c7a2fd2c2e905e59212cd13f2311a422be7dcdc0a3b8b25ac90d",
+    "source_hash": "6c31d1fb8c79f767a64396336e3c78a1cbfc0f6bc341a073adb69ab0885e4ae4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

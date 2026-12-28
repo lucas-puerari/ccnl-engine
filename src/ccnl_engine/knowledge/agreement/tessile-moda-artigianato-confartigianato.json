@@ -69,7 +69,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~120k"
+    "workers_estimate": "143396"
   },
   "coverage": {
     "notes": [
@@ -185,8 +185,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -9861,8 +9860,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "verification_status": "unverified",
-    "source_hash": "4a740a6e58f164817f082bb5cdc924a60a9c91b0600e3632b353f3284d438a11",
+    "source_hash": "9508775b0dd91f7bd743432409a9e9ff053076f9babe9eca53d92a8a5cf88da8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

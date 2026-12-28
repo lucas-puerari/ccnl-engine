@@ -5,8 +5,15 @@ from __future__ import annotations
 from datetime import UTC, date, datetime
 from decimal import Decimal
 
+import pytest
+
 from ccnl_engine.comparison.ruleset.serializers import format_diff
-from ccnl_engine.comparison.ruleset.services import RuleChange, RulesDiff
+from ccnl_engine.comparison.ruleset.services import (
+    RegressionStatus,
+    RuleChange,
+    RulesDiff,
+)
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 
 
 def _change(
@@ -30,8 +37,8 @@ def _change(
 def _diff(
     changes: tuple[RuleChange, ...] = (),
     affected_scenarios: int = 0,
-    regression_status: str = "not_run",
-    verification_status: str = "verified",
+    regression_status: RegressionStatus = "not_run",
+    readiness: RulesetReadiness = RulesetReadiness.AI_VERIFIED,
 ) -> RulesDiff:
     return RulesDiff(
         ccnl_id="test",
@@ -40,8 +47,8 @@ def _diff(
         changes=changes,
         affected_rules=len(changes),
         affected_scenarios=affected_scenarios,
-        regression_status=regression_status,  # type: ignore[arg-type]
-        verification_status=verification_status,
+        regression_status=regression_status,
+        readiness=readiness,
         generated_at=datetime(2026, 9, 1, 0, 0, tzinfo=UTC),
     )
 
@@ -67,11 +74,12 @@ class TestFormatDiffNoChanges:
         assert "Affected scenarios:" not in output
         assert "Regression tests:" not in output
 
-    def test_verification_status_shown(self) -> None:
-        """Verification status is always shown."""
-        output = format_diff(_diff(verification_status="verified"))
-        assert "Verification:" in output
-        assert "verified" in output
+    @pytest.mark.parametrize("readiness", list(RulesetReadiness))
+    def test_readiness_shown(self, readiness: RulesetReadiness) -> None:
+        """The diff displays the declared readiness tier."""
+        output = format_diff(_diff(readiness=readiness))
+        assert "Readiness:" in output
+        assert f"  {readiness}" in output
 
 
 class TestFormatDiffWithChanges:

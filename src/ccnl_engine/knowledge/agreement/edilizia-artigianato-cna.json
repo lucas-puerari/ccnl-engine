@@ -77,7 +77,7 @@
         "published_on": "2020-01-30"
       }
     ],
-    "workers_estimate": "~350k",
+    "workers_estimate": "178173",
     "territorial_family": "edilizia-artigianato"
   },
   "coverage": {
@@ -6629,8 +6629,7 @@
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-    "verification_status": "unverified",
-    "source_hash": "5249d9a39a3c2b45dceefdfec48af751c2f424ad8711ff8d35fda6d3db082bb5",
+    "source_hash": "0762469b32e0bb1677699018956fba75e5dff624bc3c6d764057774b42523d9a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9858,8 +9857,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "owner": "maintainer",

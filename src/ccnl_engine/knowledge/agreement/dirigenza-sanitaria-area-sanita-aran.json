@@ -59,7 +59,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~37k",
+    "workers_estimate": "133021",
     "public_pension_fund": "cpdel"
   },
   "parameters": {
@@ -636,8 +636,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "verification_status": "unverified",
-    "source_hash": "e2465d48da7a504a9c7c5bad0c67989a96d4023e918e8fc4549ef3765b0dbac9",
+    "source_hash": "8d3c5c7ca963ab76a428db62391ed29557488fed3c6265cf00924314b60d6ba5",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -822,7 +821,8 @@
           },
           "applies_to_kinds": [
             "night",
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -839,7 +839,7 @@
               "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
               "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
-            "transformation": "EUR 34.73 an hour for the straordinario notturno o festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
+            "transformation": "EUR 34.73 an hour for the straordinario notturno o festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. From March 2026: 4.01 euro an hour more by day, 5.34 at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -925,7 +925,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -942,7 +943,7 @@
               "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
               "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
-            "transformation": "EUR 40.07 an hour for the straordinario notturno-festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026.",
+            "transformation": "EUR 40.07 an hour for the straordinario notturno-festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. From March 2026: 4.01 euro an hour more by day, 5.34 at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2008,6 +2009,27 @@
         "findings": [
           "The hours of one date had no limit: 7 hours and 36 minutes took off 195.32 where the day is 154.20. They stop at the day, our reading.",
           "The strike is named only for the staff exempted from it and for the fixed-term contracts: no clause prices its hours."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-dirigenza-sanitaria-area-sanita-aran-sunday-rest",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+            "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+          }
+        ],
+        "findings": [
+          "The festive band also covers a Sunday worked with the weekly rest on another day. From March 2026: 4.01 euro an hour more by day, 5.34 at night."
         ]
       }
     ]

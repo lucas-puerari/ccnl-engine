@@ -49,6 +49,7 @@ class TravelTerms:
         events: The trasferta events of the run, in order, for a CCNL that
             pays a number of days a month.
         superminimi: Monthly individual elements paid in the extra months.
+        level_code: Level code selecting a diaria distinct from its category.
     """
 
     rules: CcnlTravelAllowance | None
@@ -64,6 +65,7 @@ class TravelTerms:
     hourly: HourlyTerms | None = None
     events: tuple[TravelAllowanceEvent, ...] = ()
     superminimi: Decimal = _ZERO
+    level_code: str | None = None
 
     def monthly(
         self,
@@ -131,7 +133,11 @@ class TravelTerms:
             rules = rules.by_subsector.get(self.subsector, rules)
         if rules is not None:
             rules = self._of_role(rules)
-        if rules is None or not rules.by_category:
+        if rules is None:
+            return None
+        if self.level_code is not None and self.level_code in rules.by_level:
+            return rules.by_level[self.level_code]
+        if not rules.by_category:
             return rules
         if self.category is None:
             msg = "the CCNL pays the trasferta by category: state the category"

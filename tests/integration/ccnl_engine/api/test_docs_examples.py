@@ -15,12 +15,13 @@ import ast
 import re
 import runpy
 import textwrap
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
 
-from ccnl_engine.results import BlockerCode
-from scripts.quality.smoke.readme import ReadmeExampleError, check, quickstart, run
+from ccnl_engine.results import BlockerCode, compare_totals
+from scripts.quality.smoke.readme import ReadmeExampleError, check, examples, run
 
 _ROOT = Path(__file__).parents[4]
 _EXAMPLES_DIR = _ROOT / "docs" / "examples"
@@ -109,7 +110,7 @@ def test_every_contract_example_prints_the_run(
 def test_readme_example_runs_and_shows_what_it_states(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """The one README example runs, prints, and shows the values it documents.
+    """The two README examples run, print, and show the values they document.
 
     The wheel smoke job runs the same checks against the built wheel.
     """
@@ -129,13 +130,39 @@ def test_readme_check_rejects_a_payable_year(
         check(namespace)
 
 
-def test_readme_check_needs_exactly_one_python_block(tmp_path: Path) -> None:
-    """A README with two examples is rejected: CI would run only one."""
-    readme = tmp_path / "README.md"
-    readme.write_text("```python\npass\n```\n\n```python\npass\n```\n", "utf-8")
+def test_readme_check_rejects_a_payslip_that_matches(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The README check fails when the net of the payslip no longer differs."""
+    namespace = run(_README)
+    capsys.readouterr()
+    payslip = {"gross": Decimal("1781.68"), "net": namespace["result"].period_net}
+    namespace["comparison"] = compare_totals(namespace["result"], payslip)
 
-    with pytest.raises(ReadmeExampleError, match="2 python blocks"):
-        quickstart(readme)
+    with pytest.raises(ReadmeExampleError, match="net alone"):
+        check(namespace)
+
+
+@pytest.mark.parametrize("blocks", [1, 3])
+def test_readme_check_needs_two_python_blocks(tmp_path: Path, blocks: int) -> None:
+    """The home of the demo has two examples, and so does the README."""
+    readme = tmp_path / "README.md"
+    readme.write_text("```python\npass\n```\n\n" * blocks, "utf-8")
+
+    with pytest.raises(ReadmeExampleError, match=f"{blocks} python blocks"):
+        examples(readme)
+
+
+@pytest.mark.parametrize(
+    ("position", "guide"), [(0, "check_payslip"), (1, "simulate_year")]
+)
+def test_the_readme_and_get_started_show_the_same_example(
+    position: int, guide: str
+) -> None:
+    """The README holds the code of the two examples of Get started."""
+    source = (_EXAMPLES_DIR / guide / "example.py").read_text("utf-8")
+
+    assert source.split('"""\n\n', 1)[1] == examples(_README)[position]
 
 
 class _PayableYear:

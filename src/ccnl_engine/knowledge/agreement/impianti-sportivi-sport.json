@@ -65,7 +65,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "35533"
+    "workers_estimate": "27029"
   },
   "coverage": {
     "notes": [
@@ -2165,9 +2165,8 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
-    "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "50edd9c35bed1c406d07f96102765fa42f9c8584dcd1187071b4ba852ea34ab7",
+    "source_hash": "09ee4ec0fd245826aea11b629c4435fafa6aec62dd3355d7dc4ec7bf7f9bcf10",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

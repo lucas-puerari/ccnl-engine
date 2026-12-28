@@ -39,7 +39,7 @@
       "valid_from": "2026-01-01",
       "valid_until": "2028-12-31"
     },
-    "workers_estimate": "~56k",
+    "workers_estimate": "50006",
     "main_subsector": {
       "code": "chimica",
       "apart": {
@@ -221,8 +221,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-05-01",
@@ -4196,8 +4195,7 @@
     "effective_from": "2026-01-01",
     "effective_until": "2028-12-31",
     "source": "https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf",
-    "verification_status": "unverified",
-    "source_hash": "f8459d51194ca9ea81e9b4099a0ac30d33515cdf773eff7a12f7503fe1901ab3",
+    "source_hash": "27f734d56bdb7e81eb0fa90f2c837dfcf195565a935c443ce5195dc6c239d6f8",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

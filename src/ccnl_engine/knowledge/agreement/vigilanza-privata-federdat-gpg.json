@@ -44,7 +44,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~45k"
+    "workers_estimate": "596"
   },
   "coverage": {
     "notes": [
@@ -1355,8 +1355,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "verification_status": "unverified",
-    "source_hash": "f63b3ddf5c191c259bb8902b7e7d9dfad089cad7054767350cddd1322e596c63",
+    "source_hash": "28afad526a248179a40de6e63eb5271b397d39f06f36a333387f9468deb84b0b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

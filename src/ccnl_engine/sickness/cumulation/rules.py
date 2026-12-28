@@ -64,12 +64,15 @@ class CcnlDay:
         rate: Integration target of an indemnified day.
         carenza_rate: Share of the daily pay of a waiting day.
         uncovered_only: Whether the rate is paid only on a day INPS does not.
+        employer_unpaid: Protected day after the agreement's employer-paid
+            limit: the insurer's indemnity remains, even on a holiday.
     """
 
     beyond_comporto: bool
     rate: Decimal
     carenza_rate: Decimal
     uncovered_only: bool = False
+    employer_unpaid: bool = False
 
 
 @dataclass(frozen=True)

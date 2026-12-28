@@ -1,5 +1,7 @@
 # Architecture rules
 
+Use these rules to check imports and public exports. For example, work events are exported from `ccnl_engine.events`.
+
 The [Architecture contract](architecture-contract.md) fixes the layout: one
 root per concept, directories named after domains, files named after roles.
 
@@ -41,7 +43,7 @@ api -> application -> service -> domain
 
 ## Public API
 
-The public API is the package root `ccnl_engine` and four namespace modules
+The public API is the package root `ccnl_engine` and five namespace modules
 next to it. They only re-export names defined in the concepts.
 
 | Module | Rule |
@@ -51,15 +53,16 @@ next to it. They only re-export names defined in the concepts.
 | `ccnl_engine.events` | Work events of `PeriodFacts.events` and the types an event needs |
 | `ccnl_engine.results` | Types read from a result: assurance, blockers, decisions, limitations, capability gaps, ledger accounts, remittance |
 | `ccnl_engine.catalog` | What the engine covers before any run: bundled contracts, ruleset identity and readiness, capability catalog |
+| `ccnl_engine.repository` | Repository interfaces and adapters for loading rulesets |
 
-- A name lives in exactly one of the five modules: no alias, no second
+- A name lives in exactly one of the six modules: no alias, no second
   import path. A new public name goes to a namespace unless it is needed by
   the one-request example of the root docstring or is an error.
 - A type reachable from a public type that a caller never builds, matches on
   or catches (state internals, pay item variants) stays internal.
 - `tests/integration/ccnl_engine/api/test_public_exports.py` pins each
   `__all__`, keeps the modules disjoint and keeps README, `docs/examples` and
-  the wheel smoke test on these five modules.
+  the wheel smoke test on these six modules.
 - `tests/integration/ccnl_engine/api/test_reference.py` keeps `docs/api/`
   on the same names: one directive per public name, none on an internal
   module.
@@ -106,6 +109,6 @@ scenarios, reference and observed payslips), `unit` (one unit, no I/O),
 module under test and a test file is named after its role:
 `src/ccnl_engine/contribution/naspi/services.py` and
 `tests/mutation/ccnl_engine/contribution/naspi/test_services.py`; see
-[Target trees](architecture-contract.md#test-tree). `tests/README.md`
+[Test tree](architecture-contract-layout.md#test-tree). `tests/README.md`
 holds the rule, the ownership of each level and the role of each data
 folder; `scripts/quality/test_tree/check.py` enforces the mirror.

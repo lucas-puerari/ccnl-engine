@@ -34,6 +34,9 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
     "SicknessEpisode.certified_until": absence_is_fact(
         "the certificate ends on the last day of the episode"
     ),
+    "SicknessEpisode.same_episode_certified_on": absence_is_fact(
+        "no certificate that the days are of one illness: the ordinary comporto"
+    ),
     "SicknessEpisode.periodic_check": absence_is_fact("an ordinary sickness absence"),
     "SicknessEpisode.missed_check_on": absence_is_fact(
         "no medical check missed without a reason"
@@ -71,6 +74,13 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "a documented qualifying condition (including a current specialist "
         "certificate for a listed grave pathology, certified L. 68/99 civil "
         "disability, or certified life-saving therapy related to either condition)"
+    ),
+    "SicknessEpisode.intensive_support_disability_illness": requires_fact(
+        "sickness",
+        "event.intensive_support_disability_illness",
+        FactEnforcement.REPORTED,
+        "without certification of intensive support and direct attribution, "
+        "the ordinary limits apply; qualifying days may need adjustment",
     ),
     "SicknessEpisode.excluded_comporto_days": absence_is_fact("every sick day counts"),
     "SicknessEpisode.convalescence": requires_fact(

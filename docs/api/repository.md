@@ -7,6 +7,8 @@ ships. To add a CCNL variant or a year the bundle does not hold, pass a
 repository of your own, typically one that wraps the bundled repository and
 overrides the loaders it changes:
 
+The following subclass only demonstrates the method signature; it does not change any rules. To add a year, return a valid `YearRules` for it, delegate other calls to the bundled repository and test that no other loader falls back unexpectedly.
+
 ```python
 from ccnl_engine import PayrollEngine
 from ccnl_engine.repository import BundledKnowledgeRepository, YearRules

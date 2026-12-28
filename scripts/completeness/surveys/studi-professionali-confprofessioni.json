@@ -12,6 +12,12 @@
       "sha256": "35cc1ec44a282f39fa401949828f180897872a8c7907eb39d4f7a51420e04477",
       "version": "Testo ufficiale 10 aprile 2026 con allegati",
       "signed_on": "2026-04-10"
+    },
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19",
+      "version": "Signed renewal of 4 December 2026, 22-page scan",
+      "signed_on": "2026-12-04"
     }
   ],
   "institutes": [
@@ -1411,6 +1417,270 @@
       "requirement_ids": [
         "sickness_interrupts_holiday"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "four_tranches",
+      "clause": "Art. 140",
+      "text": 2,
+      "page": 16,
+      "quote": "I minimi tabellari sono incrementati, a regime, di euro 201,00 lordi mensili per il 3° livello.",
+      "requirement_ids": [
+        "renewal_minimi_2027_2028"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "employer_and_worker",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 4,
+      "quote": "21 euro per 12 mensilità a CADIPROF.",
+      "requirement_ids": [
+        "renewal_funds_2027"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "non_adherent",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 5,
+      "quote": "un importo pari ad euro 63 (sessantatré) corrisposto per 14 mensilità.",
+      "requirement_ids": [
+        "renewal_nonpayment_63"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "weekday_from_signing",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 12,
+      "quote": "20% (venti per cento) per le ore di lavoro eccedenti gli orari di lavoro settimanali",
+      "requirement_ids": [
+        "renewal_overtime_weekday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sunday_from_signing",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 12,
+      "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche",
+      "requirement_ids": [
+        "renewal_overtime_sunday"
+      ]
+    },
+    {
+      "id": "night_shift",
+      "variant": "ordinary_night",
+      "clause": "Art. 95 bis",
+      "text": 2,
+      "page": 12,
+      "quote": "maggiorata del 30% (trenta per cento).",
+      "requirement_ids": [
+        "renewal_ordinary_night"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "ordinary_sunday_with_rest",
+      "clause": "Art. 95 bis",
+      "text": 2,
+      "page": 12,
+      "quote": "Le ore di lavoro ordinario prestate di domenica",
+      "requirement_ids": [
+        "renewal_ordinary_sunday"
+      ]
+    },
+    {
+      "id": "maternity_leave",
+      "variant": "full_from_signature",
+      "clause": "Art. 113",
+      "text": 2,
+      "page": 13,
+      "quote": "verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda",
+      "requirement_ids": [
+        "renewal_maternity_full"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_270_full",
+      "clause": "Arts. 120-121",
+      "text": 2,
+      "page": 15,
+      "quote": "per il periodo aggiuntivo di comporto di 90 giorni",
+      "requirement_ids": [
+        "renewal_sick_extra_ninety"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "disabled_360_pay_300",
+      "clause": "Arts. 120-121",
+      "text": 2,
+      "page": 15,
+      "quote": "il periodo di conservazione del posto è elevato fino a complessivi 360 (180 più 90 più 90) giorni",
+      "requirement_ids": [
+        "renewal_disability_protection"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "dual_apprentice_cohorts",
+      "clause": "Art. 28 and Annex B",
+      "text": 2,
+      "page": 18,
+      "quote": "Per i primi 12 mesi 65%",
+      "requirement_ids": [
+        "renewal_first_third_apprentices"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "welfare_2027",
+      "clause": "Art. 13 ter",
+      "text": 2,
+      "page": 5,
+      "quote": "una quota pari a euro 120 annui per ciascun lavoratore a decorrere dall’anno 2027.",
+      "requirement_ids": [
+        "renewal_welfare_august"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "eeg_2029",
+      "clause": "Art. 3 bis",
+      "text": 2,
+      "page": 1,
+      "quote": "L’EEG è riconosciuto con la retribuzione del mese di giugno di ciascun anno",
+      "requirement_ids": [
+        "renewal_eeg_june"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "annual_ipca",
+      "clause": "Art. 141 ter",
+      "text": 2,
+      "page": 17,
+      "quote": "In caso di scostamento incrementale, i minimi tabellari sono adeguati in misura corrispondente",
+      "requirement_ids": [
+        "renewal_ipca_unknown"
+      ]
+    },
+    {
+      "id": "tfr",
+      "variant": "publication_trigger",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 18,
+      "quote": "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT",
+      "requirement_ids": [
+        "renewal_tfr_istat_deadline"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "bereavement_assembly",
+      "clause": "Arts. 102, 109, 19 bis",
+      "text": 2,
+      "page": 13,
+      "quote": "Giorni 3 lavorativi per lutti famigliari fino al terzo grado di parentela e di affinità.",
+      "requirement_ids": [
+        "renewal_bereavement_assembly"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "signing_month_boundary",
+      "clause": "Transitional paragraph 1",
+      "text": 2,
+      "page": 20,
+      "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo.",
+      "requirement_ids": [
+        "renewal_sickness_december_boundary"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "all_studi_eeg_june_2029",
+      "clause": "Art. 3 bis",
+      "text": 2,
+      "page": 2,
+      "quote": "considerando come mese intero le frazioni pari o superiori a 15 giorni.",
+      "requirement_ids": [
+        "studi_eeg_june_2029"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "all_studi_welfare_august_2027",
+      "clause": "Art. 13 ter",
+      "text": 2,
+      "page": 6,
+      "quote": "di servizio, anche non consecutiva, di almeno 3 mesi nel corso del medesimo anno.",
+      "requirement_ids": [
+        "studi_welfare_august_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "all_studi_ipca_2027_unpublished",
+      "clause": "Art. 141 ter",
+      "text": 2,
+      "page": 17,
+      "quote": "In caso di scostamento incrementale, i minimi tabellari sono adeguati in misura corrispondente",
+      "requirement_ids": [
+        "studi_ipca_2027_unpublished"
+      ]
+    },
+    {
+      "id": "tfr",
+      "variant": "all_studi_tfr_istat_deadline",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 18,
+      "quote": "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT",
+      "requirement_ids": [
+        "studi_tfr_istat_deadline"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "all_studi_disability_comporto_360",
+      "clause": "Arts. 120-121",
+      "text": 2,
+      "page": 15,
+      "quote": "il periodo massimo complessivo di conservazione del posto non può in ogni caso superare 360 giorni.",
+      "requirement_ids": [
+        "studi_disability_comporto_360"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "all_studi_sickness_december_boundary",
+      "clause": "Transitional paragraph 1",
+      "text": 2,
+      "page": 20,
+      "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo.",
+      "requirement_ids": [
+        "studi_sickness_december_boundary"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "superminimo_keeps_the_increase",
+      "clause": "Art. 141 bis c. 1",
+      "text": 2,
+      "page": 16,
+      "quote": "non può essere oggetto di compensazione, sostituzione o assorbimento con altri istituti retributivi",
+      "requirement_ids": [
+        "renewal_minimum_not_absorbed"
+      ]
     }
   ],
   "exclusions": [
@@ -1925,8 +2195,168 @@
       "page": 97,
       "quote": "ha diritto a scegliere, ove possibile, la sede di lavoro più vicina e non può essere trasferito senza il proprio consenso",
       "reason": "The protected choice of workplace and prohibition on transfer without consent concern job placement, not an additional monetary allowance; paid disability leave is inventoried separately."
+    },
+    {
+      "institute": "renewal_scope",
+      "clause": "Sfera di applicazione cc. 1-4",
+      "text": 2,
+      "page": 1,
+      "quote": "attività prevalente",
+      "reason": "Which employers apply the contract, ATECO codes and a joint commission: no payroll amount."
+    },
+    {
+      "institute": "renewal_second_level_bargaining",
+      "clause": "Art. 3 bis cc. 1 and 7",
+      "text": 2,
+      "page": 1,
+      "quote": "contrattazione di secondo livello",
+      "reason": "Promotion and monitoring of the second-level bargaining: no amount of its own."
+    },
+    {
+      "institute": "renewal_equal_opportunities",
+      "clause": "Arts. 12 and 19 quater",
+      "text": 2,
+      "page": 2,
+      "quote": "Gruppo di lavoro per le pari opportunità",
+      "reason": "Tasks and membership of a joint working group and equal-opportunity actions: no payroll amount."
+    },
+    {
+      "institute": "renewal_coordinated_collaborators",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 4,
+      "quote": "si applicano anche ai collaboratori coordinati e continuativi",
+      "reason": "The fund contribution of collaborators who are not employees: outside a payroll of employees."
+    },
+    {
+      "institute": "renewal_lost_benefit_refund",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 5,
+      "quote": "obbligato al rimborso del costo della prestazione",
+      "reason": "The refund equals the value of the single benefit lost by the worker: a claim with no national amount, stated by the caller when it is paid."
+    },
+    {
+      "institute": "renewal_fund_resources",
+      "clause": "Art. 13",
+      "text": 2,
+      "page": 4,
+      "quote": "EBIPRO",
+      "reason": "Purposes of the funds and recovery of unpaid contributions by CADIPROF: no payroll amount."
+    },
+    {
+      "institute": "renewal_harassment",
+      "clause": "Art. 19 bis",
+      "text": 2,
+      "page": 6,
+      "quote": "violenza",
+      "reason": "Definitions, training, code of conduct and support; the paid assembly hour is inventoried apart."
+    },
+    {
+      "institute": "renewal_apprentice_duration",
+      "clause": "Arts. 31 A, 32 A and 32 D",
+      "text": 2,
+      "page": 10,
+      "quote": "non può comunque essere inferiore a 300 ore complessive",
+      "reason": "Duration of the contract and hours of training: the caller states the hours of training, whose pay is inventoried with the dual tracks."
+    },
+    {
+      "institute": "renewal_part_time_form",
+      "clause": "Art. 36",
+      "text": 2,
+      "page": 10,
+      "quote": "non potrà essere inferiore a 20 ore settimanali",
+      "reason": "Form and least hours of a part-time contract from 2028: the engine pays the hours agreed, in proportion as before."
+    },
+    {
+      "institute": "renewal_probation",
+      "clause": "Arts. 52 and 53",
+      "text": 2,
+      "page": 10,
+      "quote": "non è consentita la stipulazione di un patto di prova",
+      "reason": "No second probation on a renewal or a conversion, and the fixed term counts for the seniority: the caller states the probation and the day the seniority starts."
+    },
+    {
+      "institute": "renewal_night_bargaining",
+      "clause": "Art. 93",
+      "text": 2,
+      "page": 11,
+      "quote": "sono trattate secondo quanto previsto",
+      "reason": "Matters left to the second level; the national premium of art. 95 bis is inventoried apart."
+    },
+    {
+      "institute": "renewal_unchanged_overtime_night",
+      "clause": "Art. 95",
+      "text": 2,
+      "page": 12,
+      "quote": "le ore di lavoro prestate la notte",
+      "reason": "Night overtime at 30%, as in the text of April 2026, inventoried there."
+    },
+    {
+      "institute": "renewal_unchanged_holidays",
+      "clause": "Arts. 97 and 101",
+      "text": 2,
+      "page": 12,
+      "quote": "San Francesco d'Assisi",
+      "reason": "4 October, already a holiday by law from 2026 in the engine; the twelfths of the leave at the end of the employment are unchanged and inventoried in the text of April 2026."
+    },
+    {
+      "institute": "renewal_parental_leave",
+      "clause": "Art. 113",
+      "text": 2,
+      "page": 13,
+      "quote": "Nei primi 14 anni di vita del bambino",
+      "reason": "The table repeats the law on parental leave and on the sickness of a child (30%, 80%, fourteen years, ten days a year), applied from the dates of the law (transitional paragraph 2) and computed with the parental leave inventoried in the text of April 2026."
+    },
+    {
+      "institute": "renewal_unchanged_sickness",
+      "clause": "Arts. 120 and 125",
+      "text": 2,
+      "page": 15,
+      "quote": "Le giornate di day hospital",
+      "reason": "The 180 days, the days of day hospital and of life-saving therapy out of the count and the request of the unpaid leave before day 180 are as in the text of April 2026, inventoried there; the notice of the employer changes no amount."
+    },
+    {
+      "institute": "renewal_total_pay_definition",
+      "clause": "Art. 141 bis cc. 2-5",
+      "text": 2,
+      "page": 16,
+      "quote": "trattamento economico complessivo",
+      "reason": "Definition and valuation of the total pay for comparisons, left to a joint commission."
+    },
+    {
+      "institute": "renewal_end_of_employment_form",
+      "clause": "Arts. 144 and 151",
+      "text": 2,
+      "page": 18,
+      "quote": "preavviso",
+      "reason": "Written dismissal and online resignation; the notice of art. 146 is unchanged."
+    },
+    {
+      "institute": "renewal_late_tfr_interest",
+      "clause": "Art. 149 c. 2",
+      "text": 2,
+      "page": 18,
+      "quote": "superiore al tasso ufficiale di riferimento",
+      "reason": "The interest on a late TFR is the one of the text of April 2026, inventoried there; the new first day of the delay is inventoried in this text."
+    },
+    {
+      "institute": "renewal_commitments",
+      "clause": "Impegni delle Parti",
+      "text": 2,
+      "page": 20,
+      "quote": "Commissione",
+      "reason": "Commitments on professional profiles, representation and drafting: no payroll amount."
+    },
+    {
+      "institute": "renewal_term",
+      "clause": "Transitional paragraphs 3-6",
+      "text": 2,
+      "page": 21,
+      "quote": "restano ferme le altre disposizioni",
+      "reason": "Term from 31 December 2026 to 31 December 2029, talks, the reference pay of the legal cover after the term, and the other provisions unchanged."
     }
   ],
   "perimeter_verified": true,
-  "perimeter_reason": "The signed CCNL of February 2024 (78 pages) and the official printing of April 2026 with Annexes A-F (162 pages) read and decided by hand, page by page, every decision reconciled with a census row or a quoted exclusion. In the tables of art. 140 (PDF pp. 124-126) the total printed for the staff of Confedertecnica is above the sum of its parts by 0.06 EUR at level 2 and 0.10 at level 3S in the first three tranches, and equal to it from 1 December 2026: the sum of the parts is paid, minimo and element of art. 141 (PDF p. 128), as the last table does."
+  "perimeter_reason": "The signed CCNL of February 2024 (78 pages) and the official printing of April 2026 with Annexes A-F (162 pages) read and decided by hand, page by page, every decision reconciled with a census row or a quoted exclusion. In the tables of art. 140 (PDF pp. 124-126) the total printed for the staff of Confedertecnica is above the sum of its parts by 0.06 EUR at level 2 and 0.10 at level 3S in the first three tranches, and equal to it from 1 December 2026: the sum of the parts is paid, minimo and element of art. 141 (PDF p. 128), as the last table does. The 21 pages of the renewal of 4 December 2026 went through article by article by a second model (perimeter report of 28 December 2026): every clause is mapped to a row or quoted as an exclusion. Not read: a few words at the foot of p. 20, between 'festività del 4' and 'parentale', and the number of a law in art. 144; the arts. 26 and 146 are named and not printed there."
 }

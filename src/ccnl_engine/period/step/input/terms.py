@@ -115,6 +115,7 @@ def travel_terms(ctx: RunContext) -> TravelTerms:
         hourly_terms(ctx),
         tuple(e for e in ctx.request.events if isinstance(e, TravelAllowanceEvent)),
         superminimi(chain),
+        ctx.request.level_code,
     )
 
 

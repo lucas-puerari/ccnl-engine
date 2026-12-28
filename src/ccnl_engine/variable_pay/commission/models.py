@@ -53,12 +53,17 @@ class CommissionGuarantee(BaseModel):
 
     Attributes:
         share: The minimum as a share of the level's paga base (1.05).
+        annual_floor_role: Role whose extra months and ferie pay the greater of
+            annual average commissions and the level minimum, instead of the
+            fixed part plus average. None leaves the ordinary rules unchanged.
         provenance: The CCNL clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    share: Decimal = Field(gt=Decimal(1), le=Decimal(2))
+    share: Decimal = Field(ge=Decimal(1), le=Decimal(2))
+    annual_floor_role: str | None = None
+    annual_floor_minimum: Decimal | None = None
     provenance: RuleProvenance
 
 

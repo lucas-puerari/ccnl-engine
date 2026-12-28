@@ -20,6 +20,7 @@ from ccnl_engine.leave.inputs import LeaveTakenEvent
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.commission.rules import (
+    extra_month_chain,
     extra_month_commission,
     leave_commission,
     monthly_commission,
@@ -40,6 +41,7 @@ from ccnl_engine.variable_pay.shift_average.rules import (
 from ccnl_engine.variable_pay.shift_premium.rules import (
     monthly_shift_average,
     shift_average_outside_tfr,
+    thirteenth_presence_average,
     thirteenth_shift_average,
     with_shift_average,
 )
@@ -89,7 +91,15 @@ def run_month_pay(
     paid = diaria.run_month_pay(chain, ccnl, request, kind)
     average = thirteenth_shift_average(ccnl, request, kind.value)
     paid = with_shift_average(paid, average, ccnl)
+    paid = with_commission(
+        paid,
+        thirteenth_presence_average(ccnl, request, kind.value),
+        code="thirteenth_presence_average",
+        description="annual average of GPG night and risk allowances",
+        tfr=False,
+    )
     paid = extra_month_average(paid, ccnl, request, kind.value, fraction)
+    paid = extra_month_chain(paid, ccnl, request, kind.value)
     return with_commission(paid, extra_month_commission(ccnl, request, kind.value))
 
 

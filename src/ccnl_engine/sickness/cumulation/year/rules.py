@@ -162,11 +162,24 @@ class YearTreatment:
 
     @property
     def limit(self) -> int:
-        """Comporto of one illness: of the seniority band, if the CCNL has bands."""
+        """Comporto of one illness, extended only for a timely certified episode."""
         band = self.band
         plain = certified_limit(self.episode, self.rules)
         plain = plain or self.rules.max_duration_days
         ordinary = plain if band is None else self.limit_of(band)
+        extended = self.rules.single_episode_comporto_days
+        certified = self.episode.same_episode_certified_on
+        if (
+            extended is not None
+            and certified is not None
+            and self.chain[-1].started_on <= certified <= self.episode.ended_on
+            and self.year_days(certified) < ordinary
+            and all(
+                e in self.chain or e.ended_on < date(self.episode.started_on.year, 1, 1)
+                for e in self.earlier
+            )
+        ):
+            ordinary = max(ordinary, extended)
         return disability_limit(
             ordinary, self.worker.disabled, self.rules.disabled_comporto_days
         )
@@ -286,14 +299,7 @@ class YearTreatment:
             MissingRequiredFactError: Fixed-term length was not supplied.
         """
         count = count_day(self, index, day, self.chain)
-        window, beyond = self.window, count > self.limit
-        if window is not None:
-            most = self.limit_of(window)
-            summed = self.window_days(window, day) > most
-            # One number over the days counted back: the window alone ends the
-            # job, not the relapses of an illness spread over a longer time.
-            alone = window.window_days is not None and most == self.limit
-            beyond = summed or (beyond and not alone)
+        beyond = self._beyond(day, count)
         share = self.rules.fixed_term_comporto_share
         if share is not None and self.worker.fixed_term:
             months = self.worker.contract_months
@@ -310,11 +316,14 @@ class YearTreatment:
             beyond = beyond or self.days_from(first, day) > share.days(months)
         serious = event_rate(self, index, day)
         serious = serious_rate(self, day, count) if serious is None else serious
+        certified = self._certified_share(day, count)
+        serious = serious if certified is None else certified
         vertical = vertical_beyond(self, day)
         treatment = CcnlDay(
             beyond_comporto=beyond if vertical is None else vertical,
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
+            employer_unpaid=certified is not None and not certified,
         )
         last = last_period(self.rules, self._months, index, treatment)
         if self.rules.excluded_treatment_days and day in (
@@ -323,6 +332,34 @@ class YearTreatment:
             return last  # a treatment day is out of the days of the year too
         episodes = (*self.earlier, self.episode)
         return year_capped(self.rules, lambda: self.year_days(day), last, episodes, day)
+
+    def _protected(self, day: date) -> int:
+        rule = self.rules.disability_extension
+        certified = self.episode.intensive_support_disability_illness is True
+        return 0 if rule is None else rule.protected_on(day, certified=certified)
+
+    def _beyond(self, day: date, count: int) -> bool:
+        """Return whether ``day``, the ``count``-th, is past a comporto.
+
+        Returns:
+            One number over the days counted back: the window alone ends the
+            job, not the relapses of an illness spread over a longer time.
+        """
+        window, protected = self.window, self._protected(day)
+        limit = max(self.limit, protected)
+        if window is None:
+            return count > limit
+        most = max(self.limit_of(window), protected)
+        alone = window.window_days is not None and most == limit
+        return self.window_days(window, day) > most or (count > limit and not alone)
+
+    def _certified_share(self, day: date, count: int) -> Decimal | None:
+        rule, window = self.rules.disability_extension, self.window
+        if rule is None or not self._protected(day):
+            return None
+        counted = count if window is None else self.window_days(window, day)
+        ordinary = self.limit if window is None else self.limit_of(window)
+        return rule.certified_share(counted, ordinary)
 
     @cached_property
     def chain(self) -> tuple[SicknessEpisode, ...]:

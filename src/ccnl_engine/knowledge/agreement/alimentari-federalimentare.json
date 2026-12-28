@@ -34,7 +34,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~145k"
+    "workers_estimate": "210296"
   },
   "coverage": {
     "notes": [
@@ -4499,8 +4499,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "25365b4bde8088084d763713cb294bb2b267dc3e48a366b4803660b55b12c900",
+    "source_hash": "0ead9e2d79c97622cfa26032f10c946114a1b15844703a7b9f89f2fdf7158600",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16445,8 +16444,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {

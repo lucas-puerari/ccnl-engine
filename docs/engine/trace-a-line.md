@@ -1,5 +1,7 @@
 # Tracing a payslip line
 
+Use this path to find the code behind a payslip amount. For example, start at `run_contributions` for an INPS line.
+
 Where each total of a run is computed, from the facade to the rule, so a
 wrong amount on a payslip leads to its code. Every step below is a
 function you can set a breakpoint on; the decisions of the result
@@ -41,4 +43,46 @@ A result carries one `CalculationDecision` per capability it decided:
 `capability`, `rule` and `rule_version` name the rule, `inputs` the values
 it read, `reason_code` why the amount is what it is. Start from the
 decision of the wrong total, then open the rule it names in the table
-above.
+above. If a total has no decision, inspect its ledger entries and the
+`run_events` or `run_amounts` breakpoint for that total.
+
+For example, select the seniority decision of a regular run:
+
+```python
+from datetime import date
+
+from ccnl_engine import (
+    EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput,
+)
+from ccnl_engine.inputs import Permanent
+
+engine = PayrollEngine.bundled()
+result = engine.calculate_period(
+    PeriodInput(
+        run=PayrollRun.regular(year=2026, month=1),
+        payment_date=date(2026, 1, 28),
+        employment=Employment(
+            ccnl_id="metalmeccanico-federmeccanica", level_code="C3",
+            contract_type=Permanent(),
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+    )
+)
+matches = [d for d in result.decisions if d.capability == "seniority"]
+for decision in matches:
+    print(decision.rule, decision.inputs)
+```
+
+Other decisions include `worker_category` (declared or fixed by level),
+`seniority` (`not_applicable_by_contract`, `zero_confirmed`,
+`increments_applied`, or `required_fact_missing`), and
+`apprenticeship_scaling` (`percentage_applied`, with the scaled components).
+`family_deductions` records `deductions_applied`, `no_deduction_due`,
+`required_fact_missing`, or `estimated_income_at_conguaglio`. See
+[Family deductions](fiscal-adjustments.md#family-deductions-art-12-tuir).
+`bonus_pdr` records `substitute_tax_applied` or `annual_limit_reached`.
+`fringe_benefit` records `within_threshold`, `above_threshold`, or
+`above_threshold_retroactive` for each `FringeEvent`. See
+[Fringe benefits](work-rules-taxed-events.md#fringe-benefits) and
+[Substitute tax regimes](substitute-tax-regimes.md). Inspect `reason_code`
+to tell an applied rule from a missing fact.

@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.base.normal.types import CountedIndemnity
+from ccnl_engine.sickness.comporto.disability import DisabilityExtension
 from ccnl_engine.sickness.comporto.minimum import LastPeriodMinimum
 from ccnl_engine.sickness.comporto.models import (
     ComportoBand,
@@ -93,6 +94,8 @@ class SicknessRules(BaseModel):
             every day in full, overriding the short-illness bands and carenza.
         full_from_first_day_until: Last day the retroactive full pay covers.
         disabled_comporto_days: Comporto of a certified disabled worker.
+        disability_extension: Episode-specific certified disability protection
+            and employer-paid limit; absent for contracts without the clause.
         carenza_min_days: The carenza is paid only when the sickness lasts more
             than this many calendar days (FIPE art. 190), ``None`` always.
         carenza_first_day_min_days: The first waiting day is paid only when
@@ -205,6 +208,8 @@ class SicknessRules(BaseModel):
     waiting_days_follow_indemnity: bool = False
     seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
+    single_episode_comporto_days: int | None = Field(default=None, ge=1)
+    single_episode_comporto_provenance: RuleProvenance | None = None
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False
     counted_indemnity: CountedIndemnity = CountedIndemnity.WHOLE
@@ -229,6 +234,7 @@ class SicknessRules(BaseModel):
     short_absence_deductions: ShortSicknessDeductions | None = None
     provenance: RuleProvenance | None = None
     changes: tuple["SicknessRulesChange", ...] = ()
+    disability_extension: DisabilityExtension | None = None
 
     def in_force(self, day: date) -> "SicknessRules":
         """Return the rules in force on ``day``.

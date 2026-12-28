@@ -8,8 +8,9 @@ facts that decide the cross-cutting blockers:
 
 - the 2025 employment income, 25,000 EUR (eligible to the renewal regime of
   L. 199/2025 art. 1 c. 7) or 40,000 EUR (excluded);
-- the comune of residence, A005 (a 2026 delibera in force) or F205 (Milan,
-  no 2026 delibera: the 2025 rates stay in force).
+- the comune of residence, A005 (no exemption for the middle level) or F205
+  (Milan, exempt up to 23,000 EUR): both rows are final since the 2026 list
+  closed on 20 December.
 
 Each pilot passes Gate A when every profile is payable.  The expected
 blockers are today's: a change that closes one updates this table, so the
@@ -105,26 +106,11 @@ _RENEWAL: Final[frozenset[Blocker]] = frozenset({
         "rinnovo_minimum_increment_unquantified",
     ),
 })
-#: Blocker of a resident of a comune whose 2026 row carries earlier rates
-#: (REVIEW A2).
 #: 4 October and 1 November 2026 fall on a Sunday: a CCNL whose clause is
 #: not sourced (work_rules.sunday_holidays) may pay them, so they stay open;
 #: a clause that leaves 4 October out takes the law, which pays no quota.
 _SUNDAY_HOLIDAY: Final[frozenset[Blocker]] = frozenset({
     ("open_limitation", "sunday_holiday", "sunday_holiday_ccnl_clause"),
-})
-_SURTAX_SOURCE: Final[frozenset[Blocker]] = frozenset({
-    ("rule_source_weak", "addizionale_comunale", "assumed")
-})
-#: Blockers of the same resident above the comune's exemption threshold.
-_SURTAX_PRIOR_RATES: Final[frozenset[Blocker]] = frozenset({
-    ("calculation_issue", "addizionale_comunale", "deferred_to_installments"),
-    (
-        "missing_rule",
-        "addizionale_comunale",
-        "municipal_surtax_prior_year_rates",
-    ),
-    ("calculation_issue", "addizionale_comunale", "prior_year_rates_applied"),
 })
 
 
@@ -135,8 +121,8 @@ def _owed(ccnl_id: str, feature: str, limitation: str) -> Blocker:
 _FARM = "operai-agricoli-florovivaisti"
 _FARM_OFFICE = "impiegati-tecnici-agricoli"
 #: Blockers of each pilot that no fact of the base case clears.  A pilot that
-#: is not complete in the completeness report is ``reviewed``, not
-#: production, so operational mode does not pay it.
+#: is not complete in the completeness report is a
+#: ``draft``, so operational mode does not pay it.
 _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
     "autoscuole-unasca": frozenset(),
     "aziende-termali-federterme": frozenset(),
@@ -178,51 +164,6 @@ _SPECIFIC: Final[dict[str, frozenset[Blocker]]] = {
 #: the CCNL does not list its renewal (``parameters.renewals``) or the
 #: minimo before it.
 _RENEWAL_UNMEASURED: Final[frozenset[str]] = frozenset()
-#: Blockers of the same resident under the comune's exemption threshold: the
-#: threshold comes from the earlier year's table, still assumed, so the zero
-#: it gives is provisional as an amount computed on those rates would be.
-_SURTAX_PRIOR_THRESHOLD: Final[frozenset[Blocker]] = frozenset({
-    (
-        "missing_rule",
-        "addizionale_comunale",
-        "municipal_surtax_prior_year_rates",
-    ),
-    ("calculation_issue", "addizionale_comunale", "prior_year_rates_applied"),
-})
-#: Pilots whose middle level stays under Milan's exemption threshold: the
-#: comunale is a provisional zero.
-_UNDER_MILAN_THRESHOLD: Final = frozenset({
-    "autoscuole-unasca",
-    "aziende-termali-federterme",
-    "cooperative-sociali",
-    _FARM_OFFICE,
-    "istituzioni-servizi-socio-assistenziali-anaste",
-    "turismo-federalberghi",
-    "turismo-federalberghi-alberghi-minori",
-    "industria-turistica-federturismo",
-    "pubblici-esercizi-fipe-angem",
-    "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
-    "studi-professionali-confprofessioni",
-    "portieri-fabbricati-confedilizia",
-    "pulizia-artigianato-confartigianato",
-    "acconciatura-estetica-confartigianato",
-    "metalmeccanico-artigianato",
-    _FARM,
-    "multiservizi-cooperative-confapi",
-    "scuole-materne-fism",
-    "uneba-uneba",
-})
-#: Pilots whose middle level drops under Milan's threshold once the renewal
-#: increment is taxed at 5% and leaves the IRPEF base.
-_UNDER_MILAN_THRESHOLD_TAXED: Final = frozenset({
-    "comunicazione-artigianato-confartigianato",
-    "informatica-pmi-unimatica",
-    "terziario-confesercenti",
-    "dmo-federdistribuzione",
-    "commercio-confcommercio",
-    "logistica-trasporto-confetra",
-    "logistica-trasporto-confetra-viaggiante",
-})
 _PROFILES: Final = [
     (income, comune)
     for income in (_ELIGIBLE, _EXCLUDED)
@@ -230,19 +171,13 @@ _PROFILES: Final = [
 ]
 
 
-def _expected(ccnl_id: str, income: Decimal, comune: str) -> frozenset[Blocker]:
+def _expected(ccnl_id: str, income: Decimal) -> frozenset[Blocker]:
     expected = set(_SPECIFIC[ccnl_id])
     rules = load_ccnl(ccnl_id).work_rules
     if rules is None or rules.sunday_holidays is None:
         expected |= _SUNDAY_HOLIDAY
     if income == _ELIGIBLE and ccnl_id in _RENEWAL_UNMEASURED:
         expected |= _RENEWAL
-    if comune == _MILAN:
-        expected |= _SURTAX_SOURCE
-        under = ccnl_id in _UNDER_MILAN_THRESHOLD or (
-            income == _ELIGIBLE and ccnl_id in _UNDER_MILAN_THRESHOLD_TAXED
-        )
-        expected |= _SURTAX_PRIOR_THRESHOLD if under else _SURTAX_PRIOR_RATES
     return frozenset(expected)
 
 
@@ -379,7 +314,7 @@ def test_base_case_blockers(
     """The base case keeps exactly the blockers the plan still has to close."""
     year = _base_case(engine, ccnl_id, income, comune)
     blockers = {(b.code.value, b.feature or "", str(b.detail)) for b in year.blockers}
-    expected = _expected(ccnl_id, income, comune)
+    expected = _expected(ccnl_id, income)
     assert blockers == expected
     assert year.is_payable is (not expected)
 

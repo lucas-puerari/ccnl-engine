@@ -35,7 +35,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~25k"
+    "workers_estimate": "63999"
   },
   "coverage": {
     "notes": [
@@ -5526,8 +5526,7 @@
     "effective_from": "2024-06-15",
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
-    "verification_status": "unverified",
-    "source_hash": "a306af287ab0fc1a05495342347aa80f9122bfdcd31fb238c021f03e605039b0",
+    "source_hash": "c05fb01accbd96218aece7fe7f995126ccde2528487a0fca6c1aae4f4b6bc7c7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

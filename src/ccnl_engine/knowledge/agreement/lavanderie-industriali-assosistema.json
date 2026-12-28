@@ -73,7 +73,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~17k"
+    "workers_estimate": "13251"
   },
   "coverage": {
     "notes": [
@@ -5010,8 +5010,7 @@
     "effective_from": "2026-05-01",
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
-    "verification_status": "unverified",
-    "source_hash": "2e0af206c0e97d0ef6d7bf65469dd3588e2b9f6e4e96768455e1d531ead45e47",
+    "source_hash": "a30922075ad200649af3ceefb6933b5f5afb7140624c24530f8f02462d7f4973",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

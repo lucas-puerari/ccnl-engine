@@ -6,10 +6,7 @@
   <title data-i18n="simulator.page_title">Simulatore · ccnl-engine</title>
   <meta name="description" content="Scegli contratto e livello: il motore calcola ogni mensilità dell&#x27;anno e spiega come ci arriva." />
   <link rel="icon" href="favicon.svg?build=WHEEL_BUILD" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/daisyui.css" integrity="sha384-UwBu1IAWgb8nYSKlFTAgsMdqElJVcwjO1O31z47tHuvyhJ4rgjfif927I0JH2zI1" crossorigin="anonymous" />
+  <link rel="stylesheet" href="vendor/daisyui/daisyui.css?build=WHEEL_BUILD" />
   <link rel="stylesheet" href="style.css?build=WHEEL_BUILD" />
 </head>
 <body>
@@ -17,8 +14,8 @@
 <header>
   <a class="header-logo" href="./">ccnl-engine</a>
   <nav class="header-nav" data-i18n-aria="nav.label" aria-label="Demo">
-    <a href="simulator.html" aria-current="page" data-i18n="nav.simulator">Simulatore</a>
-    <a href="payslip.html" data-i18n="nav.payslip">Busta paga</a>
+    <a href="payslip.html" data-i18n="nav.payslip">Controlla</a>
+    <a href="simulator.html" aria-current="page" data-i18n="nav.simulator">Simula</a>
   </nav>
   <div class="lang-selector" id="lang-selector">
     <button class="lang-btn" id="btn-it">IT</button>
@@ -214,9 +211,8 @@
 
   <div class="simulator-result">
   <div id="results-empty" class="results-empty">
-    <p class="results-hint" data-i18n="results.empty">Scegli CCNL e livello, poi premi Calcola: il risultato compare qui.</p>
     <div>
-      <h2 class="section-title" data-i18n="cases.title">Oppure parti da un caso già pronto</h2>
+      <h2 class="section-title" data-i18n="cases.title">Parti da un esempio</h2>
       <p class="section-note" data-i18n="cases.note">Si apre già calcolato. Quando vuoi passare al tuo, un pulsante svuota tutto.</p>
     </div>
     <div class="case-grid">
@@ -386,8 +382,11 @@
     <span>·</span>
     <a href="../docs/trust/" data-i18n="footer.trust">Affidabilità</a>
   </div>
-  <div data-i18n="footer.disclaimer">Stime calcolate nel browser · Non è consulenza fiscale o del lavoro</div>
-  <div data-i18n="footer.privacy.simulator">I dati inseriti restano nel browser. La pagina carica i caratteri da Google Fonts e il runtime Python da jsDelivr.</div>
+  <div>
+    <span data-i18n="footer.disclaimer">Stime calcolate nel browser · Non è consulenza fiscale o del lavoro</span>
+    <span>·</span>
+    <span data-i18n="footer.privacy.simulator">I dati inseriti restano nel browser</span>
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.0/full/pyodide.js" integrity="sha384-Jbsp01bfi5QMUu9TQeO+5kXvBTqk5CQkcSgbSP9rSEDuQnaamwBF7YDKrSsBmfXw" crossorigin="anonymous"></script>

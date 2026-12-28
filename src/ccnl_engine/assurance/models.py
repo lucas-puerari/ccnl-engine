@@ -9,7 +9,7 @@ already records, never stored beside it:
   capability registry and what the run executed, for the capabilities that
   apply to it;
 - ``evidence``: the weakest provenance of the payable rules the run read;
-- ``rulesets``: identity, readiness and confidence of the rules' rulesets;
+- ``rulesets``: identity and readiness of the rules' rulesets;
 - ``mode``: the payability policy of the engine that produced the result;
 - ``blockers``: every reason the amounts cannot be paid, each with the
   totals it leaves unreliable (the net pay, the employer cost or both);
@@ -138,8 +138,8 @@ class BlockerCode(StrEnum):
             carries a provenance record.
         CALLER_SUPPLIED_RULE: The caller supplied a value in place of a rule
             of the bundle, so no source backs it.
-        RULESET_NOT_PRODUCTION: In ``operational`` mode only: a ruleset the
-            run read is not ``production``, or no ruleset of the run tracks
+        RULESET_NOT_VERIFIED: In ``operational`` mode only: a ruleset the
+            run read is a ``draft``, or no ruleset of the run tracks
             a readiness tier.
         OPEN_LIMITATION: An open model limitation whose monetary impact is
             ``yes`` or ``unknown`` concerns the run.
@@ -147,9 +147,8 @@ class BlockerCode(StrEnum):
             plan was skipped because the bundle holds no base salary of its
             CCNL level on its competence date; the year is partial.
         RULESET_CONFLICT: In a combined result only: two runs read the
-            same ruleset ``id@version`` with a different hash, kind,
-            readiness or confidence, so the version does not name one
-            content.
+            same ruleset ``id@version`` with a different hash, kind
+            or readiness, so the version does not name one content.
     """
 
     CALCULATION_ISSUE = "calculation_issue"
@@ -159,7 +158,7 @@ class BlockerCode(StrEnum):
     CAPABILITY_NOT_COMPUTED = "capability_not_computed"
     RULE_SOURCE_WEAK = "rule_source_weak"
     CALLER_SUPPLIED_RULE = "caller_supplied_rule"
-    RULESET_NOT_PRODUCTION = "ruleset_not_production"
+    RULESET_NOT_VERIFIED = "ruleset_not_verified"
     OPEN_LIMITATION = "open_limitation"
     RUN_NOT_COMPUTED = "run_not_computed"
     RULESET_CONFLICT = "ruleset_conflict"
@@ -177,7 +176,7 @@ class ResultBlocker:
             source allows: the issue code, the decision reason, the missing
             fact, the fact left to its default, the gap kind, the
             provenance status, the caller fields,
-            the id of the ruleset short of ``production``, the id of the
+            the id of the ruleset still a ``draft``, the id of the
             open limitation, or the id of the run not computed.
         remediation: What removes the blocker, for a human reader.
         totals: The totals the blocker leaves unreliable; both unless it
@@ -202,7 +201,7 @@ class ResultAssurance:
         evidence: Weakest provenance of the payable rules read;
             ``missing`` when no rule carries a record.
         rulesets: Assurance of the rulesets the rules were read from:
-            identity, hash, readiness and confidence.
+            identity, hash and readiness.
         mode: Payability policy the blockers were derived under.
         payability: :attr:`Payability.PAYABLE` exactly when
             :attr:`blockers` is empty.
@@ -310,7 +309,7 @@ def decide_payability(blockers: tuple[ResultBlocker, ...]) -> Payability:
 
     Every blocker blocks; this is the single place a stricter or looser
     policy would change the outcome.  The mode acts earlier: ``operational``
-    adds the ``ruleset_not_production`` blockers (see
+    adds the ``ruleset_not_verified`` blockers (see
     :mod:`~ccnl_engine.assurance.rules`).
 
     Returns:

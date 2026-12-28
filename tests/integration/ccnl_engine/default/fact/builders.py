@@ -1244,6 +1244,24 @@ def _shift_average(average: Decimal | None) -> PeriodInput:
     )
 
 
+def _presence_average(average: Decimal | None) -> PeriodInput:
+    """Return the tredicesima of an ASSIV guard on night road patrols.
+
+    Returns:
+        The December run, the average of the daily allowances given.
+    """
+    run = _shift_average(None)
+    guard = replace(
+        run.employment,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        roles=frozenset({"gpg_night_road"}),
+        weekly_shifts=None,
+    )
+    facts = PeriodFacts(thirteenth_presence_average=average)
+    return replace(run, employment=guard, facts=facts)
+
+
 def _polling_duty(rest: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 at a polling station.
 
@@ -1664,6 +1682,13 @@ def sickness_cases[C](
                 _shift_average(Decimal("191.36")),
                 _shift_average(None),
                 "shift_premium_average",
+            ),
+        ),
+        "PeriodFacts.thirteenth_presence_average": (
+            case(
+                _presence_average(Decimal("56.10")),
+                _presence_average(None),
+                "thirteenth_presence_average",
             ),
         ),
         "PeriodFacts.thirteenth_shift_months": (

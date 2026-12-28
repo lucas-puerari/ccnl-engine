@@ -58,11 +58,7 @@ net pay can be paid, the cost cannot be reported as complete. So does an INAIL
 rate the employer does not state (`EmployerProfile.inail_rate`), unless it
 states `InailCoverage.NOT_APPLICABLE` or the sector sets the rate.
 
-```python
-if not result.is_payable:
-    for blocker in result.blockers:
-        print(blocker.code.value, blocker.feature, blocker.detail)
-```
+See the complete [assurance example](#reading-the-assurance) for code that inspects blockers.
 
 Known simplifications of the model are part of the answer:
 `result.assurance.limitations` lists the model limitations that apply to the
@@ -82,7 +78,7 @@ nothing due still records a decision with amount 0.
 Every posted amount rests on at least one decision: the base stages (pay
 chain, INPS, TFR, IRPEF) record one each, and a rate or amount the caller
 supplies in place of a rule is recorded with origin `caller_supplied`. See
-[Decisions](reading-a-result.md).
+[Decisions and versioning](decisions.md#decisions-and-attribution).
 
 ### 3. Capability report
 
@@ -157,12 +153,12 @@ does not report its gap as well.
 | `caller_supplied_rule` | capability | field names | The caller supplied a rate or multiplier in place of a bundled rule |
 | `open_limitation` | capability | limitation id | An open [model limitation](#model-limitations) with monetary impact `yes` or `unknown` applies to the run |
 | `run_not_computed` | rule name (`base_salary`) | run id | Competence or tax year only: a run was left out because the bundle holds no base salary of its level on its competence date; see `ContractSummary.validity` |
-| `ruleset_conflict` | `None` | `id@version` | Competence or tax year only: two runs read the same ruleset version with a different hash, kind, readiness, confidence or review date (a custom repository whose data changed between runs); both contents stay in `rulesets` |
-| `ruleset_not_production` | `None` | ruleset id | `operational` mode only: a ruleset that tracks readiness (today, the CCNL) is not `production` with a `verified` confidence, or its `verification.review_due` is before the payment date of the run (see [Readiness](reading-a-result.md#review-date-at-run-time)); `no_ruleset_tracks_readiness` when the CCNL has no ruleset identity |
+| `ruleset_conflict` | `None` | `id@version` | Competence or tax year only: two runs read the same ruleset version with a different hash, kind, readiness or review date (a custom repository whose data changed between runs); both contents stay in `rulesets` |
+| `ruleset_not_verified` | `None` | ruleset id | `operational` mode only: a ruleset that tracks readiness (today, the CCNL) is a `draft`, or its `verification.review_due` is before the payment date of the run (see [Readiness](reading-a-result.md#review-date-at-run-time)); `no_ruleset_tracks_readiness` when the CCNL has no ruleset identity |
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->10572<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->11081<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -172,32 +168,24 @@ on `code`, `feature` and `detail`, not on the sentence.
 ### What the bundle gives
 
 A result is payable when every fact it reads is stated and every rule it
-executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
-Federmeccanica, a `reviewed` ruleset the tests read as `production`, in
-`operational` mode, and Concia
-UNIC, a `reviewed` one, in `simulation`
-(`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
-owes no INAIL premium). The ordinary month of the Federmeccanica validation
-packet is payable in `operational` with an INAIL rate stated, and its
-employer cost is blocked without one
-(`tests/integration/ccnl_engine/contribution/test_inail_employer_cost.py`).
+executes is at least `derived`. In operational mode, draft readiness blocks
+payment; simulation reports it without enforcing it. An employer whose
+INAIL rate is required must state it for employer cost to be payable.
 
-Stating only the common facts is not enough. For the first level of each
-CCNL, a regular run of June 2026 with no event, for a new hire whose
-residence and empty family are stated, is not payable:
+Stating only the common facts is not enough. For any run, inspect its
+blockers for the facts and rules that apply:
 
 - a fact the engine does not assume is still missing: the opening state of
   the year, the other employers and the income of the current year, the TFR
   destination of a company under the Tesoreria rule, and the INAIL rate of
   the employer's position (on the employer cost only) unless the sector
   sets one;
-- a rule the run executes is `assumed`: the municipal surtax of a comune with
-  no delibera for the year and, for most CCNLs, the base salary, since
-  <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
-  CCNLs cite no clause for their number of monthly payments;
-- for some CCNLs, an `open_limitation` that concerns every ordinary month (an
-  INPS rate reused from another sector, a salary table read from a proxy
-  source).
+- a rule the run executes is `assumed`, such as a municipal surtax row that
+  still needs a final applicable delibera; inspect the rule's provenance.
+  The bundle has <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
+  CCNLs without a cited clause for their number of monthly payments;
+- an `open_limitation` that applies to the selected contract and scenario,
+  such as a proxy source for a salary table.
 
 Without the residence or the family, each run also carries a
 `requirement_unresolved` blocker per unknown fact. None has a coverage gap:
@@ -209,8 +197,8 @@ the capabilities the engine does not compute (health funds, maternity,
 raises a `rule_source_missing` issue and is `incomplete`.
 
 Use an amount for payment only when its result says `is_payable`. In
-`operational` mode every run also carries a `ruleset_not_production` blocker
-unless its CCNL is `production` and its review is not overdue on the payment
+`operational` mode every run also carries a `ruleset_not_verified` blocker
+unless its CCNL is verified and its review is not overdue on the payment
 date (see
 [Readiness](reading-a-result.md#simulation-and-operational-modes)).
 
@@ -290,67 +278,9 @@ blocks the runs after it and the conguaglio of its year
 
 ## Model limitations
 
-A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->202<!-- /trust:limitations-total --> `ModelLimitation`
-entries: one per `simplification` note of a CCNL file that can move an
-amount, and <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine -->
-engine limitations of code paths several CCNLs share
-(`knowledge/limitation/engine.json`: the apprenticeship midpoint and
-the apprentice seniority increment, both resolved; a percentage
-apprenticeship reducing an allowance whose `apprenticeship_pct_relevant` flag
-the data leaves at its default; two sickness paths).
-A CCNL whose midpoint components are unsourced carries its own
-`<ccnl_id>/apprenticeship_midpoint_components` limitation. A CCNL that declares no
-apprentice seniority amount carries its own `<ccnl_id>/apprentice_seniority`
-limitation, recorded when an apprentice has matured increments the level
-pays. Each entry has a stable `id`, the `capability` and `variant` it
-limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
-`no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
-`remediation`.
+An applicable open limitation with a monetary impact blocks payability. Inspect `result.assurance.limitations` and `result.blockers` for the run, then read the [contract page](../contracts/index.md) for its CCNL-specific coverage notes. Engine-wide limitations are reported separately from contract notes.
 
-The <!-- trust:simplification-notes -->212<!-- /trust:simplification-notes -->
-simplification notes of the bundle each state their impact on what the engine
-computes from the bundle:
-<!-- trust:simplification-yes -->110<!-- /trust:simplification-yes --> `yes`,
-<!-- trust:simplification-unknown -->56<!-- /trust:simplification-unknown --> `unknown`
-and <!-- trust:simplification-no -->46<!-- /trust:simplification-no --> `no` (the
-engine refuses the case, or takes the value from the caller). A file whose
-note can move an amount without declaring a limitation does not load, so the
-bundle build fails on an unmapped note.
-
-A limitation applies to a run only when its predicate holds. Its trigger
-classifies it by obligation:
-
-- <!-- trust:limitations-owed -->5<!-- /trust:limitations-owed -->
-  limitations are `owed`: an amount the CCNL owes for every worker it scopes
-  that the engine does not compute (a health or bilateral fund, a provincial
-  element owed in every province). They apply to every run of the CCNL
-  within their scope, whatever capability the run applies;
-- otherwise the capability it limits applies to the run (an overtime
-  limitation needs an overtime event);
-- the run date, contract type, level, worker category, run kind and seniority
-  fall within its `applies_when` scope (an unknown category or seniority does
-  not rule a run out; one scoped by `hired_by` concerns only who was hired by
-  that day, or whose `Employment.legacy_pay_element` is `True`);
-- an engine limitation applies only when the run takes its code path, and the
-  run records the traversal (an apprentice in a midpoint period of a CCNL
-  whose midpoint components are unsourced);
-- <!-- trust:limitations-outside-input -->82<!-- /trust:limitations-outside-input -->
-  limitations depend on a fact the request cannot express (a hire date before
-  a transitional regime, a fund the worker joins, a sector section): they are
-  documented on the contract page and never recorded on a run. An amount
-  owed for every worker is never `outside_input`, even when the request has
-  no field for it: it is `owed`.
-
-Every applicable limitation is listed in `result.assurance.limitations`; an
-open one with impact `yes` or `unknown` adds an `open_limitation` blocker.
-The limitation names the `totals` it can make wrong (`net_pay`,
-`employer_cost`, both by default) and its blocker carries them: a fund only
-the employer pays leaves `is_employer_cost_complete` false and
-`is_net_pay_payable` true, and `is_payable` false.
-Open limitations with an impact also lower the capability they limit to
-`partial` in the [capability matrix](../contracts/capability-matrix.md), and
-each contract page lists its limitations under "Known simplifications".
+The current registry has <!-- trust:limitations-total -->202<!-- /trust:limitations-total --> limitations, including <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine --> engine-wide entries. <!-- trust:limitations-owed -->5<!-- /trust:limitations-owed --> concern amounts owed in every applicable run; <!-- trust:limitations-outside-input -->82<!-- /trust:limitations-outside-input --> concern facts the request cannot express. The bundle records <!-- trust:simplification-notes -->212<!-- /trust:simplification-notes --> simplification notes: <!-- trust:simplification-yes -->110<!-- /trust:simplification-yes --> with monetary impact, <!-- trust:simplification-unknown -->56<!-- /trust:simplification-unknown --> with unknown impact and <!-- trust:simplification-no -->46<!-- /trust:simplification-no --> without monetary impact. For a specific run, use its blockers rather than these totals.
 
 ## Assurance axes
 
@@ -359,7 +289,7 @@ each contract page lists its limitations under "Known simplifications".
 | `calculation` | `CalculationStatus` | Worst status of `result.issues` and `result.decisions`; `final` when there are none |
 | `coverage` | `CoverageStatus` | `result.capability_report.status`: gaps and unresolved requirements |
 | `evidence` | `EvidenceStatus` | Weakest provenance of the payable rules the run read (`verified`, `derived`, `assumed`, `missing`); `missing` when none carries a record |
-| `rulesets` | `tuple[RulesetAssurance, ...]` | Identity, version, hash, kind, readiness and confidence of the CCNL ruleset and of each ruleset a payable rule was read from |
+| `rulesets` | `tuple[RulesetAssurance, ...]` | Identity, version, hash, kind and readiness of the CCNL ruleset and of each ruleset a payable rule was read from |
 | `mode` | `EngineMode` | `simulation` (default) or `operational`, from the engine |
 | `payability` | `Payability` | `payable` exactly when `blockers` is empty; `is_net_pay_payable` and `is_employer_cost_complete` read the `totals` of each blocker |
 | `limitations` | `tuple[ModelLimitation, ...]` | The model limitations that apply to the run, open or resolved, whatever their impact |
@@ -476,31 +406,32 @@ Both modes compute the same amounts.
 
 | Mode | Readiness |
 |---|---|
-| `simulation` (default) | Reported in `result.rulesets`, not enforced. A result can be payable while its CCNL is `exploratory`: payability says every rule the run needed was known, sourced and applied, not that a person checked the values. |
-| `operational` | Enforced: each ruleset that tracks a tier and is not `is_production` adds a `ruleset_not_production` blocker naming its id. So does a `production` ruleset whose `verification.review_due` falls before the payment date of the run (see [Review date](#review-date-at-run-time)). A run whose CCNL has no ruleset identity fails closed. |
+| `simulation` (default) | Reported in `result.rulesets`, not enforced. A result can be payable while its CCNL is a `draft`: payability says every rule the run needed was known, sourced and applied, not that anyone checked the values again. |
+| `operational` | Enforced: each ruleset that tracks a level and is not `is_verified` adds a `ruleset_not_verified` blocker naming its id. So does a verified ruleset whose `verification.review_due` falls before the payment date of the run (see [Review date](#review-date-at-run-time)). A run whose CCNL has no ruleset identity fails closed. |
 
 An operational engine returns the result with its blockers instead of
 refusing before the calculation, so the amounts and every other blocker stay
-inspectable. With <!-- trust:readiness-production -->38<!-- /trust:readiness-production -->
-`production` rulesets, only those CCNLs are payable in operational mode: the
-gate opens one CCNL at a time, as each is promoted.
+inspectable. The <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNLs
+verified by AI and the <!-- trust:readiness-human -->0<!-- /trust:readiness-human -->
+verified by a person are payable in operational mode; a draft is not (see
+[the three levels](what-is-verified.md#the-three-levels)).
 
 ### Review date at run time
 
-A `production` tier holds until the next review is due. Each CCNL records
+A verified level holds until the next review is due. Each CCNL records
 that day in `verification.review_due`, and `RulesetAssurance.review_due`
 carries it into every run. In `operational` mode a run whose payment date is
-later than `review_due` does not count the CCNL as production: it gets the
-same `ruleset_not_production` blocker (detail: the ruleset id), with a
+later than `review_due` does not count the CCNL as verified: it gets the
+same `ruleset_not_verified` blocker (detail: the ruleset id), with a
 remediation that names the review date and the payment date. The due day
 itself is still in time. An installed wheel therefore stops paying a CCNL
 whose review lapsed, even though the deadline gate of CI and of the
 release (`scripts/provenance/check.py --deadlines`) no longer runs against
 it.
 
-`RulesetAssurance.is_production` stays a property of the file, so
-`inspect_ruleset` reports the tier before any run; use
+`RulesetAssurance.is_verified` stays a property of the file, so
+`inspect_ruleset` reports the level before any run; use
 `RulesetAssurance.review_overdue(day)` to check a date yourself. `simulation`
-mode ignores the review date, as it ignores the tier.
+mode ignores the review date, as it ignores the level.
 
 For line-level attribution and reproducibility, see [Decisions and versioning](decisions.md).

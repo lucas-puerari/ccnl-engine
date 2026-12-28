@@ -718,6 +718,23 @@
       "remediation": "Bundle rate is 30% for night or holiday for DIRIGENTE_SANITARIO; engine working_time.overtime.policies.resolve_overtime_rate reads the band. Missing collected test for this exact CCNL, kind and 30% rate (and end-to-end hourly pay)."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "ccnl-area-fc-2016-2018",
+        "section": "Art. 71(3), PDF p. 71; art. 72(4), PDF p. 72"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-funzioni-centrali-aran]"
+      ],
+      "remediation": "Recheck 30%, at night 50%."
+    },
+    {
       "id": "paid_leave_events",
       "institute": "paid_leave",
       "variant": "events",

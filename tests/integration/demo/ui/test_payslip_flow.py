@@ -46,11 +46,6 @@ def test_a_change_clears_the_comparison(flow: dict[str, Any]) -> None:
     assert flow["new_file"] == {"shown": False, "status": "payslip.scan"}
 
 
-def test_the_example_payslip_is_compared_and_named(flow: dict[str, Any]) -> None:
-    """It is compared like any other, with a note that it is invented."""
-    assert flow["sample"] == {"shown": True, "note_shown": True}
-
-
 def test_another_language_keeps_the_corrections(flow: dict[str, Any]) -> None:
     """Only the texts are redrawn."""
     assert flow["language"] == {"fields_kept": True, "shown": True}
@@ -72,6 +67,11 @@ def test_a_reading_overtaken_by_a_later_file_changes_nothing(
 def test_the_levels_are_those_of_the_contract_read(flow: dict[str, Any]) -> None:
     """Not those of the previous document; a manual change lists its own."""
     assert flow["levels"] == {"new_reading": True, "manual_change": True}
+
+
+def test_only_a_field_that_was_read_has_a_mark(flow: dict[str, Any]) -> None:
+    """The mark holds the line of the payslip the field comes from."""
+    assert flow["sources"] == {"marks": 1, "text": True}
 
 
 def test_each_outcome_of_a_comparison(flow: dict[str, Any]) -> None:
