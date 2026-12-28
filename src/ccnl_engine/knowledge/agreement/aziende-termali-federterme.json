@@ -55,7 +55,8 @@
       "extraction_timestamp": "2026-09-12",
       "verification_status": "verified",
       "effective_from": null
-    }
+    },
+    "workers_estimate": "3950"
   },
   "coverage": {
     "notes": [
@@ -4498,8 +4499,7 @@
     "version": "2024.1",
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "51666e6a23d4648a0091043392309733192d305fd7b6d713a156f27d1edd2ad4",
+    "source_hash": "d93a63ec770c8114f2e9411c300e410299dbf0ae01f7c1705ace4b39bec381d3",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },
@@ -6985,8 +6985,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "reviews": [
       {
         "id": "2026-11-07-ai-aziende-termali-federterme-corrections",

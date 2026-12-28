@@ -69,7 +69,7 @@ def _limitation_block(lim: ModelLimitation) -> list[str]:
     title = f"{lim.id} · {lim.capability} · impact {lim.monetary_impact} · {lim.status}"
     return [
         f'!!! {kind} "{title}"',
-        *(f"    {line}" for line in lim.summary.splitlines()),
+        *(f"    {line.rstrip()}" for line in lim.summary.splitlines()),
         "",
         f"    **Applies when:** {_scope_text(lim.capability, lim.applies_when)}.",
         "",
@@ -84,21 +84,37 @@ def limitation_lines(ccnl: CCNL) -> list[str]:
     Returns:
         Markdown lines, empty when the CCNL has no simplification.
     """
-    registry = ccnl_registry(ccnl)
+    registry = ccnl.limitations
     plain = [
         note.text
         for note in ccnl.coverage.notes
         if note.kind is NoteKind.SIMPLIFICATION and note.limitation is None
     ]
+    lines = [
+        "## Known simplifications",
+        "",
+        "### CCNL-specific coverage notes",
+        "",
+        _INTRO,
+        "",
+    ]
     if not registry and not plain:
-        return []
-    lines = ["## Known simplifications", "", _INTRO, ""]
+        lines.extend(["No CCNL-specific simplifications are recorded.", ""])
     for lim in registry:
         lines.extend(_limitation_block(lim))
     if plain:
         lines.extend(["### Without monetary impact", ""])
         for text in plain:
             lines.append('!!! note ""')
-            lines.extend(f"    {line}" for line in text.splitlines())
+            lines.extend(f"    {line.rstrip()}" for line in text.splitlines())
             lines.append("")
+    lines.extend([
+        "### Engine-wide limitations",
+        "",
+        (
+            "Inspect the [result](../trust/reading-a-result.md#model-limitations) "
+            "for applicable engine-wide limitations and blockers."
+        ),
+        "",
+    ])
     return lines

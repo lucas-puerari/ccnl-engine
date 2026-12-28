@@ -59,8 +59,8 @@ class PayrollEngine(FactFacade, PlanFacade):
     The ``mode`` sets the payability policy of every result (see
     :class:`~ccnl_engine.assurance.policies.EngineMode`):
     ``"simulation"`` (the default) reports ruleset readiness, while
-    ``"operational"`` also blocks payment from any ruleset that is not
-    ``production``.  Both modes compute the same amounts.
+    ``"operational"`` also blocks payment from any
+    ``draft`` ruleset.  Both modes compute the same amounts.
 
     Example::
 
@@ -121,7 +121,7 @@ class PayrollEngine(FactFacade, PlanFacade):
         Args:
             mode: ``"simulation"`` (the default) returns amounts with their
                 assurance; ``"operational"`` also requires every ruleset
-                that tracks readiness to be ``production``.
+                that tracks readiness to be verified.
 
         Returns:
             A :class:`PayrollEngine` instance using the shipped CCNL and
@@ -167,7 +167,7 @@ class PayrollEngine(FactFacade, PlanFacade):
         )
 
     def inspect_ruleset(self, ccnl_id: str) -> RulesetAssurance:
-        """Return the identity, hash, readiness and confidence of a CCNL.
+        """Return the identity, hash and readiness of a CCNL.
 
         A run of the same CCNL reports the same assurance in
         ``result.rulesets``, so a caller can check readiness before

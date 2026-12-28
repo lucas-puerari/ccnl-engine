@@ -10,8 +10,8 @@ Two gates judge the payable rules of the bundled knowledge data (see
   record is allowed in the data but listed, because the engine marks any
   result that reads it incomplete.  No label may outrun its evidence (see
   :mod:`scripts.provenance.label.check`): a ``derived`` or ``verified``
-  record that is estimated or cites no source, and a ``reviewed`` or
-  ``production`` CCNL with weak rules or an unverified confidence, fail.
+  record that is estimated or cites no source, and a verified
+  CCNL with weak rules or no review, fail.
 - Evidence gate: a shrink-only ratchet against ``baseline.json``.
   It fails on an ``assumed`` or ``missing`` rule or an open model
   limitation the baseline does not list, on a rule weaker than its
@@ -28,7 +28,7 @@ case also names the independent output it was checked against (see
 by the engine itself are not a status: they detect no systematic error, so
 such cases are rejected.  Every validation packet
 (:mod:`scripts.provenance.validation_packet.check`) must be complete.  The
-schema gate also fails a ``production`` CCNL that no valid or no
+schema gate also fails a verified CCNL that no valid or no
 ``verified`` reference case runs, and one whose evidence in the validation
 matrix misses an output its readiness baseline does not list (see
 :mod:`scripts.provenance.readiness.check`).
@@ -202,7 +202,7 @@ def check_rules(root: Path = payable_rules.KNOWLEDGE_DIR) -> bool:
         *provenance_evidence.schema_errors(rules, root),
         *provenance_labels.label_errors(root),
         *provenance_labels.readiness_errors(rules, root),
-        *reference_cases.production_errors(root),
+        *reference_cases.cleared_errors(root),
         *reference_cases.verified_count_errors(root),
         *reference_cases.generated_kind_errors({
             replay["inputs"]["ccnl_id"]

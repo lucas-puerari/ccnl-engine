@@ -1,5 +1,7 @@
 # Engine
 
+Use `PayrollEngine` to calculate one payroll run or a competence year. For example, the first block below computes a January run.
+
 The engine takes a payroll scenario (the employment, the employer, the facts
 of the run and the applicable rules) and returns a fully itemised
 `PeriodResult`. It is a pure
@@ -46,13 +48,19 @@ print(result.period_gross)
 print(result.period_net)
 ```
 
+This first run is a simulation. Missing employment history and required facts
+can block payment. See [Opening state](opening-state.md) and
+[Required facts](integration.md#facts-a-scenario-needs) for a payable run.
+
+The next example continues with `engine`, `employment` and `employer` above.
 To add period-specific events (overtime, absences, benefits), pass them in
 the `PeriodFacts` of the run:
 
 ```python
+from datetime import date
 from decimal import Decimal
 
-from ccnl_engine import PeriodFacts
+from ccnl_engine import PayrollRun, PeriodInput, PeriodFacts
 from ccnl_engine.events import OvertimeEvent
 
 result = engine.calculate_period(
@@ -66,8 +74,7 @@ result = engine.calculate_period(
                 OvertimeEvent(
                     event_date=date(2026, 1, 10),
                     hours=Decimal(8),
-                    hourly_rate=...,
-                    # multiplier omitted: 1 + the CCNL weekday band
+                    # No hourly_rate: use the contractual hourly rate and band.
                 ),
             ),
         ),
@@ -138,8 +145,11 @@ the conguaglio of the year on its tredicesima and opens the next tax year
 `calculate_tax_year(TaxYearPlan(...))` computes every payment of one tax
 year instead, late payments of an earlier competence year included.
 
+The next example uses `engine` and `employer` from the first example.
+
 ```python
-from ccnl_engine import CompetenceYearPlan
+from ccnl_engine import CompetenceYearPlan, Employment
+from ccnl_engine.inputs import Permanent
 
 commercio = Employment(
     ccnl_id="commercio-confcommercio",
@@ -189,6 +199,8 @@ that pays in arrears pays each month on the 10th of the next one and may pay
 the extra months before the salary of their month. A date before the first
 day of its run month, or of a run the year does not compute, is rejected.
 
+This example continues with `engine`, `commercio` and `employer` above.
+
 ```python
 tenth = engine.calculate_competence_year(
     CompetenceYearPlan(year=2026, employment=commercio, employer=employer, payment_day=10)
@@ -198,10 +210,9 @@ print(tenth.period_results[0].payment_date)  # 2026-01-10
 
 ### Changes during the year
 
-`CompetenceYearPlan.employment_changes` lists the changes of level, weekly
-hours or category of the year, each an `EmploymentChange` from the first day
-of a month, in date order. The runs of a month price the employment in force
-on its first day. The extra months are paid on the pay in force when they are
+`CompetenceYearPlan.employment_changes` lists changes of level, weekly
+hours or category in date order. Monthly changes start on the first day.
+A promotion can start on any day; its month prices each level for its days. The extra months are paid on the pay in force when they are
 paid (the "retribuzione in atto" of the CCNLs), so a promotion raises the
 whole rateo; a change of hours does not: each stretch of the rateo is paid at
 the hours it was accrued at. A change of level is recorded on the seniority
@@ -220,8 +231,8 @@ changes = (
 )
 ```
 
-A change on another day, outside the year or outside the employment period is
-rejected; a change of the day of hire belongs on the employment itself.
+A monthly change on another day, or any change outside the year or the
+employment period, is rejected. State the day of hire on the employment.
 
 ### Employment period
 
@@ -231,55 +242,11 @@ covered in part by the daily quota of its employed days: see
 
 ## Computation chain
 
-`calculate_period()` runs one fixed sequence
-(`ccnl_engine.period.services.calculate_period`); the year calculations
-call it once per run, in payment order:
-
-```
-1. build_context: normalise the request into the context of the run
-   (CCNL ruleset and level, competence and tax year, monthly pay of the
-   level after apprenticeship and part time, opening state)
-   ↓
-2. run_events: post every event of PeriodFacts.events and the settlements
-   of the run (extra-month ratei, renewal, contractual funds, leave taken,
-   Sunday holidays, ...). Each event adds a pay item and a ledger entry,
-   and its share of the INPS, TFR and IRPEF bases:
-     OvertimeEvent, night, holiday, shift   → CASH_EARNINGS, bases up
-     AbsenceEvent (unpaid)                  → EMPLOYEE_DEDUCTIONS, bases down
-     sickness, maternity, injury, leave     → the paid share of the days,
-                                              INPS indemnity, CCNL top-up
-     bonus, arrears, una tantum             → ordinary, substitute or
-                                              separate taxation
-   ↓
-3. run_amounts: on the monthly pay plus the event bases, INPS minimum base
-   and IVS ceiling, employee and employer contributions, TFR accrual,
-   taxable income, IRPEF (bracket tax, work-income deduction, Art. 12
-   family deductions, trattamento integrativo; at the conguaglio the
-   income of other withholding agents and the Art. 15 deductions), surtax,
-   then the contribution exemptions
-   ↓
-4. run_accruals, run_tfr_settlement, run_employer_charges: accruals of a
-   run without hours worked, the TFR settled at the termination, the
-   INAIL premium on the contribution base
-   ↓
-5. run_decisions, run_credits: the decisions of the run; the somma esente
-   and the recoveries carried into the year
-   ↓
-6. post_run: withholding capped to the pay left, deferred IRPEF, the
-   730-4 lines, and last the personal withholdings on the net
-   ↓
-7. assemble_result: period_gross (cash earnings), period_net, employer
-   cost, unpaid_absence_deduction, closing state, issues, decisions,
-   capability report, rulesets; every reconciliation invariant is checked
-```
-
-The events are part of the run: an overtime hour raises the gross, the
-contributions, the tax and the employer cost of the same result, and an
-unpaid absence lowers them, in the ledger entries and in the totals.
-Steps 3 and 6 are fiscal: see [Fiscal](fiscal.md) for the IRPEF flow and
-the [Art. 15 deductions](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio)
-the conguaglio takes (medical expenses and premiums of letter f). The
-events and their treatment are in [Work rules](work-rules.md).
+A run loads its rules, prices events, computes amounts and taxes, posts the
+ledger, and assembles the result. See [Tracing a payslip line](trace-a-line.md)
+for the functions to inspect at each step. For tax treatment, see
+[Fiscal](fiscal.md) and [Art. 15 deductions](fiscal-adjustments.md#art-15-deductions-at-the-conguaglio).
+For event treatment, see [Work rules](work-rules.md).
 
 ## Input types
 
@@ -310,7 +277,8 @@ Full type reference: [API: `ccnl_engine`](../api/ccnl_engine.md).
 
 ## Output: `PeriodResult`
 
-The result contains every gross, net, and cost component. Key fields:
+The result contains every gross, net, and cost component. This example
+uses `result` from the first example above. Key fields:
 
 ```python
 result.is_payable           # whether the amounts can be paid as computed
@@ -328,7 +296,7 @@ result.closing_state        # accrual and tax cash state: opening_state of the n
 result.pay_items            # all pay items produced
 result.ledger_entries       # full accounting ledger
 result.capability_report    # what the run executed against the capability registry
-result.payslip_lines(voci)  # the cedolino: one line per earning or deduction
+result.payslip_lines({"base_salary_earning": "0001"})  # the cedolino: one line per earning or deduction
 result.progressives         # progressivi: tax year, INPS base, TFR, ratei
 ```
 

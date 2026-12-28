@@ -57,7 +57,8 @@
       "extraction_timestamp": "2026-09-12",
       "verification_status": "verified",
       "effective_from": null
-    }
+    },
+    "workers_estimate": "8548"
   },
   "coverage": {
     "notes": [
@@ -130,8 +131,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {
@@ -5021,8 +5021,7 @@
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
-    "verification_status": "unverified",
-    "source_hash": "0d533e9f3cc2c4c5266d03dd5bbe3551a58fc86a7573581df25e8249db074810",
+    "source_hash": "6ad3b11afaa9c5fe8b3d6e66f20948f6ad233dd8284cf190681842a278551d2b",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

@@ -44,7 +44,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~6k"
+    "workers_estimate": "5401"
   },
   "coverage": {
     "notes": [
@@ -113,8 +113,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3965,8 +3964,7 @@
     "version": "2026.2",
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
-    "verification_status": "unverified",
-    "source_hash": "e513fafc5a0cb3e08c847b2a2b677c86c21758fd9aa310b9852e8eecab3a0084",
+    "source_hash": "fb58e407fa0c4e1c679f1af22c40981b5cbb3c3b96fe05eee3c12cce72b9e997",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

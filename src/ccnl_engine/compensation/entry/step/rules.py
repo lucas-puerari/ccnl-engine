@@ -73,13 +73,13 @@ def _step(level: Level) -> tuple[str, int] | None:
         ``(target, months)``, ``None`` for a level without such a step.
     """
     target, wait = level.transition_to, level.transition_after_months
-    if (
-        target is None
-        or wait is None
-        or level.transition_hire_bands
-        or level.transition_service_months is not None
-        or level.transition_by is not None
+    if target is None or wait is None:
+        return None
+    if level.transition_hire_bands and any(
+        band.after_months != wait for band in level.transition_hire_bands
     ):
+        return None
+    if level.transition_service_months is not None or level.transition_by is not None:
         return None
     return target, wait
 
@@ -133,10 +133,15 @@ def hired_within_wait(level: Level, hired_on: date, competence: date) -> bool:
     step waits, the worker is still on the stated level.
 
     Returns:
-        True for a plain months-on-the-level step not yet reachable.
+        True for a months-on-the-level step not yet reachable, on the wait of
+        the latest hire band when the clause has them; False before the first.
     """
     wait = level.transition_after_months
-    if wait is None or level.transition_hire_bands:
+    if level.transition_hire_bands:
+        bands = [b for b in level.transition_hire_bands if hired_on >= b.hired_from]
+        latest = max(bands, key=lambda band: band.hired_from, default=None)
+        wait = None if latest is None else latest.after_months
+    if wait is None:
         return False
     return months_on_level(level, hired_on, competence) < wait
 

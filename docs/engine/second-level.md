@@ -1,5 +1,7 @@
 # Second-level bargaining
 
+Use employer inputs to add company or territorial pay. For example, declare a 50 EUR monthly `SecondLevelElement` for an agreed allowance.
+
 Company or territorial agreements may add allowances on top of the national
 CCNL minimum. The bundle carries only the national agreements: a
 second-level amount is a caller input, declared on the employer as a
@@ -10,7 +12,9 @@ second-level amount is a caller input, declared on the employer as a
 Each element names its code, its full-time monthly amount, its kind of
 agreement (`company` or `territorial`) and the day it starts; it may end on
 a day, apply only to some levels, stay out of the extra months or out of the
-TFR base:
+TFR base. Set `apprenticeship_pct=True` to scale the element by an
+apprentice's pay percentage; the default `False` pays the full amount.
+`monthly` must be positive, and `code` must be unique for the employer:
 
 ```python
 from datetime import date

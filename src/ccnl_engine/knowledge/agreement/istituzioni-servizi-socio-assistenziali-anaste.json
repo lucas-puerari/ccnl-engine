@@ -56,7 +56,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~120k",
+    "workers_estimate": "10962",
     "agreement_date": "2026-10-09"
   },
   "coverage": {
@@ -173,8 +173,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "owner": "maintainer",
@@ -4059,8 +4058,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://snalv.it/docs/anaste25/pdf6.pdf",
-    "verification_status": "verified",
-    "source_hash": "585bc2a7be835328625d76274eeff8d80f6ef9189020aff6ae28103317e79ea1",
+    "source_hash": "edfd2f9d1a46d2e6330be0c199524b810e80c03f1c6ef62915c2404c8b497cd5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

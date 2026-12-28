@@ -252,11 +252,8 @@
     "effective_until": null,
     "published_at": "2026-10-20",
     "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave); D.Lgs. 148/2015 art. 3 and INPS circ. 4/2026 (wage guarantee), L. 457/1972 art. 8 and INPS msg. 2418/2026 (CISOA).",
-    "verification_status": "verified",
-    "source_hash": "a5b3c41e7c28bfd6ddbb7e12ccbc2cb2d59e4490b6205832aaa34b61f9f83454",
-    "source_type": "official_primary",
-    "verified_by": "claude-opus-5-5",
-    "verified_at": "2026-10-20"
+    "source_hash": "e7499c4cea48aea71ea5a204fe744b6218bbb2a2d8e2936b30e2d8cdbdce06b0",
+    "source_type": "official_primary"
   },
   "medical_permit": {
     "indemnity_rate": "0.6666",

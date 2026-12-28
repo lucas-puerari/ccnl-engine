@@ -65,7 +65,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~28k"
+    "workers_estimate": "13145"
   },
   "coverage": {
     "notes": [
@@ -118,8 +118,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2563,8 +2562,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
-    "verification_status": "unverified",
-    "source_hash": "77c8186acdc7197023a0ffe7f7b39f343d51ff34fc355fc19b3904b54001ba38",
+    "source_hash": "ddca2d296f9784d53ad0707d661016de86a910f3fa8ae7134a6150620b375469",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

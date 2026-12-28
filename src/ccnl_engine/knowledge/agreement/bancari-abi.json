@@ -44,7 +44,7 @@
       "verification_status": "unverified",
       "effective_from": "2023-07-01"
     },
-    "workers_estimate": "~270k",
+    "workers_estimate": "291295",
     "agreement_date": "2023-11-23",
     "validity": {
       "valid_from": "2023-07-01",
@@ -15310,8 +15310,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "verification_status": "unverified",
-    "source_hash": "75446a6c491c34a47874d4e997e6b3188533da30bc43a231ad7f41c9b12b40da",
+    "source_hash": "b59fe1c820bc121ff67cdee3b72509e2d9a6937813a3f00a04c301b651525ef9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17729,8 +17728,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-03-31",

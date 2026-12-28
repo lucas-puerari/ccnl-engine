@@ -1,5 +1,7 @@
 # Next-year state and ledger
 
+Use the closing state to carry obligations into the next tax year. For example, a recovery installment can continue on the next year's first run.
+
 ## Opening the next tax year
 
 `PayrollEngine.close_tax_year(closing_state)` takes the closing state of the
@@ -56,9 +58,19 @@ year_2026 = engine.calculate_competence_year(
     CompetenceYearPlan(year=2026, employment=employment, employer=employer)
 )
 opening_2027 = year_2026.next_opening_state  # close_tax_year of the closing state
-# engine.calculate_competence_year(
-#     CompetenceYearPlan(year=2027, ..., opening_state=opening_2027))
+year_2027 = engine.calculate_competence_year(
+    CompetenceYearPlan(
+        year=2027, employment=employment, employer=employer,
+        opening_state=opening_2027,
+    )
+)
 ```
+
+`next_opening_state` is available even if a run is blocked or left
+uncomputed. It derives from the last computed closing state, or the opening
+state when no run ran. It does not certify that the year is complete.
+Check `year_2026.is_payable` and `year_2026.uncovered_runs` before carrying
+it into another plan. Resolve blockers and uncomputed runs first.
 
 ## Recovery carried into the next year
 
@@ -80,7 +92,8 @@ employment that ends recovers the residual in full on its last run.
   employment.
 - Each carried installment records a `CalculationDecision` with capability
   `trattamento_integrativo_recovery` (rule `dl3-2020-art1-c3`) or
-  `somma_esente_recovery` (rule `l207-2024-art1-c7`), reason
+  `somma_esente_recovery` or `ulteriore_detrazione_lavoro_recovery`
+(rule `l207-2024-art1-c7`), reason
   `installment_posted`, `last_installment_posted`,
   `installment_posted_adjustment_run` or `settled_at_termination`, the
   origin tax year, the installment number and the residual before it, and

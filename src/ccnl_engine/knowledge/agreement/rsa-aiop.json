@@ -60,7 +60,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~17k"
+    "workers_estimate": "11594"
   },
   "coverage": {
     "notes": [
@@ -5276,8 +5276,7 @@
     "effective_from": "2012-04-01",
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
-    "verification_status": "unverified",
-    "source_hash": "2d2171fbcd26f5b45ac5efb9659673efc9f27ab6a4f8bd68490478192f0dfc78",
+    "source_hash": "ad2a0a7fb15b7998fab21db577cc5731b32a08ec2eca0164a6ce2d642b062d51",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

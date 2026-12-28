@@ -83,7 +83,7 @@ def inspect_ruleset(repo: KnowledgeRepository, ccnl_id: str) -> RulesetAssurance
             code of a CCNL of *repo*.
 
     Returns:
-        Identity, hash, readiness and confidence of the CCNL ruleset.
+        Identity, hash and readiness of the CCNL ruleset.
 
     Raises:
         DataIntegrityError: When the CCNL records no ruleset identity.

@@ -59,7 +59,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~40k"
+    "workers_estimate": "26127"
   },
   "coverage": {
     "notes": [
@@ -161,8 +161,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 1,
     "reviews": [
       {
@@ -14418,8 +14417,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
-    "verification_status": "unverified",
-    "source_hash": "254dc41b32208e4d4a951c795d8d1d3ef52d152682188c7fcb72414e3124b27e",
+    "source_hash": "2825f86148903dfe76c506d7e7bca086289ff55e4c7c5644f209a5e58b751edf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

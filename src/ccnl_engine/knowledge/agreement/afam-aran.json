@@ -62,7 +62,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~1,2M",
+    "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
     "public_life_insurance": false
   },
@@ -6077,8 +6077,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "876c8ebfbbd97555ad812dda99b35c602852b7d952a08b877759486039f52b03",
+    "source_hash": "4bf5fde3b7faa21f83922479b21611b90533b044413c1ef25de90df96b0caa5c",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6673,8 +6672,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {

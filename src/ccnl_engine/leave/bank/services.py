@@ -20,6 +20,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.leave.settlement.models import PERMIT_DEADLINE
@@ -30,13 +31,16 @@ from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
+    from ccnl_engine.leave.bank.models import OvertimeBank
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
+    from ccnl_engine.leave.types import LeaveBucket
     from ccnl_engine.run.types import PeriodId
     from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 
-__all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout"]
+__all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout", "bank_premiums"]
 
+_ZERO = Decimal(0)
 _ONE = Decimal(1)
 _TWELVE = Decimal(12)
 
@@ -68,12 +72,20 @@ def accrue_banked(
         The account with the hours of each banked overtime event accrued on
         the bucket of ``rules.banked_overtime`` in the year of the event;
         unchanged when the rules name none.
+
+    Raises:
+        InvalidInputError: When the contract does not bank this kind of hour.
     """
     bank = rules.banked_overtime
     if bank is None:
         return account
     for event in events:
         if isinstance(event, OvertimeEvent) and event.banked:
+            if bank.kind_premiums and event.kind not in bank.kind_premiums:
+                msg = f"the bank has no overtime tier for {event.kind.value}"
+                raise InvalidInputError(
+                    msg, field="OvertimeEvent.kind", feature="leave"
+                )
             credit = bank.hours_credited.get(event.kind, _ONE)
             if bank.tier_bonus is not None and bands is not None:
                 rate = resolve_overtime_rate(event, bands)
@@ -83,8 +95,40 @@ def accrue_banked(
                 leave_year(rules, event.event_date),
                 event.hours * _TWELVE * credit,
                 exact=True,
+                premium=bank.kind_premiums.get(event.kind),
             )
     return account
+
+
+def bank_premiums(
+    account: LeaveAccount, bank: OvertimeBank | None
+) -> dict[LeaveBucket, Decimal]:
+    """Return the weighted premium of unspent bank hours, by their own tiers.
+
+    Returns:
+        No override without tier rules or unspent hours; otherwise the
+        weighted bonus of the residual hours plus the late-settlement extra.
+
+    Raises:
+        InvalidInputError: When the imported balance lacks its overtime tier.
+    """
+    if bank is None or not bank.kind_premiums:
+        return {}
+    due = [
+        b
+        for b in account.unsettled()
+        if b.bucket is bank.bucket and b.residual_twelfths > _ZERO
+    ]
+    total = sum((b.residual_twelfths for b in due), _ZERO)
+    if not total:
+        return {}
+    if any(b.premium_twelfths is None for b in due):
+        msg = "banked hours need their overtime tier in the opening balance"
+        raise InvalidInputError(
+            msg, field="LeaveBalance.premium_twelfths", feature="leave"
+        )
+    bonus = sum((b.premium_twelfths or _ZERO for b in due), _ZERO)
+    return {bank.bucket: bonus / total + bank.unused_extra}
 
 
 def bank_payout(
@@ -113,8 +157,14 @@ def bank_payout(
     )
     if not due:
         return None
+    payable = LeaveAccount(due, account.known)
     settlement = settle_leave(
-        LeaveAccount(due, account.known), replace(terms, deadline=deadline)
+        payable,
+        replace(
+            terms,
+            deadline=deadline,
+            premiums={**terms.premiums, **bank_premiums(payable, bank)},
+        ),
     )
     late = settlement.items and (not on_time or any(b.year < last for b in due))
     return replace(

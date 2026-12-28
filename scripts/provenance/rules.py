@@ -62,6 +62,8 @@ KNOWLEDGE_DIR: Final = (
     Path(__file__).resolve().parents[2] / "src" / "ccnl_engine" / "knowledge"
 )
 STATUSES: Final = ("verified", "derived", "assumed", "missing")
+#: Readiness of a CCNL whose values were checked, by an AI model or a person.
+CLEARED: Final = ("ai_verified", "human_verified")
 #: Code prefix of the overtime bands; other bands are ordinary work supplements.
 OVERTIME_PREFIX: Final = "OT_"
 

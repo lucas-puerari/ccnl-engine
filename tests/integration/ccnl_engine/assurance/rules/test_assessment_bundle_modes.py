@@ -88,21 +88,21 @@ def test_every_run_reports_its_ccnl_readiness(pairs: dict[str, Pair]) -> None:
 def test_operational_adds_exactly_the_readiness_blockers(
     pairs: dict[str, Pair],
 ) -> None:
-    """Same amounts and blockers, plus one per CCNL short of production."""
+    """Same amounts and blockers, plus one per draft CCNL."""
     for simulated, operational in pairs.values():
         (ccnl,) = [r for r in simulated.rulesets if r.kind is RulesetKind.CCNL]
-        expected = () if ccnl.is_production else (ccnl.id,)
+        expected = () if ccnl.is_verified else (ccnl.id,)
         added = [b for b in operational.blockers if b not in simulated.blockers]
         assert operational.period_net == simulated.period_net
         assert tuple(b.detail for b in added) == expected
-        assert all(b.code is BlockerCode.RULESET_NOT_PRODUCTION for b in added)
+        assert all(b.code is BlockerCode.RULESET_NOT_VERIFIED for b in added)
         assert all(
-            b.code is not BlockerCode.RULESET_NOT_PRODUCTION for b in simulated.blockers
+            b.code is not BlockerCode.RULESET_NOT_VERIFIED for b in simulated.blockers
         )
 
 
-def test_operational_pays_only_production_rulesets(pairs: dict[str, Pair]) -> None:
-    """Operational pays when simulation does and the CCNL is production."""
+def test_operational_pays_only_verified_rulesets(pairs: dict[str, Pair]) -> None:
+    """Operational pays when simulation does and the CCNL is verified."""
     for simulated, operational in pairs.values():
         (ccnl,) = [r for r in simulated.rulesets if r.kind is RulesetKind.CCNL]
-        assert operational.is_payable == (simulated.is_payable and ccnl.is_production)
+        assert operational.is_payable == (simulated.is_payable and ccnl.is_verified)

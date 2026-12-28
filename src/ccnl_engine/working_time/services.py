@@ -89,7 +89,11 @@ def _overtime(
         share = present(bands.bank_share)
         paid_by = rate.derived_band
         hour = Decimal(paid_by is None or paid_by.hour_paid)
-        paid = replace(paid, multiplier=(present(paid.multiplier) - hour) * share)
+        premium = bands.bank_fixed_premium
+        multiplier = (
+            (present(paid.multiplier) - hour) * share if premium is None else premium
+        )
+        paid = replace(paid, multiplier=multiplier)
         if decisions:
             decisions[0] = replace(decisions[0], amount=_standard_event_gross(paid))
         decisions.append(

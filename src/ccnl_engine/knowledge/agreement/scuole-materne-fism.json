@@ -56,7 +56,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~30k"
+    "workers_estimate": "39233"
   },
   "coverage": {
     "notes": [
@@ -119,8 +119,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "reviews": [
@@ -6958,8 +6957,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
-    "verification_status": "verified",
-    "source_hash": "f526794c52a1d133b27e8d17d4d1c845bedd26cdd9d19de103396a728f3dbab3",
+    "source_hash": "af277baba21da0e9b9579f703ec696293b4d4f262e17ad9a085965a34336e7f2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
