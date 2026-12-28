@@ -7,7 +7,7 @@
 | **Family** | `pelli-calzature` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2024-07-17 |
-| **Workers (est.)** | ~75k |
+| **Workers** | 42,620 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

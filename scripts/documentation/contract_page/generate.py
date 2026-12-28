@@ -46,6 +46,7 @@ from scripts.documentation.coverage.loaders import (
     latest_catalog_year,
 )
 from scripts.documentation.limitation.generate import limitation_lines
+from scripts.documentation.workers.rules import workers_text
 from scripts.provenance.rules import STATUSES, count_by_file, inventory
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -270,7 +271,7 @@ def _header_section(data: dict[str, Any], ccnl_id: str) -> list[str]:
     sector = meta.get("sector", "—")
     tax_sector = meta.get("tax_sector", "—")
     family = (meta.get("family") or {}).get("id", "—")
-    workers = meta.get("workers_estimate", "—")
+    workers = workers_text(meta.get("workers_estimate"))
     agreement_date = (
         meta.get("agreement_date")
         or (sources[0].get("published_on") if sources else None)
@@ -291,7 +292,7 @@ def _header_section(data: dict[str, Any], ccnl_id: str) -> list[str]:
         f"| **Family** | `{family}` |",
         f"| **Tax sector** | `{tax_sector}` |",
         f"| **Last renewal** | {agreement_date} |",
-        f"| **Workers (est.)** | {workers} |",
+        f"| **Workers** | {workers} |",
         f"| **Ruleset version** | `{ruleset_version}` |",
         f"| **Readiness** | {READINESS_BADGE.get(readiness, readiness)} |",
         "",

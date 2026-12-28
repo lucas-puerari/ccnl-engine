@@ -71,7 +71,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~18k"
+    "workers_estimate": "22667"
   },
   "coverage": {
     "notes": [
@@ -3282,7 +3282,7 @@
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
     "verification_status": "verified",
-    "source_hash": "ec07ec93f03fd97e47267f6e0e0ae53a3147658c61010fa58048419d35315a00",
+    "source_hash": "e92aabfa4336636f3bb14caacd2b3ac899a1224fef6a929cdf1661a96a6e4709",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

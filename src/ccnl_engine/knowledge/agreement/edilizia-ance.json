@@ -61,7 +61,7 @@
       "verification_status": "unverified",
       "effective_from": "2025-02-01"
     },
-    "workers_estimate": "~550k",
+    "workers_estimate": "366342",
     "agreement_date": "2025-02-21",
     "validity": {
       "valid_from": "2025-02-01",
@@ -3446,7 +3446,7 @@
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "6e120b0ed5ea38eea4a2d111c4505c5931dab4df121308834eb7fb684dd8b14e",
+    "source_hash": "669e9e66b52a89e6669d79bac19cc670a001f2f816829de924a93a23cb7864e7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

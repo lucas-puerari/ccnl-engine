@@ -7,7 +7,7 @@
 | **Family** | `trasporti-logistica` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2024-09-13 |
-| **Workers (est.)** | ~5k |
+| **Workers** | 5,018 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

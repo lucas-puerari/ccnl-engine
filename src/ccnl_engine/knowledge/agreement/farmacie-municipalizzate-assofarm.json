@@ -44,7 +44,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~6k"
+    "workers_estimate": "5401"
   },
   "coverage": {
     "notes": [
@@ -3966,7 +3966,7 @@
     "effective_from": "2022-07-01",
     "source": "https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf",
     "verification_status": "unverified",
-    "source_hash": "e513fafc5a0cb3e08c847b2a2b677c86c21758fd9aa310b9852e8eecab3a0084",
+    "source_hash": "eefd9f519d487776a57357dd8dcd87da9a6fd258502b2d265cb857da3638b449",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

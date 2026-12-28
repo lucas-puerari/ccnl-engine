@@ -77,7 +77,7 @@
         "published_on": "2020-01-30"
       }
     ],
-    "workers_estimate": "~350k",
+    "workers_estimate": "178173",
     "territorial_family": "edilizia-artigianato"
   },
   "coverage": {
@@ -6630,7 +6630,7 @@
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
     "verification_status": "unverified",
-    "source_hash": "5249d9a39a3c2b45dceefdfec48af751c2f424ad8711ff8d35fda6d3db082bb5",
+    "source_hash": "bcee1c4035fde839eb3f3ae95a283e6d4e185713d06d3869cfcfec321d9e4b22",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

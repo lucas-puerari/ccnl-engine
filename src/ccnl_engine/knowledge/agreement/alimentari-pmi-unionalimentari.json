@@ -61,7 +61,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~35k"
+    "workers_estimate": "31744"
   },
   "coverage": {
     "notes": [
@@ -6371,7 +6371,7 @@
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
     "verification_status": "unverified",
-    "source_hash": "c69dff4df3b23f228f2dce86531d0e22af40eaa218eb641a5b78ca7528dea534",
+    "source_hash": "176d7cfcd21d05255b4bac6e4b188c0e11c2fe1db6b0c03cc5d86e29eda61a72",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

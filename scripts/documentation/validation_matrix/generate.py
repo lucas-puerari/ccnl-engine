@@ -55,6 +55,7 @@ if TYPE_CHECKING:
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from scripts.documentation.validation_matrix.demo import render
+from scripts.documentation.workers.rules import by_workers
 from scripts.provenance.reference_case.check import (
     AXES,
     AXIS_OF,
@@ -158,9 +159,23 @@ class Row:
         return bool(self.sources)
 
 
+def _packets() -> list[dict[str, Any]]:
+    """Return the validation packets, those of the largest CCNL first.
+
+    Returns:
+        The packets; those of one CCNL in file order.
+    """
+    packets = [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(PACKETS_DIR.glob("*.json"))
+    ]
+    return sorted(packets, key=lambda p: by_workers(p["inputs"]["ccnl_id"]))
+
+
 def _agreements() -> dict[str, Row]:
     rows: dict[str, Row] = {}
-    for path in sorted((KNOWLEDGE_DIR / "agreement").glob("*.json")):
+    files = (KNOWLEDGE_DIR / "agreement").glob("*.json")
+    for path in sorted(files, key=lambda p: by_workers(p.stem)):
         data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
         verification = data.get("verification") or {}
         reviews = verification.get("reviews") or []
@@ -238,7 +253,7 @@ def matrix() -> dict[str, Row]:
 
     Returns:
         A row for each CCNL that is ``reviewed`` or ``production`` or that
-        any evidence runs, in id order.
+        any evidence runs, most workers first.
     """
     rows = _agreements()
     _add_reference_cases(rows)
@@ -329,7 +344,7 @@ def build_page(rows: dict[str, Row]) -> str:
         f"| {_cell(row.outcomes)} | {row.last_review} | {row.review_due} |"
         for ccnl, row in rows.items()
     )
-    without = sorted(c for c, r in rows.items() if not r.has_evidence)
+    without = [c for c, r in rows.items() if not r.has_evidence]
     lines += [
         "",
         f"{len(rows)} CCNLs listed; {len(without)} without any evidence"
@@ -382,8 +397,7 @@ def summary(rows: dict[str, Row]) -> str:
         ),
         "|---|---|---|---|---|---|---|",
     ]
-    for path in sorted(PACKETS_DIR.glob("*.json")):
-        packet: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    for packet in _packets():
         kind = packet["artifact"]["kind"]
         if packet_errors(packet) or INDEPENDENCE_OF[kind] != "provider output":
             continue
@@ -421,11 +435,11 @@ def summary(rows: dict[str, Row]) -> str:
     lines += [
         f"- `{ccnl}`: {', '.join(axes)}" for ccnl, axes in matched.items() if axes
     ]
-    uncovered = sorted(
+    uncovered = [
         c
         for c, row in rows.items()
         if row.readiness == "production" and "employer_cost" not in pinned[c]
-    )
+    ]
     lines += [
         "",
         "Employer cost has no independent comparison for "
@@ -449,14 +463,10 @@ def _limits() -> list[str]:
         One row per limit a valid packet declares, with the text that stands
         for it; nothing when none does.
     """
-    packets = (
-        json.loads(path.read_text(encoding="utf-8"))
-        for path in sorted(PACKETS_DIR.glob("*.json"))
-    )
     rows = [
         f"| `{packet['inputs']['ccnl_id']}` | {limit['limit']} "
         f"| {limit['text_evidence']} |"
-        for packet in packets
+        for packet in _packets()
         if not packet_errors(packet)
         for limit in packet.get("limits", [])
     ]
@@ -497,7 +507,7 @@ def production_coverage(rows: dict[str, Row]) -> list[str]:
     Returns:
         The lines of the table and of its counts.
     """
-    production = sorted(c for c, row in rows.items() if row.readiness == "production")
+    production = [c for c, row in rows.items() if row.readiness == "production"]
     lines = [
         (
             "Proof of each total of the `production` CCNLs: `independent` (a "

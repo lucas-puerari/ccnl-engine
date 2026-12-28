@@ -42,7 +42,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~130k"
+    "workers_estimate": "134985"
   },
   "coverage": {
     "notes": [
@@ -3407,7 +3407,7 @@
     "effective_until": null,
     "source": "https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf",
     "verification_status": "unverified",
-    "source_hash": "8ce5a76b19fe24fbd7d458295c1d1e6adb2936b688cd571d6bbc1d971e92c9cd",
+    "source_hash": "316f1aa2ce2cf5565e267f8aa02861bf07512485c7fb3b8c8c73e14724b899cc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

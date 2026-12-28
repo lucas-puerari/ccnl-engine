@@ -57,7 +57,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~8k",
+    "workers_estimate": "8126",
     "public_pension_fund": "ctps"
   },
   "parameters": {
@@ -652,7 +652,7 @@
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
     "verification_status": "unverified",
-    "source_hash": "b018382c337bb94cc034e2a44184ec127c315452b75cec8a1ed7df48fb5a9886",
+    "source_hash": "fa7a308ae3f40dba3d48da27df4467ca3103cec9efb2b38529a380d5326a0606",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

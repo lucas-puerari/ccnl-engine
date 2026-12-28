@@ -7,7 +7,7 @@
 | **Family** | `pulizia-multiservizi` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2025-06-13 |
-| **Workers (est.)** | — |
+| **Workers** | 368,373 |
 | **Ruleset version** | `2026.1` |
 | **Readiness** | 🏁 Production |
 

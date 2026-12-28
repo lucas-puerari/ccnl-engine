@@ -7,7 +7,7 @@
 | **Family** | `commercio` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2024-03-29 |
-| **Workers (est.)** | ~63k |
+| **Workers** | 72,740 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

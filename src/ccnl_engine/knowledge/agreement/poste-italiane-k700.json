@@ -35,7 +35,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~117k"
+    "workers_estimate": "109180"
   },
   "coverage": {
     "notes": [
@@ -2703,7 +2703,7 @@
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "3171b0bd47de7b8b0f20dbb3cd235319abb4428bafc2affb261c4da4e7545871",
+    "source_hash": "431ad53269dec68cdf54ef9f51b7f850795be30d8d0624ac035629b1460145fc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

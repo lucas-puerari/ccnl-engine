@@ -7,7 +7,7 @@
 | **Family** | `assicurazioni` |
 | **Tax sector** | `credito` |
 | **Last renewal** | 2026-05-13 |
-| **Workers (est.)** | ~45k |
+| **Workers** | 57,281 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

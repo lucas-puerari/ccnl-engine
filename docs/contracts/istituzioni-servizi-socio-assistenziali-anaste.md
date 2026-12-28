@@ -7,7 +7,7 @@
 | **Family** | `socio-sanitario` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2026-10-09 |
-| **Workers (est.)** | ~120k |
+| **Workers** | 10,962 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

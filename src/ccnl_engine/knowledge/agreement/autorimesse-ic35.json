@@ -45,7 +45,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~41k"
+    "workers_estimate": "33077"
   },
   "coverage": {
     "notes": [
@@ -4439,7 +4439,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
     "verification_status": "unverified",
-    "source_hash": "2fbbf9f6a7a25d0f8ef9d31c5ea8653bdd6cee2a22b7dcb1d046790d41afe606",
+    "source_hash": "86658a4cab00dae7809fc49084be16392642f5b792fa21d44d4db07d89256168",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

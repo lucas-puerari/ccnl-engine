@@ -7,7 +7,7 @@
 | **Family** | `sport` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2024-01-12 |
-| **Workers (est.)** | 35533 |
+| **Workers** | 27,029 |
 | **Ruleset version** | `2024.1` |
 | **Readiness** | 🧪 Exploratory |
 

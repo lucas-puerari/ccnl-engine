@@ -51,7 +51,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~4k"
+    "workers_estimate": "~4000"
   },
   "coverage": {
     "notes": [
@@ -2641,7 +2641,7 @@
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
     "verification_status": "unverified",
-    "source_hash": "49310c1cb08a29ea47ea8c6ba34347102333876b20fa964c036b35290e01db35",
+    "source_hash": "0548ddce1c6d24a3a0671849c7fb8473930d2eecf732c3f84b78c2a55aabeb5d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

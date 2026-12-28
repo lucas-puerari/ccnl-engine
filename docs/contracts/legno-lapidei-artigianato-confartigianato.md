@@ -7,7 +7,7 @@
 | **Family** | `legno-arredamento` |
 | **Tax sector** | `artigianato` |
 | **Last renewal** | 2024-03-05 |
-| **Workers (est.)** | ~95k |
+| **Workers** | 75,633 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

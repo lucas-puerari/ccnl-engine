@@ -52,7 +52,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~6k"
+    "workers_estimate": "661"
   },
   "coverage": {
     "notes": [
@@ -2415,7 +2415,7 @@
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "87c67dd389c0334ddf77fd293c2a2437ac20f677f9f0f9d8909167d3a7bc2bc2",
+    "source_hash": "0e715fd4e71b7774f221b57bef8c62bfe4ab8e80af1c4051e42db39195182c1f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

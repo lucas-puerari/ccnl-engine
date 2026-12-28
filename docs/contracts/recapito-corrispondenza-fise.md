@@ -7,7 +7,7 @@
 | **Family** | `servizi-postali` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2023-11-14 |
-| **Workers (est.)** | ~1k |
+| **Workers** | 3,105 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

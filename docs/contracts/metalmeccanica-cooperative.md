@@ -7,7 +7,7 @@
 | **Family** | `metalmeccanica` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2025-07-22 |
-| **Workers (est.)** | ~28k |
+| **Workers** | 13,145 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

@@ -36,6 +36,7 @@ from ccnl_engine.provenance.ruleset.models import (
     RulesetReadiness,
     VerificationStatus,
 )
+from scripts.documentation.workers.rules import by_workers, workers_text
 from scripts.provenance.rules import inventory
 
 if TYPE_CHECKING:
@@ -194,13 +195,13 @@ def latest_catalog_year() -> int:
 
 
 def bundled_ccnls() -> list[CCNL]:
-    """Return every bundled CCNL, sorted by name.
+    """Return every bundled CCNL, the one with most workers first.
 
     Returns:
         The CCNL models.
     """
     slugs = [r.name.removesuffix(".json") for r in resources("agreement")]
-    return sorted((load_ccnl(slug) for slug in slugs), key=lambda c: c.meta.name)
+    return [load_ccnl(slug) for slug in sorted(slugs, key=by_workers)]
 
 
 @dataclass(frozen=True)
@@ -267,7 +268,7 @@ def build_coverage_report(year: int) -> CoverageReport:
     """Build the index data of every bundled CCNL for the registry of *year*.
 
     Returns:
-        CoverageReport with per-CCNL rows sorted by name.
+        CoverageReport with per-CCNL rows, most workers first.
     """
     catalog = load_capability_catalog(year)
     sources = _sources_by_file()
@@ -343,9 +344,11 @@ _CONTRACTS_FOOTER = """
 [^2]: DPR 53/2025 -- Compensation for Forze di Polizia ad ordinamento civile is \
 set by Presidential Decree, not a CNEL-registered agreement. \
 D.P.R. 24 marzo 2025, n. 53 (GU n. 91, 18 April 2025, SO).
-[^3]: Approximate estimates of the represented population. Contracts can \
-cover overlapping populations, so the figures do not add up. Sources: CNEL, \
-INPS, Ministero del Lavoro, CCNL renewal communications.
+[^3]: Employees the CNEL prints for the code of the contract in its 18th report \
+on the CCNLs in force (31 December 2023): average of 2022 in the INPS returns, \
+Conto annuale 2021 for the public sector. Domestic work: INPS, 2025. Files with \
+the same CNEL code repeat its total. Igiene ambientale adds the two contracts of \
+that report it replaced. `~` marks an estimate, where the CNEL prints no number.
 [^4]: Salary tables extracted from official CCNL documents using AI-assisted \
 tooling, no manual human review. Verify against the official source before use \
 in production.
@@ -377,7 +380,7 @@ def render_contracts_index(report: CoverageReport, year: int) -> str:
         auto_header,
         preamble,
         (
-            "| # | CNEL | CCNL | Sector | Workers (~)[^3] | Renewal"
+            "| # | CNEL | CCNL | Sector | Workers[^3] | Renewal"
             " | Core | Limits | Sources (v / d / a / m)"
             " | Readiness | Ext[^4] |"
         ),
@@ -387,7 +390,7 @@ def render_contracts_index(report: CoverageReport, year: int) -> str:
         link = f"[{row.name}]({row.ccnl_id}.md)"
         lines.append(
             f"| {i} | {row.cnel_code} | {link} | {row.sector}"
-            f" | {row.workers_estimate or '—'} | {row.agreement_year or '—'}"
+            f" | {workers_text(row.workers_estimate)} | {row.agreement_year or '—'}"
             f" | {row.cells.core} | {row.cells.limits} | {row.sources}"
             f" | {_READINESS_SYMBOL[row.readiness]}"
             f" | {_VERIFICATION_EMOJI[row.verification_label]} |"

@@ -7,7 +7,7 @@
 | **Family** | `vigilanza` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2026-07-09 |
-| **Workers (est.)** | — |
+| **Workers** | 596 |
 | **Ruleset version** | `2026.1` |
 | **Readiness** | 🧪 Exploratory |
 

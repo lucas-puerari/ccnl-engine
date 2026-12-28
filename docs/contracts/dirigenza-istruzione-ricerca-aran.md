@@ -7,7 +7,7 @@
 | **Family** | `dirigenza-pubblica` |
 | **Tax sector** | `pubblica-amministrazione` |
 | **Last renewal** | 2026-08-06 |
-| **Workers (est.)** | ~8k |
+| **Workers** | 8,126 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

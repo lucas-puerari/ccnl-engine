@@ -56,7 +56,7 @@
       "verification_status": "unverified",
       "effective_from": "2025-01-01"
     },
-    "workers_estimate": "~40k"
+    "workers_estimate": "46026"
   },
   "coverage": {
     "notes": [
@@ -5308,7 +5308,7 @@
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
     "verification_status": "unverified",
-    "source_hash": "6d028528bd4f075a0f5b17d8ee054a84e6a0ce8f296972d423076bbc509d1f91",
+    "source_hash": "77b1c034bbe8c96f748ddfefec0119c542234c534101d70981cd53d65ec4843a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

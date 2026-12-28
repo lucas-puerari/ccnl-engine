@@ -7,7 +7,7 @@
 | **Family** | `bonifica-forestazione` |
 | **Tax sector** | `enti-pubblici-economici` |
 | **Last renewal** | 2025-05-21 |
-| **Workers (est.)** | ~4k |
+| **Workers** | ~4,000 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

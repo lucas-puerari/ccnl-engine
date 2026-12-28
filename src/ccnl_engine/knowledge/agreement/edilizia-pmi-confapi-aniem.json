@@ -35,7 +35,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~70000"
+    "workers_estimate": "69707"
   },
   "coverage": {
     "notes": [
@@ -5935,7 +5935,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
     "verification_status": "verified",
-    "source_hash": "66c793723a363fc3adf609b0f91f7fdb916c8322be9161fe12e1a640ba97ca55",
+    "source_hash": "1e08c53c724adfb0144a8d16a9321bd138f422029c234e05e053e7c19767b16d",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

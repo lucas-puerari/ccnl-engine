@@ -42,7 +42,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~6k"
+    "workers_estimate": "6427"
   },
   "coverage": {
     "notes": [
@@ -3231,7 +3231,7 @@
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "e9b7712f7ee8c64096c6e700e3f0dab645cbaa0b27d4a4dd9da75a279c618c11",
+    "source_hash": "f263c068cd0454ef96e94c0b306f8901aaa3e36f5b90a1766a2c882dc61475bf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -7,7 +7,7 @@
 | **Family** | `pubblico-impiego` |
 | **Tax sector** | `pubblica-amministrazione` |
 | **Last renewal** | 2026-02-23 |
-| **Workers (est.)** | ~400k |
+| **Workers** | 382,820 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🔍 Reviewed |
 

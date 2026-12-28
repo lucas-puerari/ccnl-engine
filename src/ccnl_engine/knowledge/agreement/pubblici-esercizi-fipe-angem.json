@@ -53,7 +53,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~350k"
+    "workers_estimate": "592364"
   },
   "coverage": {
     "notes": [
@@ -7437,7 +7437,7 @@
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "4a38133563e1d395f6b5cf8e8ad5819e006d7ad1fe716c0413d57199f12890fe",
+    "source_hash": "b4e6d726a9c8e13bbd60b358cc83f162a3bca1a1721bf2917e9ea81c29867812",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -50,7 +50,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~160k"
+    "workers_estimate": "157917"
   },
   "coverage": {
     "notes": [
@@ -2103,7 +2103,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "97a64c0c6e285d7cc6de6a3059cbd2e8ec1712b68806621f0eebaad4617003e8",
+    "source_hash": "f21e65ca956d9d85a77f2c78e739250d08b13f360c58966e79d315200c8b67c8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
