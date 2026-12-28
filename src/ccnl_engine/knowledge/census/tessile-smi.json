@@ -3261,9 +3261,19 @@
       "discriminant": "professional_apprentice_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle under-classifies L5 by 3 (text 2), L4 by 4 and 2 (text 2 and 1); correct and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[four-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[four-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[four-final]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[five-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[five-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[five-final]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-first]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[three-second]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_professional_levels_text.py::test_professional_apprentice_reaches_the_printed_level[two-second]"
+      ],
+      "remediation": "Art. 31 B p. 46: tested 9 boundary pays; optional initial under-classification and shorter programmes remain untested."
     },
     {
       "id": "worker_category_replacement_half_difference",

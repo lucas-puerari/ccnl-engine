@@ -3120,7 +3120,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "46",
+          "section": "Art. 31 B - Apprendistato professionalizzante",
+          "quote": "L’inquadramento iniziale e il relativo trattamento economico dell’apprendista può essere di\ndue livelli inferiore a quello della qualifica di destinazione finale, con la seguente progressione\nperiodica:\n     Livelli di                Durata           I periodo         II periodo         III periodo\n   destinazione finale      complessiva         - 2 livelli       -1 livello        Livello finale\n                                mesi               mesi              mesi\n     8                           36                 15                15                  6\n     7                           36                 15                15                  6\n     6                           36                 15                15                  6\n     5                           36                 15                15                  6\n     4                           36                 15                15                  6\n     3 e 3 super                 36                 12                18                  6\n     2 e 2 super                 36                 12                18                  6"
+        },
+        "transformation": "Apply the 15/15/6 or 12/18/6 month schedule to the stated destination. Economic super differentiations 2S and 3S are not autonomous levels (Art. 52, p. 70): count two classification levels below the destination, not two numeric positions in the engine ladder. At level 2 the second period already pays the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:07:02.510905+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:07:02.510905+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-professional-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3144,7 +3170,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "46",
+          "section": "Art. 31 B - Apprendistato professionalizzante",
+          "quote": "L’inquadramento iniziale e il relativo trattamento economico dell’apprendista può essere di\ndue livelli inferiore a quello della qualifica di destinazione finale, con la seguente progressione\nperiodica:\n     Livelli di                Durata           I periodo         II periodo         III periodo\n   destinazione finale      complessiva         - 2 livelli       -1 livello        Livello finale\n                                mesi               mesi              mesi\n     8                           36                 15                15                  6\n     7                           36                 15                15                  6\n     6                           36                 15                15                  6\n     5                           36                 15                15                  6\n     4                           36                 15                15                  6\n     3 e 3 super                 36                 12                18                  6\n     2 e 2 super                 36                 12                18                  6"
+        },
+        "transformation": "Apply the 15/15/6 or 12/18/6 month schedule to the stated destination. Economic super differentiations 2S and 3S are not autonomous levels (Art. 52, p. 70): count two classification levels below the destination, not two numeric positions in the engine ladder. At level 2 the second period already pays the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:07:02.510905+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:07:02.510905+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-professional-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3168,7 +3220,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "46",
+          "section": "Art. 31 B - Apprendistato professionalizzante",
+          "quote": "L’inquadramento iniziale e il relativo trattamento economico dell’apprendista può essere di\ndue livelli inferiore a quello della qualifica di destinazione finale, con la seguente progressione\nperiodica:\n     Livelli di                Durata           I periodo         II periodo         III periodo\n   destinazione finale      complessiva         - 2 livelli       -1 livello        Livello finale\n                                mesi               mesi              mesi\n     8                           36                 15                15                  6\n     7                           36                 15                15                  6\n     6                           36                 15                15                  6\n     5                           36                 15                15                  6\n     4                           36                 15                15                  6\n     3 e 3 super                 36                 12                18                  6\n     2 e 2 super                 36                 12                18                  6"
+        },
+        "transformation": "Apply the 15/15/6 or 12/18/6 month schedule to the stated destination. Economic super differentiations 2S and 3S are not autonomous levels (Art. 52, p. 70): count two classification levels below the destination, not two numeric positions in the engine ladder. At level 2 the second period already pays the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:07:02.510905+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:07:02.510905+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-professional-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3192,7 +3270,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "46",
+          "section": "Art. 31 B - Apprendistato professionalizzante",
+          "quote": "L’inquadramento iniziale e il relativo trattamento economico dell’apprendista può essere di\ndue livelli inferiore a quello della qualifica di destinazione finale, con la seguente progressione\nperiodica:\n     Livelli di                Durata           I periodo         II periodo         III periodo\n   destinazione finale      complessiva         - 2 livelli       -1 livello        Livello finale\n                                mesi               mesi              mesi\n     8                           36                 15                15                  6\n     7                           36                 15                15                  6\n     6                           36                 15                15                  6\n     5                           36                 15                15                  6\n     4                           36                 15                15                  6\n     3 e 3 super                 36                 12                18                  6\n     2 e 2 super                 36                 12                18                  6"
+        },
+        "transformation": "Apply the 15/15/6 or 12/18/6 month schedule to the stated destination. Economic super differentiations 2S and 3S are not autonomous levels (Art. 52, p. 70): count two classification levels below the destination, not two numeric positions in the engine ladder. At level 2 the second period already pays the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:07:02.510905+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:07:02.510905+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-professional-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3216,7 +3320,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "46",
+          "section": "Art. 31 B - Apprendistato professionalizzante",
+          "quote": "L’inquadramento iniziale e il relativo trattamento economico dell’apprendista può essere di\ndue livelli inferiore a quello della qualifica di destinazione finale, con la seguente progressione\nperiodica:\n     Livelli di                Durata           I periodo         II periodo         III periodo\n   destinazione finale      complessiva         - 2 livelli       -1 livello        Livello finale\n                                mesi               mesi              mesi\n     8                           36                 15                15                  6\n     7                           36                 15                15                  6\n     6                           36                 15                15                  6\n     5                           36                 15                15                  6\n     4                           36                 15                15                  6\n     3 e 3 super                 36                 12                18                  6\n     2 e 2 super                 36                 12                18                  6"
+        },
+        "transformation": "Apply the 15/15/6 or 12/18/6 month schedule to the stated destination. Economic super differentiations 2S and 3S are not autonomous levels (Art. 52, p. 70): count two classification levels below the destination, not two numeric positions in the engine ladder. At level 2 the second period already pays the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:07:02.510905+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:07:02.510905+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-professional-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3235,7 +3365,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "46",
+          "section": "Art. 31 B - Apprendistato professionalizzante",
+          "quote": "L’inquadramento iniziale e il relativo trattamento economico dell’apprendista può essere di\ndue livelli inferiore a quello della qualifica di destinazione finale, con la seguente progressione\nperiodica:\n     Livelli di                Durata           I periodo         II periodo         III periodo\n   destinazione finale      complessiva         - 2 livelli       -1 livello        Livello finale\n                                mesi               mesi              mesi\n     8                           36                 15                15                  6\n     7                           36                 15                15                  6\n     6                           36                 15                15                  6\n     5                           36                 15                15                  6\n     4                           36                 15                15                  6\n     3 e 3 super                 36                 12                18                  6\n     2 e 2 super                 36                 12                18                  6"
+        },
+        "transformation": "Apply the 15/15/6 or 12/18/6 month schedule to the stated destination. Economic super differentiations 2S and 3S are not autonomous levels (Art. 52, p. 70): count two classification levels below the destination, not two numeric positions in the engine ladder. At level 2 the second period already pays the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:07:02.510905+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:07:02.510905+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-professional-apprentice-levels"
+        }
+      }
     },
     {
       "type": "under_classification",
@@ -3254,7 +3410,33 @@
           "months_until": null,
           "levels_below": 0
         }
-      ]
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "46",
+          "section": "Art. 31 B - Apprendistato professionalizzante",
+          "quote": "L’inquadramento iniziale e il relativo trattamento economico dell’apprendista può essere di\ndue livelli inferiore a quello della qualifica di destinazione finale, con la seguente progressione\nperiodica:\n     Livelli di                Durata           I periodo         II periodo         III periodo\n   destinazione finale      complessiva         - 2 livelli       -1 livello        Livello finale\n                                mesi               mesi              mesi\n     8                           36                 15                15                  6\n     7                           36                 15                15                  6\n     6                           36                 15                15                  6\n     5                           36                 15                15                  6\n     4                           36                 15                15                  6\n     3 e 3 super                 36                 12                18                  6\n     2 e 2 super                 36                 12                18                  6"
+        },
+        "transformation": "Apply the 15/15/6 or 12/18/6 month schedule to the stated destination. Economic super differentiations 2S and 3S are not autonomous levels (Art. 52, p. 70): count two classification levels below the destination, not two numeric positions in the engine ladder. At level 2 the second period already pays the destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:07:02.510905+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:07:02.510905+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-professional-apprentice-levels"
+        }
+      }
     },
     {
       "type": "percentage",
@@ -3328,7 +3510,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "5c4035013a8d01fe211178b995ad5655b2aa9ba77a91f761ca33bca0ece06c39",
+    "source_hash": "91db367fa0a9027b01e6fc30c6dfcad9828a258077eaca12dc49dd8922ecc322",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8660,6 +8842,32 @@
         ],
         "findings": [
           "The default is materials supplied by the employer. If the worker buys ancillary materials instead, the two parties may agree the refund at current prices: no national amount, percentage or automatic payroll event is fixed. The separate 2% machine and power allowance remains open."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-professional-apprentice-levels",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:07:02.510905+01:00 Art. 31 B professional apprenticeship, signed 2022 PDF pp. 46, 70; renewal PDF p. 37 ERN.",
+        "checked": [
+          "apprenticeship",
+          "census.worker_category_professional_apprentice_levels"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The existing ladder indexes count the 2S and 3S pay differentiations; the seven tracks already map 2/1 classification levels down to the printed levels. Nine boundary cases pay the renewal ERN; shorter individual programmes and the optional initial level remain untested."
         ],
         "outcome": "confirmed"
       }
