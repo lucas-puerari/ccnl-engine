@@ -3032,15 +3032,18 @@
       "institute": "termination_notice",
       "variant": "employer_disability",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 6 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 86(a) p. 215; annex 6(1) p. 302"
       },
       "discriminant": "employer_disability",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute disability termination notice by area and tenure (2–8 monthly payments)."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "notice band by incapacity dismissal_ground and maximum/partial improved company pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_disability_notice_text.py::test_incapacity_notice_by_area_service_and_company_pension[3A1-8-partial-3]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_disability_notice_text.py::test_incapacity_without_company_pension_owes_two_months"
+      ],
+      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years."
     },
     {
       "id": "termination_notice_employer_pension",

@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "0f85e45e17f528dec60c62e3d17b5dd6368fbc50a6f014dc72e7a9768187c2c4",
+    "source_hash": "3fb069fa95d085324cd7a88414f59a24bca3c16164cab625c73e8d7def0db250",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17437,6 +17437,2049 @@
             "dismissal"
           ],
           "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.5",
+          "roles": [
+            "maximum_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "roles": [
+            "maximum_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4",
+          "roles": [
+            "maximum_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.750",
+          "up_to_months": 12,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.750",
+          "up_to_months": 24,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.750",
+          "up_to_months": 36,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.750",
+          "up_to_months": 48,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.750",
+          "up_to_months": 60,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.750",
+          "up_to_months": 72,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.125",
+          "up_to_months": 84,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.500",
+          "up_to_months": 96,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.875",
+          "up_to_months": 108,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.250",
+          "up_to_months": 120,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.625",
+          "up_to_months": 132,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.000",
+          "up_to_months": 144,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.375",
+          "up_to_months": 156,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.750",
+          "up_to_months": 168,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.125",
+          "up_to_months": 180,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.50",
+          "up_to_months": 192,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.50",
+          "up_to_months": 204,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.50",
+          "up_to_months": 216,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.50",
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.0",
+          "up_to_months": 12
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.0",
+          "up_to_months": 24
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.0",
+          "up_to_months": 36
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.0",
+          "up_to_months": 48
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.0",
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.0",
+          "up_to_months": 72
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.5",
+          "up_to_months": 84
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.0",
+          "up_to_months": 96
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.5",
+          "up_to_months": 108
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.0",
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.5",
+          "up_to_months": 132
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 8,
+          "indemnity_months": "8.0",
+          "up_to_months": 144
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 8,
+          "indemnity_months": "8.5",
+          "up_to_months": 156
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 9,
+          "indemnity_months": "9.0",
+          "up_to_months": 168
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 9,
+          "indemnity_months": "9.5",
+          "up_to_months": 180
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 10,
+          "indemnity_months": "10",
+          "up_to_months": 192
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 10,
+          "indemnity_months": "10",
+          "up_to_months": 204
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 10,
+          "indemnity_months": "10",
+          "up_to_months": 216
+        },
+        {
+          "levels": [
+            "QD4",
+            "QD3",
+            "QD2",
+            "QD1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 10,
+          "indemnity_months": "10"
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.50",
+          "up_to_months": 12,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.50",
+          "up_to_months": 24,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.50",
+          "up_to_months": 36,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.50",
+          "up_to_months": 48,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.875",
+          "up_to_months": 60,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.25",
+          "up_to_months": 72,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.625",
+          "up_to_months": 84,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.00",
+          "up_to_months": 96,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.375",
+          "up_to_months": 108,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.75",
+          "up_to_months": 120,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.125",
+          "up_to_months": 132,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.50",
+          "up_to_months": 144,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.875",
+          "up_to_months": 156,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.25",
+          "up_to_months": 168,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.625",
+          "up_to_months": 180,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.00",
+          "up_to_months": 192,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.00",
+          "up_to_months": 204,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.00",
+          "up_to_months": 216,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.00",
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "up_to_months": 12
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "up_to_months": 24
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "up_to_months": 36
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "up_to_months": 48
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.5",
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3",
+          "up_to_months": 72
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.5",
+          "up_to_months": 84
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4",
+          "up_to_months": 96
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.5",
+          "up_to_months": 108
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5",
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.5",
+          "up_to_months": 132
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6",
+          "up_to_months": 144
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6.5",
+          "up_to_months": 156
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7",
+          "up_to_months": 168
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 7,
+          "indemnity_months": "7.5",
+          "up_to_months": 180
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 8,
+          "indemnity_months": "8",
+          "up_to_months": 192
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 8,
+          "indemnity_months": "8",
+          "up_to_months": 204
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 8,
+          "indemnity_months": "8",
+          "up_to_months": 216
+        },
+        {
+          "levels": [
+            "3A4",
+            "3A3",
+            "3A2",
+            "3A1"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 8,
+          "indemnity_months": "8"
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.125",
+          "up_to_months": 12,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.125",
+          "up_to_months": 24,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.125",
+          "up_to_months": 36,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.125",
+          "up_to_months": 48,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.250000000000000000000000000",
+          "up_to_months": 60,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.50",
+          "up_to_months": 72,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.750000000000000000000000000",
+          "up_to_months": 84,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.000000000000000000000000000",
+          "up_to_months": 96,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.25",
+          "up_to_months": 108,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.500000000000000000000000000",
+          "up_to_months": 120,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.750000000000000000000000000",
+          "up_to_months": 132,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.00",
+          "up_to_months": 144,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.250000000000000000000000000",
+          "up_to_months": 156,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.500000000000000000000000000",
+          "up_to_months": 168,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.75",
+          "up_to_months": 180,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.000000000000000000000000000",
+          "up_to_months": 192,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.250000000000000000000000000",
+          "up_to_months": 204,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.50",
+          "up_to_months": 216,
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.50",
+          "roles": [
+            "partial_improved_company_pension"
+          ]
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.5",
+          "up_to_months": 12
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.5",
+          "up_to_months": 24
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.5",
+          "up_to_months": 36
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.5",
+          "up_to_months": 48
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 1,
+          "indemnity_months": "1.666666666666666666666666667",
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2",
+          "up_to_months": 72
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.333333333333333333333333333",
+          "up_to_months": 84
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 2,
+          "indemnity_months": "2.666666666666666666666666667",
+          "up_to_months": 96
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3",
+          "up_to_months": 108
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.333333333333333333333333333",
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 3,
+          "indemnity_months": "3.666666666666666666666666667",
+          "up_to_months": 132
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4",
+          "up_to_months": 144
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.333333333333333333333333333",
+          "up_to_months": 156
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 4,
+          "indemnity_months": "4.666666666666666666666666667",
+          "up_to_months": 168
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5",
+          "up_to_months": 180
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.333333333333333333333333333",
+          "up_to_months": 192
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 5,
+          "indemnity_months": "5.666666666666666666666666667",
+          "up_to_months": 204
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6",
+          "up_to_months": 216
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "incapacity"
+          ],
+          "months": 6,
+          "indemnity_months": "6"
+        },
+        {
+          "levels": [
+            "1e2A"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
             "retirement"
           ],
           "months": 1,
@@ -18115,11 +20158,11 @@
             "published_on": "2025-07-14",
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "216-217, 303, 305",
-          "section": "Art. 87 cc. 4-5; annex 6 points 2-4",
-          "quote": "In caso di risoluzione del rapporto di lavoro per morte della lavoratrice/lavoratore (art. 86, lett. g), oltre al trattamento economico fino al termine del mese in corso, l'indennità di mancato preavviso compete agli aventi causa nelle misure riportate nel medesimo allegato n. 6.\n4. In caso di risoluzione del rapporto di lavoro ai sensi della lett. g) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 5 mesi; [3a area professionale] 3 mesi; [area unificata] 2 mesi e 1/2.\n2. In caso di risoluzione del rapporto di lavoro ai sensi della lett. b) dell'art. 86, il preavviso - o in difetto la corrispondente indennità - compete nelle seguenti misure: [quadri direttivi] 4 mesi; [3a area] 2 mesi; [area unificata] 45 giorni [con trattamento di previdenza migliorativo]."
+          "page": "216-217, 302-305",
+          "section": "Art. 87 cc. 4-5; annex 6 points 1-4",
+          "quote": "In caso di risoluzione del rapporto di lavoro per morte della lavoratrice/lavoratore (art. 86, lett. g), oltre al trattamento economico fino al termine del mese in corso, l'indennità di mancato preavviso compete agli aventi causa nelle misure riportate nel medesimo allegato n. 6.\n4. In caso di risoluzione del rapporto di lavoro ai sensi della lett. g) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 5 mesi; [3a area professionale] 3 mesi; [area unificata] 2 mesi e 1/2.\n2. In caso di risoluzione del rapporto di lavoro ai sensi della lett. b) dell'art. 86, il preavviso - o in difetto la corrispondente indennità - compete nelle seguenti misure: [quadri direttivi] 4 mesi; [3a area] 2 mesi; [area unificata] 45 giorni [con trattamento di previdenza migliorativo].\n1. In caso di risoluzione del rapporto di lavoro ai sensi della lett. a) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 4 mesi; trattamento sub c) ridotto del 25%; 5 mensilità con anzianità non superiore a 6 anni ed un ulteriore 1/2 mese per ogni successivo anno di anzianità, con un massimo di altri 5 mesi. [3a area] 2 mesi; trattamento sub c) ridotto del 25%; 1/2 mensilità per ogni anno, con il minimo di 2 e con il massimo di 8 mensilità. [area unificata] 45 giorni; trattamento sub c) ridotto del 25%; 1/3 di mensilità per ogni anno, con il minimo di 1 e 1/2 e con il massimo di 6."
         },
-        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table.",
+        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table. Annex 6 point 1: dismissal for certified incapacity is not the retirement or justified-reason band. Without enhanced pension pay the tenure-derived monthly amount, with enhanced maximum pay 4/2/1.5, with enhanced partial pay 75% of the no-enhancement amount. One-third of a month is retained as a repeating decimal until final cent rounding; count completed service years only. The agreement specifies payments per year of service; the current band steps at each completed year and should be rechecked for fractional service years.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -21979,6 +24022,27 @@
         ],
         "findings": [
           "Retirement under art. 86(b) has its own table, distinct from justified-reason dismissal; improved pension is a certified role, not inferred from fund enrolment."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-incapacity-notice",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_notice_employer_disability"
+        ],
+        "scope": "Compared incapacity notice, three company pension states and service caps with annex 6(1) at 2026-12-28T17:55:10+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Incapacity has three pension columns and distinct service fractions. Fractional service years not specified; the data counts completed years."
         ],
         "outcome": "corrected"
       }
