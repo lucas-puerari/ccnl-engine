@@ -2869,15 +2869,15 @@
       "institute": "supplementary_pension",
       "variant": "generational_extra",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 2"
+        "document_id": "cnel-221747",
+        "section": "Appendix 2, signed PDF p. 336"
       },
       "discriminant": "generational_extra",
       "rule": "ccnl/bancari-abi:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
+      "calculation": "Enterprise pension uplift only if separately adopted; no national employer deduction or payment is due.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Conditional enterprise agreement 1% employer supplementary pension uplift for eligible cohort; require company agreement input and test."
+      "remediation": "Appendix 2, p. 336: \"Le Parti nazionali invitano le Fonti istitutive aziendali\"; an invitation, not a binding national 1% uplift."
     },
     {
       "id": "temporary_assignment_quadri_level_pay",
