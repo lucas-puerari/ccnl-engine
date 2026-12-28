@@ -72,35 +72,48 @@ def accrue_banked(
         The account with the hours of each banked overtime event accrued on
         the bucket of ``rules.banked_overtime`` in the year of the event;
         unchanged when the rules name none.
-
-    Raises:
-        InvalidInputError: When the contract does not bank this kind of hour.
     """
     bank = rules.banked_overtime
     if bank is None:
         return account
     for event in events:
         if isinstance(event, OvertimeEvent) and event.banked:
-            if bank.kind_premiums and event.kind not in bank.kind_premiums:
-                msg = f"the bank has no overtime tier for {event.kind.value}"
-                raise InvalidInputError(
-                    msg, field="OvertimeEvent.kind", feature="leave"
-                )
-            credit = bank.hours_credited.get(event.kind, _ONE)
-            if bank.tier_bonus is not None and bands is not None:
-                rate = resolve_overtime_rate(event, bands)
-                credit = rate.multiplier * (_ONE + bank.tier_bonus)
-            premium = bank.kind_premiums.get(event.kind)
-            if bank.cashout_overtime and bands is not None:
-                premium = resolve_overtime_rate(event, bands).multiplier - _ONE
-            account = account.credited(
-                bank.bucket,
-                leave_year(rules, event.event_date),
-                event.hours * _TWELVE * credit,
-                exact=True,
-                premium=premium,
-            )
+            account = _credit_event(account, rules, bank, event, bands)
     return account
+
+
+def _credit_event(
+    account: LeaveAccount,
+    rules: LeaveRules,
+    bank: OvertimeBank,
+    event: OvertimeEvent,
+    bands: CCNLOvertimeBands | None,
+) -> LeaveAccount:
+    """Credit one banked event, preserving its overtime tier.
+
+    Returns:
+        The account with the event credited.
+
+    Raises:
+        InvalidInputError: When the bank does not accept the event tier.
+    """
+    if bank.kind_premiums and event.kind not in bank.kind_premiums:
+        msg = f"the bank has no overtime tier for {event.kind.value}"
+        raise InvalidInputError(msg, field="OvertimeEvent.kind", feature="leave")
+    credit = bank.hours_credited.get(event.kind, _ONE)
+    if bank.tier_bonus is not None and bands is not None:
+        rate = resolve_overtime_rate(event, bands)
+        credit = rate.multiplier * (_ONE + bank.tier_bonus)
+    premium = bank.kind_premiums.get(event.kind)
+    if bank.cashout_overtime and bands is not None:
+        premium = resolve_overtime_rate(event, bands).multiplier - _ONE
+    return account.credited(
+        bank.bucket,
+        leave_year(rules, event.event_date),
+        event.hours * _TWELVE * credit,
+        exact=True,
+        premium=premium,
+    )
 
 
 def bank_premiums(

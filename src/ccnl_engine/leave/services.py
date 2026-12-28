@@ -56,7 +56,6 @@ from ccnl_engine.leave.settlement.rounding import rounded_ferie
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.period.context.year_end.services import year_end_pay_change
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.reflection.services import (
     ferie_day_extra,
@@ -66,6 +65,8 @@ from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_t
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.period.context.services import RunContext
@@ -175,7 +176,9 @@ def _taken(
     return account, taken_difference(tuple(after), now, clause)
 
 
-def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
+def run_leave(
+    ctx: RunContext, bank_pay_change: Decimal, year_end_change: Callable[[int], Decimal]
+) -> RunLeave:
     """Accrue the month, take the leave of the run and pay the residual.
 
     ``bank_pay_change`` is added to the monthly pay the banked hours are paid at.
@@ -202,14 +205,18 @@ def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
-    run = _paid(ctx, account, terms, bank_pay_change)
+    run = _paid(ctx, account, terms, bank_pay_change, year_end_change)
     if terms.period_hours is not None:
         notices += hours_notice(ctx.request, account, run.account)
     return replace(run, issues=notices)
 
 
 def _paid(
-    ctx: RunContext, account: LeaveAccount, terms: LeaveTerms, bank_pay_change: Decimal
+    ctx: RunContext,
+    account: LeaveAccount,
+    terms: LeaveTerms,
+    bank_pay_change: Decimal,
+    year_end_change: Callable[[int], Decimal],
 ) -> RunLeave:
     """Take the leave of the run and pay what lapses or is left.
 
@@ -221,38 +228,49 @@ def _paid(
         month = ctx.request.employer.flexibility_programme_month
         flex = _flexibility_payout(ctx, account, terms, month)
         account = account if flex is None else flex.account
-        deadline = _deadline_payout(ctx, account, terms)
+        deadline = _deadline_payout(ctx, account, terms, year_end_change)
         account = account if deadline is None else deadline.account
         bank = _bank_payout(ctx, account, terms, bank_pay_change)
         account = bank.account if bank else account
-        if (
-            bank is None
-            and terms.rules is not None
-            and terms.rules.banked_overtime is not None
-        ):
-            clause = terms.rules.banked_overtime
-            if clause.cashout_role and clause.cashout_role in (ctx.request.roles or ()):
-                due = tuple(
-                    b
-                    for b in account.unsettled()
-                    if b.bucket is clause.bucket and b.residual_twelfths > 0
-                )
-                if due:
-                    payable = LeaveAccount(due, account.known)
-                    base = _settlement_terms(ctx, terms, payable)
-                    paid = settle_leave(payable, base)
-                    bank = replace(
-                        paid, account=account.with_balances(*paid.account.balances)
-                    )
-                    account = bank.account
+        if bank is None:
+            bank = _role_bank_cashout(ctx, account, terms)
+            account = bank.account if bank else account
         return RunLeave(account, deadline, flex, bank, hours)
     pay = _settlement_terms(ctx, terms, account)
     settlement = settle_leave(rounded_ferie(account, terms.rules), pay)
     return RunLeave(settlement.account, settlement, hours=hours)
 
 
-def _deadline_payout(
+def _role_bank_cashout(
     ctx: RunContext, account: LeaveAccount, terms: LeaveTerms
+) -> LeaveSettlement | None:
+    """Settle banked hours of a role allowed immediate cashout.
+
+    Returns:
+        The settlement when the role has unspent hours, otherwise ``None``.
+    """
+    clause = None if terms.rules is None else terms.rules.banked_overtime
+    if clause is None or not clause.cashout_role:
+        return None
+    if clause.cashout_role not in (ctx.request.roles or ()):
+        return None
+    due = tuple(
+        b
+        for b in account.unsettled()
+        if b.bucket is clause.bucket and b.residual_twelfths > 0
+    )
+    if not due:
+        return None
+    payable = LeaveAccount(due, account.known)
+    paid = settle_leave(payable, _settlement_terms(ctx, terms, payable))
+    return replace(paid, account=account.with_balances(*paid.account.balances))
+
+
+def _deadline_payout(
+    ctx: RunContext,
+    account: LeaveAccount,
+    terms: LeaveTerms,
+    year_end_change: Callable[[int], Decimal],
 ) -> LeaveSettlement | None:
     """Pay the permits of a year left at the deadline the employer chose.
 
@@ -301,7 +319,7 @@ def _deadline_payout(
     if deadline.year_end_pay and year < period.year:
         base = replace(
             base,
-            monthly_pay=money(base.monthly_pay + year_end_pay_change(ctx, year)),
+            monthly_pay=money(base.monthly_pay + year_end_change(year)),
         )
     settlement = settle_leave(lapsed, base)
     return replace(
