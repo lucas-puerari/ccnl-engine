@@ -43,6 +43,7 @@ from ccnl_engine.inputs import (
     SurtaxComponent,
 )
 from ccnl_engine.results import CalculationStatus
+from tests.integration.ccnl_engine.surtax.open_list import OpenListRepository
 from tests.integration.ccnl_engine.year.builders import (
     NextYearRepository,
 )
@@ -82,7 +83,10 @@ _REGIONAL, _SALDO, _ACCONTO = "3802", "3848", "3847"
 
 
 def _year(
-    year: int, opening: PeriodState | None, ended_on: date | None
+    year: int,
+    opening: PeriodState | None,
+    ended_on: date | None,
+    engine: PayrollEngine = _ENGINE,
 ) -> CompetenceYearResult:
     employment = Employment(
         ccnl_id="commercio-confcommercio",
@@ -95,7 +99,7 @@ def _year(
         tfr_fund=no_tfr_fund(year),
         tfr_treasury_fund=False,
     )
-    return _ENGINE.calculate_competence_year(
+    return engine.calculate_competence_year(
         CompetenceYearPlan(
             year=year,
             employment=employment,
@@ -204,8 +208,8 @@ def test_conguaglio_determines_the_saldi_and_the_next_acconto() -> None:
 
     No acconto was withheld in 2026, so the municipal saldo is the whole
     municipal surtax; the acconto of 2027 is 30% of it, on 2026 income and
-    rate.  The bundled municipal table holds the 2025 rates, so the result
-    is provisional and names the missing table.  The conguaglio is the last
+    rate.  The bundled municipal list closed on 20 December, so its rates
+    are final.  The conguaglio is the last
     payment of the year: the December run of the 28th, after the tredicesima
     paid on Christmas Eve (CCNL Terziario art. 220).
     """
@@ -218,8 +222,9 @@ def test_conguaglio_determines_the_saldi_and_the_next_acconto() -> None:
         SurtaxComponent.MUNICIPAL_BALANCE: (municipal, 11),
         SurtaxComponent.MUNICIPAL_ADVANCE: (acconto, 9),
     }
-    assert conguaglio.assurance.calculation is CalculationStatus.PROVISIONAL
-    assert "municipal_surtax_prior_year_rates" in {i.code for i in conguaglio.issues}
+    assert "municipal_surtax_prior_year_rates" not in {
+        i.code for i in conguaglio.issues
+    }
 
 
 def test_next_year_withholds_by_statutory_installments() -> None:
@@ -311,22 +316,27 @@ def test_termination_refunds_an_acconto_above_the_surtax_due() -> None:
 
 
 def test_capability_report_follows_the_surtax_decisions() -> None:
-    """A provisional conguaglio is partial; an installment run is computed.
+    """A provisional conguaglio is partial; a final one reports no gap.
 
-    The 2026 conguaglio applies the 2025 municipal rates, so the municipal
-    surtax is a partial result against the registry; a 2027 run that only withholds
-    installments reports no surtax gap.
+    With the row of Sassari carried from 2025 in a list still open the
+    municipal surtax is a partial result against the registry; with the
+    closed list, and in a 2027 run that only withholds installments, no
+    surtax gap is reported.
     """
-    conguaglio = _year_2026().period_results[-1]
+    engine = PayrollEngine(repository=OpenListRepository("I452"))
+    carried = _year(2026, fresh_tax_year(2026), None, engine).period_results[-1]
+    final = _year_2026().period_results[-1]
     january = _year_2027().period_results[0]
 
-    gaps = {g.feature: g.kind for g in conguaglio.capability_report.gaps}
+    assert carried.assurance.calculation is CalculationStatus.PROVISIONAL
+    gaps = {g.feature: g.kind for g in carried.capability_report.gaps}
     assert gaps.get("addizionale_comunale") == "partial_result"
     assert "addizionale_regionale" not in gaps
-    assert not {g.feature for g in january.capability_report.gaps} & {
-        "addizionale_regionale",
-        "addizionale_comunale",
-    }
+    for result in (final, january):
+        assert not {g.feature for g in result.capability_report.gaps} & {
+            "addizionale_regionale",
+            "addizionale_comunale",
+        }
 
 
 _METALMECCANICO_C3 = "metalmeccanico-federmeccanica"

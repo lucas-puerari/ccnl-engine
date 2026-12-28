@@ -107,7 +107,7 @@ that never instituted the surtax.
 | `0*` in the list of the year, retrieved after 20 December | The row in force the year before, `rates_year` set, `derived` (D.Lgs. 23/2011 art. 14 c. 8): the engine applies it as final |
 | A delibera marked inapplicable (adopted after the deadline) | Skipped like `0*`: the rates in force stay, down to the oldest list passed |
 | `0*` in an earlier, closed list | Rate 0: the surtax was never instituted |
-| A code missing from the list of the year before (a merged municipality) and `0*` | Left out and named in `notes`: the engine reports the code as unknown and the result is not payable |
+| A merged municipality with `0*` and no row the year before, or with a rate for each former municipality | Left out and named in `notes`: the engine reports the code as unknown and the result is not payable |
 | An exemption for one category of income (`FLAG_NUOVA` 5 or 6) | Kept as text in `specific_exemptions`; the result is provisional |
 | The province of the row (`PR`) | `provincia`: a comune stated with a regione of another region is rejected (domicilio fiscale) |
 
@@ -144,8 +144,8 @@ substitute tax rule changes (table below).
 
 | When | Task |
 |---|---|
-| First week of each month | Rebuild `surtax/municipal/<year>.json` of the current year from the MEF list (see [Refreshing the municipal surtax table](#refreshing-the-municipal-surtax-table)). 2026: built on 7 and 14 October (`2026.4`, `2026.5`) and 11 December (`2026.6`: 462 more municipalities with an applicable 2026 delibera, 47 bracket, 36 threshold and 15 category-exemption changes against 14 October; the provisional 2027 copy rebuilt from it); next build after 20 December 2026. |
-| After 20 December | Consolidate the municipal table of the year: the MEF list closes on 20 December, so a build from 21 December 2026 has a delibera or a final `0*` for every municipality and no row carried from the year before; then start the table of the next year. |
+| First week of each month | Rebuild `surtax/municipal/<year>.json` of the current year from the MEF list (see [Refreshing the municipal surtax table](#refreshing-the-municipal-surtax-table)). 2026: built on 7 and 14 October (`2026.4`, `2026.5`) and 11 December (`2026.6`: 462 more municipalities with an applicable 2026 delibera, 47 bracket, 36 threshold and 15 category-exemption changes against 14 October; the provisional 2027 copy rebuilt from it); the final build of 2026 on 28 December (`2026.8`): 8 bracket and 5 threshold changes against 11 December. |
+| After 20 December | Consolidate the municipal table of the year: the MEF list closes on 20 December, so every row of a later build is final; then rebuild the provisional copy of the next year. 2026: done on 28 December. |
 | Mid-January | Insert the ISTAT FOI index (without tobacco) of December of the previous year in `severance/revaluation/<year>.json` (`december` is `null` until then): every December run with a TFR fund to revalue is blocked without it (art. 2120 c. 4 c.c.). |
 | After the budget law and the INPS circulars of the year | Build the `<year>-<sector>.json` tax and INPS files, the somma esente, family deductions, variable pay, surtax and TFR revaluation files of the year, each record with its own source; drop the `provisional` flag of each, and resolve `provisional_ruleset` when no provisional ruleset is left. |
 

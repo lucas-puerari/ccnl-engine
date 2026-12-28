@@ -178,8 +178,8 @@ class TestBundledRun:
         """Tables loaded for the run report their record.
 
         The regional table is checked on the MEF pages (``verified``); Modena
-        (F257) published no 2026 delibera, so its row carries the 2025 rates
-        with its own ``assumed`` record.
+        (F257) is read in the list closed on 20 December, so its row is final
+        (``derived``).
         """
         family = FamilyComposition(
             dependents=(declared_dependent(relationship=DependentRelationship.SPOUSE),)
@@ -192,7 +192,7 @@ class TestBundledRun:
         )
         sources = result.capability_report.rule_sources
         assert sources["addizionale_regionale"] is ProvenanceStatus.VERIFIED
-        assert sources["addizionale_comunale"] is ProvenanceStatus.ASSUMED
+        assert sources["addizionale_comunale"] is ProvenanceStatus.DERIVED
         assert sources["family_deductions"] is ProvenanceStatus.VERIFIED
         ids = [ruleset.id for ruleset in result.rulesets]
         assert ids == sorted(ids)

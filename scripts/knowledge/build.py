@@ -19,9 +19,10 @@ provenance: the rates stay in force by law and the engine applies them as
 final.  A delibera the list marks inapplicable (adopted after the
 deadline) is skipped the same way, down the lists passed with
 ``--previous``.  ``0*`` in a list of an earlier year, closed after 20
-December, means no surtax (rate 0).  A municipality missing from the list
-of the year before (created by a merger) and without a delibera of its own
-is left out and named in the notes: the engine reports its code as unknown.
+December, means no surtax (rate 0).  A municipality created by a
+merger is left out and named in the notes while it has no delibera of its own,
+or when its rates depend on the former municipality of the resident: the
+engine reports its code as unknown.
 
 Each row keeps the province of the list of the year (``PR``, the sigla),
 which ties the comune to its region, and becomes marginal brackets, an
@@ -85,6 +86,9 @@ DOWNLOAD_URL: Final = (
 NOT_DELIBERATED: Final = "0*"
 SPECIFIC_FLAGS: Final = frozenset({"5", "6"})
 _INAPPLICABLE: Final = re.compile(r"\bINAPPLICABIL[EI]\b", re.IGNORECASE)
+#: A rate for the residents of one of the municipalities a merger joined: the
+#: code of the new municipality alone does not tell which rate applies.
+_BY_TERRITORY: Final = re.compile(r"\bex comune\b", re.IGNORECASE)
 _SLOTS: Final = ("", *(f"_{i}" for i in range(2, 13)))
 _NUMBER: Final = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d+)?")
 #: An exemption of every taxpayer up to an amount, typos of the list included
@@ -140,6 +144,7 @@ _CORRECTION_NOTES: Final[dict[tuple[int, str], str]] = {
         "read as 15,000."
     ),
 }
+#: Source of the exemptions of Acerra.
 _ACERRA_92_2024: Final = (
     "Comune di Acerra, delibera del Consiglio comunale n. 92 del 2 dicembre 2024, "
     "PDF p. 7, sha256 8eaa475de175f7af29311cd64b596c7c32fdc02641f3d7ecb6453ece7f9da5a2 "
@@ -148,28 +153,30 @@ _ACERRA_92_2024: Final = (
     "delibera n. 100 del 23 dicembre 2025, PDF p. 8; the threshold taxes the whole "
     "income above it (p. 6)"
 )
+_ACERRA_EXEMPTIONS: Final[dict[str, tuple[str, str, str]]] = {
+    "Esenzione per i redditi di lavoratori dipendenti 8.174,00 euro": (
+        "employment",
+        "8174.00",
+        _ACERRA_92_2024,
+    ),
+    "Esenzione per i pensionati fino a un reddito da pensione di 8.500,00 euro": (
+        "pension",
+        "8500.00",
+        _ACERRA_92_2024,
+    ),
+    "Esenzione per i redditi assimilati al lavoro dipendente 5.500,00 euro": (
+        "assimilated",
+        "5500.00",
+        _ACERRA_92_2024,
+    ),
+}
 #: Category exemptions read on the delibera and reviewed, keyed by the year
 #: of the list the row comes from and the code: each types one clause of
 #: ``specific_exemptions`` (its exact text) as ``(category, threshold,
 #: source)``; the clauses left out stay as text.
 TYPED_EXEMPTIONS: Final[dict[tuple[int, str], dict[str, tuple[str, str, str]]]] = {
-    (2025, "A024"): {
-        "Esenzione per i redditi di lavoratori dipendenti 8.174,00 euro": (
-            "employment",
-            "8174.00",
-            _ACERRA_92_2024,
-        ),
-        "Esenzione per i pensionati fino a un reddito da pensione di 8.500,00 euro": (
-            "pension",
-            "8500.00",
-            _ACERRA_92_2024,
-        ),
-        "Esenzione per i redditi assimilati al lavoro dipendente 5.500,00 euro": (
-            "assimilated",
-            "5500.00",
-            _ACERRA_92_2024,
-        ),
-    },
+    (2025, "A024"): _ACERRA_EXEMPTIONS,
+    (2026, "A024"): _ACERRA_EXEMPTIONS,
 }
 _CENT: Final = Decimal("0.01")
 _EURO: Final = Decimal(1)
@@ -446,6 +453,15 @@ class _Source:
     skipped: tuple[int, ...]
 
 
+def _is_by_territory(row: Row) -> bool:
+    """Whether the rates of the row depend on the former municipality.
+
+    Returns:
+        True when a bracket text names an ``ex comune``.
+    """
+    return any(_BY_TERRITORY.search(row[f"FASCIA{slot}"] or "") for slot in _SLOTS)
+
+
 def _resolve(year: int, code: str, lists: Sequence[MefList]) -> _Source | None:
     """Find the row in force for ``code``, walking the lists newest first.
 
@@ -455,8 +471,9 @@ def _resolve(year: int, code: str, lists: Sequence[MefList]) -> _Source | None:
 
     Returns:
         The source, or ``None`` when ``code`` is missing from an earlier
-        list (a municipality created that year, e.g. by a merger): its
-        rates cannot be read from the lists.
+        list (a municipality created that year, e.g. by a merger) or its
+        rates depend on the former municipality of the resident: the lists
+        give no single rate for the code.
 
     Raises:
         RowError: When every list holds an inapplicable delibera.
@@ -465,7 +482,7 @@ def _resolve(year: int, code: str, lists: Sequence[MefList]) -> _Source | None:
     for offset, mef in enumerate(lists):
         list_year = year - offset
         row = mef.get(code)
-        if row is None:
+        if row is None or _is_by_territory(row):
             return None
         if row["ALIQUOTA"].strip() == NOT_DELIBERATED:
             if offset:
@@ -604,6 +621,19 @@ def _notes(
     years = [year - offset for offset in range(len(digests))]
     hashes = "; ".join(f"elenco {y}: {d}" for y, d in zip(years, digests, strict=True))
     unresolved = ", ".join(tally.unresolved) or "nessuno"
+    closed = _closed(year, retrieved)
+    in_force = (
+        f"{tally.deliberated} comuni con le aliquote in vigore nell'elenco {year}, "
+        f"chiuso il 20 dicembre; {tally.carried} con quelle dell'anno indicato in "
+        f"rates_year ({tally.inapplicable} con delibera {year} adottata oltre "
+        "termine e inapplicabile)."
+        if closed
+        else f"{tally.deliberated} comuni con delibera {year} applicabile; "
+        f"{tally.carried} senza delibera {year} applicabile alla data di "
+        f"download ({tally.inapplicable} con delibera {year} adottata oltre "
+        "termine e inapplicabile), con le aliquote dell'anno indicato in "
+        "rates_year come provvisorie."
+    )
     return [
         (
             "Fonte: MEF, Dipartimento delle Finanze, addizionale comunale "
@@ -612,16 +642,10 @@ def _notes(
             "scripts/knowledge/build.py."
         ),
         f"sha256 {hashes}.",
+        in_force,
         (
-            f"{tally.deliberated} comuni con delibera {year} applicabile; "
-            f"{tally.carried} senza delibera {year} applicabile alla data di "
-            f"download ({tally.inapplicable} con delibera {year} adottata oltre "
-            "termine e inapplicabile), con le aliquote dell'anno indicato in "
-            "rates_year come provvisorie."
-        ),
-        (
-            "Comuni senza riga, assenti dall'elenco dell'anno precedente "
-            "(istituiti per fusione) e senza delibera propria: "
+            "Comuni istituiti per fusione senza riga, perché manca una delibera "
+            "propria o l'aliquota dipende dall'ex comune di residenza: "
             f"{unresolved}. Il motore li tratta come codice sconosciuto."
         ),
         (
@@ -686,7 +710,7 @@ def _payload(
             },
             "note": (
                 f"Rows without an applicable {year} delibera carry their own "
-                "assumed record and the rates of the year in rates_year."
+                "record and the rates of the year in rates_year."
             ),
         },
     }
