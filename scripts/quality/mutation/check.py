@@ -13,7 +13,10 @@ Two campaigns use it, both reading the per-mutant exit codes mutmut keeps in
   request changed.  ``--changed-since REF --print-globs`` prints the mutmut
   name patterns of those modules that yield a mutant (nothing when none
   does: mutmut refuses a filter that matches no mutant), and
-  ``--changed-since REF`` then scores those modules alone.
+  ``--changed-since REF`` then scores those modules alone.  With many
+  mutants it is split too: ``--changed-since REF --print-shards`` prints
+  the shards to run, and ``--shard I/N`` selects one of them.  Every shard
+  runs all the mutants of its modules, so the score is that of one run.
 
 A local run of a few modules (``make mutation MODULE=GLOB``) passes the same
 mutmut patterns with ``--modules GLOB``: only the modules with a mutant
@@ -50,8 +53,10 @@ Usage::
         [--min-score FLOAT]
     uv run python scripts/quality/mutation/check.py --modules GLOB [GLOB ...] \
         [--min-score FLOAT]
-    uv run python scripts/quality/mutation/check.py --shard I/N \
-        (--print-globs | --print-meta)
+    uv run python scripts/quality/mutation/check.py --changed-since REF \
+        --print-shards
+    uv run python scripts/quality/mutation/check.py [--changed-since REF] \
+        --shard I/N (--print-globs | --print-meta)
 
 Exit codes:
     0   Every score meets its minimum, or no module of the perimeter
@@ -82,6 +87,9 @@ RECORD = Path(__file__).with_name("record.json")
 #: Surviving mutants that change nothing the module computes, with why.
 EQUIVALENT = Path(__file__).with_name("equivalent.json")
 _DEFAULT_MIN_SCORE = 93.0
+#: The mutants a pull request shard is sized for, and the most shards it uses.
+_SHARD_MUTANTS = 200
+_MOST_SHARDS = 6
 #: Exit codes of a mutant run that kill it (mutmut ``status_by_exit_code``).
 _KILLED = frozenset({1, 3})
 #: Exit code of a mutant that survived.
@@ -146,8 +154,32 @@ def has_mutants(module: str, root: Path = ROOT) -> bool:
     Returns:
         ``True`` when mutmut's own generator finds a mutation in the module.
     """
+    return mutant_count(module, root) > 0
+
+
+def mutant_count(module: str, root: Path = ROOT) -> int:
+    """Return how many mutants mutmut generates for ``module``.
+
+    Returns:
+        The number of mutants, 0 for a module of declarations only.
+    """
     code = (root / module).read_text(encoding="utf-8")
-    return bool(mutate_file_contents(module, code).mutant_names)
+    return len(mutate_file_contents(module, code).mutant_names)
+
+
+def shard_names(sizes: tuple[int, ...]) -> list[str]:
+    """Return the shards for modules with ``sizes`` mutants, as ``I/N``.
+
+    A shard mutates whole modules, so there are never more shards than
+    modules with a mutant: no shard is left with nothing to run.
+
+    Returns:
+        ``["1/2", "2/2"]`` for two shards; empty when nothing mutates.
+    """
+    mutated = [size for size in sizes if size]
+    wanted = -(-sum(mutated) // _SHARD_MUTANTS)
+    count = min(wanted, len(mutated), _MOST_SHARDS)
+    return [f"{index}/{count}" for index in range(1, count + 1)]
 
 
 def shard_modules(
@@ -168,14 +200,7 @@ def shard_modules(
     if not 1 <= index <= count:
         msg = f"shard {index} of {count} does not exist"
         raise ValueError(msg)
-    sizes = {
-        module: len(
-            mutate_file_contents(
-                module, (ROOT / module).read_text(encoding="utf-8")
-            ).mutant_names
-        )
-        for module in perimeter
-    }
+    sizes = {module: mutant_count(module) for module in perimeter}
     loads = [0] * count
     owner: dict[str, int] = {}
     for module in sorted(perimeter, key=lambda m: (-sizes[m], m)):
@@ -323,15 +348,20 @@ def _parser() -> argparse.ArgumentParser:
         help="Score only the modules of the perimeter changed since REF.",
     )
     scope.add_argument(
-        "--shard",
-        metavar="I/N",
-        help="Select shard I of N of the whole perimeter (with a --print option).",
-    )
-    scope.add_argument(
         "--modules",
         nargs="+",
         metavar="GLOB",
         help="Score only the modules a mutmut run filtered by GLOB mutated.",
+    )
+    parser.add_argument(
+        "--shard",
+        metavar="I/N",
+        help="Select shard I of N of the perimeter (with a --print option).",
+    )
+    parser.add_argument(
+        "--print-shards",
+        action="store_true",
+        help="With --changed-since, print the shards to run as JSON and exit.",
     )
     parser.add_argument(
         "--print-globs",
@@ -356,6 +386,28 @@ def load_floors(path: Path = BASELINE) -> dict[str, float]:
     return {module: float(floor) for module, floor in data["floors"].items()}
 
 
+def _print_selection(args: argparse.Namespace, modules: tuple[str, ...]) -> None:
+    """Print what a ``--print`` option asks of ``modules``, and exit.
+
+    Raises:
+        SystemExit: With status 0 after printing; with a message when a
+            shard is asked for without a ``--print`` option, since a shard
+            alone is never scored.
+    """
+    if args.print_shards:
+        print(json.dumps(shard_names(tuple(mutant_count(m) for m in modules))))
+    elif args.print_meta:
+        print(" ".join(f"{_MUTANTS / m}.meta" for m in modules))
+    elif args.print_globs:
+        print(" ".join(mutant_glob(m) for m in modules if has_mutants(m)))
+    elif args.shard:
+        msg = "--shard needs --print-globs or --print-meta"
+        raise SystemExit(msg)
+    else:
+        return
+    raise SystemExit(0)
+
+
 def _perimeter(args: argparse.Namespace) -> tuple[str, ...]:
     """Return the modules the arguments ask to score.
 
@@ -378,21 +430,17 @@ def _perimeter(args: argparse.Namespace) -> tuple[str, ...]:
             )
             raise SystemExit(1)
         return matched
+    changed = args.changed_since is not None
+    modules = (
+        changed_modules(args.changed_since, source_paths())
+        if changed
+        else source_paths()
+    )
     if args.shard:
         index, count = (int(part) for part in args.shard.split("/"))
-        modules = shard_modules(index, count, source_paths())
-        if args.print_meta:
-            print(" ".join(f"{_MUTANTS / m}.meta" for m in modules))
-        else:
-            print(" ".join(mutant_glob(m) for m in modules if has_mutants(m)))
-        raise SystemExit(0)
-    if args.changed_since is None:
-        return source_paths()
-    modules = changed_modules(args.changed_since, source_paths())
-    if args.print_globs:
-        print(" ".join(mutant_glob(m) for m in modules if has_mutants(m)))
-        raise SystemExit(0)
-    if not modules:
+        modules = shard_modules(index, count, modules)
+    _print_selection(args, modules)
+    if changed and not modules:
         print(f"No mutated module changed since {args.changed_since}.")
         raise SystemExit(0)
     return modules
