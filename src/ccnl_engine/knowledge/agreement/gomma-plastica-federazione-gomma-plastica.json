@@ -2871,6 +2871,43 @@
           "The ordinary 40-hour five-day schedule remains full-time. Substitute-rest accrual excludes employer-reported unpaid and CIG suspension days. An employer-stated 39-hour week absorbs 52 annual hours of existing reductions.",
           "Apprenticeship service for increments and qualification-transfer service are already described in the existing seniority rows."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-eight-clauses",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 11 c. 5 and Art. 12 cc. 3-4 p. 37, Art. 12 clarifications p. 40, Art. 16 cc. 2-3 p. 42 against payroll events and survey for eight clauses; later renewals do not replace these provisions.",
+        "checked": [
+          "census.annual_leave_holiday_interruption",
+          "census.annual_leave_split_week",
+          "census.base_salary_discontinuous_schedule",
+          "census.overtime_festive_sunday",
+          "census.overtime_holiday_threshold_credit",
+          "census.night_work_categories",
+          "census.shift_work_two_day_turns",
+          "census.sunday_holiday_late_rest_notice",
+          "census.sunday_holiday_work",
+          "work_rules.hire_cohorts[0].annual_leave_days_by_week",
+          "work_rules.leave_rules.week_days_annual_days[0]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Normal discontinuous schedule pay needs employer input for extra-month inclusion; Sunday rest notice and the weekly holiday-hour count likewise require employer-stated events.",
+          "Festive overtime and non-shift night rates were already in the rule bands but had no dedicated festive overtime survey institute; ordinary Sunday with compensatory rest was already surveyed under sunday_holiday.work.",
+          "On a non-concentrated six-day week leave now accrues at 24/30 working days (33 for the legacy cohort) and a 25.95 settlement divisor, rather than five-day counts. A holiday during leave preserves a working day unless it coincides with the five-day-week rest."
+        ]
       }
     ]
   },
@@ -7303,7 +7340,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "c87bee55dfcf4f65422d927db4ce42f81a66f26cbf80572a4e49e2372cd7c411",
+    "source_hash": "0a37fb2a5bdfd0f1465d34af77a8bfa9d4242aa6f5d4084edab3b7f98c9ea024",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10155,6 +10192,64 @@
             }
           }
         }
+      ],
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            },
+            {
+              "service_months_min": 217,
+              "annual_days": "30"
+            },
+            {
+              "service_months_min": 0,
+              "annual_days": "25.71428571428571428571428571",
+              "role": "apprendista_sotto_16_anni"
+            },
+            {
+              "service_months_min": 0,
+              "annual_days": "25.71428571428571428571428571",
+              "role": "adolescente_sotto_16_anni"
+            },
+            {
+              "service_months_min": 121,
+              "annual_days": "30",
+              "role": "gruppi_1_2"
+            }
+          ],
+          "ferie_divisor": "25.95",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b371-138012",
+                "title": "CCNL Gomma, cavi elettrici, materie plastiche, stesura 16 settembre 2020 (Federazione Gomma Plastica, Filctem, Femca, Uiltec)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+                "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+              },
+              "page": "42",
+              "section": "Art. 16 cc. 1-3",
+              "quote": "In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono a una settimana, salvo il caso in cui non sia stata effettuata la concentrazione dell'orario settimanale in 5 giorni."
+            },
+            "transformation": "On a non-concentrated six-day week one week of leave is six working days, so the four- and five-week annual entitlements are 24 and 30 days rather than 20 and 25 on five days. A six-day leave day is 40/6 hours: 173 / (40/6) = 25.95 daily divisor, EUR 62.22 at level I on the 1614.73 minimum. Under-16 calendar leave converts 30 * 6 / 7 = 180/7 working days; the legacy group 1/2 cohort gets 5.5 * 6 = 33 working days.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T00:00:00Z",
+              "effective_from": "2020-09-16",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-rubber-eight-clauses"
+            }
+          }
+        }
       ]
     },
     "hire_cohorts": [
@@ -10187,6 +10282,9 @@
             "verification_status": "verified",
             "review_id": "2026-12-27-ai-rubber-legacy-ferie"
           }
+        },
+        "annual_leave_days_by_week": {
+          "6": "33"
         }
       }
     ],

@@ -402,7 +402,7 @@
       "clause": "Art. 12 cc. 2, 4",
       "text": 0,
       "page": 25,
-      "quote": "lavoratori di cui al Gruppo 3) dell'art. 4",
+      "quote": "lavoro notturno non compreso in turni avvicendati lavoratori di cui al Gruppo 3) dell'art. 4 30% lavoratori di cui ai Gruppi 1) e 2) dell'art. 4 50%",
       "requirement_ids": [
         "night_work_categories"
       ]
@@ -1318,6 +1318,83 @@
       "quote": "durata settimanale dell’orario normale del singolo lavoratore è fissata in 40 ore, normalmente distribuite su 5 giorni",
       "requirement_ids": [
         "working_hours_normal_40_five_days"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "holiday_interruption",
+      "clause": "Art. 16 c. 3",
+      "text": 0,
+      "page": 28,
+      "quote": "le festività previste dalle lettere b) e c) — Paragrafo A del 1° comma dell'art. 15 che cadono in tale periodo (con esclusione delle festività che coincidono con i giorni di sosta derivanti dalla concentrazione dell'orario contrattuale di lavoro in 5 giorni) non sono computabili, agli effetti delle ferie, e pertanto si farà luogo ad un corrispondente prolungamento delle ferie stesse, ovvero, d'accordo con la RSU, al pagamento per le giornate di ferie non godute.",
+      "requirement_ids": [
+        "annual_leave_holiday_interruption"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "split_week",
+      "clause": "Art. 16 c. 2",
+      "text": 0,
+      "page": 28,
+      "quote": "In caso di ferie frazionate, 5 giorni lavorativi fruiti come ferie equivalgono a una settimana, salvo il caso in cui non sia stata effettuata la concentrazione dell'orario settimanale in 5 giorni.",
+      "requirement_ids": [
+        "annual_leave_split_week"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "discontinuous_schedule",
+      "clause": "Art. 11 c. 5",
+      "text": 0,
+      "page": 23,
+      "quote": "Ai fini del trattamento economico per festività, ferie e tredicesima mensilità sarà tenuto conto della normale retribuzione percepita dal discontinuo in relazione al proprio orario.",
+      "requirement_ids": [
+        "base_salary_discontinuous_schedule"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "festive_sunday",
+      "clause": "Art. 12 c. 4 n. 3",
+      "text": 0,
+      "page": 24,
+      "quote": "lavoro straordinario festivo e domenicale",
+      "requirement_ids": [
+        "overtime_festive_sunday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "holiday_threshold_credit",
+      "clause": "Art. 12 Chiarimenti a verbale",
+      "text": 0,
+      "page": 26,
+      "quote": "le ore non lavorate in dipendenza di festività sono da computare come prestate ai fini del raggiungimento dell’orario contrattuale.",
+      "requirement_ids": [
+        "overtime_holiday_threshold_credit"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "two_day_turns",
+      "clause": "Art. 12 Chiarimenti a verbale",
+      "text": 0,
+      "page": 26,
+      "quote": "La percentuale del 4% prevista per il lavoro effettuato in turni diurni verrà corrisposta anche ai lavoratori che si avvicendano nei due soli turni diurni.",
+      "requirement_ids": [
+        "shift_work_two_day_turns"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "late_rest_notice",
+      "clause": "Art. 12 c. 3",
+      "text": 0,
+      "page": 24,
+      "quote": "lo spostamento del giorno destinato al riposo settimanale deve essere preavvertito non più tardi del 4° giorno antecedente a quello predeterminato per il riposo stesso; in caso contrario, il lavoro disposto in tale giorno darà luogo al trattamento stabilito per lavoro festivo e straordinario festivo.",
+      "requirement_ids": [
+        "sunday_holiday_late_rest_notice"
       ]
     }
   ],

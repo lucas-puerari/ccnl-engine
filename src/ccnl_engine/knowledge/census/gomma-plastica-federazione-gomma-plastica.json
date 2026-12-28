@@ -58,6 +58,44 @@
       "remediation": "Art. 16 sets the group 3 boundary at over 18 years: 20 days through year 18, then 25, unlike groups 1 and 2 at over 10 years."
     },
     {
+      "id": "annual_leave_holiday_interruption",
+      "institute": "annual_leave",
+      "variant": "holiday_interruption",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 3"
+      },
+      "discriminant": "holiday_interruption",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.leave_rules",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_holiday_inside_leave_extends_leave_instead_of_consuming_it",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_holiday_preserves_one_paid_day_at_exit"
+      ],
+      "remediation": "Art. 16 c. 3, p. 42: 'non sono computabili, agli effetti delle ferie' excludes holidays during leave except on five-day-week rest days. Employer states working leave days in LeaveTakenEvent: four instead of five preserve one day worth EUR 76.06 at level I (EUR 1,614.73 minimum plus EUR 30 result substitute over 21.625). An RSU agreement and the recorded balance determine cash versus extension."
+    },
+    {
+      "id": "annual_leave_split_week",
+      "institute": "annual_leave",
+      "variant": "split_week",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 2"
+      },
+      "discriminant": "split_week",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.leave_rules.week_days_annual_days",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_split_week_consumes_scheduled_workdays[5-5]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_split_week_consumes_scheduled_workdays[6-6]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_six_day_legacy_cohort_keeps_five_and_a_half_weeks",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_six_day_leave_paid_at_six_day_divisor_on_exit"
+      ],
+      "remediation": "Art. 16 c. 2, p. 42: '5 giorni lavorativi fruiti come ferie equivalgono a una settimana, salvo il caso in cui non sia stata effettuata la concentrazione dell'orario settimanale in 5 giorni.' The employer states full_time_week_days: a six-day week accrues 24 rather than 20 days for four weeks, 30 rather than 25 for five weeks, and 33 instead of 27.5 for the legacy cohort; the six-day leave divisor is 25.95 instead of 21.625. At level I with a EUR 30 result substitute, one January leave day taken and settlement at exit pays EUR 63.38 for the one day left (24/12 - 1) rather than EUR 50.70 from the former 20/12 - 1 days at the five-day divisor."
+    },
+    {
       "id": "annual_leave_termination_and_cohort",
       "institute": "annual_leave",
       "variant": "termination_and_cohort",
@@ -95,6 +133,23 @@
         "tests/knowledge/ccnl_engine/employment/test_rubber_damages_text.py::test_two_damages_share_the_monthly_cap"
       ],
       "remediation": "Signed base Art. 29 c. 2, PDF p. 59: \"Le trattenute per risarcimento danni devono essere rateizzate in modo che la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo.\" Caller states the cost; instalments share one 10% cap. DECLARED READING: 'la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo' uses regular monthly pay without variable earnings; the alternative includes EUR 100 of variable earnings and permits a larger deduction. For level D at EUR 2,162.08 regular monthly pay the cap is EUR 216.21 rather than EUR 226.21, a EUR 10.00 difference when the employer claims enough damage."
+    },
+    {
+      "id": "base_salary_discontinuous_schedule",
+      "institute": "base_salary",
+      "variant": "discontinuous_schedule",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 11 c. 5"
+      },
+      "discriminant": "discontinuous_schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_discontinuous_normal_schedule_enters_monthly_pay"
+      ],
+      "remediation": "Art. 11 c. 5, p. 37: 'normale retribuzione percepita dal discontinuo in relazione al proprio orario' includes the ordinary schedule in holidays, leave and thirteenth. Employer states recurring compensation in an IndividualElement with extra_months: five ordinary hours over 40 weekly at level I, 1614.73 / 173 * 5 * 52 / 12 = EUR 202.20 per month and thirteenth."
     },
     {
       "id": "base_salary_higher_duties",
@@ -679,9 +734,11 @@
       "calculation": "src/ccnl_engine: night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_non_shift_night_categories"
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_non_shift_night_categories",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_non_rotating_night_groups[I-operaio-22.40]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_non_rotating_night_groups[C-impiegato-50.63]"
       ],
-      "remediation": "Signed base Art. 12 cc. 2, 4, PDF p. 37; tested the signed rates and caps."
+      "remediation": "Art. 12 c. 4 n. 5, p. 37: 'lavoro notturno non compreso in turni avvicendati' pays group 3 at 30% and groups 1 and 2 at 50%. Eight level-I hours pay EUR 22.40; eight level-C impiegato hours pay EUR 50.63. The employer states the worker category and non-rotating night hours."
     },
     {
       "id": "night_work_continuous_cycle",
@@ -751,6 +808,40 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_discontinuous_text.py::test_discontinuous_hour_uses_its_own_week[discontinuo_10_ore-60-11.67]"
       ],
       "remediation": "Art. 11 cc. 1-7, signed base PDF pp. 36-37: 45/48 hours are ordinary only while the work remains discontinuous. Chiarimento a verbale: 'qualora il cumulo delle mansioni da essi normalmente espletate tolga di fatto il carattere della discontinuità del lavoro', these workers are treated like continuous operai; caller must state the actual duties and select the continuous role, not the discontinuous 45/48-hour schedule. Art. 11 c. 5 also calculates thirteenth, ferie and holidays on the normal pay of the discontinuous worker's own schedule. Illustrative I 41st weekday hour: EUR 9.33 ordinary in a true discontinuous 45-hour week, versus EUR 9.33 base plus EUR 1.68 at 18% when continuous; the latter premium depends on actual classification. The caller can select the continuous role when combined normal duties remove discontinuity, so the discontinuous schedule does not apply."
+    },
+    {
+      "id": "overtime_festive_sunday",
+      "institute": "overtime",
+      "variant": "festive_sunday",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 4 n. 3"
+      },
+      "discriminant": "festive_sunday",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_festive_overtime_tiers[40-14.00]"
+      ],
+      "remediation": "Art. 12 c. 4 n. 3, p. 37: 'lavoro straordinario festivo e domenicale' earns 50% on weekly hours 41-48 and 70% thereafter; one level-I hour is EUR 14.00 or EUR 15.87, rather than a weekday tier."
+    },
+    {
+      "id": "overtime_holiday_threshold_credit",
+      "institute": "overtime",
+      "variant": "holiday_threshold_credit",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 Chiarimenti a verbale"
+      },
+      "discriminant": "holiday_threshold_credit",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_holiday_hours_count_toward_weekly_overtime"
+      ],
+      "remediation": "Art. 12 Chiarimenti a verbale, p. 40: 'ore non lavorate in dipendenza di festività sono da computare come prestate' toward the contractual threshold. Employer states the whole prior week including eight paid holiday hours in OvertimeEvent.weekly_hours_before: the 49th level-I hour pays EUR 11.67 at 25%, instead of EUR 11.01 at 18%."
     },
     {
       "id": "overtime_time_bank",
@@ -1393,6 +1484,23 @@
       "remediation": "Signed base Art. 26, PDF p. 58, Art. 57 p. 87: caller supplies the qualified three-year average loss, 80% of which is retained as a non-absorbable, extra-month and TFR-relevant IndividualElement."
     },
     {
+      "id": "shift_work_two_day_turns",
+      "institute": "shift_work",
+      "variant": "two_day_turns",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 Chiarimenti a verbale"
+      },
+      "discriminant": "two_day_turns",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_two_rotating_day_shifts_receive_day_premium"
+      ],
+      "remediation": "Art. 12 Chiarimenti a verbale, p. 40: 'due soli turni diurni' also earn 4% on eight hours of alternating daytime shifts. Employer states the shift as ShiftWorkEvent(DAY); at level I the premium is EUR 2.99 rather than zero."
+    },
+    {
       "id": "sickness_apprentice",
       "institute": "sickness",
       "variant": "apprentice",
@@ -1560,6 +1668,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_closed_festivity_list"
       ],
       "remediation": "Signed 2020 Art. 15 par. A p. 41: 'le altre che eventualmente, in sostituzione o in aggiunta, venissero stabilite' means the named holidays are not an exhaustive future list. For a separately established holiday the caller supplies the date; if it overlaps Sunday or compensatory rest without relocation the additional Art. 19 c. 2 /25 quota applies. At I EUR 1,614.73 + EUR 30 yields EUR 65.79 if established, rather than EUR 0 if not established; no unproved 4 November holiday is invented."
+    },
+    {
+      "id": "sunday_holiday_late_rest_notice",
+      "institute": "sunday_holiday",
+      "variant": "late_rest_notice",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 12 c. 3"
+      },
+      "discriminant": "late_rest_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_late_rest_move_is_reported_as_festive_overtime"
+      ],
+      "remediation": "Art. 12 c. 3, p. 37: 'in caso contrario, il lavoro disposto in tale giorno darà luogo al trattamento stabilito per lavoro festivo e straordinario festivo'. Employer reports fewer than four days of notice as festive work and festive overtime events: eight ordinary level-I hours pay EUR 112.00 (EUR 74.67 base plus EUR 37.33 premium) rather than EUR 18.67 Sunday premium; a 41st overtime hour pays EUR 14.00 rather than EUR 11.67. Original rest day and notice timing are employer facts."
     },
     {
       "id": "sunday_holiday_work",
