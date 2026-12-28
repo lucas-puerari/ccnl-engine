@@ -1712,11 +1712,16 @@
         "section": "Art. 94 c. 3, signed PDF p. 227"
       },
       "discriminant": "qd3_annual_3000",
-      "rule": "ccnl/bancari-abi:promotion_minimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes",
       "calculation": "promotion_minimum",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 94(3), p. 227: EUR 3,000/year (EUR 230.77 per 13th) lacks previous-pay comparison and absorbable promotion differential."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_minimum_annual_increase_and_next_minimum_absorption",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_no_element_when_the_table_already_exceeds_three_thousand",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_promotion_shortfall_at_the_cent_boundary",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step"
+      ],
+      "remediation": "Employer states prior pay and the remaining ex intesa 8 dicembre 2007 balance as an absorbable IndividualElement, with as_of at promotion. Divide the EUR 3,000 annual guarantee by 13; if the annual difference already reaches EUR 3,000 state no element. At a QD3 scatto absorb only EUR 109.61 - EUR 49.54 = EUR 60.07, the difference from QD2, not the whole QD3 step; employer states the updated balance. Future minimo increases absorb the balance automatically."
     },
     {
       "id": "relocation_allowance_area_family",
@@ -2090,11 +2095,14 @@
         "section": "Art. 94 c. 3, signed PDF p. 227"
       },
       "discriminant": "qd3_promotion",
-      "rule": "ccnl/bancari-abi:role_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 94(3), p. 227: EUR 3,000/year (EUR 230.77 per 13th) lacks previous-pay comparison and absorbable promotion differential."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_minimum_annual_increase_and_next_minimum_absorption",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step"
+      ],
+      "remediation": "Employer states the ex intesa 8 dicembre 2007 allowance as an absorbable IndividualElement; no automatic role allowance or prior-pay inference. At a QD3 scatto employer reduces it by the difference EUR 109.61 - EUR 49.54 = EUR 60.07 against the QD2 scatto only; later minimi absorb it through as_of."
     },
     {
       "id": "role_allowance_retained_quadri",
@@ -2416,11 +2424,15 @@
         "section": "Art. 107 cc. 1-5, signed PDF pp. 253-254"
       },
       "discriminant": "on_promotion",
-      "rule": "ccnl/bancari-abi:seniority_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 107, pp. 253-254: EUR 109.61/month per QD3 step; nearest-amount promotion selection and absorbable excess are not computed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_first_paragraph_keeps_the_number_at_new_rates",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4714.10-207.61]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]"
+      ],
+      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto."
     },
     {
       "id": "seniority_increments_quadri",

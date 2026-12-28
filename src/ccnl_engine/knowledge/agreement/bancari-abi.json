@@ -54,6 +54,10 @@
   "coverage": {
     "notes": [
       {
+        "kind": "source",
+        "text": "Signed coordinated CCNL, CNEL 221747, PDF p. 227, art. 94 c. 3: 'Qualora in caso di passaggio al 3° livello della categoria dei quadri direttivi, che avvenga successivamente al 31 dicembre 2007, emerga che l'interessato viene a beneficiare di un incremento annuo inferiore a € 3.000, l'impresa provvede a erogare la differenza necessaria a garantire comunque detto incremento minimo sotto forma di “assegno ex intesa 8 dicembre 2007”.' 'L'assegno in parola è riassorbibile per effetto di futuri incrementi retributivi.' 'L'assorbimento per effetto degli scatti di anzianità avviene in ragione della differenza tra la misura dello scatto prevista per il 3° livello retributivo e quella prevista per il 2° livello retributivo.' Art. 107 c. 1, PDF p. 253: 'lo stesso numero di scatti di anzianità e di importi ex ristrutturazione tabellare maturati all'atto del passaggio, nelle misure previste per il nuovo inquadramento.' C. 2: 'un numero di scatti di anzianità e di importi ex ristrutturazione tabellare - nelle misure previste per il nuovo inquadramento - per un importo che risulti complessivamente il più vicino alla cifra che l'interessato ha maturato globalmente allo stesso titolo nell'inquadramento precedente.' C. 5, PDF p. 254: 'L'eventuale maggiore retribuzione già percepita dalla lavoratrice/lavoratore, rispetto al trattamento determinato secondo le norme di cui ai comma precedenti, viene mantenuta come assegno “ad personam” assorbibile con successivi scatti di anzianità e/o passaggi di livello retributivo.' Employer states the prior pay, the post-promotion scatti via SeniorityFact and any absorbable IndividualElement; there is no inference of prior pay. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
         "kind": "info",
         "text": "Hourly divisor 207,69 for the 37.5h/week period (2023-11-23 to 2024-06-30) and 204,92 from 2024-07-01 (37h/week): 360 x daily hours / 13 (Art. 114 c. 15, Art. 108)."
       },
@@ -15845,7 +15849,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "6f910a4349e517a9e8f0076595d65c8dfbc7ad31e4a41de40449876b0bd69b60",
+    "source_hash": "bf3309c010c6ca2697dc3e3be8421f4c150946d2363936db2973c9edbfdc1e00",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -26424,6 +26428,34 @@
           "Art. 3(2), pp. 11-12: reassigned staff receive 2h30 reduction per week actually worked; the full-time 39h30 schedule alone does not credit these hours."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-promotion-guarantee",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed arts. 94(3), 107(1-5), PDF pp. 227, 253-254 at 2026-12-28T21:49:18+01:00 with the complete changed note, three census rows, test file and three refactored source files.",
+        "checked": [
+          "coverage.notes",
+          "src/ccnl_engine/leave/services.py",
+          "src/ccnl_engine/leave/bank/services.py",
+          "src/ccnl_engine/period/step/services.py",
+          "census.promotion_minimum_qd3_annual_3000",
+          "census.role_allowance_qd3_promotion",
+          "census.seniority_increments_on_promotion",
+          "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Employer states prior pay, the promotion scatti and the absorbable balance. The QD3 step absorbs only the difference from the QD2 step."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
