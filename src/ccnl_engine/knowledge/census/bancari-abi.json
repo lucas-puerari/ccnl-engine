@@ -47,7 +47,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply disability first-year leave minimum 12 days for first-half or 6 for second-half hire in professional areas; QD direct hires have 20/12-day first-year minimum; test category and hire cohort."
+      "remediation": "Art. 60: first-year disability minimum of 12 or 6 days for areas and 20 or 12 for QD still needs an eligibility scenario."
     },
     {
       "id": "annual_leave_part_time_current_rate",
@@ -113,7 +113,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Signed Art. 60 c. 13, signed PDF p. 155: \"la riduzione di cui sopra non si applica se l’assenza non supera i sei mesi\". Account for sickness exceptions in leave accrual. Add variant-specific test."
+      "remediation": "Art. 60 c. 13: Account for sickness exceptions in leave accrual. Add variant-specific test."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -147,7 +147,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 91 legacy 1999-restructuring_1999-60-False]"
       ],
-      "remediation": "Signed Art. 91 note, signed PDF p. 224: \"l’assegno ad personam derivante dalla ristrutturazione tabellare ex art. 66 del contratto collettivo nazionale 11 luglio 1999 è computabile ai fini dell’eventuale ex premio di rendimento, del trattamento di fine rapporto\". Transformation: IndividualElement monthly=60 preserves a stated historical personal amount; extra-month and TFR flags default on. The amount and eligibility come from employer records, not an invented 1999 table. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 91 note: EUR 60 stated personal pay is tested; its use in the former performance bonus is not."
     },
     {
       "id": "base_salary_2023_una_tantum",
@@ -239,7 +239,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[appendix 1 conversion-converted_excess-50-True]"
       ],
-      "remediation": "Signed Appendix 1, signed PDF p. 334: \"L’eventuale maggiore retribuzione già percepita dal lavoratore, rispetto al trattamento determinato come suesposto, verrà mantenuta come “assegno ad personam”\". Transformation: IndividualElement monthly=50, absorbable=True pays the employer-reconciled conversion excess. Later absorption by seniority steps/advancements is not established by this scenario. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Appendix 1: IndividualElement monthly=50, absorbable=True pays the employer-reconciled conversion excess."
     },
     {
       "id": "base_salary_criminal_case_detention",
@@ -273,7 +273,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_substitute_receives_the_higher_table_during_the_assignment"
       ],
-      "remediation": "Signed art. 106 c. 3, PDF p. 252: \"deve essere corrisposto per il periodo della sostituzione ... l’assegno contrattuale inerente al livello superiore\". Seven April weekdays at 3A1 instead of 1e2A add EUR 83.64. This row covers pay during an expressly assigned substitution only; automatic level vesting under c. 1-2 is not established by this scenario."
+      "remediation": "Art. 106(3): seven April weekdays add EUR 83.64; vesting after the statutory period is not tested."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -307,7 +307,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
       ],
-      "remediation": "Signed Art. 4 c. 1, signed PDF p. 13: \"mantengono il trattamento economico percepito all’atto del passaggio secondo le intese previste dal Protocollo stesso\". Transformation: IndividualElement monthly=90 preserves the employer-stated protected excess above the national table. Four-year alignment and maximum ceiling are employer-agreement eligibility restrictions, not inferred. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 4 c. 1: IndividualElement monthly=90 preserves the employer-stated protected excess above the national table."
     },
     {
       "id": "base_salary_legacy_2a3",
@@ -324,7 +324,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 100 legacy 2A3-integration_2019-75-False]"
       ],
-      "remediation": "Signed Art. 100 c. 3, signed PDF p. 243: \"“Integrazione stipendio ex ccnl 2019”, non riassorbibile in caso di futuri incrementi retributivi\". Transformation: IndividualElement monthly=75, absorbable=False preserves the employer-recorded difference; it is not guessed from a missing old table. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 100 c. 3: IndividualElement monthly=75, absorbable=False preserves the employer-recorded difference; it is not guessed from a missing old table."
     },
     {
       "id": "base_salary_multiperiod_exit_balance",
@@ -339,7 +339,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Signed art. 113 c. 8, p. 268: \"un compenso pari alla paga oraria per il numero delle ore eccedenti\". Pay hours over the normal average at termination; no payroll settlement yet."
+      "remediation": "Art. 113 c. 8: Pay hours over the normal average at termination; no payroll settlement yet."
     },
     {
       "id": "base_salary_nine_levels_2026",
@@ -458,7 +458,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[appendix 1 transition-transition_excess-65-True]"
       ],
-      "remediation": "Signed Appendix 1, signed PDF p. 334: \"assorbibile con successivi scatti di anzianità e/o avanzamenti\". Transformation: IndividualElement monthly=65, absorbable=True pays the employer-stated transition excess. The separate seniority-step/advancement absorption limitation remains declared. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Appendix 1: IndividualElement monthly=65, absorbable=True pays the employer-stated transition excess."
     },
     {
       "id": "blind_switchboard_five_days",
@@ -514,7 +514,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[last positive rating after long sickness-500]"
       ],
-      "remediation": "Signed Art. 84 c. 4, signed PDF p. 211: \"si fa riferimento - agli effetti degli automatismi, del premio aziendale, dell’ex premio di rendimento e del premio variabile di risultato - all’ultimo giudizio conseguito\". Transformation: BonusEvent pays the employer-approved EUR 500 after applying the last available rating; other legacy automatics require their own rule. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 84 c. 4: BonusEvent pays the employer-approved EUR 500 after applying the last available rating; other legacy automatics require their own rule."
     },
     {
       "id": "bonus_pdr_agency_workers",
@@ -531,7 +531,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 37 agency worker negotiated award-300-productivity_bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 92: Art. 37 c. 2: \"Parti aziendali definiscono i criteri e le modalità per la\". PeriodFacts.events BonusEvent(kind=\"productivity_bonus\") pays the caller-supplied EUR 300; the national text fixes no amount or eligibility for the agency worker."
+      "remediation": "Art. 37(2): EUR 300 BonusEvent is paid; company-defined agency worker eligibility is not verified."
     },
     {
       "id": "bonus_pdr_company",
@@ -548,7 +548,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 52 negotiated company award-500-productivity_bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 130: Art. 52 c. 1: \"Il premio aziendale viene erogato alle condizioni\". The caller supplies the amount payable under that second-level agreement using PeriodFacts.events BonusEvent(kind=\"productivity_bonus\"); the scenario pays EUR 500. Art. 52 cc. 6, 8-10 company result, probation, TFR election, absences and negative rating remain company-side eligibility facts; this scenario does not validate them."
+      "remediation": "Art. 52(1): EUR 500 BonusEvent is paid; company results and probation exclusions are not checked."
     },
     {
       "id": "bonus_pdr_detached",
@@ -565,7 +565,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_a_detached_worker_receives_both_company_awards"
       ],
-      "remediation": "Signed coordinated text PDF p. 45: Art. 21 c. 2: \"corrisposto il premio aziendale tempo per tempo erogato\". Two PeriodFacts.events BonusEvent inputs pay caller-declared EUR 500 + EUR 120; sending/receiving company eligibility is determined outside national payroll."
+      "remediation": "Art. 21(2): EUR 500 and EUR 120 are paid as separate BonusEvents; qualifying detachment is employer-certified."
     },
     {
       "id": "bonus_pdr_negative_company_result",
@@ -582,7 +582,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[negative ordinary result-0]"
       ],
-      "remediation": "Signed Art. 52 c. 6, signed PDF p. 131: \"Le imprese che presentino un risultato delle attività ordinarie negativo\". Transformation: BonusEvent is omitted when the employer reports a negative ordinary result; extraordinary valuation adjustments and the company result are determined by the employer. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 52(6): a negative company result bars a bonus; the engine does not check the company accounts."
     },
     {
       "id": "bonus_pdr_negative_rating",
@@ -599,7 +599,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[negative professional rating-0]"
       ],
-      "remediation": "Signed Art. 84 c. 5, signed PDF p. 211: \"non vengono erogati in caso di giudizio di sintesi negativo\". Transformation: The employer omits BonusEvent after its negative professional rating; this scenario tests no award, not the rating procedure. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 84 c. 5: The employer omits BonusEvent after its negative professional rating; this scenario tests no award, not the rating procedure."
     },
     {
       "id": "bonus_pdr_receiving_company_incentive",
@@ -616,7 +616,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_a_detached_worker_receives_both_company_awards"
       ],
-      "remediation": "Signed coordinated text PDF p. 45: Art. 21 c. 2: \"incentivante dell'impresa distaccataria che ne\". The second PeriodFacts.events BonusEvent pays the company-stated EUR 120 in addition to the EUR 500 sending-company award; no national recipient amount exists."
+      "remediation": "Art. 21(2): EUR 120 is paid alongside EUR 500; the receiving company determines the incentive."
     },
     {
       "id": "bonus_pdr_variable_result",
@@ -633,7 +633,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 56 alternative negotiated result-420-productivity_bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 137: Art. 56 c. 1: \"unico premio variabile di risultato da determinare sulla\". One PeriodFacts.events BonusEvent(kind=\"productivity_bonus\") pays the caller-stated EUR 420 instead of two awards. The caller must not send the replaced awards."
+      "remediation": "Art. 56(1): EUR 420 BonusEvent is paid; the firm must not send superseded bonuses."
     },
     {
       "id": "company_supplement_ex_performance",
@@ -650,7 +650,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_the_agreed_monthly_element_is_paid[ex_premio_rendimento-75]"
       ],
-      "remediation": "Signed coordinated text PDF p. 126: Art. 50 c. 6: \"“ex premio di rendimento”:\". Employment.individual_elements IndividualElement(code=\"ex_premio_rendimento\") pays the actual preserved EUR 75 monthly stated by the caller. The scenario uses a declared pre-1999 hire; negative rating and historic cohort must be checked by the employer before supplying the element."
+      "remediation": "Art. 50(6): EUR 75 IndividualElement is paid; pre-1999 cohort and rating require employer records."
     },
     {
       "id": "company_supplement_precrisis",
@@ -667,7 +667,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_company_precrisis_reduction_uses_the_agreed_smaller_share"
       ],
-      "remediation": "Signed coordinated text PDF p. 56: Art. 29: \"sull'eventuale quota aziendale del premio di rendimento\". Employment.individual_elements IndividualElement(code=\"precrisis_company_share\") pays the negotiated remaining share of EUR 40 instead of EUR 75, EUR 35 less; the national agreement fixes no reduction amount."
+      "remediation": "Art. 29: EUR 40 IndividualElement replaces EUR 75; EUR 35 reduction is stated by employer agreement."
     },
     {
       "id": "contract_expiry_allowance_three_months_inflation",
@@ -714,7 +714,7 @@
       "calculation": "disciplinary_fine",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 49 c. 1, signed PDF p. 123: \"I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).\". The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed. The unpaid suspension remains open until its ten-day limit is computed."
+      "remediation": "Art. 49 c. 1: The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed."
     },
     {
       "id": "disciplinary_suspension_unpaid",
@@ -731,7 +731,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_a_disciplinary_suspension_withholds_one_day"
       ],
-      "remediation": "Signed art. 49 c. 1(c), p. 123: \"la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni\". AbsenceEvent.reason disciplinary_suspension and no_pay_due withholds the day at the common hourly rate. The ten-day statutory cap is not validated by the engine; caller must state a lawful sanction."
+      "remediation": "Art. 49 c. 1: AbsenceEvent.reason disciplinary_suspension and no_pay_due withholds the day at the common hourly rate."
     },
     {
       "id": "domestic_violence_leave_accrual",
@@ -780,7 +780,7 @@
       "calculation": "equalisation_element",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 31 declaration, signed PDF p. 65: \"in 258,00 euro annui la misura dell'elemento di garanzia retributiva\". Implement and test EUR 258 yearly for a worker without second-level agreement or other collective pay."
+      "remediation": "Art. 31: Implement and test EUR 258 yearly for a worker without second-level agreement or other collective pay."
     },
     {
       "id": "equalisation_element_post_expiry",
@@ -825,7 +825,7 @@
       "calculation": "family_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Allow certified violence leave by the hour or day for full-time and part-time workers, with applicable statutory indemnity and four-month current ceiling; test hours, days and part-time."
+      "remediation": "Appendix 13: hourly violence leave and four-month limit remain untested; statutory indemnity is separate."
     },
     {
       "id": "foc_employer_grants",
@@ -840,7 +840,7 @@
       "calculation": "foc_grant",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35 c. 9, signed PDF p. 71: 'Fondo direttamente all'impresa interessata, al supera-'. The line continues 'mento del periodo di prova da parte della lavoratrice/lavoratore assunto.' The signed rule makes the employer, not the employee, the beneficiary of EUR 3,500-4,500 per year and the additional employer grants in cc. 10-11, 21. These are not payroll pay items. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76. Do not confuse these grants with the employee incentive of art. 55."
+      "remediation": "Art. 35(9), p. 71: \"Fondo direttamente all’impresa interessata\"; grant is to the firm, not employee wages."
     },
     {
       "id": "foc_post_employment_support",
@@ -855,7 +855,7 @@
       "calculation": "foc_support",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35 c. 16, signed PDF p. 74: 'il F.O.C. eroga ai soggetti stessi le seguenti prestazioni:' and '€ 2.000 lordi mensili', '€ 2.500 lordi mensili', '€ 3.000 lordi mensili' (three distinct salary bands). Paid directly by the fund to a former worker who has exhausted emergency support, not by an employer on a current payroll; no employer pay item. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 35(16), p. 74: \"il F.O.C. eroga ai soggetti stessi le seguenti prestazioni\"; fund pays after employment, not payroll."
     },
     {
       "id": "health_fund_qd3_qd4",
@@ -905,7 +905,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 55 company incentive-120-bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 135: Art. 55 cc. 1-2: \"L'impresa può prevedere l'istituzione di premi\". PeriodFacts.events BonusEvent pays the employer-stated EUR 120 once eligibility and date are determined by the employer."
+      "remediation": "Art. 55(1-2): EUR 120 BonusEvent pays the company award; company determines eligibility."
     },
     {
       "id": "leave_annual_reduction",
@@ -965,7 +965,7 @@
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 61 c. 3, signed PDF p. 156: \"viene liquidata la corrispondente retribuzione sulla base dell’ultima mensilità percepita nell’anno di competenza secondo il comune criterio (1/360 della retribuzione annua per ogni giornata), entro la fine di febbraio dell’anno successivo.\". Pay unused ex-holiday permits by February at 1/360 annual salary per day. Add variant-specific test."
+      "remediation": "Art. 61 c. 3: Pay unused ex-holiday permits by February at 1/360 annual salary per day. Add variant-specific test."
     },
     {
       "id": "leave_family_hospital",
@@ -997,7 +997,7 @@
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 35 c. 6, signed PDF p. 70: \"rinuncia per gli appartenenti alle aree professionali a 7 ore e 30 minuti delle 23 ore di riduzione d’orario\". Deduct 7.5 hours of annual reduction for area workers and one former holiday for quadri through March 2026."
+      "remediation": "Art. 35 c. 6: Deduct 7.5 hours of annual reduction for area workers and one former holiday for quadri through March 2026."
     },
     {
       "id": "leave_gender_violence_four_months",
@@ -1234,7 +1234,7 @@
       "calculation": "meal_voucher",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 54 c. 1, signed PDF p. 134: \"un buono giornaliero per la consumazione del pasto di € 4,00.\". Add EUR 4 meal voucher per qualifying shift with QD3/QD4 and mission exceptions; collect test."
+      "remediation": "Art. 54 c. 1: Add EUR 4 meal voucher per qualifying shift with QD3/QD4 and mission exceptions; collect test."
     },
     {
       "id": "military_recall_seniority_and_suspension",
@@ -1249,7 +1249,7 @@
       "calculation": "military_recall",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Signed art. 68 cc. 1-2, PDF p. 178: \"La chiamata alle armi per adempiere agli obbli-\nghi di leva e il richiamo alle armi non risolvono il rapporto\ndi lavoro, ma lo sospendono a tutti gli effetti fino alla\ndata di effettiva ripresa del servizio.\" \"I periodi di cui sopra vengono computati ai fini\ndegli scatti di anzianità, nonché della maturazione degli\nscaglioni previsti per la determinazione dei trattamenti\ndi ferie, di malattia e di preavviso.\" Count the recalled period for scatti and SERVICE BANDS determining ferie, sickness and notice, NOT for accrual of ferie days or extra-month quotas: service otherwise suspends. The signed CCNL does not identify who pays or advances any statutory recall indemnity. Do not invent a payer or set insured_absence.military_recall without a source; statutory payer and default worker category must be independently verified. The two monthly sums in c. 6 concern conscription, not recall."
+      "remediation": "Art. 68(1-2), p. 178: recall suspends work but counts for seniority bands; statutory indemnity payer is unspecified."
     },
     {
       "id": "night_work_annex_night_shift",
@@ -1319,7 +1319,7 @@
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Establish whether the imported monthly guardian allowance survives unified-area classification and reconcile its missing explicit monthly rate with Annex 3 per-duty security amounts EUR 24.52/14.71. Implement if applicable and test eligible guards versus substitute guards; do not infer a rate."
+      "remediation": "Art. 91(3) 2015: historic monthly guardian amount is missing; reconcile with Annex 3 EUR 24.52/14.71 per-duty pay."
     },
     {
       "id": "night_work_guard_substitute",
@@ -1595,7 +1595,7 @@
       "calculation": "part_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed art. 36 c. 4, PDF p. 86: \"il rapporto non può avere durata inferiore a 25 ore\" This restricts the hours agreed when an apprenticeship is formed; it sets no separate wage or employer contribution. The caller states contracted hours; payroll does not form the contract."
+      "remediation": "Art. 36 c. 4: This restricts the hours agreed when an apprenticeship is formed; it sets no separate wage or employer contribution."
     },
     {
       "id": "part_time_areas_weekly_limits",
@@ -1610,7 +1610,7 @@
       "calculation": "part_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed art. 38 c. 16(a), PDF p. 98: \"può essere compresa tra le 15 e le 32\". This constrains the agreed work schedule, not the pay per hour or an additional wage. The caller states agreed working hours; the same paragraph excepts certain tasks and vertical weeks. Payroll does not form the work schedule."
+      "remediation": "Art. 38 c. 16: This constrains the agreed work schedule, not the pay per hour or an additional wage."
     },
     {
       "id": "part_time_prorated_pay",
@@ -2022,7 +2022,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_the_agreed_monthly_element_is_paid[company_key_role-120]"
       ],
-      "remediation": "Signed coordinated text PDF p. 224: Art. 91 c. 6: \"organizzazione, nonché i relativi nuovi ruoli chiave cor-\". Employment.individual_elements IndividualElement(code=\"company_key_role\") pays the stated EUR 120 monthly company role allowance; assignment and any retained allowance under c. 7 are separate eligibility facts."
+      "remediation": "Art. 91(6): EUR 120 IndividualElement pays the assigned key role; assignment is employer-certified."
     },
     {
       "id": "role_allowance_qd3_pre_2008_legacy",
@@ -2069,7 +2069,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 91 withdrawn key role-retained_key_role-120-True]"
       ],
-      "remediation": "Signed Art. 91 c. 7, signed PDF p. 224: \"in caso di revoca dell’incarico cui è correlata l‘indennità stessa, un importo corrispondente sotto forma di assegno ad personam riassorbibile\". Transformation: IndividualElement monthly=120 absorbable=True records the former role allowance after the employer verifies twelve months and revocation. Absorption against national minimum changes is automatic; absorption against scatti remains untested. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 91 c. 7: IndividualElement monthly=120 absorbable=True records the former role allowance after the employer verifies twelve months and revocation."
     },
     {
       "id": "saturday_work_day_guard_flat",
@@ -2628,7 +2628,7 @@
       "calculation": "solidarity_contribution",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Signed renewal art. 22 cc. 2-3, PDF p. 46: \"a far tempo dall'anno 2023, il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull'importo della tredicesima mensilità\"; \"salvo diversa volontà che la lavoratrice/lavoratore potrà manifestare in ogni momento tramite specifica comunicazione.\" Deduct EUR 10 at the thirteenth by default until the worker communicates opt-out; the employer matches EUR 10 per contributing employee. Still absent: optional worker instruction, withholding at the thirteenth and employer matching calculation."
+      "remediation": "Renewal art. 22(2-3), p. 46: EUR 10 employee deduction from thirteenth and EUR 10 employer match remain untested."
     },
     {
       "id": "solidarity_fund_employee_contribution",
@@ -2660,7 +2660,7 @@
       "calculation": "solidarity_fund",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Signed renewal art. 6 c. 1, PDF p. 14: \"un contributo addizionale, a carico del datore di lavoro, in caso di fruizione delle prestazioni di cui all'art. 5, comma 1, lettera a) punto 2 nella misura non inferiore all'1,5%\". Calculate employer additional minimum 1.5% on lost wages on qualifying suspension, confirm actual decree and collect a test."
+      "remediation": "Renewal art. 6(1), p. 14: employer additional 1.5% of lost wages needs a suspension scenario."
     },
     {
       "id": "solidarity_fund_employer_ordinary_contribution",
@@ -2890,7 +2890,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_quadro_substitute_receives_the_assigned_qd3_rate"
       ],
-      "remediation": "Signed Art. 106 cc. 1-3, signed PDF p. 252: \"deve essere corrisposto per il periodo della sostituzione, fino all’attribuzione del livello o al rientro dell’assente\". Transformation: Caller-supplied MonthSegment QD3 pays seven April weekdays at the higher table, EUR 137.26 above QD2. Vesting after five or six months is not inferred by this short assignment. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 106 cc. 1-3: Caller-supplied MonthSegment QD3 pays seven April weekdays at the higher table, EUR 137.26 above QD2."
     },
     {
       "id": "termination_bonus_justified_employee",
@@ -2953,7 +2953,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 36 c. 8, signed PDF p. 90: \"un preavviso di un mese, da riconoscersi tramite la corrispondente indennità sostitutiva\". Employer termination at apprenticeship end owes one month indemnity; no test yet."
+      "remediation": "Art. 36 c. 8: Employer termination at apprenticeship end owes one month indemnity; no test yet."
     },
     {
       "id": "termination_notice_death",
@@ -3105,7 +3105,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "When the employee resigns in maternity dismissal-protected period on medical certification, pay through calendar month-end, separately from ordinary one-month resignation notice; test."
+      "remediation": "Art. 84(3) 2019: certified resignation in maternity protection owes pay through calendar month-end; not tested."
     },
     {
       "id": "termination_notice_paid_job_search",
@@ -3286,7 +3286,7 @@
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
-      "remediation": "For ACRI employees in service on 1 November 1999 include last-twelve-month average percentage pay and 40% of flat periodic mission allowances in thirteenth pay; add cohort/amount tests."
+      "remediation": "Art. 50(4) 2019: test pre-1999 ACRI cohort with 12-month percentage average and 40% of flat mission payments."
     },
     {
       "id": "thirteenth_month_all",
@@ -3335,7 +3335,7 @@
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay overtime compensation for accrued unclaimed banked hours on termination or permit the worker to elect cash after qualifying prolonged absence; test both paths and expiration thresholds."
+      "remediation": "Art. 110(10) 2019: banked hours left on termination or elected cash after prolonged absence need payout tests."
     },
     {
       "id": "time_bank_part_time_supplementary_choice",
@@ -3433,7 +3433,7 @@
       "calculation": "training",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed art. 80 c. 3, PDF p. 201: \"le residue 13 non retribuite (18 fino al 31 dicembre 2023), da svolgere fuori dal normale orario di lavoro\". These unpaid training hours are expressly outside the ordinary schedule: they neither add wages nor deduct an ordinary scheduled hour; no payroll calculation is applicable. The separate 13 paid training hours during the schedule remain open under training_pay_extra_thirteen_hours."
+      "remediation": "Art. 80(3), p. 201: 13 training hours outside the schedule are unpaid; no ordinary wages are deducted."
     },
     {
       "id": "transport_allowance_city_over_200000",
@@ -3722,7 +3722,7 @@
       "calculation": "wage_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Signed art. 43 c. 4, PDF p. 115: 'Le deficienze di cassa devono essere rimborsate nel termine stabilito dall'impresa che, ciopo aver sentito Vinteressato, valuta i singoli casi' (OCR of the signed page). Requires evidence of an actual deficit, an employee hearing and an employer-set deadline; do not make an automatic deduction. No amount is specified by the national text."
+      "remediation": "Art. 43(4), p. 115: cash shortfalls require an actual deficit and employee hearing; no automatic deduction is permitted."
     },
     {
       "id": "worker_category_complementary_post_1999",
