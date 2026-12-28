@@ -2796,6 +2796,37 @@
           "The employer states qualifying daily or weekly overtime hours; level 5 pays EUR 12.64 per 28% hour. Holiday and night overtime use a single 50% premium; a flexible stone week retains monthly base and adds EUR 7.90 for eight peak hours.",
           "Compulsory wood semestral rest and month-exact individual bank expiry require separate handling; no claim that the existing annual bank settles at the twelfth month."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-leave-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL arts. 36-37 p. 36, art. 41 p. 37, art. 44 pp. 40 and 42; later 2018 art. 17 p. 21 and 2022 bilateral terms",
+        "checked": [
+          "census.annual_leave_eight_hour_day",
+          "census.annual_leave_factual_pay",
+          "census.annual_leave_standard_160_hours",
+          "census.annual_leave_termination_accrual",
+          "census.bilateral_alternative_full_time",
+          "census.paid_leave_abolished_holidays",
+          "census.paid_leave_wood_rol_16_hours",
+          "work_rules.leave_rules.termination",
+          "work_rules.leave_rules.permit_deadline"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          }
+        ],
+        "findings": [
+          "The abolition bucket already settles in January and accrues in twelfths; wood ROL separately uses a strict fifteen-day threshold. Holiday dates inside a ferie interval are supplied as chargeable leave days by the employer.",
+          "A factual-pay day is eight hours: wood D with EUR 174 of individual pay gives EUR 222.37 for one carried day and 20/12 newly earned days, compared with EUR 201.04 on tabular pay alone. A ferie advance changes payment timing, not total earnings.",
+          "The 2014 EUR 25 EAR table corresponds to the conditional bilateral substitute, not an unconditional second EUR 25 on top of it. Later bilateral terms pay EUR 30 to a worker of a non-contributing employer; current tabular minima are separate."
+        ]
       }
     ]
   },
@@ -10100,7 +10131,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "1a56005cf352b98c684f183eb2499c72b303c09348fcf16e01b1219b36422edf",
+    "source_hash": "5ecc517aee2072efbb96d8e74afe8a44a77d9806fb710723d40ab5e833101bd7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

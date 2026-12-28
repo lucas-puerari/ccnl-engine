@@ -3,6 +3,23 @@
   "ccnl_id": "legno-lapidei-artigianato-confartigianato",
   "requirements": [
     {
+      "id": "annual_leave_eight_hour_day",
+      "institute": "annual_leave",
+      "variant": "eight_hour_day",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "eight_hour_day",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_factual_ferie_text.py::test_factual_pay_for_one_unused_eight_hour_day"
+      ],
+      "remediation": "Art. 41 p. 37: 'Le singole giornate di ferie si intendono ragguagliate ad otto ore'. A full day of leave is eight hours of factual monthly pay divided by 174: EUR 83.39 at wood D with EUR 174 individual pay; one carried day and 20/12 newly earned days give EUR 222.37. The advance concerns timing, not an additional wage."
+    },
+    {
       "id": "annual_leave_extra_after_five_years_bundle_conflict",
       "institute": "annual_leave",
       "variant": "extra_after_five_years_bundle_conflict",
@@ -16,6 +33,23 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 41, 2014 CCNL PDF p. 37: \"Il lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuito pari a 4 settimane.\" This is a fixed four-week entitlement; there is no five-year 22-day tier in this article."
+    },
+    {
+      "id": "annual_leave_factual_pay",
+      "institute": "annual_leave",
+      "variant": "factual_pay",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "factual_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_factual_ferie_text.py::test_factual_pay_for_one_unused_eight_hour_day"
+      ],
+      "remediation": "Art. 41 p. 37: 'Le ferie sono retribuite con la retribuzione di fatto.' At wood D, one carried eight-hour day plus 20/12 newly earned days pays EUR 222.37 on factual monthly EUR 1,813.71 (including EUR 174 individual pay), using divisor 174/8 = 21.75."
     },
     {
       "id": "annual_leave_standard_160_hours",

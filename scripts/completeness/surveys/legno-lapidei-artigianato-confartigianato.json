@@ -1843,6 +1843,28 @@
       "requirement_ids": [
         "overtime_stone_premiums_non_cumulative"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "factual_pay",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Le ferie sono retribuite con la retribuzione di fatto.",
+      "requirement_ids": [
+        "annual_leave_factual_pay"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "eight_hour_day",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "Le singole giornate di ferie si intendono ragguagliate ad otto ore e la retribuzione relativa sarà possibilmente corrisposta all'inizio del godimento delle ferie stesse, assicurando comunque al lavoratore un congruo acconto.",
+      "requirement_ids": [
+        "annual_leave_eight_hour_day"
+      ]
     }
   ],
   "exclusions": [
@@ -2229,6 +2251,22 @@
       "page": 29,
       "quote": "Nel corso del periodo di prova ia risoluzione del rapporto di impiego può aver luogo in qualsiasi momento ad iniziativa di ciascuna delle due parti e non fa corre il reciproco obbligo di preavviso nè l'obbligo del trattamento di fine rapporto.",
       "reason": "The purported probation TFR waiver is superseded by mandatory Civil Code art. 2120, which grants accrued TFR on every termination; it cannot reduce the payable TFR to zero. The notice waiver is priced separately."
+    },
+    {
+      "institute": "annual_leave_advance_timing",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "la retribuzione relativa sarà possibilmente corrisposta all'inizio del godimento delle ferie stesse, assicurando comunque al lavoratore un congruo acconto.",
+      "reason": "An advance on pay already owed is an employer payment-timing obligation, not a second earning on the payslip; eight-hour daily valuation is covered by the leave settlement rule."
+    },
+    {
+      "institute": "historical_ear_table",
+      "clause": "Art. 44, tabelle legno e lapidei",
+      "text": 0,
+      "page": 40,
+      "quote": "D € 25",
+      "reason": "The 2014 EAR column repeats the then EUR 25 bilateral substitute in art. 17(4); the later 2022 craft bilateral terms replace it with EUR 30 for a non-contributing employer. The separate current EUR 30 EAR is covered by bilateral_alternative_full_time, not added to the tabular wage a second time; stone p. 42 likewise prints EUR 25."
     }
   ],
   "perimeter_verified": false,
