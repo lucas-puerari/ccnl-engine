@@ -75,6 +75,8 @@ class LeaveBalance:
     exact: bool = True
     fraction_days: int = 0
     hours_twelfths: Decimal | None = None
+    premium_twelfths: Decimal | None = None
+    premium_lots: tuple[tuple[Decimal, Decimal], ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         bucket = parse_enum(
@@ -84,13 +86,28 @@ class LeaveBalance:
         require_int(
             self.year, "LeaveBalance.year", feature=_FEATURE, minimum=1900, maximum=2999
         )
-        for name in ("accrued_twelfths", "taken_twelfths", "hours_twelfths"):
+        for name in (
+            "accrued_twelfths",
+            "taken_twelfths",
+            "hours_twelfths",
+            "premium_twelfths",
+        ):
             require_decimal(
                 getattr(self, name),
                 f"LeaveBalance.{name}",
                 feature=_FEATURE,
                 minimum=_ZERO,
-                optional=name == "hours_twelfths",
+                optional=name in {"hours_twelfths", "premium_twelfths"},
+            )
+        for hours, rate in self.premium_lots:
+            require_decimal(
+                hours,
+                "LeaveBalance.premium_lots.hours",
+                feature=_FEATURE,
+                minimum=_ZERO,
+            )
+            require_decimal(
+                rate, "LeaveBalance.premium_lots.rate", feature=_FEATURE, minimum=_ZERO
             )
         require_bool(self.settled, "LeaveBalance.settled", feature=_FEATURE)
         require_bool(self.exact, "LeaveBalance.exact", feature=_FEATURE)
@@ -217,6 +234,7 @@ class LeaveAccount:
         exact: bool,
         fraction_days: int | None = None,
         ratio: Decimal | None = None,
+        premium: Decimal | None = None,
     ) -> LeaveAccount:
         """Return the account with ``twelfths`` accrued on ``bucket`` in ``year``.
 
@@ -237,6 +255,16 @@ class LeaveAccount:
                 ),
                 hours_twelfths=hours_credited(
                     current.residual_twelfths, held, twelfths, ratio
+                ),
+                premium_twelfths=(
+                    None
+                    if premium is None
+                    else (current.premium_twelfths or _ZERO) + twelfths * premium
+                ),
+                premium_lots=(
+                    current.premium_lots
+                    if premium is None
+                    else (*current.premium_lots, (twelfths, premium))
                 ),
             )
         )
@@ -292,8 +320,26 @@ class LeaveAccount:
 
 def _less(balance: LeaveBalance, used: Decimal) -> LeaveBalance:
     held = hours_left(balance.residual_twelfths, balance.hours_twelfths, used)
+    bonus = hours_left(balance.residual_twelfths, balance.premium_twelfths, used)
+    lots = balance.premium_lots
+    if lots:
+        left = used
+        kept: list[tuple[Decimal, Decimal]] = []
+        for hours, rate in lots:
+            consumed = min(hours, left)
+            if hours > consumed:
+                kept.append((hours - consumed, rate))
+            left -= consumed
+        lots = tuple(kept)
+        bonus = sum((hours * rate for hours, rate in lots), _ZERO)
     taken = balance.taken_twelfths + used
-    return replace(balance, taken_twelfths=taken, hours_twelfths=held)
+    return replace(
+        balance,
+        taken_twelfths=taken,
+        hours_twelfths=held,
+        premium_twelfths=bonus,
+        premium_lots=lots,
+    )
 
 
 def _key(balance: LeaveBalance) -> tuple[int, int]:

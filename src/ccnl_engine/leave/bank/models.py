@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from decimal import Decimal  # noqa: TC003
+from decimal import Decimal
 from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -56,6 +56,10 @@ class OvertimeBank(BaseModel):
     hours_credited: dict[OvertimeKind, Annotated[Decimal, Field(ge=1)]] = Field(
         default_factory=dict
     )
+    tier_bonus: dict[OvertimeKind, Annotated[Decimal, Field(ge=0)]] = Field(
+        default_factory=dict
+    )
+    unused_extra: Decimal = Field(default=Decimal(0), ge=0)
 
     @model_validator(mode="after")
     def _own_account_has_a_deadline(self) -> Self:

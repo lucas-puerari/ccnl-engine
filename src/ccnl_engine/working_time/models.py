@@ -207,6 +207,7 @@ class TimeSupplements(BaseModel):
     long_week_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     role_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     overtime_bank_share: Decimal | None = Field(default=None, ge=0, le=1)
+    overtime_bank_fixed_premium: Decimal | None = Field(default=None, ge=0)
     overtime_bank_provenance: RuleProvenance | None = None
     overtime_bank_seasonal_only: bool = False
     rest_extension_26ths: RuleProvenance | None = None

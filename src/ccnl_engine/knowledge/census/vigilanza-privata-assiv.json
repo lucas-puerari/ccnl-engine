@@ -2074,11 +2074,15 @@
         "section": "Arts. 81-82"
       },
       "discriminant": "five_percent_recovery",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue hours for time bank, 5% supplement, compensatory rests and overtime+5% on unused credits.",
+      "rule": "work_rules.time_supplements.overtime_bank_fixed_premium; work_rules.leave_rules.banked_overtime",
+      "calculation": "OvertimeEvent.banked pays 5% immediately, banks one hour; unused hours in December pay 1 + their own overtime tier + another 5%.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_two_banked_hours_pay_five_percent_now_and_their_own_tiers_later",
+        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_one_rested_hour_leaves_its_proportional_tier_bonus",
+        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_end_of_employment_pays_unused_hours_with_their_tier"
+      ],
+      "remediation": "Caller states banked hours and rest taken; imported hours need LeaveBalance.premium_twelfths. Tests omit the 2-hour daily cap and 15-day notice.",
       "origin": "text",
       "links": {
         "limitations": [],
