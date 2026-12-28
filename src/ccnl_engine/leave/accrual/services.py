@@ -47,6 +47,21 @@ def _idle_days(request: PeriodCalculationRequest) -> frozenset[date]:
     )
 
 
+def _vertical_ratio(request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the share of the full-time week a vertical part time works.
+
+    Returns:
+        The days with hours over the days of the full-time week; ``None``
+        without a stated pattern or when every day is worked.
+    """
+    pattern = request.work_pattern
+    if pattern is None or pattern.weekday_hours is None:
+        return None
+    full = request.full_time_week_days or 5
+    worked = sum(hours > 0 for hours in pattern.weekday_hours)
+    return Decimal(worked) / Decimal(full) if worked < full else None
+
+
 def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     """Return the facts the accrual of the run's month reads.
 
@@ -84,16 +99,6 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     ratio = part_time_ratio(request)
     if rules.period_hours is not None:
         ratio = month_ratio(request)
-    schedule = (
-        None if request.work_pattern is None else request.work_pattern.weekday_hours
-    )
-    full_days = request.full_time_week_days or 5
-    worked_days = None if schedule is None else sum(hour > 0 for hour in schedule)
-    vertical_ratio = (
-        Decimal(worked_days) / Decimal(full_days)
-        if worked_days is not None and worked_days < full_days
-        else None
-    )
     return AccrualFacts(
         year=month.year,
         month=month.month,
@@ -130,7 +135,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         else request.seniority.operaio_months,
         part_time_ratio=ratio,
         hours_ratio=None if rules.period_hours is None else ratio,
-        vertical_week_ratio=vertical_ratio,
+        vertical_week_ratio=_vertical_ratio(request),
         full_time_week=None if week is None else week.value,
         subsector=request.employer.subsector,
         qualifying_shifts=request.qualifying_shifts,

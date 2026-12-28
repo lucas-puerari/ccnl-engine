@@ -74,6 +74,8 @@ from ccnl_engine.run.models import RunKind
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
+    from ccnl_engine.absence.models import AbsenceRules
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.capability.rule.services import Rule
     from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
@@ -148,6 +150,21 @@ def _hourly_basis(
     )
 
 
+def _probation_exit(
+    work_rules: CCNLWorkRules, request: PeriodCalculationRequest
+) -> ProbationExitPay | None:
+    """Return the probation clause of the sub-sector, or of the contract.
+
+    Returns:
+        The clause that binds the employer of ``request``, if any.
+    """
+    employer = getattr(request, "employer", None)
+    sector = work_rules.subsector_rules.get(getattr(employer, "subsector", None) or "")
+    if sector is not None and sector.probation_exit is not None:
+        return sector.probation_exit
+    return work_rules.probation_exit
+
+
 def _exit_clause(
     clause: ProbationExitPay | None, request: PeriodCalculationRequest
 ) -> ProbationExitPay | None:
@@ -208,6 +225,36 @@ def run_proration(
     )
 
 
+def _hourly_proration(
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    rules: AbsenceRules,
+    name: str,
+    paid: tuple[date, date],
+    *,
+    whole: bool,
+) -> tuple[MonthProration | None, tuple[Rule, ...]]:
+    """Return the proration of ``paid`` by the hours of its days, with its rule.
+
+    Returns:
+        The whole month without a rule when a probation clause pays it to its
+        end (``whole``): the month is due, not its weekdays over the divisor
+        of an isolated unpaid absence. The hourly proration otherwise.
+    """
+    if whole:
+        return MonthProration.of(DailyDivisorMethod.BY_30, paid), ()
+    divisor, hourly = _hourly_rule(ccnl, name, paid[0])
+    prorated = MonthProration.of(
+        rules.daily_divisor_method,
+        paid,
+        hourly_divisor=divisor,
+        daily_hours=rules.daily_hours,
+        less_hours=rules.part_month_less_hours,
+        rest_day=request.weekly_rest_day.number,
+    )
+    return prorated, (hourly,)
+
+
 def _table_proration(
     request: PeriodCalculationRequest,
     ccnl: CCNL,
@@ -245,15 +292,8 @@ def _table_proration(
     absence: Rule = (f"{name}:work_rules.absence_rules", provenance)
     source = None if provenance is None else provenance.location
     period, roles = request.employment_period, request.roles
-    employer = getattr(request, "employer", None)
-    sector = work_rules.subsector_rules.get(getattr(employer, "subsector", None) or "")
-    probation = (
-        sector.probation_exit
-        if sector is not None and sector.probation_exit is not None
-        else work_rules.probation_exit
-    )
     exit_pay = owed_clause(
-        _exit_clause(probation, request),
+        _exit_clause(_probation_exit(work_rules, request), request),
         period,
         span[1],
         request.level_code,
@@ -279,25 +319,13 @@ def _table_proration(
             paid_until=until,
             notice=notice,
         )
-    # The probation clause pays the calendar month, not its weekdays divided
-    # by the annual hourly divisor used for an isolated unpaid absence.
-    if until is not None and _whole_month(paid):
-        prorated = MonthProration.of(DailyDivisorMethod.BY_30, paid)
-    else:
-        divisor, hourly = _hourly_rule(ccnl, name, span[0])
-        prorated = MonthProration.of(
-            rules.daily_divisor_method,
-            paid,
-            hourly_divisor=divisor,
-            daily_hours=rules.daily_hours,
-            less_hours=rules.part_month_less_hours,
-            rest_day=request.weekly_rest_day.number,
-        )
-        cited = (*cited, hourly)
+    prorated, hourly = _hourly_proration(
+        request, ccnl, rules, name, paid, whole=until is not None and _whole_month(paid)
+    )
     return RunProration(
         span=span,
         proration=prorated,
-        rules=cited,
+        rules=(*cited, *hourly),
         source=source,
         paid_until=until,
         notice=notice,
