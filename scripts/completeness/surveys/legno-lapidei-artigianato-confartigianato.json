@@ -2096,6 +2096,83 @@
       "requirement_ids": [
         "travel_wood_two_day_work"
       ]
+    },
+    {
+      "id": "overtime",
+      "variant": "home_worker_night_holiday",
+      "clause": "Art. 56(6)",
+      "text": 0,
+      "page": 61,
+      "quote": "I lavori consegnati al lavoratore a domicilio la sera di una vigilia e di una festività e da riconsegnarsi al mattino susseguente la festività stessa, nonché i lavori consegnati alla sera e da riconsegnarsi al mattino successivo e che impegnano l'attività del lavorante a domicilio anche nelle ore comprese fra le 22 e le 6 o in un giorno festivo, saranno retribuiti, limitatamente alle ore per cui si renda indispensabile una prestazione in periodi notturni e festivi, con le corrispondenti maggiorazioni previste per i lavoranti interni.",
+      "requirement_ids": [
+        "home_worker_night_holiday"
+      ]
+    },
+    {
+      "id": "termination_tfr",
+      "variant": "manual_to_office_transfer",
+      "clause": "Art. 76(1)",
+      "text": 0,
+      "page": 66,
+      "quote": "In caso di passaggio dell'operaio alla categoria impiegatizia nella stessa azienda, l'operaio avrà diritto al trattamento che come tale gli sarebbe spettato in caso di licenziamento e si considererà assunto ex novo con la nuova qualifica.",
+      "requirement_ids": [
+        "wood_office_transfer_settlement"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "prior_manual_half",
+      "clause": "Art. 76(2)",
+      "text": 0,
+      "page": 66,
+      "quote": "Agli effetti del preavviso l'anzianità di servizio maturata come operaio sarà computata per il 50%.",
+      "requirement_ids": [
+        "wood_office_transfer_notice_seniority"
+      ]
+    },
+    {
+      "id": "personal_withholdings",
+      "variant": "unreturned_employer_property",
+      "clause": "Art. 79(5)",
+      "text": 0,
+      "page": 67,
+      "quote": "in caso di cessazione del rapporto di lavoro il lavoratore prima di lasciare il luogo di lavoro dovrà riconsegnare tutto ciò che gli era stato affidato: qualora non lo restituisse in tutto od in parte, l'azienda tratterrà l'importo corrispondente al valore degli oggetti non riconsegnati sui compensi e sulle indennità spettanti al lavoratore a qualsiasi titolo.",
+      "requirement_ids": [
+        "wood_unreturned_equipment_settlement"
+      ]
+    },
+    {
+      "id": "personal_withholdings",
+      "variant": "damage_ten_percent_normal",
+      "clause": "Art. 79(8)",
+      "text": 0,
+      "page": 67,
+      "quote": "L'importo del risarcimento, in relazione alle entità del danno arrecato, sarà ratealmente trattenuto nella misura massima del 10% della retribuzione normale per ogni periodo di paga, salvo il caso di risoluzione del rapporto nella quale ipotesi il saldo eventuale sarà ritenuto su tutti i compensi ed indennità dovute al lavoratore a qualsiasi titolo.",
+      "requirement_ids": [
+        "wood_damage_ten_percent_normal_pay"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "office_three_hours_normal",
+      "clause": "Art. 85(c)",
+      "text": 0,
+      "page": 68,
+      "quote": "c) multa non superiore all'importo di tre ore di retribuzione;",
+      "requirement_ids": [
+        "wood_office_fine_normal_three_hours"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "home_expenses_and_tfr",
+      "clause": "Art. 56(5)",
+      "text": 0,
+      "page": 61,
+      "quote": "Con le stesse modalità sarà corrisposta al lavoratore a domicilio in conformità con la legge, un'indennità sostitutiva della indennità di anzianità nella misura del 4% (quattro per cento) dell'ammontare complessivo della retribuzione globale complessiva. Inoltre con le stesse modalità sarà retribuita al lavoratore a domicilio una indennità a titolo di rimborso spese per uso macchine, locali ed energia pari ad un minimo del 2% (due per cento) dell'ammontare della retribuzione globale retribuita. Dal 1° gennaio 1989, in applicazione della legge 29 maggio 1982, n. 297, l'indennità sostitutiva del t.f.r. viene determinata mensilmente sull'imponibile complessivo della retribuzione percepita nella misura del 7,4%. L'importo così determinato verrà accantonato e corrisposto alla risoluzione del rapporto di lavoro con ie rivalutazioni previste dalla legge",
+      "requirement_ids": [
+        "home_worker_indemnities"
+      ]
     }
   ],
   "exclusions": [

@@ -90,6 +90,10 @@ def ccnl_cap(event: DisciplinaryFineEvent, terms: HourlyTerms) -> CcnlFineCap | 
         cap.unjustified_absence: cap
         for cap in (() if work is None else work.fine_caps)
         if terms.level_code in cap.levels
+        and (
+            cap.category is None
+            or (terms.category is not None and cap.category == terms.category.value)
+        )
     }
     clause = _absence_clause(terms)
     lowest = None

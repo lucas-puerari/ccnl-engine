@@ -2968,6 +2968,43 @@
           "The existing holiday list, first-year leave accrual, wage elements and employer-attested home tariff require separate clause coverage.",
           "Discontinuous weekday overtime follows the fifty-hour or resident sixty-hour role week; eligible second-day mission work adds its hourly premium to the overnight allowance."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-payroll-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL arts. 56(5)-(6), 76, 79 and 85, PDF pp. 61, 66-68",
+        "checked": [
+          "work_rules.subsector_rules.legno.home_work.expenses_share",
+          "work_rules.subsector_rules.legno.home_work.tfr_share",
+          "work_rules.subsector_rules.legno.home_work.night_share",
+          "work_rules.subsector_rules.legno.home_work.holiday_share",
+          "work_rules.subsector_rules.legno.home_work.night_holiday_share",
+          "work_rules.notice.prior_operaio_share",
+          "work_rules.damage_instalments",
+          "work_rules.subsector_rules.legno.fine_caps",
+          "census.home_worker_night_holiday",
+          "census.wood_office_transfer_settlement",
+          "census.wood_office_transfer_notice_seniority",
+          "census.wood_unreturned_equipment_settlement",
+          "census.wood_damage_ten_percent_normal_pay",
+          "census.wood_office_fine_normal_three_hours",
+          "census.home_worker_indemnities"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
+        "findings": [
+          "The signed home-work expense and TFR percentages were computed but not separately indexed; the old 4% is superseded by the 1989 TFR method.",
+          "The employer states indispensable home-work hours, prior manual service, equipment value and damage; the applicable premiums, notice service, recoveries and office fine now reflect those facts.",
+          "Manual-to-office transfer settles the previous manual employment and starts an office employment anew."
+        ]
       }
     ]
   },
@@ -10273,7 +10310,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "243e3d9e1ac95659018cddd5a47dbf5f0e82857238bd3e517a2f12ec6e480fbe",
+    "source_hash": "ce533f3ea9e413a6635b2fcc530f5020794e2189969930e41c3438483180cd92",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14595,10 +14632,10 @@
                 "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
               },
               "page": "60-61",
-              "section": "Art. 56, commi 4-5, Regolamento del lavoro a domicilio per il Settore Legno",
-              "quote": "Ad ogni periodo di paga, oppure in coincidenza delle ferie e delle festività natalizie, sarà corrisposta al lavoratore a domicilio, a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali, delle festività nazionali ed infrasettimanali, una maggiorazione del 22% (ventidue per cento) da computarsi sull'ammontare complessivo della retribuzione globale percepita dal lavoratore stesso, nel corso del periodo considerato. Inoltre con le stesse modalità sarà retribuita al lavoratore a domicilio una indennità a titolo di rimborso spese per uso macchine, locali ed energia pari ad un minimo del 2% (due per cento) dell'ammontare della retribuzione globale retribuita. Dal 1° gennaio 1989, in applicazione della legge 29 maggio 1982, n. 297, l'indennità sostitutiva del t.f.r. viene determinata mensilmente sull'imponibile complessivo della retribuzione percepita nella misura del 7,4%."
+              "section": "Art. 56, commi 4-5, Regolamento del lavoro a domicilio per il Settore Legno; Art. 56(6)",
+              "quote": "Ad ogni periodo di paga, oppure in coincidenza delle ferie e delle festività natalizie, sarà corrisposta al lavoratore a domicilio, a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali, delle festività nazionali ed infrasettimanali, una maggiorazione del 22% (ventidue per cento) da computarsi sull'ammontare complessivo della retribuzione globale percepita dal lavoratore stesso, nel corso del periodo considerato. Inoltre con le stesse modalità sarà retribuita al lavoratore a domicilio una indennità a titolo di rimborso spese per uso macchine, locali ed energia pari ad un minimo del 2% (due per cento) dell'ammontare della retribuzione globale retribuita. Dal 1° gennaio 1989, in applicazione della legge 29 maggio 1982, n. 297, l'indennità sostitutiva del t.f.r. viene determinata mensilmente sull'imponibile complessivo della retribuzione percepita nella misura del 7,4%. I lavori consegnati al lavoratore a domicilio la sera di una vigilia e di una festività e da riconsegnarsi al mattino susseguente la festività stessa, nonché i lavori consegnati alla sera e da riconsegnarsi al mattino successivo e che impegnano l’attività del lavorante a domicilio anche nelle ore comprese fra le 22 e le 6 o in un giorno festivo, saranno retribuiti, limitatamente alle ore per cui si renda indispensabile una prestazione in periodi notturni e festivi, con le corrispondenti maggiorazioni previste per i lavoranti interni."
             },
-            "transformation": "Wood alone: 22% of full piecework tariffs replaces the thirteenth, paid leave and holidays; 2% refunds expenses; 7.4% of tariffs enters TFR provision. No 14th is substituted, as the wood agreement grants none.",
+            "transformation": "Wood alone: 22% of full piecework tariffs replaces the thirteenth, paid leave and holidays; 2% refunds expenses; 7.4% of tariffs enters TFR provision. No 14th is substituted, as the wood agreement grants none. The employer states indispensable night, holiday and coincident hours on the delivered job; pay the internal wood premium of 50%, 50% or 60% of the internal hourly minimum in addition to the tariff.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -14608,7 +14645,10 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-home-work"
             }
-          }
+          },
+          "night_share": "0.50",
+          "holiday_share": "0.50",
+          "night_holiday_share": "0.60"
         },
         "hardship": {
           "items": [
@@ -14682,6 +14722,46 @@
                 "verified_at": "2026-12-27T14:12:08.326314+01:00",
                 "verification_status": "verified",
                 "review_id": "2026-12-27-ai-wood-stone-disciplinary-fine"
+              }
+            }
+          },
+          {
+            "levels": [
+              "F",
+              "E",
+              "D",
+              "C",
+              "CS",
+              "B",
+              "A",
+              "AS"
+            ],
+            "category": "impiegato",
+            "hours": "3",
+            "of_minimum": false,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-83-legno-lapidei-2014",
+                  "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+                  "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+                },
+                "page": "68",
+                "section": "Art. 85(c) - Provvedimenti disciplinari impiegati",
+                "quote": "c) multa non superiore all'importo di tre ore di retribuzione;"
+              },
+              "transformation": "For office workers alone cap the fine at three hours of normal hourly pay; manual workers retain the three base-salary hours of art. 89.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T00:00:00Z",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-wood-stone-payroll-perimeter"
               }
             }
           }
@@ -17628,11 +17708,11 @@
             "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
             "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
           },
-          "page": "5-6",
-          "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso",
-          "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di:"
+          "page": "5-6; 66",
+          "section": "Art. 91 (legno, operai) e art. 99 (lapidei) - Preavviso; Art. 76(2)",
+          "quote": "Il licenziamento dell'operaio non in prova e non ai sensi dell'articolo 90 (licenziamento per mancanze) e le dimissioni del lavoratore non in prova potranno aver luogo in qualunque giorno della settimana con un preavviso di: Agli effetti del preavviso l’anzianità di servizio maturata come operaio sarà computata per il 50%."
         },
-        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. DECLARED READING: AS quadro takes the longer of art. 91 ex-operai two months and art. 86 A-B 2.5 months above ten years; always using two months costs EUR 1,208.36 at January 2026 AS pay of EUR 2,230.81 x 13/24. DECLARED READING: A is impiegato under classification, but art. 91 also prints A at two months for ex operai; choose its worker-favourable two months for service up to five years over art. 86's 1.5, EUR 1,039.66 more at January 2026 A base EUR 2,079.31 without extras. Stone 1 is quadro, stone 2 impiegato and stone 7 operaio; the other levels hold both, so their bands name the category. DECLARED READING of art. 81 p. 68 ('in base alle disposizioni dell'art. 2122 del codice civile'): death gives heirs the applicable dismissal-band notice indemnity, not a fixed one-month death benefit; the alternative is to require external statutory adjudication and pay no separately inferred contractual death notice in this run (EUR 0 instead of EUR 1,791.84 wood D or EUR 1,875.75 stone 5). Applying ordinary notice bands to death and including the thirteenth in the indemnity base (13/12 rather than 12/12) are program readings, not an explicit death-specific formula in art. 81; ordinary probation/disciplinary and apprenticeship termination rules cannot be inferred from death. For D and stone 5 the applicable dismissal band is one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026 only as an explicit external-law assumption: art. 81 is under wood alone, and stone art. 99 does not grant a death-specific payment. The alternative without that assumption is EUR 0 stone death notice. Stone art. 99 of 2024 omits the former sentence authorizing the notice recipient to end notice early without indemnity; do not apply the wood art. 86 waiver to stone. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause.",
+        "transformation": "Renewal of 5 March 2024, art. 91 (wood, operai, p. 5): AS, B and CS 2 months, C, D and E 1 month, F 15 days, on any day; art. 99 (stone, p. 6): levels 1 to 4 2 months, 5 and 6 1 month, 7 15 working days, the impiegati from the middle or the end of the month. CCNL of 2014, art. 86 (wood, impiegati, p. 69), unchanged: A and B 1 1/2, 2, 2 1/2 months up to 5 years, up to 10 and beyond; CS, C, D and E 1, 1 1/2, 2; from the middle or the end of the month. The same terms for either cause. DECLARED READING: AS quadro takes the longer of art. 91 ex-operai two months and art. 86 A-B 2.5 months above ten years; always using two months costs EUR 1,208.36 at January 2026 AS pay of EUR 2,230.81 x 13/24. DECLARED READING: A is impiegato under classification, but art. 91 also prints A at two months for ex operai; choose its worker-favourable two months for service up to five years over art. 86's 1.5, EUR 1,039.66 more at January 2026 A base EUR 2,079.31 without extras. Stone 1 is quadro, stone 2 impiegato and stone 7 operaio; the other levels hold both, so their bands name the category. DECLARED READING of art. 81 p. 68 ('in base alle disposizioni dell'art. 2122 del codice civile'): death gives heirs the applicable dismissal-band notice indemnity, not a fixed one-month death benefit; the alternative is to require external statutory adjudication and pay no separately inferred contractual death notice in this run (EUR 0 instead of EUR 1,791.84 wood D or EUR 1,875.75 stone 5). Applying ordinary notice bands to death and including the thirteenth in the indemnity base (13/12 rather than 12/12) are program readings, not an explicit death-specific formula in art. 81; ordinary probation/disciplinary and apprenticeship termination rules cannot be inferred from death. For D and stone 5 the applicable dismissal band is one month of actual pay with the thirteenth: wood D (EUR 1,639.71 + EUR 14.296 step) x 13/12 = EUR 1,791.84 and stone 5 (EUR 1,718.71 + EUR 12.75 step) x 13/12 = EUR 1,875.75 in January 2026 only as an explicit external-law assumption: art. 81 is under wood alone, and stone art. 99 does not grant a death-specific payment. The alternative without that assumption is EUR 0 stone death notice. Stone art. 99 of 2024 omits the former sentence authorizing the notice recipient to end notice early without indemnity; do not apply the wood art. 86 waiver to stone. A worker stating just cause in the termination input receives rather than pays the indemnity on immediate resignation; wood D operaio in January 2026 with one step receives (EUR 1,639.71 + EUR 14.296) x 13/12 = EUR 1,791.84. The agreement does not define grounds for just cause. For a promoted wood office worker count half the employer-attested previous operaio service when selecting the notice band.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -17642,7 +17722,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-legno-lapidei-notice"
         }
-      }
+      },
+      "prior_operaio_share": "0.50"
     },
     "insured_absence": {
       "gender_violence": {
@@ -18130,6 +18211,35 @@
           "verified_at": "2026-12-27T15:33:00+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-27-ai-wood-stone-delegation"
+        }
+      }
+    },
+    "damage_instalments": {
+      "monthly_share": "0.10",
+      "normal_pay": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-83-legno-lapidei-2014",
+            "title": "CCNL Legno, arredamento, mobili ed escavazione e lavorazione lapidei, aziende artigiane, testo firmato 25 marzo 2014 (CNEL 83)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          },
+          "page": "67",
+          "section": "Art. 79(8) - Risarcimento",
+          "quote": "L'importo del risarcimento, in relazione alle entità del danno arrecato, sarà ratealmente trattenuto nella misura massima del 10% della retribuzione normale per ogni periodo di paga, salvo il caso di risoluzione del rapporto nella quale ipotesi il saldo eventuale sarà ritenuto su tutti i compensi ed indennità dovute al lavoratore a qualsiasi titolo."
+        },
+        "transformation": "The employer states the documented damage amount. Recover at most ten percent of normal pay per period, with the remaining balance at cessation.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T00:00:00Z",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-wood-stone-payroll-perimeter"
         }
       }
     }

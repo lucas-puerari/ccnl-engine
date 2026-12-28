@@ -1159,6 +1159,40 @@
       "remediation": "Art. 29 p. 32: 'lavoro festivo 40%' and 'lavoro straordinario festivo notturno 60%'. The engine pays ordinary festive hours at 40% plus the hour and festive night overtime at 60% plus the hour."
     },
     {
+      "id": "home_worker_indemnities",
+      "institute": "piecework",
+      "variant": "home_expenses_and_tfr",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 56(5)"
+      },
+      "discriminant": "home_expenses_and_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.home_work",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_work_text.py::test_wood_home_worker_receives_indirect_pay_and_expenses"
+      ],
+      "remediation": "2014 signed CCNL Art. 56(5) PDF p. 61: \"Con le stesse modalità sarà corrisposta al lavoratore a domicilio in conformità con la legge, un'indennità sostitutiva della indennità di anzianità nella misura del 4% (quattro per cento) dell'ammontare complessivo della retribuzione globale complessiva. Inoltre con le stesse modalità sarà retribuita al lavoratore a domicilio una indennità a titolo di rimborso spese per uso macchine, locali ed energia pari ad un minimo del 2% (due per cento) dell'ammontare della retribuzione globale retribuita. Dal 1° gennaio 1989, in applicazione della legge 29 maggio 1982, n. 297, l'indennità sostitutiva del t.f.r. viene determinata mensilmente sull'imponibile complessivo della retribuzione percepita nella misura del 7,4%. L'importo così determinato verrà accantonato e corrisposto alla risoluzione del rapporto di lavoro con ie rivalutazioni previste dalla legge\" The 4% former seniority indemnity gives way to the 1989 TFR rule; EUR 1000 of employer-stated tariffs yields EUR 20 of expense reimbursement and EUR 74 of TFR before EUR 6.20 of statutory deduction, for EUR 67.80 in the fund."
+    },
+    {
+      "id": "home_worker_night_holiday",
+      "institute": "overtime",
+      "variant": "home_worker_night_holiday",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 56(6)"
+      },
+      "discriminant": "home_worker_night_holiday",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.home_work.night_share",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_perimeter_text.py::test_indispensable_night_and_holiday_hours_on_home_tariffs"
+      ],
+      "remediation": "2014 signed CCNL Art. 56(6) PDF p. 61: \"I lavori consegnati al lavoratore a domicilio la sera di una vigilia e di una festività e da riconsegnarsi al mattino susseguente la festività stessa, nonché i lavori consegnati alla sera e da riconsegnarsi al mattino successivo e che impegnano l'attività del lavorante a domicilio anche nelle ore comprese fra le 22 e le 6 o in un giorno festivo, saranno retribuiti, limitatamente alle ore per cui si renda indispensabile una prestazione in periodi notturni e festivi, con le corrispondenti maggiorazioni previste per i lavoranti interni.\" The employer states the indispensable overnight or holiday hours of the delivered job; two night hours at the internal EUR 1639.71 / 174 hourly base and 50% add EUR 9.42 to the tariff."
+    },
+    {
       "id": "marriage_leave_all",
       "institute": "marriage_leave",
       "variant": "all",
@@ -3115,6 +3149,92 @@
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[11]"
       ],
       "remediation": "2024 new violence-leave article p. 3 requires a certified protection path and says the additional two months' 30% tabular indemnity has no indirect or deferred effects. The caller states eligibility and prior days; October pays EUR 502.41 wood D with zero ferie and TFR from the leave. November's separate Sunday holiday yields EUR 1.98 TFR, not from the indemnity."
+    },
+    {
+      "id": "wood_damage_ten_percent_normal_pay",
+      "institute": "personal_withholdings",
+      "variant": "damage_ten_percent_normal",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 79(8)"
+      },
+      "discriminant": "damage_ten_percent_normal",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.damage_instalments",
+      "calculation": "personal_withholdings",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_transfer_perimeter_text.py::test_damage_instalments_use_normal_pay_and_settle_at_exit[None-167.26]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_transfer_perimeter_text.py::test_damage_instalments_use_normal_pay_and_settle_at_exit[end1-400]"
+      ],
+      "remediation": "2014 signed CCNL Art. 79(8) PDF p. 67: \"L'importo del risarcimento, in relazione alle entità del danno arrecato, sarà ratealmente trattenuto nella misura massima del 10% della retribuzione normale per ogni periodo di paga, salvo il caso di risoluzione del rapporto nella quale ipotesi il saldo eventuale sarà ritenuto su tutti i compensi ed indennità dovute al lavoratore a qualsiasi titolo.\" The employer states EUR 400 of documented damage; 10% of EUR 1672.60 normal monthly pay withholds EUR 167.26 per ordinary period, with EUR 400 recovered at final settlement."
+    },
+    {
+      "id": "wood_office_fine_normal_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "office_three_hours_normal",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 85(c)"
+      },
+      "discriminant": "office_three_hours_normal",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_transfer_perimeter_text.py::test_office_fine_uses_three_hours_of_normal_pay"
+      ],
+      "remediation": "2014 signed CCNL Art. 85(c) PDF p. 68: \"c) multa non superiore all'importo di tre ore di retribuzione;\" A proposed EUR 50 office fine takes only three normal hourly wages, EUR 28.59 at D, rather than three hours of base salary EUR 28.27 under the manual-worker clause."
+    },
+    {
+      "id": "wood_office_transfer_notice_seniority",
+      "institute": "termination_notice",
+      "variant": "prior_manual_half",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 76(2)"
+      },
+      "discriminant": "prior_manual_half",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_transfer_perimeter_text.py::test_half_previous_manual_service_counts_for_office_notice"
+      ],
+      "remediation": "2014 signed CCNL Art. 76(2) PDF p. 66: \"Agli effetti del preavviso l'anzianità di servizio maturata come operaio sarà computata per il 50%.\" The employer states 96 prior manual months of 132 total; 36 office plus 48 credited manual months select the 45-day office notice band, rather than the over-ten-year band. EUR 2748.18 is owed instead of EUR 3664.25 when the previous manual service is counted in full."
+    },
+    {
+      "id": "wood_office_transfer_settlement",
+      "institute": "termination_tfr",
+      "variant": "manual_to_office_transfer",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 76(1)"
+      },
+      "discriminant": "manual_to_office_transfer",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_transfer_perimeter_text.py::test_manual_service_is_settled_before_new_office_employment"
+      ],
+      "remediation": "2014 signed CCNL Art. 76(1) PDF p. 66: \"In caso di passaggio dell'operaio alla categoria impiegatizia nella stessa azienda, l'operaio avrà diritto al trattamento che come tale gli sarebbe spettato in caso di licenziamento e si considererà assunto ex novo con la nuova qualifica.\" The employer closes the manual tenure and starts a new office tenure; a January manual exit with a zero prior-year fund settles EUR 133.98 of accrued TFR on the termination event."
+    },
+    {
+      "id": "wood_unreturned_equipment_settlement",
+      "institute": "personal_withholdings",
+      "variant": "unreturned_employer_property",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 79(5)"
+      },
+      "discriminant": "unreturned_employer_property",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "calculation": "personal_withholdings",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_transfer_perimeter_text.py::test_unreturned_property_is_recovered_at_exit"
+      ],
+      "remediation": "2014 signed CCNL Art. 79(5) PDF p. 67: \"in caso di cessazione del rapporto di lavoro il lavoratore prima di lasciare il luogo di lavoro dovrà riconsegnare tutto ciò che gli era stato affidato: qualora non lo restituisse in tutto od in parte, l'azienda tratterrà l'importo corrispondente al valore degli oggetti non riconsegnati sui compensi e sulle indennità spettanti al lavoratore a qualsiasi titolo.\" The employer records the unreturned equipment and its EUR 150 value as an employer receivable; the final run recovers EUR 150 from amounts due."
     },
     {
       "id": "worker_category_stone_entry_seven",
