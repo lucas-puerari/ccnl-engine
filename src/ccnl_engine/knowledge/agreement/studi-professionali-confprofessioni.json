@@ -3862,7 +3862,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "1895c9b80ecf61157ab2f3bf231f0edd86dca172444a025679561efe3696cac5",
+    "source_hash": "82435ba6be357e08ccf123dcfb84471f4d0c36ea620e5158cd46069444050d38",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7641,7 +7641,7 @@
           "parameters.renewals"
         ],
         "rechecks": [],
-        "outcome": "verified",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
@@ -7663,7 +7663,7 @@
           "parameters.health_funds"
         ],
         "rechecks": [],
-        "outcome": "verified",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
@@ -7685,7 +7685,7 @@
           "work_rules.time_supplements.overtime_bands"
         ],
         "rechecks": [],
-        "outcome": "verified",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
@@ -7707,7 +7707,7 @@
           "work_rules.time_supplements.supplement_bands"
         ],
         "rechecks": [],
-        "outcome": "verified",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
@@ -7729,7 +7729,7 @@
           "work_rules.sickness_rules"
         ],
         "rechecks": [],
-        "outcome": "verified",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
