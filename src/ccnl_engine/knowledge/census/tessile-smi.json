@@ -1145,7 +1145,7 @@
       "calculation": "paid_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement salary protection during non-CIG employer-ordered suspension; collect variant-specific test."
+      "remediation": "Capitolo VIII p. 171: up to EUR 1853.17 monthly at level 3; no employer-ordered non-CIG paid suspension event retaining full salary."
     },
     {
       "id": "paid_suspension_silk_finishing_superspecialists",
@@ -1781,11 +1781,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_finishing_printers",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cotton finishing printer first-three-days sickness at 2/3; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay"
+      ],
+      "remediation": "Capitolo VIII, p. 171-172: FINIMENTO COTONIERO - Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
     },
     {
       "id": "sickness_cotton_machine_printers",
@@ -1796,11 +1798,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_machine_printers",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cotton printer sickness 2/3 first 3 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay"
+      ],
+      "remediation": "Capitolo VIII, p. 171: Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
     },
     {
       "id": "sickness_cotton_spinning_assistants",
@@ -1811,11 +1815,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_spinning_assistants",
-      "rule": "ccnl/tessile-smi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement spinning assistant sickness 2/3 first 3 days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay"
+      ],
+      "remediation": "Capitolo VIII, p. 171: Coadiutori di assistenti di filatura receives two thirds for the first three sick days; role-selected waiting pay."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -2209,7 +2215,7 @@
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement holiday top up during CIG and collect a variant-specific test."
+      "remediation": "Art. 91 p. 95: EUR 71.28 per holiday at level 3; no CIG insurer-offset holiday top-up for operai, including beyond week two on 25 April and 1 May."
     },
     {
       "id": "sunday_holiday_operai_overlap_1_26",
@@ -2376,11 +2382,13 @@
         "section": "Capitolo VIII"
       },
       "discriminant": "cotton_spinning_assistants_month",
-      "rule": "ccnl/tessile-smi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement spinning assistant one-month notice; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_cotton_notice_text.py::test_spinning_assistant_one_month_notice"
+      ],
+      "remediation": "Capitolo VIII, p. 171: “il periodo di preavviso ... è stabilito in un mese”; role-specific calendar month for both exits."
     },
     {
       "id": "termination_notice_fixed_term_half",

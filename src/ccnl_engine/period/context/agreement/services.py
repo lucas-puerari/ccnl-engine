@@ -148,6 +148,7 @@ def load_contract(
         _category(ccnl, request),
         request.contract_type,
         request.level_code,
+        request.roles,
     )
     ccnl = with_category_months(ccnl, _category(ccnl, request))
     ccnl = with_term_comporto(

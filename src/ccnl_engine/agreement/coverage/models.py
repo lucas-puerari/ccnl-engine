@@ -225,6 +225,7 @@ class CCNLWorkRules(BaseModel):
         default_factory=dict
     )
     sickness_rules_by_level: Mapping[str, SicknessRules] = Field(default_factory=dict)
+    sickness_rules_by_role: Mapping[str, SicknessRules] = Field(default_factory=dict)
     injury_rules_by_category: Mapping[WorkerCategory, InjuryRules] = Field(
         default_factory=dict
     )

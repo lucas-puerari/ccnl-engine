@@ -736,7 +736,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 171,
-      "quote": "la retribuzione mensile non subirà riduzioni.",
+      "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni.",
       "requirement_ids": [
         "paid_suspension_cotton_employer_ordered"
       ]
@@ -1440,7 +1440,7 @@
       "clause": "Art. 91",
       "text": 0,
       "page": 95,
-      "quote": "la differenza tra quanto corrisposto dall’Ente previdenziale",
+      "quote": "In caso di intervento della cassa integrazione guadagni rimane a carico dell’azienda, limitatamente alle prime due settimane di sospensione, la differenza tra quanto corrisposto dall’Ente previdenziale ed il normale trattamento di festività. Fanno eccezione le festività di cui ai numeri 4) e 5) per le quali il trattamento integrativo sarà ugualmente corrisposto dall’azienda anche oltre le due settimane di sospensione.",
       "requirement_ids": [
         "sunday_holiday_operai_cig"
       ]

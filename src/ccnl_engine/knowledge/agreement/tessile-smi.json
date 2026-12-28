@@ -3548,7 +3548,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "53ff4fbe1a9639f37903539243e0678bb6becda8f852b06ad238981431e9cd26",
+    "source_hash": "09cd5a98b70c499a589014acb0b18cfd221a0332730956db5a544811629edbfa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6241,6 +6241,50 @@
           "days": 7,
           "acts_from": "2025-01-01",
           "starts": "same_day"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "2S",
+            "3",
+            "3S",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "roles": [
+            "cotton_spinning_assistant"
+          ],
+          "months": 1,
+          "acts_from": "2022-01-31"
+        },
+        {
+          "levels": [
+            "1",
+            "2",
+            "2S",
+            "3",
+            "3S",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "roles": [
+            "cotton_spinning_assistant"
+          ],
+          "months": 1,
+          "acts_from": "2022-01-31"
         }
       ],
       "starts": "day_after",
@@ -6928,6 +6972,137 @@
           "verified_at": "2026-12-28T14:06:03+01:00",
           "verification_status": "verified"
         }
+      }
+    },
+    "sickness_rules_by_role": {
+      "cotton_machine_printer": {
+        "carenza_integration_rate": "0.6666666666666666666666666667",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
+        "max_duration_days": 394,
+        "disabled_comporto_days": 456,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394
+          }
+        ],
+        "net_basis": true,
+        "day_bands": [
+          {
+            "day_from": 181,
+            "integration_rate": "0.50"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "171",
+            "section": "Capitolo VIII, Stampatori a macchina",
+            "quote": "La normale retribuzione mensile degli stampatori a cilindro o a rulli, nel caso di assenza per malattia, verrà corrisposta per i primi tre giorni di assenza nella misura di due terzi"
+          },
+          "transformation": "First three waiting days: two thirds of the normal monthly pay at the daily sickness quota. From day four the ordinary art. 94 rules apply."
+        },
+        "counted_indemnity": "monthly_pay",
+        "owed": {
+          "wage_guarantee": true
+        },
+        "after_probation": true
+      },
+      "cotton_spinning_assistant": {
+        "carenza_integration_rate": "0.6666666666666666666666666667",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
+        "max_duration_days": 394,
+        "disabled_comporto_days": 456,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394
+          }
+        ],
+        "net_basis": true,
+        "day_bands": [
+          {
+            "day_from": 181,
+            "integration_rate": "0.50"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "171",
+            "section": "Capitolo VIII, Coadiutori di assistenti di filatura",
+            "quote": "Malattia: per i primi tre giorni di assenza la ditta corrisponderà i due terzi della normale retribuzione"
+          },
+          "transformation": "First three waiting days: two thirds of the normal monthly pay at the daily sickness quota. From day four the ordinary art. 94 rules apply."
+        },
+        "counted_indemnity": "monthly_pay",
+        "owed": {
+          "wage_guarantee": true
+        },
+        "after_probation": true
+      },
+      "cotton_finishing_printer": {
+        "carenza_integration_rate": "0.6666666666666666666666666667",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
+        "max_duration_days": 394,
+        "disabled_comporto_days": 456,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394
+          }
+        ],
+        "net_basis": true,
+        "day_bands": [
+          {
+            "day_from": 181,
+            "integration_rate": "0.50"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "171-172",
+            "section": "Capitolo VIII, FINIMENTO COTONIERO - Stampatori a macchina",
+            "quote": "La normale retribuzione mensile degli stampatori a cilindri o a rulli, nel caso di assenza per malattia, verrà corrisposta per i primi tre giorni di assenza nella misura dei due terzi"
+          },
+          "transformation": "First three waiting days: two thirds of the normal monthly pay at the daily sickness quota. From day four the ordinary art. 94 rules apply."
+        },
+        "counted_indemnity": "monthly_pay",
+        "owed": {
+          "wage_guarantee": true
+        },
+        "after_probation": true
       }
     }
   },
@@ -9174,6 +9349,74 @@
           "In addition to the 22% indirect pay, the home worker receives 0.50% of tariff earnings as a separate flat payment: EUR 5 on EUR 1,000.",
           "The additional EUR 5 increases the TFR deduction basis from EUR 1,240 to EUR 1,245: EUR 74 reserved less EUR 6.225 deducted rounds to EUR 67.77, not the previously tested EUR 67.80."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-cotton-sick",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T21:10:17.946298+01:00 Capitolo VIII pp. 171-172: the first three sick days of three cotton roles.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules_by_role",
+          "census.sickness_cotton_machine_printers",
+          "census.sickness_cotton_spinning_assistants",
+          "census.sickness_cotton_finishing_printers"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "All three named roles receive two thirds of normal monthly pay on sick days 1-3; ordinary sickness returns from day 4. At level 3 in March 2026 one day is EUR 1853.17 / 26 x 2 / 3 = EUR 47.52."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-cotton-notice",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T21:10:17.946298+01:00 Capitolo VIII p. 171: spinning assistant dismissal and resignation notice.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.notice",
+          "census.termination_notice_cotton_spinning_assistants_month"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Both exits require one calendar month, not thirty days. Role-specific bands override general level bands."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-cotton-open",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T21:10:17.946298+01:00 Art. 91 p. 95 and Capitolo VIII p. 171: holiday during CIG and non-CIG suspension.",
+        "independence": "same_process",
+        "checked": [
+          "census.sunday_holiday_operai_cig",
+          "census.paid_suspension_cotton_employer_ordered"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "A CIG holiday needs the difference from the insurer for the first two weeks; 25 April and 1 May continue beyond. The cotton non-CIG employer-ordered suspension leaves monthly pay unreduced. Neither can be represented as a payable event by the current rules."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

@@ -95,6 +95,7 @@ def with_sickness_in_force(
         apprentice,
         *by_category.values(),
         *by_level.values(),
+        *work.sickness_rules_by_role.values(),
         *work.apprentice_sickness_rules_by_category.values(),
     )
     if not any(r.changes for r in every if r is not None):
@@ -113,6 +114,9 @@ def with_sickness_in_force(
             k: r.in_force(day) for k, r in by_category.items()
         },
         "sickness_rules_by_level": {k: r.in_force(day) for k, r in by_level.items()},
+        "sickness_rules_by_role": {
+            k: r.in_force(day) for k, r in work.sickness_rules_by_role.items()
+        },
         "apprentice_sickness_rules_by_category": {
             k: r.in_force(day)
             for k, r in work.apprentice_sickness_rules_by_category.items()
@@ -126,6 +130,7 @@ def with_sickness_variant(
     category: WorkerCategory | None,
     contract_type: object,
     level_code: str | None = None,
+    roles: frozenset[str] | None = None,
 ) -> CCNL:
     """Return ``ccnl`` with the sickness and leave rules of the worker's kind.
 
@@ -158,7 +163,16 @@ def with_sickness_variant(
     work = ccnl.work_rules
     if work is None:
         return ccnl
-    rules = None if level_code is None else work.sickness_rules_by_level.get(level_code)
+    rules = next(
+        (
+            work.sickness_rules_by_role[role]
+            for role in sorted(roles or ())
+            if role in work.sickness_rules_by_role
+        ),
+        None,
+    )
+    if rules is None and level_code is not None:
+        rules = work.sickness_rules_by_level.get(level_code)
     if rules is None and isinstance(contract_type, Apprentice):
         rules = _apprentice_rules(ccnl, work, contract_type, category)
     if rules is None and category is not None:

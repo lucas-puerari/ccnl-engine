@@ -173,6 +173,7 @@ def plan_year(
         parse_worker_category(worker.category),
         worker.contract_type,
         worker.level_code,
+        worker.roles,
     )
     kind = worker_facts(worker, load_national_holidays())
     unpaid, unknown = plan_unpaid_days(plan, schedule.runs, own_rules)
