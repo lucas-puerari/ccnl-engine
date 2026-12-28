@@ -2758,7 +2758,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "dd1cbf3fa7b394b80894e07a91be0b4d19175cccb6ba5a77556a9c25ce6bf776",
+      "source_hash": "c0788c759178f36f7e9a9ad2c371fd6227a23d1cb1e5106c5d68ff3146b41b97",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/bancari-abi.json.gz",

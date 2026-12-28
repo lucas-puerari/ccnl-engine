@@ -1123,7 +1123,7 @@
       "calculation": "long_term_care",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 72(2), p. 186: '€ 100 pro capite a carico dell’impresa, da versare entro il mese di gennaio': insurer premium, not worker pay."
+      "remediation": "Art. 72(2), p. 186: '€ 100 pro capite a carico dell'impresa, da versare entro il mese di gennaio': insurer premium, not worker pay."
     },
     {
       "id": "maternity_full_pay",
@@ -1685,7 +1685,7 @@
       "calculation": "relocation_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 119(11), p. 282: 'rimborso delle spese di viaggio e di trasporto ... (escluse te diarie)': documented costs after exit, not wages."
+      "remediation": "Art. 119(11), p. 282: 'rimborso delle spese di viaggio e di trasporto': documented costs after exit, not wages; no per diem."
     },
     {
       "id": "relocation_allowance_quadri_family",
@@ -1715,7 +1715,7 @@
       "calculation": "relocation_allowance",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 97(11), p. 236: 'rimborso delle spese di viaggio e di trasporto ... (escluse le diarie)': post-exit costs, not wages."
+      "remediation": "Art. 97(11), p. 236: 'rimborso delle spese di viaggio e di trasporto': post-exit costs, not wages; no per diem."
     },
     {
       "id": "relocation_allowance_quadri_salary_percentage",
