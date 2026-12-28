@@ -58,11 +58,7 @@ net pay can be paid, the cost cannot be reported as complete. So does an INAIL
 rate the employer does not state (`EmployerProfile.inail_rate`), unless it
 states `InailCoverage.NOT_APPLICABLE` or the sector sets the rate.
 
-```python
-if not result.is_payable:
-    for blocker in result.blockers:
-        print(blocker.code.value, blocker.feature, blocker.detail)
-```
+See the complete [assurance example](#reading-the-assurance) for code that inspects blockers.
 
 Known simplifications of the model are part of the answer:
 `result.assurance.limitations` lists the model limitations that apply to the
@@ -82,7 +78,7 @@ nothing due still records a decision with amount 0.
 Every posted amount rests on at least one decision: the base stages (pay
 chain, INPS, TFR, IRPEF) record one each, and a rate or amount the caller
 supplies in place of a rule is recorded with origin `caller_supplied`. See
-[Decisions](reading-a-result.md).
+[Decisions and versioning](decisions.md#decisions-and-attribution).
 
 ### 3. Capability report
 
@@ -162,7 +158,7 @@ does not report its gap as well.
 
 A `derived` rule (taken from a cited document location, with no recorded
 human check) lowers the evidence axis but does not block on its own. Only
-<!-- trust:rules-verified -->10576<!-- /trust:rules-verified --> payable rules of
+<!-- trust:rules-verified -->10920<!-- /trust:rules-verified --> payable rules of
 the bundle are `verified`, so requiring `verified` would block almost every
 result; the evidence axis keeps the difference visible instead.
 
@@ -172,31 +168,24 @@ on `code`, `feature` and `detail`, not on the sentence.
 ### What the bundle gives
 
 A result is payable when every fact it reads is stated and every rule it
-executes is at least `derived`. Two CCNLs reach it in CI: Metalmeccanico
-Federmeccanica, verified by AI, in `operational` mode, and Concia UNIC, a
-`draft`, in `simulation`
-(`tests/integration/ccnl_engine/api/test_engine_modes.py`, whose employer
-owes no INAIL premium). The ordinary month of the Federmeccanica validation
-packet is payable in `operational` with an INAIL rate stated, and its
-employer cost is blocked without one
-(`tests/integration/ccnl_engine/contribution/test_inail_employer_cost.py`).
+executes is at least `derived`. In operational mode, draft readiness blocks
+payment; simulation reports it without enforcing it. An employer whose
+INAIL rate is required must state it for employer cost to be payable.
 
-Stating only the common facts is not enough. For the first level of each
-CCNL, a regular run of June 2026 with no event, for a new hire whose
-residence and empty family are stated, is not payable:
+Stating only the common facts is not enough. For any run, inspect its
+blockers for the facts and rules that apply:
 
 - a fact the engine does not assume is still missing: the opening state of
   the year, the other employers and the income of the current year, the TFR
   destination of a company under the Tesoreria rule, and the INAIL rate of
   the employer's position (on the employer cost only) unless the sector
   sets one;
-- a rule the run executes is `assumed`: the municipal surtax of a comune with
-  no delibera for the year and, for most CCNLs, the base salary, since
-  <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
-  CCNLs cite no clause for their number of monthly payments;
-- for some CCNLs, an `open_limitation` that concerns every ordinary month (an
-  INPS rate reused from another sector, a salary table read from a proxy
-  source).
+- a rule the run executes is `assumed`, such as a municipal surtax row that
+  still needs a final applicable delibera; inspect the rule's provenance.
+  The bundle has <!-- trust:extra-months-assumed -->0 of 137<!-- /trust:extra-months-assumed -->
+  CCNLs without a cited clause for their number of monthly payments;
+- an `open_limitation` that applies to the selected contract and scenario,
+  such as a proxy source for a salary table.
 
 Without the residence or the family, each run also carries a
 `requirement_unresolved` blocker per unknown fact. None has a coverage gap:
@@ -289,67 +278,9 @@ blocks the runs after it and the conguaglio of its year
 
 ## Model limitations
 
-A known simplification of the model is data, not a comment. The registry has
-<!-- trust:limitations-total -->209<!-- /trust:limitations-total --> `ModelLimitation`
-entries: one per `simplification` note of a CCNL file that can move an
-amount, and <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine -->
-engine limitations of code paths several CCNLs share
-(`knowledge/limitation/engine.json`: the apprenticeship midpoint and
-the apprentice seniority increment, both resolved; a percentage
-apprenticeship reducing an allowance whose `apprenticeship_pct_relevant` flag
-the data leaves at its default; two sickness paths).
-A CCNL whose midpoint components are unsourced carries its own
-`<ccnl_id>/apprenticeship_midpoint_components` limitation. A CCNL that declares no
-apprentice seniority amount carries its own `<ccnl_id>/apprentice_seniority`
-limitation, recorded when an apprentice has matured increments the level
-pays. Each entry has a stable `id`, the `capability` and `variant` it
-limits, the `rulesets` and dates it affects, a `monetary_impact` (`yes`,
-`no`, `unknown`), a `status` (`open`, `resolved`), its `source` and a
-`remediation`.
+An applicable open limitation with a monetary impact blocks payability. Inspect `result.assurance.limitations` and `result.blockers` for the run, then read the [contract page](../contracts/index.md) for its CCNL-specific coverage notes. Engine-wide limitations are reported separately from contract notes.
 
-The <!-- trust:simplification-notes -->219<!-- /trust:simplification-notes -->
-simplification notes of the bundle each state their impact on what the engine
-computes from the bundle:
-<!-- trust:simplification-yes -->116<!-- /trust:simplification-yes --> `yes`,
-<!-- trust:simplification-unknown -->57<!-- /trust:simplification-unknown --> `unknown`
-and <!-- trust:simplification-no -->46<!-- /trust:simplification-no --> `no` (the
-engine refuses the case, or takes the value from the caller). A file whose
-note can move an amount without declaring a limitation does not load, so the
-bundle build fails on an unmapped note.
-
-A limitation applies to a run only when its predicate holds. Its trigger
-classifies it by obligation:
-
-- <!-- trust:limitations-owed -->8<!-- /trust:limitations-owed -->
-  limitations are `owed`: an amount the CCNL owes for every worker it scopes
-  that the engine does not compute (a health or bilateral fund, a provincial
-  element owed in every province). They apply to every run of the CCNL
-  within their scope, whatever capability the run applies;
-- otherwise the capability it limits applies to the run (an overtime
-  limitation needs an overtime event);
-- the run date, contract type, level, worker category, run kind and seniority
-  fall within its `applies_when` scope (an unknown category or seniority does
-  not rule a run out; one scoped by `hired_by` concerns only who was hired by
-  that day, or whose `Employment.legacy_pay_element` is `True`);
-- an engine limitation applies only when the run takes its code path, and the
-  run records the traversal (an apprentice in a midpoint period of a CCNL
-  whose midpoint components are unsourced);
-- <!-- trust:limitations-outside-input -->82<!-- /trust:limitations-outside-input -->
-  limitations depend on a fact the request cannot express (a hire date before
-  a transitional regime, a fund the worker joins, a sector section): they are
-  documented on the contract page and never recorded on a run. An amount
-  owed for every worker is never `outside_input`, even when the request has
-  no field for it: it is `owed`.
-
-Every applicable limitation is listed in `result.assurance.limitations`; an
-open one with impact `yes` or `unknown` adds an `open_limitation` blocker.
-The limitation names the `totals` it can make wrong (`net_pay`,
-`employer_cost`, both by default) and its blocker carries them: a fund only
-the employer pays leaves `is_employer_cost_complete` false and
-`is_net_pay_payable` true, and `is_payable` false.
-Open limitations with an impact also lower the capability they limit to
-`partial` in the [capability matrix](../contracts/capability-matrix.md), and
-each contract page lists its limitations under "Known simplifications".
+The current registry has <!-- trust:limitations-total -->202<!-- /trust:limitations-total --> limitations, including <!-- trust:limitations-engine -->36<!-- /trust:limitations-engine --> engine-wide entries. <!-- trust:limitations-owed -->5<!-- /trust:limitations-owed --> concern amounts owed in every applicable run; <!-- trust:limitations-outside-input -->82<!-- /trust:limitations-outside-input --> concern facts the request cannot express. The bundle records <!-- trust:simplification-notes -->212<!-- /trust:simplification-notes --> simplification notes: <!-- trust:simplification-yes -->110<!-- /trust:simplification-yes --> with monetary impact, <!-- trust:simplification-unknown -->56<!-- /trust:simplification-unknown --> with unknown impact and <!-- trust:simplification-no -->46<!-- /trust:simplification-no --> without monetary impact. For a specific run, use its blockers rather than these totals.
 
 ## Assurance axes
 

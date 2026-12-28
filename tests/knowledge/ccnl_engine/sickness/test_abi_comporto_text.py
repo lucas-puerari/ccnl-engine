@@ -47,6 +47,7 @@ def _ten_days(
     *,
     window: bool = False,
     kind: SeriousIllnessKind | None = None,
+    dialysis: bool = False,
 ) -> Decimal:
     """Calculate ten days entirely within a band without an INPS indemnity.
 
@@ -66,7 +67,15 @@ def _ten_days(
         ),
     )
     episode = SicknessEpisode(
-        "illness", _START, _START + timedelta(days=999), serious_illness_kind=kind
+        "illness",
+        _START,
+        _START + timedelta(days=999),
+        serious_illness_kind=kind,
+        excluded_comporto_days=(
+            tuple(_START + timedelta(days=n) for n in range(10, 20))
+            if dialysis
+            else None
+        ),
     )
     span = (_START + timedelta(days=first - 1), _START + timedelta(days=first + 8))
     segments = classify_days(episode, span, SicknessHistory(), pay)
@@ -96,6 +105,15 @@ def test_severe_disability_one_and_a_half_times() -> None:
     assert _ten_days(132, 531, kind=SeriousIllnessKind.SEVERE_DISABILITY) == Decimal(
         1000
     )
+
+
+def test_dialysis_days_do_not_exhaust_the_sickness_pay() -> None:
+    """Art. 66 c. 6, PDF p. 173: ten dialysis days do not count.
+
+    At EUR 100/day, days 181-190 stay in the 180 paid days after ten
+    earlier treatment days are excluded: 10 x EUR 100 = EUR 1,000.
+    """
+    assert _ten_days(0, 181, dialysis=True) == Decimal(1000)
 
 
 def test_oncology_twice_the_ordinary_period() -> None:

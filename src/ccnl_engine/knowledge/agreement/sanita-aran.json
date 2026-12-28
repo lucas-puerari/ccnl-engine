@@ -5085,7 +5085,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "b28378d900c9f81568c16cd873934eb0790f58d061c6e55932f2c81c65469520",
+    "source_hash": "3f3a85545cf545c3e7733d2b82a309b7cd0d2bdaa391cc1c0b255a6b3efa746b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5208,7 +5208,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -5234,7 +5235,8 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
-            }
+            },
+            "transformation": "Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 13.288 euro an hour: about 1.99 more by day, 2.66 at night."
           },
           "levels": [
             "SUPPORTO",
@@ -5258,7 +5260,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -5284,7 +5287,8 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
-            }
+            },
+            "transformation": "Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 13.288 euro an hour: about 1.99 more by day, 2.66 at night."
           },
           "levels": [
             "SUPPORTO",
@@ -5452,7 +5456,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "levels": [
             "PROFESSIONISTI"
@@ -5502,7 +5507,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "levels": [
             "PROFESSIONISTI"
@@ -7217,6 +7223,27 @@
         ],
         "findings": [
           "The days were counted as ordinary sickness: past the ninth month a nurse had 229.82 a month less, past the twelfth 1,149.10 less, and the run was blocked. They are now out of the counts and paid in full."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-sanita-aran-sunday-rest",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          }
+        ],
+        "findings": [
+          "The festive band also covers a Sunday worked with the weekly rest on another day. On a base of 13.288 euro an hour: about 1.99 more by day, 2.66 at night."
         ]
       }
     ],

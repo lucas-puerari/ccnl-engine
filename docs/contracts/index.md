@@ -21,7 +21,8 @@ No percentage blends them: a contract can be fully covered and still be a
 draft whose values nobody checked again.
 
 - **Coverage:** what the engine computes, from the capability registry of
-  2027. **Core** is the path every run takes; **Limits** names the
+  2027. **Core** means evaluated or ruled out on every run. A core capability
+  need not post an amount: it may decide that no payment is due. **Limits** names the
   capabilities this contract's data leave partial (a `missing` note, or a
   model limitation with a monetary impact). The scenario features and the
   ones outside the input are the same for every contract and are listed
@@ -134,8 +135,8 @@ draft whose values nobody checked again.
 | 2 | C011 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | metalmeccanico | 1,584,560 | 2025 | ✅ | — | 106 / 18 / 0 / 0 | 104 of 104 | 🤖 |
 | 3 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | Pubblica Amministrazione | 1,254,737 | 2026 | ✅ | — | 26 / 15 / 0 / 0 | 13 of 47 | 📝 |
 | 4 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | Pubblica Amministrazione | 1,254,737 | 2026 | ✅ | — | 34 / 8 / 0 / 0 | 15 of 130 | 📝 |
-| 5 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | 1,254,737 | 2026 | ✅ | termination_notice | 60 / 45 / 0 / 0 | 8 of 353 | 📝 |
-| 6 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | 1,254,737 | 2026 | ✅ | — | 22 / 9 / 0 / 0 | 8 of 114 | 📝 |
+| 5 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | 1,254,737 | 2026 | ✅ | termination_notice | 60 / 45 / 0 / 0 | 9 of 354 | 📝 |
+| 6 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | 1,254,737 | 2026 | ✅ | — | 22 / 9 / 0 / 0 | 9 of 115 | 📝 |
 | 7 | S305 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | Pubblica Amministrazione | 1,254,737 | 2026 | ✅ | — | 4 / 6 / 0 / 0 | not surveyed | 📝 |
 | 8 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | lavoro domestico | 804,464 | — | ⚠️ | base_salary | 47 / 16 / 0 / 0 | 69 of 69 | 🤖 |
 | 9 | H501 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | lavoro domestico | 804,464 | — | ⚠️ | base_salary | 24 / 5 / 0 / 0 | 68 of 68 | 🤖 |
@@ -146,19 +147,19 @@ draft whose values nobody checked again.
 | 14 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | 562,729 | 2024 | ✅ | — | 64 / 9 / 0 / 0 | 11 of 125 | 📝 |
 | 15 | H052 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | Turismo | 562,729 | 2024 | ✅ | — | 85 / 2 / 0 / 0 | 169 of 169 | 🤖 |
 | 16 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | 562,729 | 2024 | ⚠️ | base_salary | 75 / 2 / 0 / 0 | 167 of 167 | 🤖 |
-| 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537,450 | 2025 | ⚠️ | base_salary | 78 / 26 / 0 / 0 | 114 of 131 | 📝 |
+| 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537,450 | 2025 | ⚠️ | base_salary | 78 / 26 / 0 / 0 | 115 of 132 | 📝 |
 | 18 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | logistica | 531,762 | 2024 | ✅ | — | 201 / 3 / 0 / 0 | 119 of 119 | 🤖 |
 | 19 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | logistica | 531,762 | 2024 | ✅ | — | 183 / 29 / 0 / 0 | 151 of 151 | 🤖 |
 | 20 | C030 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | metalmeccanico | 513,858 | 2024 | ✅ | — | 177 / 41 / 0 / 0 | 203 of 203 | 🤖 |
 | 21 | C018 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | metalmeccanico | 383,068 | — | ⚠️ | base_salary | 106 / 15 / 0 / 0 | 185 of 185 | 🤖 |
-| 22 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | 382,820 | 2026 | ✅ | — | 22 / 21 / 0 / 0 | 11 of 168 | 📝 |
+| 22 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | 382,820 | 2026 | ✅ | — | 22 / 21 / 0 / 0 | 12 of 169 | 📝 |
 | 23 | T151 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | servizi socio-assistenziali | 370,134 | — | ✅ | — | 80 / 59 / 0 / 0 | 117 of 117 | 🤖 |
 | 24 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | multiservizi | 368,373 | — | ⚠️ | base_salary | 143 / 16 / 0 / 0 | 78 of 81 | 📝 |
 | 25 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | 368,373 | — | ⚠️ | base_salary | 173 / 24 / 0 / 0 | 78 of 78 | 🤖 |
 | 26 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | 366,342 | 2025 | ⚠️ | inps_employer | 60 / 10 / 0 / 0 | 302 of 302 | 🤖 |
 | 27 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | 366,342 | — | ✅ | — | 103 / 22 / 0 / 0 | 89 of 89 | 🤖 |
-| 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317,554 | — | ⚠️ | base_salary, sickness, tfr | 58 / 35 / 0 / 0 | 136 of 150 | 🤖 |
-| 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291,295 | 2023 | ⚠️ | base_salary, sunday_holiday | 60 / 2 / 0 / 0 | 54 of 233 | 📝 |
+| 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317,554 | — | ✅ | — | 59 / 35 / 0 / 0 | 149 of 149 | 🤖 |
+| 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291,295 | 2023 | ⚠️ | base_salary, sunday_holiday | 401 / 2 / 0 / 0 | 130 of 233 | 📝 |
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215,950 | — | ⚠️ | base_salary | 429 / 3 / 0 / 0 | 157 of 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210,296 | — | ✅ | — | 290 / 10 / 0 / 0 | 40 of 331 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195,873 | — | ⚠️ | base_salary | 110 / 11 / 0 / 0 | 153 of 153 | 🤖 |
@@ -170,8 +171,8 @@ draft whose values nobody checked again.
 | 38 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | 143,396 | 2024 | ✅ | — | 89 / 8 / 0 / 0 | not surveyed | 📝 |
 | 39 | T141 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | servizi socio-assistenziali | 134,985 | — | ✅ | — | 71 / 1 / 0 / 0 | 192 of 192 | 🤖 |
 | 40 | N/A | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile | 133,775 | 2025 | ✅ | termination_notice | 73 / 130 / 0 / 0 | 16 of 64 | 📝 |
-| 41 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | Pubblica Amministrazione | 133,021 | 2026 | ✅ | — | 5 / 10 / 0 / 0 | 12 of 100 | 📝 |
-| 42 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | Pubblica Amministrazione | 133,021 | 2026 | ✅ | — | 40 / 7 / 0 / 0 | 7 of 116 | 📝 |
+| 41 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | Pubblica Amministrazione | 133,021 | 2026 | ✅ | — | 5 / 10 / 0 / 0 | 13 of 101 | 📝 |
+| 42 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | Pubblica Amministrazione | 133,021 | 2026 | ✅ | — | 40 / 7 / 0 / 0 | 8 of 117 | 📝 |
 | 43 | K411 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | telecomunicazioni | 132,714 | 2025 | ✅ | — | 29 / 40 / 0 / 0 | 21 of 174 | 📝 |
 | 44 | H515 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | acconciatura ed estetica | 129,883 | — | ✅ | — | 50 / 2 / 0 / 0 | 88 of 88 | 🤖 |
 | 45 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | 123,298 | 2025 | ✅ | — | 140 / 41 / 0 / 0 | 11 of 524 | 📝 |
@@ -246,7 +247,7 @@ draft whose values nobody checked again.
 | 114 | T511 | [CCNL Gruppo ANAS](anas.md) | anas spa - personale non dirigente | 6,753 | 2025 | ✅ | — | 41 / 18 / 0 / 0 | 4 of 108 | 📝 |
 | 115 | G211 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | cinema | 6,427 | — | ✅ | — | 74 / 6 / 0 / 0 | 10 of 71 | 📝 |
 | 116 | I911 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | Trasporto a fune | 6,364 | 2025 | ✅ | — | 43 / 12 / 0 / 0 | 6 of 102 | 📝 |
-| 117 | S025 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | Pubblica Amministrazione | 6,169 | 2025 | ✅ | termination_notice | 6 / 16 / 0 / 0 | 6 of 106 | 📝 |
+| 117 | S025 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | Pubblica Amministrazione | 6,169 | 2025 | ✅ | termination_notice | 6 / 16 / 0 / 0 | 7 of 107 | 📝 |
 | 118 | H124 | [CCNL Dipendenti delle Farmacie Municipalizzate (ASSOFARM)](farmacie-municipalizzate-assofarm.md) | Farmacie municipalizzate e partecipate da enti locali | 5,401 | 2022 | ✅ | — | 86 / 13 / 0 / 0 | 2 of 36 | 📝 |
 | 119 | V925 | [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | Organizzazioni sindacali nazionali e territoriali | 5,272 | 2023 | ✅ | — | 24 / 13 / 0 / 0 | 2 of 91 | 📝 |
 | 120 | I481 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | Agenzie marittime e aeree | 5,018 | 2024 | ✅ | — | 13 / 32 / 0 / 0 | 8 of 90 | 📝 |

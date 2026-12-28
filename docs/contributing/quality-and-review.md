@@ -14,85 +14,7 @@ Evidence:
 
 - 100% branch coverage: every branch of `src/ccnl_engine` runs in the test suite
 - `mypy --strict`: the type system rules out entire classes of logic error
-- Mutation testing (`mutmut`): the money-moving modules
-  (contributions, IRPEF and its deductions, the trattamento integrativo,
-  the additional 1% IVS, the INPS minimum base, the per-run withholding,
-  the ledger, rounding and the payability assessment) are mutated and the
-  tests of those modules must kill at least 93% of the mutants; 805 of 855
-  (94.2%) on 8 October 2026.  The survivors are mostly the trace text of
-  decisions (source labels, input names).  A pull request that changes one
-  of those modules runs the same campaign on the modules it changes, with
-  the same minimum, so a regression in them cannot merge: 218 of 227 (96.0%) on the deduction and assessment rules changed on
-  15 October 2026.  Every campaign records its commit, date, minimum and
-  modules in `mutants/mutation-score.json`, kept as a workflow artifact: a
-  score without its perimeter and its date is not quoted.  A campaign of
-  the whole perimeter also writes `scripts/quality/mutation/record.json`,
-  versioned with the code, with the score of every module.  Each module
-  must reach 93% on its own, or the floor `baseline.json` gives it: a
-  strong module never hides a weak one in the core.  Scored alone on 24
-  October 2026, the trattamento integrativo rules reached 77.4%, hidden
-  until then by the 96.4% of the core; they took a floor like the other
-  money-path modules below 93%.  By 24 October 2026 every module of the
-  perimeter reached 93% alone and `baseline.json` holds no floor: tests
-  were added where a module's survivors showed an unchecked argument or
-  boundary, and the tests that already exercised a module but were not in
-  the mutmut selection joined it.  A surviving mutant that changes nothing
-  the module computes is classified, with its reason, in
-  `scripts/quality/mutation/equivalent.json` and counts neither as killed
-  nor as survived.  A test keeps the record on the current perimeter and
-  on the minimum of the workflow.  The perimeter also
-  holds the five event handlers that move money (overtime and work-time
-  supplements, sick pay, travel allowances, arrears, termination funds and
-  TFR).  They entered below 93%, so each keeps its own floor in
-  `scripts/quality/mutation/baseline.json`, its score on 15 October 2026
-  (travel 67.8%, termination 86.2%, overtime 86.8%, arrears 87.8%, sick
-  pay 90.6%): a score can rise, never fall, and the floor follows it.
-  Termination reached 100% on 16 October 2026 (138 of 138 mutants killed),
-  once tests traced each bilateral fund and TFR settlement entry to its
-  pay item and its policy; it left the baseline and now counts in the
-  93% minimum of the core. Travel followed on the same day (219 of 219,
-  from 67.8%): tests now cover the night allowance from 18 hours included
-  and in the TFR base, the exempt and taxable parts of the item, the
-  decision trace, and the errors of an amount not in force or not stated;
-  two equivalent mutants were removed by dropping a default argument and a
-  redundant guard. Overtime and supplements reached 98.5% (134 of 136, from
-  86.8%): tests now cover the PdR income ceiling at 80,000 EUR included,
-  the INPS and TFR bases a PdR above it keeps, the premium a bonus is
-  withheld apart as (art. 23 c. 2 lett. b) DPR 600/1973) against a renewal
-  increment and a night supplement taxed with the period, and the policy
-  and band decision traced. The two survivors are equivalent: they send a
-  contract renewal through the PdR ceiling, where its own regime (33,000
-  EUR) already taxes it as ordinary income. Arrears reached 100% (164 of
-  164, from 87.8%): tests now trace arrears of the year (ordinary IRPEF,
-  INPS), of an earlier year (separate tax) and of an unknown one (separate
-  tax as a simulation, with its missing fact) to their decision, item and
-  policy, and the error of a year not yet begun. Sick pay reached 100%
-  (159 of 159, from 90.6%): tests now cover the seniority in the daily
-  quota, the units of each class of days, the INPS share INPS pays directly
-  (not advanced), the carenza paid by the employer alone, a worker paid by
-  the hour (no sick hours deducted) and a carenza left on a Sunday at the
-  start of a month. The baseline is empty: the five handlers count in the
-  93% minimum of the core.  The core twelve scored 859 of
-  917 (93.7%) that day.  On 31 October 2026 the perimeter took the rest
-  of the money path: the end of the employment (notice, NASpI
-  contribution), the deductions from the net pay, the leave, the sickness
-  and the INPS-insured absences entered at 93% or more after new tests,
-  and 65 further modules of contributions, TFR, tax credits, surtaxes,
-  withholdings, IRPEF, variable pay, extra months, pay and working time
-  entered together, 61 of them below 93% with the floor of their score
-  that day in `baseline.json` (from 50.0% to 92.8%): no regression of
-  theirs can merge, and each floor rises as tests kill its survivors.
-  On 19 October 2026 the perimeter grew to the money path of every run:
-  the pay chain elements and their proration, the contributions service,
-  the IRPEF taxable and computation services and the separate taxation,
-  the extra-month settlement and liquidation, the TFR revaluation and
-  provision. Proration (96.9%) and separate taxation (100%) count in the
-  93% of the core; the other eight entered below it and keep a floor in
-  `baseline.json` at their score that day (pay chain elements 62.5%,
-  extra-month liquidation 65.2%, TFR provision 75.0%, extra-month
-  settlement 80.3%, TFR revaluation 82.5%, contributions 83.1%, IRPEF
-  computation 84.8%, IRPEF taxable 88.0%). The checker's default minimum is
-  93%, the one the workflows enforce.
+- Mutation testing measures the money-moving modules. CI enforces 93% per module, with exceptions in `scripts/quality/mutation/baseline.json`. The current score and per-module minimum are in `scripts/quality/mutation/record.json`.
 - Validation matrix: [Validation matrix](../trust/validation-matrix.md), generated
   in CI from the reference cases, the observed payslip replay, the sector
   oracles and the review log, crosses for each CCNL the source,
@@ -199,9 +121,7 @@ Evidence:
   because their part-time, partial month or termination moves every
   printed value; for five of them the headcount was also inferred from the
   rate compared.
-  None replays in full: superminimi, provincial elements and flat overtime
-  have no field in the request. 39 are of years before the bundle's tax
-  years.
+  None of these observed records currently replays in full. For each one, see its `unknown_inputs` for facts the observation does not supply or the engine cannot represent. Do not generalize from old records to all current input types.
 - Legal scenario tests: selected rules (IRPEF, regional and municipal
   surtaxes, substitute-tax regimes, apprenticeship scaling, the withholding
   schedule and others) checked against hand-derived values, in the
@@ -357,10 +277,9 @@ Each value the review checked is `verified` and points to the entry with
 request that records it is merged; the log does not repeat it. Each
 [contract page](../contracts/index.md) renders its log as a review history.
 
-The INPS rates of a sector are verified against a table of the year when one
-exists. Where none exists, the owner accepted on 2026-10-10 a reconstruction
-by component from a table of the year of a sibling sector and the statutes of
-the components that differ: the INPS rates of the industria in genere for
+Verify INPS rates against a sector table for the year when one exists.
+Where none exists, use a sibling sector's table and the statutes of the
+components that differ, and record the derivation in provenance. For example, the INPS rates of the industria in genere for
 2026 are built from the 2026 table of the industria edile (Assimpredil ANCE)
 and the CIGO and CIGS of D.Lgs. 148/2015 arts. 13 and 23.
 The INPS rates of the artigianato for 2026 are built the same way from the
@@ -369,10 +288,8 @@ same table and the exemptions of L. 388/2000 art. 120 and L. 266/2005 art.
 and malattia of a non-construction craft firm have no primary source of the
 year.
 The INPS rates of the industria edile for 2026 are verified on the same
-Assimpredil ANCE table. The terziario has no table of the year: the owner
-accepted on 2026-10-13 the allegato of INPS circ. 117/2022, still in force,
-as the source of its components, with the FIS and CIGS of D.Lgs. 148/2015
-arts. 29 and 23 in force in 2026.
+Assimpredil ANCE table. For terziario, the bundle cites the annex of INPS circ. 117/2022 for its
+components, with FIS and CIGS under D.Lgs. 148/2015 arts. 29 and 23.
 
 The schema gate (`scripts/provenance/check.py --schema`) rejects a
 verified ruleset with an `assumed` or `missing` payable rule in its file or
@@ -381,16 +298,15 @@ without the fields above. These errors have no baseline.
 ## What a review records
 
 `verified` means checked by the review process of the project, not
-checked by an independent person. Today every review of the bundle is an
-AI review (`reviewer_kind` `ai`, `claude-opus-5-5`), and the owner of every
-ruleset is the role `maintainer`. When the run that extracted a value also
+necessarily by a person. See [What is verified](../trust/what-is-verified.md#completeness-and-readiness)
+for the readiness levels. The review log records `reviewer_kind` and the
+ruleset owner. When the run that extracted a value also
 reviews it, an interpretation error shared by both survives the review;
 only an output the engine did not produce (a `verified` reference case,
 see the [validation matrix](../trust/validation-matrix.md)) breaks that dependency.
 
 So that the log says how far each review stands from the extraction, every
-entry of a verified CCNL dated from 24 October 2026 must
-record its `sources`, the fields or values it `checked` and its
+verified CCNL review entry must record its `sources`, the fields or values it `checked` and its
 `independence`; the independence cannot be
 `same_process`, unless a later entry rechecked it: a `separate_model` or
 `human` review, dated on or after it, that names it in `rechecks` and
@@ -432,8 +348,7 @@ read their `scope` and `findings` instead.
 
 ## Evidence for promotion
 
-Promoting a rule to `verified`, or a CCNL to a higher level, is a
-deliberate edit: no script raises a status. The schema gate requires:
+Promoting evidence requires a recorded review by a person or AI model. No script promotes a status automatically. The schema gate requires:
 
 | Claim | Fields |
 |---|---|
@@ -546,8 +461,8 @@ refuses a generated payslip beside it.
 
 #### A pay entered by us
 
-By a decision of the maintainer of 27 December 2026, a CCNL that no payslip,
-official example or program table covers (ANASTE first) may be `ai_verified` when:
+A CCNL with no independent payslip, official example or program table may
+be `ai_verified` when:
 
 - a `separate_model` review has read the whole pay table on the signed text;
 - the program computed contributions, tax, net and TFR on the pay entered by us,

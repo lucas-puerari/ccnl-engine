@@ -99,6 +99,8 @@ class AccrualFacts:
             week, or five where the CCNL counts them in fifths.
         hours_ratio: Part-time ratio of the month the days accrued keep,
             ``None`` under a CCNL that does not pay them at it.
+        vertical_week_ratio: Working days in the part-time week divided by
+            those in the full-time week, ``None`` for horizontal schedules.
     """
 
     year: int
@@ -130,6 +132,7 @@ class AccrualFacts:
     permit_service: MonthService | None = None
     week_days: int = 5
     hours_ratio: Decimal | None = None
+    vertical_week_ratio: Decimal | None = None
 
     @property
     def last_day(self) -> date:

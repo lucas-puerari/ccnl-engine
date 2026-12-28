@@ -1719,7 +1719,9 @@
       "rule": "work_rules.sickness_rules.changes[0].rules.disability_extension",
       "calculation": "sickness",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"
+      ],
       "remediation": "Arts. 120-121, pp. 14-15: protection is for workers non in prova. Certified intensive-support disability without directly attributable illness reaches 270 days under art. 120 c. 2 c); only directly attributable illness reaches 360 days of protection and 300 of pay. Recheck the signed clause on source changes."
     },
     {
@@ -1930,7 +1932,9 @@
       "rule": "work_rules.sickness_rules.changes",
       "calculation": "sickness",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"],
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"
+      ],
       "remediation": "Recheck the signed clause on source changes."
     },
     {
@@ -2174,8 +2178,13 @@
       "calculation": "sickness",
       "state": "implemented",
       "remediation": "Recheck the signed clause on source changes.",
-      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"],
-      "source": {"document_id": "studi-professionali-renewal-2026-12-04", "section": "Arts. 120-121"}
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 120-121"
+      }
     },
     {
       "id": "studi_eeg_june_2029",
@@ -2219,8 +2228,13 @@
       "calculation": "sickness",
       "state": "implemented",
       "remediation": "Recheck the signed clause on source changes.",
-      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"],
-      "source": {"document_id": "studi-professionali-renewal-2026-12-04", "section": "Transitional paragraph 1"}
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Transitional paragraph 1"
+      }
     },
     {
       "id": "studi_tfr_istat_deadline",

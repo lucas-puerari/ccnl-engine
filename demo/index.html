@@ -6,10 +6,7 @@
   <title data-i18n="home.page_title">ccnl-engine · Demo</title>
   <meta name="description" content="Un motore aperto che applica le regole dei contratti nazionali, cita i documenti da cui le prende e dice cosa manca a ogni stima. Scegli cosa provare: funziona tutto nel browser." />
   <link rel="icon" href="favicon.svg?build=WHEEL_BUILD" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.7.50/daisyui.css" integrity="sha384-UwBu1IAWgb8nYSKlFTAgsMdqElJVcwjO1O31z47tHuvyhJ4rgjfif927I0JH2zI1" crossorigin="anonymous" />
+  <link rel="stylesheet" href="vendor/daisyui/daisyui.css?build=WHEEL_BUILD" />
   <link rel="stylesheet" href="style.css?build=WHEEL_BUILD" />
 </head>
 <body>
@@ -17,8 +14,8 @@
 <header>
   <a class="header-logo" href="./">ccnl-engine</a>
   <nav class="header-nav" data-i18n-aria="nav.label" aria-label="Demo">
-    <a href="simulator.html" data-i18n="nav.simulator">Simulatore</a>
-    <a href="payslip.html" data-i18n="nav.payslip">Busta paga</a>
+    <a href="payslip.html" data-i18n="nav.payslip">Controlla</a>
+    <a href="simulator.html" data-i18n="nav.simulator">Simula</a>
   </nav>
   <div class="lang-selector" id="lang-selector">
     <button class="lang-btn" id="btn-it">IT</button>
@@ -43,6 +40,15 @@
   </section>
 
   <section class="tool-grid">
+      <a class="tool-card" href="payslip.html">
+        <h2 data-i18n="home.payslip.title">Controlla una busta paga</h2>
+        <p data-i18n="home.payslip.text">Apri il PDF di un cedolino e confronta i suoi totali con quelli che calcola il motore per lo stesso mese.</p>
+        <dl>
+          <dt data-i18n="home.need">Ti serve</dt><dd data-i18n="home.payslip.need">Un PDF di testo</dd>
+          <dt data-i18n="home.get">Ottieni</dt><dd data-i18n="home.payslip.get">I dati letti, da correggere, e le differenze sui totali</dd>
+        </dl>
+        <span class="tool-go" data-i18n="home.payslip.go">Apri il confronto →</span>
+      </a>
       <a class="tool-card" href="simulator.html">
         <h2 data-i18n="home.simulator.title">Simula un anno di paga</h2>
         <p data-i18n="home.simulator.text">Parti da CCNL e livello e calcola tutte le mensilità dell'anno, dal lordo al netto fino al costo per il datore.</p>
@@ -51,15 +57,6 @@
           <dt data-i18n="home.get">Ottieni</dt><dd data-i18n="home.simulator.get">Lordo, netto e costo dell'anno, mese per mese, con le fonti del CCNL</dd>
         </dl>
         <span class="tool-go" data-i18n="home.simulator.go">Apri il simulatore →</span>
-      </a>
-      <a class="tool-card" href="payslip.html">
-        <h2 data-i18n="home.payslip.title">Controlla una busta paga</h2>
-        <p data-i18n="home.payslip.text">Apri il PDF di un cedolino e confronta i suoi totali con quelli che calcola il motore per lo stesso mese.</p>
-        <dl>
-          <dt data-i18n="home.need">Ti serve</dt><dd data-i18n="home.payslip.need">Un PDF di testo, oppure l'esempio incluso</dd>
-          <dt data-i18n="home.get">Ottieni</dt><dd data-i18n="home.payslip.get">I dati letti, da correggere, e le differenze sui totali</dd>
-        </dl>
-        <span class="tool-go" data-i18n="home.payslip.go">Apri il confronto →</span>
       </a>
   </section>
 

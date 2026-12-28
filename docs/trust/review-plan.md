@@ -2,20 +2,20 @@
 
 # Review plan
 
-The CCNLs of one tax sector share its INPS and tax rules, so the plan groups them by sector: the shared rules are verified once for the group, and the CCNL of the first review round anchors it. Before rules derived from the same source are promoted for the other CCNLs of a group, at least one more CCNL of the group is reviewed in full.
+CCNLs are grouped by tax sector because they share INPS and tax rules. A first contract anchors each group's review. Before promoting rules drawn from the same source for another contract, review one more contract in that group in full. Groups and contracts are ranked by workers covered, then by weak rules. Worker counts are CNEL figures or estimates; repeated counts for sections of one agreement make group totals unsuitable as unique worker totals. An aggregator uses a table service instead of a contracting party or official source and should be re-sourced first.
 
 Groups are ordered by the workers they cover, then by their weak (`assumed` or `missing`) rules; the CCNLs within a group follow the same order. *Aggregator* marks a CCNL whose main source is a table service rather than a contracting party or an official body: its rules are the first to re-source. Workers is the number the CNEL prints for the code of the CCNL, or an estimate where it prints none: the CCNLs of one comparto (such as the four Istruzione e Ricerca sections) repeat its figure, so a group total overstates the workers and serves only to rank the groups.
 
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 697 | 2979 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 697 | 2980 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 326 | 424 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1264 | 4581 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 819 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 83 | 315 | 5 | `operai-agricoli-florovivaisti` |
-| credito | 3 | 384 920 | 0 | 20 | 167 | 0 | `bancari-abi` |
+| credito | 3 | 384 920 | 0 | 20 | 508 | 0 | `bancari-abi` |
 | spettacolo | 4 | 40 347 | 0 | 10 | 248 | 1 | none |
 | enti-pubblici-economici | 1 | 4 000 | 0 | 9 | 61 | 0 | none |
 
@@ -32,7 +32,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`cooperative-sociali`](../contracts/cooperative-sociali.md) | 370 134 | ai_verified | 0 | 59 | 80 | party or official | maintainer | 2027-01-31 |
 | [`multiservizi-anip`](../contracts/multiservizi-anip.md) | 368 373 | draft | 0 | 16 | 143 | party or official | none | none |
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | 368 373 | ai_verified | 0 | 24 | 173 | party or official | maintainer | 2027-04-30 |
-| [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | ai_verified | 0 | 35 | 58 | party or official | maintainer | 2027-04-30 |
+| [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | ai_verified | 0 | 35 | 59 | party or official | maintainer | 2027-04-30 |
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | ai_verified | 0 | 11 | 110 | party or official | maintainer | 2027-04-01 |
 | [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (anchor) | 146 397 | draft | 0 | 2 | 73 | party or official | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | ai_verified | 0 | 1 | 71 | party or official | maintainer | 2027-02-28 |
@@ -187,7 +187,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 
 | CCNL | Workers | Readiness | Weak | Derived | Verified | Source | Owner | Next review |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`bancari-abi`](../contracts/bancari-abi.md) (anchor) | 291 295 | draft | 0 | 2 | 60 | party or official | maintainer | 2027-03-31 |
+| [`bancari-abi`](../contracts/bancari-abi.md) (anchor) | 291 295 | draft | 0 | 2 | 401 | party or official | maintainer | 2027-03-31 |
 | [`assicurazioni-ania`](../contracts/assicurazioni-ania.md) | 57 281 | draft | 0 | 9 | 64 | party or official | none | none |
 | [`bcc-credito-cooperativo`](../contracts/bcc-credito-cooperativo.md) | 36 344 | draft | 0 | 9 | 43 | party or official | maintainer | 2027-06-30 |
 

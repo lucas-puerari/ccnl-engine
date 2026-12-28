@@ -496,6 +496,11 @@
       "yearly": {
         "periods": [
           {
+            "valid_from": "2024-03-01",
+            "valid_until": "2027-01-01",
+            "gap_kind": "not_applicable"
+          },
+          {
             "valid_from": "2027-01-01",
             "valid_until": null,
             "value": "120.00"
@@ -4203,7 +4208,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "3c6b06d12da39dc856373b9600a7878e67679c74fe3911d822a1e1dfcbee3248",
+    "source_hash": "88558ad029148865312c764f3e29f2cc1e88fe6a67b08634ef3f61687ebc3a93",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4439,6 +4444,11 @@
           "kind": "percentage",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
               {
                 "valid_from": "2026-12-04",
                 "valid_until": null,
@@ -4777,6 +4787,11 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
                 "valid_from": "2026-12-04",
                 "valid_until": null,
                 "value": "0.30"
@@ -4818,6 +4833,11 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
                 "valid_from": "2026-12-04",
                 "valid_until": null,
                 "value": "0.30"
@@ -4858,6 +4878,11 @@
           "work": "night_sunday",
           "rate": {
             "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
               {
                 "valid_from": "2026-12-04",
                 "valid_until": null,
