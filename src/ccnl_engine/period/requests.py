@@ -190,6 +190,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     shift_premium_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
+    solidarity_lost_tfr_pay: Decimal | None = None
     thirteenth_shift_months: int | None = None
     fourteenth_shift_months: int | None = None
     piecework_hourly_average: Decimal | None = None

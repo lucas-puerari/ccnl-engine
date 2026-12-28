@@ -1484,7 +1484,7 @@
       "clause": "Allegati A–C",
       "text": 0,
       "page": 201,
-      "quote": "dall’1,50% della quota della tariffa di cottimo pieno",
+      "quote": "dall’1,50% della quota della tariffa di cottimo pieno esclusivamente riferita all’elemento retributivo nazionale",
       "requirement_ids": [
         "supplementary_pension_home_worker_pre_1993"
       ]
@@ -1517,7 +1517,7 @@
       "clause": "Allegato L",
       "text": 0,
       "page": 221,
-      "quote": "l’obbligatorietà del versamento delle quote di Tfr",
+      "quote": "l’obbligatorietà del versamento delle quote di Tfr riferite ai lavoratori interessati dal cds",
       "requirement_ids": [
         "supplementary_pension_solidarity_tfr"
       ]

@@ -10,6 +10,7 @@ from ccnl_engine.compensation.fixed_term.tfr.rules import (
 )
 from ccnl_engine.compensation.home_work.policies import home_work_tfr
 from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tfr
+from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -31,4 +32,10 @@ def extra_tfr_quota(ctx: RunContext) -> Decimal:
     day = contract.tctx.competence
     overtime = overtime_tfr(contract.ccnl, contract.level, events, day)
     nights = non_ordinary_tfr(contract.ccnl, contract.level, events, day)
-    return overtime + nights + supplementary_tfr(ctx) + home_work_tfr(ctx)
+    lost = ctx.request.solidarity_lost_tfr_pay
+    solidarity = (
+        money(lost / contract.year_rules.tfr.accrual_divisor)
+        if lost is not None and contract.ccnl.meta.ccnl_id == "tessile-smi"
+        else 0
+    )
+    return overtime + nights + supplementary_tfr(ctx) + home_work_tfr(ctx) + solidarity

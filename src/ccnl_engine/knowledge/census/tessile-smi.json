@@ -2253,9 +2253,11 @@
       "discriminant": "full_tfr_even_no_ern",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full TFR transfer to Previmoda even with insufficient earnings for ERN contributions; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_solidarity_lost_pay_goes_to_fund_without_ern_contributions"
+      ],
+      "remediation": "PDF p. 220: \"il TFR va comunque versato al Fondo anche in assenza del contributo sull’ERN\"; EUR 100 transfers on EUR 1,350 lost pay."
     },
     {
       "id": "supplementary_pension_home_worker_post_1993",
@@ -2268,9 +2270,11 @@
       "discriminant": "home_worker_post_1993",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home worker post-1993 full TFR substitute contribution; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_post_1993_home_worker_confers_the_whole_tfr_substitute"
+      ],
+      "remediation": "PDF pp. 200-201: \"l’intera indennità sostitutiva\" transfers EUR 67.77 of EUR 1,000 tariff pay after the IVS deduction."
     },
     {
       "id": "supplementary_pension_home_worker_pre_1993",
@@ -2285,7 +2289,7 @@
       "calculation": "supplementary_pension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement home worker pre-1993 pension employer/worker 1.5% and TFR substitute 2%; collect variant-specific test."
+      "remediation": "PDF p. 201: EUR 20 per EUR 1,000 ERN-only tariff is untransferred; engine lacks separate ERN tariff base and 2% substitute quota."
     },
     {
       "id": "supplementary_pension_life_insurance_point_two",
@@ -2313,9 +2317,11 @@
       "discriminant": "maternity_five_months",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Previmoda contributions during first five months of mandatory maternity; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_contributions_continue_in_the_first_five_months_of_maternity"
+      ],
+      "remediation": "PDF p. 220: \"i primi 5 mesi dell’assenza obbligatoria\" accrue EUR 29.08 worker and EUR 43.43 employer on level 4 ERN."
     },
     {
       "id": "supplementary_pension_solidarity_tfr",
@@ -2328,9 +2334,11 @@
       "discriminant": "solidarity_tfr",
       "rule": "ccnl/tessile-smi:supplementary_pension",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full TFR transfer during solidarity contracts and collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_solidarity_lost_pay_goes_to_fund_without_ern_contributions"
+      ],
+      "remediation": "PDF p. 221: \"l’obbligatorietà del versamento delle quote di Tfr\" includes EUR 100 on EUR 1,350 lost pay."
     },
     {
       "id": "supplementary_pension_standard_2_percent_employer",
@@ -2744,7 +2752,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 16 paid annual hours for designated home-worker representatives; collect variant-specific test."
+      "remediation": "PDF p. 201: EUR 171.39 ERN portion for 16 hours at level 3 (1853.17 / 173); missing designated leave hours, annual cap and local cottimo minimum."
     },
     {
       "id": "union_leave_previmoda_assembly_day",
