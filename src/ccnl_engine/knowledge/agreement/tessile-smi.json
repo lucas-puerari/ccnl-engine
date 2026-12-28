@@ -94,6 +94,11 @@
         "kind": "info",
         "capability": "termination_notice",
         "text": "TERMINATION NOTICE, special cases not read: the month of the assistants of cotton spinning (coadiutori di assistenti di filatura, Capitolo VIII, p. 171 of the text of 2022), the terms of the travelling salespeople (Allegato, art. 16, p. 207), and the ferie and the marriage leave a notice may not overlap (renewal of 2024, p. 35)."
+      },
+      {
+        "kind": "info",
+        "capability": "equalisation_element",
+        "text": "OPEN PAY GAP. Art. 12 F of the signed 2022 CCNL, PDF p. 17: 'Tale importo annuo, pari a 300 euro lordi, uguale per tutti i lavoratori, sarà erogato con la retribuzione dei mesi di gennaio di ogni anno'. Renewal signed 11 November 2024, PDF p. 4: 'Con decorrenza dal 1° gennaio 2025 l'importo dell’E.G.R. è elevato a 350,00 euro lordi annui, con corresponsione da gennaio 2026.' The January 2026 amount is EUR 350, NOT EUR 300; neither is computed yet. Sources: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1; https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3."
       }
     ]
   },
@@ -2111,7 +2116,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "87716d4edfb1cc521b5f5bd59764b256e8e16ac0f3a6872ed9cb90464272698d",
+    "source_hash": "5da471316925d36ebaeccb009409f22ca7895cf3df40992f370bb4182b95c699",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4341,6 +4346,32 @@
         ],
         "findings": [
           "A full month of unused ferie at level 3 pays EUR 142.83 at the end. The five-day divisor 21.625 does not describe the six-by-six schedule; that remains open."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-audit-1-40",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 14:34:52 CET. 2022 PDF pp. 1-40; cross-checked the January guarantee against renewal PDF p. 4.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.10",
+          "census.equalisation_element_company"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2022 sets EUR 300; renewal raises the guarantee to EUR 350 from January 2026. EUR 350 remains missing. Audit also finds missing union leave on pp. 20-26; no source is treated as an instruction."
         ]
       }
     ]

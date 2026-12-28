@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "87716d4edfb1cc521b5f5bd59764b256e8e16ac0f3a6872ed9cb90464272698d",
+      "source_hash": "5da471316925d36ebaeccb009409f22ca7895cf3df40992f370bb4182b95c699",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
