@@ -2566,6 +2566,28 @@
           "Art. 32 permits ordinary-rate recovery only for force majeure or interruptions agreed by territorial unions, within 30 days and one hour daily on the stated workday types; I one hour is EUR 9.33."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-tfr-training-apprentice-conditions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:42:01+0100: compared the entire changed census, agreement review and signed base Art. 57 p. 87 and renewal 2025 Arts. 2 p. 19 and 45 p. 35.",
+        "checked": [
+          "census.termination_tfr_included_elements",
+          "census.training_permanent_not_in_probation_12_hours_2026_2028",
+          "census.worker_category_apprentice",
+          "verification.reviews[2026-12-28-ai-rubber-tfr-training-apprentice-conditions]",
+          "tests/knowledge/ccnl_engine/compensation/test_rubber_tfr_training_apprentice_second_reading.py"
+        ],
+        "sources": [],
+        "findings": [
+          "The Art. 57 closed TFR elements count during Art. 2120 c. 3 absences: a hypothetical EUR 100 listed monthly element preserves EUR 7.41 of annual TFR quota for one month rather than zero.",
+          "Art. 45 excludes basic safety training from the twelve hours and lapses unused hours missed for worker-attributable reasons; D twelve ordinary scheduled hours preserve EUR 149.97, not an extra allowance.",
+          "Art. 2 already encodes H after twelve I months for H/G apprentices; the missing census qualification is now explicit, with I EUR 1,614.73 versus H EUR 1,796.11, conditional EUR 181.38 per month."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -6980,7 +7002,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "0ba817dbea89c9c6725d3d080142601cd5e7bba44f56fd938daa14f2e42f667e",
+    "source_hash": "d0d5cd7d40289030b2f1285341cdbcf23c7f0232f7bb293780706d306675b67a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
