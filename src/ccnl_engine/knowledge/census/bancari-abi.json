@@ -250,9 +250,11 @@
       "discriminant": "criminal_case_detention",
       "rule": "ccnl/bancari-abi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed Art. 47 c. 3, signed PDF p. 120: \"alla lavoratrice/lavoratore che sia privato della libertà personale verrà conservato il posto di lavoro con diritto alla retribuzione\". Continue contractual wages during deprivation of liberty for qualifying job-related criminal proceedings, except termination for another cause; test conditions and payment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_paid_protections_text.py::test_approved_paid_absence_retains_the_whole_month[job_related_criminal_detention]"
+      ],
+      "remediation": "The firm must certify duty-related proceedings under Art. 47(2-3); the test does not check eligibility or an unrelated dismissal."
     },
     {
       "id": "base_salary_higher_level_substitution",
@@ -365,9 +367,11 @@
       "discriminant": "precautionary_suspension",
       "rule": "ccnl/bancari-abi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 46 c. 7, signed PDF p. 119: \"conserva, per il periodo relativo, il diritto all’intero trattamento economico\". Keep full wages and service during precautionary removal; no test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_paid_protections_text.py::test_approved_paid_absence_retains_the_whole_month[precautionary_suspension]"
+      ],
+      "remediation": "The test preserves EUR 2,742.34 in March; it does not check the Art. 46(8) right to terminate during suspension."
     },
     {
       "id": "base_salary_probation_employer_month_end",
@@ -962,9 +966,11 @@
       "discriminant": "family_hospital",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay statutory 3-day permit for hospitalisation of parent/spouse/child. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_paid_protections_text.py::test_approved_paid_absence_retains_the_whole_month[family_hospital]"
+      ],
+      "remediation": "The firm verifies actual hospital days and the three-day Art. 64(7) maximum; the test checks one paid day only."
     },
     {
       "id": "leave_foc_contribution",
@@ -1007,9 +1013,11 @@
       "discriminant": "learning_disorder",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay approved school-year care permits for children with certified learning conditions. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_paid_protections_text.py::test_approved_paid_absence_retains_the_whole_month[certified_learning_disorder]"
+      ],
+      "remediation": "The firm verifies public certification and school-year approval under Art. 64(9); the test checks one paid day only."
     },
     {
       "id": "leave_marriage",
