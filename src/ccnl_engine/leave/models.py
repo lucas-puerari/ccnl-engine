@@ -139,7 +139,8 @@ class LeaveRules(BaseModel):
     (``Employment.rota``).  ``flexibility`` sets the permits a flexible week
     earns.  ``banked_overtime`` is the account of the hours of
     ``OvertimeEvent.banked``.  ``period_hours`` pays the days at the hours of
-    the months they matured in.
+    the months they matured in. ``vertical_week_prorated`` scales ferie days
+    by worked weekdays of a stated pattern, never by horizontal hours.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -156,6 +157,7 @@ class LeaveRules(BaseModel):
     flexibility: FlexibilityPermits | None = None
     banked_overtime: OvertimeBank | None = None
     period_hours: PeriodHours | None = None
+    vertical_week_prorated: bool = False
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:

@@ -137,6 +137,10 @@
       {
         "kind": "source",
         "text": "Art. 38 c. 2(b), signed PDF p. 94: \"la parte eccedente verrà compensata con la paga oraria calcolata secondo i criteri stabiliti all’art. 114 del presente contratto e non si applicheranno i limiti stabiliti ai comma 15 e 16 che seguono.\" Transformation: submit actual induction hours above the individual schedule as supplementary hours without premium; three 3A1 hours cost 3 x 2,742.34 / 204.92 = EUR 40.15. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 38 c. 2(a), signed coordinated CCNL PDF p. 93, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana\". Transformation: with a stated three-day WorkPattern of a five-day full-time week, scale the 20-day annual bracket to 12 days; a horizontal schedule keeps 20 days."
       }
     ]
   },
@@ -1933,7 +1937,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "40d6a31dc1b42bcbe2dd9e2d3294157781bf2b0f0faab9c5c173fe383ee749b1",
+    "source_hash": "8cb8145f2b60af49583027cd9f646c68ab7497ff5da1fa798a065ca0fcfe95c1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2995,7 +2999,8 @@
             "review_id": "2026-12-27-gpt-6-sol-ferie-end"
           }
         }
-      }
+      },
+      "vertical_week_prorated": true
     },
     "leave_rules_by_category": {
       "quadro": {
@@ -5999,6 +6004,28 @@
         ],
         "findings": [
           "Unified area EUR 62.75 per day rather than EUR 79.40; larger cities require TravelAllowanceEvent.daily_amount. QD table is EUR 133.665 but the stored two-decimal amount is EUR 133.66."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-vertical-week",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_part_time_vertical",
+          "coverage.notes.18"
+        ],
+        "scope": "Compared art. 38 c. 2(a) PDF p. 93 to March three-day and horizontal-week entitlement and exit pay at 2026-12-28T14:00:13.901573+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Three worked days of five produce 12 not 20 leave days, EUR 59.42 for one accrued March day with a 60% current salary."
         ],
         "outcome": "corrected"
       }

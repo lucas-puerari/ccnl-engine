@@ -73,11 +73,13 @@
         "section": "Art. 38 c. 2(a), signed PDF p. 93"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/bancari-abi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 38 c. 2(a), PDF p. 93: \"il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana\". A three-day, 22.2-hour week at 3A1 yields 20 * 3 / 5 = 12 days, but the existing ferie accrual returns 20. The generic hourly ratio must not reduce ferie days for horizontal part-time; add a vertical-only rule and test before claiming implementation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_vertical_week_text.py::test_a_three_day_week_matures_twelve_not_twenty_ferie_days"
+      ],
+      "remediation": "Art. 38 p. 93: 3/5 week matures 12 days, EUR 59.42 March payout; changes of weekly schedule midyear remain untested."
     },
     {
       "id": "annual_leave_quadri",
