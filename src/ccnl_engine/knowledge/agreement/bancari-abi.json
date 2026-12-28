@@ -15371,7 +15371,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "3b0f4049bf1d1fcf4d86594ed5d4198a5601e0d83822eaa06bf74681b39dbea8",
+    "source_hash": "46e4483b93e22483f249481e130ebf3e1ea169f61c9f4336ff16ad8f60c15ecd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24199,6 +24199,49 @@
         ],
         "outcome": "corrected",
         "id": "2026-12-28-gpt-6-sol-guard-2015-legacy"
+      },
+      {
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Appendix 13, signed coordinated PDF p. 410; checked at 2026-12-28T18:25:07+01:00.",
+        "checked": [
+          "census.family_leave_violence_four_months",
+          "census.leave_gender_violence_four_months"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The signed maximum is three months, not four; art. 63 p. 161 is a declaration. The existing three-month statutory entitlement and its accrual remain open."
+        ],
+        "outcome": "corrected",
+        "id": "2026-12-28-gpt-6-sol-violence-three-month-limit"
+      },
+      {
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Appendix 4 art. 5, signed coordinated PDF pp. 358-359; checked at 2026-12-28T18:25:07+01:00.",
+        "checked": [
+          "census.leave_dsa_child_hours"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The national agreement invites firms to evaluate requests; if the employer grants DSA leave, hourly use is allowed up to five days. It does not award a national wage amount."
+        ],
+        "outcome": "corrected",
+        "id": "2026-12-28-gpt-6-sol-dsa-conditional-hours"
       }
     ]
   }

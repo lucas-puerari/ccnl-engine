@@ -804,15 +804,15 @@
       "institute": "family_leave",
       "variant": "violence_four_months",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 394"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed p. 410"
       },
       "discriminant": "violence_four_months",
-      "rule": "ccnl/bancari-abi:family_leave",
-      "calculation": "family_leave",
-      "state": "absent",
+      "rule": "not_applicable",
+      "calculation": "No fourth paid month under the signed agreement.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement four-month violence leave ceiling, statutory indemnity and accrual. Collect a variant-specific test."
+      "remediation": "Appendix 13, p. 410: \"della durata massima di tre mesi\"; a fourth month is not granted by the signed CCNL."
     },
     {
       "id": "family_leave_violence_hourly",
@@ -931,15 +931,15 @@
       "institute": "leave",
       "variant": "dsa_child_hours",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 4 accordo 31 marzo 2015"
+        "document_id": "cnel-221747",
+        "section": "Appendix 4, art. 5, signed pp. 358-359"
       },
       "discriminant": "dsa_child_hours",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
+      "rule": "not_applicable",
+      "calculation": "Only scheduling of employer-granted DSA leave, not a national monetary entitlement.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Account for hourly DSA child leave max 5 days annually, if granted by employer; test."
+      "remediation": "Appendix 4, p. 358: \"le imprese sono invitate a valutare\"; p. 359 allows hourly use only if granted, with no national wage entitlement."
     },
     {
       "id": "leave_ex_holidays",
@@ -1008,15 +1008,15 @@
       "institute": "leave",
       "variant": "gender_violence_four_months",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 63"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed p. 410"
       },
       "discriminant": "gender_violence_four_months",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
+      "rule": "not_applicable",
+      "calculation": "No fourth paid month under the signed agreement.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Support four months gender-violence leave and statutory wage effects. Add variant-specific test."
+      "remediation": "Appendix 13, p. 410: \"della durata massima di tre mesi\"; art. 63 is a declaration, not a fourth paid month."
     },
     {
       "id": "leave_learning_disorder",
