@@ -12,14 +12,17 @@ from scripts.quality.mutation.check import (
     RECORD,
     changed_modules,
     compute_score,
+    dealt_mutants,
     evaluate,
     has_mutants,
     load_equivalent,
     load_floors,
     main,
     matching_modules,
+    merge_results,
     module_stats,
     mutant_glob,
+    mutant_names,
     record,
     shard_modules,
     shard_names,
@@ -312,27 +315,26 @@ def test_a_shard_out_of_range_is_refused() -> None:
 
 
 @pytest.mark.parametrize(
-    ("sizes", "shards"),
+    ("mutants", "shards"),
     [
-        ((), []),
-        ((0, 0), []),
-        ((150,), ["1/1"]),
-        ((561,), ["1/1"]),
-        ((120, 120, 0), ["1/2", "2/2"]),
-        ((400,) * 9, [f"{i}/6" for i in range(1, 7)]),
+        (0, []),
+        (1, ["1/1"]),
+        (200, ["1/1"]),
+        (201, ["1/2", "2/2"]),
+        (5000, [f"{i}/6" for i in range(1, 7)]),
     ],
 )
-def test_a_changed_module_is_never_split_and_no_shard_is_empty(
-    sizes: tuple[int, ...], shards: list[str]
+def test_a_shard_takes_200_mutants_and_there_are_six_at_most(
+    mutants: int, shards: list[str]
 ) -> None:
-    """One shard for 200 mutants, at most one for each module and six."""
-    assert shard_names(sizes) == shards
+    """No shard without a mutant, and none when nothing mutates."""
+    assert shard_names(mutants) == shards
 
 
-def test_the_shards_of_a_pull_request_cover_its_changed_modules(
+def test_the_shards_of_a_pull_request_deal_out_every_mutant_once(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """The shards printed run each changed module once, and hand it over once."""
+    """Together the shards run each mutant of the changed modules, no other."""
     changed = source_paths()[:5]
     monkeypatch.setattr(
         "scripts.quality.mutation.check.changed_modules", lambda *_: changed
@@ -346,16 +348,73 @@ def test_the_shards_of_a_pull_request_cover_its_changed_modules(
         return capsys.readouterr().out
 
     shards = json.loads(printed("--print-shards"))
-    globs = [printed("--shard", s, "--print-globs").split() for s in shards]
-    metas = [printed("--shard", s, "--print-meta").split() for s in shards]
+    dealt = [printed("--shard", s, "--print-globs").split() for s in shards]
 
-    assert all(globs)
-    assert sorted(g for shard in globs for g in shard) == sorted(
-        mutant_glob(m) for m in changed if has_mutants(m)
+    assert len(shards) > 1
+    assert max(map(len, dealt)) - min(map(len, dealt)) <= 1
+    assert sorted(name for shard in dealt for name in shard) == sorted(
+        name for module in changed for name in mutant_names(module)
     )
-    assert sorted(m for shard in metas for m in shard) == sorted(
-        f"mutants/{m}.meta" for m in changed
+    for shard in shards:
+        metas = printed("--shard", shard, "--print-meta").split()
+        assert metas == [f"mutants/{m}.meta" for m in changed]
+
+
+def test_a_dealt_shard_out_of_range_is_refused() -> None:
+    """Shard 0 would silently take the last mutant."""
+    with pytest.raises(ValueError, match="does not exist"):
+        dealt_mutants(("a", "b"), 0, 2)
+
+
+def _shard_results(tmp_path: Path, *codes: dict[str, int | None]) -> Path:
+    for index, by_name in enumerate(codes):
+        folder = tmp_path / "shards" / f"shard-{index}"
+        folder.mkdir(parents=True)
+        (folder / "m.py.meta").write_text(
+            json.dumps({"exit_code_by_key": by_name}), encoding="utf-8"
+        )
+    return tmp_path / "shards"
+
+
+def test_the_merged_shards_score_as_one_run(tmp_path: Path) -> None:
+    """Each mutant keeps the outcome of the one shard that ran it."""
+    shards = _shard_results(
+        tmp_path, {"a": 1, "b": None, "c": None}, {"a": None, "b": 0, "c": 1}
     )
+
+    merge_results(shards, ("m.py",), tmp_path / "mutants")
+
+    stats = module_stats(("m.py",), tmp_path / "mutants")
+    assert (stats["killed"], stats["survived"], stats["not_checked"]) == (2, 1, 0)
+
+
+@pytest.mark.parametrize("second", [{"a": None, "b": None}, {"a": 1, "b": 0}])
+def test_a_mutant_that_did_not_run_exactly_once_is_refused(
+    tmp_path: Path, second: dict[str, int | None]
+) -> None:
+    """A mutant no shard ran, or two shards ran, never passes unseen."""
+    shards = _shard_results(tmp_path, {"a": 1, "b": None}, second)
+
+    with pytest.raises(ValueError, match="did not run exactly once"):
+        merge_results(shards, ("m.py",), tmp_path / "mutants")
+
+
+def test_the_command_merges_the_shards_before_the_score(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    """A lost shard is an error of the command, not a score."""
+    monkeypatch.setattr(
+        "scripts.quality.mutation.check.changed_modules", lambda *_: ("m.py",)
+    )
+    shards = _shard_results(tmp_path, {"a": 1, "b": None})
+    argv = ["check", "--changed-since", "x", "--merge", str(shards)]
+    monkeypatch.setattr(sys, "argv", argv)
+
+    with pytest.raises(SystemExit) as stopped:
+        main()
+
+    assert stopped.value.code == 1
+    assert "1 mutants did not run exactly once" in capsys.readouterr().err
 
 
 def test_a_shard_is_never_scored_alone(monkeypatch: pytest.MonkeyPatch) -> None:
