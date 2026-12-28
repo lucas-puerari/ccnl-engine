@@ -145,6 +145,10 @@
       {
         "kind": "source",
         "text": "Renewal art. 20, signed PDF p. 41, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022, sha256 144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2: '32 Area 1° Livello 966,60'; 'spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo'; 'è computato, pro quota, in relazione all’eventuale minor servizio retribuito'; 'è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto'. Transformation: caller supplies the one-off EUR 966.60 (or actual proportional amount) as ArrearsEvent at the employer's settlement date; the signed text does not specify a payment month. This pays once and enters TFR; it does not change the recurring monthly minimum."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 78(8), signed coordinated PDF p. 197, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"AI personale inviato in missione all’estero, spetta, nel caso di superamento dei 5 giorni di missione nel mese [...] una diaria non inferiore alla metà di quella prevista dal presente contratto.\" Annex 7 signed PDF p. 306: \"200.000 133,665 79,40 62,75\". Transformation: after five foreign mission days in a calendar month, caller submits only eligible days in TravelAllowanceEvent.days, sets abroad=True and daily_amount no lower than half the eligible domestic rate. At 3A1 in a small city, EUR 79.40 / 2 = EUR 39.70 on the sixth day. The employer determines eligible day count, reimbursed costs and any higher contractual rate. No allowance is automatically due for the first five days."
       }
     ]
   },
@@ -15307,7 +15311,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "ec6825e632b9e5a6110f2d93774fa6df24ce32d4ac64198022fe01f626635f5c",
+    "source_hash": "75446a6c491c34a47874d4e997e6b3188533da30bc43a231ad7f41c9b12b40da",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20352,6 +20356,28 @@
         ],
         "findings": [
           "EUR 7 per qualifying day on a five-day week, EUR 6 on a six-day week; role and qualifying days supplied by employer."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-foreign-travel",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.20",
+          "census.travel_allowance_foreign"
+        ],
+        "scope": "Compared signed coordinated art. 78(8) p. 197 and annex 7 p. 306 on 2026-12-28T15:27:56.956956+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Foreign per diem starts only past day five of the calendar month. Caller counts qualifying days and supplies the actual rate: 3A1 small-city floor EUR 39.70 per eligible day."
         ],
         "outcome": "confirmed"
       }

@@ -3412,15 +3412,17 @@
       "institute": "travel_allowance",
       "variant": "foreign",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 78 comma 8"
+        "document_id": "cnel-221747",
+        "section": "Art. 78(8), signed PDF p. 197; annex 7 p. 306"
       },
       "discriminant": "foreign",
-      "rule": "ccnl/bancari-abi:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.20; caller TravelAllowanceEvent.daily_amount",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Foreign mission per diem at least half domestic rate after five days. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_foreign_travel_text.py::test_first_foreign_day_after_five_in_the_month"
+      ],
+      "remediation": "Employer certifies days past five in month and states abroad and daily_amount; at 3A1 small-city floor is EUR 39.70/day; other rates untested."
     },
     {
       "id": "travel_allowance_italy",
