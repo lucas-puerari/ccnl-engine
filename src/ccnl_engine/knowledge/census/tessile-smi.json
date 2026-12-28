@@ -3288,9 +3288,9 @@
       "discriminant": "retail_store_roles",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement retail roles and grade; collect test."
+      "remediation": "Protocollo 5, 2022 PDF p. 183: \"a) addetto alla vendita\" under III LIVELLO; maps a duty to its input grade, not a separate wage supplement."
     },
     {
       "id": "worker_category_sewing_thread_packaging_12_month",
