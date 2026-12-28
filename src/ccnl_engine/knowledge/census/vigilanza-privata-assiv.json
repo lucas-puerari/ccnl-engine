@@ -823,7 +823,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[fifth-promoted]",
         "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_protected_pre_2013_junior_cohort_cannot_be_advanced_by_new_rule"
       ],
-      "remediation": "2013 art. 31 p. 39 protects pre-2013 hires; prior terms unavailable. Reject level 5/6 auto-promotion; caller supplies verified current level.",
+      "remediation": "2013 art. 31 p. 39 protects workers in service on 8 April 2013; prior terms absent. Reject junior auto-promotion; caller verifies grade.",
       "origin": "text",
       "links": {
         "limitations": [],

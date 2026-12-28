@@ -101,10 +101,10 @@ def test_protected_pre_2013_junior_cohort_cannot_be_advanced_by_new_rule() -> No
     18-month advancement. The caller must determine the correct level from
     the old personnel record; a stated level 4 pays EUR 1,468.88 in April.
     """
-    for hire in (date(2012, 1, 1), date(2013, 4, 7)):
+    for hire in (date(2012, 1, 1), date(2013, 4, 8)):
         with pytest.raises(
             InvalidInputError, match="requires verified 2017 level history"
         ):
             _base("5", hire, 2026, 4)
-    assert _base("5", date(2013, 4, 8), 2026, 4) == Decimal("1468.88")
+    assert _base("5", date(2013, 4, 9), 2026, 4) == Decimal("1468.88")
     assert _base("4", date(2012, 1, 1), 2026, 4) == Decimal("1468.88")

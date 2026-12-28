@@ -346,7 +346,7 @@
       },
       {
         "kind": "info",
-        "text": "GPG LEVEL PASSAGES: 2023 renewal PDF p. 2, GPG, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"Il periodo di permanenza nei Livelli VI e V dal 1 giugno 2023 passa dagli attuali 24 mesi a 18 mesi di durata per ciascun livello\"; 2013 art. 31 PDF p. 39, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Il passaggio della guardia giurata dal 6° al 5° livello avverrà a decorrere dal 1° giorno del mese successivo a quello in cui si compie il periodo di permanenza nel 6° livello\". Transformation: shorten both GPG stays to eighteen months, counting months already worked before 1 June 2023; promotion the first of the following month. A protected worker already in force on 8 April 2013 retains prior rules, not supplied. DECLARED LIMITATION: before 8 April 2013, art. 31 PDF p. 39 says \"Al personale in forza alla data di stipula del presente CCNL, resta valida la precedente disciplina relativa ai termini di permanenza nel 5° e nel 6° livello.\" Prior terms are not supplied: reject automatic transition of a protected worker still at 5 or 6; the caller supplies the verified current level and level start date from the personnel record. A stated level 4 pays EUR 1,468.88 in April 2026; never apply the 18-month rule to that cohort. At April 2026 a step from 6 to 5 raises the monthly minimum EUR 100.00; from 5 to 4 EUR 75.01."
+        "text": "GPG LEVEL PASSAGES: 2023 renewal PDF p. 2, GPG, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"Il periodo di permanenza nei Livelli VI e V dal 1 giugno 2023 passa dagli attuali 24 mesi a 18 mesi di durata per ciascun livello\"; 2013 art. 31 PDF p. 39, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Il passaggio della guardia giurata dal 6° al 5° livello avverrà a decorrere dal 1° giorno del mese successivo a quello in cui si compie il periodo di permanenza nel 6° livello\". Transformation: shorten both GPG stays to eighteen months, counting months already worked before 1 June 2023; promotion the first of the following month. A protected worker already in force on 8 April 2013 retains prior rules, not supplied. DECLARED LIMITATION: in service on 8 April 2013, art. 31 PDF p. 39 says \"Al personale in forza alla data di stipula del presente CCNL, resta valida la precedente disciplina relativa ai termini di permanenza nel 5° e nel 6° livello.\" Prior terms are not supplied: reject automatic transition of a protected worker still at 5 or 6; the caller supplies the verified current level and level start date from the personnel record. A stated level 4 pays EUR 1,468.88 in April 2026; never apply the 18-month rule to that cohort. At April 2026 a step from 6 to 5 raises the monthly minimum EUR 100.00; from 5 to 4 EUR 75.01."
       },
       {
         "kind": "info",
@@ -2779,7 +2779,7 @@
           }
         ],
         "findings": [
-          "A pre-2013 GPG level 5 or 6 must not automatically transition after 18 months. The previous terms are unavailable; reject that level until the caller verifies and states the actual grade. A pre-2013 worker stated at level 4 receives EUR 1,468.88 in April 2026."
+          "A GPG already in service on the 8 April 2013 signing date must not automatically transition at 18 months. Prior terms are unavailable; reject junior levels until the caller verifies the actual grade. A pre-2013 worker stated at level 4 receives EUR 1,468.88 in April 2026."
         ],
         "outcome": "corrected"
       }
@@ -4208,7 +4208,7 @@
       "transition_after_months": 18,
       "transition_hire_bands": [
         {
-          "hired_from": "2013-04-08",
+          "hired_from": "2013-04-09",
           "after_months": 18
         }
       ]
@@ -4438,7 +4438,7 @@
       "transition_after_months": 18,
       "transition_hire_bands": [
         {
-          "hired_from": "2013-04-08",
+          "hired_from": "2013-04-09",
           "after_months": 18
         }
       ]
@@ -5609,7 +5609,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "6b6bc7c6ac102ff72be7a127ab43c0ed946caa82fe77df0bf15317f2b07cb174",
+    "source_hash": "a3af0a385139b6e7867a99af03b5de072f03e56540a9d233fcdc9c2289979e27",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
