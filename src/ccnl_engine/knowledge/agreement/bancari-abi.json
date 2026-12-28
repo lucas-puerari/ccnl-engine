@@ -1054,6 +1054,606 @@
               "review_id": "2026-12-28-gpt-6-sol-underground"
             }
           }
+        },
+        {
+          "code": "TRANSIT_VERONA",
+          "description": "Art. 53(5) monthly transit expense in Verona",
+          "role": "transit_verona",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.11"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "—- Verona 1,11."
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_CATANIA",
+          "description": "Art. 53(5) monthly transit expense in Catania",
+          "role": "transit_catania",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.21"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Catania 1,21"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BARI",
+          "description": "Art. 53(5) monthly transit expense in Bari",
+          "role": "transit_bari",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.24"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bari 1,24"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VENEZIA",
+          "description": "Art. 53(5) monthly transit expense in Venezia",
+          "role": "transit_venezia",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Venezia 1,27"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PADOVA",
+          "description": "Art. 53(5) monthly transit expense in Padova",
+          "role": "transit_padova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PALERMO",
+          "description": "Art. 53(5) monthly transit expense in Palermo",
+          "role": "transit_palermo",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TRIESTE",
+          "description": "Art. 53(5) monthly transit expense in Trieste",
+          "role": "transit_trieste",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Trieste 1,47"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BOLOGNA",
+          "description": "Art. 53(5) monthly transit expense in Bologna",
+          "role": "transit_bologna",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bologna 1,50"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MESSINA",
+          "description": "Art. 53(5) monthly transit expense in Messina",
+          "role": "transit_messina",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_NAPOLI",
+          "description": "Art. 53(5) monthly transit expense in Napoli",
+          "role": "transit_napoli",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TORINO",
+          "description": "Art. 53(5) monthly transit expense in Torino",
+          "role": "transit_torino",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_GENOVA",
+          "description": "Art. 53(5) monthly transit expense in Genova",
+          "role": "transit_genova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.70"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Genova 1,70"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_FIRENZE",
+          "description": "Art. 53(5) monthly transit expense in Firenze",
+          "role": "transit_firenze",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.01"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Firenze 2,01"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_ROMA",
+          "description": "Art. 53(5) monthly transit expense in Roma",
+          "role": "transit_roma",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.32"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Roma 2,32"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MILANO",
+          "description": "Art. 53(5) monthly transit expense in Milano",
+          "role": "transit_milano",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Milano 2,92"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
         }
       ],
       "category": "quadro",
@@ -1250,6 +1850,606 @@
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T14:12:40.029056+01:00",
               "review_id": "2026-12-28-gpt-6-sol-underground"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VERONA",
+          "description": "Art. 53(5) monthly transit expense in Verona",
+          "role": "transit_verona",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.11"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "—- Verona 1,11."
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_CATANIA",
+          "description": "Art. 53(5) monthly transit expense in Catania",
+          "role": "transit_catania",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.21"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Catania 1,21"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BARI",
+          "description": "Art. 53(5) monthly transit expense in Bari",
+          "role": "transit_bari",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.24"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bari 1,24"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VENEZIA",
+          "description": "Art. 53(5) monthly transit expense in Venezia",
+          "role": "transit_venezia",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Venezia 1,27"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PADOVA",
+          "description": "Art. 53(5) monthly transit expense in Padova",
+          "role": "transit_padova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PALERMO",
+          "description": "Art. 53(5) monthly transit expense in Palermo",
+          "role": "transit_palermo",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TRIESTE",
+          "description": "Art. 53(5) monthly transit expense in Trieste",
+          "role": "transit_trieste",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Trieste 1,47"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BOLOGNA",
+          "description": "Art. 53(5) monthly transit expense in Bologna",
+          "role": "transit_bologna",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bologna 1,50"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MESSINA",
+          "description": "Art. 53(5) monthly transit expense in Messina",
+          "role": "transit_messina",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_NAPOLI",
+          "description": "Art. 53(5) monthly transit expense in Napoli",
+          "role": "transit_napoli",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TORINO",
+          "description": "Art. 53(5) monthly transit expense in Torino",
+          "role": "transit_torino",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_GENOVA",
+          "description": "Art. 53(5) monthly transit expense in Genova",
+          "role": "transit_genova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.70"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Genova 1,70"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_FIRENZE",
+          "description": "Art. 53(5) monthly transit expense in Firenze",
+          "role": "transit_firenze",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.01"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Firenze 2,01"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_ROMA",
+          "description": "Art. 53(5) monthly transit expense in Roma",
+          "role": "transit_roma",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.32"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Roma 2,32"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MILANO",
+          "description": "Art. 53(5) monthly transit expense in Milano",
+          "role": "transit_milano",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Milano 2,92"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
             }
           }
         }
@@ -1450,6 +2650,606 @@
               "review_id": "2026-12-28-gpt-6-sol-underground"
             }
           }
+        },
+        {
+          "code": "TRANSIT_VERONA",
+          "description": "Art. 53(5) monthly transit expense in Verona",
+          "role": "transit_verona",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.11"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "—- Verona 1,11."
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_CATANIA",
+          "description": "Art. 53(5) monthly transit expense in Catania",
+          "role": "transit_catania",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.21"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Catania 1,21"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BARI",
+          "description": "Art. 53(5) monthly transit expense in Bari",
+          "role": "transit_bari",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.24"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bari 1,24"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VENEZIA",
+          "description": "Art. 53(5) monthly transit expense in Venezia",
+          "role": "transit_venezia",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Venezia 1,27"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PADOVA",
+          "description": "Art. 53(5) monthly transit expense in Padova",
+          "role": "transit_padova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PALERMO",
+          "description": "Art. 53(5) monthly transit expense in Palermo",
+          "role": "transit_palermo",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TRIESTE",
+          "description": "Art. 53(5) monthly transit expense in Trieste",
+          "role": "transit_trieste",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Trieste 1,47"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BOLOGNA",
+          "description": "Art. 53(5) monthly transit expense in Bologna",
+          "role": "transit_bologna",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bologna 1,50"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MESSINA",
+          "description": "Art. 53(5) monthly transit expense in Messina",
+          "role": "transit_messina",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_NAPOLI",
+          "description": "Art. 53(5) monthly transit expense in Napoli",
+          "role": "transit_napoli",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TORINO",
+          "description": "Art. 53(5) monthly transit expense in Torino",
+          "role": "transit_torino",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_GENOVA",
+          "description": "Art. 53(5) monthly transit expense in Genova",
+          "role": "transit_genova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.70"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Genova 1,70"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_FIRENZE",
+          "description": "Art. 53(5) monthly transit expense in Firenze",
+          "role": "transit_firenze",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.01"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Firenze 2,01"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_ROMA",
+          "description": "Art. 53(5) monthly transit expense in Roma",
+          "role": "transit_roma",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.32"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Roma 2,32"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MILANO",
+          "description": "Art. 53(5) monthly transit expense in Milano",
+          "role": "transit_milano",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Milano 2,92"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -1646,6 +3446,606 @@
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T14:12:40.029056+01:00",
               "review_id": "2026-12-28-gpt-6-sol-underground"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VERONA",
+          "description": "Art. 53(5) monthly transit expense in Verona",
+          "role": "transit_verona",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.11"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "—- Verona 1,11."
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_CATANIA",
+          "description": "Art. 53(5) monthly transit expense in Catania",
+          "role": "transit_catania",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.21"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Catania 1,21"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BARI",
+          "description": "Art. 53(5) monthly transit expense in Bari",
+          "role": "transit_bari",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.24"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bari 1,24"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VENEZIA",
+          "description": "Art. 53(5) monthly transit expense in Venezia",
+          "role": "transit_venezia",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Venezia 1,27"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PADOVA",
+          "description": "Art. 53(5) monthly transit expense in Padova",
+          "role": "transit_padova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PALERMO",
+          "description": "Art. 53(5) monthly transit expense in Palermo",
+          "role": "transit_palermo",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TRIESTE",
+          "description": "Art. 53(5) monthly transit expense in Trieste",
+          "role": "transit_trieste",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Trieste 1,47"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BOLOGNA",
+          "description": "Art. 53(5) monthly transit expense in Bologna",
+          "role": "transit_bologna",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bologna 1,50"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MESSINA",
+          "description": "Art. 53(5) monthly transit expense in Messina",
+          "role": "transit_messina",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_NAPOLI",
+          "description": "Art. 53(5) monthly transit expense in Napoli",
+          "role": "transit_napoli",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TORINO",
+          "description": "Art. 53(5) monthly transit expense in Torino",
+          "role": "transit_torino",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_GENOVA",
+          "description": "Art. 53(5) monthly transit expense in Genova",
+          "role": "transit_genova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.70"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Genova 1,70"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_FIRENZE",
+          "description": "Art. 53(5) monthly transit expense in Firenze",
+          "role": "transit_firenze",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.01"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Firenze 2,01"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_ROMA",
+          "description": "Art. 53(5) monthly transit expense in Roma",
+          "role": "transit_roma",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.32"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Roma 2,32"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MILANO",
+          "description": "Art. 53(5) monthly transit expense in Milano",
+          "role": "transit_milano",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Milano 2,92"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
             }
           }
         }
@@ -1846,6 +4246,606 @@
               "review_id": "2026-12-28-gpt-6-sol-underground"
             }
           }
+        },
+        {
+          "code": "TRANSIT_VERONA",
+          "description": "Art. 53(5) monthly transit expense in Verona",
+          "role": "transit_verona",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.11"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "—- Verona 1,11."
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_CATANIA",
+          "description": "Art. 53(5) monthly transit expense in Catania",
+          "role": "transit_catania",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.21"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Catania 1,21"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BARI",
+          "description": "Art. 53(5) monthly transit expense in Bari",
+          "role": "transit_bari",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.24"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bari 1,24"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VENEZIA",
+          "description": "Art. 53(5) monthly transit expense in Venezia",
+          "role": "transit_venezia",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Venezia 1,27"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PADOVA",
+          "description": "Art. 53(5) monthly transit expense in Padova",
+          "role": "transit_padova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PALERMO",
+          "description": "Art. 53(5) monthly transit expense in Palermo",
+          "role": "transit_palermo",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TRIESTE",
+          "description": "Art. 53(5) monthly transit expense in Trieste",
+          "role": "transit_trieste",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Trieste 1,47"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BOLOGNA",
+          "description": "Art. 53(5) monthly transit expense in Bologna",
+          "role": "transit_bologna",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bologna 1,50"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MESSINA",
+          "description": "Art. 53(5) monthly transit expense in Messina",
+          "role": "transit_messina",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_NAPOLI",
+          "description": "Art. 53(5) monthly transit expense in Napoli",
+          "role": "transit_napoli",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TORINO",
+          "description": "Art. 53(5) monthly transit expense in Torino",
+          "role": "transit_torino",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_GENOVA",
+          "description": "Art. 53(5) monthly transit expense in Genova",
+          "role": "transit_genova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.70"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Genova 1,70"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_FIRENZE",
+          "description": "Art. 53(5) monthly transit expense in Firenze",
+          "role": "transit_firenze",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.01"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Firenze 2,01"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_ROMA",
+          "description": "Art. 53(5) monthly transit expense in Roma",
+          "role": "transit_roma",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.32"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Roma 2,32"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MILANO",
+          "description": "Art. 53(5) monthly transit expense in Milano",
+          "role": "transit_milano",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Milano 2,92"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -2042,6 +5042,606 @@
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T14:12:40.029056+01:00",
               "review_id": "2026-12-28-gpt-6-sol-underground"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VERONA",
+          "description": "Art. 53(5) monthly transit expense in Verona",
+          "role": "transit_verona",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.11"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "—- Verona 1,11."
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_CATANIA",
+          "description": "Art. 53(5) monthly transit expense in Catania",
+          "role": "transit_catania",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.21"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Catania 1,21"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BARI",
+          "description": "Art. 53(5) monthly transit expense in Bari",
+          "role": "transit_bari",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.24"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bari 1,24"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VENEZIA",
+          "description": "Art. 53(5) monthly transit expense in Venezia",
+          "role": "transit_venezia",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Venezia 1,27"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PADOVA",
+          "description": "Art. 53(5) monthly transit expense in Padova",
+          "role": "transit_padova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PALERMO",
+          "description": "Art. 53(5) monthly transit expense in Palermo",
+          "role": "transit_palermo",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TRIESTE",
+          "description": "Art. 53(5) monthly transit expense in Trieste",
+          "role": "transit_trieste",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Trieste 1,47"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BOLOGNA",
+          "description": "Art. 53(5) monthly transit expense in Bologna",
+          "role": "transit_bologna",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bologna 1,50"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MESSINA",
+          "description": "Art. 53(5) monthly transit expense in Messina",
+          "role": "transit_messina",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_NAPOLI",
+          "description": "Art. 53(5) monthly transit expense in Napoli",
+          "role": "transit_napoli",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TORINO",
+          "description": "Art. 53(5) monthly transit expense in Torino",
+          "role": "transit_torino",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_GENOVA",
+          "description": "Art. 53(5) monthly transit expense in Genova",
+          "role": "transit_genova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.70"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Genova 1,70"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_FIRENZE",
+          "description": "Art. 53(5) monthly transit expense in Firenze",
+          "role": "transit_firenze",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.01"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Firenze 2,01"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_ROMA",
+          "description": "Art. 53(5) monthly transit expense in Roma",
+          "role": "transit_roma",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.32"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Roma 2,32"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MILANO",
+          "description": "Art. 53(5) monthly transit expense in Milano",
+          "role": "transit_milano",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Milano 2,92"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
             }
           }
         }
@@ -2242,6 +5842,606 @@
               "review_id": "2026-12-28-gpt-6-sol-underground"
             }
           }
+        },
+        {
+          "code": "TRANSIT_VERONA",
+          "description": "Art. 53(5) monthly transit expense in Verona",
+          "role": "transit_verona",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.11"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "—- Verona 1,11."
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_CATANIA",
+          "description": "Art. 53(5) monthly transit expense in Catania",
+          "role": "transit_catania",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.21"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Catania 1,21"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BARI",
+          "description": "Art. 53(5) monthly transit expense in Bari",
+          "role": "transit_bari",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.24"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bari 1,24"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_VENEZIA",
+          "description": "Art. 53(5) monthly transit expense in Venezia",
+          "role": "transit_venezia",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.27"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Venezia 1,27"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PADOVA",
+          "description": "Art. 53(5) monthly transit expense in Padova",
+          "role": "transit_padova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_PALERMO",
+          "description": "Art. 53(5) monthly transit expense in Palermo",
+          "role": "transit_palermo",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.34"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Padova, Palermo 1,34"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TRIESTE",
+          "description": "Art. 53(5) monthly transit expense in Trieste",
+          "role": "transit_trieste",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.47"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Trieste 1,47"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_BOLOGNA",
+          "description": "Art. 53(5) monthly transit expense in Bologna",
+          "role": "transit_bologna",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.50"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Bologna 1,50"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MESSINA",
+          "description": "Art. 53(5) monthly transit expense in Messina",
+          "role": "transit_messina",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_NAPOLI",
+          "description": "Art. 53(5) monthly transit expense in Napoli",
+          "role": "transit_napoli",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_TORINO",
+          "description": "Art. 53(5) monthly transit expense in Torino",
+          "role": "transit_torino",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.55"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Messina, Napoli, Torino 1,55"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_GENOVA",
+          "description": "Art. 53(5) monthly transit expense in Genova",
+          "role": "transit_genova",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "1.70"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Genova 1,70"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_FIRENZE",
+          "description": "Art. 53(5) monthly transit expense in Firenze",
+          "role": "transit_firenze",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.01"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "— Firenze 2,01"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_ROMA",
+          "description": "Art. 53(5) monthly transit expense in Roma",
+          "role": "transit_roma",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.32"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Roma 2,32"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
+        },
+        {
+          "code": "TRANSIT_MILANO",
+          "description": "Art. 53(5) monthly transit expense in Milano",
+          "role": "transit_milano",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "2.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "299",
+              "section": "Allegato n. 4, Concorso spese tranviarie (12 mensilità)",
+              "quote": "- Milano 2,92"
+            },
+            "transformation": "The employer states the workplace city in roles; pay the annex amount on 12 regular months only. Article 53(5), p. 133 excludes QD3 and QD4.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T15:12:13.389332+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:12:13.389332+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-city-transit"
+            }
+          }
         }
       ],
       "category": "impiegato",
@@ -2297,7 +6497,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "85769792444a227d33c64d6a09a9bfb37aa251caf2ef89c39aae4b473156c7e3",
+    "source_hash": "73cdfc57467a8360019203d0aa62cabc659b6565b7138419f03bdf0e1725efbd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7244,6 +11444,30 @@
         ],
         "findings": [
           "A qualifying approved exam day and two-hour job-search permission keep the EUR 2,742.34 month; half-time five-hour study permission keeps EUR 1,371.17. Approval and caps remain caller-certified."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-city-transit",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[TRANSIT_VERONA]",
+          "levels[*].fixed_allowances[TRANSIT_MILANO]",
+          "census.transport_allowance_city_table",
+          "census.transport_allowance_city_over_200000"
+        ],
+        "scope": "Compared annex 4 on signed p. 299 and art. 53(5), p. 133 on 2026-12-28T15:12:13.389332+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Eligible grades receive EUR 1.11 in Verona and EUR 2.92 in Milano for 12 months; QD3/QD4 excluded; employer supplies workplace-city role."
         ],
         "outcome": "confirmed"
       }

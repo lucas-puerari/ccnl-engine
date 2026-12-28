@@ -3333,11 +3333,13 @@
         "section": "Art. 53 comma 5"
       },
       "discriminant": "city_over_200000",
-      "rule": "ccnl/bancari-abi:transport_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[TRANSIT_*]",
       "calculation": "transport_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute city transit allowance with QD3/QD4 exception. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_city_transit_text.py::test_third_and_fourth_grade_quadri_have_no_transit_allowance"
+      ],
+      "remediation": "Employer must certify city above 200,000 and assign its transit_city role; test covers QD3 exclusion, not QD4."
     },
     {
       "id": "transport_allowance_city_table",
@@ -3348,11 +3350,14 @@
         "section": "Annex 4"
       },
       "discriminant": "city_table",
-      "rule": "ccnl/bancari-abi:transport_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[TRANSIT_*]",
       "calculation": "transport_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement city-specific 12-month tram allowance 1.11 to 2.92. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_city_transit_text.py::test_city_monthly_transit_allowance[verona-1.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_city_transit_text.py::test_city_monthly_transit_allowance[milano-2.92]"
+      ],
+      "remediation": "Other annex 4 cities use employer workplace role; no location lookup. The 12-month rule excludes the thirteenth."
     },
     {
       "id": "travel_allowance_extended_areas",
