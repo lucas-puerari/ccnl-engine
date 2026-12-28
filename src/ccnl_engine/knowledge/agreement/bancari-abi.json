@@ -157,6 +157,10 @@
       {
         "kind": "info",
         "text": "WARNING, DECLARED READING: Signed coordinated arts. 7(5) and 8(1-2), PDF pp. 18, 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Al rispetto dei tempi e delle procedure definite è condizionata l'applicazione del meccanismo di cui all'art. 8 che segue'; 'dopo 3 mesi dalla data di scadenza del contratto verrà corrisposto ... un apposito elemento della retribuzione pari al 30% del tasso di inflazione previsto applicato alla voce stipendio'. Transformation: expiry is 31 March 2026; if the art. 7 condition is met, the earliest payable month is July 2026, ending on renewal's effective date. The signed texts supply neither the projected inflation rate nor confirmation of art. 7 compliance. No euro amount is determinable from the supplied texts (at 3A1, each 1% of forecast rate would mean 2742.34 x 0.30 x 0.01 = EUR 8.23 a month). Do not assume a zero statutory entitlement: the conditional bridge remains a manual payroll input until a verified forecast and eligibility are supplied."
+      },
+      {
+        "kind": "info",
+        "text": "WARNING, preserved legacy claims are not zero: signed coordinated art. 87(6) p. 216, art. 90(5) pp. 219-220 and art. 94 transitory rule p. 228, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'continueranno a trovare applicazione, limitatamente alle lavoratrici/lavoratori in servizio alla data del 1° novembre 1999, i corrispondenti trattamenti previsti dagli artt. 132 e 89'; 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 'Per i passaggi dal 2° al 3° livello ... avvenuti fino al 31 dicembre 2007, resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'. Transformation: these cohorts' old notice, TFR basis and vested promotion amount must be stated and settled by the employer under the predecessor agreement; the signed current text does not print their amounts or the old TFR component list. The ordinary 2026 notice/TFR calculation is not a substitute for this legacy settlement."
       }
     ]
   },
@@ -15319,7 +15323,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "67b64be97d6830058f9ebdd425ba30478bc01eac664498ba67bc141458b592bd",
+    "source_hash": "49750baf2c94e9e31cb573fc7938f4591ac896db382d14cf394aad22db022c91",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20433,6 +20437,32 @@
         ],
         "findings": [
           "Forecast inflation and art. 7(5) procedural compliance are not given by signed texts. Conditional earliest payment July 2026; EUR 8.23 monthly at 3A1 per one percentage point of employer-verified forecast; amount remains uncomputable without it."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-historical-references",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.23",
+          "census.role_allowance_qd3_pre_2008_legacy",
+          "census.termination_notice_acri_1994_three_months",
+          "census.termination_notice_acri_1995_funzionari",
+          "census.termination_tfr_acri_full_historical_basis",
+          "census.termination_tfr_acri_transport_risk"
+        ],
+        "scope": "Compared signed coordinated arts. 87, 90, 94 pp. 216, 219-220, 228 on 2026-12-28T15:45:26+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Older agreements of 1994, 1995 and 2005 are referenced but not reproduced in either signed supplied text. Grandfathered claims remain payable; their amount and eligibility must be verified by employer, not assumed zero or replaced by ordinary 2026 tables."
         ],
         "outcome": "flagged"
       }

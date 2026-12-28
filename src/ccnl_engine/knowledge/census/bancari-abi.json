@@ -1981,15 +1981,15 @@
       "institute": "role_allowance",
       "variant": "qd3_pre_2008_legacy",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 90 transitory rule, pre-2008 QD2 to QD3 promotion"
+        "document_id": "cnel-221747",
+        "section": "Art. 94 transitory rule, signed PDF p. 228"
       },
       "discriminant": "qd3_pre_2008_legacy",
-      "rule": "ccnl/bancari-abi:role_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "role_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Obtain 2005 CCNL Art. 76(3), identify QD2-to-QD3 promotions through 31 Dec 2007 and calculate preserved 1999 agreement allowance separately from post-2007 EUR 3000 minimum; test cohort."
+      "remediation": "Art. 94 p. 228: 'resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'; 2005 art. 76(3) is absent; caller states vested amount."
     },
     {
       "id": "role_allowance_qd3_promotion",
@@ -2836,30 +2836,30 @@
       "institute": "termination_notice",
       "variant": "acri_1994_three_months",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "1994 ACRI art. 132"
+        "document_id": "cnel-221747",
+        "section": "Art. 87 c. 6, signed PDF p. 216"
       },
       "discriminant": "acri_1994_three_months",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Preserve ACRI 1994 three-month notice and death substitution for qualifying legacy workers; test cohort and event."
+      "remediation": "Art. 87(6) p. 216: 'continueranno a trovare applicazione' gli artt. 132 e 89; old text absent, employer must settle legacy notice."
     },
     {
       "id": "termination_notice_acri_1995_funzionari",
       "institute": "termination_notice",
       "variant": "acri_1995_funzionari",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "1995 ACRI art. 89"
+        "document_id": "cnel-221747",
+        "section": "Art. 87 c. 6, signed PDF p. 216"
       },
       "discriminant": "acri_1995_funzionari",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Preserve four-month ACRI 1995 notice for eligible funzionari and death substitution; test cohort and event."
+      "remediation": "Art. 87(6) p. 216: 'continueranno a trovare applicazione' gli artt. 132 e 89; old text absent, employer must settle legacy notice."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -3082,30 +3082,30 @@
       "institute": "termination_tfr",
       "variant": "acri_full_historical_basis",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 90 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 90 c. 5, signed PDF pp. 219-220"
       },
       "discriminant": "acri_full_historical_basis",
-      "rule": "ccnl/bancari-abi:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Obtain and implement complete 1994 ACRI Art. 45 TFR base for staff employed by 1 November 1999, not only transport and risk allowances; test grandfathered cohorts."
+      "remediation": "Art. 90(5) pp. 219-220: 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 1994 text absent, caller settles."
     },
     {
       "id": "termination_tfr_acri_transport_risk",
       "institute": "termination_tfr",
       "variant": "acri_transport_risk",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "1994 ACRI art. 45"
+        "document_id": "cnel-221747",
+        "section": "Art. 90 c. 5, signed PDF pp. 219-220"
       },
       "discriminant": "acri_transport_risk",
-      "rule": "ccnl/bancari-abi:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Include inherited ACRI transport contribution and risk indemnity in TFR where grandfathered; test."
+      "remediation": "Art. 90(5) pp. 219-220: 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 1994 base absent, caller settles."
     },
     {
       "id": "termination_tfr_areas",
