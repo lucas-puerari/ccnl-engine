@@ -961,6 +961,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_a_quadro_loses_the_first_qualifying_day_through_2026",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_the_quadro_reduction_ends_after_2026",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_a_quadro_whose_first_date_was_unpaid_loses_the_next_eligible_day",
         "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_an_unpaid_abolished_day_is_not_credited",
         "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_an_abolished_date_outside_the_ordinary_week_is_not_credited"
       ],

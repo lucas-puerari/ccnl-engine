@@ -15,9 +15,17 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
-from ccnl_engine.inputs import LeaveBalance, WorkPattern
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    LeaveBalance,
+    NoPensionFund,
+    Permanent,
+    WorkPattern,
+)
+from ccnl_engine import Employment
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
+from tests.knowledge.ccnl_engine.support import regular_period
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
@@ -72,6 +80,38 @@ def test_a_quadro_loses_the_first_qualifying_day_through_2026() -> None:
     assert [_credit(result) for result in (march, may, june)] == [
         Decimal(0), Decimal("7.4"), Decimal("22.2")
     ]
+
+
+def test_the_quadro_reduction_ends_after_2026() -> None:
+    """Art. 61(5) ends in 2026: Friday 19 March 2027 earns 7.4h."""
+    employment = Employment(
+        ccnl_id="bancari-abi", level_code="QD3", contract_type=Permanent(),
+        roles=frozenset(), pension_fund=NoPensionFund(),
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        tfr_treasury_fund=False,
+    )
+    result = regular_period(employment=employment, year=2027, month=3)
+    assert _credit(result) == Decimal("7.4")
+
+
+def test_a_quadro_whose_first_date_was_unpaid_loses_the_next_eligible_day() -> None:
+    """Art. 61(1),(5): 19 March unpaid, 14 May is the first eligible date.
+
+    Without this check a March absence could make the May 7.4h overcredit.
+    """
+    day = date(2026, 3, 19)
+    absence = AbsenceEvent(
+        day, Decimal("7.4"), end_date=day, working_days=1,
+        no_pay_due=True, suspends_accrual=False, reason="unpaid_family_leave",
+    )
+    march = commercio_run(
+        absence, ccnl_id="bancari-abi", level_code="QD3", month=3
+    )
+    may = commercio_run(
+        ccnl_id="bancari-abi", level_code="QD3", month=5,
+        opening=march.closing_state,
+    )
+    assert _credit(may) == Decimal(0)
 
 
 def test_an_unpaid_abolished_day_is_not_credited() -> None:
