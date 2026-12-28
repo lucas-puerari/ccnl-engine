@@ -58,6 +58,23 @@
       "remediation": "Art. 16 sets the group 3 boundary at over 18 years: 20 days through year 18, then 25, unlike groups 1 and 2 at over 10 years."
     },
     {
+      "id": "annual_leave_certified_illness",
+      "institute": "annual_leave",
+      "variant": "certified_illness",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 4"
+      },
+      "discriminant": "certified_illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_certified_illness_interrupts_only_qualified_leave_days"
+      ],
+      "remediation": "Signed base p. 42: \"interrompe il decorso delle ferie\" for hospitalisation or prognosis over eight consecutive days. Employer certifies the period and records only three of five planned working days as LeaveTakenEvent; two days remain in the leave account, worth EUR 149.34 at I (2 x 1614.73 / 21.625). Sickness pay requires the separate illness facts."
+    },
+    {
       "id": "annual_leave_holiday_interruption",
       "institute": "annual_leave",
       "variant": "holiday_interruption",
@@ -74,6 +91,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_perimeter_text.py::test_holiday_preserves_one_paid_day_at_exit"
       ],
       "remediation": "Art. 16 c. 3, p. 42: 'non sono computabili, agli effetti delle ferie' excludes holidays during leave except on five-day-week rest days. Employer states working leave days in LeaveTakenEvent: four instead of five preserve one day worth EUR 76.06 at level I (EUR 1,614.73 minimum plus EUR 30 result substitute over 21.625). An RSU agreement and the recorded balance determine cash versus extension."
+    },
+    {
+      "id": "annual_leave_justified_cash",
+      "institute": "annual_leave",
+      "variant": "justified_cash",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 8"
+      },
+      "discriminant": "justified_cash",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_approved_extra_leave_cash_is_a_stated_one_off"
+      ],
+      "remediation": "Signed base p. 42: \"in caso di giustificato impedimento\" permits cash only for days beyond four weeks, at the Art. 19 c. 2 pay in force at liquidation. Employer establishes the impediment, eligible balance and liquidation date, and states the EUR 74.67 gross of one level I day (1614.73 / 21.625) as a taxable one-off with TFR relevance; no termination is required. The caller must reconcile the leave balance separately."
     },
     {
       "id": "annual_leave_split_week",
@@ -1238,6 +1272,40 @@
       "remediation": "Signed base Art. 22 cc. 15, 17, PDF pp. 48-49: settlement up to 40 days; greater of the 90% quarterly average and the minimum."
     },
     {
+      "id": "piecework_delegate_paid_discussion",
+      "institute": "piecework",
+      "variant": "delegate_paid_discussion",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 cc. 13-14"
+      },
+      "discriminant": "delegate_paid_discussion",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_delegates_keep_normal_pay_during_tariff_discussion"
+      ],
+      "remediation": "Signed base p. 48: \"durante l’orario di lavoro, con il riconoscimento della retribuzione di fatto\" keeps the approved working-time discussion paid. Employer states delegates, hours and approval; no unpaid absence is entered. At I with an individual EUR 20 merit element the monthly pay is EUR 1634.73, not EUR 1614.73; no second allowance is created."
+    },
+    {
+      "id": "piecework_long_job_and_same_work",
+      "institute": "piecework",
+      "variant": "long_job_and_same_work",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 cc. 27-29"
+      },
+      "discriminant": "long_job_and_same_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.piecework",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_long_job_advance_and_exit_settlement_do_not_double_pay"
+      ],
+      "remediation": "Signed base p. 50: \"acconti di circa il 90% del presumibile guadagno\" and \"conservazione dell’utile di cottimo\". Employer estimates EUR 100, states EUR 90 advance in the earlier pay period; EUR 120 final with EUR 90 already paid yields EUR 30 residual. An unchanged switch to time work retains a caller-stated EUR 30 profit. The employer determines completion and whether the same production conditions persist."
+    },
+    {
       "id": "piecework_minimum_8_percent",
       "institute": "piecework",
       "variant": "minimum_8_percent",
@@ -1308,6 +1376,40 @@
       "remediation": "Signed base Art. 22 cc. 22-24, PDF p. 49; Art. 19 p. 45 and Art. 57 p. 87. The caller states the average three-year loss and the qualified move; pass 80% as an IndividualElement with extra_months and tfr_relevant."
     },
     {
+      "id": "piecework_tariff_separation_interruptions",
+      "institute": "piecework",
+      "variant": "tariff_separation_interruptions",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 cc. 25-26"
+      },
+      "discriminant": "tariff_separation_interruptions",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.piecework",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_interruptions_and_unsettled_tariffs_do_not_offset_guarantees"
+      ],
+      "remediation": "Signed base p. 49: \"escluse le ore di interruzione\" and \"Non è ammessa la compensazione\". Employer states actual 40 worked hours excluding interruptions for each settling tariff: EUR 50 on one and EUR 0 on another pay EUR 79.99 including EUR 29.99 minimum on the latter, not EUR 50 when the excess is wrongly offset."
+    },
+    {
+      "id": "piecework_transient_tariff_shortfall",
+      "institute": "piecework",
+      "variant": "transient_tariff_shortfall",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 c. 20"
+      },
+      "discriminant": "transient_tariff_shortfall",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.piecework",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_employer_stated_transient_tariff_shortfall_is_paid"
+      ],
+      "remediation": "Signed base p. 49: \"bonifici in proporzione al grado di variazione\" from the delegates’ report while a temporary change persists. Only the employer can verify loss, duration and the graduated make-whole sum: a stated EUR 10 commission alongside EUR 40 piecework profit pays EUR 50 instead of EUR 40."
+    },
+    {
       "id": "safety_day_rlssa_extra_permit_2026_2028",
       "institute": "paid_leave",
       "variant": "safety_day_rlssa_extra_permit_2026_2028",
@@ -1357,6 +1459,23 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired1-53.20]"
       ],
       "remediation": "Signed Art. 23 cc. 4-6 p. 51: retain the old euro scatti, divide by the NEW level's scatto to count already accrued whole and fractional steps, and accrue only the difference to five, preserving the running biennium. This is not five NEW steps after promotion. Three I steps EUR 30.99 plus one H step EUR 11.88 = EUR 42.87; promotion alone does not reset either money or service. Art. 2 c. 14 p. 22 / renewal c. 12 p. 20 also counts apprenticeship on confirmation; it does not pay scatti during training."
+    },
+    {
+      "id": "seniority_merit_non_absorption",
+      "institute": "seniority",
+      "variant": "merit_non_absorption",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 23 c. 6"
+      },
+      "discriminant": "merit_non_absorption",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_merit_and_biennial_increment_cannot_absorb_one_another"
+      ],
+      "remediation": "Signed base p. 51: \"non potranno essere assorbiti da eventuali aumenti di merito\" and the reciprocal prohibition. A EUR 20 nonabsorbable individual merit amount stays EUR 20 with a level I EUR 10.33 increment, adding EUR 30.33 to the monthly minimum rather than only EUR 20 or EUR 10.33."
     },
     {
       "id": "seniority_qualification_transfer",
@@ -1923,6 +2042,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_trip_allowance_base_and_habitual_rate"
       ],
       "remediation": "Recheck the signed clause and its current date before changing this rule."
+    },
+    {
+      "id": "travel_allowance_ferie_recall",
+      "institute": "travel_allowance",
+      "variant": "ferie_recall",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 10"
+      },
+      "discriminant": "ferie_recall",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_recall_from_ferie_pays_both_travel_days"
+      ],
+      "remediation": "Signed base p. 42: \"sia per il rientro in sede che per il ritorno\" requires two employer-stated travel legs on recall from leave. Two qualifying whole travel days under Art. 30 at I pay 2 x 30% x 1614.73 / 25 = EUR 38.76 rather than EUR 0; the employer records both TravelAllowanceEvent days and any documented expenses separately."
     },
     {
       "id": "union_dues_voluntary_percent",

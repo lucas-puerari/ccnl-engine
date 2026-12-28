@@ -2908,6 +2908,40 @@
           "Festive overtime and non-shift night rates were already in the rule bands but had no dedicated festive overtime survey institute; ordinary Sunday with compensatory rest was already surveyed under sunday_holiday.work.",
           "On a non-concentrated six-day week leave now accrues at 24/30 working days (33 for the legacy cohort) and a 25.95 settlement divisor, rather than five-day counts. A holiday during leave preserves a working day unless it coincides with the five-day-week rest."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-clauses-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 16 cc. 4, 8, 10 p. 42, Art. 22 cc. 13-14 p. 48, c. 20 and cc. 25-26 p. 49, cc. 27-29 p. 50 and Art. 23 c. 6 p. 51 with existing payroll events. Later renewals leave these provisions in force.",
+        "checked": [
+          "census.annual_leave_certified_illness",
+          "census.annual_leave_justified_cash",
+          "census.travel_allowance_ferie_recall",
+          "census.piecework_delegate_paid_discussion",
+          "census.piecework_transient_tariff_shortfall",
+          "census.piecework_tariff_separation_interruptions",
+          "census.piecework_long_job_and_same_work",
+          "census.seniority_merit_non_absorption"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Employer certification and actual leave days, justified cash compensation, travel legs on recall, tariff delegates and temporary shortfalls are distinct from sickness treatment, exit leave payout, ordinary missions and settlement floors.",
+          "Tariff separation preserves EUR 29.99 on an under-minimum 40-hour tariff even alongside a EUR 50 tariff. Estimated long-job advances are offset on final settlement. A EUR 20 merit amount and EUR 10.33 seniority increment remain separate.",
+          "The existing one-off amount for justified leave and the delegate paid-time case rely on employer facts; the engine does not automatically infer either qualification or debit a leave balance on a non-termination one-off."
+        ]
       }
     ]
   },
@@ -7340,7 +7374,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "0a37fb2a5bdfd0f1465d34af77a8bfa9d4242aa6f5d4084edab3b7f98c9ea024",
+    "source_hash": "b280dc26873ee0a03ce857eabb5518fdf9124fb6bdb7245f0d991348adc81ac7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
