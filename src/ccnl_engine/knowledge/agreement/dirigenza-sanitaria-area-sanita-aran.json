@@ -636,7 +636,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "38b9f47bb4324e181edd0fc77a11e68b1c42d2f3c4981d5df9d4daabc716d2c8",
+    "source_hash": "8d3c5c7ca963ab76a428db62391ed29557488fed3c6265cf00924314b60d6ba5",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -839,7 +839,7 @@
               "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
               "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
-            "transformation": "EUR 34.73 an hour for the straordinario notturno o festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Dal marzo 2026, differenza di 4,01 € l’ora di giorno e 5,34 € l’ora di notte.",
+            "transformation": "EUR 34.73 an hour for the straordinario notturno o festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. From March 2026: 4.01 euro an hour more by day, 5.34 at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -943,7 +943,7 @@
               "section": "Art. 8 c. 3 - Lavoro straordinario (printed p. 12-13)",
               "quote": "A decorrere dal mese successivo alla data di sottoscrizione del presente CCNL, la tariffa oraria per il lavoro straordinario dei dirigenti è rideterminata in: - € 30,72 per lo straordinario diurno; - € 34,73 per lo straordinario notturno o festivo; - € 40,07 per lo straordinario notturno-festivo."
             },
-            "transformation": "EUR 40.07 an hour for the straordinario notturno-festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Dal marzo 2026, differenza di 4,01 € l’ora di giorno e 5,34 € l’ora di notte.",
+            "transformation": "EUR 40.07 an hour for the straordinario notturno-festivo, from 1 March 2026; art. 8 c. 5 disapplies art. 31 of the CCNL of 23.1.2024. Signed on 27 February 2026 (frontispiece, PDF p. 1: 'Il giorno 27 febbraio 2026 alle ore 13.20 ha avuto luogo, presso la sede dell’Aran'): the month after is March 2026. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. From March 2026: 4.01 euro an hour more by day, 5.34 at night.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2014,9 +2014,9 @@
       {
         "id": "2026-12-28-ai-dirigenza-sanitaria-area-sanita-aran-sunday-rest",
         "date": "2026-12-28",
-        "reviewer": "revisione automatica",
+        "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Confronto fra la citazione contrattuale delle maggiorazioni festive e le fasce dello straordinario domenicale con riposo in altro giorno.",
+        "scope": "The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
@@ -2029,7 +2029,7 @@
           }
         ],
         "findings": [
-          "Applicata la fascia festiva alla domenica lavorata con riposo in altro giorno. Dal marzo 2026, differenza di 4,01 € l’ora di giorno e 5,34 € l’ora di notte."
+          "The festive band also covers a Sunday worked with the weekly rest on another day. From March 2026: 4.01 euro an hour more by day, 5.34 at night."
         ]
       }
     ]

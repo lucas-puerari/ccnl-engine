@@ -786,6 +786,23 @@
       "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "aran-ccnl-area-sanita-2022-2024",
+        "section": "Art. 8(3), PDF p. 13"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Recheck 34.73 an hour, at night 40.07; the text does not define the festive day."
+    },
+    {
       "id": "paid_consultation_ninety_five_percent",
       "institute": "paid_consultation",
       "variant": "ninety_five_percent",
@@ -1756,23 +1773,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Model Art. 40 c. 1 (workplace_injury_full_pay) with 'al dirigente spetta la retribuzione di cui di cui all’art. 59, comma', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
-    },
-    {
-      "id": "overtime_sunday_rest_on_another_day",
-      "institute": "overtime",
-      "variant": "sunday_rest_on_another_day",
-      "source": {
-        "document_id": "aran-ccnl-area-sanita-2022-2024",
-        "section": "Art. 8(3), PDF p. 13"
-      },
-      "discriminant": "OvertimeEvent.kind",
-      "rule": "work_rules.time_supplements.overtime_bands",
-      "calculation": "overtime",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-sanitaria-medico-veterinaria-aran]"
-      ],
-      "remediation": "Recheck 34.73 an hour, at night 40.07; the text does not define the festive day."
     }
   ]
 }

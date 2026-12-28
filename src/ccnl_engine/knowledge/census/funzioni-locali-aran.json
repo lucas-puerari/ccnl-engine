@@ -1163,6 +1163,23 @@
       "remediation": "Model overtime/part_time_above_full from Art. 55(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+        "section": "Art. 32(5), PDF p. 43; art. 30(5), PDF p. 42"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[funzioni-locali-aran]"
+      ],
+      "remediation": "Recheck 30%, at night 50%."
+    },
+    {
       "id": "overtime_supplemental_excess",
       "institute": "overtime",
       "variant": "supplemental_excess",
@@ -2549,23 +2566,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Model workplace_injury/all from Art. 29(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
-    },
-    {
-      "id": "overtime_sunday_rest_on_another_day",
-      "institute": "overtime",
-      "variant": "sunday_rest_on_another_day",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 32(5), PDF p. 43; art. 30(5), PDF p. 42"
-      },
-      "discriminant": "OvertimeEvent.kind",
-      "rule": "work_rules.time_supplements.overtime_bands",
-      "calculation": "overtime",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[funzioni-locali-aran]"
-      ],
-      "remediation": "Recheck 30%, at night 50%."
     }
   ]
 }

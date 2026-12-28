@@ -5085,7 +5085,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "83bc5acb5a968c92f30e06a2552e3c0a8d3071a8c73a0f3a00df4924b177c9d8",
+    "source_hash": "3f3a85545cf545c3e7733d2b82a309b7cd0d2bdaa391cc1c0b255a6b3efa746b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5236,7 +5236,7 @@
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
             },
-            "transformation": "Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Con la base di 13,288 € l’ora, differenza di circa 1,99 € di giorno e 2,66 € di notte."
+            "transformation": "Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 13.288 euro an hour: about 1.99 more by day, 2.66 at night."
           },
           "levels": [
             "SUPPORTO",
@@ -5288,7 +5288,7 @@
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
             },
-            "transformation": "Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Con la base di 13,288 € l’ora, differenza di circa 1,99 € di giorno e 2,66 € di notte."
+            "transformation": "Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 13.288 euro an hour: about 1.99 more by day, 2.66 at night."
           },
           "levels": [
             "SUPPORTO",
@@ -7228,9 +7228,9 @@
       {
         "id": "2026-12-28-ai-sanita-aran-sunday-rest",
         "date": "2026-12-28",
-        "reviewer": "revisione automatica",
+        "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Confronto fra la citazione contrattuale delle maggiorazioni festive e le fasce dello straordinario domenicale con riposo in altro giorno.",
+        "scope": "The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
@@ -7243,7 +7243,7 @@
           }
         ],
         "findings": [
-          "Applicata la fascia festiva alla domenica lavorata con riposo in altro giorno. Con la base di 13,288 € l’ora, differenza di circa 1,99 € di giorno e 2,66 € di notte."
+          "The festive band also covers a Sunday worked with the weekly rest on another day. On a base of 13.288 euro an hour: about 1.99 more by day, 2.66 at night."
         ]
       }
     ],
