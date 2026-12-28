@@ -2432,9 +2432,11 @@
       "discriminant": "general",
       "rule": "ccnl/tessile-smi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement TFR statutory accrual and contractual bases and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_textile_smi_tfr_text.py::test_a_month_accrues_the_statutory_tfr"
+      ],
+      "remediation": "Art. 78 pre-31 May 1982 seniority quotas are not tested; March 2026 level 3 TFR is EUR 128.00."
     },
     {
       "id": "termination_tfr_home_worker_seven_point_four",

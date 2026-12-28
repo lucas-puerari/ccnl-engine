@@ -2142,7 +2142,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-smi",
       "ruleset_version": "2026.2",
-      "source_hash": "3d74c4128a557bd8768b8f989f2de81d254c32bb6926c9f688b2154e1d0aa3dd",
+      "source_hash": "a545eacb96fe4dfa5901c1ef5a70a31a99b169c36a731811097419f28295ad79",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/tessile-smi.json.gz"
@@ -4918,7 +4918,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8a9c1b7ea1f8661e04c373772b287b81a7ef591a2fe324ffa92f0843e7a617e6",
+      "source_hash": "81b8e5b229d7751f4ad9f632f2ead21568bd69a6d62f07157d3f9fd55f3977e8",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/tessile-smi.json.gz",

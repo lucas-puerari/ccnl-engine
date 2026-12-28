@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "3d74c4128a557bd8768b8f989f2de81d254c32bb6926c9f688b2154e1d0aa3dd",
+    "source_hash": "a545eacb96fe4dfa5901c1ef5a70a31a99b169c36a731811097419f28295ad79",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8045,6 +8045,27 @@
         ],
         "findings": [
           "Art. 98: \"Nel caso di coincidenza di uno dei giorni festivi di cui sopra con la domenica o con altro giorno festivo o con il sabato o con il periodo feriale, verrà corrisposto in aggiunta alla retribuzione un importo pari a 1/26 della retribuzione stessa.\" At level 3, 1853.17 / 26 rounds to EUR 71.28 for 1 November 2026. Intermedio uses the shared impiegato legal category."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-statutory-tfr",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:08:11.623754+01:00 Art. 78 PDF pp. 87-88, statutory monthly TFR accrual.",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_tfr_general"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 78: \"Il trattamento di fine rapporto, spettante in caso di risoluzione del rapporto di lavoro, è disciplinato dall’art. 2120 del codice civile così come modificato dalla legge 29 maggio 1982, n. 297.\" March 2026 level 3 ordinary pay EUR 1853.17 accrues EUR 128.00 after the 0.5% IVS deduction. Pre-1982 historical quotas need separate proof."
         ]
       }
     ]
