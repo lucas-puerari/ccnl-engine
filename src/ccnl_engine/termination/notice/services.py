@@ -248,12 +248,22 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     if rules is not None and rules.hourly_elements:
         paid_by_hour = hourly_month(chain, day, month)
     period = request.employment_period
+    level = ctx.contract.level.code
+    resigning = period is not None and period.ended_by is TerminationCause.RESIGNATION
+    if (
+        rules is not None
+        and rules.apprentice_resignation_initial_level
+        and isinstance(request.contract_type, Apprentice)
+        and resigning
+        and request.contract_type.initial_level is not None
+    ):
+        level = request.contract_type.initial_level
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     hours = request.weekly_hours
     return NoticeTerms(
         **period_terms(period),
         rules=rules if resigned is None else resigned,
-        level=ctx.contract.level.code,
+        level=level,
         seniority=request.seniority,
         permanent=isinstance(request.contract_type, Permanent)
         or resigned is not None

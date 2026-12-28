@@ -678,7 +678,9 @@
       "text": 3,
       "page": 13,
       "quote": "€ 3,62 per ciascun dipendente in forza a carico delle aziende che applichino",
-      "requirement_ids": ["pension_contribution_enrolment_fee"]
+      "requirement_ids": [
+        "pension_contribution_enrolment_fee"
+      ]
     },
     {
       "id": "pension_contribution",
@@ -687,7 +689,9 @@
       "text": 3,
       "page": 13,
       "quote": "€3,62a carico di ciascun lavoratore che aderisca al Fondo, da versare al",
-      "requirement_ids": ["pension_contribution_enrolment_fee"]
+      "requirement_ids": [
+        "pension_contribution_enrolment_fee"
+      ]
     },
     {
       "id": "pension_contribution",
@@ -696,7 +700,9 @@
       "text": 4,
       "page": 12,
       "quote": "perillavoratore di prima occupazione successiva al 28.4.1993, il 100% della",
-      "requirement_ids": ["pension_contribution_aderenti"]
+      "requirement_ids": [
+        "pension_contribution_aderenti"
+      ]
     },
     {
       "id": "pension_contribution",
@@ -705,7 +711,9 @@
       "text": 4,
       "page": 12,
       "quote": "per tutti gli altri lavoratori/lavoratrici, il 33%, 50%, 75% o 100% della quota",
-      "requirement_ids": ["pension_contribution_aderenti"]
+      "requirement_ids": [
+        "pension_contribution_aderenti"
+      ]
     },
     {
       "id": "pension_contribution",
@@ -714,7 +722,9 @@
       "text": 3,
       "page": 13,
       "quote": "dal primo giorno del mese successivo alla consegna della",
-      "requirement_ids": ["pension_contribution_aderenti"]
+      "requirement_ids": [
+        "pension_contribution_aderenti"
+      ]
     },
     {
       "id": "pension_contribution",
@@ -723,7 +733,9 @@
       "text": 3,
       "page": 13,
       "quote": "d'anno, i contributi verranno versati in misura proporzionale.",
-      "requirement_ids": ["pension_contribution_aderenti"]
+      "requirement_ids": [
+        "pension_contribution_aderenti"
+      ]
     },
     {
       "id": "piecework",
@@ -787,7 +799,9 @@
       "text": 4,
       "page": 21,
       "quote": "Il periodo di prova verrà computato sia agli effetti della durata dell’apprendi-",
-      "requirement_ids": ["seniority_biennial_levels"]
+      "requirement_ids": [
+        "seniority_biennial_levels"
+      ]
     },
     {
       "id": "seniority",
@@ -1238,6 +1252,72 @@
       "quote": "alla RLSSA in servizio negli orari coincidenti con la stessa, viene riconosciuto un apposito permesso",
       "requirement_ids": [
         "safety_day_rlssa_extra_permit_2026_2028"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties_permanent_grade",
+      "clause": "Art. 6 c. 3",
+      "text": 3,
+      "page": 29,
+      "quote": "Il lavoratore che, per almeno 30 giorni consecutivi, disimpegni mansioni superiori",
+      "requirement_ids": [
+        "base_salary_higher_duties_permanent_grade"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "mixed_duties_grade",
+      "clause": "Art. 5",
+      "text": 3,
+      "page": 29,
+      "quote": "al quale vengono affidate mansioni pertinenti a diversi livelli",
+      "requirement_ids": [
+        "base_salary_mixed_duties_grade"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "abolished_holidays_proration",
+      "clause": "Art. 9 c. 3",
+      "text": 3,
+      "page": 35,
+      "quote": "I riposi di cui al comma 1 del presente articolo saranno riproporzionati",
+      "requirement_ids": [
+        "paid_leave_abolished_holidays_proration"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "company_reductions_absorption",
+      "clause": "Art. 9 c. 5",
+      "text": 3,
+      "page": 35,
+      "quote": "riposi e riduzioni di orario di lavoro assorbono sino a concorrenza",
+      "requirement_ids": [
+        "paid_leave_company_reductions_absorption"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_initial_level",
+      "clause": "Art. 2 A c. 15",
+      "text": 4,
+      "page": 23,
+      "quote": "termini saranno quelli corrispondenti al livello di inquadramento iniziale del rapporto di apprendistato",
+      "requirement_ids": [
+        "termination_notice_apprentice_initial_level"
+      ]
+    },
+    {
+      "id": "working_hours",
+      "variant": "normal_40_five_days",
+      "clause": "Art. 8 A c. 1",
+      "text": 3,
+      "page": 30,
+      "quote": "durata settimanale dell’orario normale del singolo lavoratore è fissata in 40 ore, normalmente distribuite su 5 giorni",
+      "requirement_ids": [
+        "working_hours_normal_40_five_days"
       ]
     }
   ],

@@ -2833,6 +2833,44 @@
           "The EUR 3.62 joining charge was computed, but the EUR 3.62 firm charge for a non-member remains an employer settlement outside the enrolment calculation.",
           "The EUR 8 health contributions were replaced in January 2024; the EUR 2.50 foundation fee and the 2019-2022 assembly hour are historical. The apprenticeship trial counts toward service; the stated hire date preserves the biennial increment."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-clause-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed base pp. 22, 29-30, 35, 50-51 and renewal pp. 22-23; eight clause decisions.",
+        "checked": [
+          "census.base_salary_higher_duties_permanent_grade",
+          "census.base_salary_mixed_duties_grade",
+          "census.paid_leave_abolished_holidays_proration",
+          "census.paid_leave_company_reductions_absorption",
+          "census.termination_notice_apprentice_initial_level",
+          "census.working_hours_normal_40_five_days",
+          "census.seniority_biennial_levels",
+          "census.seniority_qualification_transfer",
+          "census.seniority_level_change_keeps_matured",
+          "work_rules.notice.apprentice_resignation_initial_level",
+          "work_rules.leave_rules.permits[0]",
+          "work_rules.leave_rules.permits[1]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Apprentice resignations use the employer-stated starting level rather than the current H level. Continuous mixed duties and the thirty-day promotion exception require employer-stated grade and replacement status.",
+          "The ordinary 40-hour five-day schedule remains full-time. Substitute-rest accrual excludes employer-reported unpaid and CIG suspension days. An employer-stated 39-hour week absorbs 52 annual hours of existing reductions.",
+          "Apprenticeship service for increments and qualification-transfer service are already described in the existing seniority rows."
+        ]
       }
     ]
   },
@@ -7265,7 +7303,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "f3b6860b27ecd13ae081935989f1d8b74800ca6f15a8a52e658b9ec04b57f2ae",
+    "source_hash": "c87bee55dfcf4f65422d927db4ce42f81a66f26cbf80572a4e49e2372cd7c411",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9890,6 +9928,13 @@
           ],
           "day_hours": "8",
           "month_credit": "calendar_days",
+          "unpaid_days_unserved": true,
+          "week_absorption": [
+            {
+              "weekly_hours": "39",
+              "hours": "32"
+            }
+          ],
           "provenance": {
             "status": "verified",
             "location": {
@@ -9925,6 +9970,12 @@
             }
           ],
           "month_credit": "weekdays_share",
+          "week_absorption": [
+            {
+              "weekly_hours": "39",
+              "hours": "20"
+            }
+          ],
           "raises": [
             {
               "role": "turni_15_16",
@@ -10556,6 +10607,7 @@
       }
     },
     "notice": {
+      "apprentice_resignation_initial_level": true,
       "bands": [
         {
           "levels": [

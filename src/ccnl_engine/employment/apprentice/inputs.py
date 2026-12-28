@@ -141,6 +141,8 @@ class Apprentice:
             professionale Allegato 13 b: "non può essere inferiore a quella
             percepita al termine dell'apprendistato professionalizzante");
             ``None`` states that none preceded it.
+        initial_level: Level stated at the start of training, for agreements
+            whose resignation notice uses that level instead of today's level.
         levels_below: Levels below the destination the hiring contract
             classifies the apprentice at, for a CCNL that leaves it to the
             contract within a limit (Gomma Plastica art. 2 c. 8: at most
@@ -179,6 +181,7 @@ class Apprentice:
     objective_one_area: bool | None = None
     prior_rate: Decimal | None = None
     levels_below: int | None = None
+    initial_level: str | None = None
     valuation_passed: bool | None = None
     months_as_of: date | None = None
     hired_on_unemployment_benefit: bool | None = None
@@ -195,6 +198,13 @@ class Apprentice:
             self.months_as_of,
             "Apprentice.months_as_of",
             feature=_CONTRACT_FEATURE,
+            optional=True,
+        )
+        require_str(
+            self.initial_level,
+            "Apprentice.initial_level",
+            feature=_CONTRACT_FEATURE,
+            non_blank=True,
             optional=True,
         )
         require_str(

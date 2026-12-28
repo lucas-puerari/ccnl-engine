@@ -77,6 +77,9 @@ class NoticeRules(BaseModel):
         training_extensions: What a resignation notice gains after the
             training the employer gave (CED art. 194), in order: for a
             level, the most hours first, then by service.
+        apprentice_resignation_initial_level: Whether an apprentice's
+            resignation notice uses the employer-stated initial grade rather
+            than the current grade (Rubber Art. 2 A c. 15).
         apprentice_end_days: Calendar days of notice of a withdrawal at the
             end of an apprenticeship, from its term (FIPE art. 60 c. 4).
         apprentice_end_by_level: Whether that notice is instead the one of
@@ -149,6 +152,7 @@ class NoticeRules(BaseModel):
     part_month_from_days: int | None = Field(default=None, ge=1, le=30)
     training_extensions: tuple[TrainingExtension, ...] = ()
     apprentice_end_days: int | None = Field(default=None, ge=1)
+    apprentice_resignation_initial_level: bool = False
     apprentice_end_by_level: bool = False
     fixed_term_end: FixedTermEnd | None = None
     fixed_term_resignation: FixedTermResignation | None = None
