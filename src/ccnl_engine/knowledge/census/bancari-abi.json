@@ -2899,11 +2899,14 @@
         "section": "Art. 88 c. 4, signed PDF p. 217"
       },
       "discriminant": "justified_employee",
-      "rule": "ccnl/bancari-abi:termination_bonus",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed Art. 88 c. 4, PDF p. 217: \"con anzianità fino a 10 anni di effettivo servizio 4\". Four monthly salaries up to ten years, six after, plus employer-scale notice indemnity when the worker resigns with just cause; unimplemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[up-to-ten-years]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[over-ten-years]"
+      ],
+      "remediation": "Employer states BonusEvent amount; notice indemnity in addition, eligibility and ten-year service boundary are not checked by this test."
     },
     {
       "id": "termination_notice_acri_1994_three_months",
