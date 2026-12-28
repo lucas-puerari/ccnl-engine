@@ -256,140 +256,6 @@
     "verified_cases": 0,
     "reviews": [
       {
-        "id": "2026-12-27-ai-rubber-apprenticeship-cohort-service",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read complete signed 2020 Art. 2 par. A pp. 21-23, Art. 23 pp. 50-51, renewal 2025 Art. 2 par. A pp. 18-22 and Art. 70 p. 38 at 2026-12-27T19:46:29+01:00; settle 1-rules 5 and 8, confirm 1-values 4 with the existing Art. 23 review. No automatic cohort or qualification inferred.",
-        "checked": [
-          "apprenticeship",
-          "parameters.seniority_increments",
-          "census.worker_category_apprentice",
-          "census.seniority_biennial_levels"
-        ],
-        "sources": [],
-        "findings": [
-          "The new 2026 maximum of 36 months is shortened by 6 months for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented prior apprenticeship months with another CCNL employer may instead reduce it. The greater, not the sum, applies. Existing apprentices keep 2023 rules. Level I cannot be the professionalising destination. These clear words have no diploma/cohort input in the agreement model: a D destination on January 2026 minima reaches EUR 2162.08 rather than F EUR 2021.12 six months sooner when qualified (EUR 140.96 monthly difference in that interval), not for every apprentice.",
-          "Art. 2 counts apprenticeship service after continuation; Art. 23 begins a D scatto of EUR 16.53 per month from the month after 24 completed months of counted service, without paying a scatto during training. An apprentice confirmed after 36 months does not begin a new 24-month clock. Existing promotion conversion retains whole and fractional steps, EUR 30.99 for three I steps plus EUR 11.88 for one H step is EUR 42.87; no modelled euro changes here."
-        ],
-        "outcome": "flagged"
-      },
-      {
-        "id": "2026-12-27-ai-rubber-cash-indemnity-reading",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read signed Art. 27 a PDF p. 58, Art. 19 cc. 1-3 p. 45 and the entire Art. 57 p. 87 at 2026-12-27T19:40:59+01:00; settle 1-rules 3 and identical 3-groups 24.",
-        "checked": [
-          "census.cash_handling_group_1",
-          "levels[*].fixed_allowances[GP_CASH]"
-        ],
-        "sources": [],
-        "findings": [
-          "The cash indemnity is 8% of the minimum for a Group 1 worker normally handling cash with financial liability. Declare the existing separate special-indemnity treatment: exclude it from the Art. 19 c. 1 hourly base and the Art. 57 enumerated TFR base. Competing reading includes it as 'eventuali altre eccedenze sul minimo contrattuale' in both. At D minimum EUR 2162.08, the indemnity is EUR 172.97 monthly either way; inclusion versus exclusion would add EUR 2.00 to eight hours at 25% and EUR 12.81 to one month's TFR provision (1/13.5). The text does not expressly decide whether this special indemnity is an 'eccedenza'."
-        ],
-        "outcome": "declared"
-      },
-      {
-        "id": "2026-12-27-ai-rubber-discontinuous-duties-second-reading",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read full signed Art. 11 cc. 1-7 and final chiarimento PDF pp. 36-37 on 2026-12-27T18:29:37+01:00; settle 1-rules 18's missing actual-duties and holiday-pay sentence.",
-        "checked": [
-          "census.overtime_discontinuous"
-        ],
-        "sources": [],
-        "findings": [
-          "When the usual combination of duties removes discontinuity in fact, treat the worker like a continuous operaio; the employer cannot apply a discontinuous premium schedule merely from an old job title. The caller must state duties. Art. 11 c. 5 calculates holiday, ferie and thirteenth pay from the discontinuous worker's own normal 45/48-hour pay. I 41st weekday hour with actual continuous duties: illustrative EUR 9.33 base plus EUR 1.68 premium versus EUR 9.33 base alone on a genuinely discontinuous 45-hour week, but this sentence does not change automatic cash without the duty facts."
-        ],
-        "outcome": "corrected"
-      },
-      {
-        "id": "2026-12-27-ai-rubber-tfr-closed-list-second-reading",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read full signed Art. 57 PDF p. 87 on 2026-12-27T18:29:37+01:00; settle 2-notes-and-rows 13 by expanding the abbreviated closed-list sentence, without introducing absent payroll facts.",
-        "checked": [
-          "coverage.notes.12"
-        ],
-        "sources": [],
-        "findings": [
-          "The word 'esclusivamente' makes the complete enumerated list material: it includes seniority and individual excess, quadro function, production and piecework and discontinuous compensation, plus thirteenth and notice indemnity derived from those elements. The existing EUR 1,744.73 I example already includes the EUR 30 substitute and EUR 80 shift retention; no amount changes for that example. The additional elements require caller facts, not invented constant payments."
-        ],
-        "outcome": "corrected"
-      },
-      {
-        "id": "2026-12-27-ai-rubber-exfest-cig-second-reading",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read complete signed Art. 9 cc. 1-5, PDF pp. 34-35 on 2026-12-27T18:29:37+01:00; settle 3-groups 48 and 1-rules 21 for ex-festivita CIG.",
-        "checked": [
-          "work_rules.leave_rules"
-        ],
-        "sources": [],
-        "findings": [
-          "Art. 9 c. 3 explicitly includes suspension with Cassa integrazione guadagni for the four substitute rest days; c. 4 separately prorates ROL against actual work with listed equivalents, and c. 5 absorbs company-level reductions. Calendar-day fraction remains a declared worker-favourable method, not signed words. For an entire CIG year, 32 hours must not accrue: EUR 298.68 at I if the /173 minimum hourly rate is EUR 9.33375; no automatic reduction without caller suspension facts."
-        ],
-        "outcome": "corrected"
-      },
-      {
-        "id": "2026-12-27-ai-rubber-parental-hourly-renewal",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read full signed renewal 2023 Art. 34 par. B cc. 5-bis and 5-ter pp. 16-17 at 2026-12-27T18:09:02+01:00 alongside the 2020 general reference p. 62.",
-        "checked": [
-          "work_rules.parental_hourly",
-          "census.parental_leave_hourly_groups"
-        ],
-        "sources": [],
-        "findings": [
-          "Corrected the false claim that the CCNL has no contract-specific hourly parental leave fraction. The 2023 renewal gives two/four-hour blocks, one/two for short part-time and four for shift workers; no additional contractual wage is asserted."
-        ],
-        "outcome": "corrected"
-      },
-      {
-        "id": "2026-12-27-ai-rubber-university-exam-leave",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read full signed Art. 43 par. A p. 75 at 2026-12-27T18:09:02+01:00; separate ordinary exams from university diploma and degree exams.",
-        "checked": [
-          "census.paid_leave_university_exam"
-        ],
-        "sources": [],
-        "findings": [
-          "One paid day per ordinary exam, four for a diploma universitario or laurea exam; corrected the census sentence. Four days preserve ordinary wages, not four extra wage payments."
-        ],
-        "outcome": "corrected"
-      },
-      {
-        "id": "2026-12-27-ai-rubber-late-pay-exit",
-        "date": "2026-12-27",
-        "reviewer": "gpt-6-sol",
-        "reviewer_kind": "ai",
-        "independence": "same_process",
-        "scope": "Read full signed Art. 20 p. 46 at 2026-12-27T18:09:02+01:00; late payment may trigger a worker-elected exit, not merely interest.",
-        "checked": [
-          "census.late_pay_interest_employer_delay"
-        ],
-        "sources": [],
-        "findings": [
-          "Corrected the census omission of the worker's right to terminate with TFR and notice indemnity after an employer-caused uncontested delay exceeding ten days. No automatic exit or fixed indemnity without notice and pay facts."
-        ],
-        "outcome": "corrected"
-      },
-      {
         "id": "2026-10-18-ai-tables",
         "date": "2026-10-18",
         "reviewer": "claude-opus-5-5",
@@ -805,6 +671,140 @@
         "findings": [
           "The hours of the month were not countable without the day: 8 hours by the clause. An absence of hours was refused."
         ]
+      },
+      {
+        "id": "2026-12-27-ai-rubber-apprenticeship-cohort-service",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed 2020 Art. 2 par. A pp. 21-23, Art. 23 pp. 50-51, renewal 2025 Art. 2 par. A pp. 18-22 and Art. 70 p. 38 at 2026-12-27T19:46:29+01:00; settle 1-rules 5 and 8, confirm 1-values 4 with the existing Art. 23 review. No automatic cohort or qualification inferred.",
+        "checked": [
+          "apprenticeship",
+          "parameters.seniority_increments",
+          "census.worker_category_apprentice",
+          "census.seniority_biennial_levels"
+        ],
+        "sources": [],
+        "findings": [
+          "The new 2026 maximum of 36 months is shortened by 6 months for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented prior apprenticeship months with another CCNL employer may instead reduce it. The greater, not the sum, applies. Existing apprentices keep 2023 rules. Level I cannot be the professionalising destination. These clear words have no diploma/cohort input in the agreement model: a D destination on January 2026 minima reaches EUR 2162.08 rather than F EUR 2021.12 six months sooner when qualified (EUR 140.96 monthly difference in that interval), not for every apprentice.",
+          "Art. 2 counts apprenticeship service after continuation; Art. 23 begins a D scatto of EUR 16.53 per month from the month after 24 completed months of counted service, without paying a scatto during training. An apprentice confirmed after 36 months does not begin a new 24-month clock. Existing promotion conversion retains whole and fractional steps, EUR 30.99 for three I steps plus EUR 11.88 for one H step is EUR 42.87; no modelled euro changes here."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-cash-indemnity-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read signed Art. 27 a PDF p. 58, Art. 19 cc. 1-3 p. 45 and the entire Art. 57 p. 87 at 2026-12-27T19:40:59+01:00; settle 1-rules 3 and identical 3-groups 24.",
+        "checked": [
+          "census.cash_handling_group_1",
+          "levels[*].fixed_allowances[GP_CASH]"
+        ],
+        "sources": [],
+        "findings": [
+          "The cash indemnity is 8% of the minimum for a Group 1 worker normally handling cash with financial liability. Declare the existing separate special-indemnity treatment: exclude it from the Art. 19 c. 1 hourly base and the Art. 57 enumerated TFR base. Competing reading includes it as 'eventuali altre eccedenze sul minimo contrattuale' in both. At D minimum EUR 2162.08, the indemnity is EUR 172.97 monthly either way; inclusion versus exclusion would add EUR 2.00 to eight hours at 25% and EUR 12.81 to one month's TFR provision (1/13.5). The text does not expressly decide whether this special indemnity is an 'eccedenza'."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-discontinuous-duties-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 11 cc. 1-7 and final chiarimento PDF pp. 36-37 on 2026-12-27T18:29:37+01:00; settle 1-rules 18's missing actual-duties and holiday-pay sentence.",
+        "checked": [
+          "census.overtime_discontinuous"
+        ],
+        "sources": [],
+        "findings": [
+          "When the usual combination of duties removes discontinuity in fact, treat the worker like a continuous operaio; the employer cannot apply a discontinuous premium schedule merely from an old job title. The caller must state duties. Art. 11 c. 5 calculates holiday, ferie and thirteenth pay from the discontinuous worker's own normal 45/48-hour pay. I 41st weekday hour with actual continuous duties: illustrative EUR 9.33 base plus EUR 1.68 premium versus EUR 9.33 base alone on a genuinely discontinuous 45-hour week, but this sentence does not change automatic cash without the duty facts."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-tfr-closed-list-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 57 PDF p. 87 on 2026-12-27T18:29:37+01:00; settle 2-notes-and-rows 13 by expanding the abbreviated closed-list sentence, without introducing absent payroll facts.",
+        "checked": [
+          "coverage.notes.12"
+        ],
+        "sources": [],
+        "findings": [
+          "The word 'esclusivamente' makes the complete enumerated list material: it includes seniority and individual excess, quadro function, production and piecework and discontinuous compensation, plus thirteenth and notice indemnity derived from those elements. The existing EUR 1,744.73 I example already includes the EUR 30 substitute and EUR 80 shift retention; no amount changes for that example. The additional elements require caller facts, not invented constant payments."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-exfest-cig-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read complete signed Art. 9 cc. 1-5, PDF pp. 34-35 on 2026-12-27T18:29:37+01:00; settle 3-groups 48 and 1-rules 21 for ex-festivita CIG.",
+        "checked": [
+          "work_rules.leave_rules"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 9 c. 3 explicitly includes suspension with Cassa integrazione guadagni for the four substitute rest days; c. 4 separately prorates ROL against actual work with listed equivalents, and c. 5 absorbs company-level reductions. Calendar-day fraction remains a declared worker-favourable method, not signed words. For an entire CIG year, 32 hours must not accrue: EUR 298.68 at I if the /173 minimum hourly rate is EUR 9.33375; no automatic reduction without caller suspension facts."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-parental-hourly-renewal",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed renewal 2023 Art. 34 par. B cc. 5-bis and 5-ter pp. 16-17 at 2026-12-27T18:09:02+01:00 alongside the 2020 general reference p. 62.",
+        "checked": [
+          "work_rules.parental_hourly",
+          "census.parental_leave_hourly_groups"
+        ],
+        "sources": [],
+        "findings": [
+          "Corrected the false claim that the CCNL has no contract-specific hourly parental leave fraction. The 2023 renewal gives two/four-hour blocks, one/two for short part-time and four for shift workers; no additional contractual wage is asserted."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-university-exam-leave",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 43 par. A p. 75 at 2026-12-27T18:09:02+01:00; separate ordinary exams from university diploma and degree exams.",
+        "checked": [
+          "census.paid_leave_university_exam"
+        ],
+        "sources": [],
+        "findings": [
+          "One paid day per ordinary exam, four for a diploma universitario or laurea exam; corrected the census sentence. Four days preserve ordinary wages, not four extra wage payments."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-rubber-late-pay-exit",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Read full signed Art. 20 p. 46 at 2026-12-27T18:09:02+01:00; late payment may trigger a worker-elected exit, not merely interest.",
+        "checked": [
+          "census.late_pay_interest_employer_delay"
+        ],
+        "sources": [],
+        "findings": [
+          "Corrected the census omission of the worker's right to terminate with TFR and notice indemnity after an employer-caused uncontested delay exceeding ten days. No automatic exit or fixed indemnity without notice and pay facts."
+        ],
+        "outcome": "corrected"
       },
       {
         "id": "2026-12-27-ai-rubber-minimum-hour",
@@ -6939,7 +6939,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "f81e4a7eac5ae87016de11c1503ba707813fc4b93c15183b36d5f81a9a62fe06",
+    "source_hash": "791663da91da0a86e9d9283d05a9e73d1aa10d6383cccf21350f6e591633b3bf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
