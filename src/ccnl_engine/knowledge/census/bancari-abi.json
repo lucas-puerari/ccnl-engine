@@ -950,11 +950,15 @@
         "section": "Art. 61"
       },
       "discriminant": "ex_holidays",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute former-holiday paid leave accrual and FOC contribution. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
+      "calculation": "ex_festivita paid-day accrual",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_qualifying_ex_holiday_credits_one_paid_day",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_ex_holiday_taken_preserves_monthly_pay",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_higher_area_level_keeps_its_ex_holiday_credit"
+      ],
+      "remediation": "Art. 61(1),(5): Quadri lose one 2026 day; nonworking dates and unpaid days still need filtering (7.4 hours each)."
     },
     {
       "id": "leave_ex_holidays_unused",
@@ -965,11 +969,13 @@
         "section": "Art. 61 c. 3, signed PDF p. 156"
       },
       "discriminant": "ex_holidays_unused",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 61 c. 3: Pay unused ex-holiday permits by February at 1/360 annual salary per day. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "February settlement of ex_festivita balance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_unused_ex_holiday_is_paid_in_february"
+      ],
+      "remediation": "Art. 61(3): a December-to-February pay rise incorrectly raises the 1/360 day, which must use the last salary of the prior year."
     },
     {
       "id": "leave_family_hospital",

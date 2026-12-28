@@ -15371,7 +15371,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "46e4483b93e22483f249481e130ebf3e1ea169f61c9f4336ff16ad8f60c15ecd",
+    "source_hash": "06355f71568ae208d88bd4a54063c370ac96d26ca057966b2ef27918efd5d2eb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17037,8 +17037,75 @@
             },
             "transformation": "Credit a 7.4-hour paid workday each year in the ROL bucket, as an annual credit; art. 114 c. 15 defines the 7.4-hour common day. The worker must request time off and fractions cannot be below one hour."
           }
+        },
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "29.6"
+            }
+          ],
+          "abolished_festivities": true,
+          "day_hours": "7.4",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "156-157",
+              "section": "Art. 61 cc. 1, 4-5",
+              "quote": "un numero di permessi giornalieri retribuiti corrispondente a quello delle giornate"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T18:30:46+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:30:46+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+            },
+            "transformation": "For a five-day area worker, credit 7.4 hours on each of the four qualifying abolished dates when in service and entitled to full pay. A 2026 Sunday or nonworking scheduled day is not filtered by this mechanism; quadri lose one day through 2026 and need a separate rule."
+          }
         }
-      ]
+      ],
+      "permit_deadline": {
+        "carry_until_month": 2,
+        "carry_fixed": true,
+        "buckets": [
+          "ex_festivita"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "156",
+            "section": "Art. 61 c. 3",
+            "quote": "entro la fine di febbraio dell'anno successivo."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T18:30:46+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:30:46+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+          },
+          "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
+        }
+      }
     },
     "leave_rules_by_category": {
       "quadro": {
@@ -20555,7 +20622,76 @@
             }
           }
         },
-        "vertical_week_prorated": true
+        "vertical_week_prorated": true,
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "29.6"
+              }
+            ],
+            "abolished_festivities": true,
+            "day_hours": "7.4",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-221747",
+                  "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                  "published_on": "2025-07-14",
+                  "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+                },
+                "page": "156-157",
+                "section": "Art. 61 cc. 1, 4-5",
+                "quote": "un numero di permessi giornalieri retribuiti corrispondente a quello delle giornate"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-28T18:30:46+01:00",
+                "verification_status": "verified",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:30:46+01:00",
+                "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+              },
+              "transformation": "For an area worker on a five-day week, credit 7.4 hours on each of the four qualifying abolished dates when in service and entitled to full pay. A 2026 Sunday or nonworking scheduled day is not filtered by this mechanism; quadri lose one day through 2026 and need a separate rule."
+            }
+          }
+        ],
+        "permit_deadline": {
+          "carry_until_month": 2,
+          "carry_fixed": true,
+          "buckets": [
+            "ex_festivita"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "156",
+              "section": "Art. 61 c. 3",
+              "quote": "entro la fine di febbraio dell'anno successivo."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T18:30:46+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:30:46+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+            },
+            "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
+          }
+        }
       }
     },
     "standby_rules": {
@@ -24242,6 +24378,28 @@
         ],
         "outcome": "corrected",
         "id": "2026-12-28-gpt-6-sol-dsa-conditional-hours"
+      },
+      {
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 61 cc. 1-5, coordinated signed PDF pp. 156-157; checked at 2026-12-28T18:30:46+01:00.",
+        "checked": [
+          "census.leave_ex_holidays",
+          "census.leave_ex_holidays_unused"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Four ex-holiday dates in 2026 each yield a paid 7.4-hour day for an area employee on a five-day week. Unused days settle by the following February at 1/360 of the annual pay. Quadri reduction and the December valuation after a pay rise are still open."
+        ],
+        "outcome": "flagged",
+        "id": "2026-12-28-gpt-6-sol-ex-holidays"
       }
     ]
   }
