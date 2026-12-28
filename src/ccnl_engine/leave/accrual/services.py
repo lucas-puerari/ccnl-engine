@@ -12,6 +12,7 @@ from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
 from ccnl_engine.apprenticeship.progress.rules import request_half
 from ccnl_engine.employment.apprentice.inputs import Apprentice, ApprenticeshipProgramme
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.extra_month.injury.rules import late_injury_days
@@ -122,6 +123,15 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         else None,
         week_days=5 if cut.fifths else request.full_time_week_days or 5,
         festivities=festivities_served(competence, period, unpaid.whole | suspended),
+        scheduled_festivities=festivities_served(
+            competence,
+            period,
+            unpaid.whole | suspended | idle,
+            schedule
+            if schedule is not None
+            else tuple(Decimal(1) if n < full_days else Decimal(0) for n in range(7)),
+        ),
+        quadro=ctx.worker_category is WorkerCategory.QUADRO,
         headcount=request.employer.headcount.value,
         hired_on=None if period is None else period.started_on,
         seniority_months=seniority_months_at(request.seniority, competence),

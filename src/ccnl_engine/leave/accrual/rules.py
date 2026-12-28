@@ -175,7 +175,23 @@ def _permit(
     if facts.permit_service is not None and not service.served:
         exact = service.known
     if permit.abolished_festivities:
-        credited, exact = festivity_twelfths(facts.festivities), service.known
+        served = (
+            facts.scheduled_festivities
+            if permit.abolished_scheduled_only
+            else facts.festivities
+        )
+        if (
+            facts.quadro
+            and permit.abolished_quadro_reduction_through is not None
+            and facts.year <= permit.abolished_quadro_reduction_through
+        ):
+            # Keep the first qualifying day in fraction_days even though it
+            # credits no hours: later eligible days must still accrue.
+            credited = festivity_twelfths(served - int(before == 0 and served > 0))
+            summed = before + served
+        else:
+            credited = festivity_twelfths(served)
+        exact = service.known
     ratio = Decimal(1)
     if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
         ratio = facts.part_time_ratio

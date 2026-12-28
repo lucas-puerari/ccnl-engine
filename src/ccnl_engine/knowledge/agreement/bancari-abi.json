@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "f2f6c3598b30135e1cddaf3dd6972a285137a833479d567e5c9321e221535f6b",
+    "source_hash": "1e904deb4d1fbfa69ab7073a716b0c1fa5f828bdef9f7aceaafc406791603a19",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17162,6 +17162,8 @@
             }
           ],
           "abolished_festivities": true,
+          "abolished_scheduled_only": true,
+          "abolished_quadro_reduction_through": 2026,
           "day_hours": "7.4",
           "provenance": {
             "status": "verified",
@@ -17176,7 +17178,7 @@
               },
               "page": "156-157",
               "section": "Art. 61 cc. 1, 4-5",
-              "quote": "un numero di permessi giornalieri retribuiti corrispondente a quello delle giornate"
+              "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
             },
             "extraction": {
               "method": "manual",
@@ -17186,7 +17188,7 @@
               "verified_at": "2026-12-28T18:30:46+01:00",
               "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
             },
-            "transformation": "For a five-day area worker, credit 7.4 hours on each of the four qualifying abolished dates when in service and entitled to full pay. A 2026 Sunday or nonworking scheduled day is not filtered by this mechanism; quadri lose one day through 2026 and need a separate rule."
+            "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027."
           }
         }
       ],
@@ -17316,6 +17318,77 @@
               "verified_at": "2026-12-27T17:07:50+01:00",
               "review_id": "2026-12-27-gpt-6-sol-ferie-end"
             }
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "29.6"
+              }
+            ],
+            "abolished_festivities": true,
+            "abolished_scheduled_only": true,
+            "abolished_quadro_reduction_through": 2026,
+            "day_hours": "7.4",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-221747",
+                  "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                  "published_on": "2025-07-14",
+                  "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+                },
+                "page": "156-157",
+                "section": "Art. 61 cc. 1, 4-5",
+                "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-28T18:30:46+01:00",
+                "verification_status": "verified",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:30:46+01:00",
+                "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+              },
+              "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027."
+            }
+          }
+        ],
+        "permit_deadline": {
+          "carry_until_month": 2,
+          "carry_fixed": true,
+          "buckets": [
+            "ex_festivita"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "156",
+              "section": "Art. 61 c. 3",
+              "quote": "entro la fine di febbraio dell'anno successivo."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T18:30:46+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:30:46+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+            },
+            "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
           }
         }
       }
@@ -20748,6 +20821,8 @@
               }
             ],
             "abolished_festivities": true,
+            "abolished_scheduled_only": true,
+            "abolished_quadro_reduction_through": 2026,
             "day_hours": "7.4",
             "provenance": {
               "status": "verified",
@@ -20762,7 +20837,7 @@
                 },
                 "page": "156-157",
                 "section": "Art. 61 cc. 1, 4-5",
-                "quote": "un numero di permessi giornalieri retribuiti corrispondente a quello delle giornate"
+                "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
               },
               "extraction": {
                 "method": "manual",
@@ -20772,7 +20847,7 @@
                 "verified_at": "2026-12-28T18:30:46+01:00",
                 "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
               },
-              "transformation": "For an area worker on a five-day week, credit 7.4 hours on each of the four qualifying abolished dates when in service and entitled to full pay. A 2026 Sunday or nonworking scheduled day is not filtered by this mechanism; quadri lose one day through 2026 and need a separate rule."
+              "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027."
             }
           }
         ],
@@ -24691,6 +24766,27 @@
           "The full EUR 2742.34 remuneration remains the TFR base. Five INPS-funded protected days reduce actual employer IVS from EUR 2742 to EUR 2247, so the statutory deduction is EUR 11.24 rather than EUR 13.71. EUR 191.90 is correct; no EUR 2.47 excess."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-ex-holiday-computation",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Compared signed art. 61(1),(5) pp. 156-157 with the QD3 and worker-schedule scenarios at 2026-12-28T19:41:49+01:00.",
+        "checked": [
+          "census.leave_ex_holidays"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A quadro's first qualifying day in 2026 is consumed without credit; later dates accrue 7.4 hours. Unpaid and unscheduled abolished dates accrue nothing. The quadro category had no ex-holiday permit configuration and now carries the signed rule."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

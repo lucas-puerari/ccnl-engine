@@ -102,6 +102,10 @@ class PermitRules(BaseModel):
         abolished_festivities: Whether a quarter of the yearly hours accrues
             on the day of each of the four festivities L. 54/1977 abolished
             (Terme art. 32), instead of a twelfth a month.
+        abolished_scheduled_only: Credit an abolished holiday only when the
+            worker's ordinary weekly schedule includes its weekday.
+        abolished_quadro_reduction_through: Last year in which a quadro loses
+            the first eligible abolished-holiday day (ABI art. 61 c. 5).
         absences_by_day: Whether an absence without pay takes off its share
             of the working days of the month, the month rule holding for the
             hires and the exits alone (Terme art. 18 4) III: "I riposi di cui
@@ -147,6 +151,8 @@ class PermitRules(BaseModel):
     raises: tuple[PermitRaise, ...] = ()
     patron_day: bool = False
     abolished_festivities: bool = False
+    abolished_scheduled_only: bool = False
+    abolished_quadro_reduction_through: int | None = Field(default=None, ge=1900)
     absences_by_day: bool = False
     unpaid_days_unserved: bool = False
     parental_leave_unserved: bool = False
@@ -160,6 +166,11 @@ class PermitRules(BaseModel):
             raise ValueError(msg)
         if self.includes_ex_festivita and self.bucket is not LeaveBucket.ROL:
             msg = "only the rol bucket can include the ex festività hours"
+            raise ValueError(msg)
+        if (
+            self.abolished_scheduled_only or self.abolished_quadro_reduction_through
+        ) and not self.abolished_festivities:
+            msg = "abolished-holiday eligibility needs abolished_festivities"
             raise ValueError(msg)
         if self.absences_by_day and self.unpaid_days_unserved:
             msg = "absences_by_day and unpaid_days_unserved are two measures: state one"

@@ -80,6 +80,9 @@ class AccrualFacts:
             training has ended (the run goes on as a permanent contract).
         first_level: Whether the worker is a first-level apprentice.
         festivities: Abolished festivities of the month served.
+        scheduled_festivities: Served abolished festivities on a scheduled
+            ordinary working day, with whole unpaid days excluded.
+        quadro: Whether the worker belongs to the quadro category.
         employment: Days of the employment alone, the absences left in;
             ``None`` for :attr:`service`.
         unpaid_share: Share of the working days of the month without pay.
@@ -123,6 +126,8 @@ class AccrualFacts:
     apprenticeship_over: bool = False
     first_level: bool = False
     festivities: int = 0
+    scheduled_festivities: int = 0
+    quadro: bool = False
     employment: MonthService | None = None
     unpaid_share: Decimal = Decimal(0)
     parental_share: Decimal = Decimal(0)

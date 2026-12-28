@@ -957,10 +957,14 @@
       },
       "discriminant": "ex_holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
-      "calculation": "ex_festivita paid-day accrual",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 61(1),(5), pp. 156-157: 2026 quadri lose one 7.4h day (EUR 99.03 at 3A1); nonworking or unpaid dates must earn zero."
+      "calculation": "Credit a scheduled, fully paid abolished holiday only; through 2026 skip the first eligible day of each quadro's year.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_a_quadro_loses_the_first_qualifying_day_through_2026",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_an_unpaid_abolished_day_is_not_credited",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_an_abolished_date_outside_the_ordinary_week_is_not_credited"
+      ],
+      "remediation": "Art. 61(1),(5) pp. 156-157: 2026 QD3 earns 22.2 hours on four eligible dates; a nonworking or unpaid date earns zero."
     },
     {
       "id": "leave_ex_holidays_unused",
