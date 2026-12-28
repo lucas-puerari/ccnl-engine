@@ -183,24 +183,14 @@ jobs:
           path: coverage.xml
           retention-days: 14
 
-  compatibility-tests:
-    name: Python ${{ matrix.python }} tests (group ${{ matrix.shard }})
+  # 3.12, the minimum supported, runs the whole suite too, in two groups.
+  minimum-python-test:
+    name: Python 3.12 tests (group ${{ matrix.shard }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # The development Python (3.14) runs the whole suite with coverage in
-        # test; 3.12, the minimum supported, runs the whole suite here too.
-        include:
-          - python: "3.12"
-            shard: "1/2"
-            tests: "tests"
-          - python: "3.12"
-            shard: "2/2"
-            tests: "tests"
-          - python: "3.13"
-            shard: "1/1"
-            tests: "tests/integration/ccnl_engine/api tests/knowledge"
+        shard: ["1/2", "2/2"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
@@ -209,38 +199,58 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Install dependencies on Python ${{ matrix.python }}
-        run: uv sync --locked --python ${{ matrix.python }} --group dev
+      - name: Install dependencies on Python 3.12
+        run: uv sync --locked --python 3.12 --group dev
 
       - name: Import the public API
-        run: uv run --python ${{ matrix.python }} python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
+        run: uv run --python 3.12 python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
 
       - name: Tests without coverage
         env:
           SHARD: ${{ matrix.shard }}
         run: |
           python3 scripts/quality/test_shard/groups.py \
-            --shard "$SHARD" ${{ matrix.tests }} > test-files.txt
-          uv run --python ${{ matrix.python }} pytest --no-cov -q -n auto \
+            --shard "$SHARD" tests > test-files.txt
+          uv run --python 3.12 pytest --no-cov -q -n auto \
             --dist worksteal @test-files.txt
 
-  # One check for each version, red when a group failed.
-  compatibility:
-    name: Python ${{ matrix.python }} compatibility
-    needs: compatibility-tests
+  # It runs whatever the groups did, so a failed group is a red check.
+  minimum-python:
+    name: Python 3.12 compatibility
+    needs: minimum-python-test
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.12", "3.13"]
     steps:
       - name: Every group passed
         env:
-          RESULT: ${{ needs.compatibility-tests.result }}
+          RESULT: ${{ needs.minimum-python-test.result }}
         run: |
-          echo "tests on every version: $RESULT"
+          echo "tests on Python 3.12: $RESULT"
           [ "$RESULT" = "success" ]
+
+  # 3.13 runs the API and knowledge tests; 3.14, the development Python,
+  # runs the whole suite with coverage in the test job.
+  middle-python:
+    name: Python 3.13 compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        with:
+          enable-cache: true
+
+      - name: Install dependencies on Python 3.13
+        run: uv sync --locked --python 3.13 --group dev
+
+      - name: Import the public API
+        run: uv run --python 3.13 python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
+
+      - name: Tests without coverage
+        run: >-
+          uv run --python 3.13 pytest --no-cov -q -n auto --dist worksteal
+          tests/integration/ccnl_engine/api tests/knowledge
 
   docs-build:
     name: Docs build
