@@ -214,10 +214,7 @@ class CCNLParameters(BaseModel):
 class Level(BaseModel):
     """A single classification level (*livello di inquadramento*).
 
-    The ``base_salary`` series records the contractual minimum, not the
-    worker's complete ordinary remuneration. An individual element may
-    supplement it without changing the level minimum, and so may the floor of a
-    role. Such pay is in the calculated pay chain, not in this table.
+    The ``base_salary`` minimum excludes individual pay and role floors.
 
     Attributes:
         code, order, description: Code (``"D3"``), rank (1 = lowest), name.
@@ -230,13 +227,10 @@ class Level(BaseModel):
         valid_until: First date the level no longer exists, exclusive; for example,
             a level absent from the July 2026 table may end on 2026-07-01.
         reparametrised_on: Day the level takes a lower parametro, the worker
-            keeping the difference as an assegno ad personam, so its minimum
-            may fall on that day only (Igiene ambientale, classification of
-            1 February 2026: Q from 230 to 220); ``None`` for never.
+            keeping the difference as assegno ad personam; ``None`` for never.
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
         absent_subsectors: Sub-sectors whose table does not print the level,
-            a run of theirs rejected (Tessile-moda artigianato verbale of 22
-            July 2024: no 6s for chimica, ceramica and occhialeria).
+            a run of theirs rejected (Tessile-moda artigianato, July 2024).
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an

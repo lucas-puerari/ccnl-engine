@@ -203,8 +203,7 @@ class CCNLWorkRules(BaseModel):
     ``regular_shift_premiums`` the clause that puts the average premiums of the
     regular shifts in the normal pay (Unimatica arts. 114 and 115);
     ``shift_premiums_on_leave`` the caller-stated average paid on ferie and ROL;
-    ``shift_averages`` the average shift premium of the days not worked, by
-    sub-sector (Chimica art. 10);
+    ``shift_averages`` that of the days not worked, by sub-sector (Chimica art. 10);
     ``higher_duties`` the difference owed for the duties of a higher level;
     ``part_time_pay`` what a part time is paid besides its hours (Chimica art. 3 D).
     """
