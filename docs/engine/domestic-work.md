@@ -1,5 +1,7 @@
 # Domestic work (*lavoro domestico*)
 
+Use this guide to prepare a domestic payroll run. For example, a non-live-in worker on 20 weekly hours uses the CCNL 40-hour full-time week.
+
 Domestic employment (*lavoro domestico*) follows a contribution system entirely
 different from the general regime. Understanding the differences is essential before
 computing payrolls for this sector.
@@ -18,6 +20,26 @@ for the background on the general and flat-rate systems.
 | IRPEF and surcharges withheld | Yes | No |
 | Trattamento integrativo, somma esente, ulteriore detrazione | Paid on the payslip | No |
 | Substitute taxes (PdR, renewal, night and shift regimes) | When eligible | No, the amount is ordinary income |
+
+## Usage
+
+Pass `weekly_hours` on `Employment` and the `contributable_hours` of the run
+on `PeriodFacts`. The engine uses them together with the flat-rate INPS table
+to compute contributions. For a standard live-in worker whose agreed hours are below 54, also pass
+`full_time_weekly_hours` so the engine can scale monthly pay. Non-live-in
+work defaults to the CCNL 40-hour full-time week. Reduced-hours live-in pay
+is flat up to 30 hours.
+
+Both facts are value objects validated when they are built: `WeeklyHours` must
+be a positive `Decimal` of at most two decimal places (and not above
+`full_time_weekly_hours` when that is given), and
+`ContributableHours` must be a non-negative `Decimal`. Impossible values raise
+`InvalidInputError` instead of producing negative
+contributions.
+
+```python
+--8<-- "docs/examples/domestic/example.py"
+```
 
 ## Convivente vs. non-convivente
 
@@ -238,27 +260,6 @@ A `TravelAllowanceEvent` with `relocation` pays 20% of the global pay of the
 first 15 days in the new comune (art. 32 c. 2): €125.32 for a B super
 convivente. State the whole transfer in one event. The refund of the travel and
 transport costs (c. 3) is not pay and is not computed.
-
-## Usage
-
-Pass `weekly_hours` on `Employment` and the `contributable_hours` of the run
-on `PeriodFacts`. The engine uses them together with the flat-rate INPS table
-to compute contributions. Pass `full_time_weekly_hours` too: the monthly
-minimum of the bundle is the pay of a full-time week (54 hours for
-conviventi, 40 for non conviventi, the weeks of its hourly divisors), and
-weekly hours without it leave the part-time fraction unknown, with a
-`missing_fact` blocker.
-
-Both facts are value objects validated when they are built: `WeeklyHours` must
-be a positive `Decimal` of at most two decimal places (and not above
-`full_time_weekly_hours` when that is given), and
-`ContributableHours` must be a non-negative `Decimal`. Impossible values raise
-`InvalidInputError` instead of producing negative
-contributions.
-
-```python
---8<-- "docs/examples/domestic/example.py"
-```
 
 ## No withholding on the payslip
 

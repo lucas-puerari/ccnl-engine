@@ -1,17 +1,17 @@
 # Architecture contract
 
+Use this contract to place a new module in the right concept and dependency tier. For example, a sickness rule belongs under `sickness/`.
+
 This page fixes the layout of the repository and the names it uses.
 [Architecture rules](architecture.md) states how the layout is checked.
 
-The package moves from a layout by source (`contract` for the CCNL,
-`tax` for the statutory tables, `payroll` for the computation) to a layout
-by concept: one root per concept (`sickness`, `contribution`, `irpef`), with
-the CCNL rules, the statutory tables and the computation of that concept
-below it.
+The package is arranged by concept, such as `sickness`, `contribution`
+and `irpef`. Each concept contains its own contractual, statutory and
+computation modules.
 
-The contract covers principles, dependency tiers and the data, demo,
-scripts and test trees. The [production map](architecture-contract-map.md)
-lists the target of each production module.
+This contract covers principles and dependency tiers. See
+[Repository layout](architecture-contract-layout.md) for the data, demo,
+scripts and test trees.
 
 ## Principles
 
@@ -40,12 +40,12 @@ lists the target of each production module.
 
 | Topic | Decision |
 |---|---|
-| Package root | `src/ccnl_engine/__init__.py` stays, with its docstring and its re-exports. |
+| Package root | `src/ccnl_engine/__init__.py` holds its docstring and public re-exports. |
 | Public API | The root and the namespaces `ccnl_engine.inputs`, `ccnl_engine.events`, `ccnl_engine.results`, `ccnl_engine.catalog` and `ccnl_engine.repository` keep their import paths, as pinned by `tests/integration/ccnl_engine/api/test_public_exports.py`. |
-| `catalog` | Becomes the package `catalog/`: its `__init__.py` holds the public namespace, like the package root, the only other `__init__.py` allowed to hold code; the catalog modules (`loaders`, `models`, `services`) sit next to it. |
-| Root modules | `api`, `inputs`, `results`, `events`, `errors`, `version`, plus the roles `types` (today `primitives`) and `validators` (today `validation`); `validation_collection` becomes `collection/validators.py`. No alias: nothing outside the package imports the old names. |
+| `catalog` | The package `catalog/` has a public namespace in `__init__.py`. It and the package root are the only initializers allowed to hold code. The catalog modules (`loaders`, `models`, `services`) sit next to it. |
+| Root modules | `api`, `inputs`, `results`, `events`, `errors`, `version`, `types` and `validators`; collection validation lives in `collection/validators.py`. |
 | Deep imports | Paths below the six public modules (the root, `inputs`, `events`, `results`, `catalog`, `repository`) are not public. Moves carry no shim and no deprecation alias. |
-| Knowledge data | The JSON bundle stays in one tree, `knowledge/`, with its datasets named after the concepts that read them. |
+| Knowledge data | The JSON bundle lives in one tree, `knowledge/`, with datasets named after the concepts that read them. |
 
 ## Production tree
 
@@ -70,8 +70,8 @@ src/ccnl_engine/
 ├── provenance/  comparison/
 ```
 
-The subdomains of each concept are in
-[Production map](architecture-contract-map.md).
+The subdomains of a concept are the folders below it in
+[the source tree](https://github.com/lucas-puerari/ccnl-engine/tree/main/src/ccnl_engine).
 
 ## Concepts
 
@@ -135,12 +135,8 @@ A root module (`api.py`, `inputs.py`) is a concept of its own; the package
 root `__init__.py` holds the public namespace and has no tier. Imports under
 `if TYPE_CHECKING:` do not count.
 
-The migration resolved the imports from computation into orchestration by
-moving the shared helpers and types to the tier of their users
-(`pay_item/services.py`, `decision/rules.py`, `calendar/`, `amount/`,
-`limitation/types.py`). The upward imports that remain are listed here, by
-module; any other fails `scripts/architecture/check.py`, and so does a
-listed one that no longer exists.
+The remaining upward imports are listed below. `scripts/architecture/check.py`
+rejects other upward imports and entries for imports that no longer exist.
 
 | Importer | Imported | Reason |
 |---|---|---|
@@ -164,112 +160,3 @@ facade -> handlers / services -> ports / repositories / loaders / serializers
 
 Pure roles perform no I/O, and only the package root and the public
 namespaces import `api.py` or a `facade.py`.
-
-
-Part of the [Architecture contract](architecture-contract.md). The trees
-below hold every tracked file under `src`, `tests`, `demo` and `scripts`.
-
-## Data tree
-
-The knowledge bundle stays one tree. Its datasets take the name of the
-concept that reads them; inside a dataset the path is
-`dataset/year/scope.json`, and a dimension that does not exist gets no
-directory. A JSON name is the identity of the resource and never repeats
-the path. The content of a file does not change with its path.
-
-```text
-src/ccnl_engine/knowledge/
-├── manifest.json
-├── agreement/<slug>.json                      from contract/agreement/
-├── contribution/<year>/<sector>.json          from social_security/contribution/
-├── sickness/indemnity/rates.json              from social_security/sickness/
-├── sector/<year>/<sector>.json                from taxation/annual/
-├── tax_credit/somma_esente/<year>.json        from taxation/exemption/
-├── family/<year>.json                         from taxation/family/
-├── severance/revaluation/<year>.json          from taxation/severance/
-├── variable_pay/<year>.json                   from taxation/variable_pay/
-├── surtax/{regional,municipal}/<year>.json    unchanged
-├── capability/registry/<year>.json            from capability/<year>/catalog.json
-├── limitation/engine.json                     unchanged
-└── pay_item/italy.json                        from policy/
-```
-
-`sector/<year>/<sector>.json` still holds the rules of several concepts
-(IRPEF brackets, the NASpI surcharge, TFR, complementary pension) for one
-tax sector; splitting it changes the data and is outside the layout
-migration.
-
-## Demo, scripts and examples trees
-
-```text
-demo/
-├── index.html  simulator.html  payslip.html   the home, and one page per demo
-├── page.js  engine.js                         every page; the pages that calculate
-├── simulator.js  payslip.js                   the script of each demo
-├── app.py  payslip.py  style.css  validation.json  sample-payslip.pdf  smoke.mjs
-├── localization/en.json  it.json
-└── release/                                   build output, gitignored
-    ├── site/                                  the assembled demo site
-    └── packages/                              the wheel the site installs
-
-scripts/
-├── architecture/  check.py  baseline.json
-├── provenance/    check.py  assign.py  demote.py  rules.py  baseline.json
-│   ├── evidence/  check.py
-│   ├── fiscal/    rules.py
-│   └── label/     check.py
-├── knowledge/     build.py  update.py  diff.py
-│   └── manifest/  build.py
-├── documentation/
-│   ├── capability_matrix/  contract_example/  contract_page/
-│   ├── coverage_matrix/  trust_count/  limitation/   generate.py
-│   └── coverage/  loaders.py
-├── quality/       mutation/check.py  smoke/test.py
-└── distribution/  build.py                    the hatch build hook
-    └── site/      build.py                    assembles the demo site
-
-docs/examples/
-├── period/  result/  fixed_term/  family/  seniority/
-├── apprenticeship/  surtax/  calendar/  balance/  domestic/
-├── explanation/  event/  pension_fund/  tax_year/      example.py
-└── agreement/<slug>/example.py                generated, one per CCNL
-```
-
-A script is named after its action (`check`, `build`, `generate`,
-`update`, `diff`, `assign`, `demote`, `report`, `test`) or after a role.
-The reading order of the examples lives in the documentation index.
-
-## Test tree
-
-```text
-tests/
-├── conftest.py  README.md
-├── knowledge/
-│   └── ccnl_engine/   normative oracles, legal scenarios, reference and observed payslips
-├── unit/
-│   └── ccnl_engine/   one unit, no I/O, no real bundle
-├── integration/
-│   ├── ccnl_engine/   public API, loaders, repositories, wiring, persistence
-│   ├── demo/
-│   └── scripts/
-└── mutation/
-    └── ccnl_engine/   the tests mutmut runs: those of the [tool.mutmut] source_paths
-```
-
-- A category holds at most the mirror roots `ccnl_engine`, `demo` and
-  `scripts`; an absent one is not created.
-- A directory under a mirror root is a directory of the code tree it
-  mirrors, or the directory of one of its modules; the knowledge
-  directories that group tests by theme are the exceptions
-  `scripts/quality/test_tree/check.py` lists.
-- A test module is `test_<role>.py` after the module it tests: the tests
-  of `contribution/naspi/services.py` sit in
-  `tests/<category>/ccnl_engine/contribution/naspi/test_services.py`.
-  Tests at a mirror root test a root module (`test_api.py`). Several test
-  files of one module merge; a test file above the limit splits by going
-  one subdomain deeper, never with a suffix.
-- Besides tests, a test directory holds `conftest.py`, `builders.py`,
-  `oracles.py` and `support.py`.
-- A directory of non-Python resources (`synthetic_contract`,
-  `observed_payslip`, `reference_case`) may sit under the mirror directory
-  of the module it exercises; it holds data only.

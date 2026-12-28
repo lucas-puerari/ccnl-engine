@@ -11,7 +11,7 @@ layer explicit so you know which questions you can answer and which you cannot.
 
 ## Layer 2 : Source correctness
 
-**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness tier](#ruleset-readiness); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-production -->38<!-- /trust:readiness-production --> production CCNL rulesets and <!-- trust:rules-verified -->10907<!-- /trust:rules-verified --> verified payable rules. In simulation mode the tier is reported, not enforced; in operational mode a CCNL below production blocks payability.
+**The modelled rules correspond to the current authoritative sources.** A bug-free implementation of an outdated table is still source-incorrect. Only CCNL rulesets carry a [readiness level](#the-three-levels); tax, INPS and surtax rules report per-rule [provenance](provenance.md). The bundle has <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> CCNL rulesets verified by AI, <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> verified by a person and <!-- trust:rules-verified -->10916<!-- /trust:rules-verified --> verified payable rules. In simulation mode the level is reported, not enforced; in operational mode a draft blocks payability.
 
 ---
 
@@ -35,109 +35,46 @@ blocker, but in `simulation` mode it still requires the caller to check the
 readiness of the rulesets, and in either mode case completeness against their
 scenario.
 
-## Ruleset readiness
+## Completeness and readiness
 
-`readiness` is a three-tier classification on each CCNL ruleset that answers
-one question: *for what use context is this ruleset cleared?*
+Two words describe a contract, and they answer two questions:
 
-It is separate from `verification.confidence` (which measures how verified
-individual data values are) and from functional coverage (which capabilities
-of the [capability registry](../contracts/capability-matrix.md) the engine
-computes). A ruleset can have every capability it needs covered while
-remaining `exploratory` because all values were extracted by an automated
-tool and no human has checked them.
+| | Question | Measured by |
+|---|---|---|
+| **Completeness** | How much of the contract does the model hold? | Clauses of the signed text closed, out of those read (`116 of 233`), in the [completeness report](completeness.md) |
+| **Readiness** | Who checked that the values are right? | One of [three levels](#the-three-levels): draft, verified by AI, verified by a person |
 
-### The three tiers
+Completeness comes first. A contract can be complete and still be a draft,
+because nobody checked its values again. A contract with open clauses cannot
+be verified: the only gaps allowed are the declared ones, for example a text
+not published yet.
 
-### `exploratory` 🧪
+## The three levels
 
-The ruleset has been extracted and traced to a source, but no recorded
-review has cleared the key salary-table values against the primary document.
+| Level | `readiness` | What it takes | CCNLs |
+|---|---|---|---:|
+| 📝 Draft | `draft` | The values were read from the text and each names its source | <!-- trust:readiness-draft -->99<!-- /trust:readiness-draft --> |
+| 🤖 Verified by AI | `ai_verified` | The model is complete, an AI review apart from the extraction checked the values on the signed text, and at least one payslip was compared with an output the engine did not produce | <!-- trust:readiness-ai -->38<!-- /trust:readiness-ai --> |
+| 🧑 Verified by a person | `human_verified` | The same, and a person checked the same values again | <!-- trust:readiness-human -->0<!-- /trust:readiness-human --> |
 
-**Safe for:** demos, research, prototyping, internal tooling where figures are
-clearly labelled as unverified estimates.
+The bundle holds <!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> CCNLs;
+each [contract page](../contracts/index.md) shows its level and its clauses.
+The [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)
+list every condition, and CI fails when a file claims a level it does not have.
 
-**Not safe for:** any interface that shows a net salary to an end user as if
-it were authoritative; any decision that relies on the figure being correct.
+What each level is good for:
 
-### `reviewed` 🔍
+- **Draft:** estimates, demos, trying the engine. Do not show the net to a
+  worker as if it were certain. `operational` mode does not pay it.
+- **Verified by AI:** flows that check `is_payable` and show the level and the
+  review date next to the amounts, or a second opinion next to your payroll
+  provider. Nobody has signed the values: keep your own disclaimer and check
+  the amounts before paying them.
+- **Verified by a person:** the same uses, with the check of a person behind
+  the values. It still does not certify every scenario.
 
-At least the L1 values (base salary per level, seniority table, additional
-months, hourly divisor) have been cross-checked against the primary CCNL
-document by a recorded review (an AI review today, see
-[What a review records](../contributing/quality-and-review.md#what-a-review-records)), and the source URL is
-recorded in the JSON.
-
-The tier also requires `verification.confidence = "verified"` and no
-`assumed` or `missing` payable rule in the CCNL file (salary tables,
-allowances, seniority, extra months and their accrual, overtime, absence and
-sickness rules, employer funds): a review cannot clear a value no source
-backs.
-
-**Safe for:** product simulations with an explicit disclaimer that names the
-verification scope and date; workforce-planning and offer-modelling tools.
-
-**Not safe for:** operational flows that present figures without a disclaimer;
-any context where the user cannot see the readiness tier.
-
-### `production` 🏁
-
-Full review: all L1 and L2 values verified, at least one `verified`
-reference case from an independent source (official payslip or regulatory
-document, anonymised; for a CCNL with neither, a payslip generated by another
-payroll program, which is weaker evidence and named as such), an owner role
-assigned, a review date, and a complete model in the
-[completeness report](completeness.md): every clause of the census read from
-the text and closed. A value the text does not settle is allowed when the
-file declares the reading taken and the other one with its amount; a value
-without a primary source is not. The nine CCNLs promoted before the last
-condition went back to `reviewed` on 17 December 2026.
-
-**Safe for:** operational flows that gate payment on `is_payable` and show
-the readiness and review date next to the figures; a second opinion next to
-a payroll provider's own calculation.
-
-**Not certified:** production does not mean a person signed the values (the
-reviews are AI reviews), nor that every total was matched against an
-independent provider output. Keep your own disclaimer and verify the amounts
-before paying them.
-
-### Current status
-
-Distribution across the
-<!-- trust:ccnl-total -->137<!-- /trust:ccnl-total --> bundled CCNL rulesets,
-generated from the data by `scripts/documentation/trust_count/generate.py` (CI fails when
-it drifts):
-
-<!-- trust:readiness-table -->
-
-| Readiness | CCNL rulesets |
-|---|---:|
-| `exploratory` | 94 |
-| `reviewed` | 5 |
-| `production` | 38 |
-
-<!-- /trust:readiness-table -->
-
-The <!-- trust:readiness-reviewed -->5<!-- /trust:readiness-reviewed -->
-`reviewed` rulesets: <!-- trust:readiness-reviewed-list -->`alimentari-federalimentare`, `concia-unic`, `funzioni-centrali-aran`, `funzioni-locali-aran`, `sanita-aran`<!-- /trust:readiness-reviewed-list -->.
-Each [contract page](../contracts/index.md) shows its own tier.
-
-In October 2026 fifteen rulesets `reviewed` on a file-level review were
-lowered to `exploratory`: each still read `assumed` or `missing` payable rules
-and none recorded a `verified` confidence. Their review log keeps the
-file-level review that promoted them; a ruleset returns to `reviewed` once its weak rules are sourced and its
-confidence is `verified`, as the ones listed above did.
-
-`reviewed` records a file-level review, not a per-value one. Of the `reviewed`
-rulesets, <!-- trust:reviewed-with-reviewer -->5<!-- /trust:reviewed-with-reviewer -->
-hold an entry in the review log, and
-<!-- trust:reviewed-confidence-verified -->5<!-- /trust:reviewed-confidence-verified -->
-set `verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)).
-A per-value review is recorded only by the provenance status `verified` of a
-payable rule, and <!-- trust:rules-verified -->10907<!-- /trust:rules-verified -->
-payable rules of the bundle have it (see
-[Provenance](provenance.md#provenance-status)).
+To accept only what a person checked, compare
+`ruleset.readiness` with `RulesetReadiness.HUMAN_VERIFIED` before a run.
 
 ### Readiness in the public API
 
@@ -145,10 +82,10 @@ Readiness is part of the public contract, before and after a run:
 
 | Question | Field |
 |---|---|
-| Which contracts exist, and how far is each cleared? | `engine.list_contracts()`: `ContractSummary.readiness` |
+| Which contracts exist, and who checked each one? | `engine.list_contracts()`: `ContractSummary.readiness` |
 | From which date does the bundle hold every rule of a CCNL? | `ContractSummary.validity` (`first_day`, `last_day`) |
-| What exactly is the ruleset of one CCNL? | `engine.inspect_ruleset(ccnl_id)`: `RulesetAssurance` (identity, `source_hash`, `readiness`, `confidence`) |
-| Which kinds of evidence back it, apart? | `RulesetAssurance.axes`: `AssuranceAxes` (`source_checked`, `externally_compared`, `program_compared`, `human_signed_off`) |
+| What exactly is the ruleset of one CCNL? | `engine.inspect_ruleset(ccnl_id)`: `RulesetAssurance` (identity, `source_hash`, `readiness`) |
+| What were its payslips compared with? | `RulesetAssurance.axes`: `AssuranceAxes` (`externally_compared`, `program_compared`) |
 | Which rulesets did this result read? | `result.rulesets`, one `RulesetAssurance` each |
 | Can the amounts of this computation be paid as computed? | `result.is_payable` and `result.blockers` |
 
@@ -162,35 +99,25 @@ leaves out the runs before the base salary of the level, and before its
 seniority amount when the employment states a seniority, with a
 `run_not_computed` blocker each.
 
-Only CCNL rulesets carry a tier. Tax, INPS and surtax rulesets report
-`readiness = None` (not tracked) and the `verification_status` of their
-identity as `confidence`; their evidence is the provenance of each rule (see
+Only CCNL rulesets carry a level. Tax, INPS and surtax rulesets report
+`readiness = None` (not tracked); their evidence is the provenance of each rule (see
 [Provenance](provenance.md#provenance-status)).
 
-`RulesetAssurance.confidence_contradicts_readiness` is `True` when a
-`reviewed` or `production` tier is not backed by
-`verification.confidence = "verified"` (the [promotion criteria](../contributing/quality-and-review.md#promotion-criteria)). The
-schema gate rejects such a tier in the bundle, so the flag is `False` for
-every bundled ruleset. `RulesetAssurance.is_production` requires both the
-`production` tier and a confidence that agrees.
+`RulesetAssurance.is_verified` is `True` above `draft`.
 
 ### Assurance axes
 
-The tier summarises several kinds of evidence; `RulesetAssurance.axes`
-keeps them apart, so a caller can tell what a tier does not say:
+The level says who checked the values; `RulesetAssurance.axes` says what the
+payslips of the engine were compared with:
 
 | Axis | True when |
 |---|---|
-| `source_checked` | `confidence` is `verified` and a review recorded the sources it read |
 | `externally_compared` | at least one `verified` reference case compares the engine with a payslip or an official worked example (`verification.verified_cases`, kept equal to the cases by the schema gate) |
 | `program_compared` | at least one compares it with a payslip another payroll program generated on fictitious data (`verification.generated_cases`, kept equal too): weaker, nobody was paid with it |
-| `human_signed_off` | a review records a person, independent of the extraction (`independence` `human`) |
 
 That the implementation is tested is a property of the release, not of a
 ruleset: the full suite, with 100% branch coverage, runs on the commit that
-builds the bundle. Today no CCNL has `human_signed_off`: every review of the
-bundle is an AI review. `axes` is `None` for the tax, INPS and surtax
-rulesets, which track no tier.
+builds the bundle. `axes` is `None` for the tax, INPS and surtax rulesets.
 
 See the [provenance reference](provenance.md) for record formats, statuses and counts; maintainers should use [quality and review](../contributing/quality-and-review.md) for promotion and enforcement.
 
@@ -284,57 +211,13 @@ closes it (see [Readiness](../contributing/quality-and-review.md#review-log)).
 
 ## Comparison scope by variant
 
-Which payroll variants an adopter can compare with its own output today,
-and on what evidence. A variant in scope has an oracle the engine already
-matches; a variant out of scope is compared only after the evidence below
-exists, and a run that needs a missing fact or an open limitation is not
-payable anyway (`is_payable`, `blockers`).
-
-The [validation matrix](validation-matrix.md) records independent outputs
-from providers, published payslips and official worked examples by CCNL and
-total. A match for one scenario does not validate another.
-
-### Variants
-
-| Variant | Evidence today | Scope |
-|---|---|---|
-| Ordinary month, full time | Hand oracles on every CCNL once production; real payslips pin the base salary | In scope |
-| Extra month (tredicesima, quattordicesima) | Hand oracles on the CCNLs once production | In scope |
-| Annual conguaglio | Hand oracles; one real conguaglio checks two rule functions | In scope, compared on the totals of December |
-| Termination | Hand oracles; TFR of an employment started before 2001 blocks | In scope from 2001 hires |
-| Part time | Hand oracles on metalmeccanico-federmeccanica only; two real part-time payslips are not replayable | Out of scope until a public output covers a CCNL other than metalmeccanico |
-| Apprenticeship | Hand oracles on metalmeccanico-federmeccanica only; the TFR guarantee fund compensation is an open limitation with a monetary impact | Out of scope |
-| Fixed term | Hand oracles on metalmeccanico-federmeccanica only | Out of scope |
-| Hire or termination mid-month | Hand oracles on metalmeccanico-federmeccanica only | Out of scope |
-| Sickness | Hand oracles on metalmeccanico-federmeccanica only; open limitations on the CCNLs once production | Out of scope (see below) |
-| Maternity | Unit-level pilots only, no scenario and no replayed payslip | Out of scope |
-| Several regions or comuni | Every validation packet uses one region and one comune | Out of scope |
-
-### Sickness limitations
-
-One limitation of `knowledge/limitation/engine.json` keeps sickness out of
-scope on the CCNLs once production:
-
-- `sickness_cumulation_window`: covers five of the six CCNLs that were production before 24 October 2026
-  and closes with the comporto window of each CCNL sourced in its file.
-
-For every CCNL, a day hospital of a worker without dependants is paid at the whole
-INPS indemnity, not at the two fifths of a day of a stay (INPS circ. 132/2021
-point 2.3): a stay of a single day is read as its own discharge.
-
-The INPS share is computed on the INPS daily base the episode states
-(`SicknessEpisode.inps_base`, see
-[Sickness base](../engine/work-rules-sickness.md#inps-daily-base)); a sick month is
-compared only when the packet states it.
-
-Until it closes, a sick month is compared, if at all, only on the gross
-and the employer-paid integration, never on contributions or net.
+The [validation matrix](validation-matrix.md) records independent outputs by contract and total. A match for one scenario does not validate another. Check applicable sickness limitations on the result and its contract page. Compare a sick month only when the episode supplies the INPS daily base. Compare contributions and net only when the result and independent output cover them.
 
 ## What is not verified
 
 The bundle has <!-- trust:reference-cases -->75<!-- /trust:reference-cases --> reference table cases: <!-- trust:reference-cases-verified -->17<!-- /trust:reference-cases-verified --> compare with a payslip or an official example, <!-- trust:reference-cases-generated -->26<!-- /trust:reference-cases-generated --> with a payslip another payroll program generated on fictitious data, and <!-- trust:reference-cases-source-linked -->32<!-- /trust:reference-cases-source-linked --> only cite the tables they model. They do not verify a full payslip. See [reference case verification](../contributing/quality-and-review.md#reference-case-verification-status) for the evidence standard.
 
-A readiness tier and a payable result do not certify every scenario or every total against an independent payslip. Comparison is limited to the [variants](#comparison-scope-by-variant) and outputs with evidence in the [validation matrix](validation-matrix.md). Unmodelled facts and open limitations remain the adopter's responsibility.
+A readiness level and a payable result do not certify every scenario or every total against an independent payslip. Comparison is limited to the [variants](#comparison-scope-by-variant) and outputs with evidence in the [validation matrix](validation-matrix.md). Unmodelled facts and open limitations remain the adopter's responsibility.
 
 ## Coverage notes and simplifications
 

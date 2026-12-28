@@ -56,7 +56,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~400k",
+    "workers_estimate": "382820",
     "public_pension_fund": "cpdel"
   },
   "parameters": {
@@ -1358,8 +1358,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "verification_status": "unverified",
-    "source_hash": "a69fbf21ae209d8795448cf33459280ed38cd81ae40b72ed973b7b31a5775ba2",
+    "source_hash": "8b55effb38483da71240007a63830a40b82bbe000ef107c8e47987b498414e4a",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1470,7 +1469,8 @@
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -1496,7 +1496,8 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
-            }
+            },
+            "transformation": "Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 14.025355 euro an hour: about 2.10 more by day, 2.81 at night."
           }
         },
         {
@@ -1514,7 +1515,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "provenance": {
             "status": "verified",
@@ -1540,7 +1542,8 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-10-12T08:35:16Z",
               "review_id": "2026-10-12-ai"
-            }
+            },
+            "transformation": "Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 14.025355 euro an hour: about 2.10 more by day, 2.81 at night."
           }
         }
       ],
@@ -2452,8 +2455,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "draft",
     "owner": "maintainer",
     "verified_cases": 0,
     "reviews": [
@@ -2773,6 +2775,27 @@
         "findings": [
           "The hours of one date had no limit: 7 hours and 12 minutes took off 94.69 where the day is 78.91. They stop at the day, our reading.",
           "The strike shorter than the day keeps the price of each hour, as its clause says."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-funzioni-locali-aran-sunday-rest",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL-Comparto-Funzioni-Locali-2019-2021-16.11.2022.pdf",
+            "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+          }
+        ],
+        "findings": [
+          "The festive band also covers a Sunday worked with the weekly rest on another day. On a base of 14.025355 euro an hour: about 2.10 more by day, 2.81 at night."
         ]
       }
     ],

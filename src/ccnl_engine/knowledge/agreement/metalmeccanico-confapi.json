@@ -82,7 +82,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~350k"
+    "workers_estimate": "383068"
   },
   "coverage": {
     "notes": [
@@ -4861,8 +4861,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
-    "verification_status": "unverified",
-    "source_hash": "5b0a8abfac1df44a2c113ecb3d5773cf35406d73b188eecd1b63be2f4789641e",
+    "source_hash": "ce9f6cad60fffc1bf4d7f682ea915eea8e3ec0d43ee83b7b164a3cebdfa377c5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9955,8 +9954,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {

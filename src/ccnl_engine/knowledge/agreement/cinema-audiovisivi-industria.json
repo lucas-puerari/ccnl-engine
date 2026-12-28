@@ -35,7 +35,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~2.3k"
+    "workers_estimate": "8038"
   },
   "coverage": {
     "notes": [
@@ -96,8 +96,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2719,8 +2718,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "verification_status": "unverified",
-    "source_hash": "4e6289301e034d8c415d064106a03a4fdef7d67305ed09f8085e3ee299ea94eb",
+    "source_hash": "bf9d48d1bf459f5e4b8cb3d2ba78f9f739c5668e59dfeecc652f95a91d9ae82c",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },

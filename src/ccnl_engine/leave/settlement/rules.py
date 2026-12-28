@@ -39,6 +39,31 @@ def basis_of(rules: LeaveRules, terms: SettlementTerms) -> LeaveTermination | No
     return rules.termination
 
 
+def _bucket_basis(
+    bucket: LeaveBucket, rules: LeaveRules, terms: SettlementTerms
+) -> LeaveTermination | None:
+    """Return the basis of ``bucket``: hourly for a bank that prices its hours.
+
+    A clause that pays the unspent hours of the bank with the premium of
+    their kind values them by the hour (ASSIV art. 82); a bank without one
+    keeps the termination basis (Sanità: no clause values the hour).
+
+    Returns:
+        The basis with hourly permits for a bank with ``kind_premiums``; the
+        original basis for ferie, the other permits and the other banks.
+    """
+    basis = basis_of(rules, terms)
+    bank = rules.banked_overtime
+    if (
+        basis is not None
+        and bank is not None
+        and bank.kind_premiums
+        and bank.bucket is bucket
+    ):
+        return basis.model_copy(update={"permits_hourly": True})
+    return basis
+
+
 def faults_of(
     rules: LeaveRules, residuals: dict[LeaveBucket, Decimal], terms: SettlementTerms
 ) -> dict[LeaveBucket, str]:
@@ -61,7 +86,7 @@ def _fault(
         withhold, :data:`EXCESS_NOT_STATED` when its choice is not stated, the
         code of the missing basis of a residual; ``None`` without a fault.
     """
-    basis = basis_of(rules, terms)
+    basis = _bucket_basis(bucket, rules, terms)
     if basis is None or twelfths == _ZERO:
         return None
     if twelfths < _ZERO:
@@ -89,7 +114,7 @@ def quota_of(
         At an expiry requiring hourly elements, the permit pay also includes
         their hourly value multiplied by the divisor.
     """
-    basis = basis_of(rules, terms)
+    basis = _bucket_basis(bucket, rules, terms)
     divisor = None if basis is None else basis.ferie_divisor
     if bucket.unit == "days":
         extra = terms.ferie_day_extra if bucket is LeaveBucket.FERIE else _ZERO

@@ -149,11 +149,24 @@ class YearTreatment:
 
     @property
     def limit(self) -> int:
-        """Comporto of one illness: of the seniority band, if the CCNL has bands."""
+        """Comporto of one illness, extended only for a timely certified episode."""
         band = self.band
         plain = certified_limit(self.episode, self.rules)
         plain = plain or self.rules.max_duration_days
         ordinary = plain if band is None else self.limit_of(band)
+        extended = self.rules.single_episode_comporto_days
+        certified = self.episode.same_episode_certified_on
+        if (
+            extended is not None
+            and certified is not None
+            and self.chain[-1].started_on <= certified <= self.episode.ended_on
+            and self.year_days(certified) < ordinary
+            and all(
+                e in self.chain or e.ended_on < date(self.episode.started_on.year, 1, 1)
+                for e in self.earlier
+            )
+        ):
+            ordinary = max(ordinary, extended)
         return disability_limit(
             ordinary, self.worker.disabled, self.rules.disabled_comporto_days
         )

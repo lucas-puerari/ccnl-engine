@@ -54,7 +54,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~430 (impiegati subset)"
+    "workers_estimate": "~860"
   },
   "coverage": {
     "notes": [
@@ -142,8 +142,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -1768,9 +1767,8 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/?c=9",
-    "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "4274a59a8737db12bba0fda27741e73cd4a6ac3b6dfa65d15fe7d49b0b8e5f4f",
+    "source_hash": "eb9863f841ddf01df373ce2713e3c25b4947e0d8c20c929c543217d2ef60f9c2",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

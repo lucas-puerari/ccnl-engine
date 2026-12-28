@@ -1,5 +1,13 @@
 # Get started
 
+There are two ways to use ccnl-engine. Both run in the [demo](../../demo/) without
+writing code, and in Python with the package.
+
+| | You need | You get |
+|---|---|---|
+| [Check a payslip](#check-a-payslip) | The month, the CCNL, the level and the totals printed on the payslip | The differences from the totals the engine calculates |
+| [Simulate a year of pay](#simulate-a-year-of-pay) | The CCNL, the level and the type of contract | Gross, net and employer cost of every payslip of the year |
+
 ## Install
 
 Python 3.12 or later:
@@ -10,32 +18,35 @@ pip install ccnl-engine
 
 Pin the version for reproducible results: a ruleset update changes amounts.
 
-## Calculate one month
+## Check a payslip
 
 ```python
-from datetime import date
-from ccnl_engine import EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput
-from ccnl_engine.inputs import Permanent
-
-result = PayrollEngine.bundled().calculate_period(PeriodInput(
-    run=PayrollRun.regular(year=2026, month=6),
-    payment_date=date(2026, 6, 28),
-    employment=Employment(ccnl_id="metalmeccanico-federmeccanica", level_code="C3", contract_type=Permanent()),
-    employer=EmployerProfile(headcount=Headcount(50)),
-))
-print(result.period_gross, result.period_net, result.is_payable, result.blockers)
+--8<-- "docs/examples/check_payslip/example.py"
 ```
 
-[Reading a result](../trust/reading-a-result.md) explains why an unstated
-fact may block payment; [what is verified](../trust/what-is-verified.md)
-explains the evidence behind the rules.
+A difference is not yet an error of the payslip. `result.blockers` lists the
+facts the engine does not know, such as the municipality and the months before:
+state them, then compare again.
 
-## Next steps
+More: [compare a case](../examples.md#compare-an-example-payslip), the
+[balances of the months before](../engine/opening-state.md).
 
-- [Find a CCNL and its levels](../examples.md#find-a-ccnl-and-its-levels).
-- [Compare a case](../examples.md#compare-an-example-payslip).
-- [Compute a full year](../engine/index.md#full-year-calculate_competence_year).
-- [Import opening state](../engine/opening-state.md) or
-  [integrate the engine](../engine/integration.md).
-- [Check contract coverage](../contracts/index.md) and the
+## Simulate a year of pay
+
+```python
+--8<-- "docs/examples/simulate_year/example.py"
+```
+
+The year is not payable until the facts listed in `blockers` are stated.
+
+More: [find a CCNL and its levels](../examples.md#find-a-ccnl-and-its-levels),
+[the full year](../engine/index.md#full-year-calculate_competence_year).
+
+## Read the result
+
+- [Reading a result](../trust/reading-a-result.md): why a fact left unstated may
+  block payment, and how a calculated amount differs from a payable one.
+- [What is verified](../trust/what-is-verified.md): the evidence behind the rules.
+- [Contract coverage](../contracts/index.md) and the
   [capability matrix](../contracts/capability-matrix.md).
+- [Integrate the engine](../engine/integration.md) in a payroll of your own.

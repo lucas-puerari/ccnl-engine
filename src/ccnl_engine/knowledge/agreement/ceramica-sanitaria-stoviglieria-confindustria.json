@@ -36,7 +36,7 @@
       "verification_status": "unverified",
       "effective_from": "2024-09-01"
     },
-    "workers_estimate": "~23k"
+    "workers_estimate": "26969"
   },
   "coverage": {
     "notes": [
@@ -4412,8 +4412,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "verification_status": "unverified",
-    "source_hash": "4b0a066aaf981950ceba39713fbe581071ff964d423dd943faf4382942f40581",
+    "source_hash": "313a6b0c04a0d9a22b25ac8b3932b412af0b16645d026e6a68187f75ad3e9208",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },

@@ -236,7 +236,7 @@ def test_a_fund_amount_needs_a_value() -> None:
 class _ChimicaFundRepository(BundledKnowledgeRepository):
     """The bundle, with the health fund on Chimica (no open limitation).
 
-    Chimica is ``reviewed``; the stub reads it as ``production`` so that
+    Chimica is a draft; the stub reads it as AI verified so that
     only the stated funds decide whether the operational run pays.
     """
 
@@ -244,7 +244,7 @@ class _ChimicaFundRepository(BundledKnowledgeRepository):
         ccnl = super().load_ccnl(ccnl_id)
         parameters = ccnl.parameters.model_copy(update={"health_funds": (_HEALTH,)})
         verification = ccnl.verification.model_copy(
-            update={"readiness": RulesetReadiness.PRODUCTION}
+            update={"readiness": RulesetReadiness.AI_VERIFIED}
         )
         return ccnl.model_copy(
             update={"parameters": parameters, "verification": verification}

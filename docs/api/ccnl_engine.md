@@ -18,10 +18,9 @@ other public name lives in one of the four namespaces: see
 
 ## Requests and plans
 
-`calculate_period` takes a `PeriodInput`, `calculate_competence_year` a
-`CompetenceYearPlan` and `calculate_tax_year` a `TaxYearPlan` of competence
-years. They group the facts by owner and are validated when built;
-`import_opening_balances` takes the `OpeningBalances` of another provider:
+Start with `calculate_period(PeriodInput(...))` for one run. For a competence year use `calculate_competence_year(CompetenceYearPlan(...))`; for payments in one tax year use `calculate_tax_year(TaxYearPlan(...))`. Import balances from a previous payroll provider with `import_opening_balances(OpeningBalances(...))`. Follow [Get started](../getting-started/index.md) for a complete period and a complete year.
+
+The request models group facts by owner:
 
 | Model | Holds |
 |---|---|

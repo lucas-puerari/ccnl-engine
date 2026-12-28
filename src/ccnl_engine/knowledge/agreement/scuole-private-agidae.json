@@ -50,7 +50,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~50k"
+    "workers_estimate": "35484"
   },
   "coverage": {
     "notes": [
@@ -135,8 +135,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -1757,8 +1756,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "e4f1b3ec7dcf27bc9d54c574190ae25d5af4da399f1cae640c626a0baf992e9a",
+    "source_hash": "e01c0707d9733800ca27e7fe4d261962905633a2ebd067fd02421fdb7521104d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

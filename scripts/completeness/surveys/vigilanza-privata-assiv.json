@@ -52,6 +52,28 @@
   ],
   "institutes": [
     {
+      "id": "contractor_transfer",
+      "variant": "exit",
+      "clause": "2023 Assunzione del personale (1)-(3)",
+      "text": 6,
+      "page": 19,
+      "quote": "Per il personale di cui al presente articolo, l'impresa cessante è esonerata dal dover corrispondere l'indennità sostitutiva del preavviso di cui all'art. ...",
+      "requirement_ids": [
+        "contractor_transfer_exit"
+      ]
+    },
+    {
+      "id": "contractor_transfer",
+      "variant": "one_off",
+      "clause": "Una tantum 2 December 2024 (5)",
+      "text": 7,
+      "page": 1,
+      "quote": "nel periodo ricompreso tra il 1 ottobre 2024 ed il 30 settembre 2025, il pagamento della terza tranche di una tantum sarà corrisposto dall'impresa uscente",
+      "requirement_ids": [
+        "contractor_transfer_one_off"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "five_plus_one",
       "clause": "Art. 85",
@@ -214,6 +236,17 @@
       "quote": "avrà diritto ad una indennità di cassa o maneggio denaro, che sarà fissata nei contratti integrativi locali.",
       "requirement_ids": [
         "cash_handling_local_agreement"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "child_hospital_pause",
+      "clause": "2013 Art. 132 Malattia del bimbo table",
+      "text": 4,
+      "page": 93,
+      "quote": "La malattia del bimbo con ricovero ospedaliero interrompe le ferie del genitore.",
+      "requirement_ids": [
+        "child_hospital_ferie_pause"
       ]
     },
     {
@@ -537,6 +570,17 @@
     },
     {
       "id": "parental_leave",
+      "variant": "adoption_fostering",
+      "clause": "2023 Congedo parentale (1)(d), (4)",
+      "text": 6,
+      "page": 41,
+      "quote": "d) neicasi di adozioni e affidamenti. (4) | periodi di congedo parentale sono computati nell'anzianità di servizio e non comportano riduzione di ferie, riposi, mensilità supplementari.",
+      "requirement_ids": [
+        "parental_adoption_fostering"
+      ]
+    },
+    {
+      "id": "parental_leave",
       "variant": "hourly",
       "clause": "2023 Congedo parentale",
       "text": 6,
@@ -610,6 +654,17 @@
       "quote": "Euro 3,12",
       "requirement_ids": [
         "risk_allowance_road_zone_escort"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "actual_first_service",
+      "clause": "Art. 68",
+      "text": 4,
+      "page": 52,
+      "quote": "la retribuzione decorre dal primo giorno di effettivo servizio e, pertanto, ne consegue che l’anzianità utile al computo degli istituti contrattuali decorrerà anch’essa dal primo giorno di effettivo servizio.",
+      "requirement_ids": [
+        "seniority_actual_first_service"
       ]
     },
     {
@@ -775,6 +830,17 @@
       "quote": "una ulteriore maggiorazione del 50% sull’importo della retribuzione oraria di fatto per esse dovuta.",
       "requirement_ids": [
         "supplemental_work_beyond_120_hours"
+      ]
+    },
+    {
+      "id": "supplemental_work",
+      "variant": "deferred_accruals",
+      "clause": "Art. 61",
+      "text": 4,
+      "page": 50,
+      "quote": "in occasione della liquidazione dei suddetti istituti contrattuali,",
+      "requirement_ids": [
+        "supplemental_work_deferred_accruals"
       ]
     },
     {
@@ -973,6 +1039,17 @@
       "quote": "entro il limite di 13 ore annue, regolarmente retribuite, durante l’orario di lavoro,",
       "requirement_ids": [
         "union_leave_assembly_thirteen_hours"
+      ]
+    },
+    {
+      "id": "union_leave",
+      "variant": "rsa_rsu_permits",
+      "clause": "2023 Art. ... - Permessi sindacali retribuiti (2)-(5)",
+      "text": 6,
+      "page": 4,
+      "quote": "(5) | permessi di cui al comma 4 sono pari al monte ore complessivo di cui al comma 3.",
+      "requirement_ids": [
+        "union_rsa_rsu_permits"
       ]
     },
     {
@@ -1193,6 +1270,72 @@
       "quote": "Durante il periodo di sospensione cautelare il lavoratore avrà comunque diritto alla normale retribuzione.",
       "requirement_ids": [
         "precautionary_suspension_paid"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "gpg_18_month_level_passage",
+      "clause": "2023 GPG level tenure; 2013 Art. 31",
+      "text": 6,
+      "page": 2,
+      "quote": "Il periodo di permanenza nei Livelli VI e V dal 1 giugno 2023 passa dagli attuali 24 mesi a 18 mesi di durata per ciascun livello",
+      "requirement_ids": [
+        "gpg_level_progression_18_months"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "promotion_frozen_steps",
+      "clause": "Art. 111 - Scatti di anzianità",
+      "text": 4,
+      "page": 77,
+      "quote": "Nel caso di passaggio di livello, il lavoratore manterrà l’importo in cifra fissa degli scatti pregressi già maturati nel precedente livello fino alla maturazione del nuovo scatto.",
+      "requirement_ids": [
+        "promotion_frozen_steps"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "promotion_higher_duties",
+      "clause": "Art. 32 - Mutamenti di mansioni",
+      "text": 4,
+      "page": 41,
+      "quote": "Ove il dipendente all’atto della promozione percepisca una retribuzione di fatto superiore al trattamento economico previsto per il nuovo livello, conserverà la relativa eccedenza come assegno “ad personam”, avente lo stesso titolo e caratteristiche originarie.",
+      "requirement_ids": [
+        "promotion_higher_duties"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "special",
+      "clause": "2023 Art. ... - Norma generale",
+      "text": 6,
+      "page": 23,
+      "quote": "In casi speciali e giustificati il datore di lavoro potrà concedere, in qualunque epoca dell’anno, congedi non retribuiti.",
+      "requirement_ids": [
+        "unpaid_special_leave"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "training",
+      "clause": "2023 Art. ... - Congedi per formazione",
+      "text": 6,
+      "page": 24,
+      "quote": "Tale periodo non è computabile nell’anzianità di servizio e non è cumulabile con le ferie, con la malattia e con altri congedi.",
+      "requirement_ids": [
+        "unpaid_training_eleven_months"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "post_comporto",
+      "clause": "Art. 125",
+      "text": 4,
+      "page": 84,
+      "quote": "e comunque di durata non superiore a complessivi sei mesi continuativi, durante il quale non decorrerà retribuzione, né si avrà decorrenza di anzianità per nessuno istituto.",
+      "requirement_ids": [
+        "post_comporto_six_months_unpaid"
       ]
     }
   ],

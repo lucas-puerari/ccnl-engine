@@ -367,8 +367,7 @@
     "effective_until": "2027-12-31",
     "published_at": "2026-10-14",
     "source": "https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.49902.i-contributi-dei-dipendenti-pubblici.html",
-    "verification_status": "unverified",
-    "source_hash": "6c7ec8386e5d1e545c38f88344cfd0cecbe861960b0d3b4c17a58fe7184665fa",
+    "source_hash": "56c2be804a4c81a20abc5e6728deb0106aa9a9b8b7ea902f10eddef15a859c6c",
     "source_type": "estimated",
     "provisional": true
   }

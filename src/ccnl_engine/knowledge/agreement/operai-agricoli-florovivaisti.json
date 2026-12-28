@@ -61,7 +61,7 @@
       "verification_status": "unverified",
       "effective_from": "2026-01-01"
     },
-    "workers_estimate": "~600k",
+    "workers_estimate": "~600000",
     "agreement_date": "2026-05-28",
     "validity": {
       "valid_from": "2026-01-01",
@@ -2017,8 +2017,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://ebta.it/documenti/CCNL_operai_agricoli_e_florovivaisti_2022-2025.pdf",
-    "verification_status": "unverified",
-    "source_hash": "570eaa1708918c585e4b49d7a13461df6ccce0ed9451705ace38b790c5557208",
+    "source_hash": "b0ddd580508e4fb3658cb4da5a35b25553bacc6f5613c80abe0b8a0cb56b894e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4175,8 +4174,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 2,
     "reviews": [
       {

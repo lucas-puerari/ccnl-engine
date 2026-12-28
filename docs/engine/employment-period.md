@@ -1,5 +1,7 @@
 # Employment period
 
+Use employment dates to compute only the runs the worker served. For example, a worker hired in July and leaving in September has three regular runs.
+
 How the dates of the employment select the runs of a year and pay a month
 covered in part. The entry point is [Computing payroll](index.md).
 
@@ -95,55 +97,62 @@ employment dates and never from the runs already closed:
 - the 12-month window ends in the payment month and starts at the hire date
   when the worker was hired inside it (hire on 15 March: the June
   quattordicesima accrues March to June, 4/12);
-- a month qualifies when its accruing calendar days pass the CCNL accrual
-  rule, `parameters.accrual_rule`: a threshold (`min_days`) and a
-  comparison, `more_than` ("la frazione di mese superiore a 15 giorni va
-  considerata come mese intero", Metalmeccanico Federmeccanica, sez.
-  quarta, titolo IV, art. 7) or `at_least` ("superiori o uguali a 15
-  giorni", Terziario Confcommercio, art. 204). Some CCNLs accrue days
-  instead, with no threshold (`min_days` left out): `working_days_26`, a
-  month not worked in full accrues its days from Monday to Saturday in
-  twenty-sixths of a rateo (Turismo 2024, art. 160 c. 2; for the fixed
-  terms alone, `parameters.accrual_rule_fixed_term`, Terme art. 37 III); `days_365` and
-  `days_360`, a twelfth per whole month and a 365th or 360th of the year
-  per day of a month served in part (Sanità 2022-2024 art. 60 c. 4; Area I
-  dirigenza 2006 art. 63 c. 4); `service_days_365`, a 365th of the year for
-  every day served (Funzioni Locali 2022 art. 75 c. 3); `cumulated_fractions`,
-  a rateo per whole month, the days of the months worked in part summed
-  into a rateo for each 30 and one for a remainder of 15 or more (Pubblici
-  Esercizi art. 183 c. 2); `weekdays_share`, a rateo per whole month and,
-  for a month worked in part, its accruing days from Monday to Friday over
-  those of the month, the hours of a five-day week (Calzaturiero 2024 art.
-  83: "proporzionale alle ore di effettiva prestazione"). A clause a renewal changed carries its
-  `valid_from` and the `previous` clause: each month of the window is counted
-  with the clause in force on its first day (Turismo: cumulated fractions until
-  30 June 2024, twenty-sixths from 1 July). The decision then
-  records the `day_units` accrued beyond the whole months. A threshold
-  can count working days instead of calendar days (`working_days`: Monday to
-  Saturday, Cooperative sociali art. 79, "superiore ai 15 giorni
-  lavorativi"). `unpaid_periods_deducted` marks a clause that takes the
-  periods without pay off the extra months (Turismo art. 160 c. 3: "saranno
-  detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti"):
-  the days of an `AbsenceEvent` absent whole accrue nothing, whatever its
-  `suspends_accrual`, an absence of some hours leaves the day served (one worth a
-  day or more that does not fill the days it covers is still asked), and under
-  `working_days_26` each day absent takes a twenty-sixth off the month, in
-  February as in July. The rule is stored only for
-  the 66 CCNLs whose signed text was read, with the article and the quote
-  (status `assumed` until a named reviewer checks it). The other CCNLs use
-  the engine default, at least 15 days, recorded as a `missing` rule: a run
-  whose window has a partly accrued month then adds `rule_source_missing`
-  and is `incomplete`; a window of whole months does not read the rule.
-  Each rateo paid records a `base_salary` decision `extra_month_ratei_counted`
-  with the months, the partly accrued months, the threshold, the comparison
-  and whether the rule is the CCNL clause (`ccnl`) or the default
-  (`engine_default`); a `PeriodInput` does not carry a rule of its own
-  (`request` is the origin of a rule an internal request carries); and what
-  scaled it: `scale` (the factor of hours and maternity share the ratei are
-  paid at), `hours_ratio` of the run and the window of the state it opened
-  with (`state_through`, `state_matured`, `state_liquidated`,
-  `state_weighted`, `state_days_known`; `"none"` without a window);
-- an `AbsenceEvent` with `suspends_accrual=True` (for example aspettativa non
+- A month qualifies under `parameters.accrual_rule`. For threshold rules,
+  compare its accruing days with `min_days`: `more_than` means strictly
+  more than the threshold; `at_least` includes it. Other methods count
+  partial months in days, working days or cumulated fractions.
+
+### Accrual methods
+
+| Method | Partial month | Contract example |
+|---|---|---|
+| `more_than` | More than 15 calendar days | Metalmeccanico Federmeccanica, sez. quarta, titolo IV, art. 7: "la frazione di mese superiore a 15 giorni va considerata come mese intero". |
+| `at_least` | 15 calendar days or more | Terziario Confcommercio art. 204: "superiori o uguali a 15 giorni". |
+| `working_days_26` | Monday to Saturday, in twenty-sixths of a rateo | Turismo 2024 art. 160 c. 2; fixed terms only in Terme art. 37 III (`parameters.accrual_rule_fixed_term`). |
+| `days_365`, `days_360` | A twelfth per full month, then a 365th or 360th of a year for each partial day | Sanità 2022-2024 art. 60 c. 4; Area I dirigenza 2006 art. 63 c. 4. |
+| `service_days_365` | A 365th of a year for every day served | Funzioni Locali 2022 art. 75 c. 3. |
+| `cumulated_fractions` | Sum partial-month days, one rateo per 30 days and one for a remainder of 15 or more | Pubblici Esercizi art. 183 c. 2. |
+| `weekdays_share` | Partial-month Monday to Friday days over those of the month, by hours of a five-day week | Calzaturiero 2024 art. 83: "proporzionale alle ore di effettiva prestazione". |
+
+### Other accrual conditions
+
+A clause a renewal changed carries its
+`valid_from` and the `previous` clause: each month of the window is counted
+with the clause in force on its first day (Turismo: cumulated fractions until
+30 June 2024, twenty-sixths from 1 July). The decision then
+records the `day_units` accrued beyond the whole months. A threshold
+can count working days instead of calendar days (`working_days`: Monday to
+Saturday, Cooperative sociali art. 79, "superiore ai 15 giorni
+lavorativi"). `unpaid_periods_deducted` marks a clause that takes the
+periods without pay off the extra months (Turismo art. 160 c. 3: "saranno
+detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti"):
+the days of an `AbsenceEvent` absent whole accrue nothing, whatever its
+`suspends_accrual`, an absence of some hours leaves the day served (one worth a
+day or more that does not fill the days it covers is still asked), and under
+`working_days_26` each day absent takes a twenty-sixth off the month, in
+February as in July. The rule is stored only for
+the 66 CCNLs whose signed text was read, with the article and the quote
+(status `assumed` until a named reviewer checks it). The other CCNLs use
+the engine default, at least 15 days, recorded as a `missing` rule: a run
+whose window has a partly accrued month then adds `rule_source_missing`
+and is `incomplete`; a window of whole months does not read the rule.
+
+
+### Inputs recorded on the rateo decision
+
+Each rateo paid records a `base_salary` decision `extra_month_ratei_counted`
+with the months, the partly accrued months, the threshold, the comparison
+and whether the rule is the CCNL clause (`ccnl`) or the default
+(`engine_default`); a `PeriodInput` does not carry a rule of its own
+(`request` is the origin of a rule an internal request carries); and what
+scaled it: `scale` (the factor of hours and maternity share the ratei are
+paid at), `hours_ratio` of the run and the window of the state it opened
+with (`state_through`, `state_matured`, `state_liquidated`,
+`state_weighted`, `state_days_known`; `"none"` without a window).
+
+### Exceptions that change entitlement
+
+- An `AbsenceEvent` with `suspends_accrual=True` (for example aspettativa non
   retribuita) removes its calendar days from every window. The caller says
   which absences suspend accrual: `False` for an ordinary unpaid absence,
   which reduces pay, not the ratei. Left `None`, the days count as accruing
@@ -180,6 +189,12 @@ employment dates and never from the runs already closed:
   the TFR of those days and of a paternity leave, in the notice, in a holiday on a Sunday and in the leave
   left at the end. Unstated for a worker on shifts, a run that pays one of these
   reports a `missing_fact` blocker `shift_premium_average_unknown`;
+
+For ASSIV art. 108, the GPG night and risk daily allowances enter only the
+thirteenth, including termination twelfths. State the year's monthly average in
+`PeriodFacts.thirteenth_presence_average` (zero for none); an unstated average
+blocks a thirteenth run, while an unstated worker role is reported rather than
+assumed to be GPG. Administrative presence does not qualify.
 - when the employment ends before an extra month's payment month, the ratei
   accrued up to the termination are paid on the last regular run as
   `extra_month_earning` items (ordinary IRPEF, INPS and TFR base). A
@@ -234,7 +249,11 @@ cover fails in the salary lookup.
 ```python
 from datetime import date
 
-from ccnl_engine.inputs import EmploymentPeriod
+from ccnl_engine import CompetenceYearPlan, EmployerProfile, Employment, Headcount, PayrollEngine
+from ccnl_engine.inputs import EmploymentPeriod, Permanent
+
+engine = PayrollEngine.bundled()
+employer = EmployerProfile(headcount=Headcount(50))
 
 short = engine.calculate_competence_year(
     CompetenceYearPlan(
@@ -255,7 +274,8 @@ print(short.annual_gross)  # 6243.15: three months plus 3/12 of each extra month
 Many clauses accrue the quattordicesima from 1 July to 30 June and pay it at
 the beginning of July. Its run is the one of June, whatever the day of the
 payment: a run of July would count one month too many, and is refused. To pay
-it with the July salary, move the day:
+it with the July salary, move the day. This example uses `date`,
+`CompetenceYearPlan`, `Employment`, `Permanent` and `employer` above:
 
 ```python
 july = CompetenceYearPlan(

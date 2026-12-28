@@ -51,7 +51,7 @@ def format_diff(diff: RulesDiff) -> str:
     _append_changed_section(lines, diff)
     lines.extend(("", "Affected rules:", f"  {diff.affected_rules}"))
     _append_scenario_section(lines, diff)
-    lines.extend(("", "Verification:", f"  {diff.verification_status}"))
+    lines.extend(("", "Readiness:", f"  {diff.readiness}"))
     return "\n".join(lines)
 
 

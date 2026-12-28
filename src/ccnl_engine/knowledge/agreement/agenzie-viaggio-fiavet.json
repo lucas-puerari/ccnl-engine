@@ -48,7 +48,7 @@
       "valid_from": "2024-07-01",
       "valid_until": "2027-12-31"
     },
-    "workers_estimate": "~25k"
+    "workers_estimate": "562729"
   },
   "parameters": {
     "hourly_divisor": {
@@ -2826,8 +2826,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "verification_status": "unverified",
-    "source_hash": "dd6a87dad1ab93f383801872bfba60e733f57f968740229341dd67d125b67447",
+    "source_hash": "416040ccc3195c1e94a933fe4bcb62dfaceb21624837132c5d790439bf9cc4a8",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

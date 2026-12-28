@@ -4,7 +4,8 @@ Regional expected values are computed by hand from the MEF 2026 page of each
 region (``addregirpef.php?reg=NN&anno=2026``, retrieved on 2026-09-27);
 municipal ones from the MEF ``elenco generale`` CSV of 2026, 2025 and 2024
 (``nuova_addcomirpef/download/download.php?anno=YYYY``, retrieved on
-2026-10-07) and the MEF page of each municipality
+2026-10-07 and, after the list closed, on 2026-12-28) and the MEF page of each
+municipality
 (``nuova_addcomirpef/risultato.htm?...&cc=<code>&anno=YYYY``).  Brackets
 are marginal: each rate applies to the slice of income inside its band.
 """
@@ -236,27 +237,24 @@ class TestMunicipalRows:
         )
         assert outcome.municipal == _D("229.70")
 
-    def test_row_without_2026_delibera_carries_2025(self, rules: SurtaxRules) -> None:
-        """H501 Roma: ``0*`` in the 2026 list; 2025 list (published 24/01/2025).
+    def test_confirmed_rates_are_those_of_the_year(self, rules: SurtaxRules) -> None:
+        """H501 Roma: CONFERMA in the closed 2026 list (published 18/12/2026).
 
-        2025 CSV: 0 "Esenzione per redditi imponibili fino a euro
+        CSV: 0 "Esenzione per redditi imponibili fino a euro
         14.000,00"; ",9" "Aliquota unica"; ``IMPORTO_ESENTE`` 14000.
-        30,000 x 0.9% = 270.00, provisional on the 2025 rates.
+        30,000 x 0.9% = 270.00, final.
         """
         entry = rules.comunale["H501"]
-        assert entry.rates_year == 2025
-        assert entry.provenance is not None
-        assert entry.provenance.status is ProvenanceStatus.ASSUMED
+        assert entry.rates_year is None
         outcome = compute_surtax(
             _D(30000), rules, regione=None, comune_belfiore="H501", irpef_due=_D(1)
         )
         (decision,) = outcome.decisions
         assert (decision.reason_code, decision.amount) == (
-            "prior_year_rates_applied",
+            "table_applied",
             _D("270.00"),
         )
-        assert decision.inputs["rates_year"] == "2025"
-        assert decision.status is CalculationStatus.PROVISIONAL
+        assert decision.status is CalculationStatus.FINAL
 
     def test_category_exemptions_are_kept_as_published(
         self, rules: SurtaxRules
@@ -273,9 +271,9 @@ class TestMunicipalRows:
     def test_every_municipality_of_the_list_has_a_row(self, rules: SurtaxRules) -> None:
         """The 2026 list has 7,897 municipalities; one has no rates to read.
 
-        M439 Castegnero Nanto is ``0*`` in 2026 and absent from the 2025
-        list (created by merging Castegnero, 0.65%, and Nanto, 0.75%): its
-        code is unknown to the table rather than taxed at 0.
+        M439 Castegnero Nanto taxes the residents of the former Castegnero
+        at 0.65% and those of the former Nanto at 0.75%: its code is unknown
+        to the table rather than taxed at one of the two.
         """
         assert len(rules.comunale) == 7896
         assert "M439" not in rules.comunale
@@ -315,10 +313,9 @@ class TestMunicipalRows:
             # aliquote inapplicabili per il 2026"; 2025 delibera n. 05 del
             # 28-03-2025, 0.5%: 30,000 x 0.5% = 150.00.
             ("B097", "150.00", "2025"),
-            # L676 Varco Sabino: no 2026 delibera; the 2025 one (0.8%) is
-            # "inapplicabile per il 2025"; 2024 delibera n. 9, 0.4%:
-            # 30,000 x 0.4% = 120.00.
-            ("L676", "120.00", "2024"),
+            # B500 Campana: 0.4 / 0.5 / 0.6 / 0.7% in 2025: 15,000 x 0.4% =
+            # 60.00; 13,000 x 0.5% = 65.00; 2,000 x 0.6% = 12.00; 137.00.
+            ("B500", "137.00", "2025"),
         ],
     )
     def test_inapplicable_delibera_keeps_the_rates_in_force(
@@ -330,7 +327,8 @@ class TestMunicipalRows:
         )
         (decision,) = outcome.decisions
         assert (decision.reason_code, decision.amount) == (
-            "prior_year_rates_applied",
+            "prior_year_rates_in_force",
             _D(expected),
         )
+        assert decision.status is CalculationStatus.FINAL
         assert decision.inputs["rates_year"] == rates_year

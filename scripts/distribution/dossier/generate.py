@@ -12,8 +12,8 @@ person reads, both attached to the GitHub release so they outlive the CI:
 - mutation: the score of the full campaign on the same commit, refused
   when it measured another commit or another perimeter;
 - evidence: the ``(ccnl, output, independence)`` coverage of each
-  ``reviewed`` or ``production`` CCNL, the baselines and exceptions still open, the
-  deadlines of the next 60 days and the staleness of the bundle;
+  verified CCNL, the baselines and exceptions still open, the deadlines of
+  the next 60 days and the staleness of the bundle;
 - known differences: every divergence closed as an accepted variance, with
   its owner and review date;
 - gold cases: the verified reference cases and the validation packets, with
@@ -47,7 +47,7 @@ from scripts.documentation.validation_matrix.generate import INDEPENDENCE, matri
 from scripts.provenance.evidence.check import deadline_errors
 from scripts.provenance.readiness.check import load_baseline
 from scripts.provenance.reference_case.check import AXES, index
-from scripts.provenance.rules import KNOWLEDGE_DIR
+from scripts.provenance.rules import CLEARED, KNOWLEDGE_DIR
 from scripts.provenance.staleness.report import staleness
 from scripts.provenance.validation_packet.check import PACKETS_DIR
 from scripts.quality.mutation.check import (
@@ -126,10 +126,7 @@ def mutation(record: Json, commit: str) -> Json:
 
 
 def evidence() -> Json:
-    """Return the per-output coverage of each candidate CCNL and what is open.
-
-    The candidates are the ``reviewed`` and ``production`` CCNLs: none is
-    production until it is complete, and a reviewed one is a candidate.
+    """Return the per-output coverage of each verified CCNL and what is open.
 
     Returns:
         Coverage, baselines, deadlines and staleness.
@@ -143,7 +140,7 @@ def evidence() -> Json:
             for output in AXES
         }
         for ccnl, row in rows.items()
-        if row.readiness in {"reviewed", "production"}
+        if row.readiness in CLEARED
     }
     readiness = {
         level: {ccnl: sorted(axes) for ccnl, axes in gaps.items()}
@@ -152,7 +149,7 @@ def evidence() -> Json:
     weak = json.loads((ROOT / "scripts/provenance/baseline.json").read_text("utf-8"))
     today = datetime.now(tz=UTC).date()
     return {
-        "candidate_coverage": coverage,
+        "verified_coverage": coverage,
         "readiness_baseline": readiness,
         "weak_rules_baseline": sum(len(v) for v in weak["weak_rules"].values()),
         "open_limitations_baseline": sum(
@@ -236,15 +233,15 @@ def sign_off() -> Json:
     """Return who reviewed the CCNLs: people independent of the extraction, or AI.
 
     Returns:
-        The CCNLs with a human sign-off and the count of AI reviews.
+        The CCNLs a person verified and the count of AI reviews.
     """
     human, ai = [], 0
     for ccnl, data in _agreements():
         reviews = (data.get("verification") or {}).get("reviews") or []
-        if any(r.get("independence") == "human" for r in reviews):
+        if (data.get("verification") or {}).get("readiness") == "human_verified":
             human.append(ccnl)
         ai += sum(r.get("reviewer_kind") == "ai" for r in reviews)
-    return {"human_signed_off": human, "ai_reviews": ai}
+    return {"human_verified": human, "ai_reviews": ai}
 
 
 def build(gates: dict[str, str], record: Json, commit: str) -> Json:
@@ -277,10 +274,10 @@ def render(dossier: Json) -> str:
     verified = sum(len(v) for v in cases["verified_reference_cases"].values())
     generated = sum(len(v) for v in cases["generated_payslip_cases"].values())
     provided = sum(p["kind"] != "engine_provisional" for p in packets)
-    signed = len(dossier["sign_off"]["human_signed_off"])
+    signed = len(dossier["sign_off"]["human_verified"])
     coverage = [
         f"| `{ccnl}` | " + " | ".join(cov[a] or "-" for a in AXES) + " |"
-        for ccnl, cov in sorted(ev["candidate_coverage"].items())
+        for ccnl, cov in sorted(ev["verified_coverage"].items())
     ]
     lines = [
         f"# Validation dossier {ident['version']}",
@@ -305,7 +302,7 @@ def render(dossier: Json) -> str:
             "equivalent mutants classified."
         ),
         "",
-        "## Coverage of the reviewed and production CCNLs",
+        "## Coverage of the verified CCNLs",
         "",
         "| CCNL | " + " | ".join(AXES) + " |",
         "|---|" + "---|" * len(AXES),
@@ -317,7 +314,7 @@ def render(dossier: Json) -> str:
             f"- Weak rules in the baseline: {ev['weak_rules_baseline']}; open "
             f"limitations: {ev['open_limitations_baseline']}."
         ),
-        f"- Outputs of production CCNLs without a provider output: {unproven}.",
+        f"- Outputs of verified CCNLs without a provider output: {unproven}.",
         f"- Deadlines in the next {HORIZON_DAYS} days: {len(ev['deadlines'])}.",
         f"- Staleness findings: {len(ev['staleness'])}.",
         f"- Accepted variances: {len(dossier['known_differences'])}.",
@@ -328,7 +325,7 @@ def render(dossier: Json) -> str:
         f"- Cases on a payslip generated on fictitious data: {generated}.",
         f"- Validation packets: {len(packets)}, with a provider output: {provided}.",
         (
-            f"- CCNLs signed off by a person: {signed}; AI reviews: "
+            f"- CCNLs verified by a person: {signed}; AI reviews: "
             f"{dossier['sign_off']['ai_reviews']}."
         ),
         "",

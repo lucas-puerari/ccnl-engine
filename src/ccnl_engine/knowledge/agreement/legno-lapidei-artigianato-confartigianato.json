@@ -103,7 +103,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~95k"
+    "workers_estimate": "75633"
   },
   "coverage": {
     "notes": [
@@ -288,8 +288,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -9518,8 +9517,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "verification_status": "unverified",
-    "source_hash": "d99b29ad4d04475cd070fa5d88efec560c075702563218a7d082ddcbb317dfae",
+    "source_hash": "4f3ee933c3eaa9a14b81af27e6d84e88004040a6061d86629e59b353fb0bba75",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

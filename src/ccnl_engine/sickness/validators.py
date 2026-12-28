@@ -34,6 +34,12 @@ def _validate_certificate(episode: SicknessEpisode) -> None:
     Raises:
         InvalidInputError: When the date is invalid or precedes the episode end.
     """
+    if episode.same_episode_certified_on is not None:
+        require_date(
+            episode.same_episode_certified_on,
+            f"{_OWNER}.same_episode_certified_on",
+            feature=_FEATURE,
+        )
     if episode.certified_until is None:
         return
     require_date(episode.certified_until, f"{_OWNER}.certified_until", feature=_FEATURE)

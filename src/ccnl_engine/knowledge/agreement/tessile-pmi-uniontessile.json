@@ -22,7 +22,7 @@
       "valid_from": "2024-04-01",
       "valid_until": "2027-03-31"
     },
-    "workers_estimate": "~48k",
+    "workers_estimate": "53767",
     "sources": [
       {
         "document_id": "kitech-tessile-pmi-categ501",
@@ -120,7 +120,6 @@
     ]
   },
   "verification": {
-    "confidence": "needs_review",
     "verified_cases": 0,
     "reviews": [
       {
@@ -8297,8 +8296,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
-    "verification_status": "unverified",
-    "source_hash": "acaf0dd860d9b0fe19eec2958e3ce2052023b1551722376407283b0302adf454"
+    "source_hash": "e042e0d9917cff3f66c33c56b43feefd7f67b0486affb856dd3a3f7f506f619c"
   },
   "work_rules": {
     "sunday_holidays": {

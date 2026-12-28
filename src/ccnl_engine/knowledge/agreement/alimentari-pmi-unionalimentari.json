@@ -61,7 +61,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~35k"
+    "workers_estimate": "31744"
   },
   "coverage": {
     "notes": [
@@ -117,8 +117,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -6370,8 +6369,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
-    "verification_status": "unverified",
-    "source_hash": "c69dff4df3b23f228f2dce86531d0e22af40eaa218eb641a5b78ca7528dea534",
+    "source_hash": "8e3a754125ea24c863eb5742c70c17d6f92d87723cfb0fa19c9e8ce110643dd9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

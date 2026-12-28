@@ -52,7 +52,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~18k"
+    "workers_estimate": "14074"
   },
   "coverage": {
     "notes": [
@@ -147,8 +147,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2827,8 +2826,7 @@
     "effective_from": "2022-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
-    "verification_status": "unverified",
-    "source_hash": "15266598eb52301d491ce93d805e4896e82e1847577bdd48c6ce428406097c3c",
+    "source_hash": "6313f35d6436128482fc9330d04f47a4ee01a29eecf50148965a82aca310ffa9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

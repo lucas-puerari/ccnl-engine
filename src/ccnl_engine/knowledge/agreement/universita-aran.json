@@ -62,7 +62,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~1,2M",
+    "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
     "public_life_insurance": false
   },
@@ -1230,8 +1230,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "8ecad17ccb6904a98680f79eabbfe42100dd86cec40f22ff0732a47f86c31318",
+    "source_hash": "2a55cbf2e8527d2812d1e65d8f5d49f44449d74f19bb1be8d28fb9cea75db0f0",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1321,7 +1320,8 @@
           },
           "applies_to_kinds": [
             "night",
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "levels": [
             "FUNZIONARIO"
@@ -1351,7 +1351,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 20.62 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 21.52 from 1.1.2026 and 21.89 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11."
+            "transformation": "Hourly amounts 20.62 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 21.52 from 1.1.2026 and 21.89 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -1378,7 +1378,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "levels": [
             "FUNZIONARIO"
@@ -1408,7 +1409,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 23.80 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 24.83 from 1.1.2026 and 25.26 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11."
+            "transformation": "Hourly amounts 23.80 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 24.83 from 1.1.2026 and 25.26 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -1493,7 +1494,8 @@
           },
           "applies_to_kinds": [
             "night",
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "levels": [
             "COLLABORATORE"
@@ -1523,7 +1525,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 18.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 19.02 from 1.1.2026 and 19.35 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11."
+            "transformation": "Hourly amounts 18.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 19.02 from 1.1.2026 and 19.35 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -1550,7 +1552,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "levels": [
             "COLLABORATORE"
@@ -1580,7 +1583,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 21.04 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 21.94 from 1.1.2026 and 22.32 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11."
+            "transformation": "Hourly amounts 21.04 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 21.94 from 1.1.2026 and 22.32 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -1665,7 +1668,8 @@
           },
           "applies_to_kinds": [
             "night",
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "levels": [
             "OPERATORE"
@@ -1695,7 +1699,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 16.67 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 17.41 from 1.1.2026 and 17.72 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11."
+            "transformation": "Hourly amounts 16.67 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 17.41 from 1.1.2026 and 17.72 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -1722,7 +1726,8 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
           ],
           "levels": [
             "OPERATORE"
@@ -1752,7 +1757,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 19.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 20.09 from 1.1.2026 and 20.45 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11."
+            "transformation": "Hourly amounts 19.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 20.09 from 1.1.2026 and 20.45 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         }
       ]
@@ -2322,8 +2327,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2532,6 +2536,27 @@
         ],
         "findings": [
           "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-universita-aran-sunday-rest",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The quoted festive rates against the overtime bands of a Sunday worked with the weekly rest on another day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
+            "sha256": "8bced4eb922070bfc30ee5ec9aaa3f4644a6b251b1b48da492843be2a4758904"
+          }
+        ],
+        "findings": [
+          "The festive band also covers a Sunday worked with the weekly rest on another day. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
         ]
       }
     ]
