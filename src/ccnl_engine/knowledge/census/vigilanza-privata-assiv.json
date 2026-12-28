@@ -1001,11 +1001,15 @@
         "section": "UNA TANTUM GPG; one-off 2 December 2024, clauses 2-6"
       },
       "discriminant": "GPG employed 30 May 2023; instalments September 2023, 2024 and 2025",
-      "rule": "",
-      "calculation": "Level 4 EUR 135 in September 2023 and 2024, EUR 130 in September 2025, subject to signed eligibility and contractor-transfer settlement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement signed 2 December 2024 conditions, part time scaling and contractor-transfer settlement; do not infer payment from table alone",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.una_tantum",
+      "calculation": "September 2025 full signed tranche when employed on 30 May 2023 and in payment month; weekly hours prorate part time.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[4-130]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_one_off_text.py::test_eligible_worker_receives_the_third_tranche[Q-250.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_one_off_text.py::test_part_timer_and_later_hire"
+      ],
+      "remediation": "Contractor-transfer exits from October 2024 to September 2025 need the outgoing firm to pay its pro-rata EUR 130 share at exit; not tested.",
       "origin": "text",
       "links": {
         "limitations": [],
