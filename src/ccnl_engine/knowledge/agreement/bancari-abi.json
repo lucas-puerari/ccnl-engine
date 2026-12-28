@@ -168,7 +168,7 @@
       },
       {
         "kind": "info",
-        "text": "WARNING: Signed coordinated art. 71 cc. 1, 3-4, PDF p. 185, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"€ 361,52 per ciascun interessato in servizio\"; \"non sono, ovviamente, computabili ai fini dell’ex premio di rendimento e del trattamento di fine rapporto\". Transformation: EUR 361.52 is annual employer expenditure on assistance for eligible QD3/QD4, not cash paid to the employee; equivalent company benefits offset it. Do not invent a monthly wage or a TFR component."
+        "text": "WARNING: Signed coordinated art. 71 cc. 1, 3-4, PDF p. 185, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"€ 361,52 per ciascun interessato in servizio\"; \"non sono, ovviamente, computabili ai fini\". Transformation: EUR 361.52 is annual employer expenditure on assistance for eligible QD3/QD4, not cash paid to the employee; equivalent company benefits offset it. Do not invent a monthly wage or a TFR component."
       },
       {
         "kind": "info",
@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "252b0a225953f270f6b04df0f21949c5eb244d60ffcda78126935870a5e63e04",
+    "source_hash": "0524ee74f289aefe2144f87d234115d5fe8b956f8996b1ccdaf4fe5be513e7d3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
