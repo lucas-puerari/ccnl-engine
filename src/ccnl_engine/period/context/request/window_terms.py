@@ -25,6 +25,7 @@ from ccnl_engine.variable_pay.commission.rules import (
 )
 from ccnl_engine.variable_pay.shift_average.rules import extra_month_average
 from ccnl_engine.variable_pay.shift_premium.rules import (
+    thirteenth_presence_average,
     thirteenth_shift_average,
     with_shift_average,
 )
@@ -53,10 +54,16 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     ]
     whole = chains or (ctx.ratei_chain,) * len(paid)
     held = tuple(
-        with_shift_average(
-            extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
-            thirteenth_shift_average(ccnl, request, s.kind.value),
-            ccnl,
+        with_commission(
+            with_shift_average(
+                extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
+                thirteenth_shift_average(ccnl, request, s.kind.value),
+                ccnl,
+            ),
+            thirteenth_presence_average(ccnl, request, s.kind.value),
+            code="thirteenth_presence_average",
+            description="annual average of GPG night and risk allowances",
+            tfr=False,
         )
         for chain, s in zip(whole, ctx.settlements, strict=True)
     )

@@ -9,17 +9,21 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from ccnl_engine import PeriodFacts
+from ccnl_engine.employment.fact.shift.rules import presence_average_issue
+from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import EmploymentPeriod, WorkerCategory
-from ccnl_engine.run.models import PayrollRun
+from ccnl_engine.run.models import PayrollRun, RunKind
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 if TYPE_CHECKING:
+    from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("vigilanza-privata-assiv")
@@ -60,6 +64,128 @@ def test_only_the_thirteenth_holds_the_gpg_average() -> None:
     ]
     assert amounts(fourteenth, "allowance_thirteenth_presence_average") == []
     assert amounts(regular, "allowance_thirteenth_presence_average") == []
+
+
+def test_missing_average_only_on_a_gpg_thirteenth() -> None:
+    """December needs the average; June and the fourteenth do not."""
+    for month, kind, expected in (
+        (12, "thirteenth", True),
+        (6, "regular", False),
+        (6, "fourteenth", False),
+    ):
+        result = _run("vigilanza-privata-assiv", month, kind, None)
+        issues = [i for i in result.issues if i.fact == "thirteenth_presence_average"]
+        assert bool(issues) is expected
+        if expected:
+            assert issues[0].blocks
+            assert issues[0].code == "thirteenth_presence_average_unknown"
+    assert not [
+        i
+        for i in _run("vigilanza-privata-assiv", 12, "thirteenth", Decimal(0)).issues
+        if i.fact == "thirteenth_presence_average"
+    ]
+
+
+def test_administrative_and_unstated_roles() -> None:
+    """The administrative allowance is outside art. 108 points 1 and 2."""
+
+    def run(roles: frozenset[str] | None) -> PeriodResult:
+        return commercio_run(
+            month=12,
+            run=PayrollRun.thirteenth(2026, 12),
+            ccnl_id="vigilanza-privata-assiv",
+            level_code="4",
+            category=WorkerCategory.OPERAIO,
+            roles=roles,
+            facts=PeriodFacts(),
+        )
+
+    assert not [
+        i
+        for i in run(frozenset({"amministrativo"})).issues
+        if i.fact == "thirteenth_presence_average"
+    ]
+    (issue,) = [i for i in run(None).issues if i.fact == "thirteenth_presence_average"]
+    assert "role is not stated" in issue.message
+
+
+def test_termination_pays_the_presence_average_in_twelfths() -> None:
+    """March exit after three accrued months: 87.30 * 3 / 12 = 21.825."""
+    result = commercio_run(
+        month=3,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"gpg_night_road", "gpg_risk_road"}),
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), date(2026, 3, 31), TerminationCause.RESIGNATION
+        ),
+        facts=PeriodFacts(thirteenth_presence_average=Decimal("87.30")),
+    )
+    zero = commercio_run(
+        month=3,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"gpg_night_road", "gpg_risk_road"}),
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), date(2026, 3, 31), TerminationCause.RESIGNATION
+        ),
+        facts=PeriodFacts(thirteenth_presence_average=Decimal(0)),
+    )
+    assert amounts(result, "extra_month_thirteenth")[0] - amounts(
+        zero, "extra_month_thirteenth"
+    )[0] == Decimal("21.83")
+    missing = commercio_run(
+        month=3,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"gpg_night_road"}),
+        employment_period=EmploymentPeriod(
+            date(2026, 1, 1), date(2026, 3, 31), TerminationCause.RESIGNATION
+        ),
+    )
+    assert any(i.fact == "thirteenth_presence_average" for i in missing.issues)
+
+
+def test_presence_issue_guards_and_unaccrued_settlements() -> None:
+    """No clause, no paid ratei, or an explicit average needs no blocker."""
+
+    def issue(
+        work: object,
+        *,
+        kind: RunKind = RunKind.REGULAR,
+        accrued: int = 0,
+        average: Decimal | None = None,
+    ) -> object:
+        ctx = SimpleNamespace(
+            contract=SimpleNamespace(ccnl=SimpleNamespace(work_rules=work)),
+            request=SimpleNamespace(
+                thirteenth_presence_average=average,
+                held_roles=frozenset({"gpg_night_road"}),
+            ),
+            run_kind=kind,
+            settlements=(
+                SimpleNamespace(
+                    kind=SimpleNamespace(value="thirteenth"), accrued=accrued
+                ),
+            ),
+        )
+        return presence_average_issue(cast("RunContext", ctx))
+
+    clause = SimpleNamespace(thirteenth_presence_allowances=object())
+    assert issue(None, kind=RunKind.THIRTEENTH) is None
+    assert (
+        issue(
+            SimpleNamespace(thirteenth_presence_allowances=None),
+            kind=RunKind.THIRTEENTH,
+        )
+        is None
+    )
+    assert issue(clause) is None
+    assert issue(clause, accrued=1) is not None
+    assert issue(clause, kind=RunKind.THIRTEENTH, average=Decimal(0)) is None
 
 
 def test_other_agreements_cannot_accept_this_average() -> None:
