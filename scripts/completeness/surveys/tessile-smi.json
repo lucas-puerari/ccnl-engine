@@ -1011,7 +1011,7 @@
       "clause": "Allegati F–L",
       "text": 0,
       "page": 215,
-      "quote": "gli importi di aumenti periodici di anzianità già maturati",
+      "quote": "conserveranno in cifra gli importi",
       "requirement_ids": [
         "seniority_pre_1979_clerical_intermediate"
       ]
@@ -1066,7 +1066,7 @@
       "clause": "Art. 44 B",
       "text": 0,
       "page": 66,
-      "quote": "saranno corrisposte anche le maggiorazioni per squadra e/o notturno",
+      "quote": "qualora tali prestazioni siano già state programmate",
       "requirement_ids": [
         "shift_work_planned_absence_premium"
       ]
@@ -1385,7 +1385,7 @@
       "clause": "Art. 33",
       "text": 0,
       "page": 50,
-      "quote": "I compensi pari a 1/26 della retribuzione lorda mensile",
+      "quote": "saranno corrisposti in occasione del godimento",
       "requirement_ids": [
         "sunday_holiday_holiday_transfer_15_aug"
       ]
@@ -1847,7 +1847,7 @@
       "clause": "Capitolo VI C",
       "text": 1,
       "page": 38,
-      "quote": "200 euro entro il 31 dicembre 2026.",
+      "quote": "200 euro entro il 31 dicembre 2026",
       "requirement_ids": [
         "welfare_benefit_annual_2026"
       ]
@@ -2287,7 +2287,7 @@
       "clause": "Capitolo VII Seta precisazioni",
       "text": 0,
       "page": 151,
-      "quote": "il tempo impiegato alla",
+      "quote": "messa in pressione ed allo spegnimento delle caldaie",
       "requirement_ids": [
         "working_time_boiler_pressurisation_hours"
       ]
@@ -2309,7 +2309,7 @@
       "clause": "Art. 84",
       "text": 0,
       "page": 91,
-      "quote": "fino alla 50ª",
+      "quote": "ovvero 72ª ora settimanale",
       "requirement_ids": [
         "working_time_discontinuous_50_72"
       ]

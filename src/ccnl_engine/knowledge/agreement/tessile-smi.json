@@ -127,6 +127,10 @@
       {
         "kind": "info",
         "text": "Allegato G, pp. 217-218: reduced-hours CIG retains ordinary sick pay in planned working periods, capped at CIG coverage in CIG periods; SicknessEpisode.wage_guarantee_net is the caller-provided net ceiling. For a hospitalised worker without dependants, the employer pays the difference after INPS reduces its benefit to 2/5, up to that CIG ceiling. No employer top-up when INPS instead pays full-suspension CIG."
+      },
+      {
+        "kind": "info",
+        "text": "Renewal p. 38: the OCR entitlement snapshot reads only \"in forza alla data di mes:\". NOT READ: exact date. Reporting in December for workers then in service is an operational reading, not a transcription. The caller must attest absence of unpaid leave."
       }
     ]
   },
@@ -720,6 +724,50 @@
         }
       },
       "incapacity_share": "0.005"
+    },
+    "welfare_credit": {
+      "yearly": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2027-01-01",
+            "value": "200"
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "gap_kind": "missing"
+          }
+        ]
+      },
+      "fixed_term_months": 6,
+      "year_end": true,
+      "part_time_proportional": true,
+      "service_months_proportional": true,
+      "fixed_term_contract_duration": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-src-58c099d2",
+            "title": "tessile-smi: renewal-2024.pdf",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          "page": "38",
+          "section": "Capitolo VI C - Strumenti di welfare",
+          "quote": "200 euro entro il 31 dicembre 2026; riproporzionati ai mesi di lavoro nell’anno 1/1 — 31/12 (considerando come mese intero la frazione pari o superiori a 15 giorni); Per i lavoratori part time gli importi saranno riproporzionati in relazione al minor orario ordinario contrattuale."
+        },
+        "transformation": "Non-cash 200 euro times months with at least fifteen days / 12 times contracted weekly hours / full-time weekly hours; a fixed term must last at least six months. Entitlement snapshot is illegible in OCR.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T23:25:58+01:00",
+          "effective_from": "2024-11-11",
+          "verification_status": "unverified"
+        }
+      }
     }
   },
   "levels": [
@@ -10165,7 +10213,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "4b9a38306979a28250342f5285d6f11511de54220e35357ace4a108c3681cc6a",
+    "source_hash": "0d74112b281825cb9f2fb6969808058f57e435480ca163a5c0be679f2ff8fa8e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11986,6 +12034,137 @@
             }
           },
           "hour_threshold_per_week": "45"
+        },
+        {
+          "code": "OT_LODGED_PLAIN",
+          "description": "Housed porter or custodian, ordinary through hour 72",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "discontinuous_with_lodging",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 84 - Lavori discontinui",
+              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            },
+            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:25:58+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:25:58+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "code": "OT_LODGED_FIRST_FIVE",
+          "description": "Housed porter or custodian, overtime from hour 72",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "72",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "discontinuous_with_lodging",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 84 - Lavori discontinui",
+              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            },
+            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:25:58+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:25:58+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "code": "OT_LODGED_AFTER_FIVE",
+          "description": "Housed porter or custodian, overtime from hour 77",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "77",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "discontinuous_with_lodging",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 84 - Lavori discontinui",
+              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            },
+            "transformation": "Ordinary pay through 72, then first five hours at 35% and subsequent hours at 45%, when the caller attests the 48-hour annual mean.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:25:58+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:25:58+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ],
       "overtime_bank_share": "1",
@@ -12013,7 +12192,39 @@
           "verified_at": "2026-12-28T17:28:01.734227+01:00",
           "verification_status": "verified"
         }
-      }
+      },
+      "role_weeks": [
+        {
+          "role": "discontinuous_with_lodging",
+          "weekly_hours": "40",
+          "up_to": "72",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 84 - Lavori discontinui",
+              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            },
+            "transformation": "For a custodian or porter housed on site, hours 41 to 72 are ordinary; the caller attests the 48-hour mean over twelve months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:25:58+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:25:58+01:00",
+              "verification_status": "verified"
+            }
+          }
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
@@ -18827,6 +19038,138 @@
         "checked": [
           "work_rules.absence_rules",
           "census.parental_leave_tfr_only_accrual"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-rows-historic-seniority",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:23:54+01:00: comparison of the named clause with the signed text.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "checked": [
+          "parameters.seniority_increments",
+          "census.seniority_pre_1979_clerical_intermediate"
+        ],
+        "findings": [
+          "2022 p. 215: the old amounts survive in figures; the individual sum is read from the payslip."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-rows-scheduled-absence-shifts",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:23:54+01:00: comparison of the named clause with the signed text.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "checked": [
+          "census.shift_work_planned_absence_premium"
+        ],
+        "findings": [
+          "2022 p. 66 requires premiums on pre-planned shifts during paid absence; there is no linked planned shift event."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-rows-holiday-transfer",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:23:54+01:00: comparison of the named clause with the signed text.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "checked": [
+          "work_rules.sunday_holidays",
+          "census.sunday_holiday_holiday_transfer_15_aug"
+        ],
+        "findings": [
+          "2022 p. 50 transfers 15 August and former 4 November quotas into paid reductions, except specific subsectors; August cash remains open."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-rows-annual-welfare",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:23:54+01:00: comparison of the named clause with the signed text.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "checked": [
+          "parameters.welfare_credit",
+          "census.welfare_benefit_annual_2026"
+        ],
+        "findings": [
+          "Renewal p. 38: 200 euro in 2026, prorated by service months and part time; OCR entitlement snapshot is not legible."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-rows-boiler-hours",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:23:54+01:00: comparison of the named clause with the signed text.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "checked": [
+          "parameters.hourly_divisor",
+          "census.working_time_boiler_pressurisation_hours"
+        ],
+        "findings": [
+          "2022 p. 151 counts pressure-up and shutdown as ordinary working hours for steam boiler operators."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-rows-lodged-discontinuous",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:23:54+01:00: comparison of the named clause with the signed text.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "checked": [
+          "work_rules.time_supplements.role_weeks",
+          "work_rules.time_supplements.role_overtime_bands",
+          "census.working_time_discontinuous_50_72"
+        ],
+        "findings": [
+          "2022 p. 91 pays to hour 72 at ordinary rate for lodged porters and custodians; the caller attests the 48-hour annual mean."
         ]
       }
     ]

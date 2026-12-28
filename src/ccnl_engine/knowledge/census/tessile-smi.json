@@ -1632,11 +1632,13 @@
         "section": "Allegati F–L"
       },
       "discriminant": "pre_1979_clerical_intermediate",
-      "rule": "ccnl/tessile-smi:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement preserved historic 1979 increments for incumbents; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_preserved_historical_amount"
+      ],
+      "remediation": "2022 p. 215: \"conserveranno in cifra\"; the payroll record supplies the historic monthly sum, retained as earned increments without repricing."
     },
     {
       "id": "seniority_sales_reps_first_category",
@@ -1685,7 +1687,7 @@
       "calculation": "shift_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement shift and night planned paid absences and collect a variant-specific test."
+      "remediation": "2022 p. 66: EUR 38.89 for eight scheduled night hours at level 3; no absence-linked schedule of shifts or night premiums."
     },
     {
       "id": "shift_work_premium_1_38",
@@ -2199,7 +2201,7 @@
       "calculation": "sunday_holiday",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement August 15 and Nov 4 holiday to ROL treatment and collect a variant-specific test."
+      "remediation": "2022 p. 50: EUR 71.28 at level 3 for 15 August; automatic 15 August and 4 November transfer to paid ROL, with subsector exceptions, is absent."
     },
     {
       "id": "sunday_holiday_home_worker",
@@ -2893,11 +2895,14 @@
         "section": "Capitolo VI C"
       },
       "discriminant": "annual_2026",
-      "rule": "ccnl/tessile-smi:welfare_benefit",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.welfare_credit",
       "calculation": "welfare_benefit",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 200 welfare credit with eligibility, proration and part time and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_is_prorated_for_service_and_part_time",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_fixed_term_requires_six_months"
+      ],
+      "remediation": "Renewal p. 38: \"200 euro entro il 31 dicembre 2026\", \"frazione pari o superiori a 15 giorni\"; non-cash credit scales by service and part time."
     },
     {
       "id": "welfare_ltc_employer_2_eur_monthly",
@@ -3564,11 +3569,13 @@
         "section": "Capitolo VII Seta precisazioni"
       },
       "discriminant": "boiler_pressurisation_hours",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.hourly_divisor",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 p. 151: count pressurising and shutdown as paid boiler hours; test 2 extra ordinary hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_boiler_preparation_is_ordinary"
+      ],
+      "remediation": "2022 p. 151: \"entra a tutti gli effetti nel computo dell’orario di lavoro\"; stated boiler preparation and shutdown hours earn ordinary hourly pay."
     },
     {
       "id": "working_time_discontinuous_50_72",
@@ -3579,11 +3586,13 @@
         "section": "Art. 84"
       },
       "discriminant": "discontinuous_50_72",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.role_weeks",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 84 p. 91: the non-lodged 50-hour week has a separate test; lodging through 72 and the 48-hour annual mean remain open."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_housed_custodian_has_seventy_two_ordinary_hours"
+      ],
+      "remediation": "2022 p. 91: \"fino alla 50ª ... ovvero 72ª\"; caller identifies lodged custodians and attests the 48-hour annual mean; pay follows the role week."
     },
     {
       "id": "working_time_discontinuous_without_lodging_50",

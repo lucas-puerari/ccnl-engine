@@ -69,11 +69,38 @@ def _too_short(
     end = period.ended_on or contract.term_ends_on
     if end is None and contract.planned_months is not None:
         end = months_after(period.started_on, contract.planned_months) - _DAY
+    if clause.fixed_term_contract_duration:
+        planned = contract.planned_months
+        if planned is not None:
+            return planned < clause.fixed_term_months
+        served = months_after(period.started_on, clause.fixed_term_months) - _DAY
+        return end is not None and end < served
     if clause.year_end:
         last = date(first.year, 12, 31)
         first, end = max(first, period.started_on), min(end or last, last)
     served = months_after(first, clause.fixed_term_months) - _DAY
     return end is not None and end < served
+
+
+def _service_months(request: PeriodCalculationRequest) -> int:
+    """Count qualifying months of employment in the year.
+
+    Returns:
+        The number of months with at least fifteen calendar days of service.
+    """
+    period = request.employment_period
+    year = request.period_id.year
+    if period is None:
+        return 12
+    months = 0
+    for month in range(1, 13):
+        start = date(year, month, 1)
+        finish = months_after(start, 1) - _DAY
+        first = max(start, period.started_on)
+        last = min(finish, period.ended_on or finish)
+        if (last - first).days + 1 >= 15:
+            months += 1
+    return months
 
 
 def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
@@ -95,10 +122,18 @@ def welfare_issue(ctx: RunContext) -> CalculationIssue | None:
     period, credit = request.employment_period, clause.yearly.period_at(first)
     value = None if credit is None else credit.value
     late = period is not None and period.started_on > first and not clause.year_end
-    if value is None or late:
+    still_on_trial = (
+        period is not None
+        and period.probation_until is not None
+        and period.probation_until >= date(first.year, 12, 31)
+    )
+    if value is None or late or still_on_trial:
         return None
+    if clause.service_months_proportional:
+        value = value * Decimal(_service_months(request)) / Decimal(12)
     if clause.part_time_proportional:
-        value = money(value * (part_time_ratio(request) or 1))
+        value *= part_time_ratio(request) or 1
+    value = money(value)
     given = sum(
         (e.amount for e in request.events if isinstance(e, WelfareEvent)), Decimal(0)
     )
