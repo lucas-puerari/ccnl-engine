@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "29a6004e1a3c909bee1ba76521336b3a7b94a6a093ee1984b15ed28d1ef2bd3e",
+    "source_hash": "fb5be95fb3c4de157d0331c6e575e96cd849d632a45cee18237cb37ec6237e15",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20975,6 +20975,30 @@
           "The already tested seven weekdays of QD3 duty add EUR 137.26 to the QD2 April table; art. 92(3), not art. 106(3), supplies this rule."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-quadro-transfer-lump",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.relocation_allowance_quadri_family",
+          "census.relocation_allowance_quadri_salary_percentage",
+          "census.relocation_allowance_quadri_single",
+          "census.relocation_allowance_quadri_single_or_family_lump"
+        ],
+        "scope": "Compared signed art. 97(9-10), pp. 235-236, against four employer-stated transfer amounts at 2026-12-28T16:46:49+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "QD1 stipendio EUR 3743.21 at 85.09% times 1.5 or 2 pays EUR 4777.65 or EUR 6370.19; QD3 EUR 4396.88 at 89% times 4 or 5 pays EUR 15652.89 or EUR 19566.12. Employer must certify destination and next-month pay."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

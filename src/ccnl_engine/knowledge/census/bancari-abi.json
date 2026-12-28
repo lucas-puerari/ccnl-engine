@@ -1764,15 +1764,18 @@
       "institute": "relocation_allowance",
       "variant": "quadri_family",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 97 comma 9"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_family",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay four/five reference months for family move, plus travel and allowance. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_quadri_post_termination",
@@ -1794,15 +1797,20 @@
       "institute": "relocation_allowance",
       "variant": "quadri_salary_percentage",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 93 comma 10, QD relocation reference monthly salary"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_salary_percentage",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate QD transfer lump base at QD1/2 85.09% stipendio, QD3/QD4 89% stipendio plus eligible 86.96% legacy personal component and increments excluding restructuring amount; test grades."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-far]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_quadri_settlement_diaria",
@@ -1844,30 +1852,38 @@
       "institute": "relocation_allowance",
       "variant": "quadri_single",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 97 comma 9"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_single",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 1.5/two reference months for single move at distance threshold. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_quadri_single_or_family_lump",
       "institute": "relocation_allowance",
       "variant": "quadri_single_or_family_lump",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 93 comma 9"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_single_or_family_lump",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay QD transfer lump 1.5/2 monthly pay solo or 4/5 with family, distance >100 km determines higher amount. Add collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-far]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_short_notice_quadri",
