@@ -2041,11 +2041,14 @@
         "section": "Art. 117; art. 108"
       },
       "discriminant": "gpg_with_night_risk_presence",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Include actual night/risk/presence allowances in 13th base as art.108 mandates; add complete calculation and scenario.",
+      "rule": "The GPG nightly and risk daily allowances earned are useful only to compute the thirteenth; administrative daily presence is outside points 1 and 2.",
+      "calculation": "PeriodFacts.thirteenth_presence_average states the monthly average of actual qualifying days in the year: twelve months of 10 x EUR 5.61 plus 10 x EUR 3.12 pay EUR 87.30 in the thirteenth, zero in the fourteenth.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_thirteenth_presence_text.py::test_only_the_thirteenth_holds_the_gpg_average",
+        "tests/knowledge/ccnl_engine/variable_pay/test_assiv_thirteenth_presence_text.py::test_other_agreements_cannot_accept_this_average"
+      ],
+      "remediation": "The caller must supply PeriodFacts.thirteenth_presence_average from actual days; this test covers 12 months at EUR 87.30, not a shorter year.",
       "origin": "text",
       "links": {
         "limitations": [],

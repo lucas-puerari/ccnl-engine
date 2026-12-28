@@ -267,6 +267,7 @@ class CCNLWorkRules(BaseModel):
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None
     regular_shift_premiums: RuleProvenance | None = None
+    thirteenth_presence_allowances: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
     shift_averages: tuple[ShiftAverage, ...] = ()
 

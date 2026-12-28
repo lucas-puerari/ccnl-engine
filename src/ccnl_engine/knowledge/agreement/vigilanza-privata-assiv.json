@@ -2415,6 +2415,28 @@
           "Art. 85 p. 61 grants another daily quota to a worker taking ferie across an art. 88 weekday holiday. April 2026 level 4: EUR 56.50; distinct from art. 89 rest-day quota."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-141444-assiv-thirteenth-presence",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 108 p. 75 GPG daily allowances in the thirteenth; checked at 2026-12-28T14:14:44+01:00",
+        "checked": [
+          "work_rules.thirteenth_presence_allowances",
+          "census.thirteenth_month_gpg_with_night_risk_presence"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "The two GPG daily allowances enter only the thirteenth: ten nights at EUR 5.61 plus ten risk days at EUR 3.12 each month average EUR 87.30; administrative EUR 0.63 does not enter."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5164,7 +5186,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "cc04ab0d0502c22ba932548ebf3dc9be774c9bf724b1d719fa9cab3e50d92589",
+    "source_hash": "ae9669abb72ea9d0f6fa1fd05aebec68ff4ec8d3f669813066fc77112c7b9d28",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6773,6 +6795,31 @@
       },
       "reference": "january",
       "payments": 14
+    },
+    "thirteenth_presence_allowances": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+          "title": "CCNL Vigilanza privata 8 aprile 2013",
+          "kind": "altro",
+          "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+          "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+        },
+        "page": "75",
+        "section": "Art. 108, GPG night and risk allowances",
+        "quote": "Le indennità di cui ai punti 1 e 2 della tabella sono corrisposte per ogni giornata di effettiva presenza, non sono tra loro cumulabili e sono utili ai soli fini del computo della 13.ma mensilità."
+      },
+      "transformation": "PeriodFacts.thirteenth_presence_average states the monthly average of the actual night and risk allowances earned during the year. Pay it only in the thirteenth, never in the fourteenth or TFR. Twelve months of ten nights at EUR 5.61 and ten risk days at EUR 3.12 yield EUR 87.30 in the thirteenth. Administrative presence is outside points 1 and 2.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6-sol",
+        "extraction_timestamp": "2026-12-28T14:11:52+01:00",
+        "verified_by": "gpt-6-sol",
+        "verified_at": "2026-12-28T14:11:52+01:00",
+        "verification_status": "verified",
+        "review_id": "2026-12-28-assiv-thirteenth-presence"
+      }
     },
     "commission_guarantee": {
       "share": "1",
