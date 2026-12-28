@@ -351,6 +351,10 @@
       {
         "kind": "info",
         "text": "PROMOTION: 2013 art. 32 PDF pp. 41-42, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Ove il dipendente all’atto della promozione percepisca una retribuzione di fatto superiore al trattamento economico previsto per il nuovo livello, conserverà la relativa eccedenza come assegno “ad personam”, avente lo stesso titolo e caratteristiche originarie.\" \"Trascorso un periodo di tre mesi continuativi nel disimpegno di mansioni proprie di un livello superiore, al dipendente sarà attribuita a tutti gli effetti il livello superiore\". Transformation: caller supplies the higher level and date of promotion after verifying three consecutive months and not replacing an absent worker; excess above the new wage is an individual personal pay element supplied by employer. April 2026 minimum level 4 EUR 1,468.88 versus level 5 EUR 1,393.87, difference EUR 75.01. An extra EUR 40.00 actual pay stays EUR 40.00."
+      },
+      {
+        "kind": "info",
+        "text": "UNPAID EXTENSIONS: 2023 renewal PDF p. 23, Art. ... - Norma generale, https://www.cnel.it/Archivio-Contratti sha256 97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e: \"In casi speciali e giustificati il datore di lavoro potrà concedere, in qualunque epoca dell’anno, congedi non retribuiti.\" DECLARED READING: absence loses cash but, in the absence of an exclusion of seniority or accrual, retains two additional-month twelfths of EUR 244.81 for level 4 April 2026. 2023 renewal PDF p. 24, Art. ... - Congedi per formazione: \"Tale periodo non è computabile nell’anzianità di servizio e non è cumulabile con le ferie, con la malattia e con altri congedi.\" 2013 art. 125 PDF p. 84, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"e comunque di durata non superiore a complessivi sei mesi continuativi, durante il quale non decorrerà retribuzione, né si avrà decorrenza di anzianità per nessuno istituto.\" Transformation: training and post-comporto leave lose cash and all accrual. The caller verifies five years service and eleven-month training cap or clinical documents and six-month extension; an entire April 2026 month loses EUR 1,468.88 wage and EUR 244.81 of two additional-month twelfths. Employment event no_pay_due and suspends_accrual encode both exclusions; a special leave sets no_pay_due only."
       }
     ]
   },
@@ -2587,6 +2591,34 @@
           "Prior level-5 increments EUR 41.04 remain until July 2026, when three level-4 increments become EUR 63.39; a stated EUR 40.00 personal excess survives promotion."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-assiv-unpaid-extensions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared 2023 shared leaves pp. 23-24 and 2013 art. 125 p. 84 at 2026-12-28T15:43:27.419641+01:00",
+        "checked": [
+          "coverage.notes.46",
+          "census.unpaid_special_leave",
+          "census.unpaid_training_eleven_months",
+          "census.post_comporto_six_months_unpaid"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          },
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "An unpaid April 2026 month deducts EUR 1,468.88; the two explicit seniority exclusions each lose EUR 244.81 extra-month twelfths. Special authorised leave has no express exclusion."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5369,7 +5401,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "c558f6984e94c99c0b0357bda617c890db5a43491965ebf07a729876588be2ee",
+    "source_hash": "8845c16e6c1302b7aececb486d13fffbfed3d724d23e10d02e0de0db8e680ca1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

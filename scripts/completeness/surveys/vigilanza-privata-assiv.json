@@ -1227,6 +1227,39 @@
       "requirement_ids": [
         "promotion_higher_duties"
       ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "special",
+      "clause": "2023 Art. ... - Norma generale",
+      "text": 6,
+      "page": 23,
+      "quote": "In casi speciali e giustificati il datore di lavoro potrà concedere, in qualunque epoca dell’anno, congedi non retribuiti.",
+      "requirement_ids": [
+        "unpaid_special_leave"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "training",
+      "clause": "2023 Art. ... - Congedi per formazione",
+      "text": 6,
+      "page": 24,
+      "quote": "Tale periodo non è computabile nell’anzianità di servizio e non è cumulabile con le ferie, con la malattia e con altri congedi.",
+      "requirement_ids": [
+        "unpaid_training_eleven_months"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "post_comporto",
+      "clause": "Art. 125",
+      "text": 4,
+      "page": 84,
+      "quote": "e comunque di durata non superiore a complessivi sei mesi continuativi, durante il quale non decorrerà retribuzione, né si avrà decorrenza di anzianità per nessuno istituto.",
+      "requirement_ids": [
+        "post_comporto_six_months_unpaid"
+      ]
     }
   ],
   "exclusions": [

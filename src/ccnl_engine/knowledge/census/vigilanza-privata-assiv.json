@@ -1271,6 +1271,28 @@
       }
     },
     {
+      "id": "post_comporto_six_months_unpaid",
+      "institute": "unpaid_leave",
+      "variant": "post_comporto",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 125"
+      },
+      "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[post-comporto]"
+      ],
+      "remediation": "The six-month limit and periodic certification are caller-verified; this test prices one full April month only.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "precautionary_suspension_paid",
       "institute": "precautionary_suspension",
       "variant": "paid",
@@ -2348,6 +2370,50 @@
         "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_family_text.py::test_serious_family_leave_has_no_pay_or_accrual"
       ],
       "remediation": "Caller confirms documented reason and two-year limit.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "unpaid_special_leave",
+      "institute": "unpaid_leave",
+      "variant": "special",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Art. ... - Norma generale"
+      },
+      "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[special]"
+      ],
+      "remediation": "The caller verifies the special reason; the signed text does not suspend accrual; declared worker-favourable EUR 244.81 per month.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "unpaid_training_eleven_months",
+      "institute": "unpaid_leave",
+      "variant": "training",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "2023 Art. ... - Congedi per formazione"
+      },
+      "discriminant": "AbsenceEvent.no_pay_due and AbsenceEvent.suspends_accrual; caller states event and eligibility",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#work_rules.absence_rules",
+      "calculation": "Deduct the month of wages; suspend additional-month and leave accrual only when the text excludes seniority.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_assiv_unpaid_extensions_text.py::test_an_unpaid_month_and_its_accrual[training]"
+      ],
+      "remediation": "Five years seniority and the maximum eleven months during the worker lifetime are caller-verified.",
       "origin": "text",
       "links": {
         "limitations": [],
