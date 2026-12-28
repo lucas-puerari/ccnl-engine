@@ -93,26 +93,21 @@ _LOG: Final = {"reviews": [{"id": "r1", "date": "2026-10-10"}]}
     ("verification", "rules", "expected"),
     [
         ({}, (_weak(),), []),
-        ({"readiness": "exploratory"}, (_weak(),), []),
-        ({"readiness": "reviewed", "confidence": "verified", **_LOG}, (), []),
+        ({"readiness": "draft"}, (_weak(),), []),
+        ({"readiness": "ai_verified", **_LOG}, (), []),
         (
-            {"readiness": "reviewed", "confidence": "verified", **_LOG},
+            {"readiness": "human_verified", **_LOG},
             (_weak(), _weak(), _weak("sector/2026/x.json")),
-            ["reviewed with 2 assumed or missing payable rule(s)"],
+            ["human_verified with 2 assumed or missing payable rule(s)"],
         ),
         (
-            {"readiness": "production", "confidence": "high", **_LOG},
+            {"readiness": "ai_verified"},
             (),
-            ["production without confidence 'verified'"],
-        ),
-        (
-            {"readiness": "reviewed", "confidence": "verified"},
-            (),
-            ["reviewed without an entry in verification.reviews"],
+            ["ai_verified without an entry in verification.reviews"],
         ),
     ],
 )
-def test_a_cleared_ccnl_needs_verified_confidence_and_no_weak_rule(
+def test_a_verified_ccnl_needs_a_review_and_no_weak_rule(
     tmp_path: Path,
     verification: dict[str, Any],
     rules: tuple[PayableRule, ...],
