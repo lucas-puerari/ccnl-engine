@@ -1618,14 +1618,16 @@
       "variant": "sales_reps_first_category",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 4"
       },
       "discriminant": "sales_reps_first_category",
       "rule": "ccnl/tessile-smi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 4 biennial increments EUR 9.81 for first category; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_sales_biennial_increments[VP1-29.43]"
+      ],
+      "remediation": "2022 p. 204: four biennial first-category increments of EUR 9.81, first paid from the following month."
     },
     {
       "id": "seniority_sales_reps_second_category",
@@ -1633,14 +1635,16 @@
       "variant": "sales_reps_second_category",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 4"
       },
       "discriminant": "sales_reps_second_category",
       "rule": "ccnl/tessile-smi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 4 biennial increments EUR 8.26 for second category; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_sales_biennial_increments[VP2-24.78]"
+      ],
+      "remediation": "2022 p. 204: four biennial second-category increments of EUR 8.26, first paid from the following month."
     },
     {
       "id": "shift_work_planned_absence_premium",
@@ -2102,14 +2106,14 @@
       "variant": "sales_reps_university",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 7"
       },
       "discriminant": "sales_reps_university",
       "rule": "ccnl/tessile-smi:study_leave",
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sales reps one paid university exam day, four for degree exams; collect variant-specific test."
+      "remediation": "Up to EUR 398.97/month for four VP1 exam days (EUR 2,156.91 x 32/173); no exam-specific paid leave or one/four-day entitlement."
     },
     {
       "id": "sunday_holiday_day_38",
@@ -2502,14 +2506,16 @@
       "variant": "sales_reps_by_category_tenure",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 16"
       },
       "discriminant": "sales_reps_by_category_tenure",
       "rule": "ccnl/tessile-smi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement category/tenure notice first 1.5/1/2/1.5/3/2 months; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_first_category_notice_paid"
+      ],
+      "remediation": "2022 pp. 207-208: sales-category notice bands of 1.5/2/3 or 1/1.5/2 calendar months by tenure."
     },
     {
       "id": "termination_tfr_cotton_spinning_assistants_1982",
@@ -2662,14 +2668,16 @@
       "variant": "sales_reps_commission_average",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 11"
       },
       "discriminant": "sales_reps_commission_average",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12-month mean commission in thirteenth month; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_commission_average_in_thirteenth"
+      ],
+      "remediation": "2022 p. 206: thirteenth month includes the mean of twelve prior monthly commission liquidations."
     },
     {
       "id": "transfer_pay_family",
@@ -2713,14 +2721,16 @@
       "variant": "sales_reps_not_sent",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Annex B, art. 6"
       },
       "discriminant": "sales_reps_not_sent",
       "rule": "ccnl/tessile-smi:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps no-travel compensation 2/5 per diem; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_annex_g5_text.py::test_days_not_sent_on_agreed_travel"
+      ],
+      "remediation": "2022 pp. 204-205: days not sent on agreed travel pay 2/5 of the caller-provided daily allowance."
     },
     {
       "id": "travel_pay_excess_travel_hours",

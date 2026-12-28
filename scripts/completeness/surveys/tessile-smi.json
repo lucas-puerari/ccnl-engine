@@ -1019,7 +1019,7 @@
     {
       "id": "seniority",
       "variant": "sales_reps_first_category",
-      "clause": "Allegati A–C",
+      "clause": "Annex B, art. 4",
       "text": 0,
       "page": 204,
       "quote": "1ª categoria Euro 9,81",
@@ -1030,7 +1030,7 @@
     {
       "id": "seniority",
       "variant": "sales_reps_second_category",
-      "clause": "Allegati A–C",
+      "clause": "Annex B, art. 4",
       "text": 0,
       "page": 204,
       "quote": "2ª categoria Euro 8,26",
@@ -1349,7 +1349,7 @@
     {
       "id": "study_leave",
       "variant": "sales_reps_university",
-      "clause": "Allegati A–C",
+      "clause": "Annex B, art. 7",
       "text": 0,
       "page": 205,
       "quote": "un giorno di permesso retribuito per ogni esame sostenuto.",
@@ -1613,7 +1613,7 @@
     {
       "id": "termination_notice",
       "variant": "sales_reps_by_category_tenure",
-      "clause": "Allegati A–C",
+      "clause": "Annex B, art. 16",
       "text": 0,
       "page": 207,
       "quote": "la durata del periodo di preavviso per i Viaggiatori o Piazzisti è così fissata:",
@@ -1723,7 +1723,7 @@
     {
       "id": "thirteenth_month",
       "variant": "sales_reps_commission_average",
-      "clause": "Allegato viaggiatori e piazzisti, art. 11",
+      "clause": "Annex B, art. 11",
       "text": 0,
       "page": 206,
       "quote": "per ferie e 13ª mensilità",
@@ -1756,7 +1756,7 @@
     {
       "id": "travel_allowance",
       "variant": "sales_reps_not_sent",
-      "clause": "Allegati A–C",
+      "clause": "Annex B, art. 6",
       "text": 0,
       "page": 205,
       "quote": "una indennità nella misura di 2/5 della diaria;",
