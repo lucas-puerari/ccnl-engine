@@ -1508,9 +1508,11 @@
       "discriminant": "silk_legacy",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement frozen silk incumbent award; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_frozen_company_silk_award_is_an_individual_element"
+      ],
+      "remediation": "pp. 173-175: \"congelato in cifra nel valore aziendalmente corrisposto\" on 31 March 2000; caller supplies frozen individual amount."
     },
     {
       "id": "production_bonus_silk_new_hire",
@@ -1523,9 +1525,11 @@
       "discriminant": "silk_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk annual level award and tenure progression; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_new_silk_hire_annual_award_progresses_by_service"
+      ],
+      "remediation": "pp. 174-175: \"Primi dodici mesi Nessun importo\" then 20%, 40%, 60%, 80%, 100%; annual level award divided into monthly instalments."
     },
     {
       "id": "sales_commission_sales_reps_closed_deals",
@@ -2056,7 +2060,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement loss of employer sickness pay when absent from check and collect a variant-specific test."
+      "remediation": "p. 78: loss of employer sickness pay from failed check through absence end; EUR 1,853.17/month at L3; missing missed-check date and sickness suppression."
     },
     {
       "id": "sickness_worker_cig_full_suspension",
@@ -2088,7 +2092,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker CIG reduced-hours sickness integration on working hours; collect variant-specific test."
+      "remediation": "pp. 216-217: sickness integrated on planned work hours, CIG cap on reduced hours; EUR 1,853.17/month at L3; missing hourly CIG allocation and cap."
     },
     {
       "id": "special_allowance_utilitari_volanti_10_22",
@@ -3455,9 +3459,11 @@
       "discriminant": "silk_level1_nine_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement marked silk roles L1 to L2 after nine months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure"
+      ],
+      "remediation": "p. 150: \"passeranno nel livello superiore (2°) dopo nove mesi\"; marked jobs promote by stated role and level start."
     },
     {
       "id": "worker_category_silk_weaving_18_month",
@@ -3470,9 +3476,11 @@
       "discriminant": "silk_weaving_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk weaving to level 3 after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure"
+      ],
+      "remediation": "pp. 149-150: \"Tessitura (dopo 18 mesi di permanenza al secondo livello)\"; stated weaving role promotes to level 3."
     },
     {
       "id": "worker_category_wool_weaving_18_month",

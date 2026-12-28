@@ -874,6 +874,261 @@
               "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "11.18133333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 670.88; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "22.36266666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 670.88; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "33.5440"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 670.88; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "44.72533333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 670.88; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "55.90666666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 670.88; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "55.90666666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
         }
       ],
       "provenance": {
@@ -893,7 +1148,350 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "silk_sampling",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_chain_insertion",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_mount_equalising",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_winding",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_spooling",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_metal_heddle_preparation",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_thread_presentation",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_beam_rewinding",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_drop_wire_placement",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_piece_marking",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        },
+        {
+          "role": "silk_creel_loading",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "150",
+              "section": "Capitolo VII Seta, livello 1",
+              "quote": "(*) I lavoratori addetti alle mansioni contrassegnate con asterisco passeranno nel livello superiore (2°) dopo nove mesi di permanenza al 1°."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-128"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "2",
@@ -1153,6 +1751,261 @@
               "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "12.98033333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "25.96066666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "38.9410"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "51.92133333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "64.90166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "64.90166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1172,7 +2025,40 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "silk_weaving",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "149-150",
+              "section": "Capitolo VII Seta, livelli 3 e 2",
+              "quote": "Tessitura (dopo 18 mesi di permanenza al secondo livello); Tessitura (per i primi 18 mesi)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-129"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "2S",
@@ -1667,6 +2553,261 @@
               "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "14.13366666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "28.26733333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "42.4010"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "56.53466666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "70.66833333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "70.66833333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2137,6 +3278,261 @@
               "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "15.2010"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 912.06; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "30.4020"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 912.06; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "45.6030"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 912.06; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "60.8040"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 912.06; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "76.005"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 912.06; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "76.005"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2370,6 +3766,261 @@
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "17.09466666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1025.68; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "34.18933333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1025.68; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "51.2840"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1025.68; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "68.37866666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1025.68; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "85.47333333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1025.68; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "85.47333333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
             }
           }
         }
@@ -2607,6 +4258,261 @@
               "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "18.7215"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1123.29; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "37.4430"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1123.29; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "56.1645"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1123.29; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "74.8860"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1123.29; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "93.6075"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1123.29; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "93.6075"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2840,6 +4746,261 @@
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "21.08866666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1265.32; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "42.17733333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1265.32; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "63.2660"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1265.32; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "84.35466666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1265.32; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "105.4433333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1265.32; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "105.4433333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
             }
           }
         }
@@ -3140,6 +5301,261 @@
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "21.86333333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1311.80; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "43.72666666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1311.80; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "65.5900"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1311.80; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "87.45333333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1311.80; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "109.3166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 1311.80; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "109.3166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:11:54.034451+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-silk-131"
             }
           }
         }
@@ -4069,7 +6485,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "6baf7db8ce95cd3f7cf5f8c520c6d1e4c969832b7b53fb35b2c625b047899713",
+    "source_hash": "cc7ced59bf618d896149defeb2b7f340da90516aa64d2e6ff02c9c6acef70aa0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11318,6 +13734,139 @@
           "At most five completed years: six months in 18; afterwards ordinary limits."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-silk-128",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_silk_level1_nine_month"
+        ],
+        "scope": "Silk marked level 1 jobs p. 150",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Only asterisked jobs pass after nine months at level 1."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-silk-129",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_silk_weaving_18_month"
+        ],
+        "scope": "Silk weaving levels 2 and 3 pp. 149-150",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Weaving passes after 18 months at level 2."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-silk-130",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.production_bonus_silk_legacy"
+        ],
+        "scope": "Silk incumbent award pp. 173-175",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The amount is frozen at the company amount on 31 March 2000; the caller states the individual amount."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-silk-131",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[SILK_AWARD_12]",
+          "levels[*].fixed_allowances[SILK_AWARD_18]",
+          "levels[*].fixed_allowances[SILK_AWARD_24]",
+          "levels[*].fixed_allowances[SILK_AWARD_30]",
+          "levels[*].fixed_allowances[SILK_AWARD_36]",
+          "census.production_bonus_silk_new_hire",
+          "levels[*].fixed_allowances[SILK_AWARD_PREVIOUS]"
+        ],
+        "scope": "Silk new hire award pp. 173-175",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Annual amounts by level and 20, 40, 60, 80, 100 percent after the first twelve months; role identifies hires without a previous silk award.",
+          "Workers previously receiving the award take the full annual table from hire; employer superminimi remain caller-supplied."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-unattended-132",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_unattended_medical_check"
+        ],
+        "scope": "Unattended check p. 78",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Loss of contractual sick pay begins on the failed check day until the end of absence; no missed-check event fact or pay suppression mechanism."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-textile-worker-133",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_worker_cig_reduced_hours"
+        ],
+        "scope": "Worker reduced-hour CIG pp. 216-217",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Normal sickness integration for planned work hours and capped by CIG for planned CIG hours; no hourly CIG allocation fact."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
