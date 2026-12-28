@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "c0ad294cb6018dc541ea1291a46e681dfb2c32fd6b6dfd675e108f15982ad97f",
+    "source_hash": "b7efc5d796d4735f970e97a41adc4ba93bd7a9f6b1e53ff79f1e0b5409e36476",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4295,6 +4295,169 @@
               "verified_at": "2026-12-28T16:47:02+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-six-day-divisor"
+            }
+          }
+        }
+      ],
+      "role_week": {
+        "role": "discontinuous_no_lodging",
+        "weekly_hours": "40",
+        "up_to": "50",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "91",
+            "section": "Art. 84 - Lavori discontinui",
+            "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+          },
+          "transformation": "For the non-lodged discontinuous role, a 50-hour agreed week pays the ordinary salary in proportion to 40 hours, without an overtime supplement for hours 41 to 50. The 48-hour mean over 12 months is not inferred from a single week.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T17:23:27.669025+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T17:23:27.669025+01:00",
+            "verification_status": "verified"
+          }
+        }
+      },
+      "role_overtime_bands": [
+        {
+          "code": "OT_DISCONTINUOUS_PLAIN",
+          "description": "Discontinuous no-lodging hours from weekly hour 40",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "discontinuous_no_lodging",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 84 - Lavori discontinui",
+              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            },
+            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:23:27.669025+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:23:27.669025+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "code": "OT_DISCONTINUOUS_FIRST_FIVE",
+          "description": "Discontinuous no-lodging hours from weekly hour 50",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.35"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "50",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "discontinuous_no_lodging",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 84 - Lavori discontinui",
+              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            },
+            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:23:27.669025+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:23:27.669025+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "code": "OT_DISCONTINUOUS_AFTER_FIVE",
+          "description": "Discontinuous no-lodging hours from weekly hour 55",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.45"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "55",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "discontinuous_no_lodging",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 84 - Lavori discontinui",
+              "quote": "Per i lavoratori discontinui le ore prestate oltre il normale orario contrattuale di 40 ore settimanali della generalità degli altri lavoratori e nell’ambito del loro orario normale contrattuale saranno compensate con quote orarie di retribuzione ordinaria fino alla 50ª ora settimanale compresa, ovvero 72ª ora settimanale per i custodi e portieri fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, e con quote orarie di retribuzione maggiorate delle percentuali di straordinario di cui all’art. 36 del presente contratto, per le ulteriori ore prestate."
+            },
+            "transformation": "Ordinary pay through hour 50; beyond hour 50 the first five overtime hours earn 35% and subsequent hours 45%. Weekly hours before are supplied by the caller.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:23:27.669025+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:23:27.669025+01:00",
+              "verification_status": "verified"
             }
           }
         }
@@ -7449,6 +7612,29 @@
         ],
         "findings": [
           "Eight Sunday hours earn EUR 32.56 at level 3 via the 38% band; 50/72-hour ordinary week and lodging condition are not engine-enforced."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-discontinuous-week",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:23:27.669025+01:00: art. 84 non-lodged discontinuous ordinary hours and overtime threshold.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.role_week",
+          "work_rules.time_supplements.role_overtime_bands",
+          "census.working_time_discontinuous_without_lodging_50"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The signed text distinguishes ordinary hours through 50 from the further overtime hours; the lodging exception through 72 is not covered by this role."
         ]
       }
     ]

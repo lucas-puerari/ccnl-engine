@@ -3303,7 +3303,28 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement discontinuous ordinary hours through 50 or 72 and collect a variant-specific test."
+      "remediation": "Art. 84 p. 91: the non-lodged 50-hour week has a separate test; lodging through 72 and the 48-hour annual mean remain open."
+    },
+    {
+      "id": "working_time_discontinuous_without_lodging_50",
+      "institute": "working_time",
+      "variant": "discontinuous_without_lodging_50",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 84"
+      },
+      "discriminant": "discontinuous_without_lodging_50",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.role_week",
+      "calculation": "working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_fifty_hour_discontinuous_week_is_ordinary_pay",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[ordinary-to-fifty]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[first-five-after-fifty]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[later-hour]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_discontinuous_week_text.py::test_a_discontinuous_hour_uses_its_own_week[other-worker]"
+      ],
+      "remediation": "Art. 84 p. 91: tests cover the 50-hour non-lodged week, not the 48-hour mean over 12 months or lodging through 72 hours."
     },
     {
       "id": "working_time_flex_ordinary_12_15",

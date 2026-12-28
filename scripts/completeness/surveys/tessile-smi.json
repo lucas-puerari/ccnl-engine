@@ -2283,6 +2283,17 @@
     },
     {
       "id": "working_time",
+      "variant": "discontinuous_without_lodging_50",
+      "clause": "Art. 84",
+      "text": 0,
+      "page": 91,
+      "quote": "fino alla 50ª",
+      "requirement_ids": [
+        "working_time_discontinuous_without_lodging_50"
+      ]
+    },
+    {
+      "id": "working_time",
       "variant": "discontinuous_50_72",
       "clause": "Art. 84",
       "text": 0,
