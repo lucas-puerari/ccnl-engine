@@ -191,9 +191,8 @@ def test_a_reference_case_is_checked_against_the_census_ccnl() -> None:
     assert errors == (f"a: reference case {case} runs concia-unic, not x",)
 
 
-def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
+def test_the_bundle_totals_match_the_evidence_snapshot(built: report.Report) -> None:
     """The report counts every weak rule and every open limitation once."""
-    built = report.build_report()
     evidence = snapshot()
 
     pending = sum(len(evidence.weak_rules.get(path, {})) for path in built.pending)
@@ -350,10 +349,8 @@ _COMPLETE_CCNLS = [
 ]
 
 
-def test_the_complete_ccnls() -> None:
+def test_the_complete_ccnls(built: report.Report) -> None:
     """127 CCNLs have a survey; the census of thirty-six files is closed."""
-    built = report.build_report()
-
     assert [row.ccnl_id for row in built.complete] == [
         "acconciatura-estetica-confartigianato",
         "autoscuole-unasca",
@@ -525,9 +522,8 @@ def test_the_complete_ccnls() -> None:
     ]
 
 
-def test_the_page_names_every_ccnl_and_the_totals() -> None:
+def test_the_page_names_every_ccnl_and_the_totals(built: report.Report) -> None:
     """One table row per CCNL, the totals above it."""
-    built = report.build_report()
     page = report.render(built)
 
     assert f"**Complete: 36/{len(built.rows)} CCNLs**" in page
@@ -536,10 +532,12 @@ def test_the_page_names_every_ccnl_and_the_totals() -> None:
 
 
 def test_strict_fails_on_open_work(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    built: report.Report,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     """One open requirement fails ``--strict``; residuals alone do not."""
-    built = report.build_report()
     first = replace(built.rows[0], open_rows=("open",), residuals=())
     monkeypatch.setattr(
         report, "build_report", lambda: replace(built, rows=(first, *built.rows[1:]))
@@ -551,10 +549,14 @@ def test_strict_fails_on_open_work(
 
 
 def test_check_and_strict_modes(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    built: report.Report,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     """``--check`` fails on drift, ``--strict`` only while a CCNL has open work."""
     page = tmp_path / "completeness.md"
+    monkeypatch.setattr(report, "build_report", lambda: built)
     monkeypatch.setattr(report, "OUTPUT", page)
     monkeypatch.setattr(report, "ROOT", tmp_path)
 
@@ -570,10 +572,9 @@ def test_check_and_strict_modes(
 
 
 def test_a_census_error_fails_every_mode(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    built: report.Report, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """A dangling name in a census fails even the plain write."""
-    built = report.build_report()
     broken = replace(built.rows[0], census_errors=("a: no rule r",))
     monkeypatch.setattr(
         report, "build_report", lambda: replace(built, rows=(broken, *built.rows[1:]))

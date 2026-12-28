@@ -92,17 +92,13 @@ class SicknessRules(BaseModel):
             every day in full, overriding the short-illness bands and carenza.
         full_from_first_day_until: Last day the retroactive full pay covers.
         disabled_comporto_days: Comporto of a certified disabled worker.
-        carenza_min_days: The carenza is paid only when the sickness lasts
-            more than this many calendar days (Pubblici esercizi FIPE
-            Art. 190: "qualora la durata della malattia superi i cinque
-            giorni"); ``None`` pays it whatever the length.
+        carenza_min_days: The carenza is paid only when the sickness lasts more
+            than this many calendar days (FIPE art. 190), ``None`` always.
         carenza_first_day_min_days: The first waiting day is paid only when
-            the sickness lasts more than this many calendar days, the others
-            whatever the length (Turismo Art. 228 c. 5: "a carico del
-            lavoratore per il primo giorno"); ``None`` pays it as them.
-        integration_follows_indemnity: No integration of an indemnity INPS
-            denies, first waiting day included, nor of the part INPS does not
-            pay in hospital (Turismo art. 228 cc. 4-5).
+            the sickness lasts more than this many calendar days (Turismo
+            art. 228 c. 5); ``None`` pays it as the others.
+        integration_follows_indemnity: No integration of an indemnity INPS denies,
+            nor of the part it does not pay in hospital (Turismo art. 228 cc. 4-5).
         waiting_days_follow_indemnity: With it, no waiting day either.
         seasonal_advanced: Whether the employer advances the INPS indemnity to
             a seasonal worker too (:mod:`..seasonal.rules`); ``None``: not read.
@@ -117,10 +113,9 @@ class SicknessRules(BaseModel):
         apprentices_excluded: The company owes apprentices no integration
             and no carenza (Commercio Art. 187: "né agli apprendisti").
         hospital_employer_share: Share of the gross daily pay the employer
-            pays on each day of a hospital stay within the comporto
-            (``SicknessEpisode.hospital_stays``): on top of the INPS share of
-            an indemnified day, at least this share on a waiting day (Commercio
-            Art. 54 b); ``None`` without it.
+            pays on each day of a hospital stay within the comporto: on top
+            of the INPS share of an indemnified day, at least this share on a
+            waiting day (Commercio art. 54 b); ``None`` without it.
         after_probation: The CCNL treatment starts after the periodo di
             prova (``EmploymentPeriod.probation_until``; Commercio Art. 54:
             "a decorrere dal superamento del periodo di prova"): a day of it has
@@ -181,6 +176,11 @@ class SicknessRules(BaseModel):
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())
     entitlement: SicknessEntitlement | None = None
     serious_day_bands: tuple[SicknessDayBand, ...] = Field(default=())
+    serious_therapy_only: bool = False
+    other_serious_comporto_days: int | None = Field(default=None, ge=1)
+    therapy_comporto_days: int | None = Field(default=None, ge=1)
+    other_serious_provenance: RuleProvenance | None = None
+    serious_therapy_provenance: RuleProvenance | None = None
     excluded_treatment_days: bool = False
     comporto_calendar_year: bool = False
     integration_year_days: int | None = Field(default=None, ge=1)

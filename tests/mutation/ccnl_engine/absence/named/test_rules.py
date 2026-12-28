@@ -47,12 +47,14 @@ _SENIORITY = SeniorityFact.since(date(2020, 1, 1), SenioritySource.EMPLOYER_RECO
 
 
 def _context(
-    *events: WorkEvent, seniority: SeniorityFact | None = _SENIORITY
+    *events: WorkEvent,
+    seniority: SeniorityFact | None = _SENIORITY,
+    ccnl: object = _CCNL,
 ) -> RunContext:
     return cast(
         "RunContext",
         SimpleNamespace(
-            contract=SimpleNamespace(ccnl=_CCNL),
+            contract=SimpleNamespace(ccnl=ccnl),
             request=SimpleNamespace(
                 period_id=PeriodId(2026, 6), events=events, seniority=seniority
             ),
@@ -125,6 +127,44 @@ def test_the_notice() -> None:
     )
     assert issue.source is not None
     assert issue.source.page == "25, 26, 27"
+
+
+def test_office_leave_suspends_ferie_not_seniority() -> None:
+    """A named unpaid office leave keeps service even if it ends mid-month."""
+    ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
+    event = replace(_LEAVE, reason="public_union_office")
+    (named,) = with_named_leaves((event,), ccnl)
+    assert isinstance(named, AbsenceEvent)
+    assert named.suspends_accrual is True
+    assert tfr_goes_on(ccnl, event) is False
+    assert leave_seniority_issue(_context(event, ccnl=ccnl)) is None
+    altered = ccnl.work_rules
+    assert altered is not None
+    assert altered.absence_rules is not None
+    reason = altered.absence_rules.reasons[0]
+    no_retention = reason.model_copy(update={"retains_seniority": False})
+    rules = altered.absence_rules.model_copy(update={"reasons": (no_retention,)})
+    changed = ccnl.model_copy(
+        update={"work_rules": altered.model_copy(update={"absence_rules": rules})}
+    )
+    assert leave_seniority_issue(_context(event, ccnl=changed)) is not None
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"retains_seniority": True},
+        {"retains_seniority": True, "suspends_accrual": True, "tfr_accrues": True},
+    ],
+)
+def test_retained_seniority_needs_unpaid_leave(fields: dict[str, object]) -> None:
+    """A paid or TFR-only absence cannot silently claim this exception."""
+    with pytest.raises(ValidationError, match="retained seniority needs"):
+        AbsenceReason.model_validate({
+            "reason": "office",
+            "provenance": RuleProvenance(status=ProvenanceStatus.MISSING),
+            **fields,
+        })
 
 
 def test_the_notice_of_a_leave_with_the_tfr() -> None:

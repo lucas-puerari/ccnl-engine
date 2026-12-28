@@ -118,6 +118,7 @@ def tfr_part(
     terms: TravelTerms | None,
     gross: Decimal,
     taxable: Decimal,
+    travel_hours_pay: Decimal = _ZERO,
 ) -> tuple[str, Decimal]:
     """Return what of the allowance enters the TFR base, and its amount.
 
@@ -135,6 +136,8 @@ def tfr_part(
             return "agreed_share", share
         return "above_exempt", taxable
     base = event.tfr_base or _ccnl_tfr_base(event, terms)
+    if base == "travel_hours":
+        return base, money(travel_hours_pay * event.days)
     return base, {"none": _ZERO, "whole": gross, "above_exempt": taxable}[base]
 
 

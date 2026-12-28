@@ -1,5 +1,7 @@
 """Compensation, allowance, and level models for CCNL contracts."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Self
@@ -14,9 +16,14 @@ from ccnl_engine.compensation.accrual_comparison.models import (
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
 from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
-from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBand
+from ccnl_engine.compensation.entry.models import (
+    LevelPassage,
+    RoleTransition,
+    TransitionHireBand,
+)
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.hourly.models import HourlyPay
@@ -144,6 +151,7 @@ class CCNLParameters(BaseModel):
     solidarity_fund: SolidarityFund | None = None
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
+    hardship: HardshipAllowances | None = None
     service_percentage: ServicePercentage | None = None
     home_work: HomeWorkRules | None = None
     fixed_term_pay: FixedTermPay | None = None
@@ -210,10 +218,7 @@ class CCNLParameters(BaseModel):
 class Level(BaseModel):
     """A single classification level (*livello di inquadramento*).
 
-    The ``base_salary`` series records the contractual minimum, not the
-    worker's complete ordinary remuneration. An individual element may
-    supplement it without changing the level minimum, and so may the floor of a
-    role. Such pay is in the calculated pay chain, not in this table.
+    The ``base_salary`` minimum excludes individual pay and role floors.
 
     Attributes:
         code, order, description: Code (``"D3"``), rank (1 = lowest), name.
@@ -226,13 +231,11 @@ class Level(BaseModel):
         valid_until: First date the level no longer exists, exclusive; for example,
             a level absent from the July 2026 table may end on 2026-07-01.
         reparametrised_on: Day the level takes a lower parametro, the worker
-            keeping the difference as an assegno ad personam, so its minimum
-            may fall on that day only (Igiene ambientale, classification of
-            1 February 2026: Q from 230 to 220); ``None`` for never.
+            keeping the difference as assegno ad personam; ``None`` for never.
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
+        default_subsector: Level material if unstated; otherwise absent.
         absent_subsectors: Sub-sectors whose table does not print the level,
-            a run of theirs rejected (Tessile-moda artigianato verbale of 22
-            July 2024: no 6s for chimica, ceramica and occhialeria).
+            a run of theirs rejected (Tessile-moda artigianato, July 2024).
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
@@ -243,6 +246,7 @@ class Level(BaseModel):
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
         passages: Passages to a higher level the run notices and does not apply.
+        role_transitions: Mandatory promotions of explicitly stated jobs.
         fixed_allowances, category, category_open_in: Fixed allowances and optional
             worker category, not fixed for the sub-sectors named.
         flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
@@ -266,6 +270,7 @@ class Level(BaseModel):
     base_salary_by_cohort: tuple[CohortSalary, ...] = ()
     class_tables: tuple[ClassTable, ...] = ()
     subsectors: tuple[str, ...] = ()
+    default_subsector: str | None = None
     absent_subsectors: tuple[str, ...] = ()
     fixed_allowances: tuple[Allowance, ...] = Field(default=())
     category: WorkerCategory | None = None
@@ -281,6 +286,7 @@ class Level(BaseModel):
     transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
     transition_category_months_by_subsector: dict[str, dict[WorkerCategory, int]] = {}
     passages: tuple[LevelPassage, ...] = ()
+    role_transitions: tuple[RoleTransition, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

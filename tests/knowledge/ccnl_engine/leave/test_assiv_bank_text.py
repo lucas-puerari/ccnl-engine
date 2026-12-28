@@ -108,7 +108,7 @@ def test_two_banked_hours_pay_five_percent_now_and_their_own_tiers_later() -> No
     assert _paid(december) == Decimal("24.74")
 
 
-def test_one_rested_hour_leaves_its_proportional_tier_bonus() -> None:
+def test_one_rested_hour_leaves_its_proportional_kind_premiums() -> None:
     """The oldest 30% hour is used; the 40% holiday hour stays intact."""
     april = _run(
         4,

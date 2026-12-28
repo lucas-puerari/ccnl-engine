@@ -61,4 +61,4 @@ def test_bank_without_tier_rules_keeps_old_pay() -> None:
     event = OvertimeEvent(date(2026, 6, 10), Decimal(1), banked=True)
     bands = CCNLOvertimeBands.of(agreement, 2026, "4")
     assert resolve_overtime_rate(event, bands).multiplier == Decimal("1.15")
-    assert bank.tier_bonus.get(OvertimeKind.WEEKDAY) is None
+    assert bank.kind_premiums.get(OvertimeKind.WEEKDAY) is None

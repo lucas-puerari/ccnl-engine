@@ -27,7 +27,7 @@ def pay_table_issue(ctx: RunContext) -> CalculationIssue | None:
         states no sub-sector and the table of at least one gives the level
         another base salary on the competence date; else ``None``.
     """
-    if ctx.request.employer.subsector is not None:
+    if ctx.request.employer.subsector is not None and not ctx.defaulted_subsector:
         return None
     day = ctx.contract.tctx.competence
     level = ctx.contract.level
@@ -46,6 +46,11 @@ def pay_table_issue(ctx: RunContext) -> CalculationIssue | None:
         capability="base_salary",
         message=(
             "the CCNL has another pay table for some sub-sectors "
+            f"({', '.join(apart)}) and the employer states none: the level is "
+            "paid the craft table for its material; a small or medium firm "
+            "must state legno_pmi or lapidei_pmi in EmployerProfile.subsector"
+            if ctx.defaulted_subsector
+            else "the CCNL has another pay table for some sub-sectors "
             f"({', '.join(apart)}) and the employer states none: the level is "
             "paid the general table; an employer of one of them has to state it "
             "in EmployerProfile.subsector"

@@ -5277,7 +5277,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "afc950cca1dd0edd6794ac2f170de7d3166bc3463d6f3b477a4409d6d7cb58d2",
+    "source_hash": "804e9e3518ef580b1e5fd26b0760cd0805c9ce60f34088723bbcc6be1934dbfc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6418,7 +6418,7 @@
         },
         "pay_month": 12,
         "in_tfr": false,
-        "tier_bonus": {
+        "kind_premiums": {
           "weekday": "0.30",
           "night": "0.30",
           "rest_day": "0.35",

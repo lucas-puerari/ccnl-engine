@@ -2079,7 +2079,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_two_banked_hours_pay_five_percent_now_and_their_own_tiers_later",
-        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_one_rested_hour_leaves_its_proportional_tier_bonus",
+        "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_one_rested_hour_leaves_its_proportional_kind_premiums",
         "tests/knowledge/ccnl_engine/leave/test_assiv_bank_text.py::test_end_of_employment_pays_unused_hours_with_their_tier"
       ],
       "remediation": "Caller states banked hours and rest taken; imported hours need LeaveBalance.premium_twelfths. Tests omit the 2-hour daily cap and 15-day notice.",
