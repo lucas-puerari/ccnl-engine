@@ -3259,7 +3259,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "557d8e2a768021494030cb15f6fd28074d49fb6c32e58588c5af21c99c1394e4",
+    "source_hash": "6fe29fffcdb7622b70ce60f9ded589daa4626d986de86e791bc4bddc95f14451",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3691,6 +3691,184 @@
               "verified_at": "2026-12-28T15:24:13+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-part-time-rows"
+            }
+          }
+        },
+        {
+          "code": "OT_TURNIST_HALF_DAY",
+          "description": "Continuous half hour after a squad shift",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.40"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "role": "turnist_continuous_half_hour",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "mezzora continuativamente prestata dai turnisti di cui all’art. 38 del presente contratto.....................40%"
+            },
+            "transformation": "Apply the special rate only to the caller-certified continuous half-hour extension of a squad shift, not to an ordinary overtime hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:12:21.981554+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:12:21.981554+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-half-hour"
+            }
+          }
+        },
+        {
+          "code": "OT_TURNIST_HALF_NIGHT",
+          "description": "Continuous half hour after a squad shift",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.61"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "role": "turnist_continuous_half_hour",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "per mezzora continuativamente prestata dai turnisti di cui all’art. 38 del presente contratto.....................61%"
+            },
+            "transformation": "Apply the special rate only to the caller-certified continuous half-hour extension of a squad shift, not to an ordinary overtime hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:12:21.981554+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:12:21.981554+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-half-hour"
+            }
+          }
+        },
+        {
+          "code": "OT_TURNIST_HALF_HOLIDAY",
+          "description": "Continuous half hour after a squad shift",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.67"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "role": "turnist_continuous_half_hour",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "per mezzora continuativamente prestata dai turnisti di cui all’art. 38 del presente contratto...................67%"
+            },
+            "transformation": "Apply the special rate only to the caller-certified continuous half-hour extension of a squad shift, not to an ordinary overtime hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:12:21.981554+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:12:21.981554+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-half-hour"
+            }
+          }
+        },
+        {
+          "code": "OT_TURNIST_HALF_NIGHT_HOLIDAY",
+          "description": "Continuous half hour after a squad shift",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.72"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "role": "turnist_continuous_half_hour",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "56",
+              "section": "Art. 36 - Lavoro straordinario",
+              "quote": "per mezzora continuativamente prestata dai turnisti di cui all’art. 38 del presente contratto...................72%"
+            },
+            "transformation": "Apply the special rate only to the caller-certified continuous half-hour extension of a squad shift, not to an ordinary overtime hour.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T17:12:21.981554+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T17:12:21.981554+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-half-hour"
             }
           }
         }
@@ -7223,6 +7401,27 @@
         ],
         "findings": [
           "Eight squad hours including the half-hour break earn EUR 1.18 premium on EUR 1,853.17; piecework profit for break remains untested."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-half-hour",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:12:21.981554+01:00: art. 36 four distinct continuous half-hour overtime rates, signed 2022 p. 56.",
+        "independence": "same_process",
+        "checked": [
+          "census.overtime_half_hour_turnist"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "A half-hour at level 3 earns EUR 7.50 daytime, EUR 8.62 night, EUR 8.94 holiday, EUR 9.21 night holiday. Eligibility for continuity must be stated by the caller."
         ]
       }
     ]

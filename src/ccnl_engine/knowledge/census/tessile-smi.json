@@ -944,9 +944,14 @@
       "discriminant": "half_hour_turnist",
       "rule": "ccnl/tessile-smi:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half-hour turnist bands 40/61/67/72 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[day-40]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[night-61]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[holiday-67]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_turnist_overtime_text.py::test_a_continuous_half_hour_after_a_shift[night-holiday-72]"
+      ],
+      "remediation": "Art. 36 p. 56: caller must certify continuous half-hour squad extension; tests do not enforce adjacency or the yearly 250-hour ceiling."
     },
     {
       "id": "overtime_machine_cleaning",
