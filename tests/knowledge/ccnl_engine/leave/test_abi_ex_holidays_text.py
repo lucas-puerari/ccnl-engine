@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine import Employment
 from ccnl_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
@@ -22,7 +23,6 @@ from ccnl_engine.inputs import (
     Permanent,
     WorkPattern,
 )
-from ccnl_engine import Employment
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 from tests.knowledge.ccnl_engine.support import regular_period
@@ -70,23 +70,32 @@ def test_a_quadro_loses_the_first_qualifying_day_through_2026() -> None:
     """
     march = commercio_run(ccnl_id="bancari-abi", level_code="QD3", month=3)
     may = commercio_run(
-        ccnl_id="bancari-abi", level_code="QD3", month=5,
+        ccnl_id="bancari-abi",
+        level_code="QD3",
+        month=5,
         opening=march.closing_state,
     )
     june = commercio_run(
-        ccnl_id="bancari-abi", level_code="QD3", month=6,
+        ccnl_id="bancari-abi",
+        level_code="QD3",
+        month=6,
         opening=may.closing_state,
     )
     assert [_credit(result) for result in (march, may, june)] == [
-        Decimal(0), Decimal("7.4"), Decimal("22.2")
+        Decimal(0),
+        Decimal("7.4"),
+        Decimal("22.2"),
     ]
 
 
 def test_the_quadro_reduction_ends_after_2026() -> None:
     """Art. 61(5) ends in 2026: Friday 19 March 2027 earns 7.4h."""
     employment = Employment(
-        ccnl_id="bancari-abi", level_code="QD3", contract_type=Permanent(),
-        roles=frozenset(), pension_fund=NoPensionFund(),
+        ccnl_id="bancari-abi",
+        level_code="QD3",
+        contract_type=Permanent(),
+        roles=frozenset(),
+        pension_fund=NoPensionFund(),
         employment_period=EmploymentPeriod(date(2026, 1, 1)),
         tfr_treasury_fund=False,
     )
@@ -101,14 +110,19 @@ def test_a_quadro_whose_first_date_was_unpaid_loses_the_next_eligible_day() -> N
     """
     day = date(2026, 3, 19)
     absence = AbsenceEvent(
-        day, Decimal("7.4"), end_date=day, working_days=1,
-        no_pay_due=True, suspends_accrual=False, reason="unpaid_family_leave",
+        day,
+        Decimal("7.4"),
+        end_date=day,
+        working_days=1,
+        no_pay_due=True,
+        suspends_accrual=False,
+        reason="unpaid_family_leave",
     )
-    march = commercio_run(
-        absence, ccnl_id="bancari-abi", level_code="QD3", month=3
-    )
+    march = commercio_run(absence, ccnl_id="bancari-abi", level_code="QD3", month=3)
     may = commercio_run(
-        ccnl_id="bancari-abi", level_code="QD3", month=5,
+        ccnl_id="bancari-abi",
+        level_code="QD3",
+        month=5,
         opening=march.closing_state,
     )
     assert _credit(may) == Decimal(0)
@@ -118,12 +132,15 @@ def test_an_unpaid_abolished_day_is_not_credited() -> None:
     """Art. 61(1): no whole salary on 19 March, so no 7.4-hour permit."""
     day = date(2026, 3, 19)
     absence = AbsenceEvent(
-        day, Decimal("7.4"), end_date=day, working_days=1,
-        no_pay_due=True, suspends_accrual=False, reason="unpaid_family_leave",
+        day,
+        Decimal("7.4"),
+        end_date=day,
+        working_days=1,
+        no_pay_due=True,
+        suspends_accrual=False,
+        reason="unpaid_family_leave",
     )
-    result = commercio_run(
-        absence, ccnl_id="bancari-abi", level_code="3A1", month=3
-    )
+    result = commercio_run(absence, ccnl_id="bancari-abi", level_code="3A1", month=3)
     assert _credit(result) == Decimal(0)
 
 
@@ -132,11 +149,16 @@ def test_an_abolished_date_outside_the_ordinary_week_is_not_credited() -> None:
 
     The Thursday 4 June still earns 7.4 hours; 29 June earns zero.
     """
-    pattern = WorkPattern(weekday_hours=tuple(
-        Decimal("7.4") if 1 <= day <= 5 else Decimal(0) for day in range(7)
-    ))
+    pattern = WorkPattern(
+        weekday_hours=tuple(
+            Decimal("7.4") if 1 <= day <= 5 else Decimal(0) for day in range(7)
+        )
+    )
     result = commercio_run(
-        ccnl_id="bancari-abi", level_code="3A1", month=6, work_pattern=pattern,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        month=6,
+        work_pattern=pattern,
     )
     assert _credit(result) == Decimal("7.4")
 
