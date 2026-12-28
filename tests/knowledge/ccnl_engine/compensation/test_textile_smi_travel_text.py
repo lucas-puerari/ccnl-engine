@@ -62,3 +62,27 @@ def test_a_transfer_pays_half_or_a_whole_month(dependants: int, amount: str) -> 
         )
     )
     assert item.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("dependants", "amount"), [(0, "926.59"), (1, "1853.17")], ids=["alone", "family"]
+)
+def test_return_after_transfer_within_five_years(dependants: int, amount: str) -> None:
+    """Art. 49 p. 69: dismissal or just-cause resignation within five years.
+
+    The caller verifies the old transfer, termination reason and actual return
+    within six months; a return to the original workplace pays the same half or
+    whole month as an outward transfer. Level 3: 1853.17 / 2 = 926.585,
+    rounded to EUR 926.59; accompanied dependent family earns EUR 1853.17.
+    """
+    item = _item(
+        TravelAllowanceEvent(
+            date(2026, 3, 10),
+            1,
+            True,
+            "none",
+            relocation=True,
+            dependants=dependants,
+        )
+    )
+    assert item.amount == Decimal(amount)

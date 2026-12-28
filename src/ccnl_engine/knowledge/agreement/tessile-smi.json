@@ -3547,7 +3547,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "4fdcbcdbf1b30525636b3a381e90993d9f68fd6900c8dbb1bd97c3a54180802e",
+    "source_hash": "160b9a754af3e814e30c98bf1774542d871f58e04f03efd5b9d73614b29f48ca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6532,9 +6532,9 @@
           },
           "page": "69",
           "section": "Artt. 48-49 - Trasferte e trasferimenti",
-          "quote": "Ai lavoratori occasionalmente inviati in trasferta le ore di viaggio eccedenti l’orario normale di\nlavoro verranno retribuite con il 100% dell’Elemento Retributivo Nazionale. Sono esclusi da detto\ntrattamento i lavoratori che non sono soggetti alla limitazione dell’orario di lavoro.\n  Detto trattamento non è cumulabile con quanto comunque concesso allo stesso titolo aziendalmente\no individualmente.\n  In occasione delle trasferte all’estero, l’azienda provvede ad un’adeguata copertura assicurativa\ncontro i rischi derivanti dall’esercizio dell’attività professionale.\nART. 49 - TRASFERIMENTI\n   Il lavoratore trasferito per comprovate ragioni tecniche, organizzative o produttive, conserva il\ntrattamento economico goduto precedentemente, escluse quelle indennità e competenze che siano\ninerenti alle condizioni locali o alle particolari prestazioni svolte nella località di origine e che non\nricorrono nella nuova destinazione.\n   Al lavoratore trasferito deve essere corrisposto il rimborso delle spese sostenute durante il viaggio\nper trasporto, vitto ed eventuale alloggio per sè e per le persone di famiglia, nonchè il rimborso delle\nspese di trasporto per gli effetti familiari (mobili, bagagli, ecc.) previ opportuni accordi da prendersi\ncon l’azienda.\n   È dovuta inoltre un’indennità di trasferimento commisurata a mezza mensilità della retribuzione,\nper la cui determinazione si fa riferimento all’art. 44 per i lavoratori senza familiari a carico, ovvero\nad una mensilità di retribuzione, determinata con gli stessi criteri, per i lavoratori aventi familiari a\ncarico con lui conviventi e semprechè questi li seguano nel trasferimento."
+          "quote": "Ai lavoratori occasionalmente inviati in trasferta le ore di viaggio eccedenti l’orario normale di\nlavoro verranno retribuite con il 100% dell’Elemento Retributivo Nazionale. Sono esclusi da detto\ntrattamento i lavoratori che non sono soggetti alla limitazione dell’orario di lavoro.\n  Detto trattamento non è cumulabile con quanto comunque concesso allo stesso titolo aziendalmente\no individualmente.\n  In occasione delle trasferte all’estero, l’azienda provvede ad un’adeguata copertura assicurativa\ncontro i rischi derivanti dall’esercizio dell’attività professionale.\nART. 49 - TRASFERIMENTI\n   Il lavoratore trasferito per comprovate ragioni tecniche, organizzative o produttive, conserva il\ntrattamento economico goduto precedentemente, escluse quelle indennità e competenze che siano\ninerenti alle condizioni locali o alle particolari prestazioni svolte nella località di origine e che non\nricorrono nella nuova destinazione.\n   Al lavoratore trasferito deve essere corrisposto il rimborso delle spese sostenute durante il viaggio\nper trasporto, vitto ed eventuale alloggio per sè e per le persone di famiglia, nonchè il rimborso delle\nspese di trasporto per gli effetti familiari (mobili, bagagli, ecc.) previ opportuni accordi da prendersi\ncon l’azienda.\n   È dovuta inoltre un’indennità di trasferimento commisurata a mezza mensilità della retribuzione,\nper la cui determinazione si fa riferimento all’art. 44 per i lavoratori senza familiari a carico, ovvero\nad una mensilità di retribuzione, determinata con gli stessi criteri, per i lavoratori aventi familiari a\ncarico con lui conviventi e semprechè questi li seguano nel trasferimento.\nIl lavoratore già trasferito dalla sede ove aveva residenza ad altra sede, qualora entro 5 anni dal suo trasferimento venga licenziato o si renda dimissionario per giusta causa, ha diritto all’intera indennità che gli sarebbe spettata a norma del presente articolo in caso di trasferimento nella primitiva sede. Tale diritto è però subordinato all’effettivo rientro del lavoratore alla sede di originaria assunzione entro e non oltre i sei mesi dalla data di risoluzione del rapporto."
         },
-        "transformation": "Art. 48 pays travel hours outside ordinary hours at 100% of ERN / 173, excluding seniority, function and meal allowances; hours within the normal schedule are already in monthly pay. Art. 49 grants half a month without dependent family and one month with cohabiting dependants who move along; transfer on the worker request is excluded, and documented travel and lodging costs are separately reimbursed. The event states whether the qualifying transfer occurred; the normal month excludes local-only allowances.",
+        "transformation": "Art. 48 pays travel hours outside ordinary hours at 100% of ERN / 173, excluding seniority, function and meal allowances; hours within the normal schedule are already in monthly pay. Art. 49 grants half a month without dependent family and one month with cohabiting dependants who move along; transfer on the worker request is excluded, and documented travel and lodging costs are separately reimbursed. The event states whether the qualifying transfer occurred; the normal month excludes local-only allowances. On return to the original workplace after dismissal or just-cause resignation within five years of relocation, pay the same half or whole monthly relocation allowance, provided the worker actually returns within six months; the caller must attest both dates and the termination reason. At level 3 in March 2026 this is EUR 926.59 alone or EUR 1,853.17 with accompanying dependent family. Other destinations have a capped reimbursement; no automatic destination cost comparison is calculated.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -6897,6 +6897,10 @@
         "average": {
           "share": "1",
           "with_minimum": true
+        },
+        "shift_break": {
+          "share": "0.5",
+          "with_minimum": false
         }
       },
       "provenance": {
@@ -6910,10 +6914,10 @@
             "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
           },
           "page": "92-94",
-          "section": "Art. 88 a-c, g, k",
-          "quote": "Qualora non sia possibile praticare tariffe di cottimo, l’azienda dovrà corrispondere agli operai, le cui prestazioni sono vincolate come sopra detto, una percentuale di maggiorazione del loro elemento retributivo nazionale del 4,13%. Nel caso in cui per cause non dipendenti dalla sua capacità o volontà, un operaio lavorando a cottimo non raggiunga il guadagno minimo di cui al punto b), la retribuzione gli sarà integrata fino a raggiungerlo. Ove si verifichi che per un periodo di tempo non inferiore a 15 giorni l’applicazione di una o più voci delle vigenti tariffe determini una minore retribuzione rispetto ai livelli raggiunti nel quadrimestre precedente per ragioni indipendenti dalla laboriosità degli operai, l’azienda dovrà ricercare ed eliminare la causa del fatto e, contemporaneamente, determinerà la quota di minor guadagno che dovrà essere riconosciuta agli operai, ad integrazione delle retribuzioni già riscosse. L’operaio cottimista che lascia il lavoro per dimissioni o licenziamento quando il cottimo è ancora in corso, ha diritto alla liquidazione dell’eventuale guadagno di cottimo spettantegli fino al momento in cui lascia il lavoro."
+          "section": "Art. 38; Art. 88 a-c, g, k",
+          "quote": "Qualora non sia possibile praticare tariffe di cottimo, l’azienda dovrà corrispondere agli operai, le cui prestazioni sono vincolate come sopra detto, una percentuale di maggiorazione del loro elemento retributivo nazionale del 4,13%. Nel caso in cui per cause non dipendenti dalla sua capacità o volontà, un operaio lavorando a cottimo non raggiunga il guadagno minimo di cui al punto b), la retribuzione gli sarà integrata fino a raggiungerlo. Ove si verifichi che per un periodo di tempo non inferiore a 15 giorni l’applicazione di una o più voci delle vigenti tariffe determini una minore retribuzione rispetto ai livelli raggiunti nel quadrimestre precedente per ragioni indipendenti dalla laboriosità degli operai, l’azienda dovrà ricercare ed eliminare la causa del fatto e, contemporaneamente, determinerà la quota di minor guadagno che dovrà essere riconosciuta agli operai, ad integrazione delle retribuzioni già riscosse. L’operaio cottimista che lascia il lavoro per dimissioni o licenziamento quando il cottimo è ancora in corso, ha diritto alla liquidazione dell’eventuale guadagno di cottimo spettantegli fino al momento in cui lascia il lavoro. Ai lavoratori cottimisti dovrà essere corrisposto, per la mezzora di riposo goduto, una mezza quota oraria dell’utile di cottimo realizzato nelle ore di effettivo lavoro."
         },
-        "transformation": "The minimum of each pieceworked or paced hour is 4.13% of ERN / 173. For involuntary tariff loss lasting at least 15 days the caller states the average hourly profit of the prior four months and actual hours; pay the larger of that and the current tariff, never below 4.13% of ERN. At level 3 a month has a EUR 76.54 floor; forty hours previously yielding EUR 1.50 per hour guarantee EUR 60. The worker states already earned profit on leaving mid-batch, EUR 30 for a forty-hour example. The caller attests the 15-day condition, averaging window and whether the batch remains open; advances pending final accounting are not computed.",
+        "transformation": "The minimum of each pieceworked or paced hour is 4.13% of ERN / 173. For involuntary tariff loss lasting at least 15 days the caller states the average hourly profit of the prior four months and actual hours; pay the larger of that and the current tariff, never below 4.13% of ERN. At level 3 a month has a EUR 76.54 floor; forty hours previously yielding EUR 1.50 per hour guarantee EUR 60. The worker states already earned profit on leaving mid-batch, EUR 30 for a forty-hour example. The caller attests the 15-day condition, averaging window and whether the batch remains open; advances pending final accounting are not computed. For each paid half-hour shift break actually taken by a pieceworker, treat one event hour as one break and pay half the hourly piecework profit realized in actual working hours. No second 4.13% minimum applies on the break: the guarantee excludes the ordinary minimum. One shift at EUR 1.50 realized hourly profit adds EUR 0.75. The ordinary break wage already belongs to the monthly pay; the caller must state the realized hourly profit and the number of eligible breaks.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -9102,6 +9106,50 @@
           "Squad workers earn 52 ROL hours, not the 56 daytime hours; after at least 50 actual nights in the preceding year they earn 60 hours, eight more. At level 3, eight hours represent EUR 85.70 at EUR 1,853.17 / 173. The caller must state the qualifying prior-year night-work role."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-return-relocation",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:37:05.389455+01:00 Art. 49, signed 2022 PDF p. 69, allowance on return after relocation.",
+        "checked": [
+          "work_rules.travel_allowance",
+          "census.transfer_pay_return"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Same half-month or month as outward transfer; EUR 926.59 or EUR 1,853.17 at level 3 in March 2026. Eligibility is attested by caller, not enforced by the event. Other-destination cap remains open."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-piecework-shift-break",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:37:57.977117+01:00 Art. 38 signed 2022 PDF pp. 57-58, half-hour piecework profit on squad break.",
+        "checked": [
+          "work_rules.piecework",
+          "census.piecework_shift_break"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "One break pays half of realized hourly piecework profit: EUR 0.75 on EUR 1.50; salary for the break is already part of monthly wage. Eligibility for six-hour shifts is attested by caller."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
