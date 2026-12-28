@@ -462,9 +462,11 @@
       "discriminant": "silk_finishing_designers_photographers",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement designer/photographer salary average of clerical levels 5 and 3; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_photo_designer_monthly_average"
+      ],
+      "remediation": "P. 172: the photo designer receives the average of clerical levels 5 and 3 through a dated role allowance."
     },
     {
       "id": "base_salary_silk_finishing_engraving_designers",
@@ -477,9 +479,11 @@
       "discriminant": "silk_finishing_engraving_designers",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement engraving designer salary average of clerical levels 5 and 3; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_engraving_designer_monthly_average"
+      ],
+      "remediation": "P. 173: the engraving designer receives the average of clerical levels 5 and 3 through a dated role allowance."
     },
     {
       "id": "base_salary_silk_finishing_supplement",
@@ -492,9 +496,11 @@
       "discriminant": "silk_finishing_supplement",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing monthly level supplements EUR 8.06–14.25; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_supplement_by_level"
+      ],
+      "remediation": "P. 173: finimento serico receives the stated level-specific monthly integration in addition to the minima."
     },
     {
       "id": "bilateral_fund_moda_2026",
@@ -1176,7 +1182,7 @@
       "calculation": "paid_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement silk finishing specialised pay protection during suspension; collect variant-specific test."
+      "remediation": "EUR 1,853.17 per full month at level 3: no employer-directed work-stop event retaining normal pay outside CIG."
     },
     {
       "id": "paid_training_company_150_hours",
@@ -1478,9 +1484,11 @@
       "discriminant": "silk_finishing_legacy",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement frozen silk finishing incumbent award; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_incumbent_frozen_finishing_award"
+      ],
+      "remediation": "P. 173: the 31 March 2000 company-frozen award is a caller-provided individual monthly element."
     },
     {
       "id": "production_bonus_silk_finishing_new_hire",
@@ -1493,9 +1501,11 @@
       "discriminant": "silk_finishing_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement silk finishing level award and tenure 0/20/40/60/80/100%; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_award_tenure"
+      ],
+      "remediation": "Pp. 173-174: annual level awards pay monthly by completed tenure, or in full from hire for previous recipients."
     },
     {
       "id": "production_bonus_silk_legacy",

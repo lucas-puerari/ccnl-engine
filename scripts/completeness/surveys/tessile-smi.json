@@ -307,7 +307,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 173,
-      "quote": "Le aziende del finimento serico dovranno corrispondere, in aggiunta ai minimi contrattuali,",
+      "quote": "Le aziende del finimento serico dovranno corrispondere, in aggiunta ai minimi contrattuali, l’integrazione salariale con le misure in atto al 30 giugno 1983, e cioè:",
       "requirement_ids": [
         "base_salary_silk_finishing_supplement"
       ]
@@ -747,7 +747,7 @@
       "clause": "Capitolo VIII",
       "text": 0,
       "page": 172,
-      "quote": "la retribuzione mensile non subirà riduzioni.",
+      "quote": "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro, disposte dall’azienda, la retribuzione mensile non subirà riduzioni.",
       "requirement_ids": [
         "paid_suspension_silk_finishing_superspecialists"
       ]
