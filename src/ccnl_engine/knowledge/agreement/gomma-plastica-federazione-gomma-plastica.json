@@ -254,7 +254,7 @@
       },
       {
         "kind": "info",
-        "text": "A firm new to the fund adds EUR 3.62 by hand once for each employee who does not join. This is a one-off employer cost, not worker pay, deliberately not computed by the enrolment mechanism."
+        "text": "Every firm applying this contract owes EUR 3.62 once for each employee in force unless it has already paid, whether or not the employee joins the fund. This is a one-off employer cost, not worker pay, deliberately not computed by the enrolment mechanism."
       },
       {
         "kind": "info",
@@ -2715,8 +2715,10 @@
         "independence": "same_process",
         "scope": "Renewal 2025 Art. 2 p. 19, base text 2020 Art. 3 c. 3 p. 24, Art. 4 par. C p. 27, Art. 12 pp. 37-39, Art. 22 norme transitorie c. 1.",
         "checked": [
-          "levels.category",
-          "levels.fixed_allowances.apprentices",
+          "levels[*].category",
+          "levels[*].fixed_allowances[GP_PDR_SOSTITUTIVO]",
+          "levels[*].fixed_allowances[GP_CASH]",
+          "levels[*].fixed_allowances[IND_FUN]",
           "work_rules.hire_cohorts",
           "coverage.notes.14",
           "coverage.notes.15",
@@ -2739,6 +2741,43 @@
           "An apprentice received the result substitute (EUR 33 a month at level H); Art. 2 gives the contractual minimum alone.",
           "Level A was reserved to the quadri; Art. 4 par. C lists A1 among the 'qualifica impiegatizia': a white-collar worker of level A was refused.",
           "Art. 24 c. 5 before 2022 and the firm's EUR 3.62 for who does not join the fund are stated in the notes and not computed; the piecework minimum stays at the printed 8%."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-conditions-final",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28 21:12:22 +0100; signed 2020 text pp. 12-15, 29-42, 50, 57, 66-67 and 2025 renewal pp. 19-21.",
+        "checked": [
+          "parameters.health_funds[fasg_p_2023]",
+          "coverage.notes.15",
+          "work_rules.hire_cohorts.0.provenance.transformation",
+          "work_rules.time_supplements.overtime_bands",
+          "census.sickness_apprentice",
+          "census.worker_category_apprentice",
+          "census.sickness_fixed_term_comporto",
+          "census.paid_leave_rol_profiles",
+          "census.piecework_pre_2000_cohort",
+          "census.shift_work_average_for_leave",
+          "census.sickness_rolling_36_months",
+          "census.part_time_elastic_10_20",
+          "census.overtime_discontinuous"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138012",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Corrected one-off contributions, qualification-service wording and nine census conditions without changing computed amounts; level A was already correctly classified in coverage.notes.17."
         ]
       }
     ]
@@ -3213,7 +3252,7 @@
             "section": "Titolo IV, paragrafi A e C cc. 1, 6-8; 2023 renewal p. 7 c. 3",
             "quote": "€ 8,00 mensili a carico del lavoratore aderente; € 8,00 mensili a carico dell'azienda; I contributi ... decorreranno dalla data di adesione dei singoli lavoratori al Fondo costituito ed operante."
           },
-          "transformation": "In 2023 only, membership is voluntary: the employer states fasg_p_2023 in contractual_funds for an eligible member and pays EUR 8, with EUR 8 withheld from the worker. From January 2024 the separate compulsory fasg_p entry pays EUR 14 of the employer alone. The EUR 2.50 one-off per party on first enrolment is not represented by this monthly entry; do not infer a 2023 enrolment for a worker who does not state it.",
+          "transformation": "In 2023 only, membership is voluntary: the employer states fasg_p_2023 in contractual_funds for an eligible member and pays EUR 8, with EUR 8 withheld from the worker. From January 2024 the separate compulsory fasg_p entry pays EUR 14 of the employer alone. The employer's EUR 2.50 one-off is due for each employee in force unless already paid, whereas the worker's EUR 2.50 is due on enrolment; neither is represented by this monthly entry.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -7172,7 +7211,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "da3ecca4d6e4723878165dbe155c98c73083620cbb0af66d739a5a4ed1ce99b3",
+    "source_hash": "9f3563047062d37e9969dbf9f882698d5376f98550654ef7a6d059852cdb5526",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7752,7 +7791,7 @@
               "section": "Art. 10 cc. 5-6",
               "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10% sulla retribuzione di cui all’art. 19, comma 2. [...] In caso di preavviso inferiore le maggiorazioni di cui al comma 5 da corrispondere al lavoratore sono pari al 20% per le ore prestate nei giorni compresi tra il preavviso effettivamente dato e quello normale di 7 giorni."
             },
-            "transformation": "10% for relocated hours since the 2020 text; 20% for short notice. Both use Art. 19 c. 2 when due.",
+            "transformation": "10% for relocated hours since the 2020 text; 20% for short notice. Both use Art. 19 c. 2 when due. The caller must omit the 10% event when the worker requests the change for personal need.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -10032,7 +10071,7 @@
             "section": "Art. 16, Norma transitoria",
             "quote": "I lavoratori di cui ai Gruppi 1) e 2) dell'art. 4, assunti precedentemente al 31.3.1996, al compimento del 18mo anno di anzianità, hanno diritto a 5 settimane e 2,5 giorni di ferie (pari a 27,5 giorni lavorativi)."
           },
-          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 have completed 18 years by the start of the signed agreement. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group must be stated by the caller because the level alone does not distinguish the groups. Groups 1 and 2 instead reach 25 days after 10 years, group 3 after 18 years; the pre-1996 cohort retains 27.5 days at exit. The under-16 calendar days are in leave_rules.",
+          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 may not have 18 counted years because Art. 7 c. 3 counts prior service as operaio at 50% after a move to qualifica speciale or impiegato. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group and counted service after any qualification change must be stated by the caller because hire date and level alone do not establish eligibility. Groups 1 and 2 instead reach 25 days after 10 years, group 3 after 18 years; the pre-1996 cohort retains 27.5 days at exit. The under-16 calendar days are in leave_rules.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
