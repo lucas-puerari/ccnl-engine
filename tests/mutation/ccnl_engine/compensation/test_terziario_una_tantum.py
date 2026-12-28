@@ -74,6 +74,7 @@ def _request(
             payment_date=date(year, 7, 27),
             level_code=level,
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
             employment_period=EmploymentPeriod(hired),
             weekly_hours=None if hours is None else WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),

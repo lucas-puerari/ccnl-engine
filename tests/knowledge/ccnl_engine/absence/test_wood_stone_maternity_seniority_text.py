@@ -15,10 +15,10 @@ pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 
 
 def test_maternity_month_counts_for_the_biennial_step() -> None:
-    """Two years since hire includes the March maternity month: level D EUR 14.296."""
+    """March maternity counts; the completed biennium pays in April: EUR 14.30."""
     result = run(
         "regular",
-        3,
+        4,
         ccnl="legno-lapidei-artigianato-confartigianato",
         hired=date(2024, 3, 1),
         events=(MaternityLeaveEvent(date(2026, 3, 1), date(2026, 7, 31)),),

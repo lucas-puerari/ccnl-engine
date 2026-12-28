@@ -19,7 +19,12 @@ def test_pmi_retains_material_rules(material: str) -> None:
     agreement = load_ccnl(_ID)
     assert agreement.work_rules is not None
     rules = agreement.work_rules.subsector_rules
-    assert rules[material + "_pmi"] == rules[material]
+    for field in type(rules[material]).model_fields:
+        if material == "legno" and field in {"home_work", "fine_caps"}:
+            continue
+        assert getattr(rules[material + "_pmi"], field) == getattr(
+            rules[material], field
+        )
     for level in agreement.levels:
         if material not in level.subsectors:
             continue

@@ -30,6 +30,7 @@ def _request(hired: date) -> PeriodCalculationRequest:
         SimpleNamespace(
             period_id=PeriodId(year=2025, month=9),
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
             payment_date=date(2025, 9, 27),
             level_code="IV",
             employment_period=EmploymentPeriod(hired),
@@ -141,6 +142,7 @@ def _may_2026(
         SimpleNamespace(
             period_id=PeriodId(year=2026, month=5),
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
             payment_date=date(2026, 5, 27),
             level_code="IV",
             employment_period=EmploymentPeriod(hired),
@@ -206,6 +208,7 @@ def _january_2026(hired: date) -> PeriodCalculationRequest:
         SimpleNamespace(
             period_id=PeriodId(year=2026, month=1),
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
             payment_date=date(2026, 1, 27),
             level_code="C2",
             employment_period=EmploymentPeriod(hired),
@@ -348,6 +351,7 @@ def test_a_whole_una_tantum_needs_the_employment_period() -> None:
         SimpleNamespace(
             period_id=PeriodId(year=2027, month=1),
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
             level_code="4",
             contract_type=None,
             employment_period=None,
@@ -374,6 +378,7 @@ def test_a_whole_una_tantum_paid_within_its_period_ends_with_the_service() -> No
         SimpleNamespace(
             period_id=PeriodId(year=2024, month=10),
             employer=SimpleNamespace(subsector=None),
+            una_tantum_advance=None,
             payment_date=date(2024, 10, 27),
             level_code="A",
             employment_period=EmploymentPeriod(date(2024, 9, 1), date(2024, 10, 20)),
@@ -408,6 +413,7 @@ def _crafted(
     request = SimpleNamespace(
         period_id=PeriodId(year=2025, month=3),
         employer=SimpleNamespace(subsector=subsector),
+        una_tantum_advance=None,
         payment_date=date(2025, 3, 27),
         level_code="A",
         employment_period=period,
@@ -468,6 +474,7 @@ def test_a_whole_una_tantum_follows_the_hours_and_the_months_served(
     request = SimpleNamespace(
         period_id=PeriodId(year=2027, month=1),
         employer=SimpleNamespace(subsector=None),
+        una_tantum_advance=None,
         payment_date=date(2027, 1, 27),
         level_code="4",
         contract_type=None,

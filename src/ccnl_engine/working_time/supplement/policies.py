@@ -161,8 +161,6 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     Returns:
         The supplement and what it is computed from.
 
-    Raises:
-        InvalidInputError: When the event exceeds the band's ordinary-hour limit.
     """
     feature = _FEATURES[type(event)]
     field = f"{type(event).__name__}.supplement_amount"
@@ -206,7 +204,9 @@ def _check_max_hours(
         msg,
         field=f"{type(event).__name__}.hours",
         feature=feature,
-        remediation="State eligible ordinary hours and excess hours as separate events.",
+        remediation=(
+            "State eligible ordinary hours and excess hours as separate events."
+        ),
     )
 
 

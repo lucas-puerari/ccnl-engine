@@ -199,6 +199,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "without comparing them, with a missing_fact measured_hours blocker; a "
         "CCNL without one does not read them",
     ),
+    "HomeWorkFacts.night_hours": absence_is_fact(
+        "zero indispensable night hours on the home worker's job"
+    ),
+    "HomeWorkFacts.holiday_hours": absence_is_fact(
+        "zero indispensable holiday hours outside night on the home worker's job"
+    ),
+    "HomeWorkFacts.night_holiday_hours": absence_is_fact(
+        "zero indispensable hours both at night and on a holiday"
+    ),
     "PeriodFacts.hourly_pay_elements": requires_fact(
         "leave",
         "facts.hourly_pay_elements",
