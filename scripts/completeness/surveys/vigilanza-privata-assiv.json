@@ -834,6 +834,17 @@
     },
     {
       "id": "supplemental_work",
+      "variant": "deferred_accruals",
+      "clause": "Art. 61",
+      "text": 4,
+      "page": 50,
+      "quote": "in occasione della liquidazione dei suddetti istituti contrattuali,",
+      "requirement_ids": [
+        "supplemental_work_deferred_accruals"
+      ]
+    },
+    {
+      "id": "supplemental_work",
       "variant": "up_to_120_hours",
       "clause": "Art. 61",
       "text": 4,

@@ -1908,6 +1908,26 @@
       }
     },
     {
+      "id": "supplemental_work_deferred_accruals",
+      "institute": "supplemental_work",
+      "variant": "deferred_accruals",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 61"
+      },
+      "discriminant": "deferred_accruals",
+      "rule": "ccnl/vigilanza-privata-assiv:overtime",
+      "calculation": "supplementary hours paid at the plain hour; their later accruals are not computed",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue ferie, extra months and TFR on the supplementary hours of who refuses the immediate 38%: today only the hours are paid.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "supplemental_work_up_to_120_hours",
       "institute": "supplemental_work",
       "variant": "up_to_120_hours",
@@ -1922,7 +1942,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_assiv_supplementary_text.py::test_two_supplementary_hours_with_immediate_settlement"
       ],
-      "remediation": "The option to defer accrual settlement and the 50% premium beyond 120 hours need separate rules",
+      "remediation": "Immediate settlement only; see supplemental_work_deferred_accruals for the other option.",
       "origin": "text",
       "links": {
         "limitations": [],
