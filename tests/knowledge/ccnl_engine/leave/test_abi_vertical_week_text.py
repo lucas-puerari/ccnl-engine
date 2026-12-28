@@ -7,7 +7,12 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.inputs import EmploymentPeriod, TerminationCause, WeeklyHours, WorkPattern
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    TerminationCause,
+    WeeklyHours,
+    WorkPattern,
+)
 from tests.knowledge.ccnl_engine.employment.builders import amounts, commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")

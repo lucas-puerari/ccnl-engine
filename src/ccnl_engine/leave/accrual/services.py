@@ -84,7 +84,9 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
     ratio = part_time_ratio(request)
     if rules.period_hours is not None:
         ratio = month_ratio(request)
-    schedule = None if request.work_pattern is None else request.work_pattern.weekday_hours
+    schedule = (
+        None if request.work_pattern is None else request.work_pattern.weekday_hours
+    )
     full_days = request.full_time_week_days or 5
     worked_days = None if schedule is None else sum(hour > 0 for hour in schedule)
     vertical_ratio = (

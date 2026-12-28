@@ -275,26 +275,22 @@ def _table_proration(
     # The probation clause pays the calendar month, not its weekdays divided
     # by the annual hourly divisor used for an isolated unpaid absence.
     if until is not None and _whole_month(paid):
-        return RunProration(
-            span=span,
-            proration=MonthProration.of(DailyDivisorMethod.BY_30, paid),
-            rules=cited,
-            source=source,
-            paid_until=until,
-            notice=notice,
-        )
-    divisor, hourly = _hourly_rule(ccnl, name, span[0])
-    return RunProration(
-        span=span,
-        proration=MonthProration.of(
+        prorated = MonthProration.of(DailyDivisorMethod.BY_30, paid)
+    else:
+        divisor, hourly = _hourly_rule(ccnl, name, span[0])
+        prorated = MonthProration.of(
             rules.daily_divisor_method,
             paid,
             hourly_divisor=divisor,
             daily_hours=rules.daily_hours,
             less_hours=rules.part_month_less_hours,
             rest_day=request.weekly_rest_day.number,
-        ),
-        rules=(*cited, hourly),
+        )
+        cited = (*cited, hourly)
+    return RunProration(
+        span=span,
+        proration=prorated,
+        rules=cited,
         source=source,
         paid_until=until,
         notice=notice,

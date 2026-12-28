@@ -31,7 +31,9 @@ def test_small_city_travel_by_area(level: str, daily: str) -> None:
         hours_away=Decimal(24),
     )
     result = commercio_run(trip, ccnl_id="bancari-abi", level_code=level)
-    assert [item.amount for item in result.pay_items if item.kind == "travel_allowance_item"] == [Decimal(daily)]
+    assert [
+        item.amount for item in result.pay_items if item.kind == "travel_allowance_item"
+    ] == [Decimal(daily)]
 
 
 @pytest.mark.parametrize(
@@ -64,4 +66,6 @@ def test_larger_city_amount_stated_by_caller(
         daily_amount=Decimal(daily),
     )
     result = commercio_run(trip, ccnl_id="bancari-abi", level_code=level)
-    assert [item.amount for item in result.pay_items if item.kind == "travel_allowance_item"] == [Decimal(daily)]
+    assert [
+        item.amount for item in result.pay_items if item.kind == "travel_allowance_item"
+    ] == [Decimal(daily)]
