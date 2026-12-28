@@ -32,8 +32,8 @@ to Saturday, and 1/22 per weekday in Chimica, Logistica, the metal crafts and Go
 plastica (art. 20 c. 8: the working hours of the month, 22 weekdays in March). For March
 2026 that is 7, 10 and 9 days (6, 9 and 7 by weekday); for September 2026
 (Asstel) 8, 9 and 9.
-Bancari: 2479.45 x 7/26 + 2742.34 x 10/26 + 2479.45 x 9/26 = 667.54 +
-1054.75 + 858.27 = 2580.56.
+Bancari, by weekday: 2479.45 x 6/22 + 2742.34 x 9/22 + 2479.45 x 7/22 =
+676.21 + 1121.87 + 788.92 = 2587.00.
 A promotion after the months each clause sets is a new level the caller
 states.
 """
@@ -91,7 +91,7 @@ def _base(
 @pytest.mark.parametrize(
     ("ccnl_id", "category", "low", "high", "month", "amounts"),
     [
-        ("bancari-abi", _IMP, "1e2A", "3A1", 3, ("2479.45", "2742.34", "2580.56")),
+        ("bancari-abi", _IMP, "1e2A", "3A1", 3, ("2479.45", "2742.34", "2587.00")),
         (
             "carta-cartone-assocarta",
             _OP,
