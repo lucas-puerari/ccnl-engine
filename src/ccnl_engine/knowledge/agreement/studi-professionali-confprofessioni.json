@@ -194,6 +194,47 @@
       {
         "kind": "info",
         "text": "TFR ADVANCE (art. 150, PDF p. 131): up to 70% of the TFR at the date of the request, after eight years of service, once in the employment, for health, the first home, the optional leave for maternity and the training leaves, within 10% of the staff a year. The employer states it as a TfrAdvanceEvent: the run pays it whole, outside the INPS base, and withholds its separate tax (art. 19 c. 4 TUIR); without the TFR accrued before it, stated or in the state, the advance is paid without the tax and the run is incomplete. The run does not check these limits. An advance paid before the first run of the engine is stated in TfrFundBalance with its taxable and its tax. The end of the employment takes the advance off the TFR and settles the tax."
+      },
+      {
+        "kind": "simplification",
+        "text": "IPCA-NEI annual check (Art. 141 ter, signed renewal p. 17): first check by June 2027, increases from the month after the actual check. No adjustment amounts are printed. From July 2027, the minima are projections with the printed tranches only; any later IPCA increase is not included. Signed text: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "capability": "base_salary",
+        "monetary_impact": "unknown",
+        "limitation": {
+          "variant": "studi_ipca_2027_unpublished",
+          "applies_when": {
+            "trigger": "owed",
+            "effective_from": "2027-07-01"
+          },
+          "status": "open",
+          "remediation": "Obtain the signed annual IPCA-NEI verification and add dated increases to each level before paying runs from its effective month."
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "17",
+            "section": "Art. 141 ter, paragraph 3",
+            "quote": "In caso di scostamento incrementale, i minimi tabellari sono adeguati in misura corrispondente, con decorrenza dal mese successivo alla verifica."
+          },
+          "transformation": "First check due no later than June 2027 (transitional paragraph 2, page 20); July is the earliest possible month of adjustment, amount unknown, so all later payroll totals are flagged.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:33:44+01:00",
+            "verification_status": "verified",
+            "effective_from": "2027-07-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:33:44+01:00",
+            "review_id": "2026-12-28-ai-studi-ipca"
+          }
+        }
       }
     ]
   },
@@ -3862,7 +3903,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "22f1ba8450300fdffef5a2503465ad95376d4b462d50ac339a0231e5d7e9a58d",
+    "source_hash": "dfc5f9bb52f699e607d716fe40aa967245611393f7fe08990d9e0c80fe04f4ac",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7792,6 +7833,28 @@
         ],
         "findings": [
           "100% target from 4 December 2026, after subtracting the entire INPS indemnity; old target 90% before the change."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-ipca",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 141 ter p. 17, first annual check by June 2027 from transitional paragraph p. 20.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.27"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "No IPCA-NEI increase amount is printed; July 2027 and later runs are explicitly limited."
         ]
       }
     ],
