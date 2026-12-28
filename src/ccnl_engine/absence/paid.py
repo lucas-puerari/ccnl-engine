@@ -43,14 +43,14 @@ class PaidShare(BaseModel):
 
     Attributes:
         valid_from: First day of the absence the share holds for.
-        share: Share of the normal pay paid, above 0 and below 1.
+        share: Share of the normal pay paid, above 0 and at most 1.
         base: The monthly elements the share is of, when not the whole pay.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     valid_from: date
-    share: Decimal = Field(gt=Decimal(0), lt=Decimal(1))
+    share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
     base: HourlyBaseMethod | None = None
 
 

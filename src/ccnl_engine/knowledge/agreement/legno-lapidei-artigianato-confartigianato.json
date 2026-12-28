@@ -2861,6 +2861,36 @@
           "Employer-attested frozen steps retain their monthly amounts; the five-step passage and stone promotion have distinct rules.",
           "Justified absence accrual, strict more-than-fifteen-day proration, termination and confirmed probation produce the stated Christmas pay."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-travel-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 signed CCNL art. 47 bis p. 45 and arts. 48 A, 48 B and 48 bis p. 46",
+        "checked": [
+          "census.thirteenth_month_stone_justified_absences",
+          "census.thirteenth_month_stone_partial_year",
+          "census.travel_allowance_wood_day_journey",
+          "census.travel_allowance_wood_home_visit",
+          "census.travel_allowance_stone_offshift_journey",
+          "parameters.accrual_rule",
+          "work_rules.travel_allowance",
+          "work_rules.absence_rules.reasons",
+          "work_rules.subsector_rules.lapidei.travel_allowance"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          }
+        ],
+        "findings": [
+          "Stone justified absence and exit twelfths already calculate on employer-supplied dates and absence classification; the wood and stone journey pay was already calculated from stated travel hours.",
+          "Wood installation exclusion and one-month overnight reduction are already recorded as wood_day and wood_overnight. A requested three-day home visit after three months now preserves wages through a named paid absence; the employer reimburses actual travel expenses independently."
+        ]
       }
     ]
   },
@@ -10166,7 +10196,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "130e1e1d0cfabc2114a6175eb0c11fcc1f498c61959259827917b7ab7d3f5661",
+    "source_hash": "daa454c910b4158529a2197d9221c56c2efa654a72badbeb8a5eef113b0f05e9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11526,6 +11556,43 @@
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
+      "reasons": [
+        {
+          "reason": "wood_mission_home_visit",
+          "shares": [
+            {
+              "valid_from": "2014-03-25",
+              "share": "1"
+            }
+          ],
+          "longest_days": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+                "title": "CCNL Area Legno-Lapidei signed 25 March 2014",
+                "kind": "associazione",
+                "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+                "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+              },
+              "page": "46",
+              "section": "Art. 48 B",
+              "quote": "Quando la permanenza in trasferta del lavoratore avrà durata superiore a tre mesi, il lavoratore trascorsi i tre mesi, potrà richiedere un permesso retribuito di tre giorni con il rimborso delle relative spese di trasporto."
+            },
+            "transformation": "Employer records the requested and granted three-day home visit as a paid absence; the wage stays at 100%, with documented transport costs handled separately.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T00:00:00Z",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T00:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-wood-stone-travel-perimeter"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "verified",
         "location": {

@@ -1953,6 +1953,61 @@
       "requirement_ids": [
         "thirteenth_month_wood_partial_year"
       ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "stone_justified_absences",
+      "clause": "Art. 47 bis",
+      "text": 0,
+      "page": 45,
+      "quote": "Agli effetti della liquidazione della gratifica natalizia verranno computate le sospensioni delle prestazioni di lavoro dovute a congedo matrimoniale, assenze giustificate, nonché dovute a malattia, infortunio, nell'ambito dei previsti periodi di assenza, per gravidanza e puerperio, in applicazione delle specifiche disposizioni di legge, ad integrazione delle quote erogate dagli Istituti preposti.",
+      "requirement_ids": [
+        "thirteenth_month_stone_justified_absences"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "stone_partial_year",
+      "clause": "Art. 47 bis",
+      "text": 0,
+      "page": 45,
+      "quote": "Nel caso di inizio 0 di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l'azienda.",
+      "requirement_ids": [
+        "thirteenth_month_stone_partial_year"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "stone_offshift_journey",
+      "clause": "Art. 48 bis",
+      "text": 0,
+      "page": 46,
+      "quote": "Le ore di viaggio effettuate per motivi di lavoro al di fuori del normale orario di stabilimento vengono retribuite nella misura del 100% della paga globale di fatto.",
+      "requirement_ids": [
+        "travel_allowance_stone_offshift_journey"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "wood_day_journey",
+      "clause": "Art. 48 A",
+      "text": 0,
+      "page": 46,
+      "quote": "una indennità pari al 100% della retribuzione normale (minimo tabellare più contingenza, più eventuale terzo elemento) per le ore di viaggio effettivamente compiute dal lavoratore per recarsi sul luogo del lavoro, detratto il tempo che sarebbe stato necessario per accedere allo stabilimento, analogo trattamento sarà riservato al lavoratore per il tempo impiegato nel viaggio di ritorno alla sua abitazione;",
+      "requirement_ids": [
+        "travel_allowance_wood_day_journey"
+      ]
+    },
+    {
+      "id": "travel_allowance",
+      "variant": "wood_home_visit",
+      "clause": "Art. 48 B",
+      "text": 0,
+      "page": 46,
+      "quote": "Quando la permanenza in trasferta del lavoratore avrà durata superiore a tre mesi, il lavoratore trascorsi i tre mesi, potrà richiedere un permesso retribuito di tre giorni con il rimborso delle relative spese di trasporto.",
+      "requirement_ids": [
+        "travel_allowance_wood_home_visit"
+      ]
     }
   ],
   "exclusions": [
@@ -2355,6 +2410,14 @@
       "page": 40,
       "quote": "D € 25",
       "reason": "The 2014 EAR column repeats the then EUR 25 bilateral substitute in art. 17(4); the later 2022 craft bilateral terms replace it with EUR 30 for a non-contributing employer. The separate current EUR 30 EAR is covered by bilateral_alternative_full_time, not added to the tabular wage a second time; stone p. 42 likewise prints EUR 25."
+    },
+    {
+      "institute": "travel_allowance",
+      "clause": "Art. 48 B",
+      "text": 0,
+      "page": 46,
+      "quote": "Nel caso di gravi e riconosciute necessità familiari la ditta dovrà su richiesta del lavoratore in trasferta, concedere al lavoratore stesso, un permesso con solo rimborso delle spese occorrenti per il trasporto con mezzi ordinari.",
+      "reason": "The employer approves the family request and reimburses actual ordinary transport costs against receipts. This is not a wage or a nationally determined payroll amount; no paid day is granted by this sentence."
     }
   ],
   "perimeter_verified": false,

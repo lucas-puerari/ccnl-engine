@@ -2528,6 +2528,40 @@
       "remediation": "Art. 56(15) p. 9: 'Nel caso di inizio o cessazione del rapporto di lavoro durante il corso dell'anno, l'apprendista ha diritto a tanti dodicesimi della gratifica natalizia per quanti mesi di servizio prestati presso l'impresa.' Employer supplies the hire or end date; six months of EUR 1172.30 yield EUR 586.15."
     },
     {
+      "id": "thirteenth_month_stone_justified_absences",
+      "institute": "thirteenth_month",
+      "variant": "stone_justified_absences",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 47 bis"
+      },
+      "discriminant": "stone_justified_absences",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_text.py::test_stone_justified_absence_keeps_christmas_twelfth"
+      ],
+      "remediation": "Art. 47 bis p. 45: \"Agli effetti della liquidazione della gratifica natalizia verranno computate le sospensioni delle prestazioni di lavoro dovute a congedo matrimoniale, assenze giustificate, nonché dovute a malattia, infortunio, nell'ambito dei previsti periodi di assenza, per gravidanza e puerperio, in applicazione delle specifiche disposizioni di legge, ad integrazione delle quote erogate dagli Istituti preposti.\" Employer attests justified absence and insurer shares; June through December accrues seven twelfths, EUR 1028.25 including the monthly factual elements, with or without the June suspension."
+    },
+    {
+      "id": "thirteenth_month_stone_partial_year",
+      "institute": "thirteenth_month",
+      "variant": "stone_partial_year",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 47 bis"
+      },
+      "discriminant": "stone_partial_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_text.py::test_stone_exit_counts_served_months"
+      ],
+      "remediation": "Art. 47 bis p. 45: \"Nel caso di inizio 0 di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della tredicesima mensilità quanti sono i mesi di servizio prestati presso l'azienda.\" The employer supplies hire and end dates; January through June 16 earns six twelfths of EUR 1718.71, or EUR 859.36, rather than a full thirteenth."
+    },
+    {
       "id": "thirteenth_month_wood_justified_absences",
       "institute": "thirteenth_month",
       "variant": "wood_justified_absences",
@@ -2613,6 +2647,23 @@
       "remediation": "Art. 79, 2014 CCNL PDF p. 67: \"una indennità di consumo ferri la cui misura verrà stabilita dalle Organizzazioni territoriali.\" The national agreement provides no amount; this is a locally negotiated reimbursement for personal tools, not a computable national wage rate."
     },
     {
+      "id": "travel_allowance_stone_offshift_journey",
+      "institute": "travel_allowance",
+      "variant": "stone_offshift_journey",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 48 bis"
+      },
+      "discriminant": "stone_offshift_journey",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_perimeter_travel_text.py::test_stone_outside_shift_journey_is_full_factual_hourly_pay"
+      ],
+      "remediation": "Art. 48 bis p. 46: \"Le ore di viaggio effettuate per motivi di lavoro al di fuori del normale orario di stabilimento vengono retribuite nella misura del 100% della paga globale di fatto.\" Employer states hours outside the plant schedule; two hours at stone 5 earn EUR 19.76 instead of EUR 0 when none are travelled."
+    },
+    {
       "id": "travel_allowance_stone_overnight",
       "institute": "travel_allowance",
       "variant": "stone_overnight",
@@ -2647,6 +2698,40 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_installation_firm_has_no_day_trip_work_premium"
       ],
       "remediation": "2014 art. 48(A) p. 46 excludes external-installation firms from point 4's 15% worked-hour allowance. The caller supplies zero eligible hours for an installer: EUR 0 versus EUR 11.31 for eight eligible hours at wood D; the engine does not identify firm activities."
+    },
+    {
+      "id": "travel_allowance_wood_day_journey",
+      "institute": "travel_allowance",
+      "variant": "wood_day_journey",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 48 A"
+      },
+      "discriminant": "wood_day_journey",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_perimeter_travel_text.py::test_wood_commute_is_deducted_before_journey_pay"
+      ],
+      "remediation": "Art. 48 A p. 46: \"una indennità pari al 100% della retribuzione normale (minimo tabellare più contingenza, più eventuale terzo elemento) per le ore di viaggio effettivamente compiute dal lavoratore per recarsi sul luogo del lavoro, detratto il tempo che sarebbe stato necessario per accedere allo stabilimento, analogo trattamento sarà riservato al lavoratore per il tempo impiegato nel viaggio di ritorno alla sua abitazione;\" Employer supplies net journey hours after usual commute and any third element; 3 net hours at wood D yield EUR 28.27 instead of EUR 0 with no journey."
+    },
+    {
+      "id": "travel_allowance_wood_home_visit",
+      "institute": "travel_allowance",
+      "variant": "wood_home_visit",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 48 B"
+      },
+      "discriminant": "wood_home_visit",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules.reasons",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_text.py::test_wood_three_day_home_visit_retains_wages"
+      ],
+      "remediation": "Art. 48 B p. 46: \"Quando la permanenza in trasferta del lavoratore avrà durata superiore a tre mesi, il lavoratore trascorsi i tre mesi, potrà richiedere un permesso retribuito di tre giorni con il rimborso delle relative spese di trasporto.\" The employer grants the requested visit after three months: three days retain EUR 189.20 normal pay rather than deducting it; transport invoices are reimbursed separately."
     },
     {
       "id": "travel_allowance_wood_overnight",
