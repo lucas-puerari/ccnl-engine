@@ -80,11 +80,17 @@
         "section": "Art. 108"
       },
       "discriminant": "impiegati_seniority",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules_by_category.impiegato.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati 4 weeks plus day >10y or 5 weeks >18y and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[120-20-145.22]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[121-21-152.48]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[216-21-152.48]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_clerk_ferie_after_ten_and_eighteen_years[217-25-181.52]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_clerk_ferie_text.py::test_a_fourteen_day_clerk_month_is_credited"
+      ],
+      "remediation": "Art. 108: tests cover level 3 and tenure 120, 121, 216 and 217 months; six-day schedules and extra-days cashout remain open."
     },
     {
       "id": "annual_leave_impiegati_unused_extra",

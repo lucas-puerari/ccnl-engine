@@ -3249,7 +3249,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "c41f36fd973162e8dddbc168d13d2ed9d1c008a405a212989514e9f593176fb0",
+    "source_hash": "70eef75fa611106804b962ddaef2fd91caca631c63d0a0363a1ba9533ec8ef10",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5402,6 +5402,278 @@
         "note": "Art. 78, signed 2022 PDF p. 88: \"Il trattamento di fine rapporto, spettante in caso di risoluzione del rapporto di lavoro, è disciplinato dall’art. 2120 del codice civile così come modificato dalla legge 29 maggio 1982, n. 297.\" Occasional travel and the one-time transfer indemnity do not recur under art. 2120. Art. 49 returns and exact reimbursed costs require caller evidence, not this event alone."
       },
       "travel_hours_base": "minimo_tabellare"
+    },
+    "leave_rules_by_category": {
+      "impiegato": {
+        "default_annual_days": "20",
+        "entitlement_tiers": [
+          {
+            "service_months_min": 0,
+            "annual_days": "20"
+          },
+          {
+            "service_months_min": 121,
+            "annual_days": "21"
+          },
+          {
+            "service_months_min": 217,
+            "annual_days": "25"
+          }
+        ],
+        "termination": {
+          "ferie_divisor": "21.625",
+          "permits_hourly": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "96-97",
+              "section": "Art. 92 - Ferie",
+              "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto a un periodo di riposo di 4 settimane con decorrenza della retribuzione corrispondente all’orario settimanale contrattuale. Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
+            },
+            "transformation": "For a normal five-day, eight-hour week, pay each unused day at eight hourly quotas: monthly pay / (173 / 8). Do not settle unused permits until their separate rules have been read.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T14:25:25+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:25:25+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-end-ferie"
+            }
+          }
+        },
+        "ferie_accrual": {
+          "month_credit": "two_weeks",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "106-107",
+              "section": "Art. 108 - Ferie",
+              "quote": "All’impiegato che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
+            },
+            "transformation": "Credit a twelfth of clerk ferie when the month or final fraction spans at least two weeks (14 calendar days).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:43:53+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:43:53+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-clerk-ferie"
+            }
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "106-107",
+            "section": "Art. 108 - Ferie",
+            "quote": "Nel corso di ogni anno feriale l’impiegato ha diritto a un periodo di riposo, con decorrenza della retribuzione, pari a: - 4 settimane in caso di anzianità di servizio fino a 10 anni alla data di maturazione delle ferie; - 4 settimane più un giorno lavorativo, in caso di anzianità di servizio da oltre 10 anni fino a 18 anni alla data di maturazione delle ferie; - 5 settimane in caso di anzianità di servizio di oltre 18 anni alla data di maturazione delle ferie. All’impiegato che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
+          },
+          "transformation": "For a five-day week, four weeks equal 20 days, four weeks plus one day equal 21 and five weeks equal 25. Strictly more than ten years means month 121 and strictly more than eighteen means month 217. Credit a month for at least 14 calendar days.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T16:43:53+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T16:43:53+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-clerk-ferie"
+          }
+        },
+        "permits": [
+          {
+            "bucket": "ex_festivita",
+            "annual_hours": [
+              {
+                "hours": "32"
+              }
+            ],
+            "month_credit": "two_weeks",
+            "week_absorption": [
+              {
+                "weekly_hours": "36",
+                "hours": "2",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "96",
+                    "section": "Art. 91 2",
+                    "quote": "Il lavoratore maturerà annualmente il diritto a fruire di riposi compensativi pari a 8 ore per quattro giorni in regime di prestazione su 5 giorni e 6 ore per 5 giorni in regime di prestazione su 6 giorni, in relazione alle festività soppresse di cui alla legge 5 marzo 1977, n. 54, successivamente modificata dal D.P.R. 28 dicembre 1985, n. 792."
+                  },
+                  "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T15:49:30+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T15:49:30+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-tessile-permits"
+                  }
+                }
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-testo-coordinato-2022",
+                  "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                  "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                },
+                "page": "96",
+                "section": "Art. 91 2",
+                "quote": "Il lavoratore maturerà annualmente il diritto a fruire di riposi compensativi pari a 8 ore per quattro giorni in regime di prestazione su 5 giorni e 6 ore per 5 giorni in regime di prestazione su 6 giorni, in relazione alle festività soppresse di cui alla legge 5 marzo 1977, n. 54, successivamente modificata dal D.P.R. 28 dicembre 1985, n. 792."
+              },
+              "transformation": "A five-day week grants 4 x 8 = 32 former-holiday hours; six days grants 5 x 6 = 30; the 36-hour 6x6 full-time schedule identifies the six-day case. Art. 91 refers accrual to the last four paragraphs of art. 92: a month of at least two weeks earns a twelfth.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T15:49:30+01:00",
+                "effective_from": "2022-01-31",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T15:49:30+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-tessile-permits"
+              }
+            }
+          },
+          {
+            "bucket": "rol",
+            "annual_hours": [
+              {
+                "hours": "56"
+              }
+            ],
+            "month_credit": "two_weeks",
+            "raises": [
+              {
+                "role": "rolling_5x8",
+                "hours": "64",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "51",
+                    "section": "Art. 33 2.1",
+                    "quote": "riduzione annua dell’orario di lavoro pari a 64 ore;"
+                  },
+                  "transformation": "The 5x8 rotating-rest schedule raises the 56-hour daytime base to 64 hours.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T15:49:30+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T15:49:30+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-tessile-permits"
+                  }
+                }
+              }
+            ],
+            "week_absorption": [
+              {
+                "weekly_hours": "36",
+                "hours": "32",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "51-52",
+                    "section": "Art. 33 2.2",
+                    "quote": "l’orario individuale di fatto è di 36 ore settimanali a parità di retribuzione; – la riduzione annua dell’orario di lavoro è di 24 ore."
+                  },
+                  "transformation": "For a 36-hour full-time week, absorb 32 of the ordinary 56 hours to leave 24 hours in the ROL bank.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T15:49:30+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T15:49:30+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-tessile-permits"
+                  }
+                }
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-testo-coordinato-2022",
+                  "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                  "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                },
+                "page": "50-52",
+                "section": "Art. 33, 1.1, 2.1, 2.2, 4",
+                "quote": "– giornalieri: 56 ore; – addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore; –addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto se operanti su turno notturno per almeno 50 notti l’anno di prestazione effettiva, da calcolarsi in rapporto alle prestazioni notturne maturate nell’anno precedente: ulteriori 8 ore."
+              },
+              "transformation": "56 hours annually for ordinary daytime workers; a 5x8 rolling rest shift raises the amount to 64; a full-time 36-hour 6x6 schedule has 24, so absorb 32 of 56 hours. The additional eight hours for 50 nights and the 52-hour squad baseline are not yet represented. Month credit is a twelfth for fractions of at least two weeks (2024 renewal art. 33 p. 12); a distinct 52-hour squad schedule remains open. The separately stated 64 (p. 51) and 24 hours (p. 52) determine those two shift cases.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T15:49:30+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T15:49:30+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-tessile-permits"
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "verification": {
@@ -6672,6 +6944,27 @@
         ],
         "findings": [
           "Six percent of the national element only for a clerk with normal cash liability; the signed text gives no separate percentage of other pay components."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-clerk-ferie",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:43:53+01:00: art. 108 clerk annual leave and two-week monthly credit, signed 2022 pp. 106-107.",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_impiegati_seniority"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The signed tenure thresholds are strictly over ten and eighteen years. An employed clerk with fourteen calendar days in March receives a full monthly twelfth."
         ]
       }
     ]
