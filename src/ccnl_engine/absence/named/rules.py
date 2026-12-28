@@ -119,7 +119,7 @@ def leave_seniority_issue(ctx: RunContext) -> CalculationIssue | None:
         if clause is None or not isinstance(event, AbsenceEvent):
             continue
         end = event.days[-1]
-        if request.seniority is None or end.day == last:
+        if request.seniority is None or end.day == last or clause.retains_seniority:
             continue
         counted = "increments" if clause.tfr_accrues else "increments and the notice"
         return CalculationIssue(

@@ -34,7 +34,10 @@ from ccnl_engine.limitation.models import (
     MonetaryImpact,
     NoteLimitation,
 )
-from ccnl_engine.personal_withholding.damage.models import DamageCharge
+from ccnl_engine.personal_withholding.damage.models import (
+    DamageCharge,
+    DamageInstalments,
+)
 from ccnl_engine.personal_withholding.fine.absence.models import (
     AbsenceFineCap,
 )
@@ -199,8 +202,8 @@ class CCNLWorkRules(BaseModel):
     ``crew_cover`` the pay of an absent member shared by the crew;
     ``regular_shift_premiums`` the clause that puts the average premiums of the
     regular shifts in the normal pay (Unimatica arts. 114 and 115);
-    ``shift_averages`` the average shift premium of the days not worked, by
-    sub-sector (Chimica art. 10);
+    ``shift_premiums_on_leave`` the caller-stated average paid on ferie and ROL;
+    ``shift_averages`` that of the days not worked, by sub-sector (Chimica art. 10);
     ``higher_duties`` the difference owed for the duties of a higher level;
     ``part_time_pay`` what a part time is paid besides its hours (Chimica art. 3 D).
     """
@@ -253,6 +256,7 @@ class CCNLWorkRules(BaseModel):
     fine_caps: tuple[FineCap, ...] = ()
     absence_fine_cap: AbsenceFineCap | None = None
     damage_charge: DamageCharge | None = None
+    damage_instalments: DamageInstalments | None = None
     thermal_cure: ThermalCure | None = None
     notice_sickness: NoticeSickness | None = None
     monthly_extra_months: RuleProvenance | None = None
@@ -270,6 +274,7 @@ class CCNLWorkRules(BaseModel):
     piecework: PieceworkRules | None = None
     crew_cover: CrewCover | None = None
     regular_shift_premiums: RuleProvenance | None = None
+    shift_premiums_on_leave: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
     shift_averages: tuple[ShiftAverage, ...] = ()
 

@@ -16,7 +16,11 @@ from ccnl_engine.compensation.accrual_comparison.models import (
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
 from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
-from ccnl_engine.compensation.entry.models import LevelPassage, TransitionHireBand
+from ccnl_engine.compensation.entry.models import (
+    LevelPassage,
+    RoleTransition,
+    TransitionHireBand,
+)
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
 from ccnl_engine.compensation.hardship.models import HardshipAllowances
@@ -226,12 +230,12 @@ class Level(BaseModel):
             pay elements when they differ from the contract-wide policy.
         valid_until: First date the level no longer exists, exclusive; for example,
             a level absent from the July 2026 table may end on 2026-07-01.
-        reparametrised_on: Date of a lower parametro with the difference kept
-            as assegno ad personam (Igiene ambientale Q, February 2026).
+        reparametrised_on: Day the level takes a lower parametro, the worker
+            keeping the difference as assegno ad personam; ``None`` for never.
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
         default_subsector: Level material if unstated; otherwise absent.
-        absent_subsectors: Sub-sectors whose table does not print the level;
-            a run of theirs is rejected (Tessile-moda artigianato, July 2024).
+        absent_subsectors: Sub-sectors whose table does not print the level,
+            a run of theirs rejected (Tessile-moda artigianato, July 2024).
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
@@ -242,6 +246,7 @@ class Level(BaseModel):
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
         passages: Passages to a higher level the run notices and does not apply.
+        role_transitions: Mandatory promotions of explicitly stated jobs.
         fixed_allowances, category, category_open_in: Fixed allowances and optional
             worker category, not fixed for the sub-sectors named.
         flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
@@ -281,6 +286,7 @@ class Level(BaseModel):
     transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
     transition_category_months_by_subsector: dict[str, dict[WorkerCategory, int]] = {}
     passages: tuple[LevelPassage, ...] = ()
+    role_transitions: tuple[RoleTransition, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
