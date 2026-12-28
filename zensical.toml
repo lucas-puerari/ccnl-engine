@@ -14,8 +14,10 @@ nav = [
     { "Pay" = [
       { "Pay components" = "engine/pay-components.md" },
       { "Employer funds" = "engine/pay-components-funds.md" },
+      { "Bilateral fund reference" = "engine/pay-components-fund-reference.md" },
       { "Second level" = "engine/second-level.md" },
       { "Home work" = "engine/home-work.md" },
+      { "Domestic work" = "engine/domestic-work.md" },
     ]},
     { "Work rules" = [
       { "Overtime, absence and leave" = "engine/work-rules.md" },
@@ -33,11 +35,10 @@ nav = [
       { "Substitute-tax regimes" = "engine/substitute-tax-regimes.md" },
     ]},
     { "State across months" = [
+      { "Opening state" = "engine/opening-state.md" },
       { "Payroll state" = "engine/payroll-state.md" },
       { "Next year and ledger" = "engine/payroll-state-next-year.md" },
-      { "Opening state" = "engine/opening-state.md" },
     ]},
-    { "Domestic work" = "engine/domestic-work.md" },
     { "Integrating the engine" = "engine/integration.md" },
   ]},
   { "Results and trust" = [
@@ -75,6 +76,7 @@ nav = [
       { "Rules" = "engine/architecture.md" },
       { "Contract" = "engine/architecture-contract.md" },
       { "Production map" = "engine/architecture-contract-map.md" },
+      { "Repository layout" = "engine/architecture-contract-layout.md" },
     ]},
     { "Records" = [
       { "Data operations" = "trust/data-operations.md" },
