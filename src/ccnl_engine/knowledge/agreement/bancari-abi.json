@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "02838eb5fa752afbee1a8e35ec47ade30965d5701d05920f516b8b6f845a1f9d",
+    "source_hash": "3b14a8fe8310fa34770722d83923fa006d15202e820d623df3f104e82b1ecc62",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24101,6 +24101,27 @@
         ],
         "outcome": "corrected",
         "id": "2026-12-28-gpt-6-sol-annual-reduction"
+      },
+      {
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 117 cc. 13-16, p. 277; annex 3, p. 298. Checked at 2026-12-28T18:09:47+01:00.",
+        "checked": [
+          "census.night_work_guard_substitute"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Temporary substitute duties select the signed EUR 18.42, 24.52 or 14.71 per-night amounts through NightShiftEvent.service. The employer certifies substitution; eight-and-a-half-hour limit and next-day rest are not checked."
+        ],
+        "outcome": "confirmed",
+        "id": "2026-12-28-gpt-6-sol-substitute-guard"
       }
     ]
   }

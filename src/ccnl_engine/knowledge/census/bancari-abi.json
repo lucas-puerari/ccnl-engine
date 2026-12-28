@@ -1328,15 +1328,19 @@
       "institute": "night_work",
       "variant": "guard_substitute",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 117 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 117 cc. 13-16, signed PDF p. 277; annex 3, p. 298"
       },
       "discriminant": "guard_substitute",
-      "rule": "ccnl/bancari-abi:night_work",
-      "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Annex 3 substitute-night-guard fixed allowance and next-day compensatory rest, distinct from general shift allowance; test role and shift."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "NightShiftEvent.service selects the actual substitute duty's printed per-night rate.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_substitute_guard_text.py::test_a_substitute_guard_is_paid_the_actual_night_duty[abi_overnight-18.42]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_substitute_guard_text.py::test_a_substitute_guard_is_paid_the_actual_night_duty[abi_watch_extra-24.52]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_substitute_guard_text.py::test_a_substitute_guard_is_paid_the_actual_night_duty[abi_watch_normal-14.71]"
+      ],
+      "remediation": "Art. 117(13-16): employer certifies temporary substitution; eight-and-a-half-hour limit and next-day rest are not checked."
     },
     {
       "id": "night_work_night_shift",
