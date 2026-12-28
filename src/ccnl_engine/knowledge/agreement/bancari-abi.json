@@ -1909,7 +1909,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "1b895e534e4fa53e2536ffa7b76d8a5579e427d9a6bd9d59ce424fadeec5a2ae",
+    "source_hash": "73845d7ecc006e707437b9fee6dae32fbdb25b3a6512a3e5d19283991db59d9e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5655,6 +5655,76 @@
         ],
         "findings": [
           "MonthSegment pays EUR 137.26 extra; the vesting threshold is not tested."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-increments-census",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.seniority_increments_annex_table",
+          "census.seniority_increments_areas",
+          "census.seniority_increments_areas_1994_cohort_twelve",
+          "census.seniority_increments_quadri",
+          "census.seniority_part_time_full_service"
+        ],
+        "scope": "Compared arts. 94, 103 and annex 2, and part-time art. 38 c. 2(c), against hand-priced March 2026 increments. Checked at 2026-12-28T13:07:47+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The 1986 hire has 12 steps worth EUR 594.48, a 1995 hire has 8 worth EUR 396.32; four years yield EUR 49.54, halved to EUR 24.77 for 18.5h/week."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-credit-fund-census",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.solidarity_fund_employee_contribution",
+          "census.solidarity_fund_employer_ordinary_contribution"
+        ],
+        "scope": "Compared annex 10 art. 6 ordinary permanent-worker contribution with 3A1 March 2026 pensionable pay. Checked at 2026-12-28T13:07:47+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "On EUR 2,742.34, the worker pays EUR 1.84 and employer EUR 3.65; benefit-based surcharge is a separate open row."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-existing-rules-census",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_part_time_current_rate",
+          "census.annual_leave_quadri",
+          "census.part_time_supplementary_hours"
+        ],
+        "scope": "Compared signed arts. 38 and 60 to the existing leave and supplementary-pay scenarios. Checked at 2026-12-28T13:07:47+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The test prices EUR 82.52 on half-time leave payout, 26 days of established quadro leave and EUR 26.76 on two extra hours; listed boundary gaps remain."
         ],
         "outcome": "confirmed"
       }

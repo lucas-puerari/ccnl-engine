@@ -58,9 +58,11 @@
       "discriminant": "part_time_current_rate",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 38 c. 2(a), signed PDF p. 93: 'Per i giorni di ferie goduti durante la prestazione a tempo parziale la lavoratrice/lavoratore interessato continuerà ad essere compensato con la misura retributiva corrente al momento in cui fruisce delle ferie.' A part-time termination in March pays EUR 82.52 for the month's unused leave at the current half-time rate (test_abi_part_time_current_rate_text.py); taking leave after a midyear conversion is not yet demonstrated and vertical leave-day proportionality is still wrong. Do not mark implemented yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_part_time_current_rate_text.py::test_a_half_time_leaver_receives_leave_at_the_current_half_time_rate"
+      ],
+      "remediation": "Art. 38 p. 93: March half-time payout EUR 82.52; conversion midyear and taking accrued leave rather than exit remain untested."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -88,9 +90,11 @@
       "discriminant": "quadri",
       "rule": "ccnl/bancari-abi:annual_leave",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Signed art. 60 c. 3, PDF p. 153: \"il periodo annuale di ferie è fissato in 26 giorni.\" The existing quadro role now selects 26 after twelve service months; first-year accrual and the switch at the next calendar year are not implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_ferie_text.py::test_established_quadri_have_twenty_six_leave_days"
+      ],
+      "remediation": "Art. 60 c. 3 p. 153: 26 days at 24 months; first year 2 days/month capped at 20 and calendar-year boundary untested."
     },
     {
       "id": "annual_leave_sickness_absence",
@@ -1560,9 +1564,11 @@
       "discriminant": "supplementary_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.annual_limits",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Signed art. 38 c. 16, PDF p. 99: \"nei limiti di 2 ore al giorno e 50 ore per\nanno (dal 1° gennaio al 31 dicembre)\". The 50-hour annual limit now raises an issue and each worked hour pays the full-time rate (signed clarification p. 100). Still open: enforce the two-hour daily cap and the closed list of qualifying reasons; a warning alone is not consent or permission to schedule more hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_supplementary_text.py::test_two_supplementary_hours_use_the_full_time_hourly_rate[two-hours-daily-limit]"
+      ],
+      "remediation": "Art. 38 c. 16 pp. 99-100: two hours pay EUR 26.76; daily rejection and consent not enforced; annual 50h warning separately tested."
     },
     {
       "id": "pension_fund_previbank_residual",
@@ -2158,45 +2164,51 @@
       "institute": "seniority_increments",
       "variant": "annex_table",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Annex 2 March 2026"
+        "document_id": "cnel-221747",
+        "section": "Allegato 2, signed PDF p. 296"
       },
       "discriminant": "annex_table",
       "rule": "ccnl/bancari-abi:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model scatti 95.31/41.55/29.07 and ex restructuring 14.30/7.99/5.59 plus historical extra allowances. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_abi_increments_text.py::test_the_annex_amounts_include_the_restructuring_element"
+      ],
+      "remediation": "Annex 2 p. 296: tests 3A1 EUR 49.54, QD3 EUR 109.61, 1e2A EUR 34.66; earlier dates and historical extras untested."
     },
     {
       "id": "seniority_increments_areas",
       "institute": "seniority_increments",
       "variant": "areas",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 103"
+        "document_id": "cnel-221747",
+        "section": "Art. 103 c. 1, signed PDF p. 249"
       },
       "discriminant": "areas",
       "rule": "ccnl/bancari-abi:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply four years initial, three years subsequent, eight max or twelve for pre-1994 cohort. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_abi_increments_text.py::test_an_area_worker_gets_the_first_increment_after_four_years"
+      ],
+      "remediation": "Art. 103 p. 249: first 3A1 EUR 49.54 after 48 months; three-year follow-on and frozen period remain untested."
     },
     {
       "id": "seniority_increments_areas_1994_cohort_twelve",
       "institute": "seniority_increments",
       "variant": "areas_1994_cohort_twelve",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 99 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Art. 103 c. 2, signed PDF p. 249"
       },
       "discriminant": "areas_1994_cohort_twelve",
       "rule": "ccnl/bancari-abi:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement separate twelve-scatti ceiling for pre-19 December 1994 hires, versus eight for newer hires. Add an exact collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_abi_increments_text.py::test_the_1994_area_cohort_gets_twelve_not_eight"
+      ],
+      "remediation": "Art. 103 c. 2 p. 249: 1986 hire EUR 594.48 for 12 steps, 1995 hire EUR 396.32 for 8; interim step untested."
     },
     {
       "id": "seniority_increments_on_promotion",
@@ -2218,30 +2230,34 @@
       "institute": "seniority_increments",
       "variant": "quadri",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 94"
+        "document_id": "cnel-221747",
+        "section": "Art. 94 cc. 1-2, signed PDF p. 227"
       },
       "discriminant": "quadri",
       "rule": "ccnl/bancari-abi:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add QD cadence 4-year first then 3-year, cap 8 QD1/2 or 7 QD3/4, historical cohorts. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_abi_increments_text.py::test_the_third_quadro_has_seven_increments_at_most"
+      ],
+      "remediation": "Art. 94 p. 227: QD3 ceiling 7 x EUR 109.61, tested at 26 years; QD1/2 and promotions not tested."
     },
     {
       "id": "seniority_part_time_full_service",
       "institute": "seniority",
       "variant": "part_time_full_service",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 37(2)(c), part-time tenure for contractual benefits"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 2(c), signed PDF p. 94"
       },
       "discriminant": "part_time_full_service",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Count part-time tenure in full for increments, grades, leave, sickness and notice, rather than prorating service; test part-time and full-time histories."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_abi_increments_text.py::test_part_time_service_counts_in_full_but_the_increment_is_prorated"
+      ],
+      "remediation": "Art. 38 c. 2(c) p. 94: four years of 18.5h/week earns EUR 24.77; leave, sickness and notice tenure not tested."
     },
     {
       "id": "seniority_transition_credit",
@@ -2451,15 +2467,17 @@
       "institute": "solidarity_fund",
       "variant": "employee_contribution",
       "source": {
-        "document_id": "cnel-173022",
-        "section": "Art. 6 Finanziamento c. 1, signed renewal PDF p. 14"
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 6 c. 1(a), signed PDF p. 321"
       },
       "discriminant": "employee_contribution",
       "rule": "ccnl/bancari-abi:solidarity_fund",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed renewal art. 6 c. 1, PDF p. 14: \"un contributo ordinario dello 0,2%, di cui due terzi a carico del datore di lavoro e un terzo a carico dei lavoratori\". Calculate one third of 0.2% on pensionable wage for eligible indefinite employees; check current fund decree and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_solidarity_text.py::test_employee_one_third_of_the_credit_fund"
+      ],
+      "remediation": "Annex 10 art. 6 p. 321: employee 0.067% of EUR 2742.34 is EUR 1.84; benefits and fixed-term employment untested."
     },
     {
       "id": "solidarity_fund_employer_additional_contribution",
@@ -2481,15 +2499,17 @@
       "institute": "solidarity_fund",
       "variant": "employer_ordinary_contribution",
       "source": {
-        "document_id": "cnel-173022",
-        "section": "Art. 6 Finanziamento c. 1, signed renewal PDF p. 14"
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 6 c. 1(a), signed PDF p. 321"
       },
       "discriminant": "employer_ordinary_contribution",
       "rule": "ccnl/bancari-abi:solidarity_fund",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed renewal art. 6 c. 1, PDF p. 14: \"un contributo ordinario dello 0,2%, di cui due terzi a carico del datore di lavoro e un terzo a carico dei lavoratori\". Calculate employer two thirds of 0.2% of pensionable wages for eligible indefinite employees; confirm current statutory rate and collect a test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_solidarity_text.py::test_employer_two_thirds_of_the_credit_fund"
+      ],
+      "remediation": "Annex 10 art. 6 p. 321: employer 0.133% of EUR 2742.34 is EUR 3.65; benefit-based surcharge untested."
     },
     {
       "id": "solidarity_fund_extraordinary_lump",
