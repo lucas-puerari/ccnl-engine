@@ -786,11 +786,13 @@
         "section": "Art. 31 declaration, signed PDF p. 65"
       },
       "discriminant": "no_second_level",
-      "rule": "ccnl/bancari-abi:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[ABI_GUARANTEE]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 31: Implement and test EUR 258 yearly for a worker without second-level agreement or other collective pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_equalisation_text.py::test_annual_guarantee_without_collective_pay"
+      ],
+      "remediation": "Art. 31, p. 65: “258,00 euro annui” is paid as twelve EUR 21.50 instalments when the employer certifies no collective pay."
     },
     {
       "id": "equalisation_element_post_expiry",
@@ -1014,14 +1016,14 @@
       "variant": "foc_contribution",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 35 c. 6, signed PDF p. 70"
+        "section": "Art. 35 cc. 5-6, signed PDF p. 70"
       },
       "discriminant": "foc_contribution",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35 c. 6: Deduct 7.5 hours of annual reduction for area workers and one former holiday for quadri through March 2026."
+      "remediation": "Art. 35(5), p. 70: “fino al 31 marzo 2026, salvo proroga concordata dalle Parti”; last contribution 31 March 2026; no signed extension."
     },
     {
       "id": "leave_gender_violence_four_months",
@@ -1111,15 +1113,15 @@
       "institute": "leave",
       "variant": "time_bank",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 65"
+        "document_id": "cnel-221747",
+        "section": "Art. 65 cc. 3-10, signed PDF pp. 170-171"
       },
       "discriminant": "time_bank",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement donated leave balance and paid recipient permits, expire at year end. Add variant-specific test."
+      "remediation": "Art. 65, pp. 170-171: a 7.4-hour donated paid permit is about EUR 91.41 at 3A1; no donated pool, recipient entitlement or 31 December expiry."
     },
     {
       "id": "legal_costs_work_related_advance",
@@ -1432,30 +1434,30 @@
       "institute": "overtime",
       "variant": "bank_first_50",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 114 commi 2-3"
+        "document_id": "cnel-221747",
+        "section": "Art. 114 cc. 2-3, signed PDF p. 269"
       },
       "discriminant": "bank_first_50",
       "rule": "ccnl/bancari-abi:overtime",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Bank first 50 additional hours for recovery, except optional higher-premium payment. Add variant-specific test."
+      "remediation": "Art. 114(2-3), p. 269: 50 hours at 3A1 are about EUR 617.64 base; no mandatory banking or optional premium election for the first 50."
     },
     {
       "id": "overtime_final_50_paid",
       "institute": "overtime",
       "variant": "final_50_paid",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 114 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 114 cc. 4-5, signed PDF p. 269"
       },
       "discriminant": "final_50_paid",
       "rule": "ccnl/bancari-abi:overtime",
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay final 50 overtime hours rather than bank them; account for first 50 mandatory bank hours and next 50 optional hours; add boundary tests."
+      "remediation": "Art. 114(5), p. 269: 50 hours at 3A1 and 25% are about EUR 772.06; no enforced 100-hour boundary or final-50 cash-only rule."
     },
     {
       "id": "overtime_night_55",
@@ -1702,15 +1704,15 @@
       "institute": "promotion_minimum",
       "variant": "qd3_annual_3000",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 90 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 94 c. 3, signed PDF p. 227"
       },
       "discriminant": "qd3_annual_3000",
       "rule": "ccnl/bancari-abi:promotion_minimum",
       "calculation": "promotion_minimum",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Guarantee annual EUR 3000 rise for post-2007 promotion to QD3, with absorbable differential. Add an exact collected test."
+      "remediation": "Art. 94(3), p. 227: EUR 250/month minimum promotion rise lacks a previous-pay comparison and absorbable differential."
     },
     {
       "id": "relocation_allowance_area_family",
@@ -2041,7 +2043,7 @@
       "calculation": "monthly part-time cash allowance is prorated; short-duty minimum is not enforced",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 38(13), p. 97: enforce 2/5 daily minimum for short cash-desk duty; daily divisor is not specified in the signed text."
+      "remediation": "Art. 38(13), p. 97: up to EUR 126.62/month cash risk; no per-duty-day floor of 2/5; the signed text gives no daily divisor."
     },
     {
       "id": "role_allowance_company_key_role",
@@ -2080,15 +2082,15 @@
       "institute": "role_allowance",
       "variant": "qd3_promotion",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 94 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 94 c. 3, signed PDF p. 227"
       },
       "discriminant": "qd3_promotion",
       "rule": "ccnl/bancari-abi:role_allowance",
       "calculation": "role_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Guarantee annual EUR 3000 rise when promoting QD2 to QD3, absorbable. Add variant-specific test."
+      "remediation": "Art. 94(3), p. 227: EUR 250/month minimum QD2 to QD3 promotion rise lacks previous-pay comparison and absorption."
     },
     {
       "id": "role_allowance_retained_quadri",
@@ -2406,15 +2408,15 @@
       "institute": "seniority_increments",
       "variant": "on_promotion",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 107"
+        "document_id": "cnel-221747",
+        "section": "Art. 107 cc. 1-5, signed PDF pp. 253-254"
       },
       "discriminant": "on_promotion",
       "rule": "ccnl/bancari-abi:seniority_increments",
       "calculation": "seniority_increments",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Transfer increments across grades preserving count or nearest amount. Add variant-specific test."
+      "remediation": "Art. 107, pp. 253-254: one QD3 scatto is EUR 109.61/month; no nearest-amount selection or excess-preserving promotion adjustment."
     },
     {
       "id": "seniority_increments_quadri",

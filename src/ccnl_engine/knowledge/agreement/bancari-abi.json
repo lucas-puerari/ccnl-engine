@@ -1505,6 +1505,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": true
         }
       ],
       "category": "quadro",
@@ -2423,6 +2464,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": true
         }
       ],
       "category": "quadro",
@@ -4421,6 +4503,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": true
         }
       ],
       "category": "quadro",
@@ -6419,6 +6542,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": true
         }
       ],
       "category": "quadro",
@@ -8417,6 +8581,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": false
         }
       ],
       "category": "impiegato",
@@ -10415,6 +10620,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": false
         }
       ],
       "category": "impiegato",
@@ -12413,6 +12659,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": false
         }
       ],
       "category": "impiegato",
@@ -14411,6 +14698,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": false
         }
       ],
       "category": "impiegato",
@@ -15289,6 +15617,47 @@
               "review_id": "2026-12-28-gpt-6-sol-cash-risk"
             }
           }
+        },
+        {
+          "code": "ABI_GUARANTEE",
+          "description": "Annual national guarantee without second-level or other collective pay, monthly share",
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "21.50"
+              }
+            ]
+          },
+          "replaced_by": "second_level_premium",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "65",
+              "section": "Art. 31 declaration, signed PDF p. 65",
+              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+            },
+            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:32:57+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+            }
+          },
+          "tfr_relevant": false
         }
       ],
       "category": "impiegato",
@@ -15381,7 +15750,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "684db63ef8fa2c01e6b3d48012763fedefb02b59e6d3187290500481faf27ca7",
+    "source_hash": "09b6371e7527dc7f1c2ec14304764ed979adaef049ff38db77325326f04ab58e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -25350,6 +25719,158 @@
           "Appendix 13, p. 411: statutory protected days keep leave, seniority and TFR accrual; employer supplies company award amount."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-equalisation",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 31 declaration, p. 65, annual guarantee compared with the signed text. Compared at 2026-12-28T20:32:57+01:00.",
+        "checked": [
+          "levels[*].fixed_allowances[ABI_GUARANTEE]",
+          "census.equalisation_element_no_second_level"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria.",
+          "EUR 258 / 12 = EUR 21.50. The signed declaration gives no month of payment; monthly instalments are a declared reading. Employer must certify no other collective pay.",
+          "Art. 90, signed pp. 219-220: the professional-area TFR list does not name this guarantee; QD includes continuous economic elements. The monthly distribution remains a declared reading."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-nine-rows-foc",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.",
+        "checked": [
+          "census.leave_foc_contribution"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 35(5), p. 70 ends employee FOC contributions on 31 March 2026; no renewal is signed. Art. 108(9), p. 256 calls 2012-2026 transitional years, a discrepancy requiring a signed clarification for historical 2026 leave."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-nine-rows-time-bank",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.",
+        "checked": [
+          "census.leave_time_bank"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 65, pp. 170-171 says no monetisation, but recipients take paid leave; employer/group agreements govern priority and limits, not the national right to paid permits."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-nine-rows-risk",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.",
+        "checked": [
+          "census.risk_allowance_part_time"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 38(13), p. 97 grants at least 2/5 of daily cash risk for a short duty; no daily divisor stated in that clause."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-nine-rows-overtime",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.",
+        "checked": [
+          "census.overtime_bank_first_50",
+          "census.overtime_final_50_paid"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 114(2-5), p. 269 first 50 hours are normally mandatory rest, next 50 optional, final 50 cash; the existing overtime bank does not enforce these bands."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-nine-rows-promotion",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.",
+        "checked": [
+          "census.promotion_minimum_qd3_annual_3000",
+          "census.role_allowance_qd3_promotion"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 94(3), p. 227 guarantees EUR 3000 per year for post-2007 promotion to QD3 and an absorbable shortfall; both census rows cite the same signed clause."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-nine-rows-seniority",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed coordinated clauses compared at 2026-12-28T20:35:10+01:00; unresolved calculation explicitly recorded in census.",
+        "checked": [
+          "census.seniority_increments_on_promotion"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 107(1-5), pp. 253-254 preserves count in listed promotions, else nearest total amount in the new grade, with excess preserved as an absorbable personal amount."
+        ],
+        "outcome": "flagged"
       }
     ]
   }

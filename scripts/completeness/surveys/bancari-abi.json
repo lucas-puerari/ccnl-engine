@@ -522,9 +522,9 @@
       "id": "equalisation_element",
       "variant": "no_second_level",
       "clause": "Art. 31 dichiarazione delle Parti",
-      "text": 0,
-      "page": 43,
-      "quote": "in 258,00 euro annui la misura dell’elemento di garanzia\n              retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrat-\n              tazione di secondo livello",
+      "text": 5,
+      "page": 65,
+      "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva",
       "requirement_ids": [
         "equalisation_element_no_second_level"
       ]
@@ -676,9 +676,9 @@
       "id": "leave",
       "variant": "foc_contribution",
       "clause": "Art. 35 comma 6",
-      "text": 0,
-      "page": 46,
-      "quote": "Il contributo dei dipendenti è fissato nella misura di una giornata lavorativa an-\n              nua pro capite",
+      "text": 5,
+      "page": 70,
+      "quote": "fino al 31 marzo 2026, salvo proroga concordata dalle Parti",
       "requirement_ids": [
         "leave_foc_contribution"
       ]
@@ -742,9 +742,9 @@
       "id": "leave",
       "variant": "time_bank",
       "clause": "Art. 65",
-      "text": 0,
-      "page": 100,
-      "quote": "La “Banca del tempo” costituisce un bacino annuale di ore di assenza retribuita",
+      "text": 5,
+      "page": 170,
+      "quote": "Le dotazioni della “Banca del tempo” hanno natura esclusiva di permesso retribuito e non possono in nessun caso dar luogo a monetizzazione alcuna.",
       "requirement_ids": [
         "leave_time_bank"
       ]
@@ -940,9 +940,9 @@
       "id": "overtime",
       "variant": "bank_first_50",
       "clause": "Art. 114 commi 2-3",
-      "text": 0,
-      "page": 151,
-      "quote": "Le prestazioni aggiuntive, fino a 50 ore nell’anno, rappresentano uno\n              strumento di flessibilità e quindi non costituiscono lavoro straordinario",
+      "text": 5,
+      "page": 269,
+      "quote": "Le prestazioni aggiuntive, fino a 50 ore nell’anno, rappresentano uno strumento di flessibilità",
       "requirement_ids": [
         "overtime_bank_first_50"
       ]
@@ -951,9 +951,9 @@
       "id": "overtime",
       "variant": "final_50_paid",
       "clause": "Art. 114 comma 5",
-      "text": 0,
-      "page": 151,
-      "quote": "5. Le ulteriori 50 ore danno diritto al compenso per lavoro straordinario appresso\n              indicato.",
+      "text": 5,
+      "page": 269,
+      "quote": "Le ulteriori 50 ore danno diritto al compenso per lavoro straordinario appresso indicato,",
       "requirement_ids": [
         "overtime_final_50_paid"
       ]
@@ -1105,9 +1105,9 @@
       "id": "promotion_minimum",
       "variant": "qd3_annual_3000",
       "clause": "Art. 90 comma 3",
-      "text": 2,
-      "page": 188,
-      "quote": "viene a beneficiare di un incremento annuo inferiore a €",
+      "text": 5,
+      "page": 227,
+      "quote": "incremento annuo inferiore a € 3.000",
       "requirement_ids": [
         "promotion_minimum_qd3_annual_3000"
       ]
@@ -1314,9 +1314,9 @@
       "id": "risk_allowance",
       "variant": "part_time",
       "clause": "Art. 38 comma 13",
-      "text": 0,
-      "page": 60,
-      "quote": "la stessa gli viene corrisposta in proporzione alla durata dell’adibizione,\n              con un minimo pari a 2/5 del valore giornaliero dell’indennità stessa.",
+      "text": 5,
+      "page": 97,
+      "quote": "con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.",
       "requirement_ids": [
         "risk_allowance_part_time"
       ]
@@ -1347,9 +1347,9 @@
       "id": "role_allowance",
       "variant": "qd3_promotion",
       "clause": "Art. 94 comma 3",
-      "text": 0,
-      "page": 131,
-      "quote": "un incremento annuo inferiore a € 3.000, l’impresa provvede a erogare\n              la differenza necessaria",
+      "text": 5,
+      "page": 227,
+      "quote": "L'assegno in parola è riassorbibile per effetto di futuri incrementi retributivi.",
       "requirement_ids": [
         "role_allowance_qd3_promotion"
       ]
@@ -1578,9 +1578,9 @@
       "id": "seniority_increments",
       "variant": "on_promotion",
       "clause": "Art. 107",
-      "text": 0,
-      "page": 144,
-      "quote": "lo stesso numero di scatti di anzianità e di importi ex ristrutturazione tabellare\n                  maturati all’atto del passaggio",
+      "text": 5,
+      "page": 253,
+      "quote": "un numero di scatti di anzianità e di importi ex ristrutturazione tabellare - nelle misure previste per il nuovo inquadramento - per un importo che risulti complessivamente il più vicino alla cifra",
       "requirement_ids": [
         "seniority_increments_on_promotion"
       ]
