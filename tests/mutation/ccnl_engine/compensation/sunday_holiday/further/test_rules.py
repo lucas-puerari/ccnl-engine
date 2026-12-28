@@ -101,6 +101,52 @@ def _further(ctx: RunContext) -> list[tuple[str, date]]:
     return further_days(ctx, ctx.contract.ccnl.work_rules.sunday_holidays)  # type: ignore[union-attr]
 
 
+def test_ferie_holiday_is_paid_only_inside_the_span_and_once() -> None:
+    """The rest, a different bucket and a later holiday add no duplicate."""
+    clause = _clause(holidays=("easter_monday", "04-25"), paid_in_ferie=True)
+    crossing = _ferie(date(2026, 4, 3), "3")
+    assert _further(_ctx(4, crossing, clause=clause)) == [
+        ("easter_monday", date(2026, 4, 6))
+    ]
+    assert _further(_ctx(4, crossing, crossing, clause=clause)) == [
+        ("easter_monday", date(2026, 4, 6))
+    ]
+    assert _further(_ctx(4, _ferie(date(2026, 4, 7), "1"), clause=clause)) == []
+    assert (
+        _further(
+            _ctx(
+                4,
+                LeaveTakenEvent(date(2026, 4, 3), LeaveBucket.ROL, Decimal(2)),
+                clause=clause,
+            )
+        )
+        == []
+    )
+    assert _further(_ctx(3, crossing, clause=clause)) == []
+    assert (
+        _further(
+            _ctx(4, crossing, clause=_clause(holidays=("04-25",), paid_in_ferie=True))
+        )
+        == []
+    )
+    assert (
+        _further(_ctx(4, crossing, clause=clause, weekly_rest_day=Weekday.MONDAY)) == []
+    )
+    assert (
+        _further(
+            _ctx(
+                4,
+                crossing,
+                clause=clause,
+                employment_period=SimpleNamespace(
+                    started_on=date(2026, 4, 7), ended_on=None
+                ),
+            )
+        )
+        == []
+    )
+
+
 def _sick(first: date, last: date) -> SicknessEpisode:
     return SicknessEpisode("s", first, last)
 

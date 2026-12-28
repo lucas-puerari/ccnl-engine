@@ -172,16 +172,52 @@ def _in_sickness(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
     return [(code, day) for day, code in found.items()]
 
 
+def _in_ferie(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
+    """Return listed weekday holidays inside a span of annual leave.
+
+    Returns:
+        A holiday crossed while consuming the requested number of ferie days,
+        once per date, excluding holidays already paid on the weekly rest.
+    """
+    calendar = ctx.repo.load_national_holidays()
+    first, last = _month(ctx)
+    rest_paid = {day for _, day in sundays(ctx)}
+    found: dict[dt.date, str] = {}
+    for event in ctx.request.events:
+        if (
+            not isinstance(event, LeaveTakenEvent)
+            or event.bucket is not LeaveBucket.FERIE
+        ):
+            continue
+        day, left = event.event_date, event.quantity
+        while left > 0:
+            if (
+                first <= day <= last
+                and day.weekday() != SUNDAY
+                and day not in rest_paid
+                and employed(ctx, day)
+            ):
+                for holiday in calendar.holidays:
+                    if holiday.on(day.year) == day and holiday.day in clause.holidays:
+                        found[day] = holiday.day
+            if day.weekday() != SUNDAY and not calendar.is_holiday(day):
+                left -= 1
+            day += _DAY
+    return [(code, day) for day, code in found.items()]
+
+
 def further_days(ctx: RunContext, clause: SundayHolidayPay | None) -> _Found:
     """Return the days of the month the clause pays once more.
 
     Returns:
-        The holidays in a sickness and the former festivities served, for a
-        clause that names them.
+        The holidays inside ferie or sickness and the former festivities
+        served, for a clause that names them.
     """
     if clause is None:
         return []
     found = _in_sickness(ctx, clause) if clause.paid_in_sickness else []
+    if clause.paid_in_ferie:
+        found += _in_ferie(ctx, clause)
     return found + (_former(ctx, clause) if clause.former_days else [])
 
 

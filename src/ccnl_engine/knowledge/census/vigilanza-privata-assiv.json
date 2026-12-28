@@ -1554,11 +1554,13 @@
         "section": "Art. 85 dichiarazione a verbale"
       },
       "discriminant": "holiday_during_vacation",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2013 art. 85, signed PDF p. 61: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" Pay EUR 56.50 extra at level 4 April 2026 (1,468.88 / 26); implement an independently testable holiday-during-ferie case, distinct from holiday on a rest day.",
+      "rule": "Art. 85: a listed weekday holiday crossed during ferie pays another daily quota at 1/26, separately from rest-day holidays.",
+      "calculation": "Level 4 April 2026: 1,468.88 / 26 = EUR 56.50 for Easter Monday within three days of ferie.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_ferie_holiday_text.py::test_easter_monday_inside_ferie_adds_one_daily_quota"
+      ],
+      "remediation": "Art. 85 p. 61: EUR 56.50 tested for April 2026. A ferie span started in a prior month and crossing a holiday in this month needs a new leave event.",
       "origin": "text",
       "links": {
         "limitations": [],

@@ -342,7 +342,7 @@
       },
       {
         "kind": "info",
-        "text": "2013 art. 85 dichiarazione a verbale, signed PDF p. 61, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" Transformation: a listed public holiday within annual leave pays another day of normal wage on top of the month, not just preservation of the month. At level 4 April 2026 this is EUR 1,468.88 / 26 = EUR 56.50 per qualifying holiday. The existing rest-day holiday rule does not test the distinct holiday-during-ferie condition; leave the row absent until an event can express this case and a test passes."
+        "text": "2013 art. 85 dichiarazione a verbale, signed PDF p. 61, https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" Transformation: a listed public holiday within annual leave pays another day of normal wage on top of the month, not just preservation of the month. At level 4 April 2026 this is EUR 1,468.88 / 26 = EUR 56.50 per qualifying holiday. The paid_in_ferie rule separately tests Easter Monday within three days of leave. A span starting in a prior month requires another leave event for this month."
       }
     ]
   },
@@ -2392,6 +2392,29 @@
           "Correction: art. 34 makes extra-month and ferie pay the greater of the average commissions alone and the level minimum, not the fixed part plus the average. Only the monthly floor is implemented; the census row is demoted to absent until a correct extra-month and ferie mechanism exists."
         ],
         "outcome": "demoted"
+      },
+      {
+        "id": "2026-12-28-assiv-holiday-in-ferie",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2013 art. 85 holiday crossed during ferie, checked at 2026-12-28T13:52:12+01:00",
+        "checked": [
+          "work_rules.sunday_holidays",
+          "census.sunday_holiday_holiday_during_vacation",
+          "coverage.notes.43"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Art. 85 p. 61 grants another daily quota to a worker taking ferie across an art. 88 weekday holiday. April 2026 level 4: EUR 56.50; distinct from art. 89 rest-day quota."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -5141,7 +5164,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "5f86dc2aaee442f79ad827e1ddbf47bd1d67e5a0f989f1948f5839691df1028a",
+    "source_hash": "cc04ab0d0502c22ba932548ebf3dc9be774c9bf724b1d719fa9cab3e50d92589",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6412,7 +6435,7 @@
           "section": "Art. 89",
           "quote": "In caso di coincidenza di una festività nazionale ed infrasettimanale di cui al precedente articolo con il giorno di riposo settimanale di cui alla Legge n. 370/1934 e qualora non si proceda a sostituire la festività con il godimento di un’altra giornata di riposo, spetterà al lavoratore, in aggiunta alla normale retribuzione mensile, un ulteriore importo pari alla quota giornaliera di tale retribuzione"
         },
-        "transformation": "L'art. 89 riconosce la quota aggiuntiva per le festività dell'art. 88 coincidenti con il riposo settimanale, purché non sostituite con un'altra giornata di riposo: on_rest_day=true. L'elenco dell'art. 88, trascritto nel report dal PDF ADAPT p. 62 (sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79), dà gli undici codici in holidays, inclusi 25 aprile, 1 maggio e 2 giugno; non include il patrono né il 4 novembre. L'art. 115 del medesimo CCNL (PDF p. 77) definisce la quota giornaliera come retribuzione mensile divisa per 26: divisor=26. Nessun altro flag è affermato dalla clausola. Per la ex festività del 4 novembre, dichiarazione a verbale dell'art. 88, PDF p. 62 (stampata p. 61), sha256 del PDF c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79, citazione verbatim: «Le ex festività religiose e nazionali agli effetti civili di cui alla Legge 5 marzo 1977, n. 54 e\nsuccessive modificazioni sono sostituite dai permessi annuali come previsto dall’art. 84 del\npresente Contratto.» Pertanto il 4 novembre non dà una quota giornaliera aggiuntiva se cade di domenica né una quota separata in altro mese: holidays invariato, ex_november_fourth=null.",
+        "transformation": "L'art. 89 riconosce la quota aggiuntiva per le festività dell'art. 88 coincidenti con il riposo settimanale, purché non sostituite con un'altra giornata di riposo: on_rest_day=true. L'elenco dell'art. 88, trascritto nel report dal PDF ADAPT p. 62 (sha256 c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79), dà gli undici codici in holidays, inclusi 25 aprile, 1 maggio e 2 giugno; non include il patrono né il 4 novembre. L'art. 115 del medesimo CCNL (PDF p. 77) definisce la quota giornaliera come retribuzione mensile divisa per 26: divisor=26. Nessun altro flag è affermato dalla clausola. Per la ex festività del 4 novembre, dichiarazione a verbale dell'art. 88, PDF p. 62 (stampata p. 61), sha256 del PDF c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79, citazione verbatim: «Le ex festività religiose e nazionali agli effetti civili di cui alla Legge 5 marzo 1977, n. 54 e\nsuccessive modificazioni sono sostituite dai permessi annuali come previsto dall’art. 84 del\npresente Contratto.» Pertanto il 4 novembre non dà una quota giornaliera aggiuntiva se cade di domenica né una quota separata in altro mese: holidays invariato, ex_november_fourth=null. Art. 85 dichiarazione a verbale, signed PDF p. 61: \"Qualora nel corso delle ferie venga a cadere una festività nazionale e infrasettimanale di cui al successivo art. 88, spetterà al lavoratore in aggiunta alla normale retribuzione una quota giornaliera di tale retribuzione.\" A listed weekday holiday crossed while consuming ferie days adds 1/26 normal pay; a holiday on a rest day is paid only once.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -6420,7 +6443,8 @@
           "effective_from": "2023-06-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "paid_in_ferie": true
     },
     "capability_basis": {
       "shift_work": {
