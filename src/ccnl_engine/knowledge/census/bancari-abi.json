@@ -1809,11 +1809,14 @@
         "section": "2019 Art. 93 comma 4, QD move settlement and family per diem"
       },
       "discriminant": "quadri_settlement_diaria",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance.by_category.quadro",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay Annex 7 daily settlement allowance up to normally 60 days for solo QD / 120 days with dependants, plus 60% daily allowance per relocated dependant for moving time; test dates and category."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-settlement]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]"
+      ],
+      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; the annual cap and separated move days are not enforced."
     },
     {
       "id": "relocation_allowance_quadri_short_notice",

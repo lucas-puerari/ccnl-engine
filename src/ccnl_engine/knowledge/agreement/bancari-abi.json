@@ -15328,7 +15328,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "eae4401bf811874d789df9f3a5aa3a93b1c0173fb2403a60cfa4970d1d1b4356",
+    "source_hash": "ebb64b6e3f8c21003e5b05849d211833693e1ce272f91b86be527809f6e22e4a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17181,7 +17181,33 @@
           "tfr_base": "none",
           "categories": [
             "quadro"
-          ]
+          ],
+          "relocation_child_share": "0.6",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "234, 306",
+              "section": "Art. 97 c. 4 n. 2(d); annex 7",
+              "quote": "più tante diarie - pari al 60% della misura prevista in allegato n. 7 - quante sono le persone di famiglia trasferite"
+            },
+            "transformation": "Each moving family member adds 60% of the quadro daily allowance for the employer-stated days needed to move. The employer states the settlement days and the moving-family days separately. A QD daily EUR 133.665 rounds half-up to EUR 133.67; a child day adds EUR 80.20.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T16:26:36+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:26:36+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-quadro-move"
+            }
+          }
         }
       },
       "outside_municipality_only": false,
@@ -20808,6 +20834,27 @@
           "One complete 24-hour standby owes EUR 30.68 outside ordinary salary. The EUR 13.95 short-duration floor and intervention minimum EUR 18.42 are not modelled."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-quadro-move",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.relocation_allowance_quadri_settlement_diaria"
+        ],
+        "scope": "Compared quadro daily and family relocation allowances, art. 97(4), signed pp. 233-234 and annex 7 p. 306 at 2026-12-28T16:26:36+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "QD1 ten settlement days pay EUR 1,336.70, a moving-child day EUR 213.87; 60/120-day limits still employer-certified."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

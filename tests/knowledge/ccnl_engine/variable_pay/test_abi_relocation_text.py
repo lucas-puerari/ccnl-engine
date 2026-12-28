@@ -92,6 +92,39 @@ def test_missing_quadri_transfer_notice_pays_the_daily_allowance(
     assert paid.period_gross - ordinary.period_gross == Decimal(expected)
 
 
+@pytest.mark.parametrize(
+    ("days", "children", "expected"),
+    [(10, 0, "1336.70"), (1, 1, "213.87")],
+    ids=["quadro-settlement", "quadro-with-one-moving-child"],
+)
+def test_the_quadro_settlement_days_take_the_quadro_rate(
+    days: int, children: int, expected: str
+) -> None:
+    """Art. 97(4), pp. 233-234; annex 7 p. 306: QD EUR 133.665/day.
+
+    DECLARED READING: cents rounded half up to EUR 133.67. Ten days
+    pay EUR 1,336.70; one with a child pays 133.67 + 80.20 = 213.87.
+    The employer states how many settlement and moving days were needed.
+    """
+    move = TravelAllowanceEvent(
+        date(2026, 3, 9),
+        days=days,
+        relocation=True,
+        outside_municipality=True,
+        meals_lodging="none",
+        dependent_children=children,
+    )
+    result = commercio_run(move, ccnl_id="bancari-abi", level_code="QD1")
+    assert sum(
+        (
+            item.amount
+            for item in result.pay_items
+            if item.kind == "travel_allowance_item"
+        ),
+        Decimal(0),
+    ) == Decimal(expected)
+
+
 def test_documented_first_year_rent_difference_is_stated_by_employer() -> None:
     """Art. 119(6-7) p. 281: 1500 new minus 1200 former = 300 monthly.
 
