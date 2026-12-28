@@ -1,19 +1,15 @@
 name: Mutation Testing
 
-# The weekly campaign mutates every money-moving module of
-# [tool.mutmut] source_paths; a pull request mutates only those it changes,
-# so a regression in them cannot merge before the next weekly campaign.
-# The release calls the full campaign on the tagged commit and publishes
-# only when it passes.
+# A pull request mutates the money-moving modules of [tool.mutmut]
+# source_paths it changes.  The full campaign mutates them all: the release
+# calls it on the tagged commit and publishes only when it passes, and it
+# can be started by hand at any time (workflow_dispatch).
 # mutmut kills the mutants with the tests of tests/mutation/ alone
 # ([tool.mutmut] pytest_add_cli_args_test_selection).
 # Every campaign records the commit, the date and the modules its score
 # covers (mutants/mutation-score.json).
 
 on:
-  schedule:
-    # Every Monday at 03:00 UTC.
-    - cron: "0 3 * * 1"
   workflow_dispatch:
   workflow_call:
   pull_request:
@@ -125,9 +121,9 @@ jobs:
           path: mutants/mutation-score.json
           retention-days: 90
 
-  # A pull request mutates every mutant of the modules it changes, shared
-  # among up to six shards; one job then scores each module from all their
-  # results, as a single run would.
+  # A pull request runs every mutant of the modules it changes, dealt in turn
+  # among up to six shards; one job then puts their results together, refuses
+  # a mutant that did not run exactly once, and scores each module.
   mutation-diff-select:
     name: Select the changed modules
     if: github.event_name == 'pull_request'
@@ -215,7 +211,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: mutation-diff-shard-${{ strategy.job-index }}
-          path: shard/
+          path: shard/mutants/
           retention-days: 7
 
   # It runs whatever the shards did, so a shard that failed is a red check
@@ -258,8 +254,7 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           pattern: mutation-diff-shard-*
-          merge-multiple: true
-          path: .
+          path: shards
 
       - name: Check their mutation score (minimum 93%)
         if: needs.mutation-diff-select.outputs.shards != '[]'
@@ -267,7 +262,7 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: >-
           uv run python scripts/quality/mutation/check.py
-          --changed-since "origin/$BASE_REF" --min-score 93.0
+          --changed-since "origin/$BASE_REF" --merge shards --min-score 93.0
 
       - name: Upload the score record
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7

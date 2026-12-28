@@ -14,7 +14,7 @@ Evidence:
 
 - 100% branch coverage: every branch of `src/ccnl_engine` runs in the test suite
 - `mypy --strict`: the type system rules out entire classes of logic error
-- Mutation testing (`mutmut`, weekly CI job): the money-moving modules
+- Mutation testing (`mutmut`): the money-moving modules
   (contributions, IRPEF and its deductions, the trattamento integrativo,
   the additional 1% IVS, the INPS minimum base, the per-run withholding,
   the ledger, rounding and the payability assessment) are mutated and the
@@ -22,8 +22,7 @@ Evidence:
   (94.2%) on 8 October 2026.  The survivors are mostly the trace text of
   decisions (source labels, input names).  A pull request that changes one
   of those modules runs the same campaign on the modules it changes, with
-  the same minimum, so a regression cannot merge before the next weekly
-  run: 218 of 227 (96.0%) on the deduction and assessment rules changed on
+  the same minimum, so a regression in them cannot merge: 218 of 227 (96.0%) on the deduction and assessment rules changed on
   15 October 2026.  Every campaign records its commit, date, minimum and
   modules in `mutants/mutation-score.json`, kept as a workflow artifact: a
   score without its perimeter and its date is not quoted.  A campaign of

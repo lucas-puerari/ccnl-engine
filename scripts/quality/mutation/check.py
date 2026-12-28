@@ -3,9 +3,9 @@
 Two campaigns use it, both reading the per-mutant exit codes mutmut keeps in
 ``mutants/<path>.meta``:
 
-- the weekly campaign mutates every module of ``[tool.mutmut]
-  source_paths``, split into parallel shards (a whole campaign no longer
-  fits the six hours of a CI job): ``--shard I/N --print-globs`` prints
+- the full campaign, of a release or started by hand, mutates every module
+  of ``[tool.mutmut] source_paths``, split into parallel shards (it does
+  not fit the six hours of a CI job): ``--shard I/N --print-globs`` prints
   the mutmut patterns of shard I and ``--shard I/N --print-meta`` the
   result files it must hand over; the check then scores every module from
   the results of all the shards together;
@@ -15,8 +15,12 @@ Two campaigns use it, both reading the per-mutant exit codes mutmut keeps in
   does: mutmut refuses a filter that matches no mutant), and
   ``--changed-since REF`` then scores those modules alone.  With many
   mutants it is split too: ``--changed-since REF --print-shards`` prints
-  the shards to run, and ``--shard I/N`` selects one of them.  Every shard
-  runs all the mutants of its modules, so the score is that of one run.
+  the shards to run, and ``--shard I/N --print-globs`` the mutants of one.
+  The mutants are dealt in turn, one to each shard, because those of a few
+  modules take a hundred times longer than the others.  ``--merge DIR``
+  then puts the results of the shards together, one folder each, before
+  the score; it refuses a mutant that ran in no shard or in two, so the
+  score is that of a single run.
 
 A local run of a few modules (``make mutation MODULE=GLOB``) passes the same
 mutmut patterns with ``--modules GLOB``: only the modules with a mutant
@@ -50,7 +54,7 @@ Usage::
     uv run python scripts/quality/mutation/check.py --changed-since REF \
         --print-globs
     uv run python scripts/quality/mutation/check.py --changed-since REF \
-        [--min-score FLOAT]
+        [--merge DIR] [--min-score FLOAT]
     uv run python scripts/quality/mutation/check.py --modules GLOB [GLOB ...] \
         [--min-score FLOAT]
     uv run python scripts/quality/mutation/check.py --changed-since REF \
@@ -154,32 +158,75 @@ def has_mutants(module: str, root: Path = ROOT) -> bool:
     Returns:
         ``True`` when mutmut's own generator finds a mutation in the module.
     """
-    return mutant_count(module, root) > 0
+    return bool(mutant_names(module, root))
 
 
-def mutant_count(module: str, root: Path = ROOT) -> int:
-    """Return how many mutants mutmut generates for ``module``.
+def mutant_names(module: str, root: Path = ROOT) -> tuple[str, ...]:
+    """Return the full names of the mutants mutmut generates for ``module``.
 
     Returns:
-        The number of mutants, 0 for a module of declarations only.
+        ``ccnl_engine.irpef.rules.x_tax__mutmut_1`` and so on, none for a
+        module of declarations only.
     """
     code = (root / module).read_text(encoding="utf-8")
-    return len(mutate_file_contents(module, code).mutant_names)
+    prefix = mutant_glob(module).removesuffix("*")
+    return tuple(prefix + n for n in mutate_file_contents(module, code).mutant_names)
 
 
-def shard_names(sizes: tuple[int, ...]) -> list[str]:
-    """Return the shards for modules with ``sizes`` mutants, as ``I/N``.
-
-    A shard mutates whole modules, so there are never more shards than
-    modules with a mutant: no shard is left with nothing to run.
+def shard_names(mutants: int) -> list[str]:
+    """Return the shards for a number of mutants, as ``I/N``.
 
     Returns:
         ``["1/2", "2/2"]`` for two shards; empty when nothing mutates.
     """
-    mutated = [size for size in sizes if size]
-    wanted = -(-sum(mutated) // _SHARD_MUTANTS)
-    count = min(wanted, len(mutated), _MOST_SHARDS)
+    count = min(-(-mutants // _SHARD_MUTANTS), _MOST_SHARDS)
     return [f"{index}/{count}" for index in range(1, count + 1)]
+
+
+def dealt_mutants(names: tuple[str, ...], index: int, count: int) -> tuple[str, ...]:
+    """Return the mutants of shard ``index`` of ``count``, dealt in turn.
+
+    Returns:
+        Every ``count``-th mutant, from the ``index``-th.
+
+    Raises:
+        ValueError: When ``index`` is not between 1 and ``count``.
+    """
+    if not 1 <= index <= count:
+        msg = f"shard {index} of {count} does not exist"
+        raise ValueError(msg)
+    return names[index - 1 :: count]
+
+
+def merge_results(
+    shards: Path, modules: tuple[str, ...], mutants: Path = _MUTANTS
+) -> None:
+    """Put together the results of the shards, one folder each in ``shards``.
+
+    Args:
+        shards: The folder of the shards' folders, each with the result
+            files of every module.
+        modules: The modules to put together.
+        mutants: Where the results go, as a single run leaves them.
+
+    Raises:
+        ValueError: When a mutant ran in no shard, or in more than one.
+    """
+    folders = sorted(path for path in shards.iterdir() if path.is_dir())
+    for module in modules:
+        ran: dict[str, list[int]] = {}
+        for folder in folders:
+            meta = json.loads((folder / f"{module}.meta").read_text(encoding="utf-8"))
+            for name, code in meta["exit_code_by_key"].items():
+                ran.setdefault(name, []).extend([] if code is None else [code])
+        wrong = [name for name, codes in ran.items() if len(codes) != 1]
+        if wrong:
+            msg = f"{len(wrong)} mutants did not run exactly once, first {wrong[0]}"
+            raise ValueError(msg)
+        target = mutants / f"{module}.meta"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        codes = {name: codes[0] for name, codes in ran.items()}
+        target.write_text(json.dumps({"exit_code_by_key": codes}), encoding="utf-8")
 
 
 def shard_modules(
@@ -200,7 +247,7 @@ def shard_modules(
     if not 1 <= index <= count:
         msg = f"shard {index} of {count} does not exist"
         raise ValueError(msg)
-    sizes = {module: mutant_count(module) for module in perimeter}
+    sizes = {module: len(mutant_names(module)) for module in perimeter}
     loads = [0] * count
     owner: dict[str, int] = {}
     for module in sorted(perimeter, key=lambda m: (-sizes[m], m)):
@@ -359,6 +406,12 @@ def _parser() -> argparse.ArgumentParser:
         help="Select shard I of N of the perimeter (with a --print option).",
     )
     parser.add_argument(
+        "--merge",
+        type=Path,
+        metavar="DIR",
+        help="Put together the results of the shards in DIR before the score.",
+    )
+    parser.add_argument(
         "--print-shards",
         action="store_true",
         help="With --changed-since, print the shards to run as JSON and exit.",
@@ -386,6 +439,11 @@ def load_floors(path: Path = BASELINE) -> dict[str, float]:
     return {module: float(floor) for module, floor in data["floors"].items()}
 
 
+def _shard(text: str) -> tuple[int, int]:
+    index, count = text.split("/")
+    return int(index), int(count)
+
+
 def _print_selection(args: argparse.Namespace, modules: tuple[str, ...]) -> None:
     """Print what a ``--print`` option asks of ``modules``, and exit.
 
@@ -395,7 +453,11 @@ def _print_selection(args: argparse.Namespace, modules: tuple[str, ...]) -> None
             alone is never scored.
     """
     if args.print_shards:
-        print(json.dumps(shard_names(tuple(mutant_count(m) for m in modules))))
+        print(json.dumps(shard_names(sum(len(mutant_names(m)) for m in modules))))
+    elif args.print_globs and args.shard and args.changed_since is not None:
+        index, count = _shard(args.shard)
+        names = tuple(name for m in modules for name in mutant_names(m))
+        print(" ".join(dealt_mutants(names, index, count)))
     elif args.print_meta:
         print(" ".join(f"{_MUTANTS / m}.meta" for m in modules))
     elif args.print_globs:
@@ -436,9 +498,8 @@ def _perimeter(args: argparse.Namespace) -> tuple[str, ...]:
         if changed
         else source_paths()
     )
-    if args.shard:
-        index, count = (int(part) for part in args.shard.split("/"))
-        modules = shard_modules(index, count, modules)
+    if args.shard and not changed:
+        modules = shard_modules(*_shard(args.shard), modules)
     _print_selection(args, modules)
     if changed and not modules:
         print(f"No mutated module changed since {args.changed_since}.")
@@ -487,13 +548,15 @@ def main() -> None:
     args = _parser().parse_args()
     perimeter = _perimeter(args)
     try:
+        if args.merge:
+            merge_results(args.merge, perimeter)
         scores, failures = evaluate(
             perimeter,
             load_floors(),
             args.min_score,
             equivalent=frozenset(load_equivalent()),
         )
-    except (FileNotFoundError, json.JSONDecodeError, KeyError) as exc:
+    except (OSError, ValueError, KeyError) as exc:
         print(f"ERROR: cannot read the mutmut results: {exc}", file=sys.stderr)
         sys.exit(1)
     full = list(perimeter) == list(source_paths())
