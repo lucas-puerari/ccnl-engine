@@ -40,7 +40,7 @@ def test_the_tariff_percentages(item: str, amount: Decimal) -> None:
         category=WorkerCategory.OPERAIO,
         employment_period=EmploymentPeriod(date(2026, 1, 1), None),
         roles=frozenset({"lavorante_a_domicilio"}),
-        facts=PeriodFacts(home_work=HomeWorkFacts(Decimal("1000"))),
+        facts=PeriodFacts(home_work=HomeWorkFacts(Decimal(1000))),
     )
     assert [i.amount for i in result.pay_items if i.item_id.startswith(item)] == [
         amount
