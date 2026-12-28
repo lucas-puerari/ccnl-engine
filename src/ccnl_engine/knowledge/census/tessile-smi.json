@@ -1843,9 +1843,11 @@
       "discriminant": "home_worker_half_percent",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home-worker 0.50% incapacity indemnity; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_incapacity_text.py::test_a_home_worker_receives_the_flat_incapacity_share"
+      ],
+      "remediation": "Annex A point 5(a): test pays EUR 5 on EUR 1,000 in 2026; no month before the 1 January 1996 commencement is exercised."
     },
     {
       "id": "sickness_hospitalised_worker_cig",

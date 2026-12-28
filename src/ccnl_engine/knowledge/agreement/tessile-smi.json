@@ -612,9 +612,9 @@
           },
           "page": "200",
           "section": "Allegato A, 5. MAGGIORAZIONE DELLA RETRIBUZIONE",
-          "quote": "a) Ad ogni periodo di paga, oppure in coincidenza con le ferie o con le festività natalizie, sarà corrisposta al lavoratore a domicilio - a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali, delle festività nazionali e infrasettimanali - una maggiorazione del 22% da computarsi sull’ammontare complessivo della retribuzione globale percepita dal lavoratore stesso nel corso del periodo considerato. b) Con le stesse modalità sarà corrisposta al lavoratore a domicilio, in conformità con la legge, un’indennità sostitutiva del trattamento di fine rapporto nella misura del 7,4% dell’ammontare complessivo della retribuzione globale percepita. c) La percentuale dovuta a titolo di rimborso spese per l’uso di macchine, locali, energia e accessori, viene stabilita nella misura del 2% dell’ammontare complessivo della retribuzione globale percepita."
+          "quote": "a) Ad ogni periodo di paga, oppure in coincidenza con le ferie o con le festività natalizie, sarà corrisposta al lavoratore a domicilio - a titolo di indennità sostitutiva della gratifica natalizia, delle ferie annuali, delle festività nazionali e infrasettimanali - una maggiorazione del 22% da computarsi sull’ammontare complessivo della retribuzione globale percepita dal lavoratore stesso nel corso del periodo considerato. A far data dal 1° gennaio 1996 sarà corrisposta al lavoratore a domicilio una indennità aggiuntiva nella misura dello 0,50%, a titolo di indennità forfettaria per periodi di incapacità lavorativa. b) Con le stesse modalità sarà corrisposta al lavoratore a domicilio, in conformità con la legge, un’indennità sostitutiva del trattamento di fine rapporto nella misura del 7,4% dell’ammontare complessivo della retribuzione globale percepita. c) La percentuale dovuta a titolo di rimborso spese per l’uso di macchine, locali, energia e accessori, viene stabilita nella misura del 2% dell’ammontare complessivo della retribuzione globale percepita."
         },
-        "transformation": "The worker states the signed local piecework tariff yield as HomeWorkFacts.tariff_pay; there is no national 7% floor. Pay 22% in lieu of extra month, ferie and holidays, 2% for equipment expenses, and set aside 7.4% on the tariff earnings as a TFR substitute. On EUR 1,000: EUR 220, EUR 20, and EUR 74 before the usual 0.5% TFR deduction. The separate 0.50% incapacity sum is not represented by this field and remains open.",
+        "transformation": "The worker states the signed local piecework tariff yield as HomeWorkFacts.tariff_pay; there is no national 7% floor. Pay 22% in lieu of extra month, ferie and holidays, 2% for equipment expenses, and set aside 7.4% on the tariff earnings as a TFR substitute. On EUR 1,000: EUR 220, EUR 20, and EUR 74 before the usual 0.5% TFR deduction. Also pay 0.50% of tariff earnings as a separate flat incapacity allowance from 1 January 1996: EUR 5 on EUR 1,000.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -624,7 +624,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-28-ai-tessile-home-work-percentages"
         }
-      }
+      },
+      "incapacity_share": "0.005"
     }
   },
   "levels": [
@@ -3547,7 +3548,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "160b9a754af3e814e30c98bf1774542d871f58e04f03efd5b9d73614b29f48ca",
+    "source_hash": "53ff4fbe1a9639f37903539243e0678bb6becda8f852b06ad238981431e9cd26",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9150,6 +9151,29 @@
           "One break pays half of realized hourly piecework profit: EUR 0.75 on EUR 1.50; salary for the break is already part of monthly wage. Eligibility for six-hour shifts is attested by caller."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-home-work-incapacity",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 2026-12-28T19:45:39.122647+01:00. Annex A point 5(a), signed 2022 PDF p. 200: 0.50% incapacity allowance.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.home_work",
+          "census.sickness_home_worker_half_percent"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "In addition to the 22% indirect pay, the home worker receives 0.50% of tariff earnings as a separate flat payment: EUR 5 on EUR 1,000.",
+          "The additional EUR 5 increases the TFR deduction basis from EUR 1,240 to EUR 1,245: EUR 74 reserved less EUR 6.225 deducted rounds to EUR 67.77, not the previously tested EUR 67.80."
+        ]
       }
     ]
   }

@@ -16,6 +16,7 @@ from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.home_work.policies import (
     EXPENSES,
     HOURS_UNKNOWN,
+    INCAPACITY,
     INDIRECT,
     PAID_BY_TARIFF,
     PAY_UNKNOWN,
@@ -108,6 +109,17 @@ def test_the_shares_are_on_the_whole_pay() -> None:
     for idle in (_basis(None), _basis("0"), _basis("0", "0")):
         nothing = idle.apply(chain)
         assert nothing.base + nothing.seniority + nothing.allowances_total == 0
+
+
+def test_incapacity_share_is_separate_and_uses_the_tariff_plus_fund_elements() -> None:
+    """Half a percent of EUR 1,030 is EUR 5.15, not EUR 5 or EUR 51.50."""
+    chain = with_commission(_CHAIN, Decimal(30), "ebna_element", "fund element")
+    found = _paid(_basis("1000", incapacity_share=Decimal("0.005")), chain)
+    assert found[INCAPACITY] == Decimal("5.15")
+    assert found[INDIRECT] == Decimal("226.60")
+    assert found[EXPENSES] == Decimal("30.90")
+    assert INCAPACITY not in _paid(_basis("1000"), chain)
+    assert INCAPACITY not in _paid(_basis("0", incapacity_share=Decimal("0.005")))
 
 
 def test_a_ccnl_without_a_refund_pays_none() -> None:

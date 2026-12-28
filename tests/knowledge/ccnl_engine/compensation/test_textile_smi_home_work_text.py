@@ -3,8 +3,9 @@
 On EUR 1,000 earned from a locally agreed tariff, point 5(a) substitutes
 Christmas, leave and holidays with 22% = EUR 220. Point 5(c) refunds
 machines and premises at 2% = EUR 20. Point 5(b) reserves 7.4% = EUR 74
-as a TFR substitute, before the usual 0.5% TFR deduction on EUR 1,240
-(EUR 1,000 + EUR 220 + EUR 20): EUR 74 - EUR 6.20 = EUR 67.80. No
+as a TFR substitute, plus EUR 5 for incapacity. The 0.5% TFR deduction
+on EUR 1,245 (EUR 1,000 + EUR 220 + EUR 20 + EUR 5) is EUR 6.225;
+the payroll cents rounding leaves EUR 67.77 of the EUR 74 reserve. No
 national minimum piecework gain is stated in this annex.
 """
 
@@ -28,7 +29,7 @@ pytestmark = pytest.mark.census("tessile-smi")
         ("base_salary", Decimal("1000.00")),
         ("allowance_home_work_indirect", Decimal("220.00")),
         ("allowance_home_work_expenses", Decimal("20.00")),
-        ("tfr", Decimal("67.80")),
+        ("tfr", Decimal("67.77")),
     ],
     ids=["tariff", "indirect-22", "expenses-2", "tfr-7-4-net-deduction"],
 )

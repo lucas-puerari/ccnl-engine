@@ -59,6 +59,7 @@ __all__ = [
 INDIRECT = "home_work_indirect"
 #: Allowance that refunds the machines, the premises and the energy.
 EXPENSES = "home_work_expenses"
+INCAPACITY = "home_work_incapacity"
 #: Reason of a ``base_salary`` decision paid by the tariffs.
 PAID_BY_TARIFF = "pay_chain_paid_by_home_work_tariffs"
 #: Reason of a ``base_salary`` decision without the pay by the tariffs.
@@ -67,6 +68,7 @@ PAY_UNKNOWN = "home_work_pay_unknown"
 HOURS_UNKNOWN = "home_work_hours_unknown"
 _INDIRECT_TEXT = "home work, in place of thirteenth, ferie and holidays"
 _EXPENSES_TEXT = "home work, refund of machines, premises and energy"
+_INCAPACITY_TEXT = "home work, flat compensation for periods of incapacity"
 _PAY_TEXT = (
     "a home worker is paid by the piecework tariffs, and the run does not state "
     "what they come to: the pay of the month is undetermined, the amounts shown "
@@ -198,6 +200,9 @@ class HomeWorkBasis(HourlyBasis):
         paid = replace(chain, base=pay, seniority=_ZERO, allowances=elements)
         indirect = money(whole * self.rules.indirect_share)
         paid = with_commission(paid, indirect, INDIRECT, _INDIRECT_TEXT)
+        if self.rules.incapacity_share is not None:
+            incapacity = money(whole * self.rules.incapacity_share)
+            paid = with_commission(paid, incapacity, INCAPACITY, _INCAPACITY_TEXT)
         expenses = money(whole * (self.rules.expenses_share or _ZERO))
         return with_commission(paid, expenses, EXPENSES, _EXPENSES_TEXT)
 
