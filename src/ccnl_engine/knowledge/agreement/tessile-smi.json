@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "bcc7552f7f5c2ec12d21959328917b82cf5028b4e12a382e3353cd95a5b226a9",
+    "source_hash": "aad4edfa44ee2c6bdc854e9505914c7bbb5fd4f18b1da896a74cd6e74c6b56b3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8453,6 +8453,27 @@
         ],
         "findings": [
           "The employer reimburses actual authorised reasonable expenses when the worker cannot return home, rather than a nationally set flat amount."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-apprentice-sickness",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:32:11.770530+01:00 Art. 62 D, renewal p. 20: first three days of apprentice sickness.",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_apprentice"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The signed renewal says apprentices receive assistance with employer charges equal to non-apprentices; the existing general sickness waiting-day rule covers both. At level 3 year one, 3 x 60% of EUR 1,853.17 / 26 = EUR 128.30. Later INPS days are not verified."
         ],
         "outcome": "confirmed"
       }

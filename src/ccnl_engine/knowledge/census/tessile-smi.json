@@ -1633,9 +1633,11 @@
       "discriminant": "apprentice",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice sickness integration and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_apprentice_sickness_text.py::test_first_apprentice_illness_gets_the_workers_employer_waiting_pay"
+      ],
+      "remediation": "Art. 62 D: the three waiting days pay EUR 128.30 at level 3 year-one; later INPS days and employer expense parity remain untested."
     },
     {
       "id": "sickness_cassa_integrazione",
