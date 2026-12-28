@@ -123,6 +123,10 @@
       {
         "kind": "info",
         "text": "Photogravure transitional ferie, signed 2022 PDF p. 177: employees and intermediates in force on 21 May 2010 count service for arts. 99 and 108 from that day. State Employment.roles photogravure_in_force_2010 only for that cohort; 20 days through 21 May 2020, 21 through 21 May 2028, 25 thereafter. Non-cohort service is unchanged."
+      },
+      {
+        "kind": "info",
+        "text": "Allegato G, pp. 217-218: reduced-hours CIG retains ordinary sick pay in planned working periods, capped at CIG coverage in CIG periods; SicknessEpisode.wage_guarantee_net is the caller-provided net ceiling. For a hospitalised worker without dependants, the employer pays the difference after INPS reduces its benefit to 2/5, up to that CIG ceiling. No employer top-up when INPS instead pays full-suspension CIG."
       }
     ]
   },
@@ -4065,7 +4069,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "c91cc8d1ea2a8e610fa5530069ddf81eac677898a6dfa561f39829dd9340294f",
+    "source_hash": "6baf7db8ce95cd3f7cf5f8c520c6d1e4c969832b7b53fb35b2c625b047899713",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6152,7 +6156,36 @@
       "owed": {
         "wage_guarantee": true
       },
-      "after_probation": true
+      "after_probation": true,
+      "fixed_term_comporto_share": {
+        "divisor": 3,
+        "minimum_days": 30,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL SMI signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "43",
+            "section": "Art. 29",
+            "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T22:00:53.452770+01:00",
+            "effective_from": "2025-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:00:53.452770+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-textile-fixed-term"
+          }
+        }
+      }
     },
     "insured_absence": {
       "maternity": {
@@ -6481,7 +6514,36 @@
         "owed": {
           "wage_guarantee": true
         },
-        "after_probation": true
+        "after_probation": true,
+        "fixed_term_comporto_share": {
+          "divisor": 3,
+          "minimum_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "43",
+              "section": "Art. 29",
+              "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:00:53.452770+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:00:53.452770+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-fixed-term"
+            }
+          }
+        }
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -6545,7 +6607,36 @@
         "owed": {
           "wage_guarantee": true
         },
-        "after_probation": true
+        "after_probation": true,
+        "fixed_term_comporto_share": {
+          "divisor": 3,
+          "minimum_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "43",
+              "section": "Art. 29",
+              "quote": "pari a un terzo della durata del contratto a termine con un minimo di 30 giorni; [...] Il trattamento economico di malattia a carico dell’azienda cessa alla scadenza del periodo di comporto."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:00:53.452770+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:00:53.452770+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-fixed-term"
+            }
+          }
+        }
       }
     },
     "notice": {
@@ -8085,6 +8176,215 @@
           "verified_at": "2026-12-28T21:41:59.277290+01:00",
           "verification_status": "verified",
           "review_id": "2026-12-28-ai-textile-sales-leave-commission"
+        }
+      }
+    },
+    "subsector_rules": {
+      "retail_distribution": {
+        "sickness_rules": {
+          "carenza_integration_rate": "1",
+          "full_pay_integration_rate": "1",
+          "daily_divisor_method": "by_26",
+          "full_from_first_day_over": 5,
+          "full_from_first_day_until": 3,
+          "carenza_by_event": {
+            "from_event": 2,
+            "rates": [
+              "0.66",
+              "0.66",
+              "0.50"
+            ],
+            "exemptions": true
+          },
+          "max_duration_days": 394,
+          "disabled_comporto_days": 456,
+          "comporto_windows": [
+            {
+              "seniority_months_from": 0,
+              "window_months": 18,
+              "comporto_days": 183
+            },
+            {
+              "seniority_months_from": 61,
+              "window_months": 30,
+              "window_days": 909,
+              "comporto_days": 394,
+              "seniority_after_months": 60
+            }
+          ],
+          "net_basis": true,
+          "day_bands": [
+            {
+              "day_from": 181,
+              "integration_rate": "0.50"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "183-184",
+              "section": "Protocollo 5 - Periodo di comporto",
+              "quote": "con anzianità di servizio fino a 5 anni sarà pari a 6 mesi nell’arco di 18 mesi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:00:53.452770+01:00",
+              "effective_from": "2025-01-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:00:53.452770+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-retail"
+            }
+          },
+          "counted_indemnity": "monthly_pay",
+          "owed": {
+            "wage_guarantee": true
+          },
+          "after_probation": true
+        },
+        "sickness_rules_by_category": {
+          "impiegato": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "daily_divisor_method": "by_26",
+            "full_from_first_day_over": 5,
+            "full_from_first_day_until": 3,
+            "carenza_by_event": {
+              "from_event": 2,
+              "rates": [
+                "0.66",
+                "0.66",
+                "0.50"
+              ],
+              "exemptions": true
+            },
+            "max_duration_days": 394,
+            "disabled_comporto_days": 456,
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 18,
+                "comporto_days": 183
+              },
+              {
+                "seniority_months_from": 61,
+                "window_months": 30,
+                "window_days": 909,
+                "comporto_days": 394,
+                "seniority_after_months": 60
+              }
+            ],
+            "day_bands": [
+              {
+                "day_from": 123,
+                "integration_rate": "0.50"
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-testo-coordinato-2022",
+                  "title": "CCNL SMI signed 31 January 2022",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                  "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                },
+                "page": "183-184",
+                "section": "Protocollo 5 - Periodo di comporto",
+                "quote": "con anzianità di servizio fino a 5 anni sarà pari a 6 mesi nell’arco di 18 mesi."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T22:00:53.452770+01:00",
+                "effective_from": "2025-01-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T22:00:53.452770+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-retail"
+              }
+            },
+            "owed": {
+              "wage_guarantee": true
+            },
+            "after_probation": true
+          },
+          "quadro": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "daily_divisor_method": "by_26",
+            "full_from_first_day_over": 5,
+            "full_from_first_day_until": 3,
+            "carenza_by_event": {
+              "from_event": 2,
+              "rates": [
+                "0.66",
+                "0.66",
+                "0.50"
+              ],
+              "exemptions": true
+            },
+            "max_duration_days": 394,
+            "disabled_comporto_days": 456,
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 18,
+                "comporto_days": 183
+              },
+              {
+                "seniority_months_from": 61,
+                "window_months": 30,
+                "window_days": 909,
+                "comporto_days": 394,
+                "seniority_after_months": 60
+              }
+            ],
+            "day_bands": [
+              {
+                "day_from": 123,
+                "integration_rate": "0.50"
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-testo-coordinato-2022",
+                  "title": "CCNL SMI signed 31 January 2022",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                  "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                },
+                "page": "183-184",
+                "section": "Protocollo 5 - Periodo di comporto",
+                "quote": "con anzianità di servizio fino a 5 anni sarà pari a 6 mesi nell’arco di 18 mesi."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T22:00:53.452770+01:00",
+                "effective_from": "2025-01-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T22:00:53.452770+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-retail"
+              }
+            },
+            "owed": {
+              "wage_guarantee": true
+            },
+            "after_probation": true
+          }
         }
       }
     }
@@ -10908,6 +11208,114 @@
         ],
         "findings": [
           "Two fifths of the agreed daily allowance for each day not sent on agreed travel."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-sales",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary"
+        ],
+        "scope": "Renewal p. 37, VP categories in 2026 and 2027",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "2027 VP1 2156.91 and VP2 2033.07 legible; both January 2026 ERN cells are unreadable."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-textile-cig",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules_by_category",
+          "coverage.notes.16"
+        ],
+        "scope": "Annex G pp. 217-218, reduced hours and hospital stay",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The existing caller-supplied net ceiling pays the difference to CIG coverage, with the reduced INPS hospital indemnity."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-fixed-term",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.fixed_term_comporto_share",
+          "work_rules.sickness_rules_by_category"
+        ],
+        "scope": "Art. 29 p. 43, sickness limit for fixed-term staff",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "One third of planned duration, at least 30 days, caps employer pay and job protection."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-vertical",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_part_time_vertical_comporto"
+        ],
+        "scope": "Art. 40 B p. 61, vertical part time",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Neither the 394-day limit nor the 30-month lookback currently scales with the agreed hours."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-textile-retail",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules"
+        ],
+        "scope": "Protocollo 5 pp. 183-184, distribution roles",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "At most five completed years: six months in 18; afterwards ordinary limits."
         ],
         "outcome": "confirmed"
       }

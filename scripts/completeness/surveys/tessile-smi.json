@@ -1132,7 +1132,7 @@
       "clause": "Allegati F–L",
       "text": 0,
       "page": 217,
-      "quote": "per i periodi di",
+      "quote": "nei limiti della copertura della CIG",
       "requirement_ids": [
         "sickness_clerk_cig_reduced_hours"
       ]
@@ -1220,7 +1220,7 @@
       "clause": "Allegati F–L",
       "text": 0,
       "page": 218,
-      "quote": "resta a carico del datore di lavoro la differenza",
+      "quote": "resta a carico del datore di lavoro la differenza fino ai limiti di copertura della CIG",
       "requirement_ids": [
         "sickness_hospitalised_worker_cig"
       ]

@@ -219,6 +219,8 @@ class ComportoWindow(ComportoBand):
             sets its own.
         fixed_term_share: The comporto of a fixed-term contract at most, as a
             part of its planned length, if the CCNL sets one.
+        seniority_after_months: Select this band on the day after the stated
+            anniversary, rather than at its start ("oltre cinque anni").
     """
 
     comporto_days: int = Field(ge=1)
@@ -232,6 +234,7 @@ class ComportoWindow(ComportoBand):
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
     fixed_term_share: ContractShareComporto | None = None
+    seniority_after_months: int | None = Field(default=None, ge=1)
 
     def first_day(self, day: date, spans: Sequence[tuple[date, date]] = ()) -> date:
         """Return the first day of the window that holds ``day``.

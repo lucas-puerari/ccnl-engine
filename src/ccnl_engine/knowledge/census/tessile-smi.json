@@ -449,7 +449,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement travelling salespeople two category ERN tables and collect a variant-specific test."
+      "remediation": "January 2026 ERN for VP1 and VP2 is illegible on renewal p. 37; €2,156.91/€2,033.07 in 2027 is present, but both 2026 figures are needed."
     },
     {
       "id": "base_salary_silk_finishing_designers_photographers",
@@ -1761,9 +1761,11 @@
       "discriminant": "clerk_cig_reduced_hours",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement clerical and intermediate CIG partial reduced-hours illness top-up; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_clerk_cig_reduced_hours"
+      ],
+      "remediation": "Allegato G p. 217: “nei limiti della copertura della CIG” for reduced-hours clerks and intermedi, with the supplied net CIG ceiling."
     },
     {
       "id": "sickness_comporto_13_month",
@@ -1862,9 +1864,11 @@
       "discriminant": "fixed-term employment",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fixed-term one-third duration comporto, minimum 30 days and pay cutoff; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_fixed_term_comporto"
+      ],
+      "remediation": "Art. 29 p. 43: “un terzo della durata del contratto a termine con un minimo di 30 giorni”; employer sick pay ends at comporto."
     },
     {
       "id": "sickness_home_worker_half_percent",
@@ -1894,9 +1898,11 @@
       "discriminant": "hospitalised_worker_cig",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hospitalised worker CIG top-up when INPS sickness benefit reduced to two fifths; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_hospitalised_worker_cig"
+      ],
+      "remediation": "Allegato G p. 218: “riduzione dell’indennità di malattia INPS ai 2/5”, employer pays difference up to CIG coverage."
     },
     {
       "id": "sickness_impiegati_intermedi",
@@ -1969,7 +1975,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement proportional part-time vertical sickness protection and collect a variant-specific test."
+      "remediation": "€~1,899.25/month at level 3: the engine lacks proportional scaling of both 394-day comporto and 909-day window by vertical hours."
     },
     {
       "id": "sickness_probation_no_contractual_pay",
@@ -1999,9 +2005,11 @@
       "discriminant": "retail_comporto_6_months",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement retail sickness 6 months per 18 months for <=5 years service; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_retail_comporto_6_months"
+      ],
+      "remediation": "Protocollo 5 pp. 183-184: “fino a 5 anni ... 6 mesi nell’arco di 18 mesi” for retail distribution workers."
     },
     {
       "id": "sickness_rolling_comporto",

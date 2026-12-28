@@ -19,6 +19,7 @@ from ccnl_engine.sickness.event.models import EventPay, YearBandPay
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import SicknessDayBand
 from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
 from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
 from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
@@ -197,6 +198,7 @@ class SicknessRules(BaseModel):
     full_from_first_day_over: int | None = Field(default=None, ge=1)
     full_from_first_day_until: int | None = Field(default=None, ge=1)
     disabled_comporto_days: int | None = Field(default=None, ge=1)
+    fixed_term_comporto_share: ContractShareComporto | None = None
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
     integration_follows_indemnity: bool = False

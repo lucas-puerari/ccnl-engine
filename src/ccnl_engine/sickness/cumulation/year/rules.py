@@ -20,6 +20,7 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
+from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.sickness.comporto.models import window_of, window_of_illness
 from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospital_days
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
@@ -37,6 +38,7 @@ from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.event.rules import event_rate, event_unsure
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.short.rules import doubled_days
+from ccnl_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -133,6 +135,17 @@ class YearTreatment:
         window = window_of_illness(
             self.rules.comporto_windows, self._months, serious=serious
         )
+        seniority = self.worker.seniority
+        if seniority is not None:
+            for candidate in self.rules.comporto_windows:
+                threshold = candidate.seniority_after_months
+                if threshold is None or self._months != threshold:
+                    continue
+                anniversary = day_after_months(
+                    seniority.as_of, threshold - seniority.months
+                )
+                if self.episode.started_on > anniversary:
+                    window = candidate
         return disability_window(
             for_worker(window, self.worker),
             self.worker.disabled,
@@ -268,6 +281,9 @@ class YearTreatment:
         Returns:
             Whether the day is past a comporto (of the illness, year or
             window), and its rates, none past the integration cap of the year.
+
+        Raises:
+            MissingRequiredFactError: Fixed-term length was not supplied.
         """
         count = count_day(self, index, day, self.chain)
         window, beyond = self.window, count > self.limit
@@ -278,6 +294,20 @@ class YearTreatment:
             # job, not the relapses of an illness spread over a longer time.
             alone = window.window_days is not None and most == self.limit
             beyond = summed or (beyond and not alone)
+        share = self.rules.fixed_term_comporto_share
+        if share is not None and self.worker.fixed_term:
+            months = self.worker.contract_months
+            if months is None:
+                msg = "state FixedTerm.planned_months for the sickness limit"
+                raise MissingRequiredFactError(
+                    msg,
+                    feature="sickness",
+                    remediation="State the planned length of the contract in months.",
+                )
+            first = self.worker.hired_on or min(
+                e.started_on for e in (*self.earlier, self.episode)
+            )
+            beyond = beyond or self.days_from(first, day) > share.days(months)
         serious = event_rate(self, index, day)
         serious = serious_rate(self, day, count) if serious is None else serious
         vertical = vertical_beyond(self, day)
