@@ -1715,17 +1715,12 @@
         "document_id": "studi-professionali-renewal-2026-12-04",
         "section": "Arts. 120-121"
       },
-      "discriminant": "post-signature run; certified disability diagnosis not selectable in limitation scope",
-      "rule": "coverage.notes.31",
+      "discriminant": "documented intensive support and direct attribution; protected and paid thresholds",
+      "rule": "work_rules.sickness_rules.changes[0].rules.disability_extension",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a certified-disability scope and distinct 360 protection / 300 paid-day caps.",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_disability_comporto_360"
-        ]
-      }
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"],
+      "remediation": "Recheck the signed clause on source changes."
     },
     {
       "id": "renewal_eeg_june",
@@ -1932,16 +1927,11 @@
         "section": "Transitional paragraph 1"
       },
       "discriminant": "sick day before or after 4 December 2026",
-      "rule": "coverage.notes.35",
+      "rule": "work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add day-specific illness rule selection in the signature month and test both sides.",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_sickness_december_boundary"
-        ]
-      }
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"],
+      "remediation": "Recheck the signed clause on source changes."
     },
     {
       "id": "renewal_tfr_istat_deadline",
@@ -2179,17 +2169,13 @@
       "id": "studi_disability_comporto_360",
       "institute": "sickness",
       "variant": "all_studi_disability_comporto_360",
-      "discriminant": "applies_when.trigger = path; qualifying sickness events only",
-      "rule": "For certified serious disability-related illness, protection extends to 360 days but employer sick-pay integration only to 300. The current model protects at most 270; assigning 360 to the same sickness ceiling would improperly pay days 301-360. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
-      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
-      "state": "absent",
-      "remediation": "Implement a distinct certified disability protection limit of 360 and sick-pay integration limit of 300, without paying days 301-360.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_disability_comporto_360"
-        ]
-      }
+      "discriminant": "certified intensive-support disability and directly attributable sickness",
+      "rule": "work_rules.sickness_rules.changes[0].rules.disability_extension",
+      "calculation": "sickness",
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"],
+      "source": {"document_id": "studi-professionali-renewal-2026-12-04", "section": "Arts. 120-121"}
     },
     {
       "id": "studi_eeg_june_2029",
@@ -2228,17 +2214,13 @@
       "id": "studi_sickness_december_boundary",
       "institute": "sickness",
       "variant": "all_studi_sickness_december_boundary",
-      "discriminant": "applies_when.trigger = path; qualifying sickness events only",
-      "rule": "DECEMBER 2026 SICKNESS BOUNDARY: the engine chooses the new illness rule on the last day of the run month, even for an illness paid on 1-3 December before signature. A qualifying sick day in the 241-270 band is overstated by 30% of its daily wage, EUR 20.43 at level 3 on 1,770.37/26. The whole December run is blocked until sickness integration can select the rate by day. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
-      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
-      "state": "absent",
-      "remediation": "Select the serious sick-pay band separately on the days before 4 December and from 4 December, then test cross-date illnesses.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_sickness_december_boundary"
-        ]
-      }
+      "discriminant": "serious sick day before or after 4 December 2026",
+      "rule": "work_rules.sickness_rules.changes",
+      "calculation": "sickness",
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"],
+      "source": {"document_id": "studi-professionali-renewal-2026-12-04", "section": "Transitional paragraph 1"}
     },
     {
       "id": "studi_tfr_istat_deadline",

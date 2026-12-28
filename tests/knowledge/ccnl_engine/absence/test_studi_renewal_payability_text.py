@@ -1,8 +1,7 @@
 """Studi renewal arts. 120-121 pp. 14-15: healthy runs avoid new blockers.
 
 The 180+90+90 protected days and the 300 paid days concern certified
-illness, not a healthy level 3 worker. A worker with no sick days in
-December 2026 or January 2027 must not traverse either open gap.
+illness, not a healthy level 3 worker. Healthy runs have no sickness pay.
 """
 
 from datetime import date
@@ -34,7 +33,7 @@ pytestmark = pytest.mark.census("studi-professionali-confprofessioni")
 
 
 def test_ordinary_december_and_january_are_payable() -> None:
-    """Neither a pre-signature sickness nor a past-270 day gap exists."""
+    """A healthy worker receives gross pay in both months."""
     for year, month in ((2026, 12), (2027, 1)):
         hired = date(year, month, 1)
         result = PayrollEngine.bundled().calculate_period(
@@ -71,15 +70,7 @@ def test_ordinary_december_and_january_are_payable() -> None:
                 prior_year=RENEWAL_WAIVED,
             )
         )
-        assert not any(
-            item.id.endswith((
-                "studi_disability_comporto_360",
-                "studi_sickness_december_boundary",
-            ))
-            for item in result.limitations
-        )
         assert result.period_gross > 0
-        # January 2027 has independent, assumed INPS/tax tables; neither
-        # sickness gap may add a blocker to this otherwise ordinary run.
+        # January 2027 has independent, assumed INPS/tax tables.
         if year == 2026:
             assert result.is_payable, result.blockers

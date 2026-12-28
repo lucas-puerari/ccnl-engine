@@ -51,6 +51,9 @@ class DisabilityExtension(BaseModel):
         bands: Days added by seniority on the day, the first from 0 months.
         rate: Integration target of the added days, a share of the normal
             pay.
+        protected_days: Absolute maximum of protected days when a certified
+            episode, rather than a worker's status alone, qualifies.
+        paid_days: Last day of employer integration within protected_days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -58,9 +61,18 @@ class DisabilityExtension(BaseModel):
     valid_from: date
     bands: tuple[DisabilityBand, ...] = Field(min_length=1)
     rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    protected_days: int | None = Field(default=None, ge=1)
+    paid_days: int | None = Field(default=None, ge=1)
 
     @model_validator(mode="after")
     def _increasing(self) -> Self:
+        if (self.protected_days is None) != (self.paid_days is None) or (
+            self.paid_days is not None
+            and self.protected_days is not None
+            and self.paid_days > self.protected_days
+        ):
+            msg = "paid days must not exceed protected days"
+            raise ValueError(msg)
         starts = [b.seniority_months_from for b in self.bands]
         if starts[0] != 0 or any(b <= a for a, b in itertools.pairwise(starts)):
             msg = f"disability bands must start at 0 months and increase; got {starts}"

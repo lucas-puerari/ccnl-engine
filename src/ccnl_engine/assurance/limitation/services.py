@@ -11,8 +11,6 @@ or paid an event.
 
 from __future__ import annotations
 
-from calendar import monthrange
-from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from ccnl_engine.assurance.ruleset.services import provisional_paths
@@ -84,58 +82,9 @@ def run_limitations(
     Returns:
         The applicable limitations, each once.
     """
-    traversed = (
-        events.limitations
-        | provisional_paths(ctx)
-        | partial_year_paths(ctx)
-        | _studi_sickness_paths(ctx, events)
-    )
+    traversed = events.limitations | provisional_paths(ctx) | partial_year_paths(ctx)
     facts = limitation_facts(ctx, report, traversed)
     candidates = (*ctx.repo.load_engine_limitations(), *ctx.contract.ccnl.limitations)
     return tuple(
         limitation for limitation in candidates if limitation.applies_to(facts)
     )
-
-
-def _studi_sickness_paths(ctx: RunContext, events: _EventTotals) -> frozenset[str]:
-    """Block only runs touching the unresolved sickness bands of Studi.
-
-    Returns:
-        The paths reached by a qualifying episode, otherwise an empty set.
-    """
-    ccnl_id = ctx.contract.ccnl.meta.ccnl_id
-    if ccnl_id != "studi-professionali-confprofessioni":
-        return frozenset()
-    episodes = events.sickness_episodes or ()
-    month = ctx.contract.tctx.competence
-    first = date(month.year, month.month, 1)
-    last = date(month.year, month.month, monthrange(month.year, month.month)[1])
-    paths: set[str] = set()
-    active = [e for e in episodes if e.started_on <= last and e.ended_on >= first]
-    counted = sum(
-        (min(e.ended_on, last) - e.started_on).days + 1
-        for e in episodes
-        if e.started_on <= last
-    )
-    if active and (
-        counted > 270 or any(e.started_on <= last - timedelta(days=270) for e in active)
-    ):
-        paths.add(f"{ccnl_id}/studi_disability_comporto_360")
-    pre_signing = date(2026, 12, 3)
-    old_count = sum(
-        (min(e.ended_on, pre_signing) - e.started_on).days + 1
-        for e in episodes
-        if e.started_on <= pre_signing
-    )
-    if (
-        first == date(2026, 12, 1)
-        and old_count >= 241
-        and any(
-            (e.serious_illness or e.serious_illness_kind is not None)
-            and e.started_on <= pre_signing
-            and e.ended_on >= first
-            for e in episodes
-        )
-    ):
-        paths.add(f"{ccnl_id}/studi_sickness_december_boundary")
-    return frozenset(paths)

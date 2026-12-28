@@ -5,7 +5,7 @@ from 4 December 2026. Before signing days 241-270 reached only 70%.
 For a level 3 worker at 1,770.37 monthly, a 26th is 68.0912:
 the change on a single paid day at day 250 is 30% * 68.0912 = 20.43.
 The distinct 360-day protection / 300-day paid disability provision
-remains an explicitly declared open limitation, not inferred here.
+has its own certified episode fact and separate boundary tests.
 """
 
 from datetime import date

@@ -283,21 +283,45 @@ class YearTreatment:
             window), and its rates, none past the integration cap of the year.
         """
         count = count_day(self, index, day, self.chain)
-        window, beyond = self.window, count > self.limit
+        window = self.window
+        rule = self.rules.disability_extension
+        qualified = (
+            rule is not None
+            and rule.protected_days is not None
+            and self.episode.intensive_support_disability_illness is True
+            and day >= rule.valid_from
+        )
+        protected = rule.protected_days if qualified and rule is not None else None
+        limit = max(self.limit, protected) if protected is not None else self.limit
+        beyond = count > limit
         if window is not None:
             most = self.limit_of(window)
+            if protected is not None:
+                most = max(most, protected)
             summed = self.window_days(window, day) > most
             # One number over the days counted back: the window alone ends the
             # job, not the relapses of an illness spread over a longer time.
-            alone = window.window_days is not None and most == self.limit
+            alone = window.window_days is not None and most == limit
             beyond = summed or (beyond and not alone)
         serious = event_rate(self, index, day)
         serious = serious_rate(self, day, count) if serious is None else serious
+        paid_count = self.window_days(window, day) if window is not None else count
+        ordinary = self.limit_of(window) if window is not None else self.limit
+        employer_unpaid = False
+        if (
+            protected is not None
+            and rule is not None
+            and rule.paid_days is not None
+            and ordinary < paid_count <= protected
+        ):
+            employer_unpaid = paid_count > rule.paid_days
+            serious = Decimal(0) if employer_unpaid else rule.rate
         vertical = vertical_beyond(self, day)
         treatment = CcnlDay(
             beyond_comporto=beyond if vertical is None else vertical,
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
+            employer_unpaid=employer_unpaid,
         )
         last = last_period(self.rules, self._months, index, treatment)
         if self.rules.excluded_treatment_days and day in (

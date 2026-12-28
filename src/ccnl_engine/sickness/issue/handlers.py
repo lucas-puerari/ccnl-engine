@@ -121,6 +121,21 @@ def episode_issues(
     ]
     rules = terms.rules
     kinds = {segment.kind for segment in pay.segments}
+    if (
+        rules is not None
+        and rules.ccnl.disability_extension is not None
+        and episode.intensive_support_disability_illness is None
+    ):
+        issues.append(
+            _issue(
+                "sickness_intensive_support_unknown",
+                "The directly attributable intensive-support disability illness "
+                "is not certified in the input; ordinary sickness limits apply "
+                "until the episode fact is stated",
+                CalculationStatus.PROVISIONAL,
+                "intensive_support_disability_illness",
+            )
+        )
     if SickDayKind.BEYOND_COMPORTO in kinds:
         issues.append(
             _issue(
