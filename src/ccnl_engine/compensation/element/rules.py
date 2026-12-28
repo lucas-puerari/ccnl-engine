@@ -28,6 +28,7 @@ def _allowance_active(
     as_of: date,
     career_months: int | None = None,
     level_started_on: date | None = None,
+    category: WorkerCategory | None = None,
 ) -> bool:
     """Return whether an allowance is active for the given roles and service time.
 
@@ -35,7 +36,9 @@ def _allowance_active(
         True when the allowance is in force on ``as_of`` and its role and
         service-months conditions are met.
     """
-    if not allowance.monthly.applies_on(as_of):
+    if not allowance.monthly.applies_on(as_of) or (
+        allowance.eligible_categories and category not in allowance.eligible_categories
+    ):
         return False
     if not allowance.held_by(roles):
         return False
@@ -207,7 +210,13 @@ def _level_chain(
             )
             for a in level.fixed_allowances
             if _allowance_active(
-                a, roles, seniority_months, as_of, career_months, level_started_on
+                a,
+                roles,
+                seniority_months,
+                as_of,
+                career_months,
+                level_started_on,
+                worker_category,
             )
         )
         base = level.base_salary.value_at(as_of)

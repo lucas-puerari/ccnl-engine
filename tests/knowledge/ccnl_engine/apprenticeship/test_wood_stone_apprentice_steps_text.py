@@ -37,3 +37,22 @@ def test_ongoing_apprentice_earns_eight_euros_after_two_years(
         employer=EmployerProfile(headcount=Headcount(10), subsector=sector),
     )
     assert amounts(result, "seniority_") == [Decimal("8.00")]
+
+
+@pytest.mark.parametrize(
+    ("level", "sector", "track"),
+    [("D", "legno", "gruppo_2_legno"), ("5", "lapidei", "gruppo_2_lapidei")],
+)
+def test_ongoing_apprentice_earns_two_eight_euro_steps(
+    level: str, sector: str, track: str
+) -> None:
+    """2024 renewal p. 4: two biennia earn EUR 8 + EUR 8 = EUR 16."""
+    result = commercio_run(
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        contract_type=Apprentice(50, track=track),
+        employment_period=EmploymentPeriod(date(2022, 1, 1)),
+        employer=EmployerProfile(headcount=Headcount(10), subsector=sector),
+    )
+    assert amounts(result, "seniority_") == [Decimal("16.00")]

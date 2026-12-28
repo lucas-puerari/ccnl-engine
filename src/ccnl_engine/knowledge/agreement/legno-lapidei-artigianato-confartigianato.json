@@ -2344,8 +2344,7 @@
           "work_rules.subsector_rules.lapidei.time_supplements.overtime_bands",
           "work_rules.subsector_rules.lapidei_pmi.time_supplements.overtime_bands",
           "census.marriage_leave_all",
-          "census.overtime_wood_weekday",
-          "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
+          "census.overtime_wood_weekday"
         ]
       },
       {
@@ -2362,6 +2361,29 @@
         ],
         "checked": [
           "coverage.notes"
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-cash-fsba-final",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 2026-12-28 20:11:24 CET compared all changed cash allowances, employer fund provenance and six census rows with 2014 arts. 45, 45 bis, 81, 83 and 101, 2018 art. 17 and 2024 arts. 45 and 45 bis.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "Cash allowances require impiegato classification as well as employer-attested prevalent duties and liability; the older bilateral amounts precede the modeled tables; both death indemnities and first and second apprentice steps have separate run checks."
+        ],
+        "checked": [
+          "levels.fixed_allowances",
+          "parameters.health_funds",
+          "census.cash_allowance_wood_impiegati",
+          "census.cash_allowance_stone_impiegati",
+          "census.seniority_apprentice_from_2025",
+          "census.seniority_wood_other_post_2025",
+          "census.seniority_stone_other_post_2025",
+          "census.death_notice_heirs"
         ]
       }
     ]
@@ -3014,7 +3036,7 @@
             "section": "Art. 11 - Bilateralità",
             "quote": "con decorrenza dal 1° gennaio 2022, [...] la quota di contribuzione mensile alla Bilateralità viene stabilita in cifra fissa pari ad 11,65€ mensili per dodici mensilità (dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato) [...] le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità"
           },
-          "transformation": "The 2022 renewal PDF p. 2 incorporates the 17 December 2021 interconfederal accord from 1 May 2022. The reproduced craft EBNA article (source p. 31) sets EUR 11.65 monthly employer contributions on 12 payments, or EUR 30 EAR in 13 pays when not paid. For full-time employees, EUR 30; part time by agreed weekly hours / 40; apprentices at their salary progression percentage, under 2014 CCNL art. 17 PDF p. 17. EAR belongs in ordinary pay and extra months, excluded from TFR (2014 art. 17).",
+          "transformation": "The 2022 renewal PDF p. 2 incorporates the 17 December 2021 interconfederal accord from 1 May 2022. The reproduced craft EBNA article (source p. 31) sets EUR 11.65 monthly employer contributions on 12 payments, or EUR 30 EAR in 13 pays when not paid. Before the modeled pay tables begin in March 2024, the EUR 125 annual bilateral amount was retained for Title I firms by 2018 art. 17(7), while 2018 art. 17(10) charged firms outside Title I (FSBA firms) EUR 7.65 a month on 12 payments from January 2016; neither historical rate applies to any modeled period. For full-time employees, EUR 30; part time by agreed weekly hours / 40; apprentices at their salary progression percentage, under 2014 CCNL art. 17 PDF p. 17. EAR belongs in ordinary pay and extra months, excluded from TFR (2014 art. 17).",
           "note": "The 2010 E.A.R. of art. 11 n. 4 (p. 28), which the 2022 amount replaces: 'non è assorbibile', on every institute 'escluso il TFR', 'corrisposto proporzionalmente all'orario di lavoro' of a part-timer. The renewal of 19 November 2024 does not amend artt. 11-12.",
           "extraction": {
             "method": "ai",
@@ -3801,6 +3823,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -4145,6 +4170,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -4489,6 +4517,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -4833,6 +4864,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -5177,6 +5211,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -5521,6 +5558,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -5865,6 +5905,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -6209,6 +6252,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 83)",
           "monthly": {
             "periods": [
@@ -6553,6 +6599,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 101)",
           "monthly": {
             "periods": [
@@ -6898,6 +6947,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 101)",
           "monthly": {
             "periods": [
@@ -7243,6 +7295,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 101)",
           "monthly": {
             "periods": [
@@ -7588,6 +7643,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 101)",
           "monthly": {
             "periods": [
@@ -7933,6 +7991,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 101)",
           "monthly": {
             "periods": [
@@ -8278,6 +8339,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 101)",
           "monthly": {
             "periods": [
@@ -8623,6 +8687,9 @@
       "fixed_allowances": [
         {
           "code": "maneggio_denaro",
+          "eligible_categories": [
+            "impiegato"
+          ],
           "description": "6% cash handling supplement for impiegati (art. 101)",
           "monthly": {
             "periods": [
@@ -9596,7 +9663,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "0d4df0dffe6902d3824c76f5532e17d92b7174b3230c419641e38d15764c19d1",
+    "source_hash": "80dfe5e7f5d4ac29bdfc83eff7872d137d0ed8364016c3ed19946e03e73f42b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

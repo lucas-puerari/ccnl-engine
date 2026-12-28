@@ -417,9 +417,10 @@
       "calculation": "cash_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[5-lapidei-105.76]"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[5-lapidei-105.76]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_role_does_not_make_an_operaio_an_eligible_impiegato[5-lapidei]"
       ],
-      "remediation": "Art. 101 requires cash handling to be the clerk's prevalent duty with liability for errors; the role-tag test does not establish either fact."
+      "remediation": "Art. 101 p. 74: the caller attests prevalent collections and payments with financial-error liability; the new manual-worker role test confirms zero instead of EUR 105.76 in October 2026 for stone 5, while an eligible impiegato receives EUR 105.76."
     },
     {
       "id": "cash_allowance_wood_impiegati",
@@ -434,9 +435,10 @@
       "calculation": "cash_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[D-legno-100.48]"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[D-legno-100.48]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_role_does_not_make_an_operaio_an_eligible_impiegato[D-legno]"
       ],
-      "remediation": "Art. 83 conditions the 6% allowance on prevalent collections and payments with financial error liability, not merely a cash-role flag."
+      "remediation": "Art. 83 p. 68: the caller attests prevalent collections and payments with financial-error liability; the new manual-worker role test confirms zero instead of EUR 100.48 in October 2026 for wood D, while an eligible impiegato receives EUR 100.48."
     },
     {
       "id": "death_notice_heirs",
@@ -452,9 +454,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[legno-D-1791.84]",
-        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[lapidei-5-1875.75]"
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[lapidei-5-1875.75]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_death_run_accrues_tfr_as_well_as_notice[legno-D-42.41-30.59]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_death_run_accrues_tfr_as_well_as_notice[lapidei-5-44.40-32.02]"
       ],
-      "remediation": "Art. 81 refers both notice indemnity and TFR on death to civil-code rules; the heirs test asserts notice indemnity only."
+      "remediation": "Art. 81 p. 68 refers notice and TFR to Civil Code art. 2122; the new death test checks both the declared notice assumption and January 2026 TFR accrual, EUR 42.41 wood D and EUR 44.40 stone 5 before additional IVS deduction, not an unsupplied lifetime balance."
     },
     {
       "id": "digital_training_paid_2022",
@@ -1373,9 +1377,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[D-legno-gruppo_2_legno]",
-        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[5-lapidei-gruppo_2_lapidei]"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[5-lapidei-gruppo_2_lapidei]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_two_eight_euro_steps[D-legno-gruppo_2_legno]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_two_eight_euro_steps[5-lapidei-gruppo_2_lapidei]"
       ],
-      "remediation": "The 2024 renewal grants EUR 8 per apprentice step from 1 January 2025, including ongoing contracts; the test checks only a 26-month first step."
+      "remediation": "2024 renewal p. 4 grants EUR 8 per biennium to ongoing apprentices; tests check EUR 8 at 26 months and EUR 16 at 50 months in both sectors, counting prior service under the declared worker-favourable reading."
     },
     {
       "id": "seniority_stone_level_five_post_2025",
@@ -1424,9 +1430,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[5-lapidei-28.25]"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[5-lapidei-28.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_new_biennium_uses_post_2025_level_amount[5-lapidei-12.75]"
       ],
-      "remediation": "Art. 45 bis raises newly matured stone level 5 steps to EUR 12.75 from January 2025; the test samples only retained older steps."
+      "remediation": "Art. 45 bis, renewal p. 5: stone 5 tests now check one new EUR 12.75 step in 2026 as well as two old EUR 7.75 steps plus one new EUR 12.75 step, totalling EUR 28.25."
     },
     {
       "id": "seniority_wood_maxed_2024",
@@ -1458,9 +1465,10 @@
       "calculation": "seniority",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[D-legno-32.89]"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[D-legno-32.89]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_new_biennium_uses_post_2025_level_amount[D-legno-14.30]"
       ],
-      "remediation": "Art. 45 raises a newly matured wood D step to EUR 14.296 from January 2025; the test covers only earlier step cohorts."
+      "remediation": "Art. 45, renewal p. 4: wood D tests now check one new EUR 14.296 step rounded to EUR 14.30 in 2026 as well as two old EUR 9.296 steps plus one new EUR 14.296 step, totalling EUR 32.89."
     },
     {
       "id": "sickness_apprentice_stone",
