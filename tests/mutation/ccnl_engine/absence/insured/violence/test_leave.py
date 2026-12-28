@@ -241,6 +241,30 @@ def test_the_split_refuses_a_half_day_past_the_end() -> None:
         split_leave(event, 90, _RULES)
 
 
+def test_the_last_days_the_ccnl_adds_are_paid() -> None:
+    """90 + 2 days, 91 taken: one whole day is left, and no half day after it."""
+    last = GenderViolenceLeaveEvent(
+        days=(date(2026, 3, 2),), days_taken_before=Decimal(91)
+    )
+    past = GenderViolenceLeaveEvent(
+        days=(date(2026, 3, 2),),
+        hours=(LeaveHours(date(2026, 3, 3), Decimal(4)),),
+        days_taken_before=Decimal(91),
+    )
+
+    assert split_leave(last, 90, _RULES) == (
+        DayShare(date(2026, 3, 2), False, Decimal(0), Decimal(1)),
+    )
+    with pytest.raises(InvalidInputError) as refused:
+        split_leave(past, 90, _RULES)
+    assert str(refused.value).endswith(
+        "GenderViolenceLeaveEvent: the leave on 2026-03-03 is past the 90 days INPS "
+        "pays and the 2 the CCNL adds, counting 91 taken before: no one pays it"
+    )
+    assert refused.value.field == "GenderViolenceLeaveEvent.days"
+    assert refused.value.feature == _FEATURE
+
+
 @pytest.mark.parametrize(
     ("kwargs", "field"),
     [
