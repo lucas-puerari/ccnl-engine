@@ -3070,6 +3070,30 @@
           "The later stone notice text does not repeat the recipient's waiver; paid notice does not add TFR service.",
           "An employer-confirmed advance now reduces the 2024 one-off; the artisan wood January 2025 minima already match the signed table."
         ]
+      },
+      {
+        "id": "2026-12-29-ai-wood-stone-second-tranches",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Signed 15 March 2024 Art. 44 artisan stone PDF pp. 5-6, PMI wood p. 8, PMI stone pp. 10-11, second tranche from 1 January 2025",
+        "checked": [
+          "census.base_salary_stone_early_tranches",
+          "census.base_salary_stone_pmi_2024_2025",
+          "census.base_salary_wood_pmi_2024_2025"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "All seven artisan stone, eight PMI wood and seven PMI stone second-tranche final minima were already dated correctly; the census and survey now identify the later signed tables and all grades.",
+          "Artisan stone level 6 prints an increase of EUR 47.10 although EUR 1,553.78 plus EUR 47.70 equals the printed final minimum of EUR 1,601.48; the stored final minimum is correct."
+        ]
       }
     ]
   },
@@ -10375,7 +10399,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "ec6a390b507d57e3913ec8cdbdd55b1bc88dcdb38f36655983699881c2e26b7d",
+    "source_hash": "47d4df4ed181ab608d16f09d82432a555b2d91ee8bae428caf790c1f102ab44c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

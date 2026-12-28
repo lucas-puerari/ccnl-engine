@@ -153,10 +153,10 @@
     {
       "id": "base_salary",
       "variant": "stone_early_tranches",
-      "clause": "Nuovo art. 44, imprese artigiane lapidei",
-      "text": 1,
-      "page": 7,
-      "quote": "5 € 55 € 50 € 40 € 44 € 189",
+      "clause": "Nuovo art. 44, imprese artigiane lapidei, seconda tranche",
+      "text": 2,
+      "page": 5,
+      "quote": "Retribuzione Seconda tranche di |Retribuzione\n\nLivello Tabellare al incremento dal tabellare dal\n31/12/2024 01/01/2025 01/01/2025\n\n1 2210,41 67,86 2278,27",
       "requirement_ids": [
         "base_salary_stone_early_tranches"
       ]
@@ -186,10 +186,10 @@
     {
       "id": "base_salary",
       "variant": "stone_pmi_early_tranches",
-      "clause": "Nuovo art. 44, PMI lapidei",
-      "text": 1,
-      "page": 8,
-      "quote": "5 € 55 € 50 € 40 € 46 € 191",
+      "clause": "Nuovo art. 44, PMI lapidei, seconda tranche",
+      "text": 2,
+      "page": 10,
+      "quote": "Retribuzione Seconda tranche di |Retribuzione\n\nLivello Tabellare al incremento dal tabellare dal\n31/12/2024 01/01/2025 01/01/2025\n\n1 2225,34 67,86 2293,20",
       "requirement_ids": [
         "base_salary_stone_pmi_2024_2025"
       ]
@@ -250,10 +250,10 @@
     {
       "id": "base_salary",
       "variant": "wood_pmi_early_tranches",
-      "clause": "Nuovo art. 44, PMI legno",
-      "text": 1,
+      "clause": "Nuovo art. 44, PMI legno, seconda tranche",
+      "text": 2,
       "page": 8,
-      "quote": "D € 55 € 50 € 40 € 36 € 181",
+      "quote": "Retribuzione Seconda tranche di |Retribuzione\n\nLivello Tabellare al incremento dal tabellare dal\n31/12/2024 01/01/2025 01/01/2025\n\nAS 2123,33 68,02 2191,35",
       "requirement_ids": [
         "base_salary_wood_pmi_2024_2025"
       ]

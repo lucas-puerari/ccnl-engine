@@ -372,17 +372,17 @@
       "institute": "base_salary",
       "variant": "stone_early_tranches",
       "source": {
-        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-        "section": "Nuovo art. 44, imprese artigiane lapidei, PDF p. 7"
+        "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+        "section": "Nuovo art. 44, seconda tranche imprese artigiane lapidei, PDF pp. 5-6"
       },
       "discriminant": "stone_early_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[5].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[1..7].base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_first_and_second_tranches[5-lapidei-1573.71-1628.71-1678.71]"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_second_tranches_2025_text.py::test_second_tranche_entire_table[lapidei]"
       ],
-      "remediation": "Art. 44 p. 7: '5 € 55 € 50 € 40 € 44 € 189'; the later signed tables of 15 March 2024 pp. 5-6 give artisan stone grade 5 EUR 1,573.71 + EUR 55 = EUR 1,628.71 from March 2024, then + EUR 50 = EUR 1,678.71 from January 2025."
+      "remediation": "Signed 15 March 2024 Art. 44 pp. 5-6: 'Retribuzione Seconda tranche di |Retribuzione'; all seven artisan stone levels use the 1 January 2025 final column. Level 5 goes from EUR 1,628.71 + EUR 50 to EUR 1,678.71. Level 6 prints EUR 47.10 but EUR 1,553.78 + EUR 47.70 = EUR 1,601.48, the signed final column and dated minimum; the printed increment is internally inconsistent by EUR 0.60."
     },
     {
       "id": "base_salary_stone_level_five_2026",
@@ -423,17 +423,17 @@
       "institute": "base_salary",
       "variant": "stone_pmi_early_tranches",
       "source": {
-        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-        "section": "Nuovo art. 44, PMI lapidei, PDF p. 8"
+        "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+        "section": "Nuovo art. 44, seconda tranche PMI lapidei, PDF pp. 10-11"
       },
       "discriminant": "stone_pmi_early_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[5].base_salary_by_subsector.lapidei_pmi",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[1..7].base_salary_by_subsector.lapidei_pmi",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_first_and_second_tranches[5-lapidei_pmi-1584.71-1639.71-1689.71]"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_second_tranches_2025_text.py::test_second_tranche_entire_table[lapidei_pmi]"
       ],
-      "remediation": "Art. 44 p. 8: '5 € 55 € 50 € 40 € 46 € 191'; the later signed tables of 15 March 2024 pp. 10-11 give PMI stone grade 5 EUR 1,584.71 + EUR 55 = EUR 1,639.71 from March 2024, then + EUR 50 = EUR 1,689.71 from January 2025."
+      "remediation": "Signed 15 March 2024 Art. 44 pp. 10-11: 'Retribuzione Seconda tranche di |Retribuzione'; all seven PMI stone levels use the 1 January 2025 final column. Level 5 goes from EUR 1,639.71 + EUR 50 to EUR 1,689.71; level 6 goes from EUR 1,564.27 + EUR 47.70 to EUR 1,611.97."
     },
     {
       "id": "base_salary_stone_pmi_2026",
@@ -545,17 +545,17 @@
       "institute": "base_salary",
       "variant": "wood_pmi_early_tranches",
       "source": {
-        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
-        "section": "Nuovo art. 44, PMI legno, PDF p. 8"
+        "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+        "section": "Nuovo art. 44, seconda tranche PMI legno, PDF p. 8"
       },
       "discriminant": "wood_pmi_early_tranches",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[D].base_salary_by_subsector.legno_pmi",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary_by_subsector.legno_pmi",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_first_and_second_tranches[D-legno_pmi-1505.71-1560.71-1610.71]"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_second_tranches_2025_text.py::test_second_tranche_entire_table[legno_pmi]"
       ],
-      "remediation": "Art. 44 p. 8: 'D € 55 € 50 € 40 € 36 € 181'; the later signed tables of 15 March 2024 pp. 8-9 give PMI wood D EUR 1,505.71 + EUR 55 = EUR 1,560.71 from March 2024, then + EUR 50 = EUR 1,610.71 from January 2025."
+      "remediation": "Signed 15 March 2024 Art. 44 p. 8: 'Retribuzione Seconda tranche di |Retribuzione'; all eight PMI wood levels use the 1 January 2025 final column. Level D goes from EUR 1,560.71 + EUR 50 to EUR 1,610.71; level AS goes from EUR 2,123.33 + EUR 68.02 to EUR 2,191.35."
     },
     {
       "id": "base_salary_wood_pmi_2026",
