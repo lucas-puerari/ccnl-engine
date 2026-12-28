@@ -141,6 +141,10 @@
       {
         "kind": "source",
         "text": "Art. 38 c. 2(a), signed coordinated CCNL PDF p. 93, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il computo delle ferie viene effettuato proporzionando previamente lo scaglione annuale dell’interessato al minor numero di giornate lavorative mediamente prestate nella settimana\". Transformation: with a stated three-day WorkPattern of a five-day full-time week, scale the 20-day annual bracket to 12 days; a horizontal schedule keeps 20 days."
+      },
+      {
+        "kind": "source",
+        "text": "Renewal art. 20, signed PDF p. 41, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022, sha256 144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2: '32 Area 1° Livello 966,60'; 'spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo'; 'è computato, pro quota, in relazione all’eventuale minor servizio retribuito'; 'è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto'. Transformation: caller supplies the one-off EUR 966.60 (or actual proportional amount) as ArrearsEvent at the employer's settlement date; the signed text does not specify a payment month. This pays once and enters TFR; it does not change the recurring monthly minimum."
       }
     ]
   },
@@ -15217,7 +15221,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "985b4986cb6bcde002bfeb56e1ccd99d84c1868236f1aa2e19eb596ded6079e4",
+    "source_hash": "8c057b7b81a5d6f0db65a13e43f3377f482d692f6e5d2aa20ae953cfb3ce1c2b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20218,6 +20222,28 @@
         "findings": [
           "Profile a is EUR 126.62 or EUR 94.95; busy-centre >5h is EUR 151.94 and >6h EUR 169.67. Employer certifies one active cash role.",
           "Risk allowance ceases after more than a month without qualifying duties unless ferie or sickness; past absence is not inferred by the run."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-arrears",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.19",
+          "census.base_salary_2023_una_tantum"
+        ],
+        "scope": "Compared signed renewal art. 20 p. 41 on 2026-12-28T15:21:33+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "EUR 966.60 for 3A1 full paid service; actual paid-service share and payment date are caller facts. The signed article gives no settlement month; the explicit arrears event enters the TFR."
         ],
         "outcome": "confirmed"
       }

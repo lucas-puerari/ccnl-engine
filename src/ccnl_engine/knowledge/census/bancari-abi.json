@@ -158,11 +158,13 @@
         "section": "Renewal art. 20, signed PDF p. 41"
       },
       "discriminant": "in_service_at_2023_signing",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.renewals",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.19; caller ArrearsEvent.amount",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed renewal art. 20, PDF p. 41: \"Gli aumenti mensili per il periodo intercorrente tra il 1° luglio 2023 e il 30 novembre 2023 vengono riconosciuti sotto forma di importo “una tantum”\"; \"spetta alle lavoratrici/lavoratori in servizio alla data di sottoscrizione del presente Accordo\"; \"è sterilizzato ai fini degli istituti contrattuali, tranne che per il trattamento di fine rapporto e per i trattamenti di quiescenza e/o di previdenza aziendale.\" At 3A1 the signed table gives EUR 966.60 for full paid service, reduced for less paid service or part-time. This is a one-off and is NOT five recurring monthly increments; signed amount, eligibility and TFR inclusion remain uncomputed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_2023_arrears_text.py::test_2023_full_service_arrears_on_the_employers_settlement_date"
+      ],
+      "remediation": "Employer supplies settlement date and paid-service share via ArrearsEvent; art. 20 p. 41 gives EUR 966.60 for full-service 3A1, no payment month."
     },
     {
       "id": "base_salary_all_levels",
