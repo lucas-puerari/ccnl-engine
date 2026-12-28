@@ -267,9 +267,22 @@ def home_work_basis(
     supplements = None if work is None else work.time_supplements
     bands = () if supplements is None else supplements.supplement_bands
     rates = {band.code: band.rate.value_at(day) for band in bands}
+    for hours, code, name in (
+        (None if facts is None else facts.night_hours, rules.night_code, "night_hours"),
+        (
+            None if facts is None else facts.holiday_hours,
+            rules.holiday_code,
+            "holiday_hours",
+        ),
+    ):
+        if hours is not None and code is None:
+            reject_home_work(
+                f"HomeWorkFacts.{name}",
+                f"{name} stated without a home work supplement code",
+            )
     return HomeWorkBasis(
-        night_rate=rates.get("TESS_NOTTE", _ZERO),
-        holiday_rate=rates.get("TESS_FESTIVO", _ZERO),
+        night_rate=rates[rules.night_code] if rules.night_code else _ZERO,
+        holiday_rate=rates[rules.holiday_code] if rules.holiday_code else _ZERO,
         hours=None,
         divisor=ccnl.parameters.hourly_divisor.value_at(day),
         rules=rules,

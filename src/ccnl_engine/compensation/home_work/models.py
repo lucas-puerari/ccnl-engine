@@ -33,6 +33,10 @@ class HomeWorkRules(BaseModel):
             accessories (point 6 d: 0.03); ``None`` for a CCNL without one.
         incapacity_share: Additional flat compensation for periods of incapacity,
             on the same tariff earnings; ``None`` when the clause has none.
+        night_code: Code of the night supplement in ``supplement_bands``;
+            ``None`` when the clause does not provide it.
+        holiday_code: Code of the holiday supplement in ``supplement_bands``;
+            ``None`` when the clause does not provide it.
         provenance: The clause.
     """
 
@@ -44,4 +48,6 @@ class HomeWorkRules(BaseModel):
     tfr_share: _Share
     expenses_share: _Share | None = None
     incapacity_share: _Share | None = None
+    night_code: str | None = None
+    holiday_code: str | None = None
     provenance: RuleProvenance

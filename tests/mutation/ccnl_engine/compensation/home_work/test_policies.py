@@ -8,7 +8,9 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
 import pytest
+from pydantic import ValidationError
 
+from ccnl_engine.agreement.models import CCNL
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -239,6 +241,31 @@ def test_the_basis_of_a_home_worker() -> None:
     assert raised.value.field == "PeriodFacts.home_work"
     with pytest.raises(InvalidInputError, match=r"WorkerCategory\.OPERAIO"):
         home_work_basis(_request(), _CCNL, day, WorkerCategory.IMPIEGATO)
+
+
+@pytest.mark.parametrize("name", ["night_hours", "holiday_hours"])
+@pytest.mark.parametrize("hours", [Decimal(0), Decimal(2)])
+def test_a_home_work_hour_without_a_supplement_code_is_rejected(
+    name: str, hours: Decimal
+) -> None:
+    """No code means the stated hours cannot silently earn zero."""
+    facts = HomeWorkFacts(Decimal(1000), **{name: hours})
+    with pytest.raises(InvalidInputError) as raised:
+        home_work_basis(
+            _request(home_work=facts),
+            _CCNL,
+            date(2026, 3, 1),
+            WorkerCategory.OPERAIO,
+        )
+    assert raised.value.field == f"HomeWorkFacts.{name}"
+
+
+def test_home_work_codes_must_name_a_band_in_the_agreement() -> None:
+    """An invalid supplement code fails during agreement validation."""
+    bad = _CCNL.model_dump(mode="json")
+    bad["parameters"]["home_work"]["night_code"] = "NOT_A_BAND"
+    with pytest.raises(ValidationError, match="home_work supplement code"):
+        CCNL.model_validate(bad)
 
 
 @pytest.mark.parametrize(

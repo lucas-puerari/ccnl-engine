@@ -26,7 +26,9 @@ def extra_tfr_quota(ctx: RunContext) -> Decimal:
     Returns:
         That of the non-occasional overtime, nights and holidays of a fixed-term
         worker, of the
-        supplementary hours and of the pay of a home worker.
+        supplementary hours and of the pay of a home worker. Art. 2120 c. 3
+        c.c. and art. 21 c. 5 D.Lgs. 148/2015 count pay lost to a solidarity
+        contract in the TFR of every worker, regardless of collective agreement.
     """
     contract, events = ctx.contract, ctx.request.events
     day = contract.tctx.competence
@@ -35,7 +37,7 @@ def extra_tfr_quota(ctx: RunContext) -> Decimal:
     lost = ctx.request.solidarity_lost_tfr_pay
     solidarity = (
         money(lost / contract.year_rules.tfr.accrual_divisor)
-        if lost is not None and contract.ccnl.meta.ccnl_id == "tessile-smi"
+        if lost is not None
         else 0
     )
     return overtime + nights + supplementary_tfr(ctx) + home_work_tfr(ctx) + solidarity

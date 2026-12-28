@@ -48,3 +48,29 @@ def test_the_quotas_add_up(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert rules.extra_tfr_quota(run) == Decimal(1111)
     assert seen == ["ccnl", "4", ("e",), day]
+
+
+def test_solidarity_lost_pay_counts_for_another_agreement(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The statutory TFR quota is independent of the collective agreement."""
+    contract = SimpleNamespace(
+        ccnl=SimpleNamespace(meta=SimpleNamespace(ccnl_id="another-agreement")),
+        level="4",
+        tctx=SimpleNamespace(competence=date(2026, 3, 1)),
+        year_rules=SimpleNamespace(
+            tfr=SimpleNamespace(accrual_divisor=Decimal("13.5"))
+        ),
+    )
+    run = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=contract,
+            request=SimpleNamespace(events=(), solidarity_lost_tfr_pay=Decimal(1350)),
+        ),
+    )
+    monkeypatch.setattr(rules, "overtime_tfr", lambda *args: Decimal(0))
+    monkeypatch.setattr(rules, "non_ordinary_tfr", lambda *args: Decimal(0))
+    monkeypatch.setattr(rules, "supplementary_tfr", lambda ctx: Decimal(0))
+    monkeypatch.setattr(rules, "home_work_tfr", lambda ctx: Decimal(0))
+    assert rules.extra_tfr_quota(run) == Decimal(100)

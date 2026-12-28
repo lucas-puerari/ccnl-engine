@@ -9,6 +9,7 @@ import pytest
 
 from ccnl_engine.absence.insured.services import _injury_rules
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -44,8 +45,12 @@ def test_one_matching_role_is_selected_and_two_conflict() -> None:
             }
         }
     )
-    with pytest.raises(ValueError, match="more than one injury role applies"):
+    with pytest.raises(
+        InvalidInputError, match="more than one injury role applies"
+    ) as raised:
         _injury_rules(
             context(frozenset({"silk_finishing_superspecialist", "second_specialist"})),
             both,
         )
+    assert raised.value.field == "Employment.roles"
+    assert raised.value.feature == "workplace_injury"

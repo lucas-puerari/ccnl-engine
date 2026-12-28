@@ -96,6 +96,7 @@ class CCNL(BaseModel):
         self._assert_limitation_levels()
         self._assert_divergence_limitations()
         self._assert_hourly_allowances()
+        self._assert_home_work_supplements()
         assert_series_coverage(self.levels, self.parameters)
         return self
 
@@ -279,6 +280,25 @@ class CCNL(BaseModel):
                 {lv.code for lv in self.levels},
                 {a.code for lv in self.levels for a in lv.fixed_allowances},
             )
+
+    def _assert_home_work_supplements(self) -> None:
+        """Reject home-work supplement codes without a matching band.
+
+        Raises:
+            ValueError: A code names no supplement band.
+        """
+        home = self.parameters.home_work
+        if home is None:
+            return
+        supplements = (
+            None if self.work_rules is None else self.work_rules.time_supplements
+        )
+        bands = () if supplements is None else supplements.supplement_bands
+        codes = {band.code for band in bands}
+        for code in (home.night_code, home.holiday_code):
+            if code is not None and code not in codes:
+                msg = f"home_work supplement code {code!r} has no supplement band"
+                raise ValueError(msg)
 
     def _assert_provenance_complete(self) -> None:
         """Verify that every rule in a schema-0.5 file carries provenance.

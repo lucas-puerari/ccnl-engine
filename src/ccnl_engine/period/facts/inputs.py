@@ -105,6 +105,8 @@ class PeriodFacts:
             of the paga base.  ``None`` is unknown: the run then has a
             ``missing_fact`` blocker.  Zero is a month without percentage.
         solidarity_lost_tfr_pay: TFR-relevant pay lost to a solidarity contract
+            for any worker, under art. 2120 c. 3 c.c. and art. 21 c. 5
+            D.Lgs. 148/2015, regardless of collective agreement
             in this month. The caller supplies the amount of the lost pay, not
             the already earned pay; it is not taxable remuneration.
         home_work: What the work handed back in the month earned a home worker by

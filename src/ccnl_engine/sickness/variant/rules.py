@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.integration.models import SicknessRules, SicknessRulesChange
 
 if TYPE_CHECKING:
@@ -179,6 +180,9 @@ def with_sickness_variant(
     Returns:
         ``ccnl`` unchanged, or a copy whose ``sickness_rules`` are the rules
         of the worker's kind.
+
+    Raises:
+        InvalidInputError: More than one sickness role applies.
     """
     ccnl = _with_leave_of_kind(
         _with_injury_of_kind(
@@ -190,14 +194,15 @@ def with_sickness_variant(
     work = ccnl.work_rules
     if work is None:
         return ccnl
-    rules = next(
-        (
-            work.sickness_rules_by_role[role]
-            for role in sorted(roles or ())
-            if role in work.sickness_rules_by_role
-        ),
-        None,
-    )
+    matching = [
+        work.sickness_rules_by_role[role]
+        for role in sorted(roles or ())
+        if role in work.sickness_rules_by_role
+    ]
+    if len(matching) > 1:
+        msg = "more than one sickness role applies"
+        raise InvalidInputError(msg, field="Employment.roles", feature="sickness")
+    rules = matching[0] if matching else None
     if rules is None and level_code is not None:
         rules = work.sickness_rules_by_level.get(level_code)
     if rules is None and isinstance(contract_type, Apprentice):

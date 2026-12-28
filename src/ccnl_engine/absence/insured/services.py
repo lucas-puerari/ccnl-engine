@@ -22,6 +22,7 @@ from ccnl_engine.absence.insured.weather.services import weather_terms
 from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
 from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.variable_pay.reflection.services import (
@@ -227,7 +228,7 @@ def _injury_rules(
         The insured absence rules, with the matching role's injury clause.
 
     Raises:
-        ValueError: More than one injury role applies.
+        InvalidInputError: More than one injury role applies.
     """
     rules = of_section(
         None if work is None else work.insured_absence, ctx.request.employer
@@ -240,7 +241,9 @@ def _injury_rules(
         ]
         if len(matched) > 1:
             msg = "more than one injury role applies"
-            raise ValueError(msg)
+            raise InvalidInputError(
+                msg, field="Employment.roles", feature="workplace_injury"
+            )
         if matched:
             rules = rules.model_copy(update={"injury": matched[0]})
     return rules
