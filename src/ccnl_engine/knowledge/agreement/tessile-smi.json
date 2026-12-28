@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "103884ba6c45a33428888209e2e85c21508c1338ad0d9dac8842937f88458268",
+    "source_hash": "a8f73cca1683b6344c6e5e00bc3aaafde3dde7b5cde81c82baae974a9a376111",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8291,7 +8291,6 @@
         "scope": "2026-12-28T18:14:35.983442+01:00 Art. 34, signed 2022 PDF p. 53, flexibility premium.",
         "independence": "same_process",
         "checked": [
-          "work_rules.time_supplements.overtime_bands",
           "census.working_time_flex_ordinary_12_15"
         ],
         "sources": [
@@ -8314,7 +8313,6 @@
         "scope": "2026-12-28T18:14:35.983442+01:00 Art. 35, signed 2022 PDF p. 55, flexibility premium.",
         "independence": "same_process",
         "checked": [
-          "work_rules.time_supplements.overtime_bands",
           "census.working_time_flex_urgent_21"
         ],
         "sources": [
