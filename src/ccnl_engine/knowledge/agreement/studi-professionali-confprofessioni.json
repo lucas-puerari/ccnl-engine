@@ -5658,11 +5658,11 @@
                   "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
                   "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
                 },
-                "page": "13",
-                "section": "Art. 113, maternity leave top-up; transitional paragraph 2, page 20",
-                "quote": "Per gli eventi verificatisi a partire dalla data di stipula del presente accordo l’indennità di maternità corrisposta dall’INPS per i periodi previsti dall’art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l’indennità economica dell’INPS non raggiunga un importo superiore."
+                "page": "13, 20",
+                "section": "Art. 113, maternity leave top-up; transitional paragraph 2",
+                "quote": "Per gli eventi verificatisi a partire dalla data di stipula del presente accordo l’indennità di maternità corrisposta dall’INPS per i periodi previsti dall’art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l’indennità economica dell’INPS non raggiunga un importo superiore. [...] Le modifiche agli articoli 95 e 113 e all’Allegato C si applicano, rispettivamente, alle prestazioni di lavoro straordinario effettuate, ai periodi di congedo di maternità fruiti e alle assemblee svolte a decorrere dalla medesima data."
               },
-              "transformation": "From the signing day for each day of maternity leave taken, replace 90% by 100% of gross ordinary pay; subtract the whole INPS indemnity including the twelfths of the thirteenth and fourteenth months, as under the pre-existing reading. A leave begun before the change gets the new target for its days from the change.",
+              "transformation": "DECLARED READING in favour of the worker: paragraph 2 on page 20 is the transitional rule and dates the leave periods taken, including those of a leave begun earlier, despite 'eventi verificatisi' on page 13. From signing day each leave day targets 100% rather than 90% of gross ordinary pay; subtract the whole INPS indemnity including the twelfths of the thirteenth and fourteenth months. At level 3 on EUR 1,770.37 and INPS EUR 1,652.35, a full month begun before signing gains EUR 118.02 compared with 90%.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -8208,6 +8208,32 @@
         ],
         "findings": [
           "15 dated requirements inventoried; unsupported amounts link to open limitations and are not represented as implemented."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-second-round",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Redacted scan pages 8-10, 13, 15, 18-20; dual cohort, scoped unresolved sick pay and transitional maternity reading.",
+        "independence": "same_process",
+        "checked": [
+          "census.renewal_first_third_apprentices",
+          "coverage.notes.31",
+          "coverage.notes.34",
+          "work_rules.insured_absence.maternity"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Old apprentice cohorts retain earlier percentages; new dual tracks distinguish employer training and school hours.",
+          "A healthy December or January run has no qualifying sickness blocker. Intensive-support disability attribution and paid-day cap remain unimplemented; maternity transitional rule governs leave days already begun."
         ]
       }
     ],
