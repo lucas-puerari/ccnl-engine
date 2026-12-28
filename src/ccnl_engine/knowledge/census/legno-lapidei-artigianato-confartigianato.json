@@ -1004,6 +1004,23 @@
       "remediation": "Art. 50, 2014 CCNL PDF p. 50: \"un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS\": paid leave of a monthly-paid worker, with the INPS share included rather than added; the monthly wage and accruals continue without a separate additional wage item. Eligibility is expressly limited to a worker NOT in probation (\"non in prova\"); caller must not attribute the contractual 80 paid hours during probation. The 2022 renewal art. 50 extends this same paid leave to either party to a civil union; no contractual marriage-leave payment is due in probation, and wages for time actually worked are unaffected."
     },
     {
+      "id": "maternity_seniority_accrual_2024",
+      "institute": "maternity",
+      "variant": "seniority_accrual_2024",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Art. 51, added paragraph"
+      },
+      "discriminant": "seniority_accrual_2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_maternity_seniority_text.py::test_maternity_month_counts_for_the_biennial_step"
+      ],
+      "remediation": "2024 art. 51 p. 4: \"I periodi di congedo di cui al presente articolo sono utili agli effetti dell’anzianità di servizio utile ai fini dell’applicazione degli istituti contrattuali disciplinati dal presente CCNL.\" March maternity counts toward two years since hire; wood D earns EUR 14.30 of seniority pay."
+    },
+    {
       "id": "maternity_supplement_100_net",
       "institute": "maternity",
       "variant": "supplement_100_net",
@@ -2013,6 +2030,23 @@
       "remediation": "2024 art. 99 p. 6 says '15 giorni lavorativi': level 7 counts fifteen working days, skipping the national holiday on 6 April 2026; notice from 4 April ends 27 April rather than 24 April. The engine counts the stated five-day week and national holidays."
     },
     {
+      "id": "termination_notice_stone_office_start",
+      "institute": "termination_notice",
+      "variant": "stone_office_start",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Art. 99, impiegati"
+      },
+      "discriminant": "stone_office_start",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_office_notice_starts_at_the_next_half_month"
+      ],
+      "remediation": "2024 art. 99 p. 6: \"Per gli impiegati i termini di disdetta decorrono dalla metà o dalla fine di ciascun mese.\" A stone level 5 office notice given 10 March starts 16 March and ends 15 April, rather than starting 11 March; the employer states the termination act."
+    },
+    {
       "id": "termination_notice_wood_impiegati",
       "institute": "termination_notice",
       "variant": "wood_impiegati",
@@ -2062,6 +2096,23 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "2014 signed CCNL art. 100 PDF p. 74: \"Per l'anzianità precedentemente al 31 dicembre 1989 valgono, in ogni caso, Je norme contrattuali\". This reserves pre-1990 already accrued entitlements under other applicable agreements; it specifies no rate for work performed today. A 2026 hire's accrual is statutory 1/13.5 as exercised by tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_stone_legacy_rule_does_not_change_2026_accrual. Any historical balance must be supplied by the caller, not reconstructed from this text."
+    },
+    {
+      "id": "termination_tfr_stone_paid_notice",
+      "institute": "termination_tfr",
+      "variant": "stone_paid_notice",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Art. 99, TFR"
+      },
+      "discriminant": "stone_paid_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_paid_notice_does_not_extend_tfr_seniority"
+      ],
+      "remediation": "2024 art. 99 p. 6: \"Il periodo di preavviso, se sostituito dalla corrispondente indennità, non è computabile nell'anzianità agli effetti del trattamento di fine rapporto.\" A 31 March exit pays the notice indemnity through 30 April, but stone level 5 TFR quota is EUR 171.82 on service ending in March, without an April service quota."
     },
     {
       "id": "termination_tfr_wood_impiegati",
@@ -2285,9 +2336,10 @@
       "calculation": "una_tantum",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_wood_and_stone"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_wood_and_stone",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_reductions_and_apprentice_dates"
       ],
-      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 130.00 at a full level; no one-off-specific prior-payment input exists."
+      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 130.00 at a full level; no one-off-specific prior-payment input exists. 2024 art. 44 p. 7: \"L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate.\" The employer states covered months lost to these causes: seven of fourteen months lost reduce a EUR 65 installment to EUR 32.50."
     },
     {
       "id": "union_dues_delegated_2022",

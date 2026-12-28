@@ -130,6 +130,13 @@ def test_2024_one_off_wood_and_stone() -> None:
     ) == Decimal(130)
 
 
+def test_2024_one_off_reductions_and_apprentice_dates() -> None:
+    """Art. 44 p. 7: two EUR 45.50 apprentice payments; reduce stated losses."""
+    assert _paid(2024, 4, "lapidei", "5", apprentice=True) == Decimal("45.50")
+    assert _paid(2024, 5, "lapidei", "5", apprentice=True) == Decimal("45.50")
+    assert _paid(2024, 4, "lapidei", "5", reduced_months=Decimal(7)) == Decimal("32.50")
+
+
 def test_2018_and_2022_one_off_on_exit() -> None:
     """Both Art. 44 clauses pay the future EUR 75 to a worker who leaves."""
     assert _paid(

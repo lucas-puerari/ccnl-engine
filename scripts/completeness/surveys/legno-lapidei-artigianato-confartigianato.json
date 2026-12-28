@@ -437,6 +437,17 @@
       ]
     },
     {
+      "id": "maternity",
+      "variant": "seniority_accrual_2024",
+      "clause": "Art. 51, added paragraph",
+      "text": 1,
+      "page": 4,
+      "quote": "I periodi di congedo di cui al presente articolo sono utili agli effetti dell’anzianità di servizio utile ai fini dell’applicazione degli istituti contrattuali disciplinati dal presente CCNL.",
+      "requirement_ids": [
+        "maternity_seniority_accrual_2024"
+      ]
+    },
+    {
       "id": "night_work",
       "variant": "stone_nonshift",
       "clause": "Art. 29 bis",
@@ -888,6 +899,17 @@
       ]
     },
     {
+      "id": "termination_tfr",
+      "variant": "stone_paid_notice",
+      "clause": "Art. 99, TFR",
+      "text": 1,
+      "page": 6,
+      "quote": "Il periodo di preavviso, se sostituito dalla corrispondente indennità, non è computabile nell'anzianità agli effetti del trattamento di fine rapporto.",
+      "requirement_ids": [
+        "termination_tfr_stone_paid_notice"
+      ]
+    },
+    {
       "id": "thirteenth_month",
       "variant": "all",
       "clause": "Arts. 47 e 47 bis",
@@ -992,7 +1014,7 @@
       "clause": "Nuovo articolo, congedi donne vittime di violenza",
       "text": 1,
       "page": 3,
-      "quote": "Durante questi 2 mesi la lavoratrice ha diritto ad una indennità erogata dall'azienda, pari al 30% della retribuzione tabellare.",
+      "quote": "L'indennità di cui al periodo precedente non ha effetti sugli istituti indiretti e differiti.",
       "requirement_ids": [
         "violence_leave_additional_two_months"
       ]
@@ -1388,7 +1410,7 @@
       "clause": "Nuovo art. 44",
       "text": 1,
       "page": 7,
-      "quote": "interessato, pari a 130 euro.",
+      "quote": "L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite. L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate.",
       "requirement_ids": [
         "una_tantum_2024"
       ]
@@ -1655,6 +1677,17 @@
       "quote": "Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato; in caso di malattia insorta durante il periodo di preavviso, il rapporto prosegue fino al termine del preavviso stesso.",
       "requirement_ids": [
         "termination_notice_apprentice_2018"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "stone_office_start",
+      "clause": "Art. 99, impiegati",
+      "text": 1,
+      "page": 6,
+      "quote": "Per gli impiegati i termini di disdetta decorrono dalla metà o dalla fine di ciascun mese.",
+      "requirement_ids": [
+        "termination_notice_stone_office_start"
       ]
     },
     {
@@ -2048,6 +2081,14 @@
       "page": 8,
       "quote": "In considerazione di quanto sopra tali importi cessano di essere corrisposti con la retribuzione relativa al mese di maggio 2022.",
       "reason": "Employer-specific historical advances ended in May 2022; no additional payment is due in a current run. An employer-confirmed advance is offset against the 2022 installment."
+    },
+    {
+      "institute": "historical_2022_stone_pmi_tranche",
+      "clause": "Nuovo art. 44, PMI lapidei",
+      "text": 7,
+      "page": 9,
+      "quote": "5 50€ 30€ 80€",
+      "reason": "The May and September 2022 stone PMI increments were superseded by the later 2024 stone minima. They add EUR 0 to a current payroll run, rather than another EUR 80 to the applicable table."
     }
   ],
   "perimeter_verified": false,

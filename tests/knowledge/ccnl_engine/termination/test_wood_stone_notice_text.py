@@ -5,7 +5,10 @@ half-month boundary. Wood D operaio: one calendar month from any day.
 Stone 7 operaio: fifteen working days, not fifteen calendar days.
 """
 
+from __future__ import annotations
+
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
@@ -160,3 +163,42 @@ def test_wood_manual_f_has_fifteen_days_not_a_month() -> None:
     assert f.inputs["notice_last_day"] == "2026-03-25"
     assert f.inputs["notice_days"] == "15"
     assert d.inputs["notice_days"] == "31"
+
+
+def test_stone_office_notice_starts_at_the_next_half_month() -> None:
+    """Art. 99 p. 6: an act on 10 March starts on 16 March, not 11 March."""
+    due = decision(
+        terminate(
+            Leaver(
+                _ID,
+                "5",
+                date(2024, 1, 1),
+                WorkerCategory.IMPIEGATO,
+                subsector="lapidei",
+            ),
+            date(2026, 3, 10),
+        ),
+        "notice_indemnity_due",
+    )
+    assert due.inputs["notice_first_day"] == "2026-03-16"
+    assert due.inputs["notice_last_day"] == "2026-04-15"
+    assert due.amount == Decimal("1875.75")
+
+
+def test_stone_paid_notice_does_not_extend_tfr_seniority() -> None:
+    """Art. 99 p. 6: an indemnified month is not an extra month of service."""
+    result = terminate(
+        Leaver(
+            _ID,
+            "5",
+            date(2026, 1, 1),
+            WorkerCategory.IMPIEGATO,
+            subsector="lapidei",
+        ),
+        date(2026, 3, 31),
+    )
+    due = decision(result, "notice_indemnity_due")
+    (tfr,) = (item for item in result.decisions if item.capability == "tfr")
+    assert due.amount == Decimal("1861.94")
+    assert due.inputs["notice_last_day"] == "2026-04-30"
+    assert tfr.inputs["quota"] == Decimal("171.82")
