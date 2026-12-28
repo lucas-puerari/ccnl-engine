@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "3fb069fa95d085324cd7a88414f59a24bca3c16164cab625c73e8d7def0db250",
+    "source_hash": "02838eb5fa752afbee1a8e35ec47ade30965d5701d05920f516b8b6f845a1f9d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16968,7 +16968,42 @@
           }
         }
       },
-      "vertical_week_prorated": true
+      "vertical_week_prorated": true,
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "7.4"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "256",
+              "section": "Art. 108 c. 7",
+              "quote": "A far tempo dal 1° gennaio 2001 viene riconosciuta annualmente una giornata di riduzione d’orario, da utilizzarsi inderogabilmente, da parte di ciascuna lavoratrice/lavoratore, previo preavviso alla competente Direzione, nell’arco dell’anno medesimo sotto forma di permesso retribuito anche frazionabile, nel limite minimo di un’ora."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T18:02:15+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:02:15+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annual-reduction"
+            },
+            "transformation": "Credit a 7.4-hour paid workday each year in the ROL bucket, as an annual credit; art. 114 c. 15 defines the 7.4-hour common day. The worker must request time off and fractions cannot be below one hour."
+          }
+        }
+      ]
     },
     "leave_rules_by_category": {
       "quadro": {
@@ -24045,6 +24080,27 @@
           "Incapacity has three pension columns and distinct service fractions. Fractional service years not specified; the data counts completed years."
         ],
         "outcome": "corrected"
+      },
+      {
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 108 c. 7 annual paid day, signed coordinated PDF p. 256. Checked at 2026-12-28T18:02:15+01:00.",
+        "checked": [
+          "census.leave_annual_reduction"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "One annual paid day is 7.4 hours at the common daily hours; fraction of a used day cannot be under one hour."
+        ],
+        "outcome": "corrected",
+        "id": "2026-12-28-gpt-6-sol-annual-reduction"
       }
     ]
   }

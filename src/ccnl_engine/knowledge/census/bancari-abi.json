@@ -916,11 +916,13 @@
         "section": "Art. 108 comma 7"
       },
       "discriminant": "annual_reduction",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant annual one paid worktime-reduction day and bank hour options. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
+      "calculation": "annual paid day credited as ROL hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_annual_paid_day_is_credited_as_hours"
+      ],
+      "remediation": "Art. 108 c. 7, p. 256: one-hour minimum for fractions of the 7.4-hour day is not enforced when taking leave."
     },
     {
       "id": "leave_dsa_child_hours",
