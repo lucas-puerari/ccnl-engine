@@ -66,7 +66,13 @@ def test_fourteen_fifteen_and_may_june(start: date, share: Decimal) -> None:
 
 
 def test_termination_in_the_reference_period() -> None:
-    """May 14 gives 11 months (82.50); May 15 gives 12 (90)."""
+    """May 14 yields 11/12 of EUR 90 = 82.50; May 15 yields EUR 90.
+
+    Art. 3 bis c. 5 explicitly includes workers who cease during the reference
+    period but c. 3 names June for payment and does not specify when a former
+    worker receives it. Reading: settle it at departure, up to EUR 100 at
+    levels Q-2 before June, rather than omit their accrued entitlement.
+    """
     for end, expected in (
         (date(2029, 5, 14), Decimal("82.50")),
         (date(2029, 5, 15), Decimal("90.00")),
