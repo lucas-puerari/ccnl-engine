@@ -35,6 +35,7 @@ from ccnl_engine.events import (
     BonusEvent,
     ExtraordinaryLeaveEvent,
     NightShiftEvent,
+    NoticeIndemnityEvent,
     PeriodId,
     SicknessEpisode,
     TerminationTFREvent,
@@ -49,6 +50,7 @@ from ccnl_engine.inputs import (
     EmploymentPeriod,
     FamilyComposition,
     FixedTerm,
+    HomeWorkFacts,
     InpsBaseYtd,
     NaspiCase,
     NaspiExclusion,
@@ -56,6 +58,7 @@ from ccnl_engine.inputs import (
     OpeningBalances,
     PensionFundEnrolment,
     PeriodState,
+    Permanent,
     PriorYearTaxFacts,
     SeniorityFact,
     SenioritySource,
@@ -73,6 +76,7 @@ from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from tests.integration.ccnl_engine.default.event.builders import (
     absence_cases,
+    child_sickness_cases,
 )
 from tests.integration.ccnl_engine.default.fact.builders import (
     employer_cases,
@@ -174,6 +178,32 @@ def _edilizia_operaio(province: str | None) -> PeriodInput:
     return replace(_january(employment), facts=facts)
 
 
+def _saturday_absence(week_days: int | None) -> PeriodInput:
+    """Build the January run of Commercio VII without pay on the 16th and 17th.
+
+    The month pays less than the INPS minimum; Friday and Saturday are one
+    day of a week of five and two of a week of six.
+
+    Returns:
+        The run with the days of the week, or without them.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="commercio-confcommercio",
+        level_code="7",
+        full_time_week_days=week_days,
+    )
+    absence = AbsenceEvent(
+        date(2026, 1, 16),
+        Decimal(16),
+        end_date=date(2026, 1, 17),
+        suspends_accrual=False,
+        no_pay_due=True,
+        working_days=2,
+    )
+    return _january(employment, events=(absence,))
+
+
 def _panificazione(province: str | None) -> PeriodInput:
     """Build the January run of a panificazione operaio of level A2.
 
@@ -193,12 +223,46 @@ def _panificazione(province: str | None) -> PeriodInput:
     return replace(run, facts=replace(run.facts, work_province=province))
 
 
-def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
+#: The lifts of the building with the on-call duty a full-time contract includes.
+_ON_CALL = {"on_call": Decimal(1), "lifts": Decimal(2)}
+
+
+_TEACHER = replace(
+    CONCIA_D2,
+    ccnl_id="scuole-materne-fism",
+    level_code="VI",
+    category=None,
+    roles=frozenset(),
+)
+
+
+def _dismissed_on_call(worked: Decimal | None) -> PeriodInput:
+    """Build the January run of an intermittent teacher FISM lets go.
+
+    Returns:
+        The run whose notice is a tenth of the hours ``worked`` in a year.
+    """
+    ended = date(2026, 1, 31)
+    employment = replace(
+        _TEACHER,
+        roles=frozenset({"lavoro_intermittente"}),
+        employment_period=EmploymentPeriod(
+            date(2024, 1, 1), ended, TerminationCause.DISMISSAL, just_cause=False
+        ),
+    )
+    act = NoticeIndemnityEvent(ended, hours_worked_last_year=worked)
+    return _january(employment, events=(act,))
+
+
+def _portieri(
+    lodging: ServiceLodging | None, tasks: dict[str, Decimal] | None = None
+) -> PeriodInput:
     """Build the January run of a Portieri A2 with a service lodging.
 
     The lodging stated in full adds its fringe benefit; one left out, or
     without its rendita or expenses, adds the non-blocking notice
-    ``service_lodging``, no blocker.
+    ``service_lodging``, no blocker.  So does the notice of the tasks left
+    unstated.
 
     Returns:
         The run with every other fact explicit.
@@ -209,8 +273,33 @@ def _portieri(lodging: ServiceLodging | None) -> PeriodInput:
         level_code="A2",
         category=None,
         service_lodging=lodging,
+        assigned_tasks=tasks,
     )
     return _january(employment)
+
+
+def _old_service(keeps: bool | None) -> PeriodInput:
+    """Build a run hired in 1995 with a service recognised from 1980.
+
+    The element of 1983 of Unionchimica (art. 22) is for who was in service by 5
+    February 1987: the recognised service alone does not say whether it was.
+
+    Returns:
+        The request with the fact stated, or left to its default.
+    """
+    return _january(
+        Employment(
+            ccnl_id="chimica-affini-pmi-unionchimica",
+            level_code="F",
+            contract_type=Permanent(),
+            category=WorkerCategory.IMPIEGATO,
+            seniority=SeniorityFact.since(
+                date(1980, 1, 1), SenioritySource.EMPLOYER_RECORDS
+            ),
+            employment_period=EmploymentPeriod(date(1995, 1, 1)),
+            legacy_pay_element=keeps,
+        )
+    )
 
 
 def _domestic(pattern: WorkPattern | None) -> PeriodInput:
@@ -290,6 +379,23 @@ def _service_percentage(received: Decimal | None) -> PeriodInput:
     return replace(_january(employment), facts=facts)
 
 
+def _home_work(work: HomeWorkFacts | None) -> PeriodInput:
+    """Build the January run of a home worker of the Area comunicazione.
+
+    Returns:
+        The run with every other fact explicit.
+    """
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="comunicazione-artigianato-confartigianato",
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"lavorante_a_domicilio"}),
+    )
+    facts = replace(FACTS, home_work=work, presence_days=20)
+    return replace(_january(employment), facts=facts)
+
+
 def _studi_fourteenth(amount: Decimal | None) -> PeriodInput:
     """Build the June fourteenth of a worker employed at contract entry.
 
@@ -316,6 +422,26 @@ def _employment_pair(
     true: Employment, default: Employment, names: str | None = None
 ) -> DefaultCase:
     return DefaultCase(_january(true), _january(default), names)
+
+
+def _nurse_pair(
+    true: WorkEvent, default: WorkEvent, names: str | None = None
+) -> DefaultCase:
+    """Return the January runs of a nurse, whose ente pays the leaves itself.
+
+    Returns:
+        The runs with ``true`` and with ``default``.
+    """
+    nurse = replace(
+        CONCIA_D2,
+        ccnl_id="sanita-aran",
+        level_code="PROFESSIONISTI",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"infermiere"}),
+    )
+    return DefaultCase(
+        _january(nurse, events=(true,)), _january(nurse, events=(default,)), names
+    )
 
 
 def _event_pair(
@@ -826,6 +952,14 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
                 opening_state=fresh_tax_year(),
             ),
         ),
+        _employment_pair(_TEACHER, replace(_TEACHER, employment_period=None)),
+    ),
+    "NoticeIndemnityEvent.hours_worked_last_year": (
+        DefaultCase(
+            _dismissed_on_call(Decimal(400)),
+            _dismissed_on_call(None),
+            "hours_worked_last_year",
+        ),
     ),
     "Employment.weekly_hours": (
         _employment_pair(
@@ -848,6 +982,9 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             _CONFAPI_HOLIDAYS,
             replace(_CONFAPI_HOLIDAYS, holiday_company_offset=None),
         ),
+    ),
+    "Employment.legacy_pay_element": (
+        DefaultCase(_old_service(False), _old_service(None), "legacy_pay_element"),
     ),
     "Employment.qualifying_shifts": (
         _employment_pair(
@@ -972,6 +1109,18 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             "service_percentage_pay",
         ),
     ),
+    "PeriodFacts.home_work": (
+        DefaultCase(
+            _home_work(HomeWorkFacts(Decimal(0))), _home_work(None), "home_work"
+        ),
+    ),
+    "HomeWorkFacts.measured_hours": (
+        DefaultCase(
+            _home_work(HomeWorkFacts(Decimal(1300), measured_hours=Decimal(80))),
+            _home_work(HomeWorkFacts(Decimal(1300))),
+            "measured_hours",
+        ),
+    ),
     "PeriodFacts.hourly_pay_elements": (
         DefaultCase(_par_expiry(Decimal(0)), _par_expiry(None), "hourly_pay_elements"),
     ),
@@ -999,8 +1148,16 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             "meal_benefit_days",
         ),
     ),
+    "Employment.full_time_week_days": (
+        DefaultCase(
+            _saturday_absence(5), _saturday_absence(None), "full_time_week_days"
+        ),
+    ),
     "Employment.work_pattern": (
         DefaultCase(_domestic(_MONDAY_TO_FRIDAY), _domestic(None)),
+    ),
+    "Employment.assigned_tasks": (
+        DefaultCase(_portieri(_LODGING, _ON_CALL), _portieri(_LODGING)),
     ),
     "Employment.service_lodging": (DefaultCase(_portieri(_LODGING), _portieri(None)),),
     "ServiceLodging.cadastral_income": (
@@ -1162,8 +1319,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(
             _apprenticeship_credit(36),
             _apprenticeship_credit(None),
-            "apprenticeship_months",
-            PayrollEngine(repository=_FractionalCreditRepository()),
+            engine=PayrollEngine(repository=_FractionalCreditRepository()),
         ),
     ),
     "FixedTerm.planned_months": tuple(
@@ -1211,6 +1367,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(_pharmacist(career), _pharmacist(None)) for career in (0, 200)
     ),
     **absence_cases(_event_pair),
+    **child_sickness_cases(_nurse_pair),
     **fixed_term_cases(_employment_pair),
     **pension_cases(_employment_pair, _january, DefaultCase),
     **employer_cases(_january, DefaultCase),

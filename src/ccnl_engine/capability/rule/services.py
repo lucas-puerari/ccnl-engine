@@ -5,6 +5,10 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING
 
+from ccnl_engine.capability.rule.contribution.services import (
+    insured_group_rules,
+    sick_pay_supplement_rules,
+)
 from ccnl_engine.capability.rule.leave.services import (
     _leave_rules,
     _termination_leave_rules,
@@ -61,16 +65,16 @@ def _salary_rules(ctx: RunContext) -> tuple[Rule, ...]:
         months in force, the accrual rule that decided a rateo, the
         partial-month or hourly rules and the percentages on the hours.
     """
-    ccnl, level = ctx.contract.ccnl, ctx.contract.level
-    day = ctx.contract.tctx.competence
+    ccnl, level, tctx = ctx.contract.ccnl, ctx.contract.level, ctx.contract.tctx
     name = _name(ccnl.ruleset, f"ccnl/{ccnl.meta.ccnl_id}")
     prefix = f"{name}:levels[{level.code}]"
+    months = ccnl.parameters.additional_months.period_at(tctx.competence)
     rules: list[Rule] = [
         (
             f"{prefix}.base_salary[{period.valid_from}]",
             period.provenance or level.provenance,
         )
-        for period in _in_force(level.base_salary.period_at(day))
+        for period in _in_force(level.base_salary.period_at(tctx.pay))
     ]
     rules.extend(
         (f"{prefix}.fixed_allowances[{a.code}]", a.provenance or level.provenance)
@@ -78,7 +82,7 @@ def _salary_rules(ctx: RunContext) -> tuple[Rule, ...]:
     )
     rules.extend(
         (f"{name}:additional_months[{period.valid_from}]", period.provenance)
-        for period in _in_force(ccnl.parameters.additional_months.period_at(day))
+        for period in _in_force(months)
     )
     rules.extend(accrual_rules(ctx))
     rules.extend(ctx.proration.rules)
@@ -88,31 +92,6 @@ def _salary_rules(ctx: RunContext) -> tuple[Rule, ...]:
 
 def _in_force(period: ValidityPeriod | None) -> tuple[ValidityPeriod, ...]:
     return () if period is None else (period,)
-
-
-def _sick_pay_supplement(ctx: RunContext, inps_name: str) -> tuple[Rule, ...]:
-    """Return the additional sickness contribution of the regime of the CCNL.
-
-    Returns:
-        ``<inps>:inps.sick_pay_supplements[<regime>]`` with its record; empty
-        when the CCNL names no regime or the year has no ordinary rates.
-    """
-    work = ctx.contract.ccnl.work_rules
-    sickness = None if work is None else work.sickness_rules
-    regime = None if sickness is None else sickness.inps_regime
-    inps = ctx.contract.year_rules.inps
-    named = next(
-        (r for r in ctx.repo.load_sick_pay_rates().regimes if r.id == regime), None
-    )
-    if (
-        regime is None
-        or inps is None
-        or not (named is None or named.additional_contribution)
-    ):
-        return ()
-    supplement = inps.sick_pay_supplements.get(regime)
-    record = None if supplement is None else supplement.provenance
-    return ((f"{inps_name}:inps.sick_pay_supplements[{regime}]", record),)
 
 
 def contract_rules(ctx: RunContext) -> dict[str, tuple[Rule, ...]]:
@@ -141,6 +120,7 @@ def contract_rules(ctx: RunContext) -> dict[str, tuple[Rule, ...]]:
             _provenance(rules.domestic_contributions),
         ),
         (f"{inps_name}:inps.minimum_base", _provenance(minimum)),
+        *insured_group_rules(ctx, inps_name),
     )
     tax_name = _name(rules.ruleset, f"tax/{rules.year}")
     fixed_term: tuple[Rule, ...] = (
@@ -162,7 +142,7 @@ def contract_rules(ctx: RunContext) -> dict[str, tuple[Rule, ...]]:
             ),
         ),
         "inps_employee": inps + additional_ivs_rules(inps_name, rules.inps),
-        "inps_employer": inps + fixed_term + _sick_pay_supplement(ctx, inps_name),
+        "inps_employer": inps + fixed_term + sick_pay_supplement_rules(ctx, inps_name),
         "ivs_ceiling_eligibility": (
             (
                 f"{inps_name}:inps.ceiling",

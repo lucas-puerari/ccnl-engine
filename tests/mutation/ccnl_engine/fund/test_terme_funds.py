@@ -3,7 +3,7 @@
 Base 852.62 + contingenza 510.89 = 1363.51; each observatory share
 is 0.10% = 1.36 after cent rounding. FONTUR annual 120/24 accrues
 10 employer and 2 worker per ordinary month: total 11.36 employer and
-3.36 worker (before: 0/0). The one-time enrolment fee is not accrued.
+3.36 worker (before: 0/0). No enrolment fee: hired in 2025.
 """
 
 from datetime import date
@@ -72,7 +72,8 @@ def test_unpaid_health_fund_owes_the_wage_element() -> None:
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("1.36")
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYEE) == Decimal("1.36")
     assert any(
-        item.item_id.startswith("fontur_terme_element_") and item.amount == Decimal(16)
+        item.item_id.startswith("allowance_fontur_terme_element_")
+        and item.amount == Decimal(16)
         for item in result.pay_items
     )
 
@@ -81,8 +82,6 @@ def test_unpaid_health_fund_owes_the_wage_element() -> None:
 def test_unpaid_health_fund_element_also_applies_to_fourteenth() -> None:
     """The EUR 16 wage element is owed for 14 instalments, not fund shares."""
     result = _run(frozenset(), fourteenth=True)
+    paid = _run(frozenset({"fontur_terme"}), fourteenth=True)
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == 0
-    assert any(
-        item.item_id.startswith("fontur_terme_element_") and item.amount == Decimal(16)
-        for item in result.pay_items
-    )
+    assert result.period_gross - paid.period_gross == Decimal(16)

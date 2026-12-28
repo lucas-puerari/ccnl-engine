@@ -5,8 +5,9 @@ netta [...] per i primi 6 mesi e metà di essa per i successivi 6 mesi."
 "Il trattamento economico sopra stabilito cesserà qualora [...] durante 30
 mesi consecutivi i 12 mesi"; the job is kept 15 months within 30.
 
-Months of 30 days: days 1-180 at the whole net pay, 181-360 at half, then
-none while the job is kept to day 450.
+Several sicknesses count months of 30 days: days 1-180 at the whole net pay,
+181-360 at half, then none while the job is kept to day 450.  One alone counts
+months of the calendar: from 2 March 2026 six are 184 days, fifteen 457.
 """
 
 from __future__ import annotations
@@ -48,7 +49,8 @@ def _first_day(earlier_days: int) -> tuple[Decimal, bool]:
         seniority=SeniorityFact(30, _NEW.started_on, SenioritySource.PAYSLIP)
     )
     treatment = CumulativeTreatment(sick, sick.cumulation, _NEW, earlier, worker)
-    assert (treatment.band.full_pay_days, treatment.band.comporto_days) == (180, 450)
+    limits = (180, 450) if earlier_days else (184, 457)
+    assert (treatment.band.full_pay_days, treatment.band.comporto_days) == limits
     day = treatment.day(1, _NEW.started_on)
     return day.rate, day.beyond_comporto
 

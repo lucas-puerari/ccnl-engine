@@ -6,14 +6,15 @@ FLAI text, sha256
 operai a tempo indeterminato; 0,60 per cento [...] per gli operai a tempo
 determinato".  March 2026, hand-computed:
 
-- OTI Area3: 991.85 x 0.30% = 2.97555, 2.98; solidarity 10%: 0.298, 0.30.
-- OTI Area3 hired in 2023: one increment of 9.89 (art. 54), (991.85 +
-  9.89) x 0.30% = 3.00522, 3.01; solidarity 0.301, 0.30.
+- OTI Area3: 991.85 and a 26th of it for San Giuseppe, 38.15: 1,030.00 x 0.30% =
+  3.09; solidarity 10%: 0.309, 0.31.
+- OTI Area3 hired in 2023: one increment of 9.89 (art. 54), 1,001.74 x 27 / 26 =
+  1,040.27 x 0.30% = 3.12; solidarity 0.31.
 - OTI Area3 with a contratto provinciale paying 169.00 above the minimo
-  (territorial element): (991.85 + 169.00) x 0.30% = 3.48255, 3.48;
-  solidarity 0.348, 0.35.
-- Apprentice Area1 (counted as an OTI, Allegato 10): 1458.61 x 0.30% =
-  4.37583, 4.38; solidarity 0.438, 0.44.
+  (territorial element): 1,160.85 x 27 / 26 = 1,205.50 x 0.30% = 3.62;
+  solidarity 0.36.
+- Apprentice Area1 (counted as an OTI, Allegato 10): 1,458.61 x 27 / 26 =
+  1,514.71 x 0.30% = 4.54; solidarity 0.45.
 - OTD Area3, 100 hours: 991.85 x 100 / 169 = 586.89 and the terzo elemento
   586.89 x 30.44% = 178.65; (586.89 + 178.65) x 0.60% = 4.59324, 4.59
   (on the hours alone 3.52); solidarity 0.459, 0.46.
@@ -82,7 +83,9 @@ def _run(
                 category=WorkerCategory.OPERAIO,
             ),
             employer=EmployerProfile(
-                headcount=Headcount(20), second_level_elements=elements
+                headcount=Headcount(20),
+                second_level_elements=elements,
+                contractual_funds=frozenset({"eban", "eban_otd"}),
             ),
             facts=PeriodFacts(
                 regione="IT-25", comune_belfiore="A005", ordinary_hours_worked=worked
@@ -102,12 +105,12 @@ def _eban(result: PeriodResult) -> dict[str, Decimal]:
 @pytest.mark.parametrize(
     ("contract", "level", "hours", "expected"),
     [
-        (Permanent(), "Area3", None, {"eban_er": "2.98", "eban_solidarity": "0.30"}),
+        (Permanent(), "Area3", None, {"eban_er": "3.09", "eban_solidarity": "0.31"}),
         (
             Apprentice(months_elapsed=6),
             "Area1",
             None,
-            {"eban_er": "4.38", "eban_solidarity": "0.44"},
+            {"eban_er": "4.54", "eban_solidarity": "0.45"},
         ),
         (
             FixedTerm(renewals=0),
@@ -118,6 +121,7 @@ def _eban(result: PeriodResult) -> dict[str, Decimal]:
     ],
     ids=["oti", "apprentice", "otd"],
 )
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_eban_on_the_pay_of_the_run(
     contract: Permanent | FixedTerm | Apprentice,
     level: str,
@@ -139,16 +143,16 @@ def test_the_provincial_wage_is_in_the_base() -> None:
         valid_from=date(2025, 1, 1),
     )
     assert _eban(_run(Permanent(), "Area3", elements=(cpl,))) == {
-        "eban_er": Decimal("3.48"),
-        "eban_solidarity": Decimal("0.35"),
+        "eban_er": Decimal("3.62"),
+        "eban_solidarity": Decimal("0.36"),
     }
 
 
 def test_the_seniority_is_in_the_base() -> None:
     """The increments are taxable pay: they enter the EBAN base."""
     assert _eban(_run(Permanent(), "Area3", hired=2023)) == {
-        "eban_er": Decimal("3.01"),
-        "eban_solidarity": Decimal("0.30"),
+        "eban_er": Decimal("3.12"),
+        "eban_solidarity": Decimal("0.31"),
     }
 
 

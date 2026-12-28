@@ -86,6 +86,7 @@ def _elements(result: PeriodResult) -> list[Decimal]:
         (frozenset({"ebm_rls", "ebm_salute"}), Decimal("13.00")),
     ],
 )
+@pytest.mark.census("metalmeccanico-confapi")
 def test_a_firm_that_adheres(funds: frozenset[str], employer: Decimal) -> None:
     """EBM 6 (or 5 with an RLS) plus EBM Salute 8; 0.80 solidarity."""
     result = _run(funds)
@@ -98,6 +99,7 @@ def test_a_firm_that_adheres(funds: frozenset[str], employer: Decimal) -> None:
     assert _elements(result) == []
 
 
+@pytest.mark.census("metalmeccanico-confapi")
 def test_a_short_part_timer_pays_the_reduced_share() -> None:
     """20 hours a week: 5.75 EUR to the EBM, plus the 8 EUR of EBM Salute."""
     result = _run(frozenset({"ebm"}), hours=20)
@@ -105,6 +107,7 @@ def test_a_short_part_timer_pays_the_reduced_share() -> None:
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == Decimal("13.75")
 
 
+@pytest.mark.census("metalmeccanico-confapi")
 def test_a_firm_that_does_not_adhere_owes_the_ear_once() -> None:
     """One E.A.R. of 25 EUR for the group, also on the 13th; half at 20 hours."""
     assert _elements(_run(frozenset())) == [Decimal("25.00")]

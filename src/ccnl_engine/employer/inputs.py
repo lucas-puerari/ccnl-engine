@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 
 from ccnl_engine.agreement.types import TaxSector
@@ -14,6 +15,7 @@ from ccnl_engine.contribution.inail.types import InailCoverage
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.employer.validation import normalised_fields
+from ccnl_engine.fund.health.stated.inputs import FundRate
 from ccnl_engine.regime.models import EmployerActivity
 from ccnl_engine.types import FrozenDict
 from ccnl_engine.working_time.supplement.employer.inputs import (
@@ -96,10 +98,14 @@ class EmployerProfile:
         subsector: Sub-sector of the CCNL the employer belongs to, by the
             code its time-supplement bands name (Alimentari art. 31:
             ``"vini_liquori"``, ``"conserve_vegetali"``...) or its funds do
-            (Logistica: ``"artigianato"``).  ``None`` means not known: on a
+            (Logistica: ``"artigianato"``), or the sezione speciale whose una
+            tantum it pays (Autostrade: ``"sezione_1"`` to ``"sezione_5"``;
+            the rest of the pay is that of sezione 1).
+            ``None`` means not known: on a
             CCNL whose bands differ by sub-sector the overtime is priced
             with its first table and the run has a ``missing_fact`` blocker;
-            the funds are those of the main sector.
+            the funds are those of the main sector; an una tantum with a
+            table for each sub-sector is not paid, with the same blocker.
         agricultural_zone: Zone of the land of an agricultural employer,
             which cuts its INPS contributions by 68% in a zona svantaggiata
             and 75% in a zona particolarmente svantaggiata (INPS circ.
@@ -126,13 +132,24 @@ class EmployerProfile:
             (Cooperative agricole art. 12 c)): ``True`` the cassa pays it,
             outside the payroll; ``False`` the employer pays it.  ``None``
             means unknown: a sick day the integration covers is paid without
-            it, with a ``missing_fact`` blocker.
+            it, with a ``missing_fact`` blocker.  Where the CCNL has the
+            employer pay unless the provincial contract says otherwise
+            (operai florovivaisti art. 62, sickness and injury) ``None``
+            is ``False``, and so is a firm in arrears with the cassa.
         contractual_funds: Codes of the health and bilateral funds of the
             CCNL the employer pays (``parameters.health_funds``, e.g.
             ``"fondo_est"``); a fund of the CCNL not named owes the worker its
             elemento distinto instead.  ``None`` means not known: a run on a
             CCNL with such funds posts neither and has a ``missing_fact``
             blocker; an empty set states that the employer pays none.
+        funds_joined_on: Day the firm first joined each fund that charges a fee
+            for it, by fund code (Fondo Est in Commercio: 30 EUR for each worker
+            in force that month).  A fund not named gives a non-blocking notice
+            in the month of a hiring, and no fee.
+        fund_rates: Rate of each fund the CCNL prints none of, by fund code
+            (:class:`FundRate`), as the agreement the employer applies sets it
+            (Commercio art. 259, ``"ascom_covelco"``).  A fund named in
+            ``contractual_funds`` without its rate is not posted, with a notice.
         patron_saint_day: Local patron saint holiday as ``MM-DD``. ``None``
             means not stated; a clause that covers it then does not apply
             to that day, and one that pays it on a Sunday gives a notice.
@@ -173,6 +190,11 @@ class EmployerProfile:
             ``missing_fact`` blocker in a seasonal business and a notice in one open all
             year. Where the CCNL prints its own bands (Pubblici esercizi art. 95) a
             higher rate replaces them.
+        platform_presented_on: The day the unions presented the company or
+            territorial platform for a second-level agreement, on a CCNL that
+            pays a guarantee element some months later when no agreement was
+            made (Industria turistica art. 24: with the pay of the seventh
+            month). ``None``: none was presented, and the element is not owed.
         options: The employer's choice of each option its CCNL offers
             (``parameters.employer_options``), by option code (Logistica
             art. 60 c. 7: ``{"patron_permits": "permits"}``).  An option
@@ -202,8 +224,10 @@ class EmployerProfile:
             ``sickness_window_counting`` is not a bool, ``subsector`` is
             not a non-blank string, ``inail_rate`` is neither a non-negative
             ``Decimal`` nor an :class:`InailCoverage` value,
-            ``seasonal_rate`` is not a ``Decimal`` from 0 to 1, ``options``
-            is not a mapping of strings, or ``territorial_shares`` is not a
+            ``seasonal_rate`` is not a ``Decimal`` from 0 to 1,
+            ``platform_presented_on`` is not a ``date``, ``options``
+            is not a mapping of strings, ``funds_joined_on`` not one of fund
+            codes to dates, or ``territorial_shares`` is not a
             mapping of element codes to ``Decimal`` shares from 0 to 1.
     """
 
@@ -219,6 +243,10 @@ class EmployerProfile:
     agricultural_zone: AgriculturalZone | None = None
     inps_sector: TaxSector | None = None
     contractual_funds: frozenset[str] | None = None
+    funds_joined_on: Mapping[str, date] = field(default_factory=FrozenDict[str, date])
+    fund_rates: Mapping[str, FundRate] = field(
+        default_factory=FrozenDict[str, FundRate]
+    )
     solidarity_fund_covered: bool | None = None
     extra_legem_fund_member: bool | None = None
     sickness_window_counting: bool = False
@@ -230,6 +258,7 @@ class EmployerProfile:
     inail_rate: Decimal | InailCoverage | None = None
     second_level_rates: tuple[SecondLevelRate, ...] = ()
     seasonal_rate: Decimal | None = None
+    platform_presented_on: date | None = None
     options: Mapping[str, str] = field(default_factory=FrozenDict[str, str])
     territorial_shares: Mapping[str, Decimal] = field(
         default_factory=FrozenDict[str, Decimal]

@@ -481,7 +481,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 8 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "Past the third birthday ten working days a year without pay; before it five working days a year paid whole, beyond the 45 of c. 1 (D.P.R. 39/2018 art. 8 cc. 3-4). Needs a clause that counts working days, not calendar ones. The run is blocked."
     },
     {
       "id": "parental_leave_general",
@@ -496,7 +496,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 19 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "Two choices of the worker (D.P.R. 39/2018 art. 8 c. 1, text of D.P.R. 226/2026 art. 8, children under fourteen): a) up to 45 days of congedo straordinario in fourteen years, within the 45 days a year of that institute, the first day of each period at two thirds (D.P.R. 3/1957 art. 40, L. 537/1993 art. 3 c. 39); b) the months of art. 34 c. 1 first sentence D.Lgs. 151/2001. Needs the choice and the days of congedo straordinario of the year. The run is blocked."
     },
     {
       "id": "parental_leave_paternity",
@@ -511,7 +511,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the specific Art. 7 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "remediation": "The ten days of art. 27-bis D.Lgs. 151/2001 are paid (D.P.R. 39/2018 art. 8 c. 7). Missing: the five days of congedo straordinario at the birth (D.P.R. 57/2022 art. 24 c. 3, text of D.P.R. 226/2026 art. 7)."
     },
     {
       "id": "penitentiary_allowance_general",
@@ -981,11 +981,14 @@
         "section": "Art. 25"
       },
       "discriminant": "general_2022",
-      "rule": "No operative bundle value/reader for violence_leave_general_2022 in repo/src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.insured_absence.employer_paid",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the specific Art. 25 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[forze-polizia-ordinamento-civile-violence]",
+        "tests/knowledge/ccnl_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[forze-polizia-ordinamento-civile]"
+      ],
+      "remediation": "Recheck Art. 25 c. 3 (congedo straordinario per donne vittime di violenza di genere), D.P.R. 20 aprile 2022 n. 57 (GU S.O. 21 del 31/05/2022) (PDF p. 43)."
     }
   ]
 }

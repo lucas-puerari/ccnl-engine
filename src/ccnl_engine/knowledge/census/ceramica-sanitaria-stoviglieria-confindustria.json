@@ -609,11 +609,13 @@
         "section": "Art. 39"
       },
       "discriminant": "leave_topup",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[ceramica-sanitaria-stoviglieria-confindustria]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of the leave."
     },
     {
       "id": "night_work_clock_ex_chimici",

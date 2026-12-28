@@ -8,10 +8,13 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
 from ccnl_engine.absence.insured.inputs import MaternityVariablePay
 from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from ccnl_engine.absence.insured.permit.inputs import InsuredPermitKind
+from ccnl_engine.absence.insured.weather.inputs import WeatherStopDay
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.serializers import STATE_TYPES
 from ccnl_engine.calendar.inputs import CalendarOverride, CalendarOverrideReason
 from ccnl_engine.calendar.models import WorkCalendar
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
@@ -28,8 +31,9 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount, InailCoverag
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.duties.inputs import HigherDuties
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -57,6 +61,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.irpef.other_income.inputs import (
     CurrentYearTaxFacts,
@@ -67,6 +72,10 @@ from ccnl_engine.leave.study.models import StudyPermitKind
 from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
+from ccnl_engine.personal_withholding.damage.inputs import (
+    DamageClaim,
+    DamagedThing,
+)
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -101,6 +110,7 @@ from ccnl_engine.working_time.inputs import (
     OvertimeKind,
     ShiftKind,
 )
+from ccnl_engine.working_time.separate.inputs import SeparateWorkKind, SeparateWorkTime
 from ccnl_engine.working_time.standby.inputs import StandbyKind
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -131,8 +141,11 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             CompetenceYearPlan,
             CollectiveDismissal,
             ContributableHours,
+            LevelHours,
             ContributionHistory,
             CurrentYearTaxFacts,
+            DamageClaim,
+            DamagedThing,
             Dependent,
             DualHours,
             DependentRelationship,
@@ -145,6 +158,8 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             SecondLevelElement,
             SecondLevelRate,
             RateUnit,
+            FundRate,
+            FundRateBase,
             SupplementWork,
             EmploymentChange,
             EmploymentPeriod,
@@ -156,6 +171,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             ForeignTaxPaid,
             EarlierYearTax,
             Headcount,
+            HigherDuties,
             ImpatriatiRegime,
             PriorEmployerIncome,
             Form730Settlement,
@@ -167,6 +183,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             MothersExemption,
             Art15Kind,
             HolidayWorkKind,
+            InsuredPermitKind,
             InailCoverage,
             IncomeEstimateQuality,
             IndividualElement,
@@ -183,8 +200,10 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             PersonalWithholding,
             PersonalWithholdingKind,
             LeaveHours,
+            WeatherStopDay,
             PeriodFacts,
             CommissionFacts,
+            HomeWorkFacts,
             PeriodId,
             PeriodInput,
             Permanent,
@@ -194,6 +213,8 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             SenioritySource,
             SeriousIllnessKind,
             SharedWeeklyHours,
+            SeparateWorkKind,
+            SeparateWorkTime,
             ShiftKind,
             ShortfallDeferralRequest,
             StandbyKind,

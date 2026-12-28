@@ -1,8 +1,11 @@
 # Pay components
 
+Use these inputs to adjust contractual pay. For example, a 20-hour week against a 40-hour full-time week halves a monthly minimum.
+
 This page covers the employment facts that adjust gross pay beyond the CCNL
 table minimum: part-time scaling, seniority and worker category. It also
-covers bilateral fund contributions, which change net pay and employer cost.
+covers individual elements and TFR. Bilateral funds and contribution options
+are covered in [Employer funds](pay-components-funds.md).
 
 See [Domain: Components](../domain/components.md) for the legal background.
 
@@ -13,10 +16,11 @@ Pass the contracted `weekly_hours` together with the CCNL
 zero, at most 168, with up to two decimal places (`Decimal("37.5")` for 37
 hours 30 minutes; an `int` is rejected). The engine derives the
 part-time fraction from the two and scales the contractual pay by it.
-`weekly_hours` must not exceed `full_time_weekly_hours`. The contracted hours
-alone never count as full time: without `full_time_weekly_hours` the run
-computes the full-time pay and carries a `missing_fact` blocker for it, on
-a domestic CCNL too, where `weekly_hours` also selects the INPS bracket.
+`weekly_hours` must not exceed `full_time_weekly_hours`. For most monthly-paid contracts, pass both `weekly_hours` and
+`full_time_weekly_hours` to establish the part-time ratio. Domestic work
+has contract-specific exceptions: non-live-in defaults to 40 full-time hours,
+and reduced-hours live-in pays a flat amount up to 30 hours. See
+[Domestic work](domestic-work.md#convivente-vs-non-convivente).
 The bracket of up to 24 weekly hours is chosen on the paga oraria effettiva
 (INPS circ. 9/2026): the monthly pay with board and lodging, spread over
 `weekly_hours` x 52 / 12 hours and raised by the tredicesima. The
@@ -62,10 +66,12 @@ print("Full time:", gross())
 print("Half time:", gross(WeeklyHours(Decimal(20))))
 ```
 
-### Vertical and mixed part time
+### Hours of each day, vertical and mixed part time
 
 `Employment.work_pattern` states how the hours are spread, as a
-`WorkPattern`:
+`WorkPattern`. Hours on every day of the full-time week (five, unless
+`full_time_week_days` states six) are a horizontal part time; hours on fewer
+days, or `months`, are a vertical or mixed one:
 
 - `weekday_hours`: the hours of the seven days of the week, Monday first,
   e.g. 8 hours Monday to Wednesday. They must sum to `weekly_hours`, which
@@ -74,7 +80,9 @@ print("Half time:", gross(WeeklyHours(Decimal(20))))
   their sum (4, 4, 4, 4, 4, 0, 0: 20 hours); the months alone state no
   hours.
 - `months`: the calendar months worked, e.g. `frozenset(range(1, 7))` for a
-  vertical part time from January to June.
+  vertical part time from January to June. `weekly_hours` is then the week of
+  the months worked (40 for a full week), never the average of the year: the
+  average with the months cuts the pay and the leave twice.
 
 In a month outside `months` the regular or termination run posts no
 monthly pay: its `base_salary` decision has the reason
@@ -113,8 +121,19 @@ Some allowances of a level are paid only to a worker holding a role, e.g.
 on `Employment.roles`, a `frozenset` of role codes; `frozenset()` states that
 the worker holds none. `roles=None`, the default, means not known: on a level
 with an allowance restricted to a role in force, the run leaves the
-allowance out and has a `missing_fact` blocker for `roles`. A worker
-category, `QUADRO` included, does not unlock a role allowance.
+allowance out and has a `missing_fact` blocker for `roles`.
+
+The category `QUADRO` stated on `Employment.category` holds the role `quadro`
+by itself: it is the same fact (L. 190/1985), stated once. The allowance is
+paid with `roles=None` and with an empty set too, and the blocker stays only
+when the level also asks for other roles. Two limits:
+
+- the category a level fixes does not count, only the one stated: a level
+  reserved to the quadri may hold a worker without the allowance;
+- the role `quadro` with another stated category is a contradiction and raises
+  `InvalidInputError`.
+
+No other category unlocks a role allowance.
 
 A role also selects a CCNL supplement band reserved to it (Turismo
 `qualifica_notturna`; Terziario `impianto_carburante_autostradale`): with
@@ -138,13 +157,13 @@ Amounts agreed with the worker above the CCNL tables go in
 `Employment.individual_elements`, one `IndividualElement` each with its own
 code. The engine pays each as a fixed allowance of the level: part time, a
 partial month and the ratei of an extra month scale it like the minimo, an
-apprentice gets it whole, and its flags decide whether it is paid on the
-extra months (`extra_months`, default true) and enters the TFR base
-(`tfr_relevant`, default true). An absorbable element (`absorbable=True`)
-needs the day its amount is stated (`as_of`): the increases of the minimo
-tabellare of the level from that day to the run reduce it, never below zero,
-and a cut of the minimo does not raise it. Each run records a `base_salary`
-decision per element, `individual_element_paid` or
+apprentice gets it whole, and its flags decide whether it is paid on the extra
+months (`extra_months`, default true) and enters the TFR base (`tfr_relevant`, default
+true; never where `supplement_tfr.individual` keeps it out: the tanneries of Chimica
+affini PMI). An absorbable element (`absorbable=True`) needs the day its amount is
+stated (`as_of`): the increases of the minimo tabellare of the level from that day to
+the run reduce it, never below zero, and a cut of the minimo does not raise it. Each
+run records a `base_salary` decision per element, `individual_element_paid` or
 `individual_element_absorbed`, with the full-time monthly amount paid.
 
 ```python
@@ -161,6 +180,38 @@ superminimo = IndividualElement(
 The elements enter the CCNL hourly base of overtime, supplements and
 absences as the CCNL says ([Hourly base](#hourly-base)): included in the
 hour and its maggiorazioni, excluded, or in the hour only.
+
+## Tasks entrusted to a porter (Proprietari di fabbricati)
+
+Arts. 115 and 118 pay a porter for what the building has beyond the salary:
+lifts, stairs, rooms, courtyards, boilers, mail, keys, waste.
+`Employment.assigned_tasks` states the units of each task in the month, by the
+codes of `parameters.task_allowances`; the CCNL gives the amount of the level:
+
+```python
+from decimal import Decimal
+
+assigned_tasks = {
+    "lifts": Decimal(2),
+    "cadastral_rooms": Decimal(84),  # all of them: 50 are in the salary
+    "sums_collected": Decimal("12500.00"),  # euros of the month: 0.50%
+}
+```
+
+- A stated mapping is complete: a task it does not name is not entrusted.
+  `None` pays none and gives the notice `assigned_tasks_unstated`.
+- The on-call duty (art. 46) is part of the full-time contract: a full-time A2,
+  A4, A7 or A9 is paid `on_call` (€12.52) with the notice
+  `assigned_task_by_default`, unless the mapping states it as 0.
+- A task the CCNL does not pay at the level, an unknown code, or two tasks that
+  exclude each other raise `InvalidInputError`.
+- Remove from `Employment.individual_elements` an allowance stated here, or it
+  is paid twice. A run that pays both gives a notice.
+- `yard_square_metres` and `green_square_metres` take the whole area: above 300
+  and 100 square metres all of it is paid.
+- The boilers are paid in the season only: state them run by run. 2 units are
+  two boilers in the same room (+50%); on two in different rooms the text is
+  silent.
 
 ## Seniority increments (*scatti di anzianità*)
 
@@ -192,8 +243,25 @@ promotion; from the next increment every increment takes the amount of the
 new level. The promotion is `SeniorityFact.promotion`, a
 `SeniorityPromotion(effective_on, from_level)`: a `CompetenceYearPlan`
 records it from an `EmploymentChange` of level; state it for a promotion
-before the plan. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
+before the plan. Two promotions with no increment between them keep the amount
+of the first level: the plan records the chain, and `SeniorityPromotion.earlier`
+states it. Multiservizi art. 22 keeps each increment at the level and at the pay
+table of the month it matured in. Federmeccanica art. 6, Confapi art. 41 and Studi art. 134
 reprice at once, as a CCNL without the clause does.
+
+A worker put on the duties of a higher level for some days goes back to the
+level of the contract. The change that returns to a level the worker held
+before takes the promotion away: the increments are again those of that level,
+at its amounts, and one that matures in the meantime or after matures on its
+date. During the stretch the rule of the CCNL on a promotion applies. A
+promotion for good followed, in the same plan, by a return for good to the old
+level is read the same way: state the amount kept, if any, in
+`SeniorityFact.earned`.
+A plan holds one year: when the worker is at the higher level on 1 January, state
+the first day of those duties as `SeniorityFact.promotion`, or the return in the
+new year keeps the amounts of the higher level. The non-blocking
+`seniority_kept_from_higher_level` notice names it whenever a worker with
+increments is paid at the amounts of a higher level left.
 
 Every run records a `seniority` decision with one of four reasons:
 
@@ -239,6 +307,37 @@ Each run accrues the TFR quota of art. 2120 c.c. (the TFR base over 13.5),
 less the 0.50% additional IVS of L. 297/1982 art. 3 c. 16 where the sector
 deducts it (an apprentice owes none: INPS circ. 70/2007, note 5). Two facts
 of `Employment` decide where it goes and how the fund grows.
+
+### Variable pay of the days away
+
+In a sickness, an injury, a maternity or a compulsory paternity leave the base holds
+"l'equivalente della retribuzione a cui il lavoratore avrebbe avuto diritto in caso di
+normale svolgimento del rapporto di lavoro" (art. 2120 c. 3 c.c.; D.Lgs. 151/2001 art.
+29 for the paternity). The fixed pay of the days stays in it, and the run adds their
+share of the average commissions (`CommissionFacts.twelve_month_average`), of the
+average shift premiums (`PeriodFacts.shift_premium_average`) and of the part of an
+agreed diaria that is pay (`PeriodFacts.agreed_diaria_average`), by the units deducted
+over the divisor of the CCNL, and the [average
+piecework](work-rules-sickness.md#piecework-of-the-days-away).
+
+| Absence | Average in the TFR base | Why |
+| --- | --- | --- |
+| Sickness, waiting days included, paid or not | yes | art. 2110 c.c. |
+| Sickness past the comporto, the employment going on | yes | the cause is still the illness, and c. 3 sets no end; the other reading, that the protection of art. 2110 ends with the comporto, would take out the fixed pay too |
+| Injury, maternity | yes | art. 2110 c.c. |
+| Compulsory paternity leave | yes | "Il trattamento economico e normativo è determinato ai sensi dell'articolo 22, commi da 2 a 7, e dell'articolo 23" (D.Lgs. 151/2001 art. 29 c. 1) |
+| Gender-violence leave | yes | its own law (D.Lgs. 80/2015 art. 24 c. 4) |
+| Parental leave, unpaid absence, unpaid leave asked after the comporto (Commercio art. 196) | no | no cause of art. 2110 c.c., or an "aspettativa non retribuita"; the fixed pay is out too |
+| Permits of L. 104/1992, recall to arms | no | no cause of art. 2110 c.c.: the permits keep the fixed pay in, the recall is of the "normale retribuzione" (Commercio art. 182) |
+
+The monthly minimum of a worker paid by commission (`work_rules.commission_guarantee`)
+counts the average commissions of the days away as paid, but not on a day whose pay
+holds none: a waiting day or a day past the comporto nobody pays, a day the insurer
+alone pays on the fixed pay of the run (no `inps_base`, `maternity_base_pay` or
+`paternity_base_pay`). A day paid at 75% or 60% counts whole. The TFR base holds the
+average of every day of a suspension, so there all of them reduce the minimum: the part
+paid for the days left out is the allowance `commission_guarantee_absence`, outside the
+TFR.
 
 ### Fondo Tesoreria
 
@@ -422,7 +521,8 @@ and stays final.
 | No `employment_period`, no `tfr_fund` of the year before (an employment of the year without one has an empty fund), unknown quotas of the year (balances of that year imported without `tfr_quotas`, or a regular month of the year not closed) | not computed, `missing_fact` | not computed |
 | `tfr_fund.revaluations` not stated on a non-empty fund | posted | `missing_fact` `revaluations` |
 | `tfr_fund.advances` not stated, or advances paid without `advances_taxable` and `advances_tax` | posted | `missing_fact` `advances` or `advances_taxable` |
-| Tax withheld on the advances above the tax of the whole TFR: the refund is not computed (`advances_refund_not_modelled`) | posted | not computed |
+| Advances of the year whose `taxable` or `tax` is not known (`advances_of_year_untaxed`) | posted | not computed |
+| Tax withheld on the advances above the tax of the whole TFR | posted | a negative `separate_tax`: the conguaglio of art. 19 c. 4 TUIR refunds it |
 | Employment started before 1 January 2001: the TFR accrued up to 2000 keeps the earlier rules (D.Lgs. 47/2000 art. 11 c. 1, `tfr_before_2001_not_modelled`) | posted | not computed |
 | A year without settlement rules (from 2027, D.Lgs. 117/2026), or a run paid in another tax year than the termination's (`rule_not_in_bundle`) | posted | not computed |
 
@@ -473,33 +573,3 @@ payout it did not compute into quotas and revaluations. Every value the
 caller gives is a `caller_override` decision.
 
 See [employer funds and contribution options](pay-components-funds.md) for the remaining tasks.
-### Advance during the employment
-
-A `TfrAdvanceEvent(event_date, amount)` pays an advance on the TFR with the
-run. It is paid whole, outside the INPS and TFR bases, and "viene detratta, a
-tutti gli effetti, dal trattamento di fine rapporto" (art. 2120 c. 9 c.c.):
-`PeriodState.accrual.tfr_quotas` keeps it with its year
-and its day (`TfrQuotaYtd.advances`), and the settlement of that year takes it
-off. From the next year on the caller states the fund net of it
-(`TfrFundBalance.amount`), so it is not taken twice.
-
-The TFR accrued is the fund of the year before, plus the quotas of the year,
-the run's own included, less the advances of the year; the revaluation of the
-year is left out.
-
-The fund held the sum until its payment, so an advance is revalued up to its
-payment, at the rate of an employment ended that day (a fraction of
-15 days or more counts as a month), and not after. The `tfr_revaluation`
-decision gives `advances_of_year`, `fund_left` and `revaluation_of_advances`.
-Two advances stop each at its own month. An advance beyond the fund takes the
-quotas of the year, which are not revalued.
-
-| Case | Result |
-|---|---|
-| Within the clause of the CCNL (`work_rules.tfr_advance`) | paid, `tfr_advance_paid` |
-| Above the share of the CCNL, or a second one in the year | paid, with a `tfr_advance_above_share` or `tfr_advance_second_of_year` notice that does not block: the clause bounds what the worker may demand |
-| Above the TFR accrued, or after the December run that revalued the fund | `InvalidInputError` |
-| Unknown fund, quotas or employment period | paid as stated, not checked, with a blocker |
-| Advances paid unchecked above the TFR of the whole employment | the settlement is not computed (`advances_above_tfr`) |
-| An employer that withholds tax | `OutOfScopeError`: the separate taxation of an advance (artt. 17 and 19 c. 4 TUIR) is not modelled |
-

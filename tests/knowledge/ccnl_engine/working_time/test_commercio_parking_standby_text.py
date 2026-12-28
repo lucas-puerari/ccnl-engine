@@ -100,7 +100,7 @@ def test_the_parking_profiles_are_on_the_levels_of_the_ccnl() -> None:
 
 @pytest.mark.census("commercio-confcommercio")
 def test_the_ordinary_sunday_work_of_art_3() -> None:
-    """20% in place of the 30% of art. 156; the fuel stations keep 10%."""
+    """20% in place of the 30% of art. 156."""
     ccnl, _ = with_subsector(
         load_ccnl("commercio-confcommercio"), "sosta_parcheggi", None, level_code="5"
     )
@@ -109,7 +109,7 @@ def test_the_ordinary_sunday_work_of_art_3() -> None:
     assert work.time_supplements is not None
 
     assert {
-        band.role: band.rate.value_at(_DAY)
+        band.code: band.rate.value_at(_DAY)
         for band in work.time_supplements.supplement_bands
         if band.work.value == "sunday"
-    } == {None: Decimal("0.20"), "impianto_carburante_autostradale": Decimal("0.10")}
+    } == {"TDS_DOMENICA_20": Decimal("0.20")}

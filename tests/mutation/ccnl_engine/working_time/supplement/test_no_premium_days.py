@@ -23,13 +23,13 @@ from ccnl_engine.working_time.supplement.policies import (
 _CHAIN = MonthlyPayChain(base=Decimal(1680), seniority=Decimal(0), allowances=())
 
 
-def _terms(days: tuple[str, ...]) -> HourlyTerms:
+def _terms(days: tuple[str, ...], sunday: Decimal | None = None) -> HourlyTerms:
     ccnl = load_ccnl("commercio-confcommercio")
     work = ccnl.work_rules
     assert work is not None
     assert work.time_supplements is not None
     bands = tuple(
-        band.model_copy(update={"no_premium_days": days})
+        band.model_copy(update={"no_premium_days": days, "sunday_rate": sunday})
         for band in work.time_supplements.supplement_bands
     )
     supplements = work.time_supplements.model_copy(update={"supplement_bands": bands})
@@ -58,3 +58,17 @@ def test_the_named_day_pays_the_hours_alone() -> None:
 def test_every_day_has_the_premium_without_the_clause() -> None:
     """A CCNL that names no day pays 4 November as the other holidays."""
     assert _pay(date(2026, 11, 4), ()).rate == _pay(date(2026, 12, 8)).rate
+
+
+def test_a_sunday_has_its_own_rate() -> None:
+    """Chimica art. 3 D 17: 1 November 2026, not Saturday 31 October nor Monday 2."""
+    terms = _terms((), Decimal(1))
+    rates = {
+        day: resolve_supplement(HolidayWorkEvent(day, hours=Decimal(8)), terms).rate
+        for day in (date(2026, 10, 31), date(2026, 11, 1), date(2026, 11, 2))
+    }
+    other = _pay(date(2026, 12, 8)).rate
+    assert list(rates.values()) == [other, Decimal(1), other]
+    named = _terms(("11-01",), Decimal(1))
+    event = HolidayWorkEvent(date(2026, 11, 1), hours=Decimal(8))
+    assert resolve_supplement(event, named).rate == 0

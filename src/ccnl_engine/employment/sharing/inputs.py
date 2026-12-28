@@ -17,9 +17,9 @@ class SharedWeeklyHours(WeeklyHours):
 
     Two workers take on one obligation together, and each is paid "in ragione
     della prestazione lavorativa effettivamente eseguita" (CCNL lavoro
-    domestico art. 8 c. 4).  A CCNL that pays its minimum whatever the hours
-    (art. 14 c. 2) needs the hours of the job to share it; any other already
-    pays the worker by :attr:`value` over the full time.
+    domestico art. 8 c. 4).  A CCNL that pays its minimum by the month (art. 14
+    c. 1 a and c. 2) needs the hours of the job to share it; one that pays by
+    the hour already pays the worker by :attr:`value`.
 
     Attributes:
         value: The weekly hours of this worker.

@@ -122,7 +122,47 @@ def _housed_issue(
     ]
 
 
-def worker_debt_effect(
+def _suspension_issues(
+    event: NoticeIndemnityEvent, terms: NoticeTerms, period: NoticePeriod, ended: date
+) -> list[CalculationIssue]:
+    """Return the notice of absences a clause may suspend a resignation's notice for.
+
+    Confapi art. 75: "le giornate di mancata prestazione determinano la
+    sospensione del periodo di preavviso", of both parties, where art. 55
+    names the dismissal alone for the sickness.  The run counts the notice of
+    a resignation without the suspension, the reading that costs the worker
+    less.
+
+    Returns:
+        A notice that does not block, with the debt of the other reading;
+        nothing when the absences leave the same days unworked.
+    """
+    read = replace(terms, absences=terms.open_absences)
+    other = present(resignation_period(event, read))
+    if other.unworked_days(ended) <= period.unworked_days(ended):
+        return []
+    amount, _, _ = _owed(terms, period, ended)
+    more, _, _ = _owed(terms, other, ended)
+    return [
+        CalculationIssue(
+            code="notice_resignation_suspension_reading",
+            capability=NOTICE,
+            message=(
+                "the CCNL says that days not worked suspend the notice, without "
+                "saying that it is of a dismissal alone: read for a resignation "
+                f"too, the worker would owe {more} for "
+                f"{other.unworked_days(ended)} unworked days. The amounts shown do "
+                f"not suspend it: {amount} for {period.unworked_days(ended)} days"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            source=terms.source,
+            cause=IssueCause.RULE,
+            blocks=False,
+        )
+    ]
+
+
+def _debt_effect(
     event: NoticeIndemnityEvent,
     terms: NoticeTerms,
     inputs: dict[str, Decimal | str],
@@ -182,3 +222,21 @@ def worker_debt_effect(
         ],
         issues=_housed_issue(event, terms, ended, amount),
     )
+
+
+def worker_debt_effect(
+    event: NoticeIndemnityEvent,
+    terms: NoticeTerms,
+    inputs: dict[str, Decimal | str],
+    period: NoticePeriod,
+    ended: date,
+) -> EventEffect:
+    """Return the effect of a resignation with a notice.
+
+    Returns:
+        The effect of the days not worked (:func:`_debt_effect`), with the
+        notice of :func:`_suspension_issues`.
+    """
+    effect = _debt_effect(event, terms, inputs, period, ended)
+    reading = _suspension_issues(event, terms, period, ended)
+    return replace(effect, issues=[*effect.issues, *reading])

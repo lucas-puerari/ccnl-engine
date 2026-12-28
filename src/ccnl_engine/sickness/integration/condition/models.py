@@ -4,10 +4,13 @@ The short absences, the carenza by event, the hospital stays and the serious
 illnesses.
 """
 
+from datetime import date
 from decimal import Decimal
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from ccnl_engine.sickness.window.rules import day_after_months
 
 __all__ = [
     "CarenzaByEvent",
@@ -157,10 +160,31 @@ class SeriousIllnessRule(BaseModel):
     Attributes:
         full_pay_days: Days of the episode paid in full; ``None`` when the
             CCNL pays it as any other.
+        full_pay_months: ``full_pay_days`` in calendar months from the first
+            day of the episode (Logistica: 18 months, not 540 days).
         outside_comporto: Whether the episode is left out of the comporto.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     full_pay_days: int | None = Field(default=None, ge=1)
+    full_pay_months: int | None = Field(default=None, ge=1)
     outside_comporto: bool = False
+
+    @model_validator(mode="after")
+    def _months_of_days(self) -> Self:
+        if self.full_pay_months and self.full_pay_days is None:
+            msg = "full_pay_months restates full_pay_days in calendar months"
+            raise ValueError(msg)
+        return self
+
+    def in_full_on(self, started_on: date, day: date) -> bool:
+        """Return whether ``day`` is of the days paid in full.
+
+        Returns:
+            ``True`` up to the end of the months, or of the days, from the
+            first day of the episode; ``False`` for an illness paid as others.
+        """
+        if self.full_pay_months is not None:
+            return day < day_after_months(started_on, self.full_pay_months)
+        return (day - started_on).days < (self.full_pay_days or 0)

@@ -180,14 +180,15 @@ def test_part_time_of_an_unpublished_week_blocks_the_inps_amounts() -> None:
     assert {"inps_employee", "inps_employer"} <= _issue_blocked(result)
 
 
-def test_ratei_settled_at_termination_leave_the_floor_open() -> None:
+def test_what_the_end_pays_is_contributed_on_top_of_the_floor() -> None:
     """Autoscuole UNASCA level 3, employed 1 January to 30 June 2026.
 
-    The June run pays 1,437.20 and settles the tredicesima accrued from
-    January, 6/12 of it.  The month alone is below 26 x 58.13 = 1,511.38;
-    whether the settled ratei count toward the floor is not sourced (INPS
-    circ. 196/1995 leaves them out for the Fondo Volo only), so the INPS
-    amounts of the June run are blocked instead of guessed.
+    The June run pays 1,437.20, raised to 26 x 58.13 = 1,511.38, and with it
+    718.61 of tredicesima, 718.61 of quattordicesima, 718.60 of ferie and
+    135.27 of ex festivita: the base is 3,802.47, to the euro 3,802.  No
+    source says for every employee that they do not count toward the floor
+    (INPS circ. 196/1995 counts an extra month there for the Fondo Volo
+    only): a notice says so.
     """
     employment = replace(
         _AUTOSCUOLE_3,
@@ -197,9 +198,15 @@ def test_ratei_settled_at_termination_leave_the_floor_open() -> None:
     (june,) = (
         r for r in year.period_results if r.run and r.run.run_id == "2026-06-regular"
     )
+    (inps,) = (d for d in june.decisions if d.capability == "inps_employee")
+    (notice,) = (
+        issue for issue in june.issues if issue.code == "inps_minimum_base_extra_month"
+    )
 
-    assert june.period_gross > FULL_TIME_MONTHLY_CONTRIBUTION_FLOOR
-    assert _issue_blocked(june) >= {"inps_employee", "inps_employer"}
+    assert june.period_gross == Decimal("3728.29")
+    assert inps.inputs["base"] == Decimal(3802)
+    assert "3728.29 instead of 3802.47" in notice.message
+    assert not notice.blocks
 
 
 def test_operaio_agricolo_is_contributed_on_51_70() -> None:
@@ -437,15 +444,15 @@ def test_small_terziario_employer_pays_the_cut_fis(
 @pytest.mark.parametrize(
     ("category", "ccnl_id", "level", "gross", "employer"),
     [
-        # Operai file, level 1, 173 hours: the chain 1,590.56 with the
-        # riposi annui 78.22 and the Cassa Edile 292.34 (4.95% and 18.5% of
-        # 1,580.23, minimo and contingenza), base 1,961 x 33.68% = 660.46.
+        # Operai file, level 1, 173 hours: the chain 1,589.87 with the
+        # riposi annui 78.18 and the Cassa Edile 292.21 (4.95% and 18.5% of
+        # 1,579.49, minimo and contingenza), base 1,960 x 33.68% = 660.13.
         (
             WorkerCategory.OPERAIO,
             "edilizia-ance",
             "1",
-            Decimal("1961.12"),
-            Decimal("660.46"),
+            Decimal("1960.26"),
+            Decimal("660.13"),
         ),
         # Impiegati file, level 1: base 1,591 x 28.46% = 452.80.
         (

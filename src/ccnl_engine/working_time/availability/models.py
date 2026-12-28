@@ -6,6 +6,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["IntermittentAvailability"]
@@ -24,6 +25,9 @@ class IntermittentAvailability(BaseModel):
         rate: Share of the monthly normale retribuzione.
         with_extra_months: Whether the base holds the ratei of the extra
             months: the monthly pay times the months of the year over 12.
+        monthly_payments: The monthly payments a year of the CCNL, set by the
+            engine for a worker paid by the hour, whose own payments are
+            twelve; ``None`` reads those of the run.
         provenance: The clause.
     """
 
@@ -31,4 +35,5 @@ class IntermittentAvailability(BaseModel):
 
     rate: Decimal = Field(gt=Decimal(0), le=Decimal(1))
     with_extra_months: bool
+    monthly_payments: TimeSeries | None = None
     provenance: RuleProvenance

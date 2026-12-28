@@ -143,6 +143,16 @@ def test_a_vertical_part_time_divides_its_pay_by_the_paid_days() -> None:
     assert "extraordinary_paid_days_unknown" not in _codes(result)
 
 
+def test_a_horizontal_part_time_needs_no_paid_days() -> None:
+    """Hours on the five days of the week: its last pay over the 365 days."""
+    days = (*(Decimal("4.8"),) * 5, *(Decimal(0),) * 2)
+    result = _run(_march(Decimal(1300)), pattern=WorkPattern(weekday_hours=days))
+
+    assert "extraordinary_paid_days_unknown" not in _codes(result)
+    # 1,300.00 x 13 / 365 x 31.
+    assert _amounts(result)["maternity_item"] == (Decimal("1435.34"), Decimal(31))
+
+
 def test_a_leap_year_divides_by_366() -> None:
     """February 2028: 29 days of 4000.00 * 13 / 366, no 2028 maximum listed."""
     rates = load_insured_absence_rates().extraordinary_leave

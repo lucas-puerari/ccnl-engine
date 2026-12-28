@@ -63,31 +63,31 @@
   "apprenticeship_uc_checks": [
     {
       "level_code": "C1",
-      "track_name": "professionalizzante_C1_C2",
+      "track_name": "professionalizzante_36",
       "months_elapsed": 1,
       "expected_levels_below": 2
     },
     {
       "level_code": "C1",
-      "track_name": "professionalizzante_C1_C2",
+      "track_name": "professionalizzante_36",
       "months_elapsed": 18,
       "expected_levels_below": 1
     },
     {
       "level_code": "C1",
-      "track_name": "professionalizzante_C1_C2",
+      "track_name": "professionalizzante_36",
       "months_elapsed": 35,
       "expected_levels_below": 0
     },
     {
       "level_code": "D1",
-      "track_name": "professionalizzante_D1",
+      "track_name": "professionalizzante_36",
       "months_elapsed": 1,
       "expected_levels_below": 2
     },
     {
       "level_code": "D1",
-      "track_name": "professionalizzante_D1",
+      "track_name": "professionalizzante_36",
       "months_elapsed": 17,
       "expected_levels_below": 1
     },

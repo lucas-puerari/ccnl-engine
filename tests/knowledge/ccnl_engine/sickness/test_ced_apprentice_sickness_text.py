@@ -4,16 +4,20 @@
 riconosciuta un'indennità pari al 100% della retribuzione per un numero
 massimo di 12 giorni all'anno.  In caso di ricovero ospedaliero il
 trattamento economico per l'apprendista sarà equiparato a quello ordinario
-per i dipendenti da CED."  The ordinary treatment integrates 100% from the
-first day.  Hand oracle, 2026:
+per i dipendenti da CED."  Art. 33 of the CCNL (p. 43) says the same.  Hand
+oracle, 2026:
 
 - one illness of 20 days at home: days 1-12 at 100%, from day 13 nothing;
 - 8 days at home in February, an illness in May: its day 4 is the 12th day
   of the year, day 5 the 13th;
 - a stay of days 1-10, then home: the stay counts for nothing, home days
   11-22 are the 12 integrated, day 23 is not;
-- 12 days at home in February, a stay of days 1-5 in May: the stay keeps
-  the 100% past the cap, day 6 at home does not.
+- 12 days at home in February, a stay of days 1-5 in May: the stay is still
+  integrated past the cap, day 6 at home is not.
+
+The ordinary treatment of a stay is 75% of the net pay on days 4 to 20 (art.
+145): the engine pays 100% on them, more than the clause, and the census keeps
+that row open.
 """
 
 from __future__ import annotations
@@ -120,8 +124,8 @@ def test_a_stay_does_not_count() -> None:
     ]
 
 
-def test_a_stay_past_the_cap_keeps_the_ordinary_treatment() -> None:
-    """12 days used in February: a May stay at 100%, the day home after not."""
+def test_a_stay_past_the_cap_is_still_integrated() -> None:
+    """12 days used in February: a May stay is integrated, the day home not."""
     earlier = _episode("a", date(2026, 2, 2), 12)
     start = date(2026, 5, 4)
     episode = _episode("b", start, 8, ((start, start + timedelta(days=4)),))

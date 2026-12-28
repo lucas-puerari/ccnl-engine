@@ -24,9 +24,11 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import _decision, _no_quota, _span
+from ccnl_engine.absence.insured.handlers import _decision, _span
+from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -117,7 +119,7 @@ def _handle_extraordinary_leave(
     terms = ctx.insured
     span = _span(event, terms, EXTRAORDINARY)
     if terms is None or terms.pay is None:
-        return _no_quota(EXTRAORDINARY)
+        return no_quota(EXTRAORDINARY)
     issues: list[CalculationIssue] = []
     last_pay = event.last_fixed_pay
     if last_pay is None:
@@ -157,7 +159,7 @@ def _handle_extraordinary_leave(
                 "the days are paid uncapped",
             )
         )
-    units, deduction = terms.pay.deducted(*span)
+    units, deduction = terms.pay.taken(*span)
     days = (span[1] - span[0]).days + 1
     pay = InsuredPay(units, deduction, amount, days)
     effect = post_lines(
@@ -171,6 +173,7 @@ def _handle_extraordinary_leave(
     if issues:
         provisional = CalculationStatus.PROVISIONAL
         decision = replace(decision, status=provisional, reason_code=issues[0].code)
+    effect.cover = day_cover(pay)
     effect.decisions = [decision]
     effect.issues = issues
     return effect

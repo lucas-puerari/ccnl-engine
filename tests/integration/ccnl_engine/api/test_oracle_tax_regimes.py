@@ -52,6 +52,7 @@ _C3 = Employment(
     ccnl_id="metalmeccanico-federmeccanica",
     level_code="C3",
     category=WorkerCategory.IMPIEGATO,
+    roles=frozenset(),
     seniority=new_hire(),
     tfr_treasury_fund=False,
     pension_fund=NoPensionFund(),
@@ -267,6 +268,7 @@ def test_spouse_deduction_flat_band() -> None:
             employment=Employment(
                 ccnl_id="metalmeccanico-federmeccanica",
                 level_code="C2",
+                roles=frozenset(),
                 seniority=new_hire(),
                 contract_type=Permanent(),
             ),

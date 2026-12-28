@@ -22,8 +22,14 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.proration.results import RunProration
+    from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["all_inclusive", "inclusive_tfr_excluded", "with_all_inclusive_rate"]
+__all__ = [
+    "all_inclusive",
+    "inclusive_tfr_excluded",
+    "with_all_inclusive_rate",
+    "without_indirect_pay",
+]
 
 _TWELVE = Decimal(12)
 
@@ -59,7 +65,20 @@ def with_all_inclusive_rate(
     selected = None if spec is None else selected_hourly_rate(spec, roles, level_code)
     if selected is None:
         return ccnl
-    source = selected.rate.periods[-1].provenance
+    return without_indirect_pay(ccnl, selected.rate.periods[-1].provenance)
+
+
+def without_indirect_pay(ccnl: CCNL, source: RuleProvenance | None) -> CCNL:
+    """Return ``ccnl`` for a worker whose pay holds the indirect institutes.
+
+    Args:
+        ccnl: The CCNL of the run.
+        source: The clause that says so.
+
+    Returns:
+        A copy with twelve monthly payments, no leave rules, no Sunday-holiday
+        clause and no seasonal supplement.
+    """
     months = TimeSeries(
         periods=tuple(
             p.model_copy(update={"value": _TWELVE, "provenance": source})
@@ -80,13 +99,22 @@ def with_all_inclusive_rate(
     )
 
 
-def inclusive_tfr_excluded(chain: MonthlyPayChain, proration: RunProration) -> Decimal:
+def inclusive_tfr_excluded(
+    chain: MonthlyPayChain, proration: RunProration, regular: MonthlyPayChain
+) -> Decimal:
     """Return the pay of the chain the TFR leaves out.
 
     Returns:
         The allowances the CCNL leaves out of the TFR, plus the base of a
-        run paid by an all-inclusive hourly rate, which already pays it.
+        run paid by an all-inclusive hourly rate, which already pays it; the
+        whole pay of a home worker, who accrues a percentage of its own.  The
+        pay a sickness takes off the hours of a month, on the ``regular`` chain,
+        stays in the TFR (art. 2120 c. 3 c.c.): it is taken off what is left out,
+        below zero when more.
     """
     hourly = proration.hourly
+    if hourly is not None and hourly.by_piece:
+        return chain.base + chain.seniority + chain.allowances_total
     inclusive = hourly is not None and hourly.rate is not None
-    return chain.tfr_excluded_total + (chain.base if inclusive else Decimal(0))
+    kept = Decimal(0) if hourly is None else hourly.pay_kept_in_tfr(regular)
+    return chain.tfr_excluded_total + (chain.base if inclusive else Decimal(0)) - kept

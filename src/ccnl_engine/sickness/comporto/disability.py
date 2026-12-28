@@ -67,6 +67,23 @@ class DisabilityExtension(BaseModel):
             raise ValueError(msg)
         return self
 
+    def scaled(self, rate: Decimal) -> Self:
+        """Return the extension with its days times ``rate``.
+
+        Returns:
+            The whole part of the days of each band, at least one.
+        """
+        return self.model_copy(
+            update={
+                "bands": tuple(
+                    b.model_copy(
+                        update={"extra_days": max(int(b.extra_days * rate), 1)}
+                    )
+                    for b in self.bands
+                )
+            }
+        )
+
     def extra_days(self, months: int, day: date) -> int:
         """Return the days added to a comporto exceeded on ``day``.
 

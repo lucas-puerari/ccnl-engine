@@ -129,7 +129,9 @@ def test_level_4_needs_the_category() -> None:
 
 def test_ancpl_adds_the_days_too() -> None:
     """ANCPL art. 101, level 5, act of 2 March: 1 1/2 months and 13 days."""
-    amount, inputs = _indemnity(date(2026, 3, 2), "edilizia-cooperative-ancpl", "5")
+    amount, inputs = _indemnity(
+        date(2026, 3, 2), "edilizia-cooperative-ancpl", "5", WorkerCategory.IMPIEGATO
+    )
 
     assert amount == Decimal("5122.82")
     assert inputs["notice_days"] == "59"
@@ -137,10 +139,13 @@ def test_ancpl_adds_the_days_too() -> None:
 
 @pytest.mark.census("edilizia-cooperative-ancpl")
 def test_an_ancpl_operaio_has_a_week_from_the_day_after() -> None:
-    """ANCPL art. 72: one calendar week up to three years."""
+    """Accord of 3 March 2022, p. 18: 7 working days of 26 up to three years.
+
+    From 3 to 10 March, a Sunday inside: eight days of the calendar.
+    """
     amount, inputs = _indemnity(
         date(2026, 3, 2), "edilizia-cooperative-ancpl", "2", WorkerCategory.OPERAIO
     )
 
-    assert amount == Decimal("425.76")
-    assert inputs["notice_days"] == "7"
+    assert amount == Decimal("491.26")
+    assert inputs["notice_days"] == "8"

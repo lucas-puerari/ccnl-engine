@@ -18,6 +18,18 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.working_time.subsector.rules import with_subsector
 
+#: Art. 17 of the operai agricoli: the kinds of the part-time hours at 15%.
+_PART_TIME = dict.fromkeys(
+    (
+        "supplementare",
+        "elastica_collocazione",
+        "elastica_collocazione_breve_preavviso",
+        "elastica_aumento",
+        "elastica_aumento_breve_preavviso",
+    ),
+    "0.15",
+)
+
 
 def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
     ccnl = load_ccnl(slug)
@@ -31,7 +43,9 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
         kind.value: Decimal(str(b.rate.periods[-1].value))
         for b in rules.time_supplements.overtime_bands
         for kind in b.applies_to_kinds
-        if b.hour_threshold_per_day is None and b.hour_threshold_per_week is None
+        if b.hour_threshold_per_day is None
+        and b.hour_threshold_per_week is None
+        and b.rate.periods[-1].value
     }
 
 
@@ -58,6 +72,9 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
                 "night": "0.40",
                 "holiday": "0.40",
                 "night_holiday": "0.45",
+                "sunday": "0.40",
+                "night_sunday": "0.45",
+                **_PART_TIME,
             },
         ),
         (
@@ -68,6 +85,9 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
                 "night": "0.48",
                 "holiday": "0.50",
                 "night_holiday": "0.55",
+                "sunday": "0.50",
+                "night_sunday": "0.55",
+                **_PART_TIME,
             },
         ),
         (
@@ -79,6 +99,11 @@ def _bands(slug: str, subsector: str | None = None) -> dict[str, Decimal]:
                 "holiday": "0.45",
                 "night_holiday": "0.55",
                 "saturday": "0.25",
+                "sunday": "0.45",
+                "supplementare": "0.10",
+                "elastica_collocazione": "0.10",
+                "elastica_aumento": "0.10",
+                "plurisettimanale": "0.10",
             },
         ),
     ],
@@ -99,7 +124,7 @@ def test_artisan_saturday_overtime_doubles_after_three_hours() -> None:
     saturday = {
         b.hour_threshold_per_day: b.rate.periods[-1].value
         for b in rules.time_supplements.overtime_bands
-        if "saturday" in b.applies_to_kinds
+        if "saturday" in b.applies_to_kinds and "5" in b.levels
     }
 
     assert saturday == {None: Decimal("0.25"), 3: Decimal("0.50")}

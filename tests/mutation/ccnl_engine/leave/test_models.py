@@ -13,9 +13,9 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
 from ccnl_engine.leave.deadline.models import PermitDeadline
 from ccnl_engine.leave.models import (
-    FerieAccrual,
     LeaveEntitlementTier,
     LeaveRules,
 )
@@ -46,6 +46,35 @@ _RULES = LeaveRules(
 def test_tier_in_force_on_the_day(months: int | None, day: date, days: int) -> None:
     """The 26 days end on 1 January 2027; seniority unknown takes the default."""
     assert _RULES.annual_days(months, day) == Decimal(days)
+
+
+@pytest.mark.parametrize(
+    ("months", "roles", "expected"),
+    [
+        (None, frozenset({"group_a"}), 20),
+        (120, frozenset({"group_a"}), 20),
+        (121, frozenset({"group_a"}), 25),
+        (121, frozenset({"group_b"}), 20),
+        (217, frozenset({"group_a"}), 25),
+        (217, frozenset({"group_b"}), 25),
+        (121, frozenset(), 20),
+    ],
+)
+def test_role_tier_requires_its_own_seniority(
+    months: int | None, roles: frozenset[str], expected: int
+) -> None:
+    """The role-specific ten-year tier cannot apply at month 120 or to group B."""
+    rules = LeaveRules(
+        default_annual_days=Decimal(20),
+        entitlement_tiers=(
+            LeaveEntitlementTier(annual_days=Decimal(20)),
+            LeaveEntitlementTier(service_months_min=217, annual_days=Decimal(25)),
+            LeaveEntitlementTier(
+                service_months_min=121, annual_days=Decimal(25), role="group_a"
+            ),
+        ),
+    )
+    assert rules.annual_days(months, date(2026, 1, 31), roles) == Decimal(expected)
 
 
 def test_tier_from_a_date() -> None:
@@ -240,6 +269,7 @@ def test_bucket_units() -> None:
         "hours",
         "days",
         "hours",
+        "hours",
     ]
 
 
@@ -263,3 +293,34 @@ def test_a_permit_deadline_names_buckets_with_permits() -> None:
                 "buckets": [LeaveBucket.EX_FESTIVITA],
             },
         })
+
+
+@pytest.mark.parametrize(
+    ("roles", "months", "days"),
+    [
+        ({"driver"}, 119, 22),
+        ({"driver"}, 120, 25),
+        ({"driver"}, None, 22),
+        ({"driver", "guard"}, 120, 26),
+        ({"driver", "clerk"}, 120, 25),
+    ],
+)
+def test_seniority_selects_within_a_role_and_the_days_among_roles(
+    roles: set[str], months: int | None, days: int
+) -> None:
+    """The tier reached in each role, then the better role."""
+    rules = LeaveRules(
+        default_annual_days=Decimal(20),
+        entitlement_tiers=tuple(
+            LeaveEntitlementTier(
+                service_months_min=reached, annual_days=Decimal(annual), role=role
+            )
+            for role, reached, annual in (
+                ("guard", 0, 26),
+                ("driver", 120, 25),
+                ("driver", 0, 22),
+            )
+        ),
+    )
+    found = rules.annual_days(months, date(2026, 6, 1), frozenset(roles))
+    assert found == Decimal(days)

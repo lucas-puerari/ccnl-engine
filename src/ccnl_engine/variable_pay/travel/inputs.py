@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.territorial.province import check_province_code
 from ccnl_engine.validators import (
     require_bool,
     require_choice,
@@ -37,9 +38,23 @@ _TRAVEL_FLAGS = (
     "habitual_travel",
     "relocation",
     "not_travelled",
+    "harsh_site",
 )
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
+
+
+def _check_trips(event: TravelAllowanceEvent) -> None:
+    """Reject an agreed pay of the trips without the trasferta it holds.
+
+    Raises:
+        InvalidInputError: When ``daily_amount`` is missing.
+    """
+    if event.trip_pay is not None and event.daily_amount is None:
+        msg = "the agreed pay of the trips needs the flat trasferta it holds"
+        raise InvalidInputError(
+            msg, field="TravelAllowanceEvent.daily_amount", feature="travel_allowance"
+        )
 
 
 @dataclass(frozen=True)
@@ -123,7 +138,17 @@ class TravelAllowanceEvent:
             part, the night hours (Logistica art. 16: the night allowance).
         worked_hours: Hours worked on a day of trasferta that ends within
             the day, read by a CCNL that pays a share of the hourly pay for
-            each (Legno-lapidei artigianato art. 48 A 4: 15%).
+            each (Legno-lapidei artigianato art. 48 A 4: 15%), and any day
+            with a ``host_province``.
+        host_province: Province the days are worked in (ISO 3166-2:IT), for a
+            CCNL that keeps the pay at the one there (Edilizia ANCE art. 21).
+        harsh_site: Whether the place is in the high mountains or underground,
+            read by a CCNL that raises its amounts there (Federmeccanica art.
+            7: 10%).
+        sick_days: Of ``days``, those of illness or injury away, read by a
+            CCNL that limits them (Federmeccanica art. 7: ten).
+        sick_days_before: Days of the same illness away already paid by
+            another event of the run or by an earlier run.
         relocation: Whether the days are those of a transfer of the place of
             work (trasferimento, Commercio art. 186), paid the CCNL diaria
             "per il tempo strettamente necessario al trasloco" and taxed as
@@ -132,6 +157,10 @@ class TravelAllowanceEvent:
             each paid the diaria of a transfer.
         dependent_children: Dependent children moving with the worker, each
             paid the CCNL share of it.
+        trip_pay: Pay of the trips of the block agreed under a CCNL that lets
+            the parties pay by the trip (Logistica, linee guida A): it holds
+            the overtime and the flat trasferta, stated in ``daily_amount``
+            and never paid less.  The days then have no overtime of their own.
         relocation_exempt_used: Part of the allowances of the same transfer
             already left out of the income in earlier runs of the tax year.
 
@@ -173,6 +202,11 @@ class TravelAllowanceEvent:
     dependent_children: int = 0
     relocation_exempt_used: Decimal = _ZERO
     not_travelled: bool = False
+    harsh_site: bool = False
+    sick_days: int = 0
+    sick_days_before: int = 0
+    trip_pay: Decimal | None = None
+    host_province: str | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -189,6 +223,15 @@ class TravelAllowanceEvent:
             positive=True,
             optional=True,
         )
+        require_decimal(
+            self.trip_pay,
+            f"{name}.trip_pay",
+            feature=feature,
+            positive=True,
+            optional=True,
+        )
+        _check_trips(self)
+        check_province_code(self.host_province, f"{name}.host_province", feature)
         for hours, most in _TRAVEL_SPANS:
             require_decimal(
                 getattr(self, hours),
@@ -205,6 +248,8 @@ class TravelAllowanceEvent:
             minimum=_ZERO,
         )
         for count, low, high in (
+            ("sick_days", 0, self.days),
+            ("sick_days_before", 0, None),
             ("dependants", 0, 20),
             ("dependent_children", 0, 20),
             ("meals", 0, 2),
@@ -217,7 +262,7 @@ class TravelAllowanceEvent:
                 feature=feature,
                 minimum=low,
                 maximum=high,
-                optional=True,
+                optional=not count.startswith("sick"),
             )
         for fact in (
             "overnight",

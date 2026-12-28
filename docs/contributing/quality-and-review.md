@@ -14,86 +14,7 @@ Evidence:
 
 - 100% branch coverage: every branch of `src/ccnl_engine` runs in the test suite
 - `mypy --strict`: the type system rules out entire classes of logic error
-- Mutation testing (`mutmut`, weekly CI job): the money-moving modules
-  (contributions, IRPEF and its deductions, the trattamento integrativo,
-  the additional 1% IVS, the INPS minimum base, the per-run withholding,
-  the ledger, rounding and the payability assessment) are mutated and the
-  tests of those modules must kill at least 93% of the mutants; 805 of 855
-  (94.2%) on 8 October 2026.  The survivors are mostly the trace text of
-  decisions (source labels, input names).  A pull request that changes one
-  of those modules runs the same campaign on the modules it changes, with
-  the same minimum, so a regression cannot merge before the next weekly
-  run: 218 of 227 (96.0%) on the deduction and assessment rules changed on
-  15 October 2026.  Every campaign records its commit, date, minimum and
-  modules in `mutants/mutation-score.json`, kept as a workflow artifact: a
-  score without its perimeter and its date is not quoted.  A campaign of
-  the whole perimeter also writes `scripts/quality/mutation/record.json`,
-  versioned with the code, with the score of every module.  Each module
-  must reach 93% on its own, or the floor `baseline.json` gives it: a
-  strong module never hides a weak one in the core.  Scored alone on 24
-  October 2026, the trattamento integrativo rules reached 77.4%, hidden
-  until then by the 96.4% of the core; they took a floor like the other
-  money-path modules below 93%.  By 24 October 2026 every module of the
-  perimeter reached 93% alone and `baseline.json` holds no floor: tests
-  were added where a module's survivors showed an unchecked argument or
-  boundary, and the tests that already exercised a module but were not in
-  the mutmut selection joined it.  A surviving mutant that changes nothing
-  the module computes is classified, with its reason, in
-  `scripts/quality/mutation/equivalent.json` and counts neither as killed
-  nor as survived.  A test keeps the record on the current perimeter and
-  on the minimum of the workflow.  The perimeter also
-  holds the five event handlers that move money (overtime and work-time
-  supplements, sick pay, travel allowances, arrears, termination funds and
-  TFR).  They entered below 93%, so each keeps its own floor in
-  `scripts/quality/mutation/baseline.json`, its score on 15 October 2026
-  (travel 67.8%, termination 86.2%, overtime 86.8%, arrears 87.8%, sick
-  pay 90.6%): a score can rise, never fall, and the floor follows it.
-  Termination reached 100% on 16 October 2026 (138 of 138 mutants killed),
-  once tests traced each bilateral fund and TFR settlement entry to its
-  pay item and its policy; it left the baseline and now counts in the
-  93% minimum of the core. Travel followed on the same day (219 of 219,
-  from 67.8%): tests now cover the night allowance from 18 hours included
-  and in the TFR base, the exempt and taxable parts of the item, the
-  decision trace, and the errors of an amount not in force or not stated;
-  two equivalent mutants were removed by dropping a default argument and a
-  redundant guard. Overtime and supplements reached 98.5% (134 of 136, from
-  86.8%): tests now cover the PdR income ceiling at 80,000 EUR included,
-  the INPS and TFR bases a PdR above it keeps, the premium a bonus is
-  withheld apart as (art. 23 c. 2 lett. b) DPR 600/1973) against a renewal
-  increment and a night supplement taxed with the period, and the policy
-  and band decision traced. The two survivors are equivalent: they send a
-  contract renewal through the PdR ceiling, where its own regime (33,000
-  EUR) already taxes it as ordinary income. Arrears reached 100% (164 of
-  164, from 87.8%): tests now trace arrears of the year (ordinary IRPEF,
-  INPS), of an earlier year (separate tax) and of an unknown one (separate
-  tax as a simulation, with its missing fact) to their decision, item and
-  policy, and the error of a year not yet begun. Sick pay reached 100%
-  (159 of 159, from 90.6%): tests now cover the seniority in the daily
-  quota, the units of each class of days, the INPS share INPS pays directly
-  (not advanced), the carenza paid by the employer alone, a worker paid by
-  the hour (no sick hours deducted) and a carenza left on a Sunday at the
-  start of a month. The baseline is empty: the five handlers count in the
-  93% minimum of the core.  The core twelve scored 859 of
-  917 (93.7%) that day.  On 31 October 2026 the perimeter took the rest
-  of the money path: the end of the employment (notice, NASpI
-  contribution), the deductions from the net pay, the leave, the sickness
-  and the INPS-insured absences entered at 93% or more after new tests,
-  and 65 further modules of contributions, TFR, tax credits, surtaxes,
-  withholdings, IRPEF, variable pay, extra months, pay and working time
-  entered together, 61 of them below 93% with the floor of their score
-  that day in `baseline.json` (from 50.0% to 92.8%): no regression of
-  theirs can merge, and each floor rises as tests kill its survivors.
-  On 19 October 2026 the perimeter grew to the money path of every run:
-  the pay chain elements and their proration, the contributions service,
-  the IRPEF taxable and computation services and the separate taxation,
-  the extra-month settlement and liquidation, the TFR revaluation and
-  provision. Proration (96.9%) and separate taxation (100%) count in the
-  93% of the core; the other eight entered below it and keep a floor in
-  `baseline.json` at their score that day (pay chain elements 62.5%,
-  extra-month liquidation 65.2%, TFR provision 75.0%, extra-month
-  settlement 80.3%, TFR revaluation 82.5%, contributions 83.1%, IRPEF
-  computation 84.8%, IRPEF taxable 88.0%). The checker's default minimum is
-  93%, the one the workflows enforce.
+- Mutation testing measures the money-moving modules. CI enforces 93% per module, with exceptions in `scripts/quality/mutation/baseline.json`. The current score and per-module minimum are in `scripts/quality/mutation/record.json`.
 - Validation matrix: [Validation matrix](../trust/validation-matrix.md), generated
   in CI from the reference cases, the observed payslip replay, the sector
   oracles and the review log, crosses for each CCNL the source,
@@ -113,7 +34,8 @@ Evidence:
   3.13 and 3.14, docs build, security scan, provenance gates, public
   snippets, and the build of the wheel and sdist smoke-tested on Python
   3.12, 3.13 and 3.14). Pull requests and the release call the same
-  workflow; the release publishes the distribution it built and tested,
+  workflow, in parallel jobs (`scripts/quality/test_shard/groups.py`);
+  the release publishes the distribution it built and tested,
   and only after the full mutation campaign passes on the tagged commit
   (`.github/workflows/mutation.yml`, called by the release).
 - Validation dossier: each GitHub release attaches `dossier.json` and
@@ -122,7 +44,7 @@ Evidence:
   `uv.lock` and of the bundle manifest; the outcome of the gates; the
   mutation campaign of the same commit (refused when it measured another
   commit or perimeter); the output-by-independence coverage of each
-  `production` CCNL; the baselines and exceptions still open; the
+  verified CCNL; the baselines and exceptions still open; the
   deadlines and staleness of the next 60 days; the accepted variances with
   owner and review date; the verified reference cases and the validation
   packets with their provider; and who signed the CCNLs off.
@@ -140,10 +62,10 @@ Evidence:
   (`scripts/provenance/source/check.py`: each URL fetched once, its
   SHA-256 compared with the one on record, nothing written back).
 - Sector oracles: a year and a termination on 30 June of each contribution
-  sector of the `production` CCNLs (industria: Metalmeccanico C3 with a
+  sector of the verified CCNLs (industria: Metalmeccanico C3 with a
   weekday overtime; terziario: Terziario Confesercenti IV, fourteen
   payments; edilizia: ANCE operaio of the 1st level with the 4.95%, the
-  Cassa Edile accrual and Prevedi), and of further `production` CCNLs (Studi
+  Cassa Edile accrual and Prevedi), and of further verified CCNLs (Studi
   Professionali 4th level, 10 employees, with the solidarity fund of the
   attività professionali; Turismo Federalberghi 4th level, 10 employees,
   with the tranche of May; Chimica Farmaceutica D1, 50 employees, with the
@@ -199,9 +121,7 @@ Evidence:
   because their part-time, partial month or termination moves every
   printed value; for five of them the headcount was also inferred from the
   rate compared.
-  None replays in full: superminimi, provincial elements and flat overtime
-  have no field in the request. 39 are of years before the bundle's tax
-  years.
+  None of these observed records currently replays in full. For each one, see its `unknown_inputs` for facts the observation does not supply or the engine cannot represent. Do not generalize from old records to all current input types.
 - Legal scenario tests: selected rules (IRPEF, regional and municipal
   surtaxes, substitute-tax regimes, apprenticeship scaling, the withholding
   schedule and others) checked against hand-derived values, in the
@@ -211,7 +131,7 @@ Full-payslip oracles are kept apart from the reference table cases and from
 the rule oracles, as `oracles_payslip_*.py` in
 `tests/knowledge/ccnl_engine/period/`, and run in
 `test_full_payslip_concia.py` there. The first oracle
-covers the first candidate group for `production`: CCNL Concia UNIC, level
+covers the first verified group: CCNL Concia UNIC, level
 D2, a whole 2026 competence year with the industria tax and INPS rulesets,
 the family deduction rules (no dependant) and the Sardegna and Alghero
 surtaxes. Every expected figure is computed by
@@ -244,60 +164,37 @@ rule it follows is wrong or incomplete.
 
 ## Promotion criteria
 
-### `exploratory` → `reviewed`
+### From `draft` to `ai_verified`
 
-A reviewer, a person or an AI model, must:
+A review apart from the extraction, by an AI model or a person, checks the
+file on the signed text. All of these must hold:
 
-1. Open the primary CCNL source document (URL recorded in `meta.sources`).
-2. Confirm every base salary amount for each level against the table in the
-   document.
-3. Confirm the seniority table amounts and cadence.
-4. Confirm `additional_months`, `hourly_divisor`, and any fixed allowances.
-5. Append an entry to the [review log](#review-log), mark each checked value
-   `verified` with the `review_id` of that entry, and set
-   `verification.confidence = "verified"`.
-6. Source every `assumed` or `missing` payable rule of the CCNL file: each
-   must be `derived` or `verified` (see
-   [Provenance](../trust/provenance.md#a-label-never-outruns-its-evidence)).
-7. Record the owner in `verification.owner` and the date the next review is
-   due in `verification.review_due`, after the date of the last entry of the
-   review log: a `reviewed` CCNL is a candidate for `production`, so it is
-   monitored from the start (see the [Review plan](../trust/review-plan.md)).
-8. Set `verification.readiness = "reviewed"` in the CCNL JSON.
-
-### `reviewed` → `production`
-
-In addition to the `reviewed` criteria:
-
-0. The CCNL must be complete in the [completeness report](../trust/completeness.md):
+1. The CCNL is complete in the [completeness report](../trust/completeness.md):
    its census read from the text, every requirement row closed, no weak
    payable rule and no open limitation, declared residuals aside.
-   `scripts/completeness/report.py --check` fails a `production` CCNL that
-   is not. The nine CCNLs promoted before this rule went back to
-   `reviewed` on 17 December 2026, when no CCNL was complete yet: the
-   promotion had checked the tables, the reference case and the totals of
-   an ordinary month, not every clause of the text.
-
-1. All L2 values (INPS sector, apprenticeship rules, TFR) must be verified
+   `scripts/completeness/report.py --check` fails a verified CCNL that is not.
+2. The primary source is open (its URL is in `meta.sources`), and every base
+   salary, the seniority table, the additional months, the hourly divisor and
+   the fixed allowances match it.
+3. The [review log](#review-log) has an entry for the review, and each checked
+   value is `verified` with the `review_id` of that entry.
+4. Every `assumed` or `missing` payable rule of the file is sourced: each is
+   `derived` or `verified` (see
+   [Provenance](../trust/provenance.md#a-label-never-outruns-its-evidence)).
+5. All L2 values (INPS sector, apprenticeship rules, TFR) must be verified
    against primary sources.
-2. At least one reference case must exist in `tests/knowledge/ccnl_engine/period/reference_case/`
+6. At least one reference case must exist in `tests/knowledge/ccnl_engine/period/reference_case/`
    sourced from a real payslip (anonymised) or an official regulatory example,
    not a synthetic scenario (for a CCNL with neither, a
    [payslip generated by another program](#a-payslip-generated-by-another-program),
    weaker evidence): a `verified` case (see
    [Reference case verification status](quality-and-review.md#reference-case-verification-status)).
    The schema gate of `scripts/provenance/check.py` enforces it: a
-   `production` CCNL without a valid reference case fails, and so does one
-   without a `verified` case. No CCNL is exempt: the nine CCNLs promoted
-   before the rule, whose cases were only `source_linked`, went back to
-   `reviewed` on 24 October 2026, so `operational` mode no longer pays
-   them, until an independent output backs each one. Turismo Federalberghi
-   and Pubblici Esercizi FIPE returned to `production` the same day, each
-   with a `verified` case from a real 2026 payslip (p72, p73) whose
-   full-time paga base the engine matches to the cent.
+   verified CCNL without a valid reference case fails, and so does one
+   without a `verified` case. No CCNL is exempt.
    `python scripts/provenance/check.py --index` prints the cases of each CCNL
    with its readiness, status and axes.
-3. Its evidence must cover every complete output of the definition of done
+7. Its evidence must cover every complete output of the definition of done
    for operational use (base salary, gross, employee contributions,
    employer contributions, tax, net pay, TFR, employer cost) in the
    `Totals` column of the [Validation matrix](../trust/validation-matrix.md).
@@ -308,20 +205,29 @@ In addition to the `reviewed` criteria:
    The schema gate reads explicit `(CCNL, output, independence)` pairs at
    two levels: any evidence, and a `provider output`, the only evidence
    independent of the sources the bundle was read from (a hand oracle
-   recomputes the same sources). It fails a `production` CCNL that misses
+   recomputes the same sources). It fails a verified CCNL that misses
    an output, at either level, that
    `scripts/provenance/readiness/baseline.json` does not list for it. The
-   list holds what each `production` CCNL still misses and only shrinks:
+   list holds what each verified CCNL still misses and only shrinks:
    `scripts/quality/baseline/check.py` fails a pull request that adds an
-   entry unless its body justifies it with an `allow-growth:` line;
-   today no `production` CCNL covers every total with a provider output.
-4. An owner must be recorded in `verification.owner`, and the review in the
-   [review log](#review-log).
-5. An update-policy entry must exist: who monitors CCNL renewals, and within
-   what target window the ruleset is updated after a renewal. Record the
-   date the next review is due in `verification.review_due`, after the date
-   of the last entry of the review log.
-6. Set `verification.readiness = "production"` in the CCNL JSON.
+   entry unless its body justifies it with an `allow-growth:` line. The
+   only reason for an entry is a CCNL whose pay table no independent
+   program holds, with no payslip and no official example: see
+   [A pay entered by us](#a-pay-entered-by-us).
+8. `verification.owner` names who keeps the file current, within what window
+   after a renewal, and `verification.review_due` the day of the next review,
+   after the last entry of the review log (see the
+   [Review plan](../trust/review-plan.md)).
+9. `verification.readiness` is `"ai_verified"` in the CCNL JSON.
+
+### From `ai_verified` to `human_verified`
+
+A person opens the signed text and checks again every value the other entries
+of the review log list. The new entry has `reviewer_kind` and `independence`
+`human`, names the entries in `rechecks` and lists the values in `checked`. It
+records the role, never the name. The schema gate fails a `human_verified` CCNL
+with a value no person checked. Then `verification.readiness` becomes
+`"human_verified"`.
 
 ## Review log
 
@@ -345,6 +251,12 @@ fields:
 | `findings` | The differences the review found, or notes on its scope |
 | `divergences` | Each difference from an independent output (a payslip, an official cost table), closed by a decision |
 
+`checked` is written from the questions and the answers of the reading, never
+from the lists of earlier entries. One exception to the append-only rule: on 26
+December 2026 the `checked` and `rechecks` lists that had been copied from
+earlier entries were cut to what was read, and names the file no longer has
+were replaced with the present ones. Each entry says so in a dated finding.
+
 A divergence never stays open. Its `decision` is one of:
 
 | Decision | Meaning | Required |
@@ -365,10 +277,9 @@ Each value the review checked is `verified` and points to the entry with
 request that records it is merged; the log does not repeat it. Each
 [contract page](../contracts/index.md) renders its log as a review history.
 
-The INPS rates of a sector are verified against a table of the year when one
-exists. Where none exists, the owner accepted on 2026-10-10 a reconstruction
-by component from a table of the year of a sibling sector and the statutes of
-the components that differ: the INPS rates of the industria in genere for
+Verify INPS rates against a sector table for the year when one exists.
+Where none exists, use a sibling sector's table and the statutes of the
+components that differ, and record the derivation in provenance. For example, the INPS rates of the industria in genere for
 2026 are built from the 2026 table of the industria edile (Assimpredil ANCE)
 and the CIGO and CIGS of D.Lgs. 148/2015 arts. 13 and 23.
 The INPS rates of the artigianato for 2026 are built the same way from the
@@ -377,30 +288,26 @@ same table and the exemptions of L. 388/2000 art. 120 and L. 266/2005 art.
 and malattia of a non-construction craft firm have no primary source of the
 year.
 The INPS rates of the industria edile for 2026 are verified on the same
-Assimpredil ANCE table. The terziario has no table of the year: the owner
-accepted on 2026-10-13 the allegato of INPS circ. 117/2022, still in force,
-as the source of its components, with the FIS and CIGS of D.Lgs. 148/2015
-arts. 29 and 23 in force in 2026.
+Assimpredil ANCE table. For terziario, the bundle cites the annex of INPS circ. 117/2022 for its
+components, with FIS and CIGS under D.Lgs. 148/2015 arts. 29 and 23.
 
 The schema gate (`scripts/provenance/check.py --schema`) rejects a
-`reviewed` or `production` ruleset with an `assumed` or `missing` payable
-rule in its file or without `confidence` `verified`, and a `production`
-ruleset without the fields above. These errors have no baseline.
+verified ruleset with an `assumed` or `missing` payable rule in its file or
+without the fields above. These errors have no baseline.
 
 ## What a review records
 
 `verified` means checked by the review process of the project, not
-checked by an independent person. Today every review of the bundle is an
-AI review (`reviewer_kind` `ai`, `claude-opus-5-5`), and the owner of every
-ruleset is the role `maintainer`. When the run that extracted a value also
+necessarily by a person. See [What is verified](../trust/what-is-verified.md#completeness-and-readiness)
+for the readiness levels. The review log records `reviewer_kind` and the
+ruleset owner. When the run that extracted a value also
 reviews it, an interpretation error shared by both survives the review;
 only an output the engine did not produce (a `verified` reference case,
 see the [validation matrix](../trust/validation-matrix.md)) breaks that dependency.
 
 So that the log says how far each review stands from the extraction, every
-entry of a `reviewed` or `production` CCNL dated from 24 October 2026 must
-record its `sources`, the fields or values it `checked` and its
-`independence`; for a `production` CCNL the independence cannot be
+verified CCNL review entry must record its `sources`, the fields or values it `checked` and its
+`independence`; the independence cannot be
 `same_process`, unless a later entry rechecked it: a `separate_model` or
 `human` review, dated on or after it, that names it in `rechecks` and
 lists in its `checked` every value the earlier entry checked. The log
@@ -418,9 +325,8 @@ read their `scope` and `findings` instead.
   any payable rule of the bundle has no record or an unknown status, and
   lists every `missing` record. It also fails when a record lacks the
   evidence its status or readiness claims (see below), when a label
-  outruns its evidence, when a `reviewed` or `production` CCNL has an
-  `assumed` or `missing` payable rule in its own file or a `confidence`
-  other than `verified`, or when a CCNL ruleset id is not `ccnl/<ccnl_id>`.
+  outruns its evidence, when a verified CCNL has an
+  `assumed` or `missing` payable rule in its own file, or when a CCNL ruleset id is not `ccnl/<ccnl_id>`.
   These errors have no baseline: the gate rejects every one.
   `tests/knowledge/ccnl_engine/bundle/validators/test_data_quality.py` runs the same inventory.
 - **CI, evidence gate.** `scripts/provenance/check.py --evidence`
@@ -442,14 +348,13 @@ read their `scope` and `findings` instead.
 
 ## Evidence for promotion
 
-Promoting a rule to `verified`, or a CCNL to readiness `production`, is a
-human task: no script raises a status. The schema gate requires:
+Promoting evidence requires a recorded review by a person or AI model. No script promotes a status automatically. The schema gate requires:
 
 | Claim | Fields |
 |---|---|
 | Rule `verified` | A citation, `extraction.verified_by`, `extraction.verified_at`, an exact location (`location.page` or `location.section`), and `location.source_document.sha256`, the sha256 of the document file the value was read from; in a CCNL file, an `extraction.review_id` that names an entry of `verification.reviews` |
-| CCNL readiness `reviewed` | `confidence` `verified`, an entry in `verification.reviews`, no `assumed` or `missing` payable rule in the CCNL file, `verification.owner` and `verification.review_due` after the last review |
-| CCNL readiness `production` | The `reviewed` evidence |
+| CCNL readiness `ai_verified` | An entry in `verification.reviews`, no `assumed` or `missing` payable rule in the CCNL file, `verification.owner` and `verification.review_due` after the last review |
+| CCNL readiness `human_verified` | The `ai_verified` evidence, and an entry by a person (`independence` `human`) that rechecks every other one |
 
 ## Updating the evidence baseline
 
@@ -553,6 +458,18 @@ the amounts of the payslip (`expected`) and the causes of each difference.
 
 A CCNL with a real payslip or an official example keeps that one: the gate
 refuses a generated payslip beside it.
+
+#### A pay entered by us
+
+A CCNL with no independent payslip, official example or program table may
+be `ai_verified` when:
+
+- a `separate_model` review has read the whole pay table on the signed text;
+- the program computed contributions, tax, net and TFR on the pay entered by us,
+  every difference explained to the cent, and a `source_linked` case holds the pay;
+- base salary, gross and employer cost stay `pending` in the packet and listed in
+  `scripts/provenance/readiness/baseline.json`, and a note of the file says that no
+  independent source confirms the pay.
 
 ## Quality gates
 

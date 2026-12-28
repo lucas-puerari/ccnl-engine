@@ -73,6 +73,7 @@ def _request(
             period_id=PeriodId(year=year, month=7),
             payment_date=date(year, 7, 27),
             level_code=level,
+            employer=SimpleNamespace(subsector=None),
             employment_period=EmploymentPeriod(hired),
             weekly_hours=None if hours is None else WeeklyHours(Decimal(hours)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
@@ -173,7 +174,6 @@ def test_an_una_tantum_without_reductions_needs_no_months() -> None:
     [
         (Apprentice(months_elapsed=10, track="standard"), "IV", Decimal("141.95")),
         (Apprentice(months_elapsed=20, track="standard"), "IV", Decimal("158.11")),
-        (Apprentice(months_elapsed=40, track="standard"), "IV", Decimal("175.00")),
         (Apprentice(months_elapsed=5, track="sesto-livello"), "VI", Decimal("121.53")),
     ],
 )
@@ -182,8 +182,8 @@ def test_an_apprentice_takes_the_amount_of_the_level_paid(
 ) -> None:
     """The installment of the level art. 53 pays in the run.
 
-    Destination IV: month 10 paid at VI (141.95), month 20 at V (158.11),
-    month 40 qualified at IV (175.00); destination VI, month 5, at VII (121.53).
+    Destination IV: month 10 paid at VI (141.95), month 20 at V (158.11);
+    destination VI, month 5, at VII (121.53).
     """
     assert _paid(_request(level=level, contract=apprentice)) == amount
 

@@ -126,14 +126,14 @@
     },
     {
       "level_code": "A2",
-      "track_name": "professionalizzante_24",
+      "track_name": "professionalizzante_A2",
       "months_elapsed": 1,
       "expected_levels_below": 1
     },
     {
       "level_code": "A2",
-      "track_name": "professionalizzante_24",
-      "months_elapsed": 13,
+      "track_name": "professionalizzante_A2",
+      "months_elapsed": 21,
       "expected_levels_below": 0
     }
   ]

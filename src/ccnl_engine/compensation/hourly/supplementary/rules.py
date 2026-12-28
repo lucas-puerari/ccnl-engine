@@ -48,7 +48,8 @@ def supplementary_hours(ccnl: CCNL, events: Iterable[object]) -> Decimal:
         (
             e.hours
             for e in events
-            if isinstance(e, OvertimeEvent) and e.kind is OvertimeKind.SUPPLEMENTARY
+            if isinstance(e, OvertimeEvent)
+            and e.kind in {OvertimeKind.SUPPLEMENTARY, OvertimeKind.SUPPLEMENTARY_NIGHT}
         ),
         _ZERO,
     )

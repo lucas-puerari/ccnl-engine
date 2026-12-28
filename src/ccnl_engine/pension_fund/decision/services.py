@@ -3,10 +3,11 @@
 Enrolment is voluntary (D.Lgs. 252/2005 art. 1 c. 2), so it is a fact of
 the employment: :class:`~ccnl_engine.pension_fund.inputs.PensionFundEnrolment` or
 :class:`~ccnl_engine.pension_fund.inputs.NoPensionFund`.  An enrolment left unknown
-leaves the contributions undetermined on a CCNL whose funds the bundle holds,
-and on every CCNL of the private sectors and the public administration whose
-negotiated fund it does not hold (domestic work has none): the decision is
-incomplete and an issue names the fact.  The engine does not infer the
+leaves the contributions undetermined on every CCNL of the private sectors and
+the public administration, whether or not the bundle holds its fund: the
+decision is incomplete and an issue names the fact.  Domestic work has no fund
+of its own (Laborfonds takes the workers of one region), so there an enrolment
+not stated is none.  The engine does not infer the
 destination of the TFR of a worker who expressed no choice (art. 8 c. 7).
 """
 
@@ -28,6 +29,7 @@ from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.fund.contractual.rules import contractual_run
 from ccnl_engine.fund.universal.rules import contractual_clause
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.pension_fund.compulsory.rules import beside_compulsory
 from ccnl_engine.pension_fund.conversion.services import (
     converted_seniority,
 )
@@ -51,7 +53,7 @@ if TYPE_CHECKING:
 
 _ZERO = Decimal(0)
 _NOT_IN_BUNDLE = "not_in_bundle"
-#: Sectors whose CCNLs have no negotiated pension fund.
+#: Sectors whose CCNLs have no negotiated pension fund of their own.
 _NO_NEGOTIATED_FUND = frozenset({TaxSector.LAVORO_DOMESTICO})
 #: Reason code of a run whose enrolment in a fund of the CCNL is unknown.
 REQUIRED_FACT_MISSING = "required_fact_missing"
@@ -100,7 +102,7 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     terms = replace(terms, minimum_base=terms.minimum_base + extra)
     if terms.fund.paid_month_only:
         terms = _paid_part(terms, paid_share(ctx, event_pay))
-    terms = with_fee(ctx, enrolment, terms)
+    terms = beside_compulsory(ctx, with_fee(ctx, enrolment, terms))
     converted = converted_seniority(ctx)
     if converted:
         terms = replace(terms, enrolled_monthly=terms.enrolled_monthly + converted)
@@ -151,13 +153,10 @@ def enrolment_unknown(ctx: RunContext) -> bool:
 
     Returns:
         True when the enrolment is not stated, unless the CCNL has no
-        negotiated fund and the bundle holds none.
+        negotiated fund of its own: there a member is stated, or is none.
     """
-    ccnl = ctx.contract.ccnl
-    return ctx.request.pension_fund is None and (
-        bool(ccnl.parameters.employer_funds)
-        or ccnl.meta.tax_sector not in _NO_NEGOTIATED_FUND
-    )
+    sector = ctx.contract.ccnl.meta.tax_sector
+    return ctx.request.pension_fund is None and sector not in _NO_NEGOTIATED_FUND
 
 
 def paid_share(ctx: RunContext, event_pay: Decimal) -> Decimal:

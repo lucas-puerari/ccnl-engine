@@ -103,7 +103,7 @@ def test_the_extra_months_of_arts_183_and_184() -> None:
     hired = date(2015, 1, 1)
     june = _entries(PayrollRun.regular(2026, 6), "4", hired)
     thirteenth = _entries(PayrollRun.thirteenth(2026, 12), "4", hired)
-    fourteenth = _entries(PayrollRun.fourteenth(2026, 7), "4", hired)
+    fourteenth = _entries(PayrollRun.fourteenth(2026, 6), "4", hired)
 
     assert thirteenth == june
     assert fourteenth == {"cash_earnings": june["cash_earnings"]}

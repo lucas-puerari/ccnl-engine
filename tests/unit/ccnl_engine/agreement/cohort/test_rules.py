@@ -12,8 +12,13 @@ import pytest
 from ccnl_engine.agreement.cohort.rules import cohort_issue, cohort_of, with_cohorts
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.employment.apprentice.inputs import (
+    Apprentice,
+    ApprenticeshipProgramme,
+)
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.leave.models import LeaveEntitlementTier
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 
@@ -126,6 +131,25 @@ def test_a_cohort_without_a_role_keeps_the_days_for_all() -> None:
     assert work.leave_rules is not None
     assert work.leave_rules.default_annual_days == Decimal(30)
     assert cohort_issue(_ctx(ccnl, request)) is None
+
+
+def test_the_days_of_a_role_outlive_those_of_the_cohort() -> None:
+    """Chimica: the 27 days of 1990 leave the two tiers of the long shift."""
+    assert _WORK is not None
+    assert _LEAVE is not None
+    tier = LeaveEntitlementTier(annual_days=Decimal(31), role="turno")
+    leave = _LEAVE.model_copy(
+        update={"entitlement_tiers": (*_LEAVE.entitlement_tiers, tier)}
+    )
+    work = _WORK.model_copy(update={"leave_rules": leave})
+    ccnl = _CCNL.model_copy(update={"work_rules": work})
+    request = _request(date(1999, 1, 1), "agenzie_scommesse", roles=_THIRTY_DAYS)
+    kept = with_cohorts(ccnl, request, _PERIOD).work_rules
+
+    assert kept is not None
+    assert kept.leave_rules is not None
+    tiers = kept.leave_rules.entitlement_tiers
+    assert [t.annual_days for t in tiers] == [Decimal(30), Decimal(31)]
 
 
 def test_the_role_a_cohort_needs_for_its_ferie() -> None:
@@ -338,3 +362,56 @@ def test_a_cohort_of_categories(
     got = cohort_of(_with_cohorts(_CCNL, cohort), request)
 
     assert (got is not None) is held
+
+
+def _apprentice_to(
+    level_code: str,
+    hired: date | None,
+    programme: ApprenticeshipProgramme = ApprenticeshipProgramme.PROFESSIONALISING,
+) -> PeriodCalculationRequest:
+    request = _request(hired, level_code=level_code)
+    cast("SimpleNamespace", request).contract_type = Apprentice(2, programme=programme)
+    return request
+
+
+def test_the_tracks_of_a_cohort() -> None:
+    """Lavanderie art. 45: they pay the apprentice to A2 hired before 2026."""
+    ccnl = load_ccnl("lavanderie-industriali-assosistema")
+    assert ccnl.work_rules is not None
+    (cohort,) = ccnl.work_rules.hire_cohorts
+
+    def tracks(request: PeriodCalculationRequest) -> object:
+        return with_cohorts(ccnl, request, _PERIOD).apprenticeship
+
+    before, after = date(2025, 12, 31), date(2026, 1, 1)
+    first_level = ApprenticeshipProgramme.FIRST_LEVEL
+    assert tracks(_apprentice_to("A2", before)) == cohort.apprenticeship
+    for request in (
+        _apprentice_to("A2", after),
+        _apprentice_to("B1", before),
+        _apprentice_to("A2", before, first_level),
+    ):
+        assert tracks(request) == ccnl.apprenticeship
+
+
+def test_the_hire_date_of_a_cohort_of_tracks() -> None:
+    """Asked only of the apprentice whose level the tracks cover."""
+    ccnl = load_ccnl("lavanderie-industriali-assosistema")
+    issue = cohort_issue(_ctx(ccnl, _apprentice_to("A2", None)))
+
+    assert issue is not None
+    assert (issue.code, issue.capability) == ("hire_cohort_unknown", "base_salary")
+    assert cohort_issue(_ctx(ccnl, _apprentice_to("B1", None))) is None
+    first_level = _apprentice_to("A2", None, ApprenticeshipProgramme.FIRST_LEVEL)
+    assert cohort_issue(_ctx(ccnl, first_level)) is None
+
+
+def test_the_tracks_of_a_cohort_name_levels_of_the_ccnl() -> None:
+    """A level the CCNL does not have is a data error."""
+    ccnl = load_ccnl("lavanderie-industriali-assosistema")
+    data = ccnl.model_dump(mode="json")
+    kept = data["work_rules"]["hire_cohorts"][0]["apprenticeship"][0]
+    kept["destination_levels"] = ["Z9"]
+
+    with pytest.raises(ValueError, match="'Z9' which does not exist"):
+        type(ccnl).model_validate(data)

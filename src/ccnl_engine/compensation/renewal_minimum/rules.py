@@ -10,12 +10,9 @@ increment as every tranche of a qualifying renewal paid in 2026, started
 before or not, measured on the table in force before the renewal, on the
 direct pay (twelve months, 13th, 14th) and never on the seniority
 increments.  A CCNL that lists its renewals (``parameters.renewals``) ties
-its tables to them: the increment of a run is the minimo it pays less the
-minimo in force the day before the first tranche of the earliest renewal
-signed within the window, scaled like the minimo of the run.  The substitute
-tax is posted on it, at the gross like a renewal increment paid as an event.
-Without the renewal, or without the table before it, the increment is not
-quantified.
+its tables to them: the increment of a run is the minimo it pays less the one
+before the earliest renewal signed within the window, scaled alike.  Without
+the renewal, or the table before it, the increment is not quantified.
 
 :func:`assess_renewal_minimum` therefore never posts the substitute tax on
 the minimo.  It decides what the worker facts alone decide: a known fact
@@ -57,7 +54,7 @@ __all__ = [
     "RenewalMinimumAssessment",
     "assess_renewal_minimum",
     "pre_renewal_minimum",
-    "qualifying_starts",
+    "qualifying_renewals",
     "renewal_table_from",
     "substitute_tax",
 ]
@@ -81,16 +78,18 @@ class RenewalMinimum:
         table_from: Earliest date a table of the minimo took effect within
             the signing window of the regime, on or before the competence
             date of the run.
-        increment: Renewal increment inside the minimo of the run, ``None``
-            when it cannot be measured.
+        increment: Renewal increment of the run, in the minimo and in the
+            allowances the renewal names; ``None`` when not measured.
         pre_renewal: Full-time minimo in force before the renewal, ``None``
             with ``increment``.
+        allowances: The part of ``increment`` outside the minimo.
     """
 
     minimum: Decimal
     table_from: date
     increment: Decimal | None = None
     pre_renewal: Decimal | None = None
+    allowances: Decimal = _ZERO
 
 
 @dataclass(frozen=True, slots=True)
@@ -150,6 +149,7 @@ def pre_renewal_minimum(
     regime: PreferentialTaxRegime,
     competence: date,
     level_code: str,
+    subsector: str | None = None,
 ) -> Decimal | None:
     """Return the full-time minimo before the renewals the regime covers.
 
@@ -159,6 +159,7 @@ def pre_renewal_minimum(
         regime: The renewal regime.
         competence: Competence date of the run.
         level_code: Level of the run, read in ``minimum_before``.
+        subsector: Employer sub-sector, for ``minimum_before_by_subsector``.
 
     Returns:
         The ``minimum_before`` of the level that the earliest renewal signed
@@ -167,34 +168,32 @@ def pre_renewal_minimum(
         such a renewal, without a signing window, for a level its
         ``minimum_before`` omits or without a table on that day.
     """
-    starts = qualifying_starts(renewals, regime, competence)
-    if not starts:
+    covered = qualifying_renewals(renewals, regime, competence)
+    if not covered:
         return None
-    first = min(starts)
-    earliest = next(r for r in renewals if r.tables_from == first)
-    if earliest.minimum_before:
-        return earliest.minimum_before.get(level_code)
-    period = series.period_at(first - timedelta(days=1))
+    earliest = min(covered, key=lambda renewal: renewal.tables_from)
+    if earliest.states_minimum_before:
+        return earliest.stated_minimum_before(level_code, subsector)
+    period = series.period_at(earliest.tables_from - timedelta(days=1))
     return None if period is None else period.value
 
 
-def qualifying_starts(
+def qualifying_renewals(
     renewals: tuple[RenewalAgreement, ...],
     regime: PreferentialTaxRegime,
     competence: date,
-) -> tuple[date, ...]:
-    """Return the first tranches of the renewals the regime covers, started.
+) -> tuple[RenewalAgreement, ...]:
+    """Return the renewals the regime covers whose first tranche started.
 
     Returns:
-        The ``tables_from`` of each renewal signed within the window whose
-        first tranche started by ``competence``; empty without a window.
+        Those signed within the window, started by ``competence``.
     """
     signed_from = regime.agreements_signed_from
     signed_until = regime.agreements_signed_until
     if signed_from is None or signed_until is None:
         return ()
     return tuple(
-        r.tables_from
+        r
         for r in renewals
         if signed_from <= r.signed_on <= signed_until and r.tables_from <= competence
     )
@@ -229,8 +228,7 @@ def assess_renewal_minimum(
 
     Returns:
         A final decision excluding the worker; a provisional one per missing
-        fact; :data:`INCREMENT_TAXED`, final, with the tax as amount; or
-        :data:`INCREMENT_UNQUANTIFIED`, provisional, and its issue.
+        fact; :data:`INCREMENT_TAXED`, final; or :data:`INCREMENT_UNQUANTIFIED`.
     """
     excluded = ineligibility(regime, facts, tax_year)
     missing = (
@@ -271,6 +269,8 @@ def _decision(
             "increment": paid.increment,
             "pre_renewal_minimum": paid.pre_renewal,
         }
+        if paid.allowances:
+            measured["allowance_increment"] = paid.allowances
     if taxed and paid.increment is not None:
         measured |= {
             "eligibility": RegimeEligibility.ELIGIBLE.value,

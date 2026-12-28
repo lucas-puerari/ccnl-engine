@@ -9,13 +9,14 @@
   by the hour, has its 40 hours as full time when the caller states none
   (:mod:`ccnl_engine.employment.full_time.rules`); the convivente one, whose
   monthly table the CCNL gives no rule to proportion, keeps the fact.
-- A national element a provincial element replaces is paid only when the
-  employer states that none is in force (:mod:`._provincial`); unknown,
-  the run leaves it out and names the missing fact.
+- A national element a provincial one replaces is paid only when the employer
+  states that none is in force; unknown, the run leaves it out and says so.
 - An allowance the CCNL restricts to a role is paid only to a worker who
   holds it.  ``Employment.roles`` left ``None`` does not state that the
   worker holds none: when the level has a role-restricted allowance in
-  force, the run leaves it out and names the missing roles.
+  force, the run leaves it out and names the missing roles; for a role
+  few workers hold (``Allowance.uncommon_role``) with a notice that does not
+  block the run.
 """
 
 from __future__ import annotations
@@ -25,28 +26,44 @@ from typing import TYPE_CHECKING
 from ccnl_engine.absence.named.rules import leave_seniority_issue
 from ccnl_engine.agreement.cohort.rules import cohort_issue
 from ccnl_engine.apprenticeship.completion import benefit_hire_issue
+from ccnl_engine.apprenticeship.valuation.rules import valuation_issue
+from ccnl_engine.compensation.duties.services import duties_issues
 from ccnl_engine.compensation.entry.step.rules import chain_entry, hired_within_wait
 from ccnl_engine.compensation.equalisation.issues import equalisation_issues
 from ccnl_engine.compensation.legacy_section.services import section_issues
 from ccnl_engine.compensation.option_element.issues import option_element_issues
 from ccnl_engine.compensation.presence.issues import presence_issues
+from ccnl_engine.compensation.provincial_pay.rules import provincial_wage_issue
 from ccnl_engine.compensation.seasonal.services import seasonal_rate_issue
 from ccnl_engine.compensation.seasonal.validators import (
     seasonal_business_issue,
     seasonal_rate_excluded_issue,
 )
 from ccnl_engine.compensation.sunday_holiday.issues import sunday_holiday_issues
-from ccnl_engine.compensation.una_tantum.validators import una_tantum_hire_issue
+from ccnl_engine.compensation.task.validators import task_issues
+from ccnl_engine.compensation.una_tantum.validators import una_tantum_issues
 from ccnl_engine.compensation.welfare.rules import welfare_issue
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
 )
+from ccnl_engine.employment.fact.category.rules import step_category_issue
 from ccnl_engine.employment.fact.cigo import cigo_activity_issue
+from ccnl_engine.employment.fact.cohort.rules import cohort_allowance_issue
+from ccnl_engine.employment.fact.entry_clause.rules import entry_clause_issue
+from ccnl_engine.employment.fact.legacy_element.rules import legacy_element_issue
+from ccnl_engine.employment.fact.passage.rules import passage_issues
+from ccnl_engine.employment.fact.pay_table.rules import pay_table_issue
 from ccnl_engine.employment.fact.premium import premium_issue
-from ccnl_engine.employment.fact.province import province_issues
+from ccnl_engine.employment.fact.province import province_issues, provincial_issue
 from ccnl_engine.employment.fact.reflection.services import reflected_issues
-from ccnl_engine.employment.fact.roles import ROLES_FACT, roles_issue
+from ccnl_engine.employment.fact.roles import (
+    ROLES_FACT,
+    piecework_issues,
+    roles_issue,
+    uncommon_role_issue,
+)
+from ccnl_engine.employment.fact.section.rules import main_subsector_issue
 from ccnl_engine.employment.fact.subsector import (
     SUBSECTOR_FACT,
     sector_issue,
@@ -56,6 +73,7 @@ from ccnl_engine.employment.fixed_term.probation.rules import probation_length_i
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_issues
 from ccnl_engine.event.facade import AbsenceEvent
+from ccnl_engine.working_time.week.validators import unstated_week_issue
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -71,7 +89,6 @@ __all__ = [
     "level_start_issue",
     "no_pay_issue",
     "premium_issue",
-    "provincial_issue",
     "roles_issue",
     "sector_issue",
     "subsector_issues",
@@ -79,7 +96,6 @@ __all__ = [
 
 FULL_TIME_FACT = "full_time_weekly_hours"
 NO_PAY_FACT = "no_pay_due"
-PROVINCIAL_FACT = "provincial_pay_element"
 LEVEL_START_FACT = "level_started_on"
 
 
@@ -95,15 +111,19 @@ def level_start_issue(ctx: RunContext) -> CalculationIssue | None:
     if isinstance(ctx.request.contract_type, Apprentice):
         return None  # Its months of apprenticeship time the promotion.
     if (
-        (level.transition_after_months is None and not level.transition_hire_bands)
+        not (
+            level.transition_after_months
+            or level.transition_hire_bands
+            or level.transition_category_months
+        )
         or ctx.request.level_started_on is not None
         or (cutoff is not None and ctx.contract.tctx.competence >= cutoff)
     ):
         return None
     period = ctx.request.employment_period
-    if chain_entry(ctx.contract.ccnl, level) or (
-        period is not None
-        and hired_within_wait(level, period.started_on, ctx.contract.tctx.competence)
+    if period is not None and (
+        chain_entry(ctx.contract.ccnl, level)
+        or hired_within_wait(level, period.started_on, ctx.contract.tctx.competence)
     ):
         return None
     return CalculationIssue(
@@ -139,7 +159,7 @@ def level_service_issue(ctx: RunContext) -> CalculationIssue | None:
     if not any(
         a.level_service
         and a.monthly.applies_on(competence)
-        and a.held_by(ctx.request.roles or frozenset())
+        and a.held_by(ctx.request.held_roles)
         and (
             hire is None
             or a.service_months_threshold is None
@@ -193,9 +213,8 @@ def full_time_issue(ctx: RunContext) -> CalculationIssue | None:
     """Return the missing-fact issue of contracted hours without a full time.
 
     Returns:
-        An incomplete issue naming ``full_time_weekly_hours`` when the
-        weekly hours are stated and the full time is not, else ``None``;
-        never on a flat-pay regime, whose pay does not depend on it.
+        An incomplete issue naming ``full_time_weekly_hours`` when only the
+        weekly hours are stated, else ``None``; never on a flat-pay regime.
     """
     request = ctx.request
     hours = request.weekly_hours
@@ -216,31 +235,6 @@ def full_time_issue(ctx: RunContext) -> CalculationIssue | None:
     )
 
 
-def provincial_issue(ctx: RunContext) -> CalculationIssue | None:
-    """Return the missing-fact issue of a national element left out.
-
-    Returns:
-        An incomplete issue naming ``provincial_pay_element`` when the level
-        has an element a provincial one replaces and the employer does not
-        say whether one is in force, else ``None``.
-    """
-    unknown = ctx.contract.provincial_unknown
-    if not unknown:
-        return None
-    return CalculationIssue(
-        code="provincial_pay_element_unknown",
-        capability="base_salary",
-        message=(
-            f"the level pays {', '.join(unknown)} only where no provincial "
-            "element replaces it, and the employer does not say whether one "
-            "is in force: the amounts shown leave it out; state "
-            "EmployerProfile.provincial_pay_element"
-        ),
-        status=CalculationStatus.INCOMPLETE,
-        fact=PROVINCIAL_FACT,
-    )
-
-
 def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """Return the issues of the employment facts, in a fixed order.
 
@@ -249,13 +243,22 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     """
     return (
         benefit_hire_issue(ctx),
+        valuation_issue(ctx),
         level_start_issue(ctx),
         level_service_issue(ctx),
+        entry_clause_issue(ctx),
+        step_category_issue(ctx),
         full_time_issue(ctx),
+        unstated_week_issue(ctx),
         no_pay_issue(ctx),
         roles_issue(ctx),
+        uncommon_role_issue(ctx),
+        *passage_issues(ctx),
+        *duties_issues(ctx),
+        *piecework_issues(ctx),
         *presence_issues(ctx),
         provincial_issue(ctx),
+        provincial_wage_issue(ctx),
         premium_issue(ctx),
         seasonal_rate_issue(ctx),
         seasonal_rate_excluded_issue(ctx),
@@ -264,14 +267,19 @@ def fact_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         sector_issue(ctx),
         cigo_activity_issue(ctx),
         *subsector_issues(ctx),
+        main_subsector_issue(ctx),
+        legacy_element_issue(ctx),
+        pay_table_issue(ctx),
         *reflected_issues(ctx),
         *province_issues(ctx),
         *sunday_holiday_issues(ctx),
         seasonal_business_issue(ctx),
         *lodging_issues(ctx),
+        *task_issues(ctx),
         cohort_issue(ctx),
+        cohort_allowance_issue(ctx),
         *section_issues(ctx),
-        una_tantum_hire_issue(ctx),
+        *una_tantum_issues(ctx),
         welfare_issue(ctx),
         probation_length_issue(ctx),
         leave_seniority_issue(ctx),

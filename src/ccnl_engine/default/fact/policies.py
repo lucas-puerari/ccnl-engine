@@ -37,6 +37,7 @@ _ACCOUNTS = (
     "taxable",
     "inps_employee",
     "pension_deducted",
+    "renewal_taxed",
     "irpef_withheld",
     "surtax_withheld",
     "municipal_advance_withheld",
@@ -188,6 +189,17 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown TFR accrued by the imported runs: a termination whose TFR the "
         "engine computes has a missing_fact tfr_quotas blocker",
     ),
+    **{
+        f"TfrAdvancePaid.{name}": requires_fact(
+            "termination_tfr",
+            f"opening_balances.tfr_quotas.advances.{name}",
+            _REPORTED,
+            f"unknown {name} of an advance of the year: the separate tax of a "
+            "later advance or of the TFR the engine computes (art. 19 c. 4 TUIR) "
+            "has a missing_fact advances blocker",
+        )
+        for name in ("taxable", "tax")
+    },
     "TfrQuotaYtd.advances": absence_is_fact(
         "no advance on the TFR was paid in the year"
     ),
@@ -234,6 +246,18 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
     "LeaveBalance.fraction_days": absence_is_fact(
         "no fraction of month summed: whole months, or a rule that does not "
         "cumulate them"
+    ),
+    "LeaveBalance.hours_twelfths": absence_is_fact(
+        "the hours the days matured at are not kept: the days left are worth "
+        "the pay in force"
+    ),
+    "LeaveBalance.premium_twelfths": absence_is_fact(
+        "the hours of the bank carry no premium of their kind; a bank that pays "
+        "one (ASSIV art. 82) rejects unspent hours without it"
+    ),
+    "LeaveBalance.premium_lots": absence_is_fact(
+        "the order the hours were banked in is not kept: hours taken carry the "
+        "average premium of the balance"
     ),
     "LeaveBalance.settled": absence_is_fact(
         "the residual of the balance was not paid: a settled balance is the "

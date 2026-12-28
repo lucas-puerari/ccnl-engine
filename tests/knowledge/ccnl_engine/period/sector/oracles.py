@@ -32,8 +32,11 @@ and a 2025 income of 40,000 EUR (no renewal substitute tax):
   Super impiegato, 50 employees, fourteen payments and the holidays that
   fall on a Saturday or a Sunday;
 - edilizia-impiegati: ANCE impiegato of the 3rd level, 30 employees,
-  fourteen payments, the EDR outside the TFR and the Prevedi contributo
-  contrattuale.
+  fourteen payments, the EDR of the month outside the TFR and the Prevedi contributo
+  contrattuale;
+- autoscuole: Autoscuole UNASCA 5th level impiegato, 50 employees,
+  fourteen payments, the tranche of November, the holidays that fall on a
+  Saturday or a Sunday and the 1% to the pension fund Priamo.
 
 Each runs for the whole year and, apart, until a termination on 30 June.
 
@@ -81,6 +84,8 @@ __all__ = [
     "ALIMENTARI_YEAR",
     "APPRENTICE_JUNE",
     "APPRENTICE_YEAR",
+    "AUTOSCUOLE_JUNE",
+    "AUTOSCUOLE_YEAR",
     "CHIMICA_JUNE",
     "CHIMICA_YEAR",
     "COMMERCIO_JUNE",
@@ -184,8 +189,13 @@ class HealthFund:
 #: the flexible benefits of 250 EUR, made available by February in 2026
 #: (ipotesi 22 November 2025, p. 3).
 METASALUTE = HealthFund(Decimal(13), Decimal(250), 2)
-#: EBM Salute, 8 EUR a month from 2022 (accordo 4 June 2026, p. 22).
-EBM_SALUTE = HealthFund(Decimal(8))
+#: Hired in March 2026: the 250 comes in the month of the hiring, for who is
+#: "successivamente assunt[o] entro il 31 dicembre" (signed text, p. 143).
+_METASALUTE_FROM_MARCH = replace(METASALUTE, welfare_month=3)
+#: EBM Salute, 8 EUR a month from 2022 (accordo 4 June 2026, p. 22), and
+#: the welfare of art. 52, 200 EUR a year, made available by the end of
+#: February (ipotesi 26 May 2021; 250 by 1 June from 2028).
+EBM_SALUTE = HealthFund(Decimal(8), Decimal(200), 2)
 _SOLIDARITY = Decimal("0.10")
 
 
@@ -201,7 +211,8 @@ class Pay:
         solidarity: The 10% solidarity contribution the employer pays to
             INPS on ``fund``: an employer contribution.
         cassa_net: Accrual paid through the Cassa Edile, net of the
-            withholding the Cassa makes: in the gross, not in the cash.
+            withholding the Cassa makes, and the quota nazionale of the
+            worker: in the gross, not in the cash.
         absence: Pay deducted for days of absence, which the run posts
             apart from the gross (the sick pay that replaces it is in the
             gross).
@@ -715,8 +726,10 @@ def _mid_month() -> tuple[Pay, ...]:
         months.append(Pay(_run(m), pay, pay))
     #: Residual leave: eight twelfths of 20 days of ferie (a fraction above
     #: 15 days a month, Art. 10), and the PAR of the six whole months April
-    #: to September, 52 hours.
-    leave = _metal_leave(_C3_FROM_JUNE, Decimal(20) * 8 / 12, Decimal(52))
+    #: to September, 52 hours, with 22 days of 31 in March and 20 in October
+    #: ("in misura proporzionalmente ridotta per le frazioni", Art. 5).
+    permits = Decimal(52) + Decimal(104) / 12 * (22 + 20) / 31
+    leave = _metal_leave(_C3_FROM_JUNE, Decimal(20) * 8 / 12, permits)
     october = _cents(_C3_FROM_JUNE * 17 / 26) + _cents(_C3_FROM_JUNE * 8 / 12) + leave
     #: 4 October, a festività on a Sunday (Art. 9): 1/26 on top.
     october += _cents(_C3_FROM_JUNE / 26)
@@ -724,7 +737,11 @@ def _mid_month() -> tuple[Pay, ...]:
 
 
 MID_MONTH_YEAR = sector_year(
-    _mid_month(), _INDUSTRIA, _MID_MONTH_DAYS, terminated=True, health=METASALUTE
+    _mid_month(),
+    _INDUSTRIA,
+    _MID_MONTH_DAYS,
+    terminated=True,
+    health=_METASALUTE_FROM_MARCH,
 )
 
 
@@ -775,16 +792,16 @@ def _terziario_year() -> tuple[Pay, ...]:
 #: 32 hours of ex festività (Art. 158 c. 1, p. 125), 16 hours at the monthly
 #: pay over the hourly divisor 168; no ROL in the first two years of a
 #: worker hired after 1 March 2011 (Art. 158, p. 126).
-_TERZIARIO_LEAVE = _cents(Decimal(13) * _IV_UNTIL_OCTOBER / 26) + _cents(
-    Decimal(16) * _IV_UNTIL_OCTOBER / 168
-)
+_TERZIARIO_FERIE = _cents(Decimal(13) * _IV_UNTIL_OCTOBER / 26)
+_TERZIARIO_PERMITS = _cents(Decimal(16) * _IV_UNTIL_OCTOBER / 168)
 
 
 def _terziario_june() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _IV_UNTIL_OCTOBER, _IV_UNTIL_OCTOBER) for m in range(1, 6)]
     rateo = _cents(_IV_UNTIL_OCTOBER * 6 / 12)
-    june = _IV_UNTIL_OCTOBER + rateo + rateo + _TERZIARIO_LEAVE
-    return (*pays, Pay(_run(6), june, june))
+    #: Art. 253 of the 2026 text (p. 164) leaves the ferie, not the permits, out.
+    june = _IV_UNTIL_OCTOBER + rateo + rateo + _TERZIARIO_PERMITS
+    return (*pays, Pay(_run(6), june + _TERZIARIO_FERIE, june))
 
 
 TERZIARIO_YEAR = sector_year(
@@ -844,12 +861,14 @@ def _studi_june() -> tuple[Pay, ...]:
     #: 32 hours of ex festività, 16 hours paid by the day, two days of 8 hours
     #: at the monthly pay over 26 (Art. 98, p. 51); no ROL before the twelfth
     #: month of a hire within the term of the contract (Art. 91 c. 3, p. 47).
+    #: Art. 148 (text of April 2026, PDF p. 130) makes the TFR base
+    #: "esclusivamente" of a list that has the extra months and not the leave.
     pay = _STUDI_UNTIL_NOVEMBER
     leave = _cents(Decimal(11) * pay / 26) + _cents(Decimal(16) * pay / (26 * 8))
-    june = pay + _cents(pay * 6 / 12) + leave
+    june = pay + _cents(pay * 6 / 12)
     return (
         *pays,
-        Pay(_run(6), june, june),
+        Pay(_run(6), june + leave, june),
         Pay(_run(6, "fourteenth"), _STUDI_FOURTEENTH, _STUDI_FOURTEENTH),
     )
 
@@ -1122,39 +1141,33 @@ def _d1(month: int) -> Decimal:
 
 
 #: 1 November 2026 falls on a Sunday: "una giornata di retribuzione" (CCNL
-#: art. 11), the monthly pay over 25 (art. 20 point 4), paid with November.
+#: art. 11), the monthly pay over 25 (art. 16 point 2), paid with November.
 _D1_SUNDAY_HOLIDAY = _cents(_D1_FROM_JULY / 25)
-#: Art. 12: Easter, Sunday 5 April 2026, "una quota giornaliera [...] (1/25)".
-_D1_EASTER = _cents(_D1_UNTIL_JUNE / 25)
-
-
-#: Art. 13: "in occasione del pagamento della retribuzione del mese di
-#: agosto, a fronte della ex festività del 4 novembre [...] 8/173 della
-#: retribuzione di fatto".
-_D1_EX_NOVEMBER_FOURTH = _cents(_D1_FROM_JULY * 8 / 173)
+#: Easter and August pay the month alone: the Easter quota ended on 1 March
+#: 2017 (renewal of 15 October 2015, p. 12) and the 8/173 of the ex 4 November
+#: with 2016 (text of 19 July 2018, p. 214).
 
 
 def _chimica_year() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _d1(m), _d1(m)) for m in range(1, 13)]
-    april = _D1_UNTIL_JUNE + _D1_EASTER
-    pays[3] = Pay(_run(4), april, april)
-    august = _D1_FROM_JULY + _D1_EX_NOVEMBER_FOURTH
-    pays[7] = Pay(_run(8), august, august)
     november = _D1_FROM_JULY + _D1_SUNDAY_HOLIDAY
     pays[10] = Pay(_run(11), november, november)
     #: Tredicesima of one monthly pay, paid "alla vigilia di Natale"
-    #: before the December pay: CCNL 10 May 2006 (CNEL n. 579), art. 21.
+    #: before the December pay: CCNL 19 July 2018, art. 17.
     pays.insert(11, Pay(_run(12, "thirteenth"), _D1_FROM_JULY, _D1_FROM_JULY))
     return tuple(pays)
 
 
 def _chimica_june() -> tuple[Pay, ...]:
     pays = [Pay(_run(m), _d1(m), _d1(m)) for m in range(1, 6)]
-    april = _D1_UNTIL_JUNE + _D1_EASTER
-    pays[3] = Pay(_run(4), april, april)
     #: Six twelfths of the tredicesima are paid with the last month.
     june = _D1_UNTIL_JUNE + _cents(_D1_UNTIL_JUNE * 6 / 12)
-    return (*pays, Pay(_run(6), june, june))
+    #: The leave left (text of 19 July 2018, arts. 12 and 13, pp. 56-58): 10
+    #: days of 8 hours, 34 and 20 hours, each at 1/175 (art. 16 point 2, p.
+    #: 72); not in the closed list of the TFR pay (art. 42, p. 98).
+    hour = _D1_UNTIL_JUNE / 175
+    leave = sum((_cents(hour * h) for h in (80, 34, 20)), _ZERO)
+    return (*pays, Pay(_run(6), june + leave, june))
 
 
 CHIMICA_YEAR = sector_year(_chimica_year(), _INDUSTRIA, _FULL_YEAR, terminated=False)
@@ -1275,9 +1288,11 @@ def _dmo_june() -> tuple[Pay, ...]:
     #: 44), 16 hours at the monthly pay over 168 (Art. 194, p. 58); no ROL in
     #: the first two years of a hire after 1 March 2011 (Art. 141 c. 8).
     pay = _DMO_UNTIL_OCTOBER
-    leave = _cents(Decimal(13) * pay / 26) + _cents(Decimal(16) * pay / 168)
-    june = pay + _cents(pay * 6 / 12) + _DMO_FOURTEENTH + leave
-    return (*pays, Pay(_run(6), june, june))
+    ferie = _cents(Decimal(13) * pay / 26)
+    permits = _cents(Decimal(16) * pay / 168)
+    june = pay + _cents(pay * 6 / 12) + _DMO_FOURTEENTH + permits
+    #: Art. 233 c. 3 (PDF p. 64) leaves the ferie, not the permits, out of the TFR.
+    return (*pays, Pay(_run(6), june + ferie, june))
 
 
 DMO_YEAR = sector_year(_dmo_year(), _TERZIARIO, _FULL_YEAR, terminated=False)
@@ -1532,10 +1547,13 @@ def _imp_pay(run_id: str, months: int, month: int, *, extra: bool = False) -> Pa
     edr = _cents(_IMP_EDR * months / 12)
     fund = _cents(_IMP_PREVEDI * months / 12) if extra else _IMP_PREVEDI
     sanedil = _cents((pay + edr) * _IMP_SANEDIL)
+    #: Art. 72 (testo coordinato 2025, p. 54) lists "esclusivamente" the pay of
+    #: the TFR: no EDR of the month, but "13ª mensilità" and "premio annuo"
+    #: whole, with the EDR paid in them.
     return Pay(
         run_id,
         pay + edr,
-        pay,
+        pay + edr if extra else pay,
         fund=fund + sanedil,
         solidarity=_cents(fund / 10) + _cents(sanedil / 10),
     )
@@ -1560,9 +1578,17 @@ def _imp_june() -> tuple[Pay, ...]:
     ratei = _imp_pay(_run(6), 6, 6, extra=True)
     prevedi = _IMP_PREVEDI + _cents(_IMP_PREVEDI * 6 / 12)
     sanedil = _cents((month.gross + ratei.gross) * _IMP_SANEDIL)
+    #: Residual leave (testo coordinato 2025, sha256
+    #: 22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08): six
+    #: twelfths of 20 days of ferie (art. 62, p. 50), 10 days of 8 hours, and of
+    #: 88 hours of permits (art. 43-bis, p. 42), 44 hours, at the monthly pay
+    #: over 173 (art. 44, p. 43): 916.55 and 504.11 on 1,982.05.  Art. 72 (p.
+    #: 54) lists the pay of the TFR "esclusivamente", neither among it.
+    ferie = _cents(Decimal(10) * 8 * month.gross / 173)
+    permits = _cents(Decimal(44) * month.gross / 173)
     june = Pay(
         month.run_id,
-        month.gross + ratei.gross,
+        month.gross + ratei.gross + ferie + permits,
         month.tfr_base + ratei.tfr_base,
         fund=prevedi + sanedil,
         solidarity=_cents(prevedi / 10) + _cents(sanedil / 10),
@@ -1592,7 +1618,9 @@ EDILIZIA_IMPIEGATI_JUNE = sector_year(
 #: Minimo of the 1st level: ANCE, nuovi minimi of the CCNL 21 February 2025,
 #: p. 1 (sha256 d01c1635bf8f5185043f6c5509f0c829fb58bdb1d9ef2943f554d825f60d1710):
 #: "I 1.067,36 1.117,36 1.167,36" from 1 February 2025, 1 March 2026 and
-#: 1 March 2027.
+#: 1 March 2027.  The three elements are paid by the hour, each hour in
+#: cents as Allegato A prints it (testo coordinato 2025, PDF p. 110), over
+#: 173, on the 173 hours of the month.
 _OPERAIO_UNTIL_FEBRUARY = Decimal("1067.36")
 _OPERAIO_FROM_MARCH = Decimal("1117.36")
 #: Contingenza 512,87 and EDR 10,33 of the 1st level: ANCE Centro Nord
@@ -1617,11 +1645,15 @@ _CASSA_NET = Decimal("0.142")
 #: 10% solidarity contribution of the employer (L. 166/1991 art. 9-bis).
 _HOURS = Decimal(173)
 _PREVEDI = _whole_euro(_HOURS * Decimal("0.0685"))
-_SOLIDARITY = _cents(_PREVEDI / 10)
+_PREVEDI_SOLIDARITY = _cents(_PREVEDI / 10)
 #: Sanedil of the operai: 0.60% of minimo, contingenza and EDR of the 173
 #: hours (no indennità territoriale in Sassari), all employer, with the 10%
 #: solidarity (verbale 18 July 2018, Allegato 1, p. 10).
 _SANEDIL = Decimal("0.0060")
+#: Quota nazionale di adesione contrattuale, of the firm and of the operaio
+#: alike: 0.18% of minimo and contingenza raised by 18.5% and 4.95% (testo
+#: coordinato 2025, Art. 36 c, PDF p. 37), with no solidarity contribution.
+_QUOTA = Decimal("0.0018") * Decimal("1.2345")
 #: Edilizia operaio, 16 to 50 employees: Assimpredil ANCE table 1/2026
 #: (sha256 83508e4e61d305be578ecb224a00bdf4f7628214578999a02d4763d93f58756f):
 #: employer 34.28, of which IVS 23.81; worker IVS 9.19 and CIGS 0.30.
@@ -1633,20 +1665,37 @@ _EDILIZIA = Rates(
 )
 
 
+def _by_the_hour(monthly: Decimal) -> Decimal:
+    return _cents(monthly / _HOURS) * _HOURS
+
+
+def _fourth_november(minimo: Decimal) -> Decimal:
+    """Eight hours of minimo and contingenza, by themselves (art. 17, p. 19).
+
+    Returns:
+        6.46 + 2.96 = 9.42 an hour, 75.36: out of the 4.95%, of the 18.5% and
+        of the funds, in the TFR base (art. 33).
+    """
+    return 8 * (_cents(minimo / _HOURS) + _cents(_CONTINGENZA / _HOURS))
+
+
 def _operaio(month: int) -> Pay:
     minimo = _OPERAIO_UNTIL_FEBRUARY if month < 3 else _OPERAIO_FROM_MARCH
-    base = minimo + _CONTINGENZA
-    gross = base + _EDR + _cents(base * _RIPOSI) + _cents(base * _CASSA)
+    base = _by_the_hour(minimo) + _by_the_hour(_CONTINGENZA)
+    edr = _by_the_hour(_EDR)
+    gross = base + edr + _cents(base * _RIPOSI) + _cents(base * _CASSA)
+    if month == 11:
+        gross += _fourth_november(minimo)
     #: The EDR of the Protocollo of 31 July 1992 bears on no other
     #: institute: outside the TFR base.
-    sanedil = _cents((base + _EDR) * _SANEDIL)
+    sanedil = _cents((base + edr) * _SANEDIL)
     return Pay(
         _run(month),
         gross,
-        gross - _EDR,
-        fund=_PREVEDI + sanedil,
-        solidarity=_SOLIDARITY + _cents(sanedil / 10),
-        cassa_net=_cents(base * _CASSA_NET),
+        gross - edr,
+        fund=_PREVEDI + sanedil + _cents(base * _QUOTA),
+        solidarity=_PREVEDI_SOLIDARITY + _cents(sanedil / 10),
+        cassa_net=_cents(base * _CASSA_NET) + _cents(base * _QUOTA),
     )
 
 
@@ -1655,4 +1704,104 @@ EDILIZIA_YEAR = sector_year(
 )
 EDILIZIA_JUNE = sector_year(
     tuple(_operaio(m) for m in range(1, 7)), _EDILIZIA, _HALF_YEAR, terminated=True
+)
+
+
+# Autoscuole: 5th level impiegato, 50 employees.
+#
+# CCNL of 28 February 2023, signed scan (sha256
+# e8bf8811c5a57113fb301082daf1b1cdf034da400c31c9292779e6e7042ddae4), whose
+# pages are cited below.  Left out for a hire on 1 January 2026: the element
+# of 4 November (art. 12 c. 2, workers in service on 3 July 2013), the scatti
+# (art. 17, the first after two years) and the cash indemnity (no such
+# role).  The Ente bilaterale and Fondo Est are contractual funds the
+# scenario leaves unstated.
+
+#: Paga base of the 5th level from 1 February 2022, "1.158,53 34,67 34,67
+#: [...] 445,84 10,33 1.649,37 1.684,04": rectification of 14 March 2023,
+#: p. 1 (sha256
+#: c01d0de466fd8a094e6bdccdda21b3ae0dd0db7ddd887acd2367c936ebb2ac8b).  From 1
+#: November 2026 "5° 161.78 1.845,82": renewal of 18 November 2026, art. 52,
+#: p. 8 (sha256
+#: d71199d26a8c1fb4f847a6a4ee980ce9fa59b110ab5a60efd7319366b3dc16de).
+_AUTOSCUOLE_CONTINGENZA = Decimal("445.84")
+_AUTOSCUOLE_EDR = Decimal("10.33")
+_AUTOSCUOLE_BASE = Decimal("1227.87")
+_AUTOSCUOLE_BASE_NOVEMBER = _AUTOSCUOLE_BASE + Decimal("161.78")
+#: Art. 11 c. 4 (p. 16): a holiday "cadenti di sabato o di domenica" pays
+#: "la retribuzione globale di una giornata", the monthly pay over 22 on a
+#: five-day week (art. 13 c. 3, p. 17).  In 2026: 25 April and 15 August on
+#: a Saturday, 4 October (L. 151/2025, which c. 2 takes into the list) and 1
+#: November on a Sunday, 26 December on a Saturday.
+_AUTOSCUOLE_HOLIDAY_MONTHS = frozenset({4, 8, 10, 11, 12})
+#: Art. 35 (p. 36): the employer owes Priamo 1% of the paga base and the
+#: contingenza for every worker, on the twelve months, with the 10% INPS
+#: solidarity on it.
+_AUTOSCUOLE_PRIAMO = Decimal("0.01")
+
+
+def _autoscuole_base(month: int) -> Decimal:
+    return _AUTOSCUOLE_BASE if month < 11 else _AUTOSCUOLE_BASE_NOVEMBER
+
+
+def _autoscuole_pay(month: int) -> Decimal:
+    return _autoscuole_base(month) + _AUTOSCUOLE_CONTINGENZA + _AUTOSCUOLE_EDR
+
+
+def _autoscuole_half() -> Decimal:
+    """Return six twelfths of a monthly pay, each of its items to cents.
+
+    Returns:
+        The half of the 13th (art. 18) or of the 14th (art. 19, p. 20, of
+        the twelve months to 30 June) for a hire on 1 January.
+    """
+    items = (_AUTOSCUOLE_BASE, _AUTOSCUOLE_CONTINGENZA, _AUTOSCUOLE_EDR)
+    return sum((_cents(item * 6 / 12) for item in items), _ZERO)
+
+
+def _autoscuole_month(month: int, extra: Decimal = _ZERO) -> Pay:
+    pay = _autoscuole_pay(month)
+    holiday = _cents(pay / 22) if month in _AUTOSCUOLE_HOLIDAY_MONTHS else _ZERO
+    gross = pay + holiday + extra
+    minimo = _autoscuole_base(month) + _AUTOSCUOLE_CONTINGENZA
+    fund = _cents(minimo * _AUTOSCUOLE_PRIAMO)
+    return Pay(
+        _run(month), gross, gross, fund=fund, solidarity=_cents(fund * _SOLIDARITY)
+    )
+
+
+def _autoscuole_fourteenth() -> Pay:
+    half = _autoscuole_half()
+    return Pay(_run(6, "fourteenth"), half, half)
+
+
+def _autoscuole_year() -> tuple[Pay, ...]:
+    pays = [_autoscuole_month(m) for m in range(1, 13)]
+    pays.insert(6, _autoscuole_fourteenth())
+    thirteenth = _autoscuole_pay(12)
+    pays.append(Pay(_run(12, "thirteenth"), thirteenth, thirteenth))
+    return tuple(pays)
+
+
+#: Residual leave at the termination on 30 June: six twelfths of the 22
+#: days of ferie (art. 22 c. 2, p. 21), 11 days at the monthly pay over 22;
+#: six twelfths of the 32 hours of the abolished holidays (art. 12 c. 1, p.
+#: 16), 16 hours at the monthly pay over 170 (art. 13 c. 3, p. 17).
+_AUTOSCUOLE_LEAVE = _cents(Decimal(11) * _autoscuole_pay(6) / 22) + _cents(
+    Decimal(16) * _autoscuole_pay(6) / 170
+)
+
+
+def _autoscuole_june() -> tuple[Pay, ...]:
+    pays = [_autoscuole_month(m) for m in range(1, 6)]
+    #: The 14th, due by 10 July (art. 19 c. 2), is settled with the last pay.
+    ratei = _autoscuole_half() + _autoscuole_half()
+    return (*pays, _autoscuole_month(6, ratei + _AUTOSCUOLE_LEAVE))
+
+
+AUTOSCUOLE_YEAR = sector_year(
+    _autoscuole_year(), _TERZIARIO, _FULL_YEAR, terminated=False
+)
+AUTOSCUOLE_JUNE = sector_year(
+    _autoscuole_june(), _TERZIARIO, _HALF_YEAR, terminated=True
 )

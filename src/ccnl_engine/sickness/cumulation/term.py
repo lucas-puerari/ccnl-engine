@@ -1,4 +1,4 @@
-"""The short-contract bands, the disability and the therapy cap of a comporto.
+"""The short-contract bands and caps, the disability and the therapy of a comporto.
 
 Chimica art. 40 B-C (text of 2006) and art. 31 B (renewal of 2025):
 
@@ -22,14 +22,16 @@ from __future__ import annotations
 
 import math
 from dataclasses import replace
+from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.sickness.cumulation import events
 from ccnl_engine.sickness.cumulation import limits as lim
+from ccnl_engine.sickness.cumulation.exclusions import excluded_days, therapy_in_full
 from ccnl_engine.sickness.history import relapse_chain
-from ccnl_engine.sickness.window.rules import window_start
+from ccnl_engine.sickness.window.rules import months_after, window_start
 
 if TYPE_CHECKING:
     from datetime import date
@@ -38,10 +40,12 @@ if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.worker import SicknessWorker
     from ccnl_engine.sickness.integration.band.models import SicknessSeniorityBand
     from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+    from ccnl_engine.sickness.models import SicknessEpisode
 
 __all__ = [
     "band_of",
     "calendar_band",
+    "capped",
     "disabled_limit",
     "therapy_day",
     "therapy_left_out",
@@ -82,6 +86,25 @@ def band_of(
     return held[0] if held else cumulation.band_of(months)
 
 
+def _counts_from(
+    cumulation: SicknessCumulation, episode: SicknessEpisode, first: date
+) -> bool:
+    """Return whether the counts hold a day of ``episode`` from ``first`` on.
+
+    Returns:
+        ``False`` for an illness whose days the CCNL all leaves out
+        (Autoscuole art. 23 A c. 8, tuberculosis).
+    """
+    days = (episode.ended_on - max(first, episode.started_on)).days + 1
+    return days > excluded_days(
+        (episode,),
+        first,
+        episode.ended_on,
+        hospital=cumulation.hospital_excluded_from_counts,
+        other=cumulation.excluded_from_counts,
+    )
+
+
 def calendar_band(
     treatment: CumulativeTreatment, band: SicknessSeniorityBand
 ) -> SicknessSeniorityBand:
@@ -90,14 +113,16 @@ def calendar_band(
     Returns:
         ``band`` counted by the calendar from the first day of the illness;
         ``band`` itself without months, or when another illness has a sick
-        day in the window that ends on the first day of the episode.
+        day the counts hold in the window that ends on the first day of the
+        episode.
     """
-    if band.comporto_months is None:
+    if band.full_pay_months is None:
         return band
     start, earlier = treatment.episode.started_on, treatment.earlier
     first = window_start(start, 0, band.window_months or 0)
     illness = relapse_chain(treatment.episode, earlier)
-    if any(e.ended_on >= first and e not in illness for e in earlier):
+    others = [e for e in earlier if e not in illness and e.ended_on >= first]
+    if any(_counts_from(treatment.cumulation, e, first) for e in others):
         return band
     return band.by_calendar(illness[-1].started_on)
 
@@ -133,7 +158,7 @@ def therapy_left_out(cumulation: SicknessCumulation, days: int, limit: int) -> i
 def therapy_day(
     treatment: CumulativeTreatment, day: date, ccnl_day: CcnlDay
 ) -> CcnlDay:
-    """Return ``ccnl_day``, unpaid past the pay that only the stays prolong.
+    """Return ``ccnl_day``, in full or unpaid by the clause on the therapies.
 
     The pay runs for the comporto's days of the treatment chain, plus the
     hospital days of the chain the comporto leaves out: the days the therapy
@@ -143,9 +168,18 @@ def therapy_day(
     Returns:
         ``ccnl_day`` at no rate when the CCNL leaves those days unpaid
         (``therapy_unpaid``) and ``day`` is within the comporto but past
-        that pay; ``ccnl_day`` otherwise.
+        that pay; a day in full, within the comporto, for a therapy day the
+        CCNL pays so; ``ccnl_day`` otherwise.
     """
     cumulation = treatment.cumulation
+    if therapy_in_full(cumulation.excluded_from_counts, treatment.episode, day):
+        return replace(
+            ccnl_day,
+            beyond_comporto=False,
+            rate=Decimal(1),
+            carenza_rate=Decimal(1),
+            uncovered_only=False,
+        )
     if not cumulation.therapy_unpaid or ccnl_day.beyond_comporto:
         return ccnl_day
     stays = events.hospital_left_out(
@@ -159,3 +193,37 @@ def therapy_day(
     if treatment.chain_days(day) - stays <= treatment.comporto_limit():
         return ccnl_day
     return replace(ccnl_day, rate=Decimal(0), carenza_rate=Decimal(0))
+
+
+def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -> int:
+    """Return the comporto ``limit`` under the caps of the worker's contract.
+
+    Returns:
+        At most the cap of a fixed-term contract, or the comporto of the
+        programme for an apprentice.
+    """
+    if worker.fixed_term:
+        limit = min(limit, _fixed_term_cap(cumulation, worker) or limit)
+    limits = cumulation.chain_limits
+    if limits is None or not worker.apprentice:
+        return limit
+    days = limits.apprentice_days(worker.programme_months)
+    return limit if days is None else min(limit, days)
+
+
+def _fixed_term_cap(
+    cumulation: SicknessCumulation, worker: SicknessWorker
+) -> int | None:
+    """Return the most days a fixed-term contract keeps the job.
+
+    Returns:
+        ``SicknessCumulation.fixed_term_cap``; for a part of the contract and
+        counts in working days, that part of its working days.
+    """
+    months, hired = worker.contract_months, worker.hired_on
+    days = cumulation.fixed_term_cap(months)
+    share = cumulation.fixed_term_comporto_share
+    if share is None or months is None or hired is None or not cumulation.working_days:
+        return days
+    end = months_after(hired, share.counted(months)) - timedelta(days=1)
+    return share.part(lim.counter(cumulation, worker)(hired, end))

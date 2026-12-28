@@ -3,6 +3,23 @@
   "ccnl_id": "gomma-plastica-federazione-gomma-plastica",
   "requirements": [
     {
+      "id": "annual_leave_adolescent_under_16",
+      "institute": "annual_leave",
+      "variant": "adolescent_under_16_all_categories",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 16 c. 5"
+      },
+      "discriminant": "adolescent_under_16",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_under_sixteen_text.py::test_every_adolescent_under_sixteen_receives_thirty_calendar_days"
+      ],
+      "remediation": "Art. 16 c. 5, p. 42: all adolescents below age sixteen receive 30 calendar days; on a five-day week the declared working-day equivalent is 150/7, including non-apprentices. The caller supplies the age role."
+    },
+    {
       "id": "annual_leave_apprentice_under_16",
       "institute": "annual_leave",
       "variant": "apprentice_under_16",
@@ -13,9 +30,12 @@
       "discriminant": "apprentice_under_16",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 2 c. 10 for annual_leave_apprentice_under_16 with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_under_sixteen_text.py::test_apprentice_calendar_days_are_converted_to_working_days[younger-than-sixteen]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_under_sixteen_text.py::test_apprentice_calendar_days_are_converted_to_working_days[sixteen-or-older]"
+      ],
+      "remediation": "DECLARED READING: Signed base Art. 2 c. 10, PDF p. 22: 'La durata delle ferie è di 30 giorni di calendario per gli apprendisti di età inferiore a 16 anni'. For a five-day working week, 30 * 5 / 7 = 150/7 working days. The caller must state the under-16 role; the engine does not derive the birthday from date of birth."
     },
     {
       "id": "annual_leave_category_seniority",
@@ -28,9 +48,14 @@
       "discriminant": "category_seniority",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 16 c. 1 variant category_seniority and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date0-roles0-20]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date1-roles1-25]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date2-roles2-20]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date3-roles3-25]"
+      ],
+      "remediation": "Test the Art. 16 group 3 boundary at over 18 years: 20 days through year 18, then 25, unlike groups 1 and 2 at over 10 years."
     },
     {
       "id": "annual_leave_termination_and_cohort",
@@ -43,9 +68,16 @@
       "discriminant": "termination_and_cohort",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 16 c. 9; Norma transitoria variant termination_and_cohort and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_ferie_month_credit_and_termination_basis",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_entitlement_accrues_in_january[legacy-group]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_entitlement_accrues_in_january[hired-on-cutoff]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_entitlement_accrues_in_january[other-group]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_group_receives_unused_ferie_on_exit",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_new_hire_receives_ferie_and_both_permit_pools_on_exit"
+      ],
+      "remediation": "Art. 16 c. 9 and Norma transitoria (signed base PDF pp. 42-43): the pre-31 March 1996 group 1/2 cohort earns 27.5 working days annually, including pro-rata cash at exit; a hire on 31 March does not. The caller must state the group role, as the level alone does not distinguish it. Other category/seniority tiers remain open in annual_leave_category_seniority."
     },
     {
       "id": "base_salary_damage_deduction_limit",
@@ -56,11 +88,13 @@
         "section": "Art. 29 c. 2"
       },
       "discriminant": "damage_deduction_limit",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.damage_instalments",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 29 c. 2 variant damage_deduction_limit and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_rubber_damages_text.py::test_two_damages_share_the_monthly_cap"
+      ],
+      "remediation": "Signed base Art. 29 c. 2, PDF p. 59: \"Le trattenute per risarcimento danni devono essere rateizzate in modo che la retribuzione mensile non subisca riduzioni superiori al 10% del suo importo.\" Caller states the cost; instalments share one 10% cap."
     },
     {
       "id": "base_salary_higher_duties",
@@ -90,9 +124,11 @@
       "discriminant": "hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.hourly_divisor",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_hourly_divisor_from_article_18"
+      ],
+      "remediation": "Art. 18, signed 2020 base, PDF p. 45: \"Per tutti i lavoratori la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.\" Divide monthly pay by 173. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "base_salary_late_arrival",
@@ -103,11 +139,15 @@
         "section": "Art. 47 c. 2"
       },
       "discriminant": "late_arrival",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 47 c. 2 variant late_arrival and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_late_arrival_text.py::test_late_arrival[1-0.5]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_late_arrival_text.py::test_late_arrival[30-0.5]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_late_arrival_text.py::test_late_arrival[45-0.75]"
+      ],
+      "remediation": "Signed base Art. 47, PDF p. 80: \"Al ritardatario, il conteggio delle ore di lavoro sarà effettuato a partire da mezz'ora dopo l'orario normale di ingresso nello stabilimento, sempreché il ritardo non superi la mezz'ora stessa.\" The caller records a delay up to 30 minutes as a half-hour unpaid AbsenceEvent; over 30 minutes records actual time. At level I in January 2026 a half hour costs EUR 4.59 (EUR 1,614.73 / 176 / 2). Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "base_salary_levels_2026_2027",
@@ -120,9 +160,12 @@
       "discriminant": "level and effective date",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].base_salary",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_minima[2026]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_signed_level_minima[2027]"
+      ],
+      "remediation": "Signed minimum table PDF p. 1: \"F          2.021,12            2.081,12\". Monthly F minimum effective January 2026 and April 2027, respectively. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf sha256 8db81ba108a38f8b1553e119f6ae4c978d23e6bcf0bc103bf7245a2408e76a5d."
     },
     {
       "id": "base_salary_partial_month",
@@ -152,9 +195,14 @@
       "discriminant": "pay_components",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 19 c. 2 variant pay_components and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_article_nineteen_pay_elements_enter_the_holiday_quota",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_article_nineteen_seniority_enters_daily_pay",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_eighty_percent_of_the_lost_profit_is_retained",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_the_yearly_average_in_the_thirteenth"
+      ],
+      "remediation": "Signed base Art. 19 c. 2, PDF p. 45: 'Ai fini del pagamento degli istituti del contratto che richiamano il presente articolo, gli elementi retributivi contrattuali da computare ove spettanti e le relative modalità di calcolo sono i seguenti: - elementi retributivi di cui al 1° comma del presente articolo; - cottimo di cui all'art. 22: media del mese precedente; - ad personam cottimo di cui all'art. 22, comma 22; - ad personam compenso sostitutivo del cottimo e di altri incentivi'. The same closed list includes the result substitute, regular shift average and individual shift supplement. Caller-stated individual elements must be eligible. At I: 1614.73 + 30 + 20 merits over 25 = EUR 66.59 daily; one biennial increment of 10.33 instead of merit yields EUR 66.20. The separate shift-average-on-ferie case remains open."
     },
     {
       "id": "base_salary_probation_termination",
@@ -167,9 +215,11 @@
       "discriminant": "probation_termination",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 3 cc. 3-4 for base_salary_probation_termination with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_first_group_probation_dismissal_pays_until_half_month"
+      ],
+      "remediation": "Add an Art. 3 probation dismissal after the second month for levels A or Q; their first two months pay only actual service."
     },
     {
       "id": "base_salary_production_i_to_h",
@@ -182,9 +232,9 @@
       "discriminant": "production_i_to_h",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 4 c. 17 for base_salary_production_i_to_h with variant-specific calculation and collected pytest test."
+      "remediation": "Art. 4, par. C c. 17, 2025 renewal, PDF p. 26: from 1 January 2021 ONLY level-I area-produzione workers operating production machinery or assembling products (\"addetti alla conduzione di macchine di produzione o all'esecuzione di operazioni di montaggio ed assemblaggio di prodotti\") move to H after completing probation (\"saranno inquadrati al livello H dopo il superamento del periodo di prova\"). Other level-I workers do NOT automatically move under c. 17; separate c. 18 removes specified I positions from December 2028. The employer changes the recorded classification after probation; the H minimum then applies, not a separate wage item. I EUR 1,614.73 versus H EUR 1,796.11 in January 2026: conditional EUR 181.38/month difference. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
       "id": "base_salary_quadro_allowance",
@@ -197,9 +247,28 @@
       "discriminant": "quadro_allowance",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[Q].fixed_allowances",
       "calculation": "src/ccnl_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_quadro_monthly_function_allowance"
+      ],
+      "remediation": "Signed base Art. 28 c. 5, PDF p. 59; verified against the signed text."
+    },
+    {
+      "id": "base_salary_renewal_prior_minimum",
+      "institute": "base_salary",
+      "variant": "renewal_prior_minimum",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2023-2025",
+        "section": "Art. 17 c. 3, PDF p. 15"
+      },
+      "discriminant": "minimum before 2026 renewal",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.renewals.0.minimum_before",
+      "calculation": "renewal_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_pre_renewal_minimum_for_taxable_increments"
+      ],
+      "remediation": "Signed 2023 renewal Art. 17 c. 3, PDF p. 15: \"I 1.493,30 1.529,25 1.566,80\" (OCR renders I as ]). The 2025 minimum is the 2026 renewal prior baseline: EUR 1,614.73 less EUR 1,566.80 gives EUR 47.93 at I; other levels use their stated 2025 column. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf sha256 64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573."
     },
     {
       "id": "base_salary_unpaid_absence",
@@ -217,9 +286,11 @@
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a day of July]",
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[all July but a day]",
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[a week of February]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[the week of 2 June]"
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_gomma_plastica[the week of 2 June]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_unpaid_day_hour_text.py::test_the_unpaid_hour_and_day[hour]",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_unpaid_day_hour_text.py::test_the_unpaid_hour_and_day[day]"
       ],
-      "remediation": "Recheck art. 20 at the next renewal."
+      "remediation": "Signed base Art. 20 c. 8 PDF p. 46: \"173 / ore lavorative del mese\"; Art. 50 PDF p. 81: \"L’assenza, ancorché giustificata o autorizzata, non consente la decorrenza della retribuzione.\" At level F in January 2026 EUR 2,021.12 / 176 is EUR 11.48 per hour, EUR 91.87 for eight hours. AbsenceEvent states hours and no_pay_due; provenance of work_rules.absence_rules is verified."
     },
     {
       "id": "base_salary_work_interruption",
@@ -232,9 +303,12 @@
       "discriminant": "work_interruption",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 32 cc. 1-3 variant work_interruption and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_interruption_text.py::test_a_worker_kept_at_the_plant_retains_whole_pay",
+        "tests/knowledge/ccnl_engine/absence/test_rubber_interruption_text.py::test_recovered_force_majeure_hour_is_at_normal_rate"
+      ],
+      "remediation": "Signed base Art. 32 cc. 1-2 PDF pp. 60-61: 'Per i lavoratori di cui al Gruppo 3)' qualifies only the at-most-60-minute force-majeure interruption; Gruppi 1-2 are not automatically paid for that short interruption. When held in the plant for an interruption beyond 60 minutes, all groups receive pay for every hour present. Recovery for all workers within 30 days, at most one hour daily, is at normal rate (EUR 9.33 at I in January 2026)."
     },
     {
       "id": "bonus_pdr_company",
@@ -247,9 +321,9 @@
       "discriminant": "company",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 24 cc. 2-3 variant company and collect specific test."
+      "remediation": "Signed base Art. 24 cc. 2-3, PDF pp. 51-52: \"Il premio di risultato, la cui erogazione viene effettuata a consuntivo e con il raggiungimento degli obiettivi fissati dalla contrattazione aziendale, ha caratteristiche proprie e diverse rispetto a tutti gli altri elementi della retribuzione.\" A company-level, measured and negotiated amount, not a national fixed rate; employer agreement and results must be supplied separately."
     },
     {
       "id": "bonus_pdr_legacy_cohorts",
@@ -262,9 +336,9 @@
       "discriminant": "legacy_cohorts",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 24 Nota a verbale variant legacy_cohorts and collect specific test."
+      "remediation": "Art. 24 Nota a verbale cc. 1-2, signed base PDF p. 57: employees in force on 15 April 2000 keep consolidated company premiums ad personam; for hires from 16 April 2000 they 'saranno corrisposti per intero alla fine del 4° anno di anzianità di servizio e pro rata nei primi quattro anni, secondo modalità definite a livello aziendale'. The same applies to company-set substitute piecework/incentive compensation. A EUR 100 company amount would be EUR 100 after year four, but its earlier pro-rata amount depends on company terms, not a national 25% annual step. Employer must supply agreement, service and amount; do not treat new hires as permanently excluded."
     },
     {
       "id": "bonus_pdr_substitute",
@@ -277,9 +351,11 @@
       "discriminant": "substitute",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 24 cc. 5-6 variant substitute and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_result_substitute_text.py::test_annex_one_all_ten_monthly_amounts"
+      ],
+      "remediation": "Art. 24 cc. 5-6, base PDF p. 52: at most 100 employees with no prior result/production negotiation receive the Annex 1 substitute; the separate three-year no-result-bargaining condition of c. 6 first applies from 1 January 2022 (Chiarimento p. 57). The Annex p. 99 states ten distinct monthly amounts, I EUR 30 through Q EUR 51: the reader's I-only printout was not the whole model. H EUR 33 rather than I EUR 30, conditional EUR 3 more monthly. DECLARED worker-favourable default when no company-bargaining facts are given pays the substitute; alternative with a stated result premium cannot also pay it. Pending: distinguish c. 5 and c. 6 eligibility for employers above 100 in 2020-2021 (potential H EUR 33 instead of EUR 0), and exclude the substitute from apprentice pay per R25 Art. 2 c. 7 p. 19; do not assume those cohorts are resolved."
     },
     {
       "id": "bonus_pdr_substitute_levels",
@@ -292,9 +368,11 @@
       "discriminant": "substitute_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Allegato 1 variant substitute_levels and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_result_substitute_text.py::test_annex_one_all_ten_monthly_amounts"
+      ],
+      "remediation": "Ask whether a company result premium applies: Annex 1's EUR 30 at level I is a substitute, not an addition to that premium."
     },
     {
       "id": "cash_handling_group_1",
@@ -307,9 +385,56 @@
       "discriminant": "group_1",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 27 a variant group_1 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_end_cash_text.py::test_cash_handling_is_eight_percent_of_level_minimum"
+      ],
+      "remediation": "Signed base Art. 27 a, PDF p. 58: normal cash-handling duty, financial liability for errors, Group 1 and 8% of the level minimum. Declared exclusion of this special indemnity from Art. 19 c. 1 hourly pay and the Art. 57 closed TFR list; Art. 19's 'eventuali altre eccedenze sul minimo contrattuale' permits the competing inclusion reading. At D minimum EUR 2162.08 the monthly 8% is EUR 172.97; competing inclusion adds EUR 12.81 to a full month's TFR base / 13.5 and EUR 2.00 to eight hours of 25% premium (172.97 / 173 * 8 * .25), while declared exclusion adds zero. Existing monthly cash is unchanged."
+    },
+    {
+      "id": "classification_level_i_removed_2028",
+      "institute": "classification",
+      "variant": "level_i_removed_2028",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Art. 4 par. C, PDF p. 26"
+      },
+      "discriminant": "level_i_removed_2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.I.role_transitions",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[preparation]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[assistant]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[non-production]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[documents]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[archive]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[before-cutoff]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_level_i_2028_text.py::test_only_five_named_i_positions_advance_in_december[other-job]"
+      ],
+      "remediation": "Signed 2025 renewal, Art. 4 par. C, PDF p. 26: \"A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H.\" The five caller-stated roles are promoted immediately from December 2028: EUR 1,916.08 instead of EUR 1,722.57, EUR 193.51 monthly minimum difference. A complete December 2028 payroll remains blocked by missing 2028 statutory tax tables; classification pricing is tested separately."
+    },
+    {
+      "id": "classification_logistics_forklift_h_to_g_2027",
+      "institute": "classification",
+      "variant": "logistics_forklift_h_to_g_2027",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Art. 4 par. C, PDF p. 26"
+      },
+      "discriminant": "logistics_forklift_h_to_g_2027",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels.H.role_transitions",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[before-cutoff]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[twelve-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[different-job]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_forklift_passage_needs_role_date_and_twelve_months[eleven-months]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_eligible_forklift_without_level_start_cannot_be_underpaid",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_forklift_text.py::test_small_employer_forklift_follows_express_january_2027_cutoff"
+      ],
+      "remediation": "Signed 2025 renewal Art. 4 par. C, PDF p. 26: \"A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.\" The caller explicitly supplies the forklift logistics role and start at H; otherwise no passage is inferred. January 2027 G EUR 1,883.45 instead of H EUR 1,796.11; EUR 87.34 difference in minimum, EUR 89.34 including the result substitute. DECLARED READING: the specific January 2027 forklift date also applies at employers with 30 or fewer employees, despite the general deferral of new positions to June 2028; EUR 87.34 monthly minimum difference in January 2027."
     },
     {
       "id": "disciplinary_deduction_fine_suspension",
@@ -322,9 +447,28 @@
       "discriminant": "fine_suspension",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_fine_at_three_hours_and_three_days_suspension",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_fine_above_three_hours_is_withheld_only_to_the_cap",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_three_day_disciplinary_suspension_has_no_pay"
+      ],
+      "remediation": "Signed base Arts. 20 and 52 c. 1, PDF pp. 46 and 83; a EUR 50 fine is capped at EUR 28.00 and three suspension days deduct EUR 220.19 at level I in January 2026."
+    },
+    {
+      "id": "domestic_violence_leave_extra_three_months",
+      "institute": "domestic_violence_leave",
+      "variant": "extra_three_months",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Initiatives for victims of gender violence"
+      },
+      "discriminant": "extra_three_months",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "domestic_violence_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 52 c. 1 variant fine_suspension and collect specific test."
+      "remediation": "Signed 2025 renewal, PDF pp. 9-10: \"Alle lavoratrici inserite nei percorsi di protezione relativi alla violenza di genere di cui all'art. 24, primo comma, del D.Lgs. n. 80/2015, saranno riconosciute, qualora ne facciano richiesta al proprio datore di lavoro\" the measures including \"diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi\". Only a worker in the specified protection path who requests the leave qualifies; these are paid months, not additional pay on top of wages. At D the January 2026 minimum of EUR 2,162.08 is preserved per eligible month, not paid twice."
     },
     {
       "id": "domestic_violence_leave_extra_two_months",
@@ -337,9 +481,9 @@
       "discriminant": "extra_two_months",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "domestic_violence_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 34 c. 5-quater variant extra_two_months and collect specific test."
+      "remediation": "DECLARED worker-favourable cumulative reading after reading both complete clauses: signed 2023 Art. 34 c. 5-quater, PDF p. 17: \"per un ulteriore periodo retribuito di due mesi\" after the first certified three months. Signed 2025 renewal section E, PDF pp. 9-10: \"per un periodo retribuito ulteriore di tre mesi fermo restando quanto stabilito per i primi tre mesi di astensione dal lavoro dal comma 4 dell’art. 24 del D.Lgs. n. 80/2015 e dal comma 10 dell’art. 34 del CCNL\"; it does not explicitly revoke the 2023 two months. Read as 3+2+3 paid months, not the competing 3+3 months which reads the 2025 three as replacing the 2023 two. At D on the January 2026 minimum, five employer-paid months after the first three preserve EUR 10,810.40 versus EUR 6,486.24 under replacement, a conditional EUR 4,324.16 difference; not extra pay on top of ordinary wages. Certification, statutory path and employee request remain necessary; the engine does not model this leave and the employer must establish cohort/usage facts."
     },
     {
       "id": "hardship_location_group_1",
@@ -352,9 +496,9 @@
       "discriminant": "group_1",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "hardship_location",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 27 b variant group_1 and collect specific test."
+      "remediation": "Signed base Art. 27 opening and b, PDF pp. 58-59: \"Ai lavoratori del Gruppo 1)\"; \"non presenti possibilità di alloggio né adeguati mezzi pubblici di trasporto\" linking the location to populated centres, the nearest centre's boundary is \"km. 5 ed oltre\", and \"l'azienda che non provvede in modo idoneo al trasporto del personale, deve corrispondere un adeguato indennizzo da stabilire di comune accordo\". All conditions must hold; no national euro amount: the parties agree the rate for that workplace. A Group 3 worker or a Group 1 worker with adequate public transport cannot claim this allowance from this clause."
     },
     {
       "id": "healthcare_contribution_company_scheme",
@@ -367,9 +511,11 @@
       "discriminant": "company_scheme",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "healthcare_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once"
+      ],
+      "remediation": "Require the caller to identify an existing company health scheme; Title IV C.8 directs its EUR 14 there rather than to the industry fund."
     },
     {
       "id": "healthcare_contribution_employer_2024_14",
@@ -382,9 +528,12 @@
       "discriminant": "employer_2024_14",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "healthcare_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund"
+      ],
+      "remediation": "Test the Title IV A eligibility exclusions: probation and fixed-term contracts shorter than 12 months do not receive the EUR 14 contribution."
     },
     {
       "id": "healthcare_contribution_optional_employee_7",
@@ -397,9 +546,11 @@
       "discriminant": "optional_employee_7",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "healthcare_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2023 renewal employer EUR 14 monthly, optional employee EUR 7 or company scheme; collect variant test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_company_scheme_and_optional_upgraded_plan"
+      ],
+      "remediation": "Test payroll withholding after explicit opt-in: Title IV C.7 charges the enrolled worker EUR 7 monthly, not the employer."
     },
     {
       "id": "late_pay_interest_employer_delay",
@@ -412,9 +563,9 @@
       "discriminant": "employer_delay",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "late_pay_interest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 20 c. 2 variant employer_delay and collect specific test."
+      "remediation": "Signed base Art. 20 c. 2, PDF p. 46: \"Nel caso che l'azienda, per fatto da essa dipendente e al di fuori dei casi di contestazione ritardi di oltre 10 giorni il pagamento, decorreranno di pieno diritto gli interessi nella misura del 5% in più del tasso ufficiale di sconto, con decorrenza dalla scadenza di cui al comma precedente\". The due date is set at each firm and a delay can only be known after the payroll run pays the wages due. Interest is a consequence of an employer breach, not an item of regular payroll. The same clause also says \"inoltre il lavoratore avrà facoltà di risolvere il rapporto di lavoro con diritto alla corresponsione del TFR e della indennità di mancato preavviso\": after a qualifying delay the worker may terminate and claim BOTH TFR and notice indemnity. The indemnity depends on the worker's applicable notice term and wage, and is not included in the monthly interest calculation."
     },
     {
       "id": "marriage_leave_all",
@@ -427,9 +578,9 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "marriage_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 36 c. 1 variant all and collect specific test."
+      "remediation": "Signed base Art. 36, PDF p. 63: \"in caso di matrimonio, compete al lavoratore, non in prova, un periodo di congedo, con decorrenza della retribuzione (calcolata con riferimento agli elementi di cui all'art. 19, comma 2), pari a 15 giorni consecutivi, computati escludendo i giorni festivi.\" Paid leave days of a monthly-paid worker, not an additional monthly allowance; external INPS entitlement is offset under the following paragraph."
     },
     {
       "id": "maternity_leave_first_five_months",
@@ -442,9 +593,11 @@
       "discriminant": "first_five_months",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "maternity_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 40 c. 3 variant first_five_months and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_maternity_five_months_full_gross_pay"
+      ],
+      "remediation": "Art. 40 says 100% of pay, not net pay; retain the declared gross reading against a net reading when calculating an actual five-month top-up."
     },
     {
       "id": "maternity_leave_thirteenth_integration",
@@ -457,9 +610,26 @@
       "discriminant": "thirteenth_integration",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "maternity_leave",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_maternity_preserves_the_whole_christmas_month"
+      ],
+      "remediation": "Add a case with a stated insurer share of the 13th; Art. 40's clarification requires employer integration of that share, beyond full December gross."
+    },
+    {
+      "id": "military_recall_statutory_treatment",
+      "institute": "military_recall",
+      "variant": "statutory_treatment",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 37 c. 2, PDF p. 64"
+      },
+      "discriminant": "statutory_treatment",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 40 Chiarimento a verbale variant thirteenth_integration and collect specific test."
+      "remediation": "Signed base Art. 37 c. 2, PDF p. 64: 'Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.' The agreement delegates the treatment to whichever external law applies at the date of recall, without defining an employer-paid percentage, cap or duration. No CCNL-specific military_recall indemnity can be encoded from these words alone; statutory insurance requires separately sourced law."
     },
     {
       "id": "night_work_categories",
@@ -472,9 +642,11 @@
       "discriminant": "categories",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discipline_night_text.py::test_non_shift_night_categories"
+      ],
+      "remediation": "Signed base Art. 12 cc. 2, 4, PDF p. 37; tested the signed rates and caps."
     },
     {
       "id": "night_work_continuous_cycle",
@@ -487,9 +659,11 @@
       "discriminant": "continuous_cycle",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_rotating_and_continuous_cycle_nights"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "night_work_fixed_shift_levels",
@@ -502,9 +676,11 @@
       "discriminant": "fixed_shift_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_fixed_night_shift_by_level"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "night_work_guards",
@@ -517,9 +693,11 @@
       "discriminant": "guards",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 11 c. 6 variant guards and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_guard_text.py::test_guard_exclusive_night_adds_five_cents_per_day"
+      ],
+      "remediation": "Test an exclusively night guard on 9 or 10 daily hours; Art. 11 adds EUR 0.05 per day for 8, 9 and 10-hour schedules."
     },
     {
       "id": "overtime_discontinuous",
@@ -532,9 +710,12 @@
       "discriminant": "discontinuous",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 11 cc. 3-4 variant discontinuous and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discontinuous_text.py::test_discontinuous_hour_uses_its_own_week[discontinuo_9_ore-45-11.01]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_discontinuous_text.py::test_discontinuous_hour_uses_its_own_week[discontinuo_10_ore-60-11.67]"
+      ],
+      "remediation": "Art. 11 cc. 1-7, signed base PDF pp. 36-37: 45/48 hours are ordinary only while the work remains discontinuous. Chiarimento a verbale: 'qualora il cumulo delle mansioni da essi normalmente espletate tolga di fatto il carattere della discontinuità del lavoro', these workers are treated like continuous operai; caller must state the actual duties and select the continuous role, not the discontinuous 45/48-hour schedule. Art. 11 c. 5 also calculates thirteenth, ferie and holidays on the normal pay of the discontinuous worker's own schedule. Illustrative I 41st weekday hour: EUR 9.33 ordinary in a true discontinuous 45-hour week, versus EUR 9.33 base plus EUR 1.68 at 18% when continuous; the latter premium depends on actual classification."
     },
     {
       "id": "overtime_time_bank",
@@ -547,9 +728,11 @@
       "discriminant": "time_bank",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 8 cc. 14-16 for overtime_time_bank with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_half_of_overtime_goes_to_the_bank_but_premium_is_paid"
+      ],
+      "remediation": "Signed base Art. 8 cc. 14-16, PDF p. 32; verified premium; banked hours are stated by caller."
     },
     {
       "id": "overtime_weekday_41_48",
@@ -566,7 +749,7 @@
       "scenarios": [
         "tests/mutation/ccnl_engine/working_time/test_weekly_overtime_thresholds.py::test_weekly_tier_starts_after_the_total_weekly_hours[gomma-plastica-federazione-gomma-plastica-40-1-11.80-codes1]"
       ],
-      "remediation": "Retest when art. 12 changes."
+      "remediation": "Signed 2020 Art. 12 cc. 4, 8-11, PDF pp. 37-39: c. 8 says 'quote orarie degli elementi retributivi', not 'computivi' as printed in the reader statement. Art. 19 c. 1 includes the quadro function allowance in this base; c. 11 makes the EUR 5.16 Saturday TFR exclusion conditional on no different company rule. Part-time Art. 10 instead references Art. 19 c. 2. Level Q eight hours at 28% include EUR 0.65 from the EUR 50 function allowance (50 / 173 * 8 * .28); no payable number changes because the stored clause and band were already right. Re-read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
     {
       "id": "overtime_weekday_49_plus",
@@ -596,9 +779,11 @@
       "discriminant": "abolished_holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 9 c. 1 variant abolished_holidays and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_four_abolished_holidays_and_shift_rol"
+      ],
+      "remediation": "Test Art. 9 c. 3 proration of the four replacement days for unpaid absence or wage-support suspension, not just a full year's 32 hours."
     },
     {
       "id": "paid_leave_donated_hours",
@@ -611,9 +796,9 @@
       "discriminant": "donated_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 8 cc. 25-31 variant donated_hours and collect specific test."
+      "remediation": "Art. 8 cc. 25-31, 2023 renewal, PDF p. 13: \"Le quote cedibili sono quelle maturate per le quali non sia stata già versata la contribuzione previdenziale e sono cedute al loro valore lordo nominale\". Voluntary donation under an employer agreement, not a new pay rate; beneficiary paid leave is supplied as approved paid hours. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf sha256 64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573."
     },
     {
       "id": "paid_leave_fund_assembly",
@@ -626,9 +811,9 @@
       "discriminant": "elected pension-fund assembly member and attendance",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement one paid day for fund assembly attendance with specific pytest scenario."
+      "remediation": "Titolo III, permessi per i componenti dell’Assemblea c. 9, 2020 base, PDF p. 13: \"fino ad un giorno di permesso retribuito per partecipare all'Assemblea.\". One approved paid absence for a monthly-paid member; no extra wage or automatic event. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_marrow_donor_extended",
@@ -641,9 +826,9 @@
       "discriminant": "marrow_donor_extended",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 34 c. 7 variant marrow_donor_extended and collect specific test."
+      "remediation": "2023 renewal Art. 34 c. 7, PDF p. 17: \"I lavoratori donatori di midollo osseo hanno diritto a permessi retribuiti per il tempo occorrente per l'effettuazione degli accertamenti e del prelievo, alle giornate di degenza necessarie al prelievo e a quelle di convalescenza necessarie per il ripristino dello stato di salute\" Paid leave of an already monthly-paid worker; the number of certified days is an external input, not a nationally specified extra pay rate."
     },
     {
       "id": "paid_leave_rol_accrual_paternity_104",
@@ -656,9 +841,11 @@
       "discriminant": "rol_accrual_paternity_104",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 9 c. 4 variant rol_accrual_paternity_104 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_rol_insured_text.py::test_paternity_and_law_104_days_keep_rol_entitlement"
+      ],
+      "remediation": "Test the 1 February 2023 boundary: Art. 9's new ROL credit for compulsory paternity and monthly law 104 permits starts on that date."
     },
     {
       "id": "paid_leave_rol_profiles",
@@ -671,9 +858,12 @@
       "discriminant": "rol_profiles",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 9 cc. 1-4 variant rol_profiles and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_four_abolished_holidays_and_shift_rol",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_new_hire_receives_ferie_and_both_permit_pools_on_exit"
+      ],
+      "remediation": "Have the caller state the actual weekly shift profile; Art. 9 awards 88 hours for two daytime shifts over seven days, not the ordinary 52."
     },
     {
       "id": "paid_leave_safety_representatives_2023",
@@ -686,9 +876,9 @@
       "discriminant": "safety_representatives_2023",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 41 c. 11 variant safety_representatives_2023 and collect specific test."
+      "remediation": "Art. 41 c. 11, 2023 renewal, PDF p. 18: \"ciascun componente la RLSSA ha\". The yearly paid absence ceiling is administered by the employer; approved absence preserves monthly pay without an extra supplement. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf sha256 64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573."
     },
     {
       "id": "paid_leave_school_exams",
@@ -701,9 +891,9 @@
       "discriminant": "school_exams",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 43 par. A variant school_exams and collect specific test."
+      "remediation": "Art. 43 par. A lett. b, 2020 base, PDF p. 75: \"tanti giorni di permesso retribuito quanti sono\". Approved paid exam days preserve monthly pay; no separate payroll rate. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_study_150_hours",
@@ -716,9 +906,9 @@
       "discriminant": "study_150_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 43 par. B variant study_150_hours and collect specific test."
+      "remediation": "Art. 43 par. B, 2020 base, PDF p. 76: \"permessi retribuiti nella misura massima di 150 ore triennali pro-capite\". Approved paid study hours preserve monthly pay; attendance and collective three-year cap are administered by the employer. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_union_assembly",
@@ -731,9 +921,9 @@
       "discriminant": "union_assembly",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 61 cc. 8-10 variant union_assembly and collect specific test."
+      "remediation": "Art. 61 cc. 8-10, 2020 base, PDF p. 91: \"compensate con la retribuzione che ciascun lavoratore\". Approved assembly hours replace ordinary paid time, not an additional wage item. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_union_officers",
@@ -746,9 +936,9 @@
       "discriminant": "union_officers",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 63 cc. 1-3 variant union_officers and collect specific test."
+      "remediation": "Art. 63 cc. 1-3, 2020 base, PDF p. 92: \"Tali permessi sono retribuiti fino ad un massimo di 56 ore all'anno\". Approved officer leave preserves monthly wages; the yearly leave ceiling is not a new pay component. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_union_representatives",
@@ -761,9 +951,9 @@
       "discriminant": "union_representatives",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 60 cc. 10-12 variant union_representatives and collect specific test."
+      "remediation": "Art. 60 cc. 10-13, signed 2020 base PDF p. 90: the RSU has \"permessi retribuiti per un monte ore annuo di 1,5 ore per dipendente in forza all'unità produttiva\"; separately \"Le Associazioni sindacali Filctem CGIL, Femca CISL e Uiltec UIL\" have \"permessi retribuiti per un monte ore annuo pari a mezz'ora per ogni dipendente in forza all'unità\", normally used by expressly delegated RSU members. These are two separate collective paid pools, not an individual extra two hours or an extra wage; normally requested in writing 24 hours ahead without disrupting production. For 20 employees: 30 RSU hours plus 10 association hours of paid time. At D EUR 2,162.08 / 173, one eligible paid hour preserves EUR 12.50 of normal pay. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "paid_leave_university_exam",
@@ -776,9 +966,9 @@
       "discriminant": "university_exam",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 43 c. 3 variant university_exam and collect specific test."
+      "remediation": "Art. 43 par. A lett. a, 2020 base, PDF p. 75: \"un giorno di permesso retribuito per oghi\". The same letter continues: \"Per gli esami di diploma universitario e di laurea, i giorni di permesso retribuiti sono elevati a 4 (quattro)\". An ordinary university exam gives one paid day, a diploma universitario or laurea exam FOUR paid days, not one. Approved paid exam days preserve monthly pay; no extra wage. The scan reads \"oghi\" for \"ogni\". Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "parental_leave_hourly_groups",
@@ -791,9 +981,9 @@
       "discriminant": "hourly_groups",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "parental_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 34 c. 5-bis variant hourly_groups and collect specific test."
+      "remediation": "Art. 34, par. B c. 5, signed base PDF p. 62: \"In materia di congedi parentali ed in particolare di permessi per il decesso di familiari, valgono le disposizioni di cui alla legge 8.3.2000, n. 53 e successive modifiche.\" The signed renewal of 26 January 2023, Art. 34 par. B c. 5-bis, PDF pp. 16-17 DOES define contract-specific hourly leave: groups of two or four hours daily, reduced respectively to one or two for part-time of at most 20 hours weekly; at least one working day in the month; shift workers only four-hour blocks. Notice is five days, two for hourly leave (except objective impossibility); long continuous periods over twenty days ordinarily need ten days' notice. This changes scheduling, not the statutory parental-leave pay rate. Source: https://pub-44429b7b330a431e94aea589bd.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "part_time_elastic_10_20",
@@ -806,9 +996,11 @@
       "discriminant": "elastic_10_20",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 10 cc. 5-6 variant elastic_10_20 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_elastic_part_time_premiums"
+      ],
+      "remediation": "Signed base Art. 10 cc. 5-6 and final clarification, PDF pp. 35-36; 2025 renewal Art. 10 c. 5, PDF p. 30. The 10%/16% c. 5 premium is NOT due when the worker requests a time change for personal need. For level I and four relocated hours this removes EUR 3.80 at the EUR 1,644.73 monthly Art. 19 c. 2 base. Added hours must still receive ordinary pay, not simply disappear from the event input. The 20% short-notice rate applies only to hours in the days between effective and normal seven-day notice: two qualifying and two later hours earn EUR 5.70 instead of EUR 7.61 when all four are incorrectly flagged short. Caller must supply the qualifying events; request origin and notice dates are not engine fields. Banked hours are also stated by caller. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
     {
       "id": "part_time_supplemental_16_50",
@@ -821,9 +1013,13 @@
       "discriminant": "supplemental_16_50",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 10 c. 11 variant supplemental_16_50 and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[0-44.11]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[300-57.04]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[298-50.58]"
+      ],
+      "remediation": "Art. 10 c. 11, signed base PDF p. 36, calls the 16%/50% premium inclusive of effects on indirect and deferred institutes. Declared: the already-inclusive premium has no second TFR accrual, versus accruing TFR separately on the premium (EUR 0.45 more on four level-I hours with EUR 6.08 premium); the separately paid ordinary hour is a distinct question. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
     {
       "id": "pension_contribution_aderenti",
@@ -839,7 +1035,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica",
-        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027"
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica_in_2027",
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund"
       ],
       "remediation": "Recheck Titolo III at the next renewal: 2.00% of the employer from January 2028. The TFR share of the first employed before 29 April 1993 is the one the enrolment states (tfr_share)."
     },
@@ -854,9 +1051,12 @@
       "discriminant": "adjustment_90_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 22 c. 17 variant adjustment_90_percent and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before[1.00-36.00]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before[0.50-29.99]"
+      ],
+      "remediation": "Signed base Art. 22 cc. 15, 17, PDF pp. 48-49: settlement up to 40 days; greater of the 90% quarterly average and the minimum."
     },
     {
       "id": "piecework_minimum_8_percent",
@@ -869,9 +1069,29 @@
       "discriminant": "minimum_8_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 22 c. 2 variant minimum_8_percent and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_monthly_minimum_with_the_fixed_addition",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_a_short_month_scales_the_addition"
+      ],
+      "remediation": "Signed base Art. 22 cc. 2-4, PDF p. 47: 8% of the level minimum plus EUR 0.52 per full month; the shortfall is topped up on worker-stated hours."
+    },
+    {
+      "id": "piecework_paced_by_pieceworkers",
+      "institute": "piecework",
+      "variant": "paced_by_pieceworkers",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 22 c. 30"
+      },
+      "discriminant": "work_paced_by_pieceworkers",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.piecework",
+      "calculation": "piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_worker_paced_by_pieceworkers_receives_the_minimum"
+      ],
+      "remediation": "Art. 22 c. 30 p. 50 grants the minimum piecework percentage in addition to base pay also to workers paced by pieceworkers. Caller records their paced hours as PieceworkEvent with no independent piece earnings. Read the c. 2 EUR 0.52 addition as part of the minimum, in the worker's favour: EUR 29.99 for 40 hours at I; percentage-only alternative EUR 29.87, difference EUR 0.12."
     },
     {
       "id": "piecework_pre_2000_cohort",
@@ -884,9 +1104,12 @@
       "discriminant": "pre_2000_cohort",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 22 Norma transitoria variant pre_2000_cohort and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_pre_2000_text.py::test_the_historical_amount_is_stated_net_of_the_substitute_reduction[historical-alone]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_pre_2000_text.py::test_the_historical_amount_is_stated_net_of_the_substitute_reduction[with-result-substitute]"
+      ],
+      "remediation": "Signed base Art. 22 Norme transitorie c. 2, PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000'; 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. Historical amount and cohort are caller-stated as an IndividualElement: EUR 30 or EUR 25.87 if also receiving result substitute; never infer a historic amount from current minima."
     },
     {
       "id": "piecework_retained_80_percent",
@@ -899,9 +1122,26 @@
       "discriminant": "retained_80_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "piecework",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_eighty_percent_of_the_lost_profit_is_retained"
+      ],
+      "remediation": "Signed base Art. 22 cc. 22-24, PDF p. 49; Art. 19 p. 45 and Art. 57 p. 87. The caller states the average three-year loss and the qualified move; pass 80% as an IndividualElement with extra_months and tfr_relevant."
+    },
+    {
+      "id": "safety_day_rlssa_extra_permit_2026_2028",
+      "institute": "paid_leave",
+      "variant": "safety_day_rlssa_extra_permit_2026_2028",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Titolo V A - Giornata nazionale della sicurezza"
+      },
+      "discriminant": "RLSSA scheduled to work during the national safety day, employer approves attendance",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#coverage.notes",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 22 c. 22 variant retained_80_percent and collect specific test."
+      "remediation": "Signed 2025 renewal, Titolo V A, PDF p. 13: \"In occasione della “Giornata nazionale della sicurezza”, alla RLSSA in servizio negli orari coincidenti con la stessa, viene riconosciuto un apposito permesso per partecipare a iniziative connesse alla sicurezza, in aggiunta a quelli spettanti per l'espletamento del suo incarico.\" The employer sets the safety day and approves this additional permission; no fixed number of hours or extra wage is stipulated. DECLARED worker-favourable READING: the approved attendance preserves normal pay as for the expressly «permesso retribuito» RLSSA permits in 2023 renewal Art. 41 c. 11, PDF p. 18; the competing reading treats this separately described «apposito permesso» as unpaid because the 2025 renewal does not repeat «retribuito». For an eight-hour level-I shift in January 2026 the pay preserved is EUR 74.67 (EUR 1,614.73 / 173 * 8) against EUR 0 under the unpaid alternative (difference EUR 74.67), not extra pay on top of the ordinary wage. A caller records approved hours as worked, not as unpaid absence. Signed renewal source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
       "id": "seniority_biennial_levels",
@@ -914,9 +1154,29 @@
       "discriminant": "biennial_levels",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 23 cc. 1-5 variant biennial_levels and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_five_biennia_and_signed_level_amounts"
+      ],
+      "remediation": "Signed base Art. 23, PDF pp. 50-51: five biennia at most, payable from the month after completion. Base Art. 2 c. 14 p. 22 and 2025 renewal Art. 2 c. 12 p. 20 count the apprenticeship period as service on continuation; Art. 2 c. 9 / renewal c. 7 pays only the minimum during training, not scatti. On confirmation, do not restart the service clock: a D worker confirmed after 36 months has one D scatto of EUR 16.53 per month (not EUR 0), subject to the actual confirmation and start dates. Caller service facts remain necessary."
+    },
+    {
+      "id": "seniority_level_change_keeps_matured",
+      "institute": "seniority",
+      "variant": "level_change_keeps_matured",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 23 cc. 4-6, PDF p. 51"
+      },
+      "discriminant": "matured increments kept as euro amount and fractional share on level change",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.seniority_increments.on_promotion",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired0-42.87]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_promotion_scatti_text.py::test_matured_i_scatti_stay_fixed_at_promotion_to_h[hired1-53.20]"
+      ],
+      "remediation": "Signed Art. 23 cc. 4-6 p. 51: retain the old euro scatti, divide by the NEW level's scatto to count already accrued whole and fractional steps, and accrue only the difference to five, preserving the running biennium. This is not five NEW steps after promotion. Three I steps EUR 30.99 plus one H step EUR 11.88 = EUR 42.87; promotion alone does not reset either money or service. Art. 2 c. 14 p. 22 / renewal c. 12 p. 20 also counts apprenticeship on confirmation; it does not pay scatti during training."
     },
     {
       "id": "seniority_qualification_transfer",
@@ -929,9 +1189,13 @@
       "discriminant": "qualification_transfer",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 7 c. 3 for seniority_qualification_transfer with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_rubber_qualification_text.py::test_former_operaio_months_count_half_for_ferie[0-25]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_qualification_text.py::test_former_operaio_months_count_half_for_ferie[118-25]",
+        "tests/knowledge/ccnl_engine/leave/test_rubber_qualification_text.py::test_former_operaio_months_count_half_for_ferie[120-20]"
+      ],
+      "remediation": "Signed base Art. 7 cc. 2-3 PDF p. 29: prior operaio months count at 50% toward ferie; scatti keep the full tenure. Caller states operaio_months."
     },
     {
       "id": "shift_work_average_for_leave",
@@ -944,9 +1208,12 @@
       "discriminant": "average_for_leave",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 14 c. 1 variant average_for_leave and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_five_days_of_ferie_hold_the_shift_average",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_a_month_without_ferie_gets_no_leave_average"
+      ],
+      "remediation": "Signed base Art. 14 PDF p. 40: 'agli effetti delle festività, delle ferie, della tredicesima mensilità' expressly includes festivities as well as leave. Caller-stated last-twelve-month average EUR 100 enters one Art. 15 c. 2 holiday extra quota at EUR 100 / 25 = EUR 4.00; five ferie days at EUR 100 / 21.625 pay EUR 23.12, five additional-rest hours at EUR 100 / 173 pay EUR 2.89. DECLARED worker-favourable conversion: a month of shift average is spread over 21.625 working leave days and 173 hours of additional rest; Art. 14 prescribes inclusion but neither divisor. The alternative spreads the same EUR 100 over 25 days (five ferie days EUR 20.00 rather than EUR 23.12) and 180 hours (five ROL hours EUR 2.78 rather than EUR 2.89); actual calendar and schedules remain caller facts. Not limited to the 13th and sickness."
     },
     {
       "id": "shift_work_cumulation",
@@ -959,9 +1226,11 @@
       "discriminant": "cumulation",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 12 c. 9 variant cumulation and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_sunday_shift_premiums_are_additive"
+      ],
+      "remediation": "Add a rotating night shift on Sunday with compensatory rest; Art. 12 adds the Sunday rate to the 28% shift premium and fixed night amount."
     },
     {
       "id": "shift_work_day_night",
@@ -974,9 +1243,11 @@
       "discriminant": "day_night",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/ccnl_engine: shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_rotating_and_continuous_cycle_nights"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "shift_work_flexible_saturday",
@@ -989,9 +1260,11 @@
       "discriminant": "flexible_saturday",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 12 c. 11 variant flexible_saturday and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_saturday_text.py::test_flexible_saturday_daily_allowance"
+      ],
+      "remediation": "Signed base Art. 12 c. 11, PDF p. 39: 'salvo diversa disposizione aziendale, non è computabile agli effetti di alcun istituto contrattuale, ivi compreso il TFR'. EUR 5.16 Saturday cash is excluded by default, not if a different company rule provides inclusion. Company exceptions require caller facts and are not invented. Art. 12 c. 8 uses Art. 19 c. 1 hourly pay: its express Q function allowance of EUR 50 adds EUR 0.65 to a 28% night premium on eight hours (50 / 173 * 8 * .28), before cent rounding. The currently modelled default cash is unchanged."
     },
     {
       "id": "shift_work_minor_paid_break",
@@ -1002,11 +1275,15 @@
         "section": "Art. 12 c. 10"
       },
       "discriminant": "minor on rotating shift",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements.supplement_bands.GP_TURNO_DIURNO_MINORE",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay minors 30-minute break while absorbing 4% day-shift supplement; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_minor_break_text.py::test_minor_break_is_paid_but_day_premium_absorbed[minor-paid-break]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_minor_break_text.py::test_minor_break_is_paid_but_day_premium_absorbed[adult-day-premium]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_minor_break_text.py::test_minor_break_is_paid_but_day_premium_absorbed[minor-night-unaffected]"
+      ],
+      "remediation": "Signed base Art. 12 c. 10, PDF p. 39: \"Ai minori che lavorano in squadre avvicendate, la mezz'ora di riposo prevista dalle vigenti disposizioni di legge dovrà essere retribuita, ma in tal caso resta assorbita la maggiorazione prevista per i turni diurni dal 4° comma, punto 7), del presente articolo.\" A scheduled eight-hour shift includes a paid half-hour break; the monthly minimum continues to pay all eight scheduled hours and the minor has no 4% day premium. At level I January 2026 minimum EUR 1,614.73 remains paid, while adult eight-hour day premium is EUR 2.99 and a minor night shift retains its EUR 31.29 premium. Caller states the minor role and paid scheduled hours; no absence is posted for the break."
     },
     {
       "id": "shift_work_retained_80_percent",
@@ -1019,9 +1296,11 @@
       "discriminant": "retained_80_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 26 variant retained_80_percent and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_retention_text.py::test_eighty_percent_of_lost_shift_pay_survives"
+      ],
+      "remediation": "Signed base Art. 26, PDF p. 58, Art. 57 p. 87: caller supplies the qualified three-year average loss, 80% of which is retained as a non-absorbable, extra-month and TFR-relevant IndividualElement."
     },
     {
       "id": "sickness_apprentice",
@@ -1034,9 +1313,11 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 2 c. 12 for sickness_apprentice with variant-specific calculation and collected pytest test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_apprentice_sickness_text.py::test_apprentice_sickness_top_up_and_comporto"
+      ],
+      "remediation": "Distinguish apprentices already employed on 1 January 2026: the 2025 renewal retains their prior sickness rules despite the new eight-month disability comporto."
     },
     {
       "id": "sickness_comporto_bands",
@@ -1049,9 +1330,11 @@
       "discriminant": "comporto_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_disability_and_certified_lifesaving_therapy"
+      ],
+      "remediation": "Test Art. 39's 36-month window over separate sickness episodes; the cited test checks band lengths but not their cumulative consumption."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -1064,9 +1347,9 @@
       "discriminant": "fixed_term_comporto",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 2 c. 26 for sickness_fixed_term_comporto with variant-specific calculation and collected pytest test."
+      "remediation": "Signed base Art. 2 c. 26, PDF p. 24: \"il periodo di conservazione del posto per malattia e infortunio, non sul lavoro per i lavoratori con contratto a tempo determinato non in prova, è pari a un quarto della durata del contratto, fino a un massimo di 6 mesi di comporto.\" Art. 39 c. 9, PDF pp. 65–66, says «Entro i limiti di conservazione del posto sopra indicati» before specifying sick pay, and c. 8 above sets 6/9/12 months. DECLARED worker-favourable reading: «sopra indicati» refers to Art. 39 c. 8, not the shorter fixed-term retention of Art. 2 c. 26; the alternative imports the one-quarter cap into sick pay as well. For a D fixed-term employee after three completed years, a 12-month contract has 3 months' job retention; hypothetical sick day 92 in month four has EUR 55.44 (2/3 of EUR 2,162.08 / 26) under the declared reading versus EUR 0 under the alternative if the employer nevertheless continues the employment after the three-month job-retention limit: EUR 55.44 difference, conditional on continued employment and insurer limits. This is not a right to pay after the actual contract end. The engine does not model this fixed-term branch; employer must state contract and protection facts, no automatic award."
     },
     {
       "id": "sickness_impiegati_quadri",
@@ -1079,9 +1362,11 @@
       "discriminant": "impiegati_quadri",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules_by_category",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_groups_one_two_full_then_two_thirds_then_half"
+      ],
+      "remediation": "Signed 2020 base Art. 39 c. 9, PDF p. 66: \"intera nei primi 3, 4 o 5 mesi\"; \"due terzi nei successivi 3, 5 e 7 mesi\"; \"metà quando non risulti applicabile\". Full, then two-thirds, then half; for level I the two-thirds quota is EUR 41.40 and half quota EUR 31.05 per day (monthly minimum EUR 1,614.73 divided by 26)."
     },
     {
       "id": "sickness_operai",
@@ -1094,9 +1379,11 @@
       "discriminant": "operai",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_group_three_uncovered_only_half_pay"
+      ],
+      "remediation": "Test half pay only after insurer benefits cease for their time limit; Art. 39 c. 9 does not grant that half on an insured day."
     },
     {
       "id": "sickness_rolling_36_months",
@@ -1109,9 +1396,11 @@
       "discriminant": "rolling_36_months",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules.cumulation",
       "calculation": "src/ccnl_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_rolling_sickness_window"
+      ],
+      "remediation": "Signed base Art. 39 c. 16 and Chiarimento 2, PDF pp. 66-67: \"Il periodo di aspettativa ... è considerato come periodo neutro. Di conseguenza non sarà computato né ai fini del calcolo del periodo di conservazione del posto né dell'arco temporale di 36 mesi\"; the 10-month written-request unpaid leave suspends both the job-retention count and rolling observation period. The current rolling 36-month window cannot pause for a supplied leave interval: caller must account for that neutral interval when calculating sickness days; no invented paid days. The calendar-day conversion of 36 months and the first-day boundary remain declared model readings. At D, one day beyond the 3-month full-pay band would be EUR 55.44 rather than EUR 0 if it remains inside the extended retention window; this is conditional, not a new unconditional sick-pay amount."
     },
     {
       "id": "sickness_serious_lifesaving",
@@ -1124,9 +1413,11 @@
       "discriminant": "serious_lifesaving",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 39 c. 8 variant serious_lifesaving and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_disability_and_certified_lifesaving_therapy"
+      ],
+      "remediation": "Require public or affiliated health-service certification for excluded lifesaving therapy days; Art. 39 caps that exclusion at 100% of comporto."
     },
     {
       "id": "sickness_thirteenth_integration",
@@ -1139,24 +1430,29 @@
       "discriminant": "sickness during thirteenth-month accrual",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement contribution to thirteenth-month sickness integration and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_thirteenth_text.py::test_insured_sickness_preserves_the_full_christmas_month"
+      ],
+      "remediation": "Test a sickness episode with an actual insurer contribution toward the 13th; Art. 39's clarification calls for an employer top-up of that part."
     },
     {
       "id": "sunday_holiday_coincidence",
       "institute": "sunday_holiday",
       "variant": "coincidence",
       "source": {
-        "document_id": "ccnl-gomma-plastica-2021-04-12",
-        "section": "Art. 15 c. 2"
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 15 par. A c. 2, PDF p. 41"
       },
       "discriminant": "coincidence",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_epiphany_on_tuesday_compensatory_rest",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_rest_holiday_text.py::test_epiphany_moved_instead_of_paid_on_rest_day"
+      ],
+      "remediation": "Signed base Art. 15 par. A c. 2, PDF p. 41: 'qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25 della retribuzione mensile'. DECLARED READING: an actually moved holiday (regardless of who requested it) is recorded in PeriodFacts.holidays_as_permit: no extra cash quota; substitute rest is recorded separately, with no same-month condition in the clause. Alternative: only employer-initiated moves suppress the quota, although Art. 15 specifies no actor. EUR 65.79 for level I Epiphany without a move, EUR 0 additional cash with the move."
     },
     {
       "id": "sunday_holiday_holidays",
@@ -1169,9 +1465,11 @@
       "discriminant": "holidays",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sunday_holidays",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_closed_festivity_list"
+      ],
+      "remediation": "Signed 2020 Art. 15 par. A p. 41: 'le altre che eventualmente, in sostituzione o in aggiunta, venissero stabilite' means the named holidays are not an exhaustive future list. For a separately established holiday the caller supplies the date; if it overlaps Sunday or compensatory rest without relocation the additional Art. 19 c. 2 /25 quota applies. At I EUR 1,614.73 + EUR 30 yields EUR 65.79 if established, rather than EUR 0 if not established; no unproved 4 November holiday is invented."
     },
     {
       "id": "sunday_holiday_work",
@@ -1184,9 +1482,28 @@
       "discriminant": "work",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 12 c. 4 variant work and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_ordinary_sunday_with_a_different_weekly_rest"
+      ],
+      "remediation": "Test a Sunday that is also the designated weekly rest day; Art. 12's 25% ordinary Sunday rate here assumes compensatory rest on Tuesday."
+    },
+    {
+      "id": "termination_notice_death_indemnity",
+      "institute": "termination_notice",
+      "variant": "death_indemnity",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 58, PDF p. 88; Art. 56, PDF p. 86"
+      },
+      "discriminant": "death receives indemnity in place of dismissal notice and TFR",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_rubber_death_text.py::test_death_pays_full_notice_indemnity_and_separate_tfr"
+      ],
+      "remediation": "Test Art. 58's allocation when there are eligible dependants; the F-level test checks EUR 2,229.63 notice and TFR, not their recipients."
     },
     {
       "id": "termination_notice_e_over_10_dismissal",
@@ -1216,9 +1533,11 @@
       "discriminant": "no_notice_for_cause",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 54 c. 1 with proper eligibility and collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_just_cause_dismissal_owes_no_notice"
+      ],
+      "remediation": "Distinguish Art. 54's grave misconduct from an ordinary dismissal; the no-notice test supplies just_cause=True rather than establishing misconduct."
     },
     {
       "id": "termination_notice_other_bands",
@@ -1231,9 +1550,11 @@
       "discriminant": "other_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
       "calculation": "src/ccnl_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect specific tests of all bands in this variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_end_cash_text.py::test_notice_other_bands_are_calendar_weeks_and_months"
+      ],
+      "remediation": "Signed base Art. 56 cc. 6-7, PDF p. 86; checked against the clause and test."
     },
     {
       "id": "termination_tfr_denominator_and_legacy",
@@ -1246,9 +1567,12 @@
       "discriminant": "denominator_and_legacy",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 57 c. 4; Nota a verbale variant denominator_and_legacy and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_thirty_thirtieths_of_the_month_over_thirteen_point_five",
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_earlier_service_is_in_the_fund_stated_by_the_caller"
+      ],
+      "remediation": "Signed base Art. 57 c. 4, PDF p. 87: 'La quota annua ottenuta dividendo per 13.5 i surriportati elementi retributivi corrisposti nell'anno al lavoratore, sarà computata nella misura di 30/30.' Note to Art. 57, PDF p. 88: 'L'indennità di anzianità maturata secondo la previgente disciplina viene accantonata e rivalutata secondo le disposizioni della legge 297/82.' The engine uses 13.5; the employer must provide the earlier reserve as TfrFundBalance, never infer it from current wages. The two special legacy cohorts are a separate still-open row."
     },
     {
       "id": "termination_tfr_included_elements",
@@ -1261,9 +1585,11 @@
       "discriminant": "included_elements",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 57 c. 2 variant included_elements and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_elements_text.py::test_shift_retention_and_meal_pay_enter_the_closed_tfr_base"
+      ],
+      "remediation": "Signed base Art. 57 PDF p. 87 closed list; caller labels its individual pay and reimbursements with TFR relevance. EUR 100 listed premium and mensa enter; EUR 20 reimbursement does not."
     },
     {
       "id": "termination_tfr_legacy_cohorts",
@@ -1276,9 +1602,11 @@
       "discriminant": "legacy_cohorts",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 57 Nota a verbale with proper eligibility and collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_earlier_service_is_in_the_fund_stated_by_the_caller"
+      ],
+      "remediation": "Signed base Art. 57 Nota a verbale, PDF p. 88: \"Al momento della risoluzione del rapporto di lavoro saranno conteggiate in aggiunta al TFR, se dovute ed al netto di ogni ritenuta e senza distinzione per livello, le seguenti somme; € 28,41 già eventualmente corrisposte, in applicazione dell’Accordo 31.3.1977, ai lavoratori in forza e non in prova alla medesima data; € 64,56 già eventualmente corrisposte, in applicazione dell’Accordo 14.7.1980, ai lavoratori in forza e non in prova alla medesima data.\". The signed page image gives EUR 28.41 and EUR 64.56, not an unreadable figure. Only payable if still due for a worker in force and out of probation on each historical date, net of prior payments. Caller states the opening historic balance and payments; never double count amounts already included in that balance. Existing historical-balance test remains the scenario, not a test of automatic eligibility."
     },
     {
       "id": "thirteenth_month_all",
@@ -1291,9 +1619,11 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.additional_months",
       "calculation": "src/ccnl_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_minima_text.py::test_christmas_thirteenth_from_article_25"
+      ],
+      "remediation": "Signed base Art. 25 cc. 1-2, PDF pp. 57-58: \"in occasione della ricorrenza natalizia, una tredicesima mensilità di\"; monthly pay plus one extra pay before Christmas, total 13. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4."
     },
     {
       "id": "thirteenth_month_pro_rata_termination",
@@ -1306,9 +1636,26 @@
       "discriminant": "hire/termination date and confirmed probation",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.additional_months",
       "calculation": "thirteenth_month",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_end_cash_text.py::test_thirteenth_after_sixteen_days_not_fifteen"
+      ],
+      "remediation": "Signed base Art. 25 cc. 3-4, PDF p. 58; checked against the clause and test."
+    },
+    {
+      "id": "training_permanent_not_in_probation_12_hours_2026_2028",
+      "institute": "training",
+      "variant": "permanent_not_in_probation_12_hours_2026_2028",
+      "source": {
+        "document_id": "filctem-rinnovo-2025",
+        "section": "Art. 45 c. 2"
+      },
+      "discriminant": "permanent worker out of probation, employer schedules training in 2026-2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#coverage.notes",
+      "calculation": "training",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 1/12 per service month, >15-day fraction rounds to full month and confirmed probation counts; collect test."
+      "remediation": "Signed 2025 renewal, Art. 45 c. 2, PDF p. 35: \"per il periodo di vigenza contrattuale, le aziende riconosceranno a beneficio dei lavoratori e delle lavoratrici, non in prova, assunti a tempo indeterminato, un monte ore pro-capite pari a 12 ore di formazione.\" Art. 45 c. 6, same page: \"Gli interventi formativi saranno prioritariamente svolti nella modalità “on the job”\". «Prioritariamente» is a preference, not a requirement that every hour be on the job; the employer can schedule other training formats. DECLARED worker-favourable READING: the 12 hours over the 2026–2028 contract period are employer-scheduled within paid normal hours; the competing reading allows off-schedule training with no contractual paid-time guarantee because Art. 45 does not state when training must occur. At D, 12 scheduled hours preserve EUR 149.97 of ordinary wages (EUR 2,162.08 / 173 × 12); the competing unpaid off-schedule reading preserves EUR 0, conditional difference EUR 149.97, not an extra wage or cashable training allowance. Probationary and fixed-term workers do not receive this quota; employer scheduling and actual attendance are facts. Signed renewal source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
       "id": "transfer_allowance_family_single",
@@ -1321,9 +1668,12 @@
       "discriminant": "family_single",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "transfer_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 31 c. 5 variant family_single and collect specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_relocation_text.py::test_ordered_move_pays_half_or_one_month[alone]",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_relocation_text.py::test_ordered_move_pays_half_or_one_month[with-family]"
+      ],
+      "remediation": "Test a worker-requested move: Art. 31 c. 6 grants only travel and transport refunds, not the half-month or full-month transfer award."
     },
     {
       "id": "travel_allowance_daily_30_20",
@@ -1336,9 +1686,11 @@
       "discriminant": "daily_30_20",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.travel_allowance",
       "calculation": "src/ccnl_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_shifts_text.py::test_trip_allowance_base_and_habitual_rate"
+      ],
+      "remediation": "Recheck the signed clause and its current date before changing this rule."
     },
     {
       "id": "union_dues_voluntary_percent",
@@ -1351,9 +1703,26 @@
       "discriminant": "voluntary_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "union_dues",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 65 variant voluntary_percent and collect specific test."
+      "remediation": "Signed base Art. 65, PDF p. 94: \"La delega dovrà contenere l'indicazione precisa dell'ammontare in percentuale sul minimo contrattuale del contributo che l'azienda stessa è autorizzata a trattenere\" No default nationally fixed percentage; only a worker-signed, individually specified deduction applies."
+    },
+    {
+      "id": "unpaid_public_union_office_service_credit",
+      "institute": "unpaid_leave",
+      "variant": "public_union_office_service_credit",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Art. 64, PDF p. 94"
+      },
+      "discriminant": "unpaid office leave with seniority accruing except for thirteenth and ferie",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules.reasons",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_rubber_office_leave_text.py::test_office_leave_has_no_pay_or_ferie_but_keeps_service"
+      ],
+      "remediation": "Art. 64, signed base PDF p. 94: 'Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie)'. Named leave deducts the whole pay, suspends 13th and ferie accrual but retains seniority; caller verifies the two/three-year duration and eligibility. For a full month at level I in January 2026, EUR 1,644.73 unpaid and 20/12 = 1.6667 ferie days unearned."
     },
     {
       "id": "worker_category_apprentice",
@@ -1366,9 +1735,9 @@
       "discriminant": "apprentice",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#apprenticeship",
       "calculation": "src/ccnl_engine: worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node verifying the cited text and the bundle value."
+      "remediation": "Signed 2025 renewal Art. 2 cc. 6-7, 18-19 pp. 19, 21-22 and Art. 70 p. 38: at most two levels below destination; minimum alone during training; no professionalising destination at level I. New 2026 professionalising contracts last at most 36 months, reduced by 6 for relevant EQF 4/5 or 12 for relevant EQF 6/7; up to 6 documented months of prior same-qualification apprenticeship at another CCNL employer may instead reduce the term, but reductions do NOT add: take the greater. Apprentices already in force on 2026-01-01 retain the 26 January 2023 rules (the old three-year maximum without these reductions). At a stated D destination on the January 2026 minimum, six months earlier at the D minimum EUR 2162.08 rather than the F minimum EUR 2021.12 is a conditional EUR 140.96 per month; no automatic promotion from an unstated diploma, certification, cohort or training-end date. Hiring level and completion are employer facts, not inferred by payroll."
     },
     {
       "id": "worker_category_group_qualifications",
@@ -1381,9 +1750,9 @@
       "discriminant": "qualification group and classification",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].category",
       "calculation": "worker_category",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Check group 2 qualifiche speciali separately from impiegati and operai and collect group-specific tests."
+      "remediation": "Signed base Art. 4 par. C, PDF pp. 27-28: \"GRUPPO 2) Qualifica speciale: — area commerciale/logistica: c2 — area produzione: C2-E2 — area qualità: c2\". This classifies a worker by job and functional area; it does not prescribe an additional pay item. The caller supplies the actual worker category and level; its pay follows the level and the applicable category rules. The 2025 renewal Art. 4, PDF pp. 24 and 39-44 amends classification tables; their OCR is unreliable, so no automatic job placement is inferred."
     },
     {
       "id": "working_hours_shift_17_18_21",
@@ -1396,9 +1765,24 @@
       "discriminant": "shift_17_18_21",
       "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
       "calculation": "working_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 8 c. 3 for working_hours_shift_17_18_21 with variant-specific calculation and collected pytest test."
+      "remediation": "Art. 8 c. 3, 2025 renewal, PDF p. 29: \"il normale orario annuo dei lavoratori turnisti interessati è pari al seguente numero di giornate lavorative di 8 ore ciascuna\". Annual scheduling of shifts, not a monthly wage supplement; actual shifts and paid days are payroll inputs. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
+    },
+    {
+      "id": "working_time_rotating_shift_annual_days",
+      "institute": "working_time",
+      "variant": "rotating_shift_annual_days",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "section": "Art. 8 par. A, PDF p. 29"
+      },
+      "discriminant": "continuously scheduled 17, 18+ or 21 shifts per week, 2026-2028",
+      "rule": "caller-stated shift roster",
+      "calculation": "working_time",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Signed 2025 renewal Art. 8 par. A, PDF p. 29: \"Nelle situazioni di organizzazione dell’attività lavorativa continuativamente programmata per 17 o più turni settimanali, il normale orario annuo dei lavoratori turnisti interessati è pari al seguente numero di giornate lavorative di 8 ore ciascuna: 2026 2027 2028 . addetti/e a tre turni avvicendati giornalieri, con attività svolta su 17 turni settimanali 220 220 215\". The 18+ and 21 turn rosters also fall by five eight-hour days in 2028 (217.5 to 212.5 and 215.5 to 210.5). This governs the employer’s scheduled hours, not a separately payable wage rate or automatic deduction: a caller supplies the roster actually worked, while monthly minima stay unchanged. Do not invent 40 unpaid hours. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf sha256 0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316."
     },
     {
       "id": "workplace_injury_all",
@@ -1409,11 +1793,13 @@
         "section": "Art. 38 cc. 4-5"
       },
       "discriminant": "all",
-      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 38 cc. 4-5 variant all and collect specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_gomma"
+      ],
+      "remediation": "Recheck art. 38 cc. 4-5 and art. 39 c. 9 at the next renewal"
     }
   ]
 }

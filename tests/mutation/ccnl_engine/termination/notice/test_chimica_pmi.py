@@ -154,9 +154,7 @@ def test_the_end_of_an_apprenticeship_gives_one_month() -> None:
         "2026-04-01",
         "2026-04-30",
     )
-    assert [limit.id for limit in result.assurance.limitations] == [
-        "chimica-affini-pmi-unionchimica/apprentice_notice_during_training"
-    ]
+    assert result.assurance.limitations == ()
 
 
 def _dismissed(level: str, category: WorkerCategory | None) -> PeriodResult:

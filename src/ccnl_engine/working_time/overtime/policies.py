@@ -39,6 +39,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.working_time.event_kinds import PREMIUM_ONLY
 from ccnl_engine.working_time.models import TimeSupplementKind, WorkKind
+from ccnl_engine.working_time.overtime.band.rules import rate_on
 from ccnl_engine.working_time.overtime.day.rules import follows_night_shift
 from ccnl_engine.working_time.overtime.decisions import CCNL_BAND_APPLIED, band_decision
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
@@ -64,6 +65,7 @@ CALLER_MULTIPLIER_DIFFERS = "caller_multiplier_differs_from_ccnl"
 TIER_NOT_APPLIED = "overtime_tier_not_applied"
 _OVERTIME_PREFIX = "OT_"
 _FALLBACK = {
+    WorkKind.SUPPLEMENTARE_NOTTURNO: WorkKind.SUPPLEMENTARE,
     WorkKind.HOLIDAY_COMPENSATORY_REST: WorkKind.HOLIDAY,
     WorkKind.NIGHT_HOLIDAY_COMPENSATORY_REST: WorkKind.NIGHT_HOLIDAY,
     WorkKind.REST_DAY: WorkKind.HOLIDAY,
@@ -120,11 +122,6 @@ class OvertimeRate:
         return replace(event, multiplier=self.multiplier)
 
 
-def _in_force(band: OvertimeBand, event: OvertimeEvent) -> Decimal | None:
-    period = band.rate.period_at(event.event_date)
-    return None if period is None else period.value
-
-
 def _kind_bands(
     bands: CCNLOvertimeBands, event: OvertimeEvent
 ) -> list[tuple[OvertimeBand, Decimal]]:
@@ -167,7 +164,7 @@ def _bands_of(
 ) -> list[tuple[OvertimeBand, Decimal]]:
     found: list[tuple[OvertimeBand, Decimal]] = []
     for band in bands.bands:
-        rate = _in_force(band, event)
+        rate = rate_on(band, event.event_date)
         if rate is None:
             continue
         if (

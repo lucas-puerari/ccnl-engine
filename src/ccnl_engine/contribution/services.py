@@ -8,6 +8,7 @@ from ccnl_engine.contribution.domestic.services import (
     compute_domestic_breakdown,
 )
 from ccnl_engine.contribution.fpls.services import with_minor_ceiling
+from ccnl_engine.contribution.occupational_fund.services import with_occupational_fund
 from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.contribution.rules import resolve_contributions
 from ccnl_engine.contribution.sick_pay_supplement.services import (
@@ -158,19 +159,22 @@ def run_contributions(inp: _AmountsInput) -> tuple[ContributionBreakdown, Decima
             inp, with_minor_ceiling(inp, _ordinary_breakdown(inp, base), base)
         )
         # The pension base of the credit and ASV contributions stops at the
-        # IVS massimale, like the IVS share itself.
+        # IVS massimale, like the IVS share itself, and holds the pay a leave
+        # took off (INPS circ. 81/2015 par. 1.1).
         pension_base = ivs_employer_base(breakdown)
         special = with_fund_contributions(inp, breakdown, pension_base)
         breakdown, pension_base = special.breakdown, pension_base + special.uplift
+        pension_base += inp.event_figurative_pay
         breakdown, credit = with_public_credit(inp, breakdown, pension_base)
         breakdown, life = with_life_insurance(inp, breakdown, pension_base)
         breakdown, enam = with_enam(inp, breakdown)
         breakdown, fund = with_solidarity_fund(inp, breakdown)
         breakdown = with_sick_pay_supplement(inp, breakdown, base)
+        breakdown, occupational_rate = with_occupational_fund(inp, breakdown)
         rates = resolve_rates(inp.rules, inp.contract_type, inp.category)
         public = end_of_service_employee_rate(inp) + credit + life + enam
         public += special.employee_rate
-        employee = rates.employee_rate + public + fund
+        employee = rates.employee_rate + public + fund + occupational_rate
         return breakdown, employee
     breakdown = compute_domestic_breakdown(
         inp.rules,

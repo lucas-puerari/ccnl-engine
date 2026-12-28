@@ -18,10 +18,10 @@ ordinary hours too.  They are:
 
 - the hours the event states (``OvertimeEvent.daily_hours_before``), which
   also place the later events of its date;
-- for overtime stated as rest-day work (the kind ``REST_DAY``, or ``SUNDAY``
-  on the weekly rest day), the hours of holiday work of the date: nothing
-  else is worked before the overtime, and an event of holiday work and one of
-  overtime are different hours, each paid with its own premium;
+- for overtime of the weekly rest day (the kind ``REST_DAY``, or
+  ``NIGHT_HOLIDAY`` on that day of the week), the hours of holiday work of the
+  date: nothing else is worked before the overtime, and an event of holiday
+  work and one of overtime are different hours, each paid with its own premium;
 - not known otherwise, since the contracted hours do not say the hours worked
   (a permit, another schedule): the tier has no position.
 
@@ -59,7 +59,7 @@ __all__ = [
 ]
 
 _HOURS_IN_A_DAY = Decimal(24)
-_COUNTED = frozenset({
+COUNTED = frozenset({
     OvertimeKind.WEEKDAY,
     OvertimeKind.NIGHT,
     OvertimeKind.HOLIDAY,
@@ -119,7 +119,7 @@ def daily_overtime_before(
         The hours of the earlier events of its date; ``None`` when the date
         holds more than 24 hours or ``event`` is not one of the counted ones.
     """
-    day = [e for e in events if e.event_date == event.event_date and e.kind in _COUNTED]
+    day = [e for e in events if e.event_date == event.event_date and e.kind in COUNTED]
     if sum((e.hours for e in day), Decimal(0)) > _HOURS_IN_A_DAY:
         return None
     before = Decimal(0)
@@ -147,7 +147,7 @@ def daily_hours_before(event: OvertimeEvent, day: DayEvents) -> Decimal | None:
         return None
     worked = _rest_day_hours(event, day)
     for each in takewhile(lambda e: e is not event, day.overtime):
-        if each.event_date != event.event_date or each.kind not in _COUNTED:
+        if each.event_date != event.event_date or each.kind not in COUNTED:
             continue
         if each.daily_hours_before is not None:
             worked = each.daily_hours_before
@@ -207,7 +207,7 @@ def _rest_day_hours(event: OvertimeEvent, day: DayEvents) -> Decimal | None:
         hours or the date has two, which may be the same hours at two rates.
     """
     resting = event.kind is OvertimeKind.REST_DAY or (
-        event.kind is OvertimeKind.SUNDAY
+        event.kind is OvertimeKind.NIGHT_HOLIDAY
         and day.rest_day is not None
         and day.rest_day.is_day_of(event.event_date)
     )

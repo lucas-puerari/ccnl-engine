@@ -16,7 +16,7 @@ import pytest
 
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.inputs import EmploymentPeriod
+from ccnl_engine.inputs import EmploymentPeriod, IndividualElement
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.period.results import PeriodResult
@@ -38,6 +38,7 @@ def _run(
     thirteenth: bool = True,
     period: EmploymentPeriod | None = None,
     month: int = 12,
+    elements: tuple[IndividualElement, ...] = (),
 ) -> PeriodResult:
     result = calculate_period(
         PeriodCalculationRequest(
@@ -50,6 +51,7 @@ def _run(
             roles=frozenset(),
             qualifying_shifts=shifts,
             employment_period=period,
+            individual_elements=elements,
             run=PayrollRun.thirteenth(2026, 12) if thirteenth else None,
         ),
         repo=bundled_repository(),
@@ -123,3 +125,50 @@ def test_the_ratei_at_the_termination_carry_the_hours() -> None:
     paid = _paid(result)
     assert paid is not None
     assert paid > 0
+
+
+def _base(result: PeriodResult) -> Decimal:
+    (found,) = (d for d in result.decisions if d.reason_code == "accrued")
+    return Decimal(found.inputs["base"])
+
+
+def test_the_hours_on_an_element_out_of_the_tfr() -> None:
+    """173.00 more in the thirteenth: 8.00 more, paid and not in the TFR base."""
+
+    def run(*, tfr: bool) -> PeriodResult:
+        element = IndividualElement(
+            "element", Decimal(173), absorbable=False, tfr_relevant=tfr
+        )
+        return _run("steel", True, elements=(element,))
+
+    without, outside, inside = _run("steel", True), run(tfr=False), run(tfr=True)
+
+    assert _paid(outside) == _paid(inside) == Decimal("110.26")
+    assert abs(_base(outside) - _base(without)) <= Decimal("0.01")
+    assert abs(_base(inside) - _base(without) - 181) <= Decimal("0.01")
+
+
+def test_the_hours_of_the_ratei_on_an_element_out_of_the_tfr() -> None:
+    """Six twelfths of the thirteenth at 30 June: 4.00, out of the TFR base."""
+    period = EmploymentPeriod(date(2020, 1, 1), date(2026, 6, 30))
+    element = IndividualElement(
+        "element", Decimal(173), absorbable=False, tfr_relevant=False
+    )
+
+    def june(*elements: IndividualElement) -> PeriodResult:
+        return _run(
+            "steel",
+            True,
+            thirteenth=False,
+            period=period,
+            month=6,
+            elements=elements,
+        )
+
+    without, outside = june(), june(element)
+    paid, before = _paid(outside), _paid(without)
+
+    assert paid is not None
+    assert before is not None
+    assert paid - before == Decimal("4.00")
+    assert abs(_base(outside) - _base(without)) <= Decimal("0.01")

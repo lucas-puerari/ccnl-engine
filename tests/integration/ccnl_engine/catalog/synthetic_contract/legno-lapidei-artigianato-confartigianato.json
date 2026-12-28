@@ -47,37 +47,37 @@
     {
       "level_code": "AS",
       "as_of": "2025-01-01",
-      "expected_amount": "20.49"
+      "expected_amount": "20.494"
     },
     {
       "level_code": "A",
       "as_of": "2025-01-01",
-      "expected_amount": "18.94"
+      "expected_amount": "18.944"
     },
     {
       "level_code": "B",
       "as_of": "2025-01-01",
-      "expected_amount": "16.88"
+      "expected_amount": "16.879"
     },
     {
       "level_code": "CS",
       "as_of": "2025-01-01",
-      "expected_amount": "16.18"
+      "expected_amount": "16.181"
     },
     {
       "level_code": "C",
       "as_of": "2025-01-01",
-      "expected_amount": "15.33"
+      "expected_amount": "15.329"
     },
     {
       "level_code": "D",
       "as_of": "2025-01-01",
-      "expected_amount": "14.30"
+      "expected_amount": "14.296"
     },
     {
       "level_code": "E",
       "as_of": "2025-01-01",
-      "expected_amount": "13.52"
+      "expected_amount": "13.522"
     },
     {
       "level_code": "F",

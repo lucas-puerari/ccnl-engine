@@ -1,8 +1,7 @@
-"""Absences an insurer pays: a maternity leave and a work injury.
+"""Absences an insurer pays: a maternity and a paternity leave.
 
-Each is one absence over its days, like a sickness episode: pass the same
-event to every regular run whose month it touches, and each run pays the
-days of its month within the employment.
+Pass the same event to every regular run whose month it touches: each run
+pays the days of its month within the employment.
 """
 
 from __future__ import annotations
@@ -10,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-from typing import Literal
+from typing import Literal, get_args
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.sickness.base.inputs import InpsSicknessBase
@@ -26,19 +25,17 @@ __all__ = [
     "MaternityLeaveEvent",
     "MaternityVariablePay",
     "PaternityLeaveEvent",
-    "WorkInjuryEvent",
+    "clip",
 ]
 
 _MATERNITY = "maternity_leave"
-_INJURY = "workplace_injury"
 _PATERNITY = "paternity_leave"
 _ZERO = Decimal(0)
-#: Most working days of a paternity leave: those of a multiple birth.
 #: Twenty statutory days of a multiple birth and the days a CCNL adds.
 _MAX_PATERNITY_DAYS = 25
 
 
-def _clip(
+def clip(
     first: date, last: date, period: tuple[date, date]
 ) -> tuple[date, date] | None:
     """Return the days of ``first``-``last`` within ``period``, if any.
@@ -53,11 +50,7 @@ def _clip(
 type MaternityVariableKind = Literal[
     "unit_productivity", "individual_or_group_targets", "work_performed"
 ]
-_VARIABLE_KINDS = frozenset((
-    "unit_productivity",
-    "individual_or_group_targets",
-    "work_performed",
-))
+_VARIABLE_KINDS = frozenset(get_args(MaternityVariableKind.__value__))
 
 
 @dataclass(frozen=True, slots=True)
@@ -69,21 +62,20 @@ class MaternityVariablePay:
 
     def __post_init__(self) -> None:  # noqa: D105
         if self.kind not in _VARIABLE_KINDS:
+            field = "MaternityVariablePay.kind"
             msg = "unknown maternity variable pay kind"
-            raise InvalidInputError(
-                msg, field="MaternityVariablePay.kind", feature=_MATERNITY
-            )
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         require_decimal(
             self.monthly_amount,
             "MaternityVariablePay.monthly_amount",
             feature=_MATERNITY,
-            minimum=Decimal(0),
+            minimum=_ZERO,
         )
 
 
 @dataclass(frozen=True, slots=True)
 class MaternityLeaveEvent:
-    """A compulsory maternity leave (congedo di maternità).
+    """A compulsory maternity leave, or the father's in its place (art. 28).
 
     Attributes:
         started_on: First day of the leave.
@@ -111,9 +103,8 @@ class MaternityLeaveEvent:
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in ("started_on", "ended_on"):
-            require_date(
-                getattr(self, name), f"MaternityLeaveEvent.{name}", feature=_MATERNITY
-            )
+            path = f"MaternityLeaveEvent.{name}"
+            require_date(getattr(self, name), path, feature=_MATERNITY)
         field = "MaternityLeaveEvent.first_day_of_leave"
         first = self.first_day_of_leave
         require_date(first, field, feature=_MATERNITY, optional=True)
@@ -137,10 +128,9 @@ class MaternityLeaveEvent:
             msg = "variable_pay kinds must be unique"
             raise InvalidInputError(msg, field=field, feature=_MATERNITY)
         if self.ended_on < self.started_on:
-            msg = "MaternityLeaveEvent.ended_on must not precede started_on"
-            raise InvalidInputError(
-                msg, field="MaternityLeaveEvent.ended_on", feature=_MATERNITY
-            )
+            field = "MaternityLeaveEvent.ended_on"
+            msg = f"{field} must not precede started_on"
+            raise InvalidInputError(msg, field=field, feature=_MATERNITY)
 
     @property
     def event_date(self) -> date:
@@ -153,7 +143,7 @@ class MaternityLeaveEvent:
         Returns:
             The first and last day in common, ``None`` when none.
         """
-        return _clip(self.started_on, self.ended_on, (first, last))
+        return clip(self.started_on, self.ended_on, (first, last))
 
 
 @dataclass(frozen=True, slots=True)
@@ -172,7 +162,7 @@ class PaternityLeaveEvent:
             INPS indemnity is computed on (art. 23, which art. 29 applies);
             ``None`` when not stated.
         multiple_birth: Whether the leave is for a multiple birth: INPS pays
-            twenty days instead of ten, and the days a CCNL adds follow them.
+            twenty days, not ten, and the days a CCNL adds follow them.
         days_taken_before: Days of the same leave, for the same birth,
             taken in earlier events: ``days`` follow them in the count of
             the days INPS and the CCNL pay.  One event should hold every day
@@ -209,11 +199,8 @@ class PaternityLeaveEvent:
             feature=_PATERNITY,
             optional=True,
         )
-        require_bool(
-            self.multiple_birth,
-            "PaternityLeaveEvent.multiple_birth",
-            feature=_PATERNITY,
-        )
+        path = "PaternityLeaveEvent.multiple_birth"
+        require_bool(self.multiple_birth, path, feature=_PATERNITY)
         require_int(
             self.days_taken_before,
             "PaternityLeaveEvent.days_taken_before",
@@ -248,53 +235,3 @@ class PaternityLeaveEvent:
             Those days, in order.
         """
         return tuple(day for day in self.days if first <= day <= last)
-
-
-@dataclass(frozen=True, slots=True)
-class WorkInjuryEvent:
-    """A temporary absolute inability after a work injury.
-
-    Attributes:
-        injury_on: Day of the injury, paid in full by the employer.
-        ended_on: Last day of the inability.
-        inail_extra_months_pay: Daily pay of the 13th and the further extra
-            months in the INAIL base; ``None`` unknown (a notice if withheld).
-        inail_ferie_pay: Daily pay of the ferie in the INAIL base, likewise.
-
-    Raises:
-        InvalidInputError: When a field is not of its type or the inability
-            ends before the injury.
-    """
-
-    injury_on: date
-    ended_on: date
-    inail_extra_months_pay: Decimal | None = None
-    inail_ferie_pay: Decimal | None = None
-
-    def __post_init__(self) -> None:  # noqa: D105
-        for name in ("inail_extra_months_pay", "inail_ferie_pay"):
-            path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
-            require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)
-        for name in ("injury_on", "ended_on"):
-            require_date(
-                getattr(self, name), f"WorkInjuryEvent.{name}", feature=_INJURY
-            )
-        if self.ended_on < self.injury_on:
-            msg = "WorkInjuryEvent.ended_on must not precede injury_on"
-            raise InvalidInputError(
-                msg, field="WorkInjuryEvent.ended_on", feature=_INJURY
-            )
-
-    @property
-    def event_date(self) -> date:
-        """Day of the injury."""
-        return self.injury_on
-
-    def within(self, first: date, last: date) -> tuple[date, date] | None:
-        """Return the days of the inability within ``first``-``last``.
-
-        Returns:
-            The first and last day in common, the injury day included,
-            ``None`` when none.
-        """
-        return _clip(self.injury_on, self.ended_on, (first, last))

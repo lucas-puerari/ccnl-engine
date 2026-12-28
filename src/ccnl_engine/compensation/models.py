@@ -1,5 +1,7 @@
 """Compensation, allowance, and level models for CCNL contracts."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Self
@@ -14,21 +16,31 @@ from ccnl_engine.compensation.accrual_comparison.models import (
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance as Allowance  # noqa: PLC0414
 from ccnl_engine.compensation.cohort.models import ClassTable, CohortSalary
-from ccnl_engine.compensation.entry.models import TransitionHireBand
+from ccnl_engine.compensation.entry.models import (
+    LevelPassage,
+    RoleTransition,
+    TransitionHireBand,
+)
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
+from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.hourly.models import HourlyPay
+from ccnl_engine.compensation.intermittent.models import IntermittentPay
 from ccnl_engine.compensation.loyalty.models import LoyaltyPremium
-from ccnl_engine.compensation.payment_day.models import PaymentDay
+from ccnl_engine.compensation.payment_day.models import AccrualYear, PaymentDay
 from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
+from ccnl_engine.compensation.provincial_pay.models import ProvincialPay
 from ccnl_engine.compensation.renewal_minimum.models import RenewalAgreement
 from ccnl_engine.compensation.season_end.models import SeasonEndBonus
 from ccnl_engine.compensation.seasonal.models import SeasonalSupplement
 from ccnl_engine.compensation.service_percentage.models import ServicePercentage
+from ccnl_engine.compensation.task.models import TaskAllowances
 from ccnl_engine.compensation.una_tantum.models import UnaTantum
 from ccnl_engine.compensation.welfare.models import WelfareCredit
 from ccnl_engine.contribution.fpls.models import FplsDiscontinuousWorkers
+from ccnl_engine.contribution.occupational_fund.models import OccupationalFund
 from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
 from ccnl_engine.employer.option.models import EmployerOption, check_declared
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -62,54 +74,46 @@ class CCNLParameters(BaseModel):
     """Contract-wide parameters.
 
     ``accrual_rule``: month threshold of an extra-month window; ``*_payment_day``: their
-    pay days; ``additional_months_by_category``: the payments of a category;
-    ``hourly_divisor_by_category``: the divisor of a category, in place of
-    ``hourly_divisor`` (Grafica Parte terza art. 3: impiegati "per 170");
+    pay days; ``fourteenth_accrual``: its twelve months, a run of another month refused;
+    ``additional_months_by_category``: the payments of a category;
+    ``hourly_divisor_by_category``: its divisor (Grafica Parte terza art. 3: 170);
     ``accrual_rule_by_category``: the clause on the fraction of a month of a
-    category, ``accrual_rule`` holding that of the categories not listed.
+    category, ``accrual_rule`` holding that of the categories not listed;
+    ``accrual_rule_fixed_term``: the clause of the fixed terms (Terme art. 37 III).
     ``flat_pay_max_weekly_hours``: hours at the full minimum (domestic: 30);
     ``solidarity_fund``: D.Lgs. 148/2015 art. 26, ``solidarity_funds`` the
     funds by INPS sector and date the run selects it from; ``raccordo_element``: ERC;
     ``holiday_bonus``: a yearly share of the minimo (Ceramica gratifica feriale);
     ``season_end_bonus``: an amount by month of a season (Terme art. 38);
-    ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the
-    tabellare of a level, which the ENAM stipendio leaves out; ``renewals``:
-    raising the minimo (L. 199/2025);
-    ``health_funds``, with their elemento distinto; ``hourly_pay``,
-    ``fixed_term_pay`` (operai edilizia, OTD); ``loyalty_premium`` (fedeltà);
+    ``enam_levels``: ex ENAM; ``enam_iis_monthly``: the IIS conglobata in the tabellare
+    of a level, which the ENAM stipendio leaves out; ``renewals``: L. 199/2025;
+    ``health_funds``, with their elemento distinto; ``hourly_pay``, ``fixed_term_pay``
+    (operai edilizia, OTD); ``intermittent_pay``; ``loyalty_premium`` (fedeltà);
     ``seasonal_supplement`` (seasonal fixed terms, Pubblici esercizi art. 95).
     ``fpls_discontinuity``: the workers whose fixed term owes the FPLS
     discontinuity regime (D.Lgs. 175/2023 art. 7); ``special_pension_fund``:
     the INPS fund that replaces the FPLD (Fondo di quiescenza ex IPOST).
-    Loyalty awards may recur annually or pay once at a service milestone,
-    with eligible worker categories and employer subsectors.
     ``daily_presence_allowances``: rates paid per counted qualifying day,
     rather than a fraction of monthly pay; ``meal_benefit_daily``: the
     non-remunerative meal voucher value per eligible day;
     ``meal_indennity_daily``: the valore convenzionale of a meal owed and not given;
     ``meal_benefit_min_headcount``: the employees the employer needs for it.
-    ``equalisation_element`` retains the legacy single yearly element;
-    ``equalisation_elements`` adds other yearly elements without replacing it.
-    ``apprenticeship_unsourced``: destinations the CCNL admits whose pay
-    schedule is not sourced (:class:`UnsourcedDestination`).
-    ``apprentice_net_cap``: the clause that caps an apprentice's net pay at
-    the qualified worker's on the lower contributions (Turismo art. 58 c. 3).
+    ``equalisation_element``: yearly; ``equalisation_elements``: others.
+    ``apprenticeship_unsourced``: unsourced apprenticeship destinations.
+    ``apprentice_net_cap``: an apprentice's net pay capped at the qualified worker's
+    (Turismo art. 58 c. 3); ``net_cap_after_training``: the worker kept on too.
     ``employer_options``: the alternatives the employer chooses
     (``EmployerProfile.options``), by option code.
     ``parental_leave_accrual``: the extra months a parental leave accrues
     only from a day (Turismo art. 161 c. 6).
-    ``territorial_conditions``: the conditions of the employer a provincial
-    element is owed on, noticed when the employer states no share of it.
-    ``site_meal_codes``: the allowances that are the indennità sostitutiva
-    di mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2
-    lett. c).
-    ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa
-    Edile other than the accrual that enters the INPS base (L. 153/1969
-    art. 12 c. 6: 15%), on the provincial fund rates and the caller's
-    ``BilateralFundEvent``, the worker's sums leaving the base in full;
-    ``None`` for a CCNL without a Cassa Edile.
-    ``welfare_credit``: the welfare the employer makes available each year,
-    noticed in January (Autoscuole art. 51).
+    ``territorial_conditions``: the conditions of a provincial element, noticed.
+    ``site_meal_codes``: the allowances that are the indennità sostitutiva di
+    mensa of a site worker, exempt up to a daily cap (TUIR art. 51 c. 2 lett. c).
+    ``cassa_edile_inps_base_share``: the share of the sums paid to the Cassa Edile
+    other than the accrual in the INPS base (L. 153/1969 art. 12 c. 6: 15%), on the
+    provincial fund rates and ``BilateralFundEvent``; ``None`` without a Cassa Edile.
+    ``welfare_credit``: yearly welfare, noticed by the run (Autoscuole art. 51).
+    ``task_allowances``: tasks of a building; ``provincial_pay``: a provincial pay.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -117,15 +121,14 @@ class CCNLParameters(BaseModel):
     hourly_divisor: TimeSeries
     additional_months: TimeSeries
     apprentice_net_cap: RuleProvenance | None = None
+    net_cap_after_training: bool = False
     apprenticeship_unsourced: tuple[UnsourcedDestination, ...] = ()
     fourteenth_prior_extra_offset: FourteenthPriorExtraOffset | None = None
     parental_leave_accrual: ParentalLeaveAccrual | None = None
     additional_months_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
-    hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
-        default_factory=dict
-    )
+    hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = {}
     seniority_increments: SeniorityIncrements
     seniority_increments_by_subsector: dict[str, SeniorityIncrements] = Field(
         default_factory=dict
@@ -135,8 +138,10 @@ class CCNLParameters(BaseModel):
     accrual_rule_by_category: dict[WorkerCategory, ExtraMonthAccrualRule] = Field(
         default_factory=dict
     )
+    accrual_rule_fixed_term: ExtraMonthAccrualRule | None = None
     thirteenth_payment_day: PaymentDay | None = None
     fourteenth_payment_day: PaymentDay | None = None
+    fourteenth_accrual: AccrualYear | None = None
     assistance_contribution: AssistanceContribution | None = None
     flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)
     contractual_fund_contribution: ContractualFundContribution | None = None
@@ -146,15 +151,21 @@ class CCNLParameters(BaseModel):
     solidarity_fund: SolidarityFund | None = None
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
+    hardship: HardshipAllowances | None = None
     service_percentage: ServicePercentage | None = None
+    home_work: HomeWorkRules | None = None
     fixed_term_pay: FixedTermPay | None = None
+    intermittent_pay: IntermittentPay | None = None
     seasonal_supplement: SeasonalSupplement | None = None
     fpls_discontinuity: FplsDiscontinuousWorkers | None = None
     special_pension_fund: SpecialPensionFund | None = None
+    occupational_fund: OccupationalFund | None = None
     renewals: tuple[RenewalAgreement, ...] = ()
     health_funds: tuple[ContractualFund, ...] = ()
     una_tantum: tuple[UnaTantum, ...] = ()
+    task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
+    provincial_pay: ProvincialPay | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()
     loyalty_premium: LoyaltyPremium | None = None
@@ -207,43 +218,37 @@ class CCNLParameters(BaseModel):
 class Level(BaseModel):
     """A single classification level (*livello di inquadramento*).
 
-    The ``base_salary`` series records the contractual minimum, not the
-    worker's complete ordinary remuneration. An individual element may
-    supplement it without changing the level minimum. Likewise, a
-    role-dependent qualified-worker floor can require a distinct allowance
-    rather than rewriting the minimum shared by every worker in the level.
-    Such pay is represented in the calculated pay chain, not in this table.
+    The ``base_salary`` minimum excludes individual pay and role floors.
 
     Attributes:
         code, order, description: Code (``"D3"``), rank (1 = lowest), name.
         base_salary: Time-series of monthly base salaries for this level.
         hourly_divisor: Optional level-specific monthly hourly divisor; without
             it the contract-wide divisor applies.
-        premium_hourly_divisor: Divisor of the hour the maggiorazioni are a
-            share of, when it is not the one the hour is paid at
-            (Unionchimica art. 17, quadri: 165 "ai soli effetti del calcolo
-            delle maggiorazioni", 175 for the hour); ``None`` for the same.
         hourly_base_method: Optional level-specific hourly pay elements.
         hourly_base_provenance: Verified source for the level's ordinary hourly
             pay elements when they differ from the contract-wide policy.
         valid_until: First date the level no longer exists, exclusive; for example,
             a level absent from the July 2026 table may end on 2026-07-01.
         reparametrised_on: Day the level takes a lower parametro, the worker
-            keeping the difference as an assegno ad personam, so its minimum
-            may fall on that day only (Igiene ambientale, classification of
-            1 February 2026: Q from 230 to 220); ``None`` for never.
+            keeping the difference as assegno ad personam; ``None`` for never.
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
+        default_subsector: Level material if unstated; otherwise absent.
         absent_subsectors: Sub-sectors whose table does not print the level,
-            a run of theirs rejected (Tessile-moda artigianato verbale of 22
-            July 2024: no 6s for chimica, ceramica and occhialeria).
+            a run of theirs rejected (Tessile-moda artigianato, July 2024).
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
         transition_to, transition_after_months, transition_hire_bands,
             transition_by, transition_apprentice_months: Entry promotion; an
             apprentice's comes after its months of apprenticeship.
+        transition_category_months, transition_category_months_by_subsector: Months
+            of the entry promotion by category, and those of a sub-sector.
         transition_service_months: Entry promotion after these months of
             effective service from the hire date, pushed later by the days
             not of effective service (:mod:`~ccnl_engine.compensation.entry.service`).
-        fixed_allowances, category: Fixed allowances and optional worker category.
+        passages: Passages to a higher level the run notices and does not apply.
+        role_transitions: Mandatory promotions of explicitly stated jobs.
+        fixed_allowances, category, category_open_in: Fixed allowances and optional
+            worker category, not fixed for the sub-sectors named.
         flat_pay_max_weekly_hours: As the CCNL parameter, for this level alone
             (lavoro domestico Tabelle D and E).
         ladder: Career ladder of its own the level sits on, apart from the
@@ -257,7 +262,6 @@ class Level(BaseModel):
     description: str
     base_salary: TimeSeries
     hourly_divisor: TimeSeries | None = None
-    premium_hourly_divisor: TimeSeries | None = None
     hourly_base_method: HourlyBaseMethod | None = None
     hourly_base_provenance: RuleProvenance | None = None
     valid_until: date | None = None
@@ -266,9 +270,11 @@ class Level(BaseModel):
     base_salary_by_cohort: tuple[CohortSalary, ...] = ()
     class_tables: tuple[ClassTable, ...] = ()
     subsectors: tuple[str, ...] = ()
+    default_subsector: str | None = None
     absent_subsectors: tuple[str, ...] = ()
     fixed_allowances: tuple[Allowance, ...] = Field(default=())
     category: WorkerCategory | None = None
+    category_open_in: tuple[str, ...] = ()
     flat_pay_max_weekly_hours: int | None = Field(default=None, ge=1)
     ladder: str | None = None
     transition_to: str | None = None
@@ -277,6 +283,10 @@ class Level(BaseModel):
     transition_by: date | None = None
     transition_apprentice_months: int | None = Field(default=None, gt=0)
     transition_service_months: int | None = Field(default=None, gt=0)
+    transition_category_months: dict[WorkerCategory, int] = Field(default_factory=dict)
+    transition_category_months_by_subsector: dict[str, dict[WorkerCategory, int]] = {}
+    passages: tuple[LevelPassage, ...] = ()
+    role_transitions: tuple[RoleTransition, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

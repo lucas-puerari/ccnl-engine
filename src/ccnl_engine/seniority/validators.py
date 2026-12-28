@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 __all__ = [
     "check_cadence_change",
     "check_flat_constraints",
+    "check_former_training",
     "check_tiered_constraints",
 ]
 
@@ -34,6 +35,20 @@ def check_cadence_change(self: SeniorityIncrements) -> None:
     if set_fields:
         joined = ", ".join(set_fields)
         msg = f"seniority_increments.cadence_change is not supported with {joined}"
+        raise ValueError(msg)
+
+
+def check_former_training(self: SeniorityIncrements) -> None:
+    """Tie the training left out to the day the apprentices count from.
+
+    Raises:
+        ValueError: If ``former_training_excluded`` has no such day.
+    """
+    if self.former_training_excluded and self.apprentice_counted_from is None:
+        msg = (
+            "seniority_increments.former_training_excluded needs "
+            "apprentice_counted_from"
+        )
         raise ValueError(msg)
 
 

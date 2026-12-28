@@ -142,6 +142,17 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 191",
+      "text": 0,
+      "page": 209,
+      "quote": "100% (cento per cento) per primi tre giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "assistance_contribution",
       "variant": "apprentice",
       "clause": "Art. 57",
@@ -667,6 +678,17 @@
       "quote": "Il lavoratore deve dare immediata notizia di qualsiasi infortunio, anche di lieve entità, al proprio datore di lavoro; quando il lavo- ratore abbia trascurato di ottemperare all’obbligo predetto e il da- t",
       "requirement_ids": [
         "workplace_injury_all"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 193",
+      "text": 0,
+      "page": 211,
+      "quote": "60% (sessanta per cento) per i primi tre giorni",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
       ]
     },
     {
@@ -1352,6 +1374,39 @@
       ]
     },
     {
+      "id": "leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 161; Protocollo aggiuntivo 1 – Operatori di vendita – Art. 6",
+      "requirement_ids": [
+        "leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 187,
+      "quote": "i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione"
+    },
+    {
+      "id": "leave",
+      "variant": "permits_after_day_180_of_injury",
+      "clause": "Art. 193",
+      "requirement_ids": [
+        "leave_permits_after_day_180_of_injury"
+      ],
+      "text": 0,
+      "page": 211,
+      "quote": "resta esclusa la maturazione"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Art. 224; Art. 225",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 232,
+      "quote": "saranno detratti i ratei"
+    },
+    {
       "id": "severance",
       "variant": "overtime_and_premiums_in_base",
       "clause": "Art. 253 (p. 245)",
@@ -1360,6 +1415,28 @@
       "quote": "compensi per lavoro straordinario e per lavoro festivo",
       "requirement_ids": [
         "severance_overtime_and_premiums_in_base"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated",
+      "clause": "Art. 35",
+      "text": 0,
+      "page": 57,
+      "quote": "Art. 35 - Trattenuta contributi sindacali Ferma restando la norma di cui all’art. 259, l’azienda provvederà altresì alla trattenuta del contributo associativo sindacale ai dipen- denti che ne facciano rich",
+      "requirement_ids": [
+        "union_dues_delegated"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "managers",
+      "clause": "Art. 149; Art. 115",
+      "text": 0,
+      "page": 179,
+      "quote": "la sola maggiorazione del 30% sulla quota oraria della nor- male retribuzione di cui all’art. 210, per le ore prestate di do- menica",
+      "requirement_ids": [
+        "overtime_managers"
       ]
     }
   ],
@@ -1579,14 +1656,6 @@
       "text": 0,
       "page": 57,
       "quote": "Art. 34 - Referendum Il datore di lavoro deve consentire nell’ambito aziendale lo svolgi- mento, fuori dall’orario di lavoro, di referendum, sia generali che per categoria, su materie inerenti all’attività"
-    },
-    {
-      "institute": "trattenuta_contributi_sindacali",
-      "clause": "Art. 35",
-      "reason": "union membership dues: no contractual contribution rate and no corresponding engine institute",
-      "text": 0,
-      "page": 57,
-      "quote": "Art. 35 - Trattenuta contributi sindacali Ferma restando la norma di cui all’art. 259, l’azienda provvederà altresì alla trattenuta del contributo associativo sindacale ai dipen- denti che ne facciano rich"
     },
     {
       "institute": "delegato_aziendale",

@@ -883,11 +883,13 @@
         "section": "Page 35"
       },
       "discriminant": "ordinary_day_thirty_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 30-percent ordinary day overtime and account for connected and unconnected shifts."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_ordinary_night_fifty_five_percent",
@@ -898,11 +900,13 @@
         "section": "Page 36"
       },
       "discriminant": "ordinary_night_fifty_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 55-percent unconnected night overtime with the four-hour minimum, distinguishing shift-worker night overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_premiums_non_cumulative",
@@ -913,11 +917,16 @@
         "section": "Page 36"
       },
       "discriminant": "premiums_non_cumulative",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json",
+      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply only the highest overlapping overtime, night and holiday percentage rather than summing them."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_carta_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_shift_extension_first_third",
@@ -1483,11 +1492,14 @@
         "section": "Art. 70"
       },
       "discriminant": "following_six_months_half_net",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 0.50 reduced integration rate; collect a specific text-based test including INPS noncumulation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[eight-illnesses]",
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[operaio-with-inps]"
+      ],
+      "remediation": "Recheck half of the pay past day 180, on the days INPS does not pay."
     },
     {
       "id": "sickness_hospital_saving_therapy_exclusion",
@@ -1498,11 +1510,14 @@
         "section": "Art. 70"
       },
       "discriminant": "hospital_saving_therapy_exclusion",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude hospital stays, day hospital, specified saving therapies and qualifying absences over a month (up to 90 days)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[one-long-illness]",
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[in-hospital]"
+      ],
+      "remediation": "Recheck the hospital stays, the stated therapy days and the first 90 days of the absences over 30 days out of both counts (READING: whatever the illness)."
     },
     {
       "id": "sickness_impiegati_during_notice",
@@ -1558,11 +1573,13 @@
         "section": "Art. 70"
       },
       "discriminant": "short_events_double_after_four",
-      "rule": "src/ccnl_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.sickness_rules",
+      "rule": "work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement double-counting of sick leaves of at most three days after four exempt events in the 36-month window."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_carta_sickness_counts_text.py::test_the_days_that_count_set_the_pay[short-absences]"
+      ],
+      "remediation": "Recheck the absences of up to 3 days twice from the fifth (READING: the four events are the first four short ones)."
     },
     {
       "id": "study_leave_student_forty_hours_annual",

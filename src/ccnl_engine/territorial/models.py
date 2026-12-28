@@ -17,8 +17,10 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from ccnl_engine.agreement.validity.rules import TimeSeries  # noqa: TC001
 from ccnl_engine.employment.category.models import WorkerCategory  # noqa: TC001
+from ccnl_engine.fund.health.floor.models import FundFloor  # noqa: TC001
 from ccnl_engine.provenance.source.models import SourceDocument  # noqa: TC001
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
+from ccnl_engine.territorial.percentage.models import CountedAllowance  # noqa: TC001
 
 __all__ = ["CallerStated", "ElementKind", "TerritorialElement", "TerritorialTable"]
 
@@ -48,6 +50,9 @@ class TerritorialElement(BaseModel):
             allowance that varies by level; a level it does not list is not
             owed the element.
         value: Amount of every level, for an allowance that does not vary.
+        month_hours_cap: Hours of a month an hourly allowance is paid for at
+            most (EVR of CCNL edilizia industria art. 38: "per un massimo di
+            173"); ``None`` pays every hour.
         employer_rate: Employer share of a fund, a fraction of the minimo of
             the run and of the ``rate_allowances``.
         employee_rate: Worker share of a fund, withheld from the pay.
@@ -55,6 +60,9 @@ class TerritorialElement(BaseModel):
             reads besides the base salary (``CONTINGENZA``, ``EDR``, ``its``);
             an hourly allowance counts with the amount the run pays on the
             hours stated.
+        rate_individual: Whether a fund rate reads the individual elements of
+            the worker too, as a base of the "paga base di fatto" does.
+        floor: The least employer share of a fund for each worker and month.
         tfr_relevant: Whether an allowance enters the TFR base.
         percentage_base: Whether an allowance joins the base of the hourly
             percentages of the CCNL that count territorial elements
@@ -92,9 +100,12 @@ class TerritorialElement(BaseModel):
     categories: frozenset[WorkerCategory] | None = Field(None, min_length=1)
     amount_by_level: dict[str, TimeSeries] | None = Field(None, min_length=1)
     value: TimeSeries | None = None
+    month_hours_cap: int | None = Field(None, ge=1)
     employer_rate: TimeSeries | None = None
     employee_rate: TimeSeries | None = None
     rate_allowances: frozenset[str] = frozenset()
+    rate_individual: bool = False
+    floor: FundFloor | None = None
     tfr_relevant: bool = True
     percentage_base: bool = False
     extra_months: bool = False
@@ -119,8 +130,15 @@ class TerritorialElement(BaseModel):
         elif amounts or self.employer_rate is None:
             msg = f"{self.code}: a fund rate states employer_rate and no amount"
             raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _check_terms(self) -> Self:
         if self.percentage_base and self.kind not in _PAY_ALLOWANCES:
             msg = f"{self.code}: only a pay allowance joins the percentage base"
+            raise ValueError(msg)
+        if self.month_hours_cap is not None and self.kind != "hourly_allowance":
+            msg = f"{self.code}: only an hourly allowance has a cap of hours"
             raise ValueError(msg)
         if self.absence_day_divisor is not None and self.kind != "monthly_allowance":
             msg = f"{self.code}: only a monthly allowance loses days of absence"
@@ -184,6 +202,8 @@ class TerritorialTable(BaseModel):
         caller_stated: Elements of the province no signed document read
             states an amount of: the employer states them, and a run that
             does not is noticed.
+        counted_allowances: Fixed allowances of the CCNL the province counts in
+            its hourly percentages beyond those the CCNL names.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -195,6 +215,7 @@ class TerritorialTable(BaseModel):
     sources: tuple[SourceDocument, ...] = Field(min_length=1)
     elements: tuple[TerritorialElement, ...] = Field(min_length=1)
     caller_stated: tuple[CallerStated, ...] = ()
+    counted_allowances: tuple[CountedAllowance, ...] = ()
 
     @model_validator(mode="after")
     def _check_table(self) -> Self:

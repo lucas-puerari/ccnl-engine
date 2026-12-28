@@ -20,13 +20,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base, run_daily_base
-from ccnl_engine.absence.insured.handlers import (
-    _decision,
-    _no_quota,
-    _not_modelled,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _decision, _span
 from ccnl_engine.absence.insured.hours.rules import hours_pay
+from ccnl_engine.absence.insured.issue.rules import no_quota, not_modelled
 from ccnl_engine.absence.insured.parental.handlers import (
     PARENTAL,
     PARENTAL_BASE_LIMITATION,
@@ -44,6 +40,7 @@ from ccnl_engine.absence.insured.parental.hourly.rules import (
 from ccnl_engine.absence.insured.parental.income import income_check
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.pay_item.rounding.policies import money
 
@@ -80,9 +77,15 @@ def _handle_hourly_parental(
     terms = ctx.insured
     span = _span(event, terms, PARENTAL)
     if terms is None or terms.pay is None:
-        return _no_quota(PARENTAL)
+        return no_quota(PARENTAL)
     rates = terms.rates.parental
-    days, unknown = allocate_hours(event, rates, _day_hours(event, terms))
+    clause = terms.hourly_clause
+    days, unknown = allocate_hours(
+        event,
+        rates,
+        _day_hours(event, terms),
+        whole=clause is None or clause.month_hours is None,
+    )
     base = leave_base(
         event.parental_base_pay,
         terms,
@@ -101,7 +104,7 @@ def _handle_hourly_parental(
     rule = None if terms.rules is None else terms.rules.parental
     stated = _stated(terms, rule)
     issues: list[CalculationIssue] = [
-        *([] if stated else [_not_modelled(PARENTAL)]),
+        *([] if stated else [not_modelled(PARENTAL)]),
         *base.issues,
         *terms.payer(PARENTAL),
     ]
@@ -138,6 +141,7 @@ def _handle_hourly_parental(
     if any(i.code == HOURS_UNDERIVED for i in issues):
         incomplete = CalculationStatus.INCOMPLETE
         decision = replace(decision, status=incomplete, reason_code=HOURS_UNDERIVED)
+    effect.cover = day_cover(pay)
     effect.decisions = [decision]
     if missing_counter:
         issues.append(
@@ -201,12 +205,15 @@ def _day_hours(event: HourlyParentalLeaveEvent, terms: InsuredTerms) -> Decimal 
     clause = terms.hourly_clause
     if clause is None or clause.criterion_on(event.hours[0].day):
         return None
-    if clause.day_hours is None:
+    day_hours = clause.day_hours
+    if clause.month_hours is not None:
+        day_hours = clause.month_hours / terms.rates.parental.month_days
+    if day_hours is None:
         return event.average_daily_hours
     ratio = terms.part_time
     if not clause.part_time_scaled or ratio is None:
-        return clause.day_hours
-    return clause.day_hours * ratio
+        return day_hours
+    return day_hours * ratio
 
 
 def _deduction(

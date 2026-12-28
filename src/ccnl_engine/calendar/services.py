@@ -10,6 +10,7 @@ from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.extra_month.entitlement.models import (
     ExtraMonthEntitlement,
 )
+from ccnl_engine.extra_month.schedule.rules import check_accrual_month
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -28,12 +29,19 @@ def standard_calendar(ccnl: CCNL, year: int, as_of: date) -> WorkCalendar:
 
     Returns:
         :meth:`WorkCalendar.from_additional_months` of the CCNL entitlement,
-        with the default payment months.
+        with the default payment months but the quattordicesima in the last
+        month its clause accrues it over (``parameters.fourteenth_accrual``;
+        Operai agricoli art. 53: 30 April).
     """
     with rule_scope(ruleset=ccnl.meta.ccnl_id, feature="additional_months"):
         months = ccnl.parameters.additional_months.value_at(as_of)
     entitlement = ExtraMonthEntitlement.of(months)
-    return WorkCalendar.from_additional_months(year, entitlement)
+    clause = ccnl.parameters.fourteenth_accrual
+    if clause is None:
+        return WorkCalendar.from_additional_months(year, entitlement)
+    return WorkCalendar.from_additional_months(
+        year, entitlement, fourteenth_payment_month=clause.last_month
+    )
 
 
 def effective_calendar(
@@ -54,8 +62,18 @@ def effective_calendar(
         accepts it against that standard calendar.  A CCNL whose data start
         within the year so computes the runs from that day, and a run before
         it reports the rule it misses (its base salary), not the calendar.
+        An override that moves the quattordicesima out of the last month its
+        clause accrues it over is refused
+        (:func:`~ccnl_engine.extra_month.schedule.rules.check_accrual_month`).
     """
     first = ccnl.parameters.additional_months.periods[0].valid_from
     as_of = first if first.year == year else date(year, 1, 1)
     standard = standard_calendar(ccnl, year, as_of)
-    return standard if override is None else override.resolve(standard)
+    if override is None:
+        return standard
+    resolved = override.resolve(standard)
+    for extra in resolved.extra_months:
+        check_accrual_month(
+            ccnl, extra.kind, year, extra.payment_month, field="calendar_override"
+        )
+    return resolved

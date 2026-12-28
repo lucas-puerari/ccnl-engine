@@ -92,7 +92,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~60000"
+    "workers_estimate": "9160"
   },
   "coverage": {
     "notes": [
@@ -192,8 +192,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -683,6 +682,225 @@
         "findings": [
           "Art. 79 counts as a whole month a fraction of 15 days or more 'a tutti gli effetti contrattuali': the file left it open or asked for a month served whole."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-ortofrutticoli-agrumari-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 10.00 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-ortofrutticoli-agrumari-absence-base",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The pay an unpaid absence divides, apart from the base of the overtime premiums.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "Art. 70 (p. 58, page image) divides by 26 a pay of two items, the paga base conglobata and the increments. The quota of an absence took the base of the overtime premiums, the paga base alone: the increments are now in.",
+          "Level 3 with increments, one day in March 2026: 73.39 before, 77.59 now."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-ortofrutticoli-agrumari-quas-first-year",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What QuAS charges in the year a quadro is enrolled: the regulations of 2026 and 2025 on the page images (art. 3 and the tables), the guide for the firms of November 2026 (pp. 13, 17, 19, 22), the FAQ of the fund and the article of the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "The worker's yearly 56.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 46.70 and bears 56.00, all in the payslip of March.",
+          "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 325.00, charged in March; hired on 20 March, 9 months, 292.50, where the file charged 10.",
+          "A quadro enrolled in an earlier year is charged as before, a twelfth a month."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-ortofrutticoli-agrumari-quas-first-year-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the first year in QuAS by a separate model, on the pages alone: regulations of 2026 and 2025 with the images of the tables, guide for the firms, FAQ and the article of the agreement. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-ortofrutticoli-agrumari-quas-first-year"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "MATCH: the worker's share of the first year is whole, 56.00, and the firm's is divided by the table: 10 months, 325.00, for 10 March, 9 for 20 March, 11 for 16 January, none from 16 December. It read the same rule in the regulation of 2025.",
+          "MATCH: nothing more and nothing back for who leaves in the year; part-timers, fixed terms and the trial period owe the same; a passage to quadro counts from its own day; the first employer of the year pays the year and a second one owes and withholds nothing.",
+          "MATCH: art. 30 (printed p. 43): no amount, silent on the first year; it joins QuAS 'come previsto dall'art. 2 del Regolamento della Cassa'.",
+          "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 56.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
+          "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 390.00 to the 228.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
+          "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 56.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-ortofrutticoli-agrumari-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 78 - 14^ mensilità, p. 60-61 (text layer).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-ortofrutticoli-agrumari-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the text layer of p. 60-61 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-ortofrutticoli-agrumari-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-ortofrutticoli-agrumari-unpaid-periods",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th, the 14th and the paid permits in the periods without pay: arts. 56, 77, 78 and 79 (text of 19 July 2024, PDF pp. 49 and 60-61).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,750.01 to 1,604.18; fifteen days paid keep the twelfth.",
+          "The same month gives no permit in place of 5.50 hours. The page does not name the parental leave: its month is kept, as the law says."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-ortofrutticoli-agrumari-unpaid-periods-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 56, 77, 78 and 79 (text of 19 July 2024, PDF pp. 49 and 60-61), on the text of the pages, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-ortofrutticoli-agrumari-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          }
+        ],
+        "findings": [
+          "Confirmed for the permits: eleven months for a month without pay and for a leave from the 1st to the 16th of April, twelve for a leave to the 15th and for a day.",
+          "OPEN: the 13th and the 14th. The reader prefers them whole unless the absence is one of the causes of the agreement, and then eleven twelfths for the month. The file takes every absence without pay as such a cause.",
+          "OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say."
+        ]
       }
     ]
   },
@@ -848,6 +1066,7 @@
     "accrual_rule": {
       "min_days": 15,
       "comparison": "at_least",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -863,7 +1082,7 @@
           "section": "Art. 79 - Anzianità di servizio (general clause), applied to Art. 77 - 13ª mensilità (p. 43)",
           "quote": "le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni."
         },
-        "transformation": "Fractions of a month of 15 days or more count as a whole month.",
+        "transformation": "Fractions of a month of 15 days or more count as a whole month. Art. 77 (text deposited at the CNEL, PDF p. 61): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi in cui non sia stata corrisposta dal datore di lavoro la retribuzione per una delle cause previste dal presente contratto'; art. 78 (p. 61) sends the quattordicesima to 'le analoghe norme' on the tredicesima. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. A month keeps its twelfth with fifteen days paid or more (art. 79).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -873,6 +1092,36 @@
           "verified_at": "2026-10-18T13:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-h341-2024",
+            "title": "CCNL per i dipendenti da aziende ortofrutticole ed agrumarie, 1 gennaio 2024 - 31 dicembre 2027 (testo depositato al CNEL, codice H341, allegato 210360)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+            "published_on": "2024-07-19",
+            "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+          },
+          "page": "60-61",
+          "section": "Art. 78 - 14^ mensilità",
+          "quote": "solo nel caso che abbiano prestato servizio per i dodici mesi precedenti il 1° luglio"
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-ortofrutticoli-agrumari-fourteenth-accrual"
         }
       }
     },
@@ -1036,6 +1285,7 @@
         },
         "extra_months": false,
         "solidarity_rate": "0.1",
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -1060,7 +1310,8 @@
             "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-funds"
-          }
+          },
+          "transformation": "suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them."
         }
       },
       {
@@ -1103,6 +1354,7 @@
         },
         "employee_deductible": true,
         "solidarity_rate": "0.1",
+        "first_year_whole_from": "2025-01-01",
         "provenance": {
           "status": "derived",
           "location": {
@@ -1117,7 +1369,7 @@
             "section": "Art. 3 Contributi (H341 Ortofrutticoli)",
             "quote": "Dal 1° gennaio 2026, gli importi sono i seguenti: • H011 - Ccnl Terziario, Distribuzione e Servizi • H008 - Ccnl DMO • HV17 - Vigilanza Privata • T09M SALUTE • H077 SPORT • H341 ORTOFRUTTICOLI • H201 IMPORT/EXPORT FIORI € 446,00 (di cui € 56,00 a carico del Quadro e € 390,00 a carico dell’Azienda)."
           },
-          "transformation": "Quadri: 390 a year from the employer and 56 from the worker from 2026; 370 and 56 in 2025 (Regolamento 2025 art. 3, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2025.pdf, sha256 941941de6d04a0b36c3e082ba61de05067b932bc634874b64b980f6285d95463: H341 pays the H011 contribution); 2024 takes the H011 amount of 350, which no QuAS text read states for H341. Charged a twelfth a month; the one-off fee of 340 at a first enrolment is not modelled. The CCNL (art. 30, PDF p. 23, https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf, sha256 0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e) joins QuAS from 1 January 2004.",
+          "transformation": "Quadri: 390 a year from the employer and 56 from the worker from 2026; 370 and 56 in 2025 (Regolamento 2025 art. 3, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2025.pdf, sha256 941941de6d04a0b36c3e082ba61de05067b932bc634874b64b980f6285d95463: H341 pays the H011 contribution); 2024 takes the H011 amount of 350, which no QuAS text read states for H341. Charged a twelfth a month after the year of the enrolment; the one-off fee of 340 at a first enrolment is not modelled. The CCNL (art. 30, PDF p. 23, https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf, sha256 0264d1857a1f61cf0ff2e4028e78cb6e7d5c74ca133b765acef993dd2edfa38e) joins QuAS from 1 January 2004. Year of the enrolment (first_year_whole_from). QuAS regulation 2026, art. 3 (printed p. 8, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf, sha256 8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d): 'Limitatamente al primo anno di iscrizione a QuAS, il contributo annuale deve essere versato interamente per la parte di competenza del Quadro (€ 56,00), mentre è frazionabile quella a carico dell'Azienda (€ 390,00) come descritto nella tabella in calce'. The table (printed p. 13) counts the months from the one of the appointment up to its 15th day and from the next one after it: 12 months 390.00, 11 months 357.00, 10 months 325.00, 4 months 130.00, none from 16 December, the quadro always 56.00. The regulation of 2025 has the same rule (p. 8, table p. 12); those before it were not read, so the rule starts on 1 January 2025. The agreement joins the fund 'come previsto dall'art. 2 del Regolamento della Cassa' (art. 30) and sets no amount of its own; the regulation names H341. Charged in the month of the hiring, or of the passage to quadro stated in SeniorityFact.promotion: the worker's 56.00 whole and the months left of the employer's share, by exact twelfths (the table rounds them to the euro, by 0.67 at most); nothing in the other months of that year, a twelfth a month from the 1 January after it. DECLARED READING: no text names the payslip of the withholding; the firm pays the year in one sum within 30 days of the communication of the enrolment, itself due within 30 days of the hiring, or by the 16th of the month after it (artt. 2.4 and 3.1), so the share is withheld in the payslip of the enrolment. In the other reading the same 56.00 is spread over the payslips left in the year. The year is not given back when the employment ends (art. 3.1; operating guide of November 2026, p. 17: 'non frazionabile né rimborsabile'), and the first employer of the year pays it (guide, p. 22: 'a carico del primo datore di lavoro presso cui i Quadri hanno prestato attività lavorativa nell'anno'): a later one owes nothing (Employment.funds_paid_this_year). DECLARED READING: for a quadro enrolled in an earlier year whom a new firm hires during the year the months are counted too, as the guide has it for every 'iscrizioni che decorrono in corso d'anno' (p. 19). In the other reading the table is only for the first year in QuAS ever and the new firm owes the whole 390.00; the 56.00 of the worker do not change. LIMIT: a quadro enrolled in an earlier year who leaves during the year is charged a twelfth for each month worked, while the fund is owed the whole year.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-11-15T00:00:00",
@@ -3061,9 +3313,8 @@
     "effective_from": "2024-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
-    "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "41bc7b1e3a5b9317f957de7662ce072c106eff9db609168b0d4c9949269b9aca",
+    "source_hash": "1700a139572dc4afee1cae34cffcfb1b30b8f619f545a7d4575b969ffa72981e",
     "source_type": "contracting_party"
   },
   "work_rules": {
@@ -3492,20 +3743,23 @@
           },
           "page": "58",
           "section": "Art. 70 - Retribuzione personale a tempo indeterminato",
-          "quote": "L’importo giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile; l’importo orario si ottiene dividendo per 173 l’importo mensile."
+          "quote": "La normale retribuzione del lavoratore a tempo indeterminato è distinta nelle seguenti voci: a) paga base nazionale conglobata (allegato 1) b) scatti di anzianità (art. 81) L’importo giornaliero della retribuzione si ottiene dividendo per 26 l’importo mensile; l’importo orario si ottiene dividendo per 173 l’importo mensile."
         },
-        "transformation": "A day of absence is the monthly pay over 26.",
+        "transformation": "A day of absence is the monthly pay over 26. Art. 70 names the paga base conglobata and the increments, so the increments are in; the overtime of art. 50 (p. 43) is on the \"paga normale conglobata\" alone. The allowance of the quadri (art. 30) is not among the two items and is left out (base_excluded). Our reading: the other deducts 5.96 more for a day of a quadro.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-28T00:00:00Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T19:32:06Z",
           "effective_from": "2024-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-28T00:00:00Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T19:32:06Z",
           "verification_status": "verified",
-          "review_id": "2026-11-28-ai-ortofrutticoli-halves"
+          "review_id": "2026-12-24-ai-ortofrutticoli-agrumari-absence-base"
         }
-      }
+      },
+      "base_excluded": [
+        "IND_FUN"
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -3633,6 +3887,7 @@
             }
           ],
           "month_credit": "half_or_more",
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3658,7 +3913,7 @@
               "verification_status": "verified",
               "review_id": "2026-11-14-ai-leave"
             },
-            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 79 (PDF p. 44): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 56, PDF 36) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken."
+            "transformation": "A fraction of month of 15 days or more counts as a whole month (half_or_more): Art. 79 (PDF p. 44): 'le frazioni di anno saranno computate, a tutti gli effetti contrattuali, per dodicesimi computandosi come mese intero le frazioni di mese superiori o uguali a 15 giorni.' The clause of the permits (art. 56, PDF 36) gives 'un dodicesimo dei permessi [...] per ogni mese intero di servizio prestato, non computandosi a tal fine i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione': the days without pay are not served, and the 15 days are counted without them. The other reading, only a month served whole counts ('per ogni mese intero'), would lose the twelfth for one day without pay: the general clause, written for every contractual effect, and the reading that favours the worker (general criterion) are taken. Art. 56 (text deposited at the CNEL, PDF p. 49): 'non computandosi a tal fine, i periodi in cui non è dovuta a carico del datore di lavoro retribuzione secondo norma di legge e di contratto'. Every day without any pay is left out of the days served (unpaid_days_unserved), whatever the caller states of the other institutes, and an absence of some hours leaves the day served."
           }
         }
       ],

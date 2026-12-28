@@ -1,0 +1,204 @@
+{
+  "_description": "chimica-farmaceutica-federchimica level D1, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data. The pay was completed by us.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/chimica-farmaceutica-federchimica/D1-2026-03",
+    "kind": "provider_output",
+    "sha256": "9ea445df37c8fd8fd9492c1475299c0cbb56a3c9019c389abe3e003ac95fc8d0"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 36 ('Aziende industriali', CNEL B011), level D1, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-26",
+    "independence": "Independent software with its own INPS row, tax and TFR rules, not derived from ccnl-engine. The pay was completed by us, so the packet confirms neither the base salary nor the gross: the program holds the table of 1 January 2019, and 355.00 was typed on top of it to reach the signed one of 1 December 2025. Typed too: the 101.00 of the renewal, in the option of the program for the increases of 2026 taxed at 5%. The INPS is its row 1007, 'Aziende con piu di 15 e fino a 50 dipendenti' of the group 'Industria in genere', office staff (worker 9.49%, employer 29.06%, dated 2019), chosen by content and not changed. The divisors, 25 and 175, and the 13 payments a year are its own. No figure of the engine was typed.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "chimica-farmaceutica-federchimica",
+    "level_code": "D1",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": "37.5",
+    "full_time_weekly_hours": "37.5",
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "second_level_premium": true,
+    "subsector": "chimica"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "2360.26",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Entered by us in part: on the 2005.26 of the program's own table of 1 January 2019 (minimo 1741.03 and I.P.O. 264.23) we typed 267.00 and 88.00, to reach the 2008.03 and 352.23 of 1 December 2025 (ipotesi of 15 April 2025, p. 48). Its own table is compared in chimica-farmaceutica-federchimica_ordinary_month_own_table."
+    },
+    {
+      "output": "gross",
+      "value": "2360.26",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "PagheOpen 2360.26, one daily line of 94.4104 x 25. It is the sum of the pay entered by us: not independent."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "223.96",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "2360 x 9.49% = 223.96 on both sides, the program on its own row. The pay under it was entered by us."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "685.82",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "2360 x 29.06% = 685.82 on both sides, the program on its own row. No contractual fund is paid in the case. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "208.52",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 218.73 (IRPEF 213.68 and substitute tax 5.05), engine 208.52 (203.47 and 5.05). Both tax at 5% the 101.00 the renewal of 2025 has added to the month (121.00 less the 20.00 of the renewal of 2022) and tax the other 2035.30 at 23%: 468.12. The 10.21 is the work deduction. The program presumes a year of 2136.30 x 13 = 27,771.85, with the 101.00 inside: 1910 + 1190 x 0.0175 + 65 = 1995.83, 169.51 in March (31/365). AdE circ. 2/E of 24 February 2026, p. 7: 'i redditi assoggettati a tassazione con l'imposta sostitutiva non concorrono alla formazione del reddito complessivo e, pertanto, non rilevano ai fini della determinazione delle detrazioni a esso commisurate'. Without it the year is 2035.30 x 13 = 26,458.85 and the deduction 1910 + 1190 x 0.1185 + 65 = 2116.02, 179.72 in March: 468.12 - 179.72 - 84.93 of further deduction = 203.47, the figure of the engine. In December the program corrects itself: its annual conguaglio leaves that income out. The option of the 5% and its amount were set by us; run without the option, the program withholds 236.91."
+    },
+    {
+      "output": "net",
+      "value": "1927.78",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1917.57 = 2360.26 - 223.96 - 218.73, engine 1927.78 = 2360.26 - 223.96 - 208.52. The 10.21 is the work deduction alone, as for the tax."
+    },
+    {
+      "output": "tfr",
+      "value": "163.03",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "2360.26 / 13.5 - 0.5% x 2360 = 163.03 on both sides (art. 2120 c.c., INPS adjustment of art. 3 L. 297/1982): the I.P.O. counts on both, as in art. 42 (p. 98)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "3209.11",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The program stores no employer cost, and the gross under it was entered by us."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-26",
+    "owner": "maintainer",
+    "review_by": "2027-06-26"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "2360.26",
+      "employee_contributions": "223.96",
+      "employer_contributions": "685.82",
+      "tax": "218.73",
+      "net": "1917.57",
+      "tfr": "163.03"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "pay completed by us: no evidence for the base salary and the gross",
+      "INAIL: neither side computes it",
+      "no employer cost total in the provider"
+    ],
+    "perimeter": {
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-26",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "INPS and TFR equal; tax and net differ by the 10.21 of a work deduction measured by the program on an income that holds the pay taxed at 5%, against AdE circ. 2/E/2026 p. 7",
+    "artifact_sha256": "9ea445df37c8fd8fd9492c1475299c0cbb56a3c9019c389abe3e003ac95fc8d0",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "limits": [
+    {
+      "limit": "the levels other than D1, not run: the table of the program holds the same minimo and I.P.O. as the signed one of 1 January 2019 for the fifteen positions of the chemical and pharmaceutical sector, read and not computed",
+      "text_evidence": "text of 19 July 2018, p. 61"
+    },
+    {
+      "limit": "the tables after 1 January 2019: the program does not hold them",
+      "text_evidence": "ipotesi of 15 April 2025, p. 48; tables of July 2026 of Federchimica"
+    },
+    {
+      "limit": "the fibre, abrasivi, lubrificanti and GPL sectors: the program has no table for them",
+      "text_evidence": "text of 19 July 2018, chapters XV to XVII"
+    },
+    {
+      "limit": "overtime, night, holiday and shift work: the contract detail of the program has no premium band, so no month with overtime can be run on its data",
+      "text_evidence": "text of 19 July 2018, art. 9 (pp. 48-53)"
+    },
+    {
+      "limit": "sickness, injury, maternity, leaves, part time, apprentices, seniority and the end of the employment, not run in the program: they rest on the text and on amounts worked out by hand",
+      "text_evidence": "text of 19 July 2018, art. 3 (pp. 10-26), arts. 40 to 42 (pp. 92-98)"
+    },
+    {
+      "limit": "INAIL premium: neither side computes it",
+      "text_evidence": "none: the rate is a fact of the employer's INAIL position, and the engine asks for it"
+    }
+  ]
+}

@@ -34,9 +34,11 @@ BOARD_DEFAULTS: Mapping[str, FieldDefault] = {
     "BoardTakenEvent.meals": absence_is_fact(_COUNT),
     "BoardTakenEvent.breakfasts": absence_is_fact(_COUNT),
     "BoardTakenEvent.overnights": absence_is_fact(_COUNT),
+    "BoardTakenEvent.lodging_months": absence_is_fact(_COUNT),
     "BoardTakenEvent.meal_price": absence_is_fact(_PRICE),
     "BoardTakenEvent.breakfast_price": absence_is_fact(_PRICE),
     "BoardTakenEvent.overnight_price": absence_is_fact(_PRICE),
+    "BoardTakenEvent.lodging_month_price": absence_is_fact(_PRICE),
     "BoardTakenEvent.live_in": absence_is_fact(_LIVE_IN),
     "BoardTakenEvent.live_in_charged": requires_fact(
         "board_price",

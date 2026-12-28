@@ -37,6 +37,7 @@ def _leave_rules(ctx: RunContext) -> tuple[Rule, ...]:
     blocks: list[tuple[str, object]] = [
         ("", rules),
         (".ferie_accrual", rules.ferie_accrual),
+        (".period_hours", rules.period_hours),
     ]
     for permit in rules.permits:
         blocks.extend((

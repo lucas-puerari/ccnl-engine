@@ -9,18 +9,21 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.insured.injury_hourly import HourlyInjuryIntegration
+from ccnl_engine.absence.insured.insurer.models import InsurerBand, check_bands
+from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
+from ccnl_engine.absence.insured.term.models import FixedTermInjury
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
-from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.sickness.window.rules import day_after_months
 
 
 class InjuryIntegrationBand(BaseModel):
     """Share of the pay the CCNL tops the INAIL indemnity up to, from a day.
 
-    ``day_from`` counts from the injury day (day 0), ``month_from`` whole
-    calendar months from the day after it, on which the top-up starts
-    (Commercio, operatori di vendita, art. 12: "fino a mesi 5"); a band has
-    one of them.  ``rate`` holds until the next band, ``0`` ending the top-up.
+    ``day_from`` counts from day 0, ``month_from`` whole
+    months from the following day, when the top-up starts
+    (Commercio art. 12); a band has one start. ``rate`` holds until the next.
+    ``open_point`` marks open treatment (Metalmeccanica arts. 71 and 86).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -28,6 +31,7 @@ class InjuryIntegrationBand(BaseModel):
     day_from: int | None = Field(default=None, ge=1)
     month_from: int | None = Field(default=None, ge=1)
     rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    open_point: str | None = Field(default=None, min_length=1)
 
     @model_validator(mode="after")
     def _check_start(self) -> Self:
@@ -44,7 +48,7 @@ class InjuryIntegrationBand(BaseModel):
             months after the day that follows it.
         """
         if self.month_from is not None:
-            return months_after(injury_on + timedelta(days=1), self.month_from)
+            return day_after_months(injury_on + timedelta(days=1), self.month_from)
         return injury_on + timedelta(days=self.day_from or 0)
 
 
@@ -71,14 +75,11 @@ class InjurySeniorityBands(BaseModel):
 class InjuryExtraMonthBand(BaseModel):
     """Days of a work injury that accrue the extra months, by seniority.
 
-    Lavoro domestico art. 39 c. 3: the tredicesima accrues during the injury
-    "nei limiti del periodo di conservazione del posto", 10, 45 or 180 days
-    by seniority (art. 29 c. 1), counted over the 365 days from the event.
+    Lavoro domestico art. 39: 10, 45 or 180 days by seniority.
 
     Attributes:
-        seniority_months_from: Completed months of seniority on the injury
-            day from which the band applies; ``0`` for the first.
-        days: Calendar days of injury that accrue the ratei.
+        seniority_months_from: First month of the band, ``0`` for the first.
+        days: Days that accrue the ratei.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -104,22 +105,40 @@ class InjuryRules(BaseModel):
     Attributes:
         carenza_rate: Share of the pay the employer pays for the days of
             the waiting period, ``None`` for the statutory 60%.
-        integration_rate: Share of the pay the employer tops the INAIL
-            indemnity up to, ``None`` for no top-up.
+        waiting_shares: That share on each day after the injury day, the last
+            for the rest, in place of ``carenza_rate``.
+        normal_pay: Whether those shares and the ``integration_bands`` are of
+            the minimum, the seniority and the individual increases alone.
+        excluded: Codes of the elements ``carenza_rate`` and the bands leave out,
+            after the first ``excluded_after_days`` from the injury.
+        integration_rate: Share of the pay the top-up reaches, ``None`` for none.
+        average_pay: Whether that share is of INAIL's average daily pay.
         integration_bands: The top-up by day, in place of one
             ``integration_rate`` (DMO art. 172: 90% to the 20th day, then 100%).
         after_probation: Whose treatment starts after the probation:
             ``everyone`` (Autoscuole art. 23 D: "Ai lavoratori non in prova"),
             ``apprentices`` (Federmeccanica annex, art. 10) or ``None``.
         apprentice_bands: An apprentice's ``integration_bands`` (art. 189: 80%, 90%).
+        apprentice_as_qualified: Whether an apprentice reaches the net treatment
+            of a qualified worker of the level (:mod:`.qualified`).
         seniority_bands: The ``integration_bands`` by the seniority on the
             injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
             months in full, then 5, 6 or 7 at half).
         net_basis: Whether the measures are of the net pay.
         advanced: Whether the employer advances the INAIL indemnity on the
             payslip (and claims it back from INAIL).
-        advanced_permanent_only: Whether it advances it to permanent
-            workers only.
+        advanced_from: First day of an injury it advances (Portieri art. 112 c. 2:
+            "Dagli infortuni verificatisi a partire dal 1° gennaio 2026").
+        advanced_permanent_only: Whether to permanent workers only.
+        advanced_shares: The share it advances by day, in place of the whole.
+        advanced_to_recovery: Whether it goes on advancing it after the last
+            band, at ``0``, which else ends the advance too (Gomma art. 39,
+            chiarimento 1: "L'azienda anticiperà ai lavoratori, anche se in
+            prova, le indennità a carico dell'Inail").
+        not_fixed_term: Whether a fixed-term worker has the pay of the law alone
+            (Telecomunicazioni art. 37: "contratto a tempo indeterminato").
+        fixed_term: The days a fixed-term worker has the first band for.
+        february_wage: Whether the bands are of the contractual wage of 1 February.
         holiday: Target of a covered holiday during the injury, if any.
         hourly_integration: The daily treatment of an operaio paid by the
             hour, by coefficients of the hourly base, beside the top-up.
@@ -136,6 +155,10 @@ class InjuryRules(BaseModel):
         extra_months_withheld: Whether the part of the INAIL indemnity for
             the ratei of the extra months is withheld when they are paid, and
             that for the ferie as they are taken (Autoscuole art. 23 D c. 5).
+        whole_indemnity_kept: Whether the worker keeps the whole INAIL
+            indemnity, those parts included, on the days it is above the
+            treatment, and is not paid them on the others (Logistica art. 63
+            B cc. 8-9).
         provenance: Source of the clause.
     """
 
@@ -145,17 +168,34 @@ class InjuryRules(BaseModel):
     extra_months_until: int | None = Field(default=None, ge=1)
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
+    insurer_waiting_days: int | None = Field(default=None, ge=0)
+    insurer_bands: tuple[InsurerBand, ...] = ()
+    insurer_daily_divisor: int | None = Field(default=None, ge=1)
+    insurer_until_months: int | None = Field(default=None, ge=1)
     extra_months_withheld: bool = False
+    whole_indemnity_kept: bool = False
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    waiting_shares: tuple[Decimal, ...] = ()
+    normal_pay: bool = False
+    excluded: tuple[str, ...] = ()
+    excluded_after_days: int = Field(default=0, ge=0)
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
+    average_pay: bool = False
     integration_bands: tuple[InjuryIntegrationBand, ...] = ()
     apprentice_bands: tuple[InjuryIntegrationBand, ...] = ()
+    apprentice_as_qualified: bool = False
     after_probation: Literal["everyone", "apprentices"] | None = None
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
     advanced: bool = False
+    advanced_from: date | None = None
     advanced_permanent_only: bool = False
+    advanced_shares: tuple[InjuryAdvanceShare, ...] = ()
+    advanced_to_recovery: bool = False
+    not_fixed_term: bool = False
+    fixed_term: FixedTermInjury | None = None
+    february_wage: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -178,7 +218,14 @@ class InjuryRules(BaseModel):
                 f"got {starts}"
             )
             raise ValueError(msg)
+        if self.waiting_shares and self.carenza_rate is not None:
+            msg = "the waiting days have a carenza_rate or waiting_shares, not both"
+            raise ValueError(msg)
+        check_bands(self.insurer_bands, self.insurer_waiting_days)
         self._check_extra_months()
+        self._check_advance()
+        self._check_average()
+        self._check_fixed_term()
         for bands in (
             self.integration_bands,
             self.apprentice_bands,
@@ -190,7 +237,38 @@ class InjuryRules(BaseModel):
                 raise ValueError(msg)
         return self
 
+    def _check_fixed_term(self) -> None:
+        bands = self.integration_bands
+        if self.fixed_term is not None and (not bands or bands[-1].rate):
+            msg = "a fixed-term worker is topped up by bands that end at 0"
+            raise ValueError(msg)
+
+    def _check_average(self) -> None:
+        if self.average_pay and (self.integration_rate is None or self.net_basis):
+            msg = "the average daily pay of INAIL needs a gross integration_rate"
+            raise ValueError(msg)
+
+    def _check_advance(self) -> None:
+        if self.advanced_from is not None and not self.advanced:
+            msg = "advanced_from is the first day of an advance"
+            raise ValueError(msg)
+        starts = [s.day_from for s in self.advanced_shares]
+        if starts and (
+            not self.advanced
+            or self.extra_months_withheld
+            or starts != sorted(set(starts))
+            or starts[0] != 1
+        ):
+            msg = (
+                "injury advance shares need an advance with no part withheld later, "
+                f"from day 1 up; got {starts}"
+            )
+            raise ValueError(msg)
+
     def _check_extra_months(self) -> None:
+        if self.whole_indemnity_kept and self.extra_months_withheld:
+            msg = "the ratei INAIL pays are withheld later or never paid, not both"
+            raise ValueError(msg)
         starts = [b.seniority_months_from for b in self.extra_month_bands]
         if starts and (
             self.extra_months_until is not None

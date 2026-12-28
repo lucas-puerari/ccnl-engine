@@ -195,14 +195,14 @@ def test_the_base_counts_a_superminimo() -> None:
 
 @_BOTH
 def test_the_base_counts_the_elemento_perequativo(ccnl: str) -> None:
-    """Paid without a territorial agreement: 1.5% of the minimo is in the base.
+    """Paid without a territorial agreement: 1.5% of the minimo and EPA is in the base.
 
     The text leaves it open ('altri aumenti comunque denominati').  At 3rd
-    Super (2124.32 + 29.56) x 4% = 86.16; at C3 (2145.56 + 29.57) x 4% = 87.01.
+    Super (2124.32 + 30.01) x 4% = 86.17; at C3 (2145.56 + 30.32) x 4% = 87.04.
     """
     paid = _run(ccnl, _HANDLER, options={"equalisation_element": "no_agreement"})
 
-    expected = {_STAFF: Decimal("86.16"), _TRAVEL: Decimal("87.01")}
+    expected = {_STAFF: Decimal("86.17"), _TRAVEL: Decimal("87.04")}
     assert _cash(paid) == expected[ccnl]
 
 
@@ -252,17 +252,22 @@ def test_it_stays_out_of_the_tfr(legacy: bool) -> None:
     assert tfr(_NONE) - tfr(_CASHIER) in {Decimal("0.53"), Decimal("0.54")}
 
 
-@_BOTH
-def test_unstated_roles_block_the_run(ccnl: str) -> None:
-    """The run leaves the indemnity out and names the fact; an empty set clears it."""
-    unstated = _run(ccnl, None)
+@pytest.mark.parametrize(
+    ("ccnl", "level"), [(_STAFF, "2"), (_TRAVEL, "C3")], ids=[_STAFF, _TRAVEL]
+)
+def test_unstated_roles_block_the_run(ccnl: str, level: str) -> None:
+    """The run leaves the indemnity out and names the fact; an empty set clears it.
+
+    Level 2 names the "cassieri con responsabilità e oneri per errore" (p. 19).
+    """
+    unstated, stated = (_run(ccnl, roles, level=level) for roles in (None, _NONE))
     (issue,) = [i for i in unstated.issues if i.code == "roles_unknown"]
 
     assert issue.blocks
     assert issue.fact == "roles"
     assert "MANEGGIO_DENARO" in issue.message
-    assert unstated.period_gross == _MONTH[ccnl]
-    assert not [i for i in _run(ccnl, _NONE).issues if i.code == "roles_unknown"]
+    assert unstated.period_gross == stated.period_gross
+    assert not [i for i in stated.issues if i.code == "roles_unknown"]
 
 
 def test_an_unstated_section_names_the_indemnity() -> None:

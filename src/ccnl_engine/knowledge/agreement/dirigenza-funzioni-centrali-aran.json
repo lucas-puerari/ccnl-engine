@@ -43,7 +43,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~30k",
+    "workers_estimate": "6169",
     "public_pension_fund": "ctps"
   },
   "parameters": {
@@ -277,7 +277,60 @@
           "quote": "determinata dividendo, per il divisore convenzionale 156, l’importo mensile delle seguenti voci retributive:"
         },
         "transformation": "Art. 71 c. 1 applies only to art. 56 healthcare managers without a complex-structure appointment. Art. 71 c. 4 includes the monthly tabellare and its thirteenth-month accrual; callers supplying an hourly rate must include that accrual."
-      }
+      },
+      "fixed_allowances": [
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-03-09",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "23.08"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "38.47"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-ministeri-ivc-2025",
+                "title": "MEF-RGS, Ministeri, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/MINISTERI-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "94d40d2172361362922c7b2e3c3ea4cf10b413282f79bb387fb6b547cbdc9196"
+              },
+              "page": "1",
+              "section": "Tabella IVC, Ministeri",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] DIRIGENTE SANITARIO (EX DIR PROF.SANIT. E DIR II PROF SANIT) 23,08 38,47"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:06:52Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:06:52Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-advance-2025-2027"
+            },
+            "transformation": "L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 28.10.2025, text on the duration, c. 6 (PDF p. 10): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
+          }
+        }
+      ]
     },
     {
       "code": "SECONDA_FASCIA",
@@ -373,6 +426,57 @@
               "effective_from": "2023-11-16",
               "verification_status": "unverified"
             }
+          }
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-11-16",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "23.08"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "38.47"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-ministeri-ivc-2025",
+                "title": "MEF-RGS, Ministeri, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/MINISTERI-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "94d40d2172361362922c7b2e3c3ea4cf10b413282f79bb387fb6b547cbdc9196"
+              },
+              "page": "1",
+              "section": "Tabella IVC, Ministeri",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] DIRIGENTE II FASCIA 23,08 38,47"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:06:52Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:06:52Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-advance-2025-2027"
+            },
+            "transformation": "L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 28.10.2025, text on the duration, c. 6 (PDF p. 10): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
           }
         }
       ],
@@ -490,6 +594,57 @@
               "verification_status": "unverified"
             }
           }
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "Anticipazione economica 2025-2027 (art. 47-bis c. 2 D.Lgs. 165/2001, L. 207/2024 art. 1 c. 128)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-11-16",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "29.45"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "49.08"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "rgs-ministeri-ivc-2025",
+                "title": "MEF-RGS, Ministeri, misure dell'IVC anno 2025",
+                "kind": "amministrazione",
+                "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/MINISTERI-IVC-2025.pdf",
+                "published_on": "2026-04-27",
+                "sha256": "94d40d2172361362922c7b2e3c3ea4cf10b413282f79bb387fb6b547cbdc9196"
+              },
+              "page": "1",
+              "section": "Tabella IVC, Ministeri",
+              "quote": "IVC mensile (in euro) dal 1° aprile al 30 giugno 2025 – 0,60% stipendi tabellari [...] dal 1° luglio 2025 – 1% stipendi tabellari [...] DIRIGENTE I FASCIA 29,45 49,08"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T19:06:52Z",
+              "verification_status": "verified",
+              "effective_from": "2025-04-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T19:06:52Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-advance-2025-2027"
+            },
+            "transformation": "L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 28.10.2025, text on the duration, c. 6 (PDF p. 10): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
+          }
         }
       ],
       "provenance": {
@@ -576,8 +731,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-    "verification_status": "unverified",
-    "source_hash": "421a2b39bc79c906dd59bf341434e692d715a234ecb6e5df1add91199d02594c",
+    "source_hash": "6ea0f5f75cfb45f057887d68b350dd14e9bb46c0ced076c9469ac18386bf1ef3",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -665,18 +819,17 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Overtime on a holiday or at night (22-6): 30%. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime).",
+            "transformation": "Overtime on a holiday or at night (22-6): 30%. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime). Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Con una base di 30,00 € l’ora, differenza di 4,50 € di giorno e 6,00 € di notte.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-12-10T17:55:21Z",
               "effective_from": "2020-03-09",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T17:55:21Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-dirigenza-funzioni-centrali-aran-sunday-rest"
-            },
-            "note": "The Sunday of who rests on another day is a 'giorno festivo'. The CCNL does not define the word, but art. 72 c. 4 (PDF p. 72) pays the 'turno festivo' 30% and the 'turno festivo infrasettimanale' a further 10%: the plain word covers the Sundays. The other reading, the weekday rate of 15% and 30% at night, is not applied."
+              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
+            }
           },
           "levels": [
             "DIRIGENTE_SANITARIO"
@@ -714,18 +867,17 @@
               "section": "Art. 71 c. 3 - Lavoro straordinario",
               "quote": "La misura oraria dei compensi per lavoro straordinario è determinata maggiorando la misura oraria di cui al comma 4 delle percentuali di seguito indicate: - 15% per lavoro straordinario diurno; - 30% per lavoro straordinario prestato nei giorni festivi o in orario notturno, ossia dalle ore 22 alle 6 del giorno successivo; - 50% per quello prestato in orario notturno festivo."
             },
-            "transformation": "Overtime at night on a holiday: 50%, in force from the signing of the CCNL of 9 March 2020 like the other two rates of the same comma. The CCNL 2019-2021 and 2022-2024 do not replace art. 71. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime).",
+            "transformation": "Overtime at night on a holiday: 50%, in force from the signing of the CCNL of 9 March 2020 like the other two rates of the same comma. The CCNL 2019-2021 and 2022-2024 do not replace art. 71. Art. 71 c. 1 reserves these rates to the dirigenti of art. 56 (dirigenti sanitari of the Ministero della Salute and AIFA without an incarico di struttura complessa); the dirigenti of prima and seconda fascia stored here are owed no overtime (capability_basis.overtime). Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Con una base di 30,00 € l’ora, differenza di 4,50 € di giorno e 6,00 € di notte.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-12-10T18:49:33Z",
               "effective_from": "2020-03-09",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-10T18:49:33Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-dirigenza-funzioni-centrali-aran-sunday-rest"
-            },
-            "note": "The Sunday of who rests on another day is a 'giorno festivo'. The CCNL does not define the word, but art. 72 c. 4 (PDF p. 72) pays the 'turno festivo' 30% and the 'turno festivo infrasettimanale' a further 10%: the plain word covers the Sundays. The other reading, the weekday rate of 15% and 30% at night, is not applied."
+              "review_id": "2026-12-10-ai-dirigenza-funzioni-centrali-aran-overtime-scope"
+            }
           },
           "levels": [
             "DIRIGENTE_SANITARIO"
@@ -740,19 +892,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-area-fc-2022-2024",
-            "title": "CCNL Area Funzioni Centrali Dirigenza 2022-2024",
-            "kind": "tabella_retributiva",
-            "url": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf"
+            "document_id": "ccnl-funzioni-centrali-2022-2024",
+            "title": "CCNL Comparto Funzioni Centrali 2022-2024, 27 gennaio 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
+            "published_on": "2025-01-27",
+            "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924"
           },
-          "section": "Art. 22-24 CCNL FC — Aspettativa (by_26 approx. di by_30 PA)"
+          "page": "46",
+          "section": "Art. 29 c. 4 (retribuzione giornaliera)",
+          "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+        "transformation": "The CCNL of the Area Funzioni Centrali (2016-2018, 2019-2021 and 2022-2024) states no daily pay and no deduction for a day without pay. The day takes the 1/30 the comparto of the same administrations states (CCNL Comparto Funzioni Centrali art. 29 c. 4, quoted). For the managers a ministry pays, art. 364 R.D. 827/1924 counts the months of the fixed payments of the State \"tutti di trenta giorni\"."
       }
     },
     "leave_rules": {
@@ -850,7 +1001,7 @@
           "section": "par. 2.1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
-        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://t, sha256 174396efca00e37411fc07385de883dc47c1a6d713be8bd8f45fefc746b8585f; https://w, sha256 fef8a5549daeb9364f52d43d8bf296ce971b687d42a5f4aea9bf925668d67d81)."
+        "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf, sha256 174396efca00e37411fc07385de883dc47c1a6d713be8bd8f45fefc746b8585f; https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf, sha256 d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57; https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf, sha256 928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef; https://www.aranagenzia.it/wp-content/uploads/2024/09/Area-I-_Raccolta-sistematica_Gennaio-2017.pdf, sha256 fef8a5549daeb9364f52d43d8bf296ce971b687d42a5f4aea9bf925668d67d81)."
       }
     },
     "sunday_holidays": {
@@ -998,6 +1149,260 @@
           "transformation": "Since 1 January 2006 the public employees of the comparto have no daily travel allowance for the missions in Italy: the law suppressed it and the analogous clauses of the CCNLs. What is left is the refund of the documented expenses of the mission, a fact of the employer, which the caller states (maintainer decision of 2026-11-15)."
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-fc-2019-2021",
+                "title": "CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+                "published_on": "2023-11-16",
+                "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+              },
+              "page": "23",
+              "section": "Art. 15 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo di maternità e di paternità di cui agli artt. 16, 17 e 28, del D. Lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusa la retribuzione di posizione, nonché quella di risultato nella misura in cui l’attività svolta risulti comunque valutabile a tal fine."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2023-11-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement. The retribuzione di posizione stays. The clause names artt. 16, 17 and 28 D.Lgs. 151/2001; the ten days of art. 27-bis have the pay of the maternity leave by the law (art. 29)."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-fc-2019-2021",
+                "title": "CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+                "published_on": "2023-11-16",
+                "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+              },
+              "page": "23",
+              "section": "Art. 15 c. 2 (congedi dei genitori)",
+              "quote": "Nel periodo di congedo di maternità e di paternità di cui agli artt. 16, 17 e 28, del D. Lgs. n. 151/2001, alla lavoratrice o al lavoratore spettano l’intera retribuzione fissa mensile, inclusa la retribuzione di posizione, nonché quella di risultato nella misura in cui l’attività svolta risulti comunque valutabile a tal fine."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2023-11-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father. The retribuzione di posizione stays. The clause names artt. 16, 17 and 28 D.Lgs. 151/2001; the ten days of art. 27-bis have the pay of the maternity leave by the law (art. 29)."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-fc-2019-2021",
+                "title": "CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+                "published_on": "2023-11-16",
+                "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+              },
+              "page": "23",
+              "section": "Art. 15 c. 3 (congedi dei genitori)",
+              "quote": "Nell’ambito del congedo parentale previsto per ciascun figlio dall’art. 32, comma 1, del D. Lgs. n. 151/2001, per le lavoratrici madri o, in alternativa, per i lavoratori padri, i primi trenta giorni, computati complessivamente per entrambi i genitori e fruibili anche frazionatamente, non riducono le ferie, sono valutati ai fini dell’anzianità di servizio e sono retribuiti per intero secondo quanto previsto dal comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2023-11-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays between two periods count (c. 5)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-fc-2019-2021",
+                "title": "CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+                "published_on": "2023-11-16",
+                "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+              },
+              "page": "24",
+              "section": "Art. 15 c. 4 (congedi dei genitori)",
+              "quote": "Successivamente al congedo per maternità o paternità di cui al comma 2 e fino al compimento del terzo anno di vita del bambino, nei casi previsti dall’art. 47 del D. Lgs. n. 151/2001, alle lavoratrici madri ed ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno, computati complessivamente per entrambi i genitori, di assenza retribuita secondo le modalità indicate nel comma 3."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2023-11-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48)."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-fc-2019-2021",
+                "title": "CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+                "published_on": "2023-11-16",
+                "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+              },
+              "page": "25",
+              "section": "Congedi per le donne vittime di violenza, c. 3",
+              "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo di maternità dall’art. 15 (Congedi dei genitori)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2023-11-17",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. Ninety working days (c. 1), the length of the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "legge-104-1992-art33",
+                "title": "L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+                "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+              },
+              "page": "art. 33",
+              "section": "Art. 33 c. 3 L. 104/1992",
+              "quote": "ha diritto a fruire di tre giorni di permesso mensile retribuito coperto da contribuzione figurativa, anche in maniera continuativa"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2022-08-13",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution. CCNL 9 March 2020 (PDF p. 24) makes the days count for the holidays and the 13th."
+          }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-funzioni-centrali-2016-2018",
+                "title": "CCNL Area Funzioni Centrali, triennio 2016-2018 (9 marzo 2020)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+                "published_on": "2020-03-09",
+                "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+              },
+              "page": "24",
+              "section": "Art. 18 cc. 2 and 4 (assenze retribuite)",
+              "quote": "2. I dirigenti e i professionisti hanno altresì diritto ad assentarsi per 15 giorni consecutivi in occasione del matrimonio [...] Durante i predetti periodi di assenza spetta l’intera retribuzione, ivi compresa l’indennità per incarichi di coordinamento, esclusi i compensi per lavoro straordinario e correlati alla presenza in servizio."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2020-03-10",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month. Neither later agreement replaces the article: both keep what they do not replace (art. 1 c. 12, CCNL 16 November 2023 PDF p. 8, CCNL 28 October 2025 PDF p. 9), and the last still names the \"permesso per matrimonio\" (PDF p. 42)."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and the clause on those therapies of the CCNL of 16 November 2023 (PDF p. 23: \"all’intero trattamento economico\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -1127,11 +1532,82 @@
         ]
       },
       {
-        "id": "2026-12-23-ai-dirigenza-funzioni-centrali-aran-sunday-rest",
-        "date": "2026-12-23",
+        "id": "2026-12-24-ai-dirigenza-funzioni-centrali-advance-2025-2027",
+        "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The Sunday of a worker who rests on another day: art. 71 c. 3 (PDF p. 71) and art. 72 c. 4 (PDF p. 72), page images.",
+        "scope": "The advance of the 2025-2027 renewal: the RGS table of 2025, L. 207/2024 art. 1 c. 128 on Normattiva and the clause of the CCNL that keeps it.",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Attivit--i/Ordinament/Indennita/Misure-dell-ivc-anno-2025/MINISTERI-IVC-2025.pdf",
+            "sha256": "94d40d2172361362922c7b2e3c3ea4cf10b413282f79bb387fb6b547cbdc9196"
+          }
+        ],
+        "findings": [
+          "The advance of the 2025-2027 renewal, 0.6% of the tabellare from April 2025 and 1% from July 2025, was not in the file."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-employer-paid-leaves",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Leaves the administration pays itself: CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023, Art. 15 c. 2 (congedi dei genitori); CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023, Art. 15 c. 2 (congedi dei genitori); CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023, Art. 15 c. 3 (congedi dei genitori); CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023, Art. 15 c. 4 (congedi dei genitori); CCNL Area Funzioni Centrali 2019-2021, 16 novembre 2023, Congedi per le donne vittime di violenza, c. 3; L. 5 febbraio 1992 n. 104, art. 33 (Normattiva, testo vigente al 24/12/2026), Art. 33 c. 3 L. 104/1992.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2023/11/2023_11_16_AREA-FC_2019-2021.pdf",
+            "sha256": "d54282a02985eb805ba24ea566ae2d49815aedfd0c5b35baf096221cbf366a57"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1992-02-05;104~art33",
+            "sha256": "6bd752dc31395051445668f14afa7712087cdd00a2972fa64259f8ef5574db40"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-dirigenza-funzioni-centrali-aran-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Area Funzioni Centrali, triennio 2016-2018 (9 marzo 2020), Art. 18 cc. 2 and 4 (assenze retribuite); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+            "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-dirigenza-funzioni-centrali-aran-sunday-rest",
+        "date": "2026-12-28",
+        "reviewer": "revisione automatica",
+        "reviewer_kind": "ai",
+        "scope": "Confronto fra la citazione contrattuale delle maggiorazioni festive e le fasce dello straordinario domenicale con riposo in altro giorno.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
@@ -1144,7 +1620,7 @@
           }
         ],
         "findings": [
-          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday; it takes the festive rate: 30%, at night 50%."
+          "Applicata la fascia festiva alla domenica lavorata con riposo in altro giorno. Con una base di 30,00 € l’ora, differenza di 4,50 € di giorno e 6,00 € di notte."
         ]
       }
     ]

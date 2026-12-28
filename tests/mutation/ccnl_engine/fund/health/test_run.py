@@ -24,9 +24,9 @@ def test_one_calculation_feeds_every_step(monkeypatch: pytest.MonkeyPatch) -> No
     calls = {"funds": 0, "renewal": 0}
     funds, assess = contractual_funds, assess_run
 
-    def counted_funds(ctx: object) -> object:
+    def counted_funds(ctx: object, *, unpaid_leave: bool) -> object:
         calls["funds"] += 1
-        return funds(ctx)  # type: ignore[arg-type]
+        return funds(ctx, unpaid_leave=unpaid_leave)  # type: ignore[arg-type]
 
     def counted_assess(ctx: object) -> object:
         calls["renewal"] += 1

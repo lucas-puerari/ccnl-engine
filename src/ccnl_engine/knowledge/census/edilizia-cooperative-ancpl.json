@@ -11,13 +11,13 @@
         "section": "Art. 97"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.additional_months.periods[0]; parameters.accrual_rule; parameters.fourteenth_payment_day",
-      "calculation": "annual_bonus",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.fourteenth_accrual",
+      "calculation": "src/ccnl_engine: annual_bonus",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_ancpl.py::test_monthly_payments_by_category[impiegato]"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_two_extra_months[coop]"
       ],
-      "remediation": "The 14-month category test does not check the July–June premium accrual, probation exclusion, 15-day rounding or payment date; add those cases."
+      "remediation": "Recheck Art. 97 (premio annuo 1 July to 30 June, paid on 30 June) when a renewal touches it."
     },
     {
       "id": "annual_leave_impiegati_four_weeks",
@@ -28,11 +28,15 @@
         "section": "Art. 85"
       },
       "discriminant": "impiegati_four_weeks",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 85 impiegati_four_weeks with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[coop]"
+      ],
+      "remediation": "Recheck the linked tests against art. 85 of the renewal of 24 June 2008 when the text changes."
     },
     {
       "id": "annual_leave_impiegati_rol",
@@ -43,11 +47,15 @@
         "section": "Art. 79"
       },
       "discriminant": "impiegati_rol",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 79 impiegati_rol with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.leave_rules_by_category",
+      "calculation": "src/ccnl_engine: leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-five-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_what_is_left_at_the_end[coop-six-days]",
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_month_of_the_hire[coop]"
+      ],
+      "remediation": "Recheck the linked tests against art. 79 of the text of 2000 when the text changes."
     },
     {
       "id": "annual_leave_migrant_rol_timing",
@@ -58,11 +66,11 @@
         "section": "Art. 20 (2010)"
       },
       "discriminant": "migrant_rol_timing",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 20 (2010) migrant_rol_timing with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure, or takes in a row to go home, are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
     },
     {
       "id": "annual_leave_operai_cassa",
@@ -73,13 +81,15 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_cassa",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages[1]",
-      "calculation": "annual_leave",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_ancpl.py::test_operaio_is_paid_the_riposi_and_the_cassa_edile"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_end_pays_an_operaio_no_leave[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop_holiday]"
       ],
-      "remediation": "The bundle models gross 18.5% and net 14.2%, not an explicit 8.50% leave split: add split-specific test and rule if required."
+      "remediation": "Recheck Art. 58: 8.5% for the ferie at the Cassa Edile."
     },
     {
       "id": "annual_leave_operai_four_weeks",
@@ -90,11 +100,13 @@
         "section": "Art. 55"
       },
       "discriminant": "operai_four_weeks",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 55 operai_four_weeks with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_end_pays_an_operaio_no_leave[coop]"
+      ],
+      "remediation": "Art. 55: the 160 hours are paid by the 8.5% accrued with the Cassa Edile; the days have no line on the payslip."
     },
     {
       "id": "annual_leave_operai_rol",
@@ -105,13 +117,15 @@
         "section": "Art. 46 bis"
       },
       "discriminant": "operai_rol",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages[0]",
-      "calculation": "annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_ancpl.py::test_operaio_is_paid_the_riposi_and_the_cassa_edile"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_end_pays_an_operaio_no_leave[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop_holiday]"
       ],
-      "remediation": "None: collected ANCPL-specific calculation checks the quoted value; other conditions require separate requirements/tests."
+      "remediation": "Recheck Art. 46 bis (4.95% on Art. 64 point 3)."
     },
     {
       "id": "annual_leave_operai_rol_timing",
@@ -122,11 +136,11 @@
         "section": "Art. 46 bis (2010)"
       },
       "discriminant": "operai_rol_timing",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "annual_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:annual_leave",
+      "calculation": "src/ccnl_engine: annual_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 46 bis (2010) operai_rol_timing with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 46 bis (2010): when the rest hours are taken, together or later. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
     },
     {
       "id": "base_salary_cooperative_2026_2027",
@@ -137,14 +151,20 @@
         "section": "Allegato 10"
       },
       "discriminant": "cooperative_2026_2027",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[*].base_salary.periods[1:3]",
-      "calculation": "base_salary",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadEdiliziaCooperativeAncpl::test_edilizia_cooperative_ancpl_level4_salary_t2",
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadEdiliziaCooperativeAncpl::test_edilizia_cooperative_ancpl_level4_salary_t3"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[1-minimi7-513.73]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[2-minimi6-516.63]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[3-minimi5-519.54]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[4-minimi4-521.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[5-minimi3-525.21]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[6-minimi2-530.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[7-minimi1-537.48]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[8-minimi0-544.46]"
       ],
-      "remediation": "Collected salary checks cover only level IV, not all eight cooperative table levels or incumbent-only VIII*: add dated tests for the remaining levels and eligibility."
+      "remediation": "Recheck Allegato 10 of the accord of 21 February 2025 (PDF p. 31) at the renewal of 30 June 2028."
     },
     {
       "id": "base_salary_directors_allowance",
@@ -155,11 +175,13 @@
         "section": "Art. 82"
       },
       "discriminant": "directors_allowance",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 82 directors_allowance with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_sum_agreed_with_a_manager_of_the_coops"
+      ],
+      "remediation": "Art. 82: the cooperative may recognise 10% to 35% by accord: the sum agreed is a SecondLevelElement of code indennita_direttivo, out of the hourly base (hourly_base_excluded). See the coverage note on the allowances."
     },
     {
       "id": "base_salary_discontinuous_guardian",
@@ -170,11 +192,13 @@
         "section": "Allegato A"
       },
       "discriminant": "discontinuous_guardian",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Allegato A discontinuous_guardian with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels.10",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_custodians[coop]"
+      ],
+      "remediation": "Recheck Art. 46 ter and Allegato A, letter b). The 90% on the paga base alone is a declared reading (coverage note LEVELS)."
     },
     {
       "id": "base_salary_graduate_floor",
@@ -185,11 +209,11 @@
         "section": "Art. 14, Laureati e diplomati"
       },
       "discriminant": "graduate_floor",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 14, Laureati e diplomati graduate_floor with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 14: a graduate or a diplomato on duties of his degree enters at least at level 5 or 3. The caller states the level; the article gives no supplement."
     },
     {
       "id": "base_salary_higher_duties",
@@ -200,11 +224,13 @@
         "section": "Art. 44"
       },
       "discriminant": "higher_duties",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 44 higher_duties with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.higher_duties",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hours_at_a_higher_level[coop]"
+      ],
+      "remediation": "Recheck Art. 44."
     },
     {
       "id": "base_salary_hourly_operai",
@@ -215,13 +241,14 @@
         "section": "Art. 51"
       },
       "discriminant": "hourly_operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_divisor; parameters.hourly_pay",
-      "calculation": "base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_divisor",
+      "calculation": "src/ccnl_engine: base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_ancpl.py::test_operaio_is_paid_the_riposi_and_the_cassa_edile"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop_holiday]"
       ],
-      "remediation": "None: collected ANCPL-specific calculation checks the quoted value; other conditions require separate requirements/tests."
+      "remediation": "Recheck Art. 51: the month over 173."
     },
     {
       "id": "base_salary_impiegati_higher_duties",
@@ -232,11 +259,13 @@
         "section": "Art. 94"
       },
       "discriminant": "impiegati_higher_duties",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 94 impiegati_higher_duties with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_days_in_a_higher_category[coop]"
+      ],
+      "remediation": "Recheck Art. 94. The caller states the days at the higher level, and the level itself after three months."
     },
     {
       "id": "base_salary_impiegati_hourly_divisor",
@@ -248,12 +277,15 @@
       },
       "discriminant": "impiegati_hourly_divisor",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_divisor",
-      "calculation": "base_salary",
-      "state": "unverified",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadEdiliziaCooperativeAncpl::test_edilizia_cooperative_ancpl_hourly_divisor"
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-holiday-202.56-193.19]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-night-192.11-183.22]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-night_holiday-222.17-211.89]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-weekday-176.43-168.27]"
       ],
-      "remediation": "The collected ANCPL hourly-divisor test only loads 173; add an impiegato payroll test dividing eligible monthly elements by 173 and checking the resulting hourly pay."
+      "remediation": "Recheck the last clause of Art. 80 (173)."
     },
     {
       "id": "base_salary_levels",
@@ -264,14 +296,20 @@
         "section": "Art. 14"
       },
       "discriminant": "levels",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[*]",
-      "calculation": "base_salary",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
       "scenarios": [
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadEdiliziaCooperativeAncpl::test_edilizia_cooperative_ancpl_has_10_levels",
-        "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_c_2.py::TestLoadEdiliziaCooperativeAncpl::test_edilizia_cooperative_ancpl_level_ordering"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[1-minimi7-513.73]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[2-minimi6-516.63]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[3-minimi5-519.54]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[4-minimi4-521.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[5-minimi3-525.21]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[6-minimi2-530.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[7-minimi1-537.48]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_table_of_the_cooperatives[8-minimi0-544.46]"
       ],
-      "remediation": "Bundle has 10 codes including 7Q/8Q; the quoted eight base levels alone do not validate quadro/grandfathering eligibility."
+      "remediation": "The level is stated by the caller; its table is Allegato 10 (PDF p. 31)."
     },
     {
       "id": "base_salary_operai_mixed_duties",
@@ -282,11 +320,11 @@
         "section": "Art. 45"
       },
       "discriminant": "operai_mixed_duties",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 45 operai_mixed_duties with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 45: an operaio on the duties of two qualifiche 'sarà inquadrato nel livello superiore e ne percepirà la retribuzione': the caller states that level, and no amount of its own is due."
     },
     {
       "id": "base_salary_quadro_function",
@@ -297,11 +335,14 @@
         "section": "Art. 15(3)"
       },
       "discriminant": "quadro_function",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[7,9].fixed_allowances[2]",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has levels[7,9].fixed_allowances[2], but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_allowance_of_the_role[edilizia-cooperative-ancpl 7Q quadro-INDENNITA_FUNZIONE-170.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_allowances_in_the_hour[edilizia-cooperative-ancpl 7Q quadro-240.92-11.42]"
+      ],
+      "remediation": "Recheck Art. 15 (170.00 from 1 July 2010, accord of 26 April 2010, p. 19)."
     },
     {
       "id": "base_salary_training_progression",
@@ -312,11 +353,11 @@
         "section": "Allegato 2"
       },
       "discriminant": "training_progression",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "base_salary",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:base_salary",
+      "calculation": "src/ccnl_engine: base_salary",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 2 training_progression with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 3 March 2022 (PDF p. 6): the operaio comune with 36 months certified by the Casse Edili, or the qualificato with 48, 12 of them with the same firm and a course passed that the firm proposed, passes to the level above within 60 days of the certificate: the level the caller states. A new hire with 48 months and the certificates is never an operaio comune. The clause sets no amount."
     },
     {
       "id": "bilateral_funds_ctp_territorial",
@@ -327,11 +368,11 @@
         "section": "Protocollo sicurezza (2010)"
       },
       "discriminant": "ctp_territorial",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "bilateral_funds",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:bilateral_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Protocollo sicurezza (2010) ctp_territorial with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 26 April 2010, safety protocol: the CTP and the territorial safety representative are paid at the rate each province sets, and the text holds no national one. The firm states the contribution with BilateralFundEvent."
     },
     {
       "id": "bilateral_funds_heavy_work_contribution",
@@ -342,11 +383,11 @@
         "section": "Art. 29 bis"
       },
       "discriminant": "heavy_work_contribution",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "bilateral_funds",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:bilateral_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 29 bis heavy_work_contribution with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 29 bis (accord of 24 June 2008, p. 49) set a cost of 0.10% for the heavy works, for a fund a commission had to study; since 1 October 2018 it is part of the prepensionamenti contribution of 0.20% (accord of 18 July 2018, p. 15), the row of that fund."
     },
     {
       "id": "bilateral_funds_operai_cassa",
@@ -357,11 +398,16 @@
         "section": "Art. 73"
       },
       "discriminant": "operai_cassa",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the Art. 73 employer/worker funding fractions (including quoted 1/6) and Cassa contribution calculation; the 18.5% leave/Christmas accrual and 15% INPS base share are different rules. Collect a specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_a_superminimo_is_in_the_paga_base_di_fatto[coop]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_an_impiegato_has_none[coop]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_cooperative_pays_five",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_operaio_pays_two[coop]"
+      ],
+      "remediation": "Recheck Art. 73 and the accord of 18 July 2018 (pp. 11-12): 2.25%, five sixths the cooperative."
     },
     {
       "id": "bilateral_funds_operai_cassa_net_accrual",
@@ -372,13 +418,14 @@
         "section": "Allegato C"
       },
       "discriminant": "operai_cassa_net_accrual",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages[1].net_rate",
-      "calculation": "bilateral_funds",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_ancpl.py::test_operaio_is_paid_the_riposi_and_the_cassa_edile"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop_holiday]"
       ],
-      "remediation": "None: collected ANCPL-specific calculation checks the quoted value; other conditions require separate requirements/tests."
+      "remediation": "Recheck Allegato C (14.20% net)."
     },
     {
       "id": "bilateral_funds_operai_extra_benefits",
@@ -389,11 +436,11 @@
         "section": "Allegato 9"
       },
       "discriminant": "operai_extra_benefits",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "bilateral_funds",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:bilateral_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 9 operai_extra_benefits with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Benefits the Cassa Edile pays the operai on request: no pay and no contribution of the firm."
     },
     {
       "id": "bilateral_funds_training_school",
@@ -404,11 +451,13 @@
         "section": "Art. 75"
       },
       "discriminant": "training_school",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 75 training_school with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_cooperative_pays_five"
+      ],
+      "remediation": "Art. 75: the 1% of the accord of 3 March 2022 (p. 5) covers school and safety."
     },
     {
       "id": "bilateral_funds_transferred_site",
@@ -419,11 +468,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "transferred_site",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "bilateral_funds",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:bilateral_funds",
+      "calculation": "src/ccnl_engine: bilateral_funds",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 5 transferred_site with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 21 February 2025, Allegato 5 (PDF pp. 21-23): for the sites opened from 1 October 2025 the firm deals with its own Cassa, and from the fourth pay period the A.P.E. and the RLST are those of the place of the works: the caller states its province as the province of the work, or the amount with a BilateralFundEvent (fund 'ape'). No rate apart."
     },
     {
       "id": "board_lodging_impiegati_remote",
@@ -434,11 +483,11 @@
         "section": "Art. 93"
       },
       "discriminant": "impiegati_remote",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "board_lodging",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:board_lodging",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 93 impiegati_remote with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 93: 'un adeguato indennizzo' when no lodging can be found: no amount in the text; the employer states the sum agreed as an element of the worker."
     },
     {
       "id": "board_lodging_overnight_site",
@@ -449,11 +498,13 @@
         "section": "Art. 46 ter"
       },
       "discriminant": "overnight_site",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 46 ter overnight_site with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#coverage.notes",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_sum_agreed_or_of_the_nights_on_the_site[coop]"
+      ],
+      "remediation": "Recheck Art. 46 ter: 0.52 euro a night, stated as a BonusEvent."
     },
     {
       "id": "board_lodging_remote_site",
@@ -464,11 +515,11 @@
         "section": "Art. 25"
       },
       "discriminant": "remote_site",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "board_lodging",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:board_lodging",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 25 remote_site with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 25: lodging free for who cannot go home because of the distance, on a site far from any town or hard to reach, and meals at cost when twenty workers ask for them: the price withheld is stated by the employer as a personal withholding. No pay of the CCNL."
     },
     {
       "id": "board_lodging_territorial_meals",
@@ -479,11 +530,14 @@
         "section": "Art. 26"
       },
       "discriminant": "territorial_meals",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 26 territorial_meals with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: board_lodging",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[mensa-86.50-coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[trasporto-86.50-coop]"
+      ],
+      "remediation": "The local agreement sets the amount: the employer states it (coverage note on the territorial sums)."
     },
     {
       "id": "cash_handling_impiegati",
@@ -494,11 +548,31 @@
         "section": "Art. 86"
       },
       "discriminant": "impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 86 impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels",
+      "calculation": "src/ccnl_engine: cash_handling",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_allowance_of_the_role[edilizia-cooperative-ancpl 5 impiegato cash_handler_with_error_liability-CASH-180.87]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_allowances_in_the_hour[edilizia-cooperative-ancpl 5 impiegato cash_handler_with_error_liability-176.43-8.36]"
+      ],
+      "remediation": "Recheck Art. 86 (8% of minimo and contingenza)."
+    },
+    {
+      "id": "entry_bonus_operai",
+      "institute": "entry_bonus",
+      "variant": "operai",
+      "source": {
+        "document_id": "edilizia-cooperative-ancpl-2022",
+        "section": "Allegato 5 (2022), premio di ingresso nel settore"
+      },
+      "discriminant": "operai",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#coverage.notes",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_entry_premium_has_no_incidence"
+      ],
+      "remediation": "Recheck Allegato 5 of 2022 (PDF p. 10) when a renewal touches it. The first entry, the age and the twelve months are facts of the employer, who states 100 euro as a BonusEvent."
     },
     {
       "id": "evr_cooperative_company_parameters_2010",
@@ -509,11 +583,13 @@
         "section": "Allegato 3"
       },
       "discriminant": "2010_cooperative_company_parameters",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "evr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Allegato 3 cooperative_company_parameters_2010 with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: evr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[evr-86.50-coop]"
+      ],
+      "remediation": "EVR of the accord of 1 July 2014 (pp. 14-16): the company indicators (hours at the Cassa Edile and turnover) decide the share: the employer states the sum it owes; it is paid with no incidence."
     },
     {
       "id": "hardship_allowance_caissons",
@@ -524,11 +600,13 @@
         "section": "Art. 60 C"
       },
       "discriminant": "caissons",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 60 C caissons with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions8-IT-RM-49.06]"
+      ],
+      "remediation": "Recheck Art. 60."
     },
     {
       "id": "hardship_allowance_electric_lines",
@@ -539,11 +617,13 @@
         "section": "Art. 60 E"
       },
       "discriminant": "electric_lines",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 60 E electric_lines with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions7-IT-RM-13.63]"
+      ],
+      "remediation": "Recheck Art. 60."
     },
     {
       "id": "hardship_allowance_high_mountain",
@@ -554,11 +634,14 @@
         "section": "Art. 63"
       },
       "discriminant": "high_mountain",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 63 high_mountain with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rates_of_the_local_agreement[edilizia-cooperative-ancpl 3 operaio-alta_montagna-0.10-9.09]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rates_of_the_local_agreement[edilizia-cooperative-ancpl 3 operaio-zona_malarica-0.05-4.54]"
+      ],
+      "remediation": "Recheck Arts. 60 and 63. The rates of the provincial agreements are stated by the caller."
     },
     {
       "id": "hardship_allowance_impiegati_galleria",
@@ -569,11 +652,14 @@
         "section": "Art. 88"
       },
       "discriminant": "impiegati_galleria",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 88 impiegati_galleria with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_a_superminimo_absorbs_the_tunnel[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_allowance_of_the_role[edilizia-cooperative-ancpl 5 impiegato lavori_galleria-GALLERIA-25.82]"
+      ],
+      "remediation": "Recheck Art. 88 b (25.82 a month)."
     },
     {
       "id": "hardship_allowance_tunnels",
@@ -584,11 +670,14 @@
         "section": "Art. 60 B"
       },
       "discriminant": "tunnels",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 60 B tunnels with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_gallery_has_a_maximum[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rates_of_the_local_agreement[edilizia-cooperative-ancpl 3 operaio-galleria_rivestimento-0.20-18.17]"
+      ],
+      "remediation": "Recheck Arts. 60 and 63. The rates of the provincial agreements are stated by the caller."
     },
     {
       "id": "hardship_allowance_underwater",
@@ -599,11 +688,14 @@
         "section": "Art. 60 D"
       },
       "discriminant": "underwater",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 60 D underwater with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_day_of_dives[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_day_of_dives[coop_half]"
+      ],
+      "remediation": "Recheck Art. 60."
     },
     {
       "id": "hardship_allowance_various_work",
@@ -614,11 +706,19 @@
         "section": "Art. 60 A"
       },
       "discriminant": "various_work",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 60 A various_work with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: hardship_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions0-IT-RM-15.45]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions1-IT-RM-7.27]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions2-IT-RA-15.45]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions3-IT-RM-14.54]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions4-IT-RA-20.90]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions5-IT-RA-19.99]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_hardship[edilizia-cooperative-ancpl 3 operaio-conditions6-IT-RM-15.45]"
+      ],
+      "remediation": "Recheck Art. 60."
     },
     {
       "id": "late_pay_impiegati_interest",
@@ -629,11 +729,11 @@
         "section": "Art. 95 (2010)"
       },
       "discriminant": "impiegati_interest",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "late_pay",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:late_pay",
+      "calculation": "src/ccnl_engine: late_pay",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 95 (2010) impiegati_interest with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 95: interest at the legal discount rate plus two points when the pay is more than fifteen days late (text of 2010, p. 31): a claim that arises after the run is due and is measured on the days of delay. The right to leave with the notice indemnity is a resignation with just cause, which the notice pays."
     },
     {
       "id": "late_wages_interest_office_workers",
@@ -644,11 +744,11 @@
         "section": "Allegato 18"
       },
       "discriminant": "office_workers",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "late_wages_interest",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:late_wages_interest",
+      "calculation": "src/ccnl_engine: late_wages_interest",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 18 office_workers with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 95: interest at the legal discount rate plus two points when the pay is more than fifteen days late (text of 2010, p. 31): a claim that arises after the run is due and is measured on the days of delay. The right to leave with the notice indemnity is a resignation with just cause, which the notice pays."
     },
     {
       "id": "loyalty_bonus_historical_cohort",
@@ -659,11 +759,11 @@
         "section": "Art. 98"
       },
       "discriminant": "historical_cohort",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "loyalty_bonus",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:loyalty_bonus",
+      "calculation": "src/ccnl_engine: loyalty_bonus",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 98 historical_cohort with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 98 (p. 97 of the text of 2000): an annual month 'ad personam' for the impiegati who had 20 years of service by 30 April 1982, on the values of that day: they were hired by 30 April 1962, 64 years ago. The employer that still has one states the award as a BonusEvent."
     },
     {
       "id": "managerial_allowance_quadri_2010",
@@ -674,11 +774,13 @@
         "section": "Allegato 10"
       },
       "discriminant": "quadri effective date; all monthly payments and TFR",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels[7,9].fixed_allowances[2].monthly.periods[0]",
-      "calculation": "monthly function allowance including extra monthly payments and TFR",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The €170 monthly function allowance exists for 7Q/8Q; add a collected ANCPL quadro payroll test for payment and incidence on extra months/TFR."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#levels",
+      "calculation": "src/ccnl_engine: managerial_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_allowance_of_the_role[edilizia-cooperative-ancpl 7Q quadro-INDENNITA_FUNZIONE-170.00]"
+      ],
+      "remediation": "The same 170.00 of Art. 15."
     },
     {
       "id": "marriage_leave_impiegati",
@@ -689,11 +791,11 @@
         "section": "Art. 102"
       },
       "discriminant": "impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "marriage_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:marriage_leave",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 102 impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 102: fifteen days with the elements 1 to 9 of Art. 80 \"nella stessa misura che avrebbe percepito\": the month is whole and INPS pays nothing to an impiegato, so no item moves."
     },
     {
       "id": "marriage_leave_operai",
@@ -704,11 +806,13 @@
         "section": "Art. 68"
       },
       "discriminant": "operai",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 68 operai with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.marriage_leave",
+      "calculation": "src/ccnl_engine: marriage_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_marriage_leave_of_the_cooperatives"
+      ],
+      "remediation": "Recheck Art. 68."
     },
     {
       "id": "night_work_night_guard",
@@ -719,11 +823,13 @@
         "section": "Art. 46 ter"
       },
       "discriminant": "night_guard",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements.supplement_bands[1]",
-      "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle has guardiano 8% but no collected ANCPL guardiano night-pay scenario; add one."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_night[8%_guard]"
+      ],
+      "remediation": "Recheck Art. 46 ter (8% from 22 to 6)."
     },
     {
       "id": "night_work_operai_shifts",
@@ -734,11 +840,16 @@
         "section": "Art. 59"
       },
       "discriminant": "operai_shifts",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements.supplement_bands[4]",
-      "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The cited older 10% night shift rate differs from the bundle 12%; reconcile the applicable renewal before claiming implementation."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: night_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_night[16%_night_only_jobs]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_night[28%]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_shifts[3 operaio-day-8.18-8.05]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_shifts[3 operaio-night-10.90-10.73]"
+      ],
+      "remediation": "Recheck Art. 59 (accord of 24 June 2008, p. 15)."
     },
     {
       "id": "on_call_callout_work",
@@ -749,11 +860,15 @@
         "section": "Art. 47 bis"
       },
       "discriminant": "callout_work",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 47 bis callout_work with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#coverage.notes",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[reperibilita-86.50-coop]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_sudden_call[coop_day]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_sudden_call[coop_night]"
+      ],
+      "remediation": "Recheck Art. 47 bis (accord of 24 June 2008, pp. 23-24): the pay of the hours on call is of the territorial agreement, stated as an element ('reperibilita', out of the percentages); the hours worked are overtime or ordinary hours."
     },
     {
       "id": "on_call_territorial_availability",
@@ -764,11 +879,13 @@
         "section": "Art. 47 bis"
       },
       "discriminant": "territorial_availability",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 47 bis territorial_availability with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: on_call",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[reperibilita-86.50-coop]"
+      ],
+      "remediation": "The local agreement sets the amount: the employer states it (coverage note on the territorial sums)."
     },
     {
       "id": "overtime_impiegati_callback",
@@ -779,11 +896,14 @@
         "section": "Art. 90"
       },
       "discriminant": "impiegati_callback",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 90 impiegati_callback with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.call_back",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_sudden_call[coop_day]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_sudden_call[coop_night]"
+      ],
+      "remediation": "Recheck Art. 90."
     },
     {
       "id": "overtime_impiegati_general",
@@ -794,11 +914,20 @@
         "section": "Art. 90"
       },
       "discriminant": "impiegati_general",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements.overtime_bands[0,2:5]",
-      "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has work_rules.time_supplements.overtime_bands[0,2:5], but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_night[34%_impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-holiday-202.56-193.19]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-night-192.11-183.22]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-night_holiday-222.17-211.89]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[5 impiegato-weekday-176.43-168.27]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_shifts[5 impiegato-night-11.50-9.97]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_work_on_a_holiday[5 impiegato-holiday-151.60-144.58]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_work_on_a_holiday[5 impiegato-night_holiday-156.82-149.57]"
+      ],
+      "remediation": "Recheck Art. 90."
     },
     {
       "id": "overtime_operai_general",
@@ -809,11 +938,18 @@
         "section": "Art. 59"
       },
       "discriminant": "operai_general",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements.overtime_bands[0:2,3:5]",
-      "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has work_rules.time_supplements.overtime_bands[0:2,3:5], but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[3 operaio-holiday-176.04-173.31]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[3 operaio-night-159.01-156.54]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[3 operaio-night_holiday-193.08-190.08]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_overtime[3 operaio-weekday-153.33-150.95]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_work_on_a_holiday[3 operaio-holiday-131.75-129.70]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_work_on_a_holiday[3 operaio-night_holiday-136.29-134.18]"
+      ],
+      "remediation": "Recheck Art. 59 (accord of 24 June 2008, p. 15)."
     },
     {
       "id": "overtime_saturday",
@@ -824,11 +960,14 @@
         "section": "Art. 46(6)"
       },
       "discriminant": "saturday",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 46(6) saturday with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_days_of_the_week[saturday_impiegato]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_days_of_the_week[saturday_operaio]"
+      ],
+      "remediation": "Recheck Art. 46 (operai) and Art. 79 (impiegati): 8%."
     },
     {
       "id": "paid_leave_annual_rest_carryover",
@@ -839,11 +978,11 @@
         "section": "Allegato 17"
       },
       "discriminant": "annual_rest_carryover",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 17 annual_rest_carryover with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Allegato 17 of 2010 (p. 30): the rest hours may be taken in the 24 months after, if the needs of the firm or of the worker kept them from the year. The 4.95% pays the operai each month and the hours of an impiegato keep their amount whenever taken: no item moves."
     },
     {
       "id": "paid_leave_migrant_annual_rest_accumulation",
@@ -854,11 +993,11 @@
         "section": "Allegato 16"
       },
       "discriminant": "migrant_annual_rest_accumulation",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:paid_leave",
+      "calculation": "src/ccnl_engine: paid_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 16 migrant_annual_rest_accumulation with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 20 of 2010 (Allegato 16, p. 29): the rest hours a migrant joins to a closure, or takes in a row to go home, are paid when he takes them, not month by month. The amount is the same, only the month moves: declared in the note on the Cassa Edile."
     },
     {
       "id": "paid_safety_leave_rls",
@@ -869,11 +1008,11 @@
         "section": "Art. 29 D"
       },
       "discriminant": "rls",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_safety_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:paid_safety_leave",
+      "calculation": "src/ccnl_engine: paid_safety_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 29 D rls with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 24 June 2008, p. 34: 8, 20 or 32 hours a year by the size of the firm. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_study_leave_construction_courses",
@@ -884,11 +1023,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "construction_courses",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Allegato 6 construction_courses with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.paid_training",
+      "calculation": "src/ccnl_engine: paid_study_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_course_on_a_saturday[coop]"
+      ],
+      "remediation": "Recheck the accord of 3 March 2022, Allegato 2 (PDF p. 5)."
     },
     {
       "id": "paid_study_leave_courses",
@@ -899,11 +1040,13 @@
         "section": "Art. 27"
       },
       "discriminant": "courses",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 27 courses with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.study_permits",
+      "calculation": "src/ccnl_engine: paid_study_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_hours_of_study_are_150[coop]"
+      ],
+      "remediation": "Recheck Art. 27."
     },
     {
       "id": "paid_study_leave_exams",
@@ -914,11 +1057,11 @@
         "section": "Art. 28"
       },
       "discriminant": "exams",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_study_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:paid_study_leave",
+      "calculation": "src/ccnl_engine: paid_study_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 28 exams with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 28: the days of the exams and, the two working days before each exam at the university, before the session in the other schools; a university exam is unpaid from its third sitting in an academic year. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_union_leave_assembly",
@@ -929,11 +1072,11 @@
         "section": "Art. 8"
       },
       "discriminant": "assembly",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_union_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:paid_union_leave",
+      "calculation": "src/ccnl_engine: paid_union_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 8 assembly with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 8: twelve hours a year of assembly. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_union_leave_office",
@@ -944,11 +1087,11 @@
         "section": "Art. 10"
       },
       "discriminant": "office",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_union_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:paid_union_leave",
+      "calculation": "src/ccnl_engine: paid_union_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 10 office with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 10: eight hours a month for the union bodies. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "paid_union_leave_representative",
@@ -959,11 +1102,11 @@
         "section": "Art. 7"
       },
       "discriminant": "representative",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "paid_union_leave",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:paid_union_leave",
+      "calculation": "src/ccnl_engine: paid_union_leave",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 7 representative with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 7: the hours of the RSU. A paid leave: the hours of an operaio are counted in ordinary_hours_worked, as in the rows of the paid leaves of the other building CCNLs, and the month of an impiegato runs on unchanged. No amount of its own."
     },
     {
       "id": "part_time_extra_hours",
@@ -974,11 +1117,14 @@
         "section": "Art. 30 bis A"
       },
       "discriminant": "extra_hours",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 30 bis A extra_hours with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[3 operaio-supplementare-168.25-165.65]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-supplementare-156.82-149.57]"
+      ],
+      "remediation": "Recheck Art. 30 bis nn. 6 and 7 (accord of 24 June 2008, pp. 30-32)."
     },
     {
       "id": "part_time_flexible_clause",
@@ -989,11 +1135,16 @@
         "section": "Art. 30 bis (2008)"
       },
       "discriminant": "flexible_clause",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 30 bis (2008) flexible_clause with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_aumento-136.29-134.18]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_collocazione-11.36-11.18]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-elastica_aumento-156.82-149.57]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-elastica_collocazione-13.07-12.46]"
+      ],
+      "remediation": "Recheck Art. 30 bis: 10% on the hours moved, 20% on the hours added."
     },
     {
       "id": "part_time_flexible_hours",
@@ -1004,11 +1155,16 @@
         "section": "Art. 30 bis A"
       },
       "discriminant": "flexible_hours",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 30 bis A flexible_hours with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_aumento-136.29-134.18]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[3 operaio-elastica_collocazione-11.36-11.18]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-elastica_aumento-156.82-149.57]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[5 impiegato-elastica_collocazione-13.07-12.46]"
+      ],
+      "remediation": "Recheck Art. 30 bis: 10% on the hours moved, 20% on the hours added."
     },
     {
       "id": "part_time_operai_supplemental",
@@ -1019,11 +1175,13 @@
         "section": "Art. 30 bis (2008)"
       },
       "discriminant": "operai_supplemental",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 30 bis (2008) operai_supplemental with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: part_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_hours_of_a_part_time[3 operaio-supplementare-168.25-165.65]"
+      ],
+      "remediation": "Recheck Art. 30 bis n. 6: 20%, with the incidence on the 4.95% and the 18.5%."
     },
     {
       "id": "piecework_minimum_23_percent",
@@ -1034,11 +1192,14 @@
         "section": "Art. 53"
       },
       "discriminant": "minimum_23_percent",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 53 minimum_23_percent with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.piecework",
+      "calculation": "src/ccnl_engine: piecework",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[coop_at_23]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_profit_under_the_minimum_is_said[coop_under]"
+      ],
+      "remediation": "Recheck Art. 53."
     },
     {
       "id": "seniority_historic_impiegati",
@@ -1049,11 +1210,11 @@
         "section": "Art. 83 nota"
       },
       "discriminant": "historic_impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "seniority",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:seniority",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 83 nota historic_impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 83, notes: amounts and number of scatti kept by the impiegati in force on 31 July 1979. A sum of the single worker, stated as an individual element (coverage note on the seniority)."
     },
     {
       "id": "seniority_impiegati_scatti",
@@ -1065,12 +1226,20 @@
       },
       "discriminant": "impiegati_scatti",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.seniority_increments",
-      "calculation": "seniority",
-      "state": "unverified",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/seniority/test_ancpl_operai.py::test_only_the_impiegato_accrues_the_scatti[impiegato-28.86]"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 1 impiegato-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 2 impiegato-41.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 3 impiegato-44.95]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 3 operaio-None]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 4 impiegato-48.10]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 5 impiegato-52.30]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 6 impiegato-64.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 7 impiegato-69.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_five_scatti_after_eleven_years[edilizia-cooperative-ancpl 8 impiegato-82.65]"
       ],
-      "remediation": "One impiegato amount is exercised, not all five biennial increments, cohort exceptions and level amounts."
+      "remediation": "Recheck Art. 83."
     },
     {
       "id": "seniority_operai_ape",
@@ -1081,11 +1250,15 @@
         "section": "Art. 69"
       },
       "discriminant": "operai_ape",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 69 operai_ape with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#meta.territorial_family",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_ape_text.py::test_the_rate_of_the_region[lazio]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_ape_text.py::test_the_rate_of_the_region[least]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_ape_text.py::test_the_rate_of_the_region[veneto]"
+      ],
+      "remediation": "Recheck the accord of 3 March 2022 (PDF p. 12) and the regional rates of the accord of 8 October 2025."
     },
     {
       "id": "seniority_operai_ape_payment",
@@ -1096,11 +1269,11 @@
         "section": "Allegato B 1-4"
       },
       "discriminant": "operai_ape_payment",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "seniority",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:seniority",
+      "calculation": "src/ccnl_engine: seniority",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato B 1-4 operai_ape_payment with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Allegato B of the text of 2004: the benefit 'è erogata dalla Cassa Edile' to the operaio with 2,100 hours in two years: no amount of the firm. Its contribution is the row seniority_operai_ape."
     },
     {
       "id": "shift_work_six_day_rotating",
@@ -1111,11 +1284,14 @@
         "section": "Art. 47"
       },
       "discriminant": "six_day_rotating",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the six-day rotation 6% band and eligibility; existing 9%/12% ordinary shift bands are not this clause. Collect a six-day ANCPL payroll test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_shifts_of_the_cooperatives[day_six]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_a_week_of_six_hour_shifts_absorbs_the_rests"
+      ],
+      "remediation": "Recheck Arts. 46 bis and 47 when the text changes."
     },
     {
       "id": "sickness_control_absence",
@@ -1126,11 +1302,14 @@
         "section": "Art. 24"
       },
       "discriminant": "control_absence",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 24 control_absence with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules.owed",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_missed_check_takes_the_pay_away[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_missed_medical_check[coop]"
+      ],
+      "remediation": "Recheck Art. 24."
     },
     {
       "id": "sickness_impiegati",
@@ -1142,12 +1321,26 @@
       },
       "discriminant": "impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.impiegato",
-      "calculation": "sickness",
-      "state": "unverified",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_absence_accrual.py::test_ancpl_impiegato_sickness_is_paid_in_full"
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[23-183-1-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-183-1-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-184-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[24-274-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-184-0.75-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-275-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_one_illness[72-365-0.5-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[23-183-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[24-274-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_place_is_kept_for_one_illness[72-365-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[23-183-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[24-274-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_coop_pmi_comporto_text.py::test_the_three_months_of_several_illnesses[72-365-coop]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_sick_pay_elements_text.py::test_the_mensa_and_the_trasporto_are_out_of_it[coop-q]",
+        "tests/knowledge/ccnl_engine/sickness/test_building_sick_pay_elements_text.py::test_the_mensa_and_the_trasporto_are_out_of_it[coop]"
       ],
-      "remediation": "The quote specifies 100%/75%/50%, whereas bundle full_pay_integration_rate is 1 and its bands describe different durations: reconcile amounts and test each band."
+      "remediation": "Recheck Art. 99. The pay of the three months more of several illnesses is a declared reading (coverage note)."
     },
     {
       "id": "sickness_operai_coefficients",
@@ -1158,13 +1351,20 @@
         "section": "Art. 66"
       },
       "discriminant": "operai_coefficients",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio.hourly_employer_integration",
-      "calculation": "sickness",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_absence_accrual.py::test_ancpl_operaio_sickness_is_the_hourly_integration_of_art_66"
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[coop_ends]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[coop_on]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_an_illness_in_the_probation_is_not_paid[coop_over]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop_absent]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop_half]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_indennita_territoriale_is_in_the_base[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_percentages_of_an_illness[coop]"
       ],
-      "remediation": "Bundle has work_rules.sickness_rules_by_category.operaio.hourly_employer_integration, but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "remediation": "Recheck Art. 66 with the coefficients of the accord of 24 June 2008 (p. 17)."
     },
     {
       "id": "sickness_operai_part_time",
@@ -1175,11 +1375,13 @@
         "section": "Art. 66"
       },
       "discriminant": "operai_part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio.hourly_employer_integration",
-      "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The hourly sick-pay rule exists, but no ANCPL part-time proration scenario verifies the quoted proportional treatment."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules_by_category.operaio",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_illness[coop_half]"
+      ],
+      "remediation": "Recheck Art. 66: the hours of a part time over six."
     },
     {
       "id": "sickness_probation_impiegati",
@@ -1190,11 +1392,13 @@
         "section": "Art. 78"
       },
       "discriminant": "probation_impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 78 probation_impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sickness_rules",
+      "calculation": "src/ccnl_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_a_sickness_in_the_probation_is_not_paid[coop]"
+      ],
+      "remediation": "Recheck art. 99 at the next renewal."
     },
     {
       "id": "sunday_holiday_impiegati_sunday_coincidence",
@@ -1205,11 +1409,13 @@
         "section": "Art. 84"
       },
       "discriminant": "impiegati_sunday_coincidence",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 84 impiegati_sunday_coincidence with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.sunday_holidays",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_a_holiday_on_a_sunday[coop]"
+      ],
+      "remediation": "Recheck Art. 84."
     },
     {
       "id": "sunday_holiday_operai_holidays",
@@ -1220,11 +1426,16 @@
         "section": "Art. 57"
       },
       "discriminant": "operai_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.holiday_hours",
-      "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has parameters.hourly_pay.holiday_hours, but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_fourth_of_november_is_paid_apart[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_hours_of_a_holiday[coop_40]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_hours_of_a_holiday[coop_48]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop_holiday]"
+      ],
+      "remediation": "Recheck Art. 57 (accord of 24 June 2008, p. 12)."
     },
     {
       "id": "sunday_holiday_rest_shift",
@@ -1235,11 +1446,14 @@
         "section": "Art. 48"
       },
       "discriminant": "rest_shift",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted festive premium for a moved weekly rest day and collect an ANCPL test; the existing 8% Sunday with compensatory rest is a different clause."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.time_supplements",
+      "calculation": "src/ccnl_engine: sunday_holiday",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_days_of_the_week[rest_moved]",
+        "tests/knowledge/ccnl_engine/working_time/test_building_coop_pmi_hours_text.py::test_the_days_of_the_week[sunday]"
+      ],
+      "remediation": "Recheck Art. 48."
     },
     {
       "id": "supplementary_pension_employer_contribution",
@@ -1250,11 +1464,21 @@
         "section": "Art. 36 bis"
       },
       "discriminant": "employer_contribution",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 bis employer_contribution with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.contractual_fund_contribution",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 1 operaio-10.00]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 2 operaio-11.40]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 3 operaio-12.70]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 4 operaio-13.65]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 5 impiegato-15.30]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 6 impiegato-18.00]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 7Q quadro-21.00]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_contractual_contribution[edilizia-cooperative-ancpl 8 impiegato-25.00]",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_who_enrols_in_cooperlavoro"
+      ],
+      "remediation": "Recheck Art. 36 bis and the accords of 2010 (p. 27), 2014 (p. 20) and 2018 (p. 25)."
     },
     {
       "id": "supplementary_pension_member_contribution",
@@ -1265,11 +1489,13 @@
         "section": "Art. 36 bis"
       },
       "discriminant": "member_contribution",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 bis member_contribution with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: supplementary_pension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_who_enrols_in_cooperlavoro"
+      ],
+      "remediation": "Recheck Art. 36 bis (1.10%)."
     },
     {
       "id": "termination_notice_impiegati",
@@ -1280,11 +1506,22 @@
         "section": "Art. 101"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.notice.bands",
-      "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has work_rules.notice.bands, but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_end_in_the_probation[edilizia-cooperative-ancpl-dismissal-10-1155.29]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_end_in_the_probation[edilizia-cooperative-ancpl-dismissal-20-2271.20]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_end_in_the_probation[edilizia-cooperative-ancpl-resignation-10-840.21]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_fourth_level_of_the_cooperatives_has_the_notice_of_the_fifth",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice[coop_impiegato]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-cooperative-ancpl-3-terms4]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-cooperative-ancpl-4-terms3]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-cooperative-ancpl-5-terms2]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-cooperative-ancpl-6-terms1]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice_of_an_impiegato_who_leaves[edilizia-cooperative-ancpl-8-terms0]"
+      ],
+      "remediation": "Recheck the accord of 3 March 2022, Allegati 10 and 13 (PDF pp. 16, 19). Level 8 as level 7 is a declared reading."
     },
     {
       "id": "termination_notice_operai",
@@ -1295,13 +1532,14 @@
         "section": "Art. 72"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.notice.bands",
-      "calculation": "termination_notice",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.notice",
+      "calculation": "src/ccnl_engine: termination_notice",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/termination/notice/test_gap_to_half_month.py::test_an_ancpl_operaio_has_a_week_from_the_day_after"
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice[coop_operaio]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_notice[coop_operaio_10]"
       ],
-      "remediation": "Bundle has work_rules.notice.bands, but no collected ANCPL test covers the exact quoted clause and all its conditions; add a clause-specific calculation test and verify current text."
+      "remediation": "Recheck the accord of 3 March 2022, Allegato 12 (PDF p. 18)."
     },
     {
       "id": "termination_tfr_impiegati_base",
@@ -1312,11 +1550,18 @@
         "section": "Art. 36"
       },
       "discriminant": "impiegati_base",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 impiegati_base with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.supplement_tfr",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_building_clerks_leave_text.py::test_the_tfr_of_what_is_left[coop]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_extra_months_enter_it_whole[premio-annuo]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_extra_months_enter_it_whole[tredicesima]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[1]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[4]",
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[8]"
+      ],
+      "remediation": "Recheck Art. 36 b)."
     },
     {
       "id": "termination_tfr_operai_base",
@@ -1327,11 +1572,17 @@
         "section": "Art. 36"
       },
       "discriminant": "operai_base",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 36 operai_base with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.hardship",
+      "calculation": "src/ccnl_engine: termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_building_edr_tfr_text.py::test_the_month_has_no_edr[op]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_a-coop]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[group_c-coop]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_tfr_of_the_closed_list[overtime-coop]",
+        "tests/knowledge/ccnl_engine/severance/test_hourly_suspension_text.py::test_a_whole_month_on_leave[edilizia-cooperative-ancpl]"
+      ],
+      "remediation": "Recheck Art. 36 a). The hours away of art. 2110 c.c. are in the base as if worked (art. 2120 c. 3 c.c.)."
     },
     {
       "id": "territorial_allowance_frozen",
@@ -1342,11 +1593,13 @@
         "section": "Art. 6 A"
       },
       "discriminant": "frozen",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "territorial_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 6 A frozen with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: territorial_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[its-106.78-coop]"
+      ],
+      "remediation": "The local agreement sets the amount: the employer states it (coverage note on the territorial sums)."
     },
     {
       "id": "territorial_allowance_negotiated",
@@ -1357,11 +1610,13 @@
         "section": "Art. 6 A"
       },
       "discriminant": "negotiated",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "territorial_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 6 A negotiated with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: territorial_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[its-106.78-coop]"
+      ],
+      "remediation": "The local agreement sets the amount: the employer states it (coverage note on the territorial sums)."
     },
     {
       "id": "territorial_allowances_mountain_tunnel_driving_availability",
@@ -1372,11 +1627,15 @@
         "section": "Allegato 3"
       },
       "discriminant": "mountain_tunnel_driving_availability",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "territorial_allowances",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Allegato 3 mountain_tunnel_driving_availability with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: territorial_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[attrezzi-86.50-coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[guida_pulmini-86.50-coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[reperibilita-86.50-coop]"
+      ],
+      "remediation": "The local agreement sets the amount: the employer states it (coverage note on the territorial sums)."
     },
     {
       "id": "thirteenth_month_impiegati",
@@ -1387,13 +1646,13 @@
         "section": "Art. 96"
       },
       "discriminant": "impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.additional_months.periods[0]; parameters.thirteenth_payment_day",
-      "calculation": "thirteenth_month",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.thirteenth_payment_day",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_ancpl.py::test_monthly_payments_by_category[impiegato]"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_two_extra_months[coop]"
       ],
-      "remediation": "The 14-month category test does not exercise December payment, eligible wage elements or fractional-month accrual; add a dedicated payroll case."
+      "remediation": "Recheck Art. 96 (elements 1 to 14 of Art. 80, a part month over 15 days whole) when a renewal touches it."
     },
     {
       "id": "thirteenth_month_operai_cassa",
@@ -1404,13 +1663,14 @@
         "section": "Art. 58"
       },
       "discriminant": "operai_cassa",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages[1]; parameters.additional_months_by_category.operaio",
-      "calculation": "thirteenth_month",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: thirteenth_month",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/compensation/hourly/test_ancpl.py::test_operaio_is_paid_the_riposi_and_the_cassa_edile"
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_cassa_pays_the_gratifica[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_percentages_of_the_month[coop]"
       ],
-      "remediation": "The hourly Cassa test checks the aggregate 18.5%, not the Christmas bonus allocation or Cassa settlement date; add a targeted test."
+      "remediation": "Recheck Art. 58 and Allegato C: the 10% of the gratifica natalizia goes to the Cassa Edile, which pays it."
     },
     {
       "id": "travel_allowance_impiegati_mission",
@@ -1421,11 +1681,14 @@
         "section": "Art. 91"
       },
       "discriminant": "impiegati_mission",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 91 impiegati_mission with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_trasferta_of_an_impiegato[day-coop]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_a_trasferta_of_an_impiegato[night-coop]"
+      ],
+      "remediation": "Recheck Art. 91."
     },
     {
       "id": "travel_allowance_impiegati_transfer",
@@ -1436,11 +1699,14 @@
         "section": "Art. 92"
       },
       "discriminant": "impiegati_transfer",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 92 impiegati_transfer with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_transfer_of_an_impiegato[coop_alone]",
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_transfer_of_an_impiegato[coop_family]"
+      ],
+      "remediation": "Recheck Art. 92."
     },
     {
       "id": "travel_allowance_operai_domestic",
@@ -1451,11 +1717,15 @@
         "section": "Art. 61"
       },
       "discriminant": "operai_domestic",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 61 operai_domestic with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[coop]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[coop_night]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[coop_rail]"
+      ],
+      "remediation": "Recheck Art. 61. The diaria on the hours worked is a declared reading (coverage note)."
     },
     {
       "id": "travel_allowance_post_2025_site",
@@ -1466,11 +1736,11 @@
         "section": "Allegato 5"
       },
       "discriminant": "post_2025_site",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "travel_allowance",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 5 post_2025_site with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 21 February 2025, Allegato 5 (PDF pp. 21-23): from 1 October 2025 it replaces the paragraphs on the enrolment with the Casse; the first seven, which hold the diaria, the expenses and the floor of the place of the works, stay in force. The pay does not change."
     },
     {
       "id": "travel_allowance_rail_site",
@@ -1481,11 +1751,14 @@
         "section": "Art. 61(2)"
       },
       "discriminant": "rail_site",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 61(2) rail_site with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_diaria[coop_rail]",
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_the_rail_site[coop]"
+      ],
+      "remediation": "Recheck Art. 61 n. 2."
     },
     {
       "id": "travel_allowance_relocation",
@@ -1496,11 +1769,13 @@
         "section": "Art. 62"
       },
       "discriminant": "relocation",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 62 relocation with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#coverage.notes",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_occasional_text.py::test_a_sum_agreed_or_of_the_nights_on_the_site[coop]"
+      ],
+      "remediation": "Recheck Art. 62: the sums agreed before the transfer, stated as a BonusEvent, and refunds of documented costs."
     },
     {
       "id": "travel_allowance_territorial_minimum",
@@ -1511,11 +1786,11 @@
         "section": "Art. 61 C"
       },
       "discriminant": "territorial_minimum",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "travel_allowance",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:travel_allowance",
+      "calculation": "src/ccnl_engine: travel_allowance",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Art. 61 C territorial_minimum with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Art. 61: the difference to the higher total of minimo, contingenza, and ITS of the place of the works, against those of origin with the part of the trasferta under contribution (text of 2014, p. 4), is an 'indennità territoriale temporanea'. The bundle holds no ITS of any province for the cooperatives, the caller states it: the ITS stated at the higher amount pays the difference, with its percentages. No rate apart."
     },
     {
       "id": "union_dues_individual_delegation",
@@ -1526,11 +1801,13 @@
         "section": "Art. 74"
       },
       "discriminant": "individual_delegation",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 74 individual_delegation with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.union_dues",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_building_coop_pmi_end_text.py::test_the_dues_of_a_delegation[coop]"
+      ],
+      "remediation": "Recheck Art. 74."
     },
     {
       "id": "union_dues_national_contribution",
@@ -1541,11 +1818,14 @@
         "section": "Art. 74"
       },
       "discriminant": "national_contribution",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 74 national_contribution with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.health_funds",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_cooperative_pays_five",
+        "tests/knowledge/ccnl_engine/fund/test_building_coop_pmi_funds_text.py::test_the_operaio_pays_two[coop]"
+      ],
+      "remediation": "Recheck Art. 74 (0.18% with the 23.45%)."
     },
     {
       "id": "union_dues_transferred_workers",
@@ -1556,11 +1836,11 @@
         "section": "Allegato 5, allegato sindacale"
       },
       "discriminant": "transferred_workers",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "union_dues",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:union_dues",
+      "calculation": "src/ccnl_engine: union_dues",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Allegato 5, allegato sindacale transferred_workers with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 21 February 2025, Allegato 5: which Cassa gets the territorial quota of an operaio away: the amount withheld is the one the caller states. No amount of its own."
     },
     {
       "id": "variable_pay_company_threshold",
@@ -1571,11 +1851,13 @@
         "section": "Art. 6 (2010)"
       },
       "discriminant": "company_threshold",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "variable_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 6 (2010) company_threshold with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[evr-86.50-coop]"
+      ],
+      "remediation": "EVR of the accord of 1 July 2014 (pp. 14-16): a cooperative with both company indicators negative pays none, with one the half or the 30% point: the employer states the sum it owes; it is paid with no incidence."
     },
     {
       "id": "variable_pay_impiegati_territorial",
@@ -1586,11 +1868,13 @@
         "section": "Art. 81 (2010)"
       },
       "discriminant": "impiegati_territorial",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "variable_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 81 (2010) impiegati_territorial with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#coverage.notes",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_rights_text.py::test_the_evr_of_an_impiegato_of_the_cooperatives"
+      ],
+      "remediation": "Recheck Art. 81: the sum of the province, stated by the employer."
     },
     {
       "id": "variable_pay_new_company",
@@ -1601,11 +1885,13 @@
         "section": "Art. 6 (2010)"
       },
       "discriminant": "new_company",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "variable_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 6 (2010) new_company with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[evr-86.50-coop]"
+      ],
+      "remediation": "EVR of the accord of 1 July 2014 (pp. 14-16): a new cooperative pays the territorial sum; it is paid with no incidence."
     },
     {
       "id": "variable_pay_operai_territorial",
@@ -1616,11 +1902,13 @@
         "section": "Art. 52 (rinnovo 2010)"
       },
       "discriminant": "operai_territorial",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "variable_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 52 (rinnovo 2010) operai_territorial with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#parameters.hourly_pay.percentages",
+      "calculation": "src/ccnl_engine: variable_pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_building_coop_pmi_pay_text.py::test_the_amounts_of_the_place[evr-86.50-coop]"
+      ],
+      "remediation": "Accord of 1 July 2014 (pp. 14-16): The local agreement sets the amount: the employer states it (coverage note on the territorial sums)."
     },
     {
       "id": "work_stoppage_apprentice_weather",
@@ -1631,11 +1919,11 @@
         "section": "Prestazioni aggiuntive apprendisti (2008)"
       },
       "discriminant": "apprentice_weather",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "work_stoppage",
-      "state": "absent",
+      "rule": "ccnl/edilizia-cooperative-ancpl:work_stoppage",
+      "calculation": "src/ccnl_engine: work_stoppage",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement Prestazioni aggiuntive apprendisti (2008) apprentice_weather with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "remediation": "Accord of 24 June 2008, p. 50: the Cassa Edile pays the apprentices 80% of the hours stopped by the weather, up to 150, out of 0.30% of their pay from 1 January 2009. Since 2015 the apprentices have the CIGO of the building industry (D.Lgs. 148/2015 arts. 2 and 10), which the run pays; the clause has no case left."
     },
     {
       "id": "work_stoppage_weather_over_two_hours",
@@ -1646,11 +1934,16 @@
         "section": "Art. 49"
       },
       "discriminant": "weather_over_two_hours",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "work_stoppage",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 49 weather_over_two_hours with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.weather_stop",
+      "calculation": "src/ccnl_engine: work_stoppage",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_month_of_rain_is_not_under_the_minimum[0-coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_a_month_of_rain_is_not_under_the_minimum[40-coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_four_hours_of_rain_on_the_site[edilizia-cooperative-ancpl 3 operaio-0-36.56-17.49]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_four_hours_of_rain_on_the_site[edilizia-cooperative-ancpl 3 operaio-150-36.56-17.49]"
+      ],
+      "remediation": "Recheck Arts. 49 and 50."
     },
     {
       "id": "workplace_injury_impiegati",
@@ -1661,11 +1954,14 @@
         "section": "Art. 100"
       },
       "discriminant": "impiegati",
-      "rule": "none (no clause-specific bundle value and no engine entitlement path)",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 100 impiegati with the quoted eligibility and values in the ANCPL bundle and an engine calculation; collect a clause-specific ANCPL test."
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.injury_rules_by_category.impiegato",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_the_injury_is_paid_whole[coop]",
+        "tests/knowledge/ccnl_engine/absence/test_building_clerks_injury_text.py::test_past_six_months_the_rate_goes_down[coop]"
+      ],
+      "remediation": "Recheck arts. 99 and 100 at the next renewal."
     },
     {
       "id": "workplace_injury_operai",
@@ -1676,13 +1972,18 @@
         "section": "Art. 67"
       },
       "discriminant": "operai",
-      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.injury.hourly_integration",
-      "calculation": "workplace_injury",
-      "state": "unverified",
+      "rule": "src/ccnl_engine/knowledge/agreement/edilizia-cooperative-ancpl.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/test_injury_hourly.py::test_a_month_of_injury_pays_the_coefficients[ancpl]"
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_past_the_ninetieth_day[coop_disease]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_past_the_ninetieth_day[coop_injury]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_cooperative_advances_the_indemnity_of_inail",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_injury_of_the_cooperatives[half_time]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_injury_of_the_cooperatives[whole]",
+        "tests/knowledge/ccnl_engine/absence/test_building_coop_pmi_absences_text.py::test_the_percentages_of_an_injury[coop]"
       ],
-      "remediation": "Only selected injury coefficients/days are tested; cover the entire article including the cited 0.2538, other bands and accrual."
+      "remediation": "Recheck Art. 67. The whole pay of the first three days is a declared reading (coverage note on the injury)."
     }
   ]
 }

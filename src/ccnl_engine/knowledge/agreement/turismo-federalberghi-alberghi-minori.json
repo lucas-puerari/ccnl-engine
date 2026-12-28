@@ -56,7 +56,7 @@
       "verification_status": "unverified",
       "effective_from": "2024-07-01"
     },
-    "workers_estimate": "~220k",
+    "workers_estimate": "562729",
     "other_subsectors": [
       {
         "subsectors": [
@@ -79,7 +79,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The public establishments, the beaches and the day hotels that stand alone are in the CCNL of 8 February 2018 (FIPE, Angem, Legacoop). Those annexed to a hotel under its direct management stay here (art. 1 I b), at the hotel rules.",
           "extraction": {
             "method": "ai",
@@ -112,7 +112,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The collective catering is in the CCNL of 8 February 2018 (Angem, Legacoop).",
           "extraction": {
             "method": "ai",
@@ -145,7 +145,7 @@
             "section": "Parties; Art. 1 - Sfera di applicazione (as replaced)",
             "quote": "1) AZIENDE ALBERGHIERE [...] II) COMPLESSI TURISTICO - RICETTIVI DELL'ARIA APERTA [...] III) PORTI E APPRODI TURISTICI [...] IV) RIFUGI ALPINI"
           },
-          "transformation": "The scope of the 2010 text had seven points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
+          "transformation": "The scope of the 2010 text had eight points; the scope signed on 5 July 2024 by Federalberghi and Faita-Federcamping has four.",
           "note": "The travel agencies are in the CCNL of 24 July 2019 (Fiavet), renewed on 26 July 2024.",
           "extraction": {
             "method": "ai",
@@ -523,6 +523,7 @@
     ],
     "accrual_rule": {
       "comparison": "working_days_26",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -548,7 +549,8 @@
           "verified_at": "2026-10-13T07:33:05Z",
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
-        }
+        },
+        "transformation": "Art. 160 c. 3 (agreement of 5 July 2024, p. 45): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti per una delle cause previste dal presente Contratto'; art. 161 c. 5 (p. 46) sends the quattordicesima there. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. Each day from Monday to Saturday takes a twenty-sixth off the month, as for the paid permits: a day of February costs as one of July."
       }
     },
     "renewals": [
@@ -567,6 +569,31 @@
           "page": "42",
           "section": "Art. 152 c.1 as replaced by the renewal of 5 July 2024, row A, column lug 2024",
           "quote": "A 2.309,93 2.366,94 2.416,82 2.466,71 2.495,22"
+        },
+        "minimum_before": {
+          "A": "2196.97",
+          "B": "2034.21",
+          "1": "1894.45",
+          "2": "1732.29",
+          "3": "1634.37",
+          "4": "1542.89",
+          "5": "1447.07",
+          "6s": "1391.76",
+          "6": "1371.95",
+          "7": "1285.81"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "turismo-rinnovo-2014",
+            "title": "Rinnovo CCNL Turismo Federalberghi 18 gennaio 2014",
+            "kind": "associazione",
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "published_on": "2014-01-18",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          "page": "18",
+          "section": "Art. 152 c. 2, paga base nazionale conglobata, alberghi a una e due stelle, column 'Apr-16', row 4",
+          "quote": "4 1.472,84 1.490,35 1.507,86 1.525,38 1.542,89"
         }
       }
     ],
@@ -610,6 +637,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -627,12 +655,13 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:36:33Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:36:33Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
-          }
+            "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay"
+          },
+          "transformation": "The element is 'utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto' (art. 23 c. 3, p. 13). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month."
         }
       },
       {
@@ -707,6 +736,7 @@
             ]
           }
         },
+        "alternative_in_pay": true,
         "provenance": {
           "status": "verified",
           "location": {
@@ -724,12 +754,13 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T11:36:33Z",
+            "extraction_timestamp": "2026-12-25T04:19:00Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T11:36:33Z",
+            "verified_at": "2026-12-25T04:19:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
-          }
+            "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay"
+          },
+          "transformation": "The element 'rientra nella retribuzione di cui all'articolo 148' and is 'utile ai fini del calcolo di tutti gli istituti contrattuali e di legge, incluso il trattamento di fine rapporto' (art. 163 c. 10, p. 48). alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month."
         },
         "apprentices_permanent": true,
         "fixed_term_opt_in": {
@@ -815,30 +846,6 @@
         },
         "employee_deductible": true,
         "solidarity_rate": "0.1",
-        "provenance": {
-          "status": "derived",
-          "location": {
-            "source_document": {
-              "document_id": "turismo2024",
-              "title": "CCNL Turismo Federalberghi, Ipotesi di accordo 5 luglio 2024 (scansione firmata)",
-              "kind": "associazione",
-              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
-              "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
-            },
-            "page": "48",
-            "quote": "A decorrere dal 1° gennaio 2025, la relativa quota contributiva annua è fissata in euro 360 a carico del datore di lavoro e in euro 50 a carico del Quadro. A decorrere dal 1° gennaio 2026, la relativa quota contributiva annua è fissata in euro 380 a carico del datore di lavoro e in euro 50 a carico del Quadro. (3) La quota costitutiva una tantum a carico del datore di lavoro, da corrispondere all'atto della prima iscrizione del Quadro, è fissata in euro 302,00, elevati a euro 340,00 a decorrere dal 1° gennaio 2009."
-          },
-          "note": "Not in the repo coverage note. Annual amount; payment schedule set by the QuAS regulation (not checked). The entry fee of c. 3 is read on the page image: due once, in the month of the hiring. 'Da corrispondere all'atto della prima iscrizione del Quadro' (c. 3): a quadro an earlier employer enrolled owes none (first_only, Employment.funds_joined_before).",
-          "extraction": {
-            "method": "ai",
-            "extraction_timestamp": "2026-12-23T06:10:10Z",
-            "verification_status": "verified",
-            "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T06:10:10Z",
-            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
-            "model": "claude-opus-5-6"
-          }
-        },
         "enrolment_fee": {
           "employer": {
             "periods": [
@@ -855,6 +862,32 @@
             ]
           },
           "first_only": true
+        },
+        "first_year_whole_from": "2025-01-01",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "turismo2024",
+              "title": "CCNL Turismo Federalberghi, Ipotesi di accordo 5 luglio 2024 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+              "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+            },
+            "page": "48",
+            "quote": "A decorrere dal 1° gennaio 2025, la relativa quota contributiva annua è fissata in euro 360 a carico del datore di lavoro e in euro 50 a carico del Quadro. A decorrere dal 1° gennaio 2026, la relativa quota contributiva annua è fissata in euro 380 a carico del datore di lavoro e in euro 50 a carico del Quadro. (3) La quota costitutiva una tantum a carico del datore di lavoro, da corrispondere all'atto della prima iscrizione del Quadro, è fissata in euro 302,00, elevati a euro 340,00 a decorrere dal 1° gennaio 2009."
+          },
+          "note": "Not in the repo coverage note. Annual amount; payment schedule set by the QuAS regulation, art. 3. The entry fee of c. 3 is read on the page image: due once, in the month of the hiring. 'Da corrispondere all'atto della prima iscrizione del Quadro' (c. 3): a quadro an earlier employer enrolled owes none (first_only, Employment.funds_joined_before).",
+          "extraction": {
+            "method": "ai",
+            "extraction_timestamp": "2026-12-23T06:10:10Z",
+            "verification_status": "verified",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T06:10:10Z",
+            "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
+            "model": "claude-opus-5-6"
+          },
+          "transformation": "Year of the enrolment (first_year_whole_from). QuAS regulation 2026, art. 3 (printed p. 8, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf, sha256 8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d): 'Limitatamente al primo anno di iscrizione a QuAS, il contributo annuale deve essere versato interamente per la parte di competenza del Quadro (€ 50,00), mentre è frazionabile quella a carico dell'Azienda (€ 380,00) come descritto nella tabella in calce'. The table (printed p. 13) counts the months from the one of the appointment up to its 15th day and from the next one after it: 12 months 380.00, 11 months 348.00, 10 months 317.00, 4 months 126.00, none from 16 December, the quadro always 50.00. The regulation of 2025 has the same rule (p. 8, table p. 12); those before it were not read, so the rule starts on 1 January 2025. Art. 144 sets the yearly amounts and says nothing on a year begun after 1 January; the regulation names H052. Charged in the month of the hiring, or of the passage to quadro stated in SeniorityFact.promotion: the worker's 50.00 whole and the months left of the employer's share, by exact twelfths (the table rounds them to the euro, by 0.67 at most); nothing in the other months of that year, a twelfth a month from the 1 January after it. DECLARED READING: no text names the payslip of the withholding; the firm pays the year in one sum within 30 days of the communication of the enrolment, itself due within 30 days of the hiring, or by the 16th of the month after it (artt. 2.4 and 3.1), so the share is withheld in the payslip of the enrolment. In the other reading the same 50.00 is spread over the payslips left in the year. The year is not given back when the employment ends (art. 3.1; operating guide of November 2026, p. 17: 'non frazionabile né rimborsabile'), and the first employer of the year pays it (guide, p. 22: 'a carico del primo datore di lavoro presso cui i Quadri hanno prestato attività lavorativa nell'anno'): a later one owes nothing (Employment.funds_paid_this_year). DECLARED READING: for a quadro enrolled in an earlier year whom a new firm hires during the year the months are counted too, as the guide has it for every 'iscrizioni che decorrono in corso d'anno' (p. 19). In the other reading the table is only for the first year in QuAS ever and the new firm owes the whole 380.00; the 50.00 of the worker do not change. LIMIT: a quadro enrolled in an earlier year who leaves during the year is charged a twelfth for each month worked, while the fund is owed the whole year."
         }
       },
       {
@@ -2133,6 +2166,36 @@
           "verified_at": "2026-12-23T04:26:42Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-turismo-2024-07-05",
+            "title": "Ipotesi di accordo 5 luglio 2024 per il rinnovo del CCNL Turismo (Federalberghi, Faita, Confcommercio, Filcams, Fisascat, UILTuCS), scansione firmata, copia Federalberghi",
+            "kind": "associazione",
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "published_on": "2024-07-05",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          "page": "46",
+          "section": "Art. 161 cc. 3-4 - Quattordicesima mensilità",
+          "quote": "solo nel caso che abbiano prestato servizio nella stessa azienda per i dodici mesi precedenti il 1° luglio."
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2024-07-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-turismo-federalberghi-alberghi-minori-fourteenth-accrual"
         }
       }
     }
@@ -4884,7 +4947,7 @@
       },
       {
         "kind": "info",
-        "text": "CNEL code H052 is shared with CCNL Agenzie di Viaggio Fiavet: the engine allows duplicates."
+        "text": "CNEL CODE: H052, the archive of the CNEL holds under it the agreements of the travel agencies (Fiavet) too."
       },
       {
         "kind": "source",
@@ -4896,7 +4959,7 @@
       },
       {
         "kind": "source",
-        "text": "EXTRA AND SURROGA (art. 155 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 138, read on the page image; table replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF p. 44): c. 1 'La definizione della retribuzione del personale extra e di surroga è demandata alla contrattazione integrativa territoriale da un minimo ad un massimo per ogni servizio a seconda della durata'; c. 3 'In mancanza della disciplina di cui al comma 1, fatte salve le condizioni di miglior favore in vigore, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore è fissato nella seguente misura'. The caller selects the role extra and the level (parameters.hourly_pay.rates); the rate is all-inclusive: no extra month, no leave, no paid holiday and no TFR. The four-hour minimum is read as at least four hours paid for each separate service (hourly_pay.minimum_service_hours), maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the caller states the hours of each service (ContributableHours.services of PeriodFacts.ordinary_hours_worked), and a month with hours but without them is not computed. A territorial agreement or a better condition is a fact of the employer: the caller states the hourly amount it adds to the national rate as PeriodFacts.hourly_pay_elements; not stated, the run pays the national rate with a non-blocking notice (maintainer criterion of 2026-12-07: pay by default with a notice). Example, May 2026, level 5 at 14.85: services of 2 and 5 hours pay (4 + 5) x 14.85 = 133.65."
+        "text": "EXTRA AND SURROGA (art. 155 of the CCNL of 20 February 2010, http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf, sha256 47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4, PDF p. 138, read on the page image; table replaced by the ipotesi of 5 July 2024, https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf, sha256 a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b, PDF p. 44): c. 1 'La definizione della retribuzione del personale extra e di surroga è demandata alla contrattazione integrativa territoriale da un minimo ad un massimo per ogni servizio a seconda della durata'; c. 3 'In mancanza della disciplina di cui al comma 1, fatte salve le condizioni di miglior favore in vigore, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore è fissato nella seguente misura'. The caller selects the role extra and the level (parameters.hourly_pay.rates); the rate is all-inclusive: no extra month, no leave, no paid holiday and no TFR. The four-hour minimum is read as at least four hours paid for each separate service (hourly_pay.minimum_service_hours), maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the caller states the hours of each service (ContributableHours.services of PeriodFacts.ordinary_hours_worked), and a month with hours but without them is not computed. A territorial agreement or a better condition is a fact of the employer: the caller states the hourly amount it adds to the national rate as PeriodFacts.hourly_pay_elements; not stated, the run pays the national rate with a non-blocking notice (maintainer criterion of 2026-12-07: pay by default with a notice). Example, May 2026, level 5 at 14.85: services of 2 and 5 hours pay (4 + 5) x 14.85 = 133.65. Sickness: this staff has the waiting days and the top-up of art. 228 on top of the hour, maintainer decision of 2026-12-24. The reading not taken: art. 155 c. 3 (PDF p. 139) has the hour include 'tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale', so the INPS indemnity alone is due: 232.63 less (194.88 of waiting days and 37.75 of top-up) for an extra of level 4 sick from 8 to 14 June 2026. Art. 93 (p. 106) hires this staff 'per una durata non superiore a tre giorni' and nothing is due after the term (D.L. 463/1983 art. 5 c. 2): an extra who worked the first of three days and is sick for the other two has a difference of 64.96, or 129.92 in a sickness INPS recognizes past the third day."
       },
       {
         "kind": "info",
@@ -4908,7 +4971,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Verbale of 30 November 2016 (CNEL 1537, scanned pp. 1-2): the relations established from 14 November 2016 reach the small-hotel paga base 'entro il 31 gennaio 2018', with lower tranches in November 2016 and August 2017 (and a lower extra/surroga table); the January 2018 column equals the April 2016 table of the 2014 renewal (A 2.196,97, 4 1.542,89), so from February 2018 the two cohorts are paid the same and the 2024 renewal sets one table for all. The ramp is not modelled: it concerns November 2016 to January 2018 only.",
+        "text": "Verbale of 30 November 2016 (CNEL 1537, scanned pp. 1-2): the relations established from 14 November 2016 reach the small-hotel paga base 'entro il 31 gennaio 2018', with lower tranches in November 2016 and August 2017 (and a lower extra/surroga table); the January 2018 column equals the April 2016 table of the 2014 renewal (A 2.196,97, 4 1.542,89), so from February 2018 the two cohorts are paid the same, and the 2024 renewal has no ramp. The ramp is not modelled: it concerns November 2016 to January 2018 only.",
         "capability": "base_salary",
         "monetary_impact": "yes",
         "limitation": {
@@ -4941,7 +5004,7 @@
       },
       {
         "kind": "info",
-        "text": "LEAVE AT TERMINATION: no clause of the texts read (2010, 2014 version, 2024 ipotesi) names the indemnity for the ferie and permits not taken; the daily pay of Art. 150 (monthly pay / 26, 'valido a tutti i fini contrattuali', p. 134) prices a residual day of ferie, and the hourly pay of Art. 151 (/ 172) a residual hour of ROL, the measure Art. 111 c.7 uses for the permits left at the deadline."
+        "text": "LEAVE AT TERMINATION: the clauses on the ferie, the permits and the pay (texts of 2010, 2014 and 2024) name no indemnity, at the end of the employment, for the ferie and permits not taken; the daily pay of Art. 150 (monthly pay / 26, 'valido a tutti i fini contrattuali', p. 134) prices a residual day of ferie, and the hourly pay of Art. 151 (/ 172) a residual hour of ROL, the measure Art. 111 c.7 uses for the permits left at the deadline."
       },
       {
         "kind": "info",
@@ -4969,7 +5032,7 @@
       },
       {
         "kind": "info",
-        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme of twelve and twenty-four weeks takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
+        "text": "EXTENDED FLEXIBILITY (Art. 114 c. 5, 2010 text, Federalberghi copy, PDF pp. 117-118): a worker on a programme extended to twelve and twenty-four weeks by the procedure of the clause takes 116 hours of permits a year instead of the 104 of Art. 111 (108 in the stabilimenti balneari). State the role flessibilita_estesa in Employment.roles for the months of the year the programme covers: without it, or with the roles not stated, the ordinary pool accrues and no issue says so."
       },
       {
         "kind": "info",
@@ -4987,8 +5050,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "83ad8bf723cb5ca87168c44f4dc18d992bc16e961d78bd27ad568b8fd112fcc4",
+    "source_hash": "e821c79c893b7a1b8429a314cec66d0639797c5dc97cff5287336674ae75259d",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5242,7 +5304,7 @@
               "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
             },
             "transformation": "The 30% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 50%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
-            "note": "The other reading, the overtime premium alone (30%): ten hours of a level 4 on 15 August 2026 are 128.16 in place of 147.88. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten hours of a level 4 on 4 November 2026 are 98.20 in place of 127.66. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime takes 30% by day, stated as Sunday or rest-day overtime, and 60% at night, stated as night overtime. Read on the page images.",
+            "note": "The other reading, the overtime premium alone (30%): ten hours of a level 4 on 15 August 2026 are 127.66 in place of 147.29. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten hours of a level 4 on 4 November 2026 are 98.20 in place of 127.66. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime takes 30% by day, stated as Sunday or rest-day overtime, and 60% at night, stated as night overtime. Read on the page images.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5288,7 +5350,7 @@
               "quote": "(1) Il lavoro straordinario diurno è compensato con la retribuzione ragguagliata ad ore maggiorata del trenta per cento. (2) Il lavoro straordinario notturno è compensato con la retribuzione ragguagliata ad ore maggiorata del sessanta per cento. [...] (4) La maggiorazione per il lavoro straordinario notturno non è cumulabile con la maggiorazione per il lavoro ordinario notturno e la maggiore assorbe la minore. [...] [Art. 220] (1) Al personale che presta la propria opera nelle festività di cui all'articolo 127 è dovuta, oltre alla normale retribuzione, quella per le ore di servizio effettivamente prestate, con la maggiorazione del venti per cento per lavoro festivo."
             },
             "transformation": "The 60% of art. 219 plus the 20% of art. 220 for the overtime of a festività of art. 127: 80%, by the general criterion (worker-favourable reading): c. 4 keeps from adding up only the two premiums for the night. The open-air businesses have the same words (arts. 270 and 271).",
-            "note": "The other reading, the overtime premium alone (60%): ten hours of a level 4 on 15 August 2026 are 157.74 in place of 177.46. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten night hours of a level 4 on 4 November 2026 are 98.20 in place of 157.11. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime takes 30% by day, stated as Sunday or rest-day overtime, and 60% at night, stated as night overtime. Read on the page images.",
+            "note": "The other reading, the overtime premium alone (60%): ten hours of a level 4 on 15 August 2026 are 157.11 in place of 176.75. On 4 November the 20% is not due (art. 128 c. 2, p. 123): the caller states that overtime as weekday or night overtime. The reading not taken there: 'senza alcuna maggiorazione' bars the overtime premium too, and ten night hours of a level 4 on 4 November 2026 are 98.20 in place of 157.11. On an ordinary Sunday or on the weekly rest day the 20% is not due either: art. 220 names the holidays of art. 127 only, and art. 126 (p. 122) pays 10% for ordinary work alone. That overtime takes 30% by day, stated as Sunday or rest-day overtime, and 60% at night, stated as night overtime. Read on the page images.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
@@ -5722,16 +5784,48 @@
           "section": "Art. 150 c.1-2 - Determinazione della retribuzione giornaliera",
           "quote": "(1) La retribuzione giomaliera si ottiene dividendo la retribuzione mensile [...] per venti'iei."
         },
-        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c.2).",
+        "note": "Valid for every contractual purpose, deductions for unpaid absences included (c. 2: 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite'): each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota, 68.77, for the day worked. The clause taken alone deducts 26/26 and pays nothing for it.",
+        "transformation": "A part-timer: no clause names his day. Art. 69 c. 1 (p. 96) and D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, and art. 70 c. 1 d) (p. 97) applies the clauses compatible with his employment, so the day of a horizontal one is 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 4, 20 hours of 40, April 2026: 31.81. The other reading, his 4 hours at the 172 of art. 151, deducts 38.46. A day of a vertical one is not derived.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-13T07:33:05Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-25T04:11:58Z",
           "effective_from": "2010-01-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-13T07:33:05Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-25T04:11:58Z",
           "verification_status": "verified",
-          "review_id": "2026-10-13-ai-production"
+          "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-compared-with-hotels"
+        }
+      },
+      "quota_per_absent_day": true,
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-turismo-2010",
+              "title": "CCNL Turismo 20 febbraio 2010, testo firmato (UILTuCS)",
+              "kind": "associazione",
+              "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+              "published_on": "2010-02-20",
+              "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+            },
+            "page": "134-135",
+            "section": "Art. 151 c. 1 - Retribuzione oraria",
+            "quote": "La retribuzione oraria si ottiene dividendo la retribuzione per: [...] 172 per il personale con orario normale di quaranta ore settimanali."
+          },
+          "transformation": "No clause speaks of an absence of some hours. Art. 150 c. 2 (p. 134) makes the 26th valid for the deduction of unpaid absences, and prices days: an absence of hours takes the price the CCNL prints for the hour, our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level 4 of the hotels with one and two stars, 1,653.86 a month, April 2026: 9.62 for one hour, 28.85 for three, 63.61 for 8, the 1/26; 76.92 with each hour whatever the day costs, the other reading. A third one takes the hour as an eighth of the 26th, 7.95: no clause prints a fraction of the day, and the article on the hour prints its price.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-25T09:31:00Z",
+            "effective_from": "2010-01-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-25T09:31:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-absence-hour"
+          }
         }
       }
     },
@@ -5797,7 +5891,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-turismo-federalberghi-alberghi-minori-leave-twenty-sixths"
           },
-          "note": "Twelfths of the 26 days. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths. A hire on 16 March 2026 serves 14 working days: 14/26 of a twelfth."
+          "note": "Twelfths of the 26 days. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths. A hire on 16 March 2026 serves 14 working days: 14/26 of a twelfth. READING: each day of a leave that suspends the accrual takes a twenty-sixth off the rateo, in February as in July."
         }
       },
       "permits": [
@@ -5849,6 +5943,7 @@
               }
             }
           ],
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5875,7 +5970,7 @@
               "review_id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck"
             },
             "note": "One pool of 104 hours holding the 32 hours of the abolished festivities. No new-hire ramp found in the 2010 text, the 2014 version and the 2024 ipotesi. Quote read on the OCR of the scan. In alberghi and campeggi the days worked in a partial month, counted in 26ths, accrue as many 26ths of a monthly rateo of ferie and permessi (art. 225 c. 1, p. 183; art. 277 for the campeggi): month_credit twenty_sixths.",
-            "transformation": "Art. 111 c.2: 108 hours for the stabilimenti balneari (EmployerProfile.subsector 'stabilimenti_balneari'), read on the OCR of p. 114 on 2026-11-06."
+            "transformation": "Art. 111 c.2: 108 hours for the stabilimenti balneari (EmployerProfile.subsector 'stabilimenti_balneari'), read on the OCR of p. 114 on 2026-11-06. Art. 111 c. 9 (PDF p. 115; the agreement of 5 July 2024, p. 40, read on the page images): 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione, eccezion fatta per i periodi di congedo per maternità, per paternità e di congedo parentale.' Every day without any pay is out, a strike too, whatever the caller states of the other institutes (suspends_accrual); a day worked in part is worked, and an absence the CCNL pays in part, a sickness and an injury keep a right to pay and stay in. Each day absent takes a twenty-sixth off the month, the measure art. 225 c. 1 gives the ratei of the 13th, the 14th, the ferie and the permits together ('i giorni lavorati - determinati in ventiseiesimi - relativi alle frazioni di mese non interamente lavorato'): one day leaves 25/26, 8.33 hours of 8.67. READING: c. 2 of art. 225 leaves art. 111 c. 9 as it is, so the day absent matures nothing and the other days do, in every month. The days served over 26, the count of a hire or an end, would leave 23/26 for a day of February 2026 (24 days from Monday to Saturday) and take nothing for one of July (27); the measure has two edges of its own: with 24 working days in the month a single day served still leaves 3/26, with 27 it leaves nothing; the 13th, the 14th and the ferie keep that count for an absence that suspends the accrual."
           }
         }
       ],
@@ -6082,7 +6177,7 @@
             "quote": "il datore di lavoro corrisponderà al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l'indennità per inabilità temporanea assoluta e ne chiederà il rimborso all'Istituto assicuratore"
           },
           "transformation": "Injury day in full and 60% for the three days of carenza (Art. 170 c. 3, as D.P.R. 1124/1965 art. 73); the employer advances the INAIL indemnity to permanent workers (Art. 172); no top-up in the general part nor in the part of the aziende alberghiere (Art. 229 concerns uninsured impiegati only).",
-          "note": "Art. 170 c. 3 (OCR, p. 149): 'il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all'obbligo assicurativo contro gli infortuni sul lavoro l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)'. Art. 172 c. 5: the advance is subject to INAIL authorisation.",
+          "note": "Art. 170 c. 3 (OCR, p. 149): 'il datore di lavoro è tenuto a corrispondere ai lavoratori soggetti all'obbligo assicurativo contro gli infortuni sul lavoro l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)'. Art. 172 c. 5: the advance is subject to INAIL authorisation. READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level 4, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 48.60 lost with no day of work missed; the 60% on top of the whole month, 72.91 more. A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
@@ -7006,9 +7101,11 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "ai_verified",
     "verified_cases": 0,
+    "owner": "maintainer",
+    "review_due": "2027-04-30",
+    "generated_cases": 1,
     "reviews": [
       {
         "id": "2026-10-13-ai-production",
@@ -7388,11 +7485,12 @@
           }
         ],
         "findings": [
-          "The 2016 ramp ends in January 2018 at the incumbent table: limitation hires_2016_ramp scoped to 2016-11-14 .. 2018-01-31, outside the declared window."
+          "The 2016 ramp ends in January 2018 at the incumbent table: limitation hires_2016_ramp scoped to 2016-11-14 .. 2018-01-31, outside the declared window.",
+          "Names of 26 December 2026, the file no longer has the old ones: 'coverage.notes.hires_2016_ramp' is coverage.notes.11.text."
         ],
         "independence": "same_process",
         "checked": [
-          "coverage.notes.hires_2016_ramp"
+          "coverage.notes.11.text"
         ]
       },
       {
@@ -7425,7 +7523,12 @@
         "reviewer_kind": "ai",
         "scope": "Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: sickness_net_basis.",
         "outcome": "corrected",
-        "sources": [],
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
         "findings": [
           "The net pay the sickness integration refers to is read as the gross daily quota with the INPS indemnity grossed up by the worker's INPS rate, IRPEF left out (maintainer decision of 2026-12-05)."
         ],
@@ -8022,13 +8125,11 @@
         "scope": "Recheck by a separate model in nine parts, each with its pages of the texts of 2010, 2012, 2014 and 2024 and the paths of this file: perimeter and pay; funds; hours; leave and fines; sickness, injury and maternity; notice and end; the pay tables of the small hotels; the laws on absences and holidays; the laws on the end, the TFR and the fines. The model read the texts first and the file after. Each difference was then read again on the page image by the process that keeps this file. It covers the paths checked as they stood before the corrections of 2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck, and not the values that entry wrote.",
         "independence": "separate_model",
         "checked": [
-          "coverage.notes.hires_2016_ramp",
           "entry_pay",
           "levels.A.fixed_allowances.IND_FUNZIONE_QUADRI",
           "levels.B.fixed_allowances.IND_FUNZIONE_QUADRI",
           "levels.base_salary",
           "levels.fixed_allowances",
-          "meta.other_subsectors",
           "parameters.employer_funds",
           "parameters.employer_options",
           "parameters.fourteenth_payment_day",
@@ -8130,14 +8231,12 @@
           "2026-11-07-ai-turismo-federalberghi-alberghi-minori-tables",
           "2026-11-10-ai-turismo-federalberghi-alberghi-minori-extra-hourly",
           "2026-11-13-ai-turismo-federalberghi-alberghi-minori-quadri-absorption",
-          "2026-11-13-ai-turismo-federalberghi-alberghi-minori-2016-ramp",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-fast-enrolment-fee",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-part-time-clauses",
           "2026-12-18-ai-turismo-federalberghi-alberghi-minori-leave-twenty-sixths",
           "2026-12-22-ai-turismo-federalberghi-alberghi-minori-gender-violence-leave",
           "2026-12-22-ai-turismo-federalberghi-alberghi-minori-commission-fee-permits",
           "2026-12-22-ai-turismo-federalberghi-alberghi-minori-seasonal-quadrifor",
-          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps",
           "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr",
           "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
           "2026-12-23-ai-turismo-federalberghi-alberghi-minori-inps-indemnity",
@@ -8150,7 +8249,8 @@
           "Corrected after it, no amount: the elements in place of the bilateral fee and of FAST start on 1 July 2024; art. 23 c. 1 of 2010 is legible on p. 66, against the note on EBNT; the note on the permits of a partial month.",
           "Not taken, declared in the file with their amounts: art. 114 bis still in force; the twelve months of FAST counted on the fund's year; the four hours of an extra as a rate and not a minimum; the 20% of the annexed beaches; the elastic allowance out of the TFR; the indemnity for a fixed term ended early out of the INPS base.",
           "4 October left out of the holidays in an absence: a difference only for staff paid by the hour (L. 90/1954 art. 3). The staff under the rule is paid by the month (arts. 150 and 151 of 2010) and the extras have a rate that takes in every institute (art. 155 c. 3).",
-          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions. The verbale on the hires of November 2016 was not given to it."
+          "Not verifiable by the model: the start of Quadrifor, the regulation of FAST, the agreement of art. 23 c. 5 on the joint commissions. The verbale on the hires of November 2016 was not given to it.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 35 to 33, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes.hires_2016_ramp, meta.other_subsectors). With them go 2 of the 17 ids of rechecks, whose list the entry no longer covers: 2026-11-13-ai-turismo-federalberghi-alberghi-minori-2016-ramp, 2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps."
         ]
       },
       {
@@ -8303,6 +8403,566 @@
           "UNVERIFIABLE: the individual elements in the hourly pay. Arts. 148, 150 and 151 allow it and do not settle it; the word verified said more than they prove, and the value is now marked as derived. The cap of a fine was not among its pages.",
           "4 November: that 'senza alcuna maggiorazione' bars the holiday premium alone is arguable, not compelled; ten hours of a level 4 are 98.20 in the other reading, in place of 127.66. The file declares both.",
           "The end of art. 114 bis is not established by the pages it read. The file declares both readings."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-renewal-increase",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Signing date and first tranche of the renewal that set the minimo tabellare in force, read in the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "renewals"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          }
+        ],
+        "findings": [
+          "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
+          "The minimo before the renewal of the hotels with one and two stars is the last table of the renewal of 18 January 2014 (p. 18, April 2016). The reduction of 2024 is smaller than that of 2016, so the increment of level 4 in July 2024 is EUR 71.09 against EUR 70.00 of the standard hotels: the difference of the two tables is taken."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-turismo-federalberghi-alberghi-minori-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 150 c. 1-2 of the 2010 text (page image), on the deduction of an unpaid absence past half of the month; the renewals of 2014 (text) and 5 July 2024 (OCR of the scan) searched for a change of the article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,100.39 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,169.16 EUR.",
+          "Neither renewal replaces art. 150.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-turismo-federalberghi-alberghi-minori-quas-first-year",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What QuAS charges in the year a quadro is enrolled: the regulations of 2026 and 2025 on the page images (art. 3 and the tables), the guide for the firms of November 2026 (pp. 13, 17, 19, 22), the FAQ of the fund and the article of the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "The worker's yearly 50.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 41.70 and bears 50.00, all in the payslip of March.",
+          "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 316.67, charged in March; hired on 20 March, 9 months, 285.00, where the file charged 10.",
+          "A quadro enrolled in an earlier year is charged as before, a twelfth a month."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-turismo-federalberghi-alberghi-minori-quas-first-year-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the first year in QuAS by a separate model, on the pages alone: regulations of 2026 and 2025 with the images of the tables, guide for the firms, FAQ and the article of the agreement. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-quas-first-year"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "MATCH: the worker's share of the first year is whole, 50.00, and the firm's is divided by the table: 10 months, 317.00, for 10 March, 9 for 20 March, 11 for 16 January, none from 16 December. It read the same rule in the regulation of 2025.",
+          "MATCH: nothing more and nothing back for who leaves in the year; part-timers, fixed terms and the trial period owe the same; a passage to quadro counts from its own day; the first employer of the year pays the year and a second one owes and withholds nothing.",
+          "MATCH: art. 144 of the renewal of 2024, on the image of p. 48: silent on the first year and on the payslip, no mention of the regulation. It read 389 for the firm from 2026: a stroke of a signature crosses the last figure, which is 380 on the page enlarged.",
+          "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 50.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
+          "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 380.00 to the 222.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
+          "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 50.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-turismo-federalberghi-alberghi-minori-permits-unpaid-absence",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paid permits in an absence without pay: art. 111 c. 9 (2010 text p. 115, agreement of 5 July 2024 p. 40) and art. 225 c. 1 (p. 183), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "An absence without pay took the permits only when the caller stated that it suspends the accrual: a month of unpaid leave of April 2026 still matured 8.67 hours, a strike too. Each day absent now takes a twenty-sixth: 0 for the month, 8.33 for a day, 7.00 for a week from Monday to Friday.",
+          "OPEN: for an absence that suspends the accrual the 13th, the 14th and the ferie count the days served over 26, so a day of February 2026 costs three twenty-sixths and one of July none, though art. 225 c. 2 keeps art. 160 c. 3 and art. 161 c. 5 as well."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-turismo-federalberghi-alberghi-minori-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Art. 160 c. 3 and art. 161 c. 5 (agreement of 5 July 2024, PDF pp. 45-46), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.ferie_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,688.98 to 1,548.23; a strike day to 1,683.57; from the 1st to the 15th to 1,618.61. Before, the caller had to state the suspension, and then a day of February cost three twenty-sixths and one of July none.",
+          "Art. 225 c. 1 (2010 text) (PDF p. 183): the ferie of a month worked in part mature in twenty-sixths. A day that suspends the accrual now takes 1/26 off the rateo, 2.0833 days of 2.1667; before it cost three twenty-sixths in February and nothing in July. The pages do not name the unpaid leave for the ferie: that it suspends them stays for the caller to state."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-turismo-federalberghi-alberghi-minori-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Hotel, arts. 160 and 161 (agreement of 5 July 2024, PDF pp. 45-46), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule",
+          "work_rules.leave_rules.ferie_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay, in the 13th and in the 14th; the parental leave stays in the 13th; the words decide, not a choice of the employer or of the worker.",
+          "OPEN: how the days become twenty-sixths. Counted from Monday to Saturday the reader has 12/26 or 13/26 of April as the file; it prefers the days worked of a week of five over 26, where a strike day of April would cost 5/26 of a rateo (28.85 of 150 euro) and not 1/26 (5.77). The file keeps the measure more favourable to the worker, the same as for the permits.",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.",
+          "Ferie: the reader confirms one twenty-sixth for a day of February and for one of July, 2.0833 days, and 1.0833 for a leave to the 15th of April. OPEN: the pages do not say which absences are not taken off the ferie."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-turismo-federalberghi-alberghi-minori-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 161 cc. 3-4 - Quattordicesima mensilità, p. 46 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-turismo-federalberghi-alberghi-minori-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 46 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-compared-with-hotels",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The file compared field by field with turismo-federalberghi, in production, whose rules it shares; arts. 69, 70, 148, 150 and 151 of the 2010 text (PDF pp. 96, 97, 134 and 135) read on the page images; the pay table compared with the one Confcommercio Vicenza publishes for the small hotels, July 2024.",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "work_rules.absence_rules",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://www.confcommerciovicenza.info/foto/RID/Alberghi_minori_36214_1.png",
+            "sha256": "deb82997e23c520656ad4c968332941a1174044cdb43be5820d30b997b0967b7"
+          }
+        ],
+        "findings": [
+          "No amount of a run changes. The rules differ from those of the hotels in the pay table alone (art. 152 c. 2 of 2024), which starts in July 2024.",
+          "The day of a horizontal part-timer was priced at 1/26 of the pay at his hours without the declaration the hotels have: it is now in the file, with the other reading. Level 4, 20 hours of 40, April 2026: 31.81, or 38.46 by the hour.",
+          "Two notes on the overtime of a holiday gave the amounts of the hotels: 127.66 and 147.29 by day, 157.11 and 176.75 at night, those the run pays.",
+          "The published table has the ten amounts of July 2024 and the allowance of the quadri, 75 and 70, that are in the file. It is a copy of the agreement, no payslip: it proves neither the net pay nor the contributions, the TFR and the cost."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The elements a firm that omits the ente bilaterale and the FAST owes: art. 23 c. 3 (PDF p. 13) and art. 163 c. 10 (p. 48).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "The 0.60% and the 14.00 a month were paid as sums apart: the overtime, the notice and the sickness did not hold them. They are now pay of the month: at level 4 ten hours of daytime overtime are 1.06 more for the 14.00. The 13th and the 14th do not change."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-turismo-federalberghi-alberghi-minori-element-in-pay-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The same clauses, on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "Confirmed on the clauses alone, arts. 23 c. 3 and 163 c. 10, which are the same for both kinds of hotel: the two sums are in every institute 'incluso il trattamento di fine rapporto'. The questions had the pay table of the other hotels: no amount of this file was read again."
+        ]
+      },
+      {
+        "id": "2026-12-25-ai-turismo-federalberghi-alberghi-minori-absence-hour",
+        "date": "2026-12-25",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts in the hotels with one and two stars, read on the page of the signed text (arts. 150 and 151): the price of the hour, and whether a clause stops the hours of a date at the day. The rule of the other hotels, on their own pay.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/172: 9.62 at level 4 in April 2026. Eight hours of one date stop at the 1/26, 63.61, not 76.92. A part-timer's day stated in hours takes his 1/26 too, 31.81 at 20 hours.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-turismo-federalberghi-alberghi-minori-absence-hour-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-absence-hour"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 172 for the 40-hour week (art. 151, p. 135) and the day the 26th, valid for the deduction of unpaid absences (art. 150 c. 2, p. 134): on 1,650.00 it finds 9.59 for one hour, 28.78 for three, 76.74 for eight at the hourly quota and 63.46 for the day.",
+          "OPEN: no page prices a part of a day. It lists the hour of art. 151, an eighth of the 26th (7.93 on 1,650.00) and a whole day, and says that the pages do not choose. The file takes the hour the CCNL prints, as for the other hotels.",
+          "MATCH: no clause it read stops the hours of a date at the day, or says which of the two amounts a whole day stated in hours takes: declared in the file as our reading."
+        ]
+      },
+      {
+        "id": "2026-12-25-gpt-turismo-federalberghi-alberghi-minori-small-hotels-recheck",
+        "date": "2026-12-25",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The two pay tables of the hotels with one and two stars (2014 p. 18, 2024 p. 43), the unpaid day (art. 150), the overtime on a holiday (arts. 127, 128, 219, 220) and the permits in an absence without pay (art. 111 c. 9, art. 225), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "renewals",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules.permits",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "rechecks": [
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-renewal-increase",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-quota-per-absent-day",
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-permits-unpaid-absence",
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-compared-with-hotels"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%2018%20gennaio%202014/ccnl%20turismo%2018%2001%2014%20versione%20guida.pdf",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          }
+        ],
+        "findings": [
+          "MATCH: the fifty amounts of 2024 and the ten of April 2016. Increase over 2016: 71.09 and 111.09 at level 4, 66.66 and 104.17 at level 5. Signed on 5 July 2024.",
+          "MATCH: a twenty-sixth of the monthly pay for each day without pay, seventeen days of July 2026 at level 4 are 1,104.33; no other divisor for a month of 27 working days. The day of a part-timer of 20 hours is a twenty-sixth of the pay in proportion: the reader took the column of May 2026, 32.48, and April 2026 is 31.81.",
+          "MATCH: overtime 30% by day and 60% at night, 20% on the holidays of art. 127, none of the 20% on an ordinary Sunday: 127.66 for ten hours of a weekday. On 15 August 147.29 by day and 176.75 at night with the percentages added, as the file has them. On 4 November 127.66 or 98.20, both declared.",
+          "OPEN: the pages do not say how the two percentages join. Compounded, 1.30 x 1.20 and 1.60 x 1.20, ten hours of 15 August would be 153.19 and 188.54. The file adds them, as for the other hotels (maintainer decision, 2026-12-23).",
+          "MATCH: no permits in a month without pay; 8.33 hours with one day absent and 7.00 with a week, counted in twenty-sixths. OPEN: art. 111 c. 8 counts a fraction of fifteen days or more as a whole month, and would leave 8.67 in both cases; the file follows art. 225, which is of the hotels.",
+          "MATCH: the lower pay is not of the cook, the waiter and the barman of level 5, nor of the staff of hostels, bed and breakfast and room rentals: they take the file of the other hotels."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-turismo-federalberghi-alberghi-minori-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: turismo-recheck and its second round (11 packets, 53 questions; questions first); QuAS and single clauses (4 packets, 46 questions; blind). Blind: the pages and the questions, without our values. Questions first: the answers were written before the values of the file were opened. The pay tables were read again blind on 26 December. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.18.text",
+          "coverage.notes.19.text",
+          "coverage.notes.2.text",
+          "coverage.notes.20.text",
+          "coverage.notes.21.text",
+          "coverage.notes.22.text",
+          "coverage.notes.23.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "entry_pay",
+          "levels.A.fixed_allowances.IND_FUNZIONE_QUADRI",
+          "levels.B.fixed_allowances.IND_FUNZIONE_QUADRI",
+          "levels.base_salary",
+          "levels.fixed_allowances",
+          "meta.other_subsectors",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.employer_options",
+          "parameters.equalisation_element",
+          "parameters.fourteenth_accrual",
+          "parameters.fourteenth_payment_day",
+          "parameters.health_funds",
+          "parameters.health_funds[quas]",
+          "parameters.hourly_pay",
+          "parameters.hourly_pay.rates",
+          "parameters.seasonal_supplement",
+          "parameters.seniority_increments",
+          "work_rules.absence_fine_cap",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.board_prices",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.maternity",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.permits",
+          "work_rules.notice",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.paid_training",
+          "work_rules.sickness_rules",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE_PT",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.union_dues"
+        ],
+        "rechecks": [
+          "2026-11-06-ai-turismo-federalberghi-alberghi-minori-apprentice-seniority",
+          "2026-11-07-ai-turismo-federalberghi-alberghi-minori-tables",
+          "2026-11-10-ai-turismo-federalberghi-alberghi-minori-extra-hourly",
+          "2026-11-13-ai-turismo-federalberghi-alberghi-minori-quadri-absorption",
+          "2026-11-13-ai-turismo-federalberghi-alberghi-minori-2016-ramp",
+          "2026-12-18-ai-turismo-federalberghi-alberghi-minori-fast-enrolment-fee",
+          "2026-12-18-ai-turismo-federalberghi-alberghi-minori-part-time-clauses",
+          "2026-12-18-ai-turismo-federalberghi-alberghi-minori-leave-twenty-sixths",
+          "2026-12-22-ai-turismo-federalberghi-alberghi-minori-gender-violence-leave",
+          "2026-12-22-ai-turismo-federalberghi-alberghi-minori-commission-fee-permits",
+          "2026-12-22-ai-turismo-federalberghi-alberghi-minori-seasonal-quadrifor",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-perimeter-and-gaps",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-supplement-tfr",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-absences-and-early-end",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-inps-indemnity",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-average-hours-expired",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-readings-not-taken",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-independent-recheck",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-rest-day-overtime-superminimo",
+          "2026-12-23-ai-turismo-federalberghi-alberghi-minori-quota-per-absent-day",
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-quas-first-year",
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-permits-unpaid-absence",
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-unpaid-periods",
+          "2026-12-24-ai-turismo-federalberghi-alberghi-minori-fourteenth-accrual",
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-compared-with-hotels",
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-element-in-pay",
+          "2026-12-25-ai-turismo-federalberghi-alberghi-minori-absence-hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
+            "sha256": "a84052fc9e3063cf5379ae1e6374eaa0cbfdcd6de5abaf57513b0395805dea0b"
+          },
+          {
+            "url": "http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf",
+            "sha256": "47f71f5f3f9eb7975837a888f08f8694ca5b1d9e403c85226446c080b7e0f9e4"
+          },
+          {
+            "url": "https://www.federalberghi.it/ccnl/ccnl-turismo-20-febbraio-2010.aspx",
+            "sha256": "efa7c43d517ca4be8d13c5ec48cd48cb4106a88262231dbabdd92cc54adfb0a5"
+          },
+          {
+            "url": "https://www.federalberghi.it/download/download.aspx?file=240a858d-9cdd-492d-b6d0-c88cdc96e524&listId=d04a4141-fcf1-42a7-a41e-a14861df68d4",
+            "sha256": "c81ff0334a9dbed9ec45136ced81d7e1db51a3d0f082badf511969a1fd049356"
+          },
+          {
+            "url": "https://www.lavoro.gov.it/temi-e-priorita/orientamento-e-formazione/focus-on/Apprendistato/Documents/turismo-assoturismo.pdf",
+            "sha256": "9785d1f8ad113da809ed760ddb4339fbfbe61e368c77307c15bc8be18f8db4ac"
+          }
+        ],
+        "findings": [
+          "parameters.health_funds, QuAS 2026: one of the readers gave 389 a year. The page image, read again at 300 dpi, has 380, as in the file.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 12: the caller declares the hours; for night workers 23:30 to 6:30 as art. 218 says.",
+          "Words corrected on 26 December 2026, no value changed: meta.other_subsectors: the 2010 scope has eight points, not seven.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: parameters.renewals (was renewals).",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.",
+          "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.hires_2016_ramp is note 11."
         ]
       }
     ]

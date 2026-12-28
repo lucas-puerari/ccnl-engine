@@ -40,6 +40,7 @@ _ZERO = Decimal(0)
 #: Hours within the normal week, whose pay is not that of overtime.
 _WITHIN_NORMAL_HOURS = frozenset({
     OvertimeKind.SUPPLEMENTARY,
+    OvertimeKind.SUPPLEMENTARY_NIGHT,
     OvertimeKind.ELASTIC_PLACEMENT,
     OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE,
     OvertimeKind.ELASTIC_INCREASE,
@@ -49,6 +50,7 @@ _WITHIN_NORMAL_HOURS = frozenset({
     OvertimeKind.MULTIWEEK_SUDDEN,
     OvertimeKind.MULTIWEEK_SUDDEN_SATURDAY,
     OvertimeKind.UNION_MEETING,
+    OvertimeKind.TRAINING,
 })
 
 type _PaidEvent = OvertimeEvent | NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent

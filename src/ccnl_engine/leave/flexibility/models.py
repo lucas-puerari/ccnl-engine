@@ -29,13 +29,32 @@ class FlexibilityBand(BaseModel):
 
     Attributes:
         up_to_hours: Hours worked in the week the band reaches, included.
-        minutes: Minutes of permit the week earns.
+        minutes: Minutes of permit the week earns; 0 for a programme that owes
+            none.
+        programme_weeks: Weeks a year of the programme, when they tell it
+            from another of the same hours; ``None`` when they do not.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     up_to_hours: Decimal = Field(gt=0)
-    minutes: Decimal = Field(gt=0)
+    minutes: Decimal = Field(ge=0)
+    programme_weeks: int | None = Field(default=None, ge=1)
+
+    def of_programme(
+        self, worked: Decimal, hours: Decimal | None, weeks: int | None
+    ) -> bool:
+        """Return whether the band can be the one of a week of ``worked`` hours.
+
+        Returns:
+            ``True`` when the band reaches the week and is of the stated
+            ``hours`` and ``weeks`` of the programme, those stated.
+        """
+        return (
+            worked <= self.up_to_hours
+            and hours in {None, self.up_to_hours}
+            and (weeks is None or self.programme_weeks in {None, weeks})
+        )
 
 
 class FlexibilityPermits(BaseModel):
@@ -49,10 +68,14 @@ class FlexibilityPermits(BaseModel):
         by_programme: Whether the band is the one of the programme agreed
             for the year (Commercio FIMAA protocol art. 5: point 1 up to 44
             hours, point 2 up to 48) and not of the hours of the week.
+        calendar_year: Whether the permits are of the calendar year of the week
+            and not of the year of the programme (Commercio arts. 141-142: an
+            increase of the "monte ore annuo dei permessi retribuiti di cui
+            all'art. 161").
         payout_months_after: Months after the last month of the programme
             year whose pay settles the hours not taken.
         premium_band: Code of the overtime band whose premium the hours
-            not taken are paid with.
+            not taken are paid with; ``None`` for no premium.
         provenance: Source of the clause.
     """
 
@@ -61,8 +84,9 @@ class FlexibilityPermits(BaseModel):
     normal_weekly_hours: Decimal = Field(gt=0)
     bands: tuple[FlexibilityBand, ...] = Field(min_length=1)
     by_programme: bool = False
+    calendar_year: bool = False
     payout_months_after: int = Field(ge=0, le=12)
-    premium_band: str
+    premium_band: str | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -73,35 +97,53 @@ class FlexibilityPermits(BaseModel):
             raise ValueError(msg)
         return self
 
-    def hours_for(self, worked: Decimal, programme: Decimal | None = None) -> Decimal:
-        """Return the permit hours a week of ``worked`` hours earns.
+    def programme_month(self, stated: int | None) -> int | None:
+        """Return the first month of the year the permits belong to.
+
+        Returns:
+            January for permits of the calendar year, else the ``stated``
+            month of the programme.
+        """
+        return 1 if self.calendar_year else stated
+
+    def candidates(
+        self, worked: Decimal, hours: Decimal | None = None, weeks: int | None = None
+    ) -> tuple[FlexibilityBand, ...]:
+        """Return the bands a week of ``worked`` hours can earn the permit of.
 
         Args:
             worked: Hours worked in the week.
-            programme: Weekly limit of the programme, for a CCNL that sets
-                the permit ``by_programme``; ``None`` when not stated.
+            hours: Weekly limit of the programme, ``None`` when not stated.
+            weeks: Weeks a year of the programme, ``None`` when not stated.
 
         Returns:
-            The minutes of the band of ``programme``, or of the first band
-            reaching ``worked`` without one, in hours; 0 up to the normal
-            hours and beyond the last band.
+            The bands of the programmes stated that reach the week; none up
+            to the normal hours.
         """
         if worked <= self.normal_weekly_hours:
-            return _ZERO
-        reached = worked if programme is None else programme
-        band = next((b for b in self.bands if reached <= b.up_to_hours), None)
-        return _ZERO if band is None else band.minutes / _MINUTES
+            return ()
+        return tuple(b for b in self.bands if b.of_programme(worked, hours, weeks))
 
-    def needs_programme(self, worked: Decimal) -> bool:
-        """Return whether the programme changes what the week earns.
+    def hours_for(
+        self, worked: Decimal, hours: Decimal | None = None, weeks: int | None = None
+    ) -> Decimal:
+        """Return the permit hours a week of ``worked`` hours earns.
+
+        Returns:
+            The minutes of the first of :meth:`candidates`, in hours; 0
+            without one.
+        """
+        found = self.candidates(worked, hours, weeks)
+        return found[0].minutes / _MINUTES if found else _ZERO
+
+    def needs_programme(
+        self, worked: Decimal, hours: Decimal | None = None, weeks: int | None = None
+    ) -> bool:
+        """Return whether what is not stated changes what the week earns.
 
         Returns:
             ``True`` for a CCNL that sets the permit ``by_programme`` and a
-            week over the normal hours that a lower band than the last
-            reaches: a programme of a higher limit would earn more.
+            week two programmes of different permits can be of.
         """
-        return (
-            self.by_programme
-            and len(self.bands) > 1
-            and self.normal_weekly_hours < worked <= self.bands[-2].up_to_hours
-        )
+        found = self.candidates(worked, hours, weeks)
+        return self.by_programme and len({b.minutes for b in found}) > 1

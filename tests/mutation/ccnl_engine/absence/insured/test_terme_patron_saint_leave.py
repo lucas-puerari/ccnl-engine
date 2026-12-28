@@ -34,10 +34,12 @@ from ccnl_engine.sickness.holiday.category.rules import (
     HOLIDAY_CATEGORY_UNKNOWN,
     category_holidays,
 )
+from ccnl_engine.sickness.holiday.rules import covered_holidays
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
+    from ccnl_engine.sickness.integration.models import SicknessRules
 
 _ID = "aziende-termali-federterme"
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
@@ -87,13 +89,16 @@ def test_a_known_category_or_no_work_rules_leaves_no_day_open() -> None:
     ccnl, calendar = load_ccnl(_ID), load_national_holidays()
     bare = ccnl.model_copy(update={"work_rules": None})
 
-    assert category_holidays(ccnl, None, calendar, 2026, _EMPLOYER) == {
+    def covered(rules: SicknessRules) -> frozenset[date]:
+        return covered_holidays(rules, calendar, 2026, _EMPLOYER)
+
+    assert category_holidays(ccnl, None, covered) == {
         _SAINT.replace(year=y)
         for y in (2024, 2025, 2026)
         if _SAINT.replace(year=y).weekday() != 6
     }
-    assert category_holidays(ccnl, _O, calendar, 2026, _EMPLOYER) == frozenset()
-    assert category_holidays(bare, None, calendar, 2026, _EMPLOYER) == frozenset()
+    assert category_holidays(ccnl, _O, covered) == frozenset()
+    assert category_holidays(bare, None, covered) == frozenset()
 
 
 def _leave(category: WorkerCategory | None) -> PeriodResult:

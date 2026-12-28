@@ -8,6 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.fund.contractual.deferral.models import ContributionDeferral
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 
@@ -256,9 +257,8 @@ class ContractualFundContribution(BaseModel):
         not_enrolled_monthly: Amount a month added for a worker not enrolled
             voluntarily (Previambiente: the 10 EUR of c. 11, beside the 5
             EUR insurance of c. 13 every member owes).
-        minimum_fixed_term_months: A fixed-term employment that lasts no
-            more than these months owes nothing; ``None`` when the clause
-            sets no minimum.
+        deferral: Start of the contribution of a new hire past the first
+            months; ``None`` when it is owed from the first one.
         hourly_by_level: Amount per ordinary hour worked for each level, for
             the ``hourly_categories`` (Prevedi: the operai), rounded to the
             euro a month; ``apprentice_hourly`` the one of an apprentice.
@@ -279,7 +279,7 @@ class ContractualFundContribution(BaseModel):
     extra_months: bool = False
     part_time_proportional: bool | None = None
     whole_in_partial_month: bool = False
-    minimum_fixed_term_months: int | None = Field(default=None, ge=1)
+    deferral: ContributionDeferral | None = None
     hourly_by_level: dict[str, TimeSeries] | None = None
     hourly_categories: tuple[WorkerCategory, ...] | None = None
     apprentice_hourly: TimeSeries | None = None

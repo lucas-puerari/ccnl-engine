@@ -104,6 +104,16 @@ def test_hours_that_make_no_whole_day_are_rejected(
     )
 
 
+def test_the_hours_of_a_month_need_no_whole_day() -> None:
+    """Studi art. 114, 174 hours a month, 5.8 a day: 4 hours are 20/29 of one."""
+    with pytest.raises(InvalidInputError, match="whole days"):
+        allocate_hours(_leave("4"), _RATES, Decimal("5.8"))
+    days, _ = allocate_hours(_leave("4", "8"), _RATES, Decimal("5.8"), whole=False)
+    assert [days.share(d) for d in days.pieces] == [Fraction(20, 29), Fraction(40, 29)]
+    # 12 hours of a month of 174 at 80% of 30 days of 100.
+    assert hours_indemnity(days, *_MARCH, Decimal(100)) == Decimal("165.52")
+
+
 def test_the_criterion_keeps_its_pairs() -> None:
     """Two half days are one day of leave, each half at its rate."""
     days, _ = allocate_hours(_leave("4", "4"), _RATES)

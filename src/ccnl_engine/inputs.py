@@ -29,6 +29,7 @@ from ccnl_engine.calendar.inputs import (
 )
 from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.calendar.payment.models import PaymentId
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
@@ -50,8 +51,9 @@ from ccnl_engine.employer.inputs import (
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.duties.inputs import HigherDuties
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -77,6 +79,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.interchange.request.serializers import (
     request_from_json,
     request_to_json,
@@ -102,6 +105,10 @@ from ccnl_engine.pension_fund.inputs import (
     PensionFundEnrolment,
 )
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
+from ccnl_engine.personal_withholding.damage.inputs import (
+    DamageClaim,
+    DamagedThing,
+)
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -144,6 +151,8 @@ __all__ = [
     "ContributionExemption",
     "ContributionHistory",
     "CurrentYearTaxFacts",
+    "DamageClaim",
+    "DamagedThing",
     "DeferredShortfall",
     "Dependent",
     "DependentRelationship",
@@ -161,6 +170,10 @@ __all__ = [
     "FamilyComposition",
     "FixedTerm",
     "ForeignTaxPaid",
+    "FundRate",
+    "FundRateBase",
+    "HigherDuties",
+    "HomeWorkFacts",
     "ImpatriatiRegime",
     "ImportedRatei",
     "InailCoverage",
@@ -168,6 +181,7 @@ __all__ = [
     "IndividualElement",
     "InpsBaseYtd",
     "LeaveBalance",
+    "LevelHours",
     "LodgingHeating",
     "MothersExemption",
     "NaspiCase",

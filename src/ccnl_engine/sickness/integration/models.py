@@ -2,7 +2,7 @@
 
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -15,13 +15,16 @@ from ccnl_engine.sickness.comporto.models import (
     ComportoWindow,
     check_windows,
 )
+from ccnl_engine.sickness.event.models import EventPay, YearBandPay
 from ccnl_engine.sickness.holiday.models import SicknessHoliday
 from ccnl_engine.sickness.integration.band.models import SicknessDayBand
 from ccnl_engine.sickness.integration.condition.models import CarenzaByEvent
 from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
+from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
 from ccnl_engine.sickness.integration.hourly import HourlyEmployerIntegration
 from ccnl_engine.sickness.integration.share import FixedTermDailyShare
 from ccnl_engine.sickness.integration.tier import SicknessTier
+from ccnl_engine.sickness.owed.models import OwedSickPay
 from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
@@ -32,10 +35,8 @@ _DEFAULT_MAX_DAYS = 180
 class SicknessRules(BaseModel):
     """Layer 3 rules for sick leave (malattia ordinaria) integration.
 
-    Defines how the CCNL supplements the statutory INPS indemnity during
-    illness.  The engine computes INPS indemnity from the bundled rate
-    file; ``carenza_integration_rate`` and ``full_pay_integration_rate``
-    determine the company's share on top.
+    What the CCNL adds to the INPS indemnity of the bundled rate file:
+    ``carenza_integration_rate`` and ``full_pay_integration_rate`` on top.
 
     The CCNL tier and the comporto are counted either on the days of one
     episode and the relapses it continues (``tiers`` and
@@ -44,22 +45,18 @@ class SicknessRules(BaseModel):
 
     Attributes:
         carenza_integration_rate: Fraction of gross daily pay the company
-            covers during the waiting period (days 1-``carenza_days``).
-            ``1.0`` = full pay; ``0.0`` = no company coverage.  With
+            covers during the waiting period (days 1-``carenza_days``).  With
             ``cumulation`` the waiting day takes the lower of this rate and
             the rate of the day.
         full_pay_integration_rate: Target fraction of gross daily pay the
             worker should receive during INPS-covered days.  The company
-            pays the difference above the INPS indemnity.  ``1.0`` = 100%
-            guaranteed by the CCNL (company tops up to full gross).
-            Used as flat fallback when ``tiers`` is empty or cumulative
-            context is unavailable.
+            pays the difference above the INPS indemnity.  The flat rate
+            without ``tiers`` or the cumulated history.
         tiers: Optional list of month-gated integration tiers for CCNLs
-            that reduce the integration rate after several months of
-            sickness (e.g. 100% for months 1-9, 90% for months 10-12).
+            that reduce the rate after months of sickness.
         day_bands: Day-gated integration bands, for CCNLs that set the rate
-            by the day of the episode; a day in a band takes its rate
-            before any tier.
+            by the day of the episode, before any tier.
+        entitlement: From when the CCNL pays, by service and length.
         serious_day_bands: Rates of the added days of a serious illness.
         excluded_treatment_days: Stated treatment days are out of the comporto.
         comporto_calendar_year: Whether ``max_duration_days`` counts the
@@ -69,13 +66,13 @@ class SicknessRules(BaseModel):
         integration_year_days: Sick days of the calendar year, every
             episode summed, the CCNL integrates; a later day of the year has
             no integration and no carenza, the comporto unchanged (Pulizia
-            artigianato art. 44: "per la durata massima di 180 giorni
-            nell'anno solare (1° gennaio - 31 dicembre)"); ``None`` for none.
+            artigianato art. 44: "180 giorni nell'anno solare").
         integration_year_hospital_exempt: Whether the days of a hospital
             stay neither count towards ``integration_year_days`` nor lose
             the integration past it (CED apprentices, accordo 2012 art. 17).
         comporto_windows: Comporto summed over the months before the day,
             by seniority, on top of ``max_duration_days`` for one illness.
+        continuous_comporto_days: Unbroken absence past which a notice says so.
         comporto_bands: Comporto of one illness by seniority, in place of
             ``max_duration_days`` (ABI Art. 66 c. 1).
         comporto_by_equity: The CCNL sets no window and the law none (art.
@@ -90,24 +87,19 @@ class SicknessRules(BaseModel):
         last_period_minimum: Statutory pay the last illness keeps past the
             comporto of ``comporto_windows`` (ABI Art. 66 c. 3), if any.
         carenza_by_event: Lower carenza from the n-th event of the year.
+        event_pay: The whole pay by the event, or by the sick day, of the year.
         full_from_first_day_over: An illness longer than this many days pays
             every day in full, overriding the short-illness bands and carenza.
         full_from_first_day_until: Last day the retroactive full pay covers.
         disabled_comporto_days: Comporto of a certified disabled worker.
-        carenza_min_days: The carenza is paid only when the sickness lasts
-            more than this many calendar days (Pubblici esercizi FIPE
-            Art. 190: "qualora la durata della malattia superi i cinque
-            giorni"); ``None`` pays it whatever the length.
+        carenza_min_days: The carenza is paid only when the sickness lasts more
+            than this many calendar days (FIPE art. 190), ``None`` always.
         carenza_first_day_min_days: The first waiting day is paid only when
-            the sickness lasts more than this many calendar days, the others
-            whatever the length (Turismo Art. 228 c. 5: "a carico del
-            lavoratore per il primo giorno [...] Nel caso però che la
-            malattia sia riconosciuta per il periodo eccedente i detti tre
-            giorni l'intero periodo di carenza sarà a carico del datore");
-            ``None`` pays it as the other waiting days.
-        integration_follows_indemnity: No integration of an indemnity INPS
-            denies, first waiting day included, nor of the part INPS does not
-            pay in hospital (Turismo art. 228 cc. 4-5).
+            the sickness lasts more than this many calendar days (Turismo
+            art. 228 c. 5); ``None`` pays it as the others.
+        integration_follows_indemnity: No integration of an indemnity INPS denies,
+            nor of the part it does not pay in hospital (Turismo art. 228 cc. 4-5).
+        waiting_days_follow_indemnity: With it, no waiting day either.
         seasonal_advanced: Whether the employer advances the INPS indemnity to
             a seasonal worker too (:mod:`..seasonal.rules`); ``None``: not read.
         max_duration_days: Calendar days after which sick leave exceeds the
@@ -121,23 +113,20 @@ class SicknessRules(BaseModel):
         apprentices_excluded: The company owes apprentices no integration
             and no carenza (Commercio Art. 187: "né agli apprendisti").
         hospital_employer_share: Share of the gross daily pay the employer
-            pays on each day of a hospital stay within the comporto
-            (``SicknessEpisode.hospital_stays``): on top of the INPS share of
-            an indemnified day, and at least this share on a waiting day
-            (Commercio Art. 54 b: "un'indennità a carico del datore di
-            lavoro, pari al 60% della retribuzione lorda", "oltre a quanto
-            previsto dalla legislazione vigente"); ``None`` without it.
+            pays on each day of a hospital stay within the comporto: on top
+            of the INPS share of an indemnified day, at least this share on a
+            waiting day (Commercio art. 54 b); ``None`` without it.
         after_probation: The CCNL treatment starts after the periodo di
             prova (``EmploymentPeriod.probation_until``; Commercio Art. 54:
-            "a decorrere dal superamento del periodo di prova"): a day of the
-            probation has the INPS share alone.
+            "a decorrere dal superamento del periodo di prova"): a day of it has
+            the INPS share alone; ``apprentices`` for them only (UNEBA art. 22).
         hourly_employer_integration: Direct employer coefficients on a
             separate hourly base and one sixth of contracted weekly hours,
             independent of the INPS daily quota and statutory indemnity.
         employer_share: Share of the daily pay the employer adds to the
             INPS indemnity it pays, in place of a target rate (Pubblici
-            esercizi art. 250: 'una integrazione [...] pari al 28 per cento
-            della retribuzione'); none when INPS pays nothing.
+            esercizi art. 250: 28%); none when INPS pays nothing.  A holiday
+            of ``holiday`` reaches its own target all the same.
         rate_of_integration: Whether a rate below the full pay is a share of
             the integration up to the full pay, not of the pay (Esercizi
             cinematografici art. 64: "il 50% della integrazione datoriale").
@@ -168,6 +157,7 @@ class SicknessRules(BaseModel):
         daily_divisor_method: Daily quota of a sick day when not the
             absence rules' (lavoro domestico: calendar days, in thirtieths).
         holiday: The target of a national holiday in the sickness.
+        owed: Elements out of the treatment, and its loss by a missed check.
         short_absence_deductions: Deductions and double counting of the
             short events of a year (Igiene ambientale art. 43 G), applied
             when the employer states the option; ``None`` for none.
@@ -184,32 +174,43 @@ class SicknessRules(BaseModel):
     full_pay_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     tiers: tuple[SicknessTier, ...] = Field(default=())
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())
+    entitlement: SicknessEntitlement | None = None
     serious_day_bands: tuple[SicknessDayBand, ...] = Field(default=())
+    serious_therapy_only: bool = False
+    other_serious_comporto_days: int | None = Field(default=None, ge=1)
+    therapy_comporto_days: int | None = Field(default=None, ge=1)
+    other_serious_provenance: RuleProvenance | None = None
+    serious_therapy_provenance: RuleProvenance | None = None
     excluded_treatment_days: bool = False
     comporto_calendar_year: bool = False
     integration_year_days: int | None = Field(default=None, ge=1)
     integration_year_hospital_exempt: bool = False
     comporto_windows: tuple[ComportoWindow, ...] = ()
     comporto_bands: tuple[ComportoBand, ...] = ()
+    continuous_comporto_days: int | None = Field(default=None, ge=1)
     comporto_by_equity: bool = False
     comporto_per_illness: bool = False
     window_alternative: tuple[ComportoWindow, ...] = ()
     last_period_minimum: LastPeriodMinimum | None = None
     carenza_by_event: CarenzaByEvent | None = None
+    event_pay: EventPay | YearBandPay | None = None
     full_from_first_day_over: int | None = Field(default=None, ge=1)
     full_from_first_day_until: int | None = Field(default=None, ge=1)
     disabled_comporto_days: int | None = Field(default=None, ge=1)
     carenza_min_days: int | None = Field(default=None, ge=1)
     carenza_first_day_min_days: int | None = Field(default=None, ge=1)
     integration_follows_indemnity: bool = False
+    waiting_days_follow_indemnity: bool = False
     seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
+    single_episode_comporto_days: int | None = Field(default=None, ge=1)
+    single_episode_comporto_provenance: RuleProvenance | None = None
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False
     counted_indemnity: CountedIndemnity = CountedIndemnity.WHOLE
     apprentices_excluded: bool = False
     hospital_employer_share: Decimal | None = Field(default=None, gt=0, le=1)
-    after_probation: bool = False
+    after_probation: bool | Literal["apprentices"] = False
     permanent_only: bool = False
     employer_share: Decimal | None = Field(default=None, ge=0, le=1)
     rate_of_integration: bool = False
@@ -224,6 +225,7 @@ class SicknessRules(BaseModel):
     inps_regime: str | None = None
     daily_divisor_method: DailyDivisorMethod | None = None
     holiday: SicknessHoliday | None = None
+    owed: OwedSickPay | None = None
     short_absence_deductions: ShortSicknessDeductions | None = None
     provenance: RuleProvenance | None = None
     changes: tuple["SicknessRulesChange", ...] = ()
@@ -247,6 +249,7 @@ class SicknessRules(BaseModel):
             self.comporto_calendar_year
             or self.integration_year_days is not None
             or self.carenza_by_event is not None
+            or self.event_pay is not None
         )
 
     @model_validator(mode="after")

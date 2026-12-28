@@ -2,31 +2,33 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection, Iterable
 from datetime import date
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.absence.inputs import DISCIPLINARY_SUSPENSION
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["AddedHolidays", "ExHolidayPay", "SundayHolidayPay", "WeekDaysDivisor"]
 
 _SUNDAY = 6
+#: The festa nazionale, 25 April and 1 May (L. 260/1949 art. 5).
+STATUTORY = frozenset({"04-25", "05-01", "06-02"})
 
 
 class ExHolidayPay(BaseModel):
     """The pay of the ex holiday of 4 November in a month of the CCNL's own.
 
-    Chimica art. 13 pays, "in occasione del pagamento della retribuzione del
-    mese di agosto, a fronte della ex festività del 4 novembre", 8/173 of
+    Ceramica industria pays, "in occasione del pagamento della retribuzione
+    del mese di agosto a fronte della ex festività del 4 novembre", 8/173 of
     the monthly pay, in place of the treatment of a holiday on a Sunday.
 
     Attributes:
         month: The month whose pay carries it.
-        hours: The hours of hourly pay it is (Chimica: 8).
-        hourly_divisor: The divisor of the hourly pay (Chimica: 173).
+        hours: The hours of hourly pay it is (Ceramica: 8).
+        hourly_divisor: The divisor of the hourly pay (Ceramica: 173).
         provenance: The CCNL clause.
     """
 
@@ -77,20 +79,9 @@ class SundayHolidayPay(BaseModel):
             4 November, celebrated on the first Sunday of November (L.
             54/1977 art. 1 c. 2), paid with the same quota.
         divisor: The divisor of the daily pay the clause names (Chimica
-            art. 20 point 4: 25); ``None`` for the CCNL absence divisor.
+            art. 16 point 2: 25); ``None`` for the CCNL absence divisor.
         excluded: The allowance codes the clause leaves out of the monthly
             pay (Concia art. 46 lett. g: the quadri function allowance).
-        day_excluded: The codes a holiday leaves out in place of
-            ``excluded``, by day code (Chimica art. 12: Easter on the
-            "retribuzione globale di fatto", the other holidays on the pay
-            of art. 15 punto 1); ``11-04`` also sets the pay of
-            ``ex_november_fourth`` (art. 13: "8/173 della retribuzione di
-            fatto").
-        global_pay_days: The day codes whose quota also counts the night
-            and shift supplements of the month (``NightShiftEvent``,
-            ``ShiftWorkEvent``), as part of the "retribuzione globale di
-            fatto" (Chimica art. 12, Easter: maintainer decision of
-            2026-12-07, worker-favourable reading).
         ex_november_fourth: The pay of 4 November in another month and
             share, in place of the quota of ``11-04``.
         on_rest_day: The clause pays the holidays falling on the worker's
@@ -99,6 +90,9 @@ class SundayHolidayPay(BaseModel):
             settimanale [...] dovrà essere corrisposta una giornata di
             retribuzione"), and ``11-04`` on 4 November itself (art. 128 c.
             4); the statutory holidays on a Sunday stay paid by the law.
+        rest_day_banked: A listed holiday on a weekly rest day other than
+            Sunday gives a banked day of rest and no pay (:mod:`~.banked.rules`;
+            UNEBA art. 54).  Not with ``on_rest_day``.
         on_saturday: The clause also pays listed holidays falling on Saturday.
         on_coincident_holiday: The clause also pays a listed holiday falling
             on another national holiday, regardless of weekday.
@@ -125,7 +119,8 @@ class SundayHolidayPay(BaseModel):
             "1/6 dell'orario contrattuale", 6); the week is the one of the
             hourly divisor, 40 hours without one (D.Lgs. 66/2003 art. 3).
         ccnl_days: Days of the CCNL outside the national calendar it pays
-            like its holidays (``MM-DD``; Marittimi art. 12: ``08-16``).
+            like its holidays (``MM-DD``, ``ascension`` or ``corpus_domini``;
+            Marittimi art. 12: ``08-16``), once when it is a holiday too.
         half_days: Days owing half a quota (``MM-DD`` or ``good_friday``;
             Marittimi art. 12 c. 5: the semifestive days).
         sunday_paid: The day codes paid when the holiday falls on a Sunday, in
@@ -140,6 +135,24 @@ class SundayHolidayPay(BaseModel):
             lavorativa"); the pay of the month holds the others.
         unpaid_in_suspension: Day codes not paid on a day of a disciplinary
             suspension (:mod:`~.suspension.rules`; Turismo art. 127 c. 6).
+        unpaid_reasons: The ``AbsenceEvent.reason`` codes of the absences those
+            days are not paid in (Commercio art. 157: also an unjustified
+            absence and any other cause imputable to the worker).
+        former_days: Days no longer a holiday whose service is paid a further
+            daily quota (:mod:`~.further.rules`; Portieri art. 79, nota).
+        former_days_by_hour: Days no longer a holiday (``MM-DD``) paid as the hours
+            of one, out of the percentages, to a worker paid by the hour
+            (:mod:`~.former.services`; Edilizia ANCE art. 17: 4 November).
+        paid_in_sickness: Whether a listed holiday in a sickness is paid a
+            further daily quota beside the pay of the sickness (art. 79 c. 4).
+        paid_in_ferie: Whether a listed weekday holiday inside a span of ferie
+            pays an extra daily quota (Vigilanza art. 85).
+        permit_on_request: Day codes whose further day the worker may take as a
+            paid permit instead (:mod:`~.permit.rules`; FISM art. 65).
+        statutory_only_roles: Roles (``Employment.roles``) the clause does not
+            pay: their holders keep the civil holidays of the law, at the quota
+            of the clause (Chimica art. 11: the day more is for the "lavoratore
+            giornaliero" and the "addetto al turno 2x5 o 2x6").
         by_category: The clause of a worker category in place of this one
             (operai paid in hours, impiegati a 26th); on a CCNL that has it
             an unknown category reads no clause.
@@ -155,10 +168,9 @@ class SundayHolidayPay(BaseModel):
     added_from: tuple[AddedHolidays, ...] = ()
     divisor: Decimal | None = Field(default=None, gt=0)
     excluded: frozenset[str] = frozenset()
-    day_excluded: dict[str, frozenset[str]] = Field(default_factory=dict)
-    global_pay_days: frozenset[str] = frozenset()
     ex_november_fourth: ExHolidayPay | None = None
     on_rest_day: bool = False
+    rest_day_banked: bool = False
     on_saturday: bool = False
     on_coincident_holiday: bool = False
     exclude_compensatory_rest_day: bool = False
@@ -172,6 +184,14 @@ class SundayHolidayPay(BaseModel):
     sunday_paid: tuple[str, ...] | None = None
     unworked_day_levels: tuple[str, ...] = ()
     unpaid_in_suspension: tuple[str, ...] = ()
+    unpaid_reasons: tuple[str, ...] = (DISCIPLINARY_SUSPENSION,)
+    former_days: tuple[str, ...] = ()
+    former_days_on_request: bool = False
+    former_days_by_hour: tuple[str, ...] = ()
+    paid_in_sickness: bool = False
+    paid_in_ferie: bool = False
+    permit_on_request: tuple[str, ...] = ()
+    statutory_only_roles: tuple[str, ...] = ()
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)
     legacy_section: SundayHolidayPay | None = None
     provenance: RuleProvenance
@@ -190,21 +210,14 @@ class SundayHolidayPay(BaseModel):
         )
         return frozenset((*self.holidays, *added))
 
-    def own_exclusions(
-        self, found: Iterable[tuple[str, date]], days: Collection[date]
-    ) -> dict[date, frozenset[str]]:
-        """Return the paid ``days`` of ``found`` that leave out codes of their own.
-
-        A code the clause does not pay on its day leaves nothing out: 4
-        November, celebrated on the first Sunday of November, falls on 1
-        November 2026, whose quota is the one of ``11-01``.
+    def for_roles(self, roles: frozenset[str] | None) -> SundayHolidayPay:
+        """Return the clause as it pays a worker holding ``roles``.
 
         Returns:
-            Each of ``days`` of a code of :attr:`day_excluded` the clause pays
-            on it, with its codes.
+            The clause itself, or for a holder of one of
+            ``statutory_only_roles`` its civil holidays of the law alone.
         """
-        return {
-            d: self.day_excluded[c]
-            for c, d in found
-            if c in self.day_excluded and d in days and c in self.holidays_on(d)
-        }
+        if not roles or roles.isdisjoint(self.statutory_only_roles):
+            return self
+        law = tuple(code for code in self.holidays if code in STATUTORY)
+        return self.model_copy(update={"holidays": law, "added_from": ()})

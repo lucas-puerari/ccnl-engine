@@ -2,7 +2,8 @@
 
 Every CCNL of the bundle is run once, for its first level, on a regular run
 of June 2026 with no event, for a worker resident in Milan with no
-dependant, no role, not enrolled in a pension fund and who waived the
+dependant, no role, not enrolled in a pension fund, hired on 1 January 2026
+with no month lost of the period an una tantum covers, and who waived the
 renewal regime of L. 199/2025 art. 1 c. 7 in writing
 (:mod:`tests.integration.ccnl_engine.irpef.declaration.builders`).  A run the
 engine rejects before
@@ -29,6 +30,7 @@ from ccnl_engine import (
 )
 from ccnl_engine.inputs import (
     ContributableHours,
+    EmploymentPeriod,
     FamilyComposition,
     NoPensionFund,
     Permanent,
@@ -74,6 +76,8 @@ def _june(engine: PayrollEngine, slug: str, level: str) -> PeriodResult | None:
                     roles=frozenset(),
                     pension_fund=NoPensionFund(),
                     contract_type=Permanent(),
+                    employment_period=EmploymentPeriod(date(2026, 1, 1)),
+                    una_tantum_reduced_months=Decimal(0),
                 ),
                 employer=EmployerProfile(
                     headcount=Headcount(50), contractual_funds=frozenset()
@@ -233,15 +237,15 @@ def test_every_result_names_its_rulesets(results: dict[str, PeriodResult]) -> No
 def test_no_bundled_result_is_payable_today(
     results: dict[str, PeriodResult],
 ) -> None:
-    """Every run of this minimal request reads at least one weak rule.
+    """Every run of this minimal request misses at least one fact.
 
-    The request leaves the comune row and the renewal facts at their
-    weakest; which pilot CCNLs a fully stated request can pay is pinned by
+    The request states neither the INAIL rate nor the first employment with
+    a pension scheme; which pilot CCNLs a fully stated request can pay is pinned by
     ``tests/integration/ccnl_engine/api/test_gate_a_pilots.py``.
     """
     assert not any(result.is_payable for result in results.values())
     assert all(
-        any(b.code is BlockerCode.RULE_SOURCE_WEAK for b in result.blockers)
+        any(b.code is BlockerCode.MISSING_FACT for b in result.blockers)
         for result in results.values()
     )
 

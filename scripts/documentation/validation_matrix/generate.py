@@ -1,7 +1,7 @@
 """Regenerate docs/trust/validation-matrix.md: what validates each CCNL.
 
 The raw count of tests says little about how far a CCNL is validated.  This
-page crosses, for each CCNL that is ``reviewed`` or ``production`` or that
+page crosses, for each verified CCNL and each one that
 any evidence runs, the evidence the repository holds:
 
 - reference cases (``tests/knowledge/ccnl_engine/period/reference_case/``):
@@ -27,7 +27,7 @@ Each output keeps the independence of the evidence that pins it, as
 ``(ccnl, output, independence)`` triples: a provider output that pins the
 base salary never lends its independence to the net a hand oracle pins.
 A cell shows each output with the strongest independence that covers it.
-Readiness depends on it: a ``production`` CCNL must cover every total of
+Readiness depends on it: a verified CCNL must cover every total of
 the definition of done, or list what it misses in the shrink-only baseline
 of :mod:`scripts.provenance.readiness.check`.
 
@@ -55,6 +55,7 @@ if TYPE_CHECKING:
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from scripts.documentation.validation_matrix.demo import render
+from scripts.documentation.workers.rules import by_workers
 from scripts.provenance.reference_case.check import (
     AXES,
     AXIS_OF,
@@ -63,7 +64,7 @@ from scripts.provenance.reference_case.check import (
     index,
 )
 from scripts.provenance.replay.check import credited_records
-from scripts.provenance.rules import KNOWLEDGE_DIR
+from scripts.provenance.rules import CLEARED, KNOWLEDGE_DIR
 from scripts.provenance.validation_packet.check import (
     INDEPENDENCE_OF,
     PACKETS_DIR,
@@ -158,14 +159,28 @@ class Row:
         return bool(self.sources)
 
 
+def _packets() -> list[dict[str, Any]]:
+    """Return the validation packets, those of the largest CCNL first.
+
+    Returns:
+        The packets; those of one CCNL in file order.
+    """
+    packets = [
+        json.loads(path.read_text(encoding="utf-8"))
+        for path in sorted(PACKETS_DIR.glob("*.json"))
+    ]
+    return sorted(packets, key=lambda p: by_workers(p["inputs"]["ccnl_id"]))
+
+
 def _agreements() -> dict[str, Row]:
     rows: dict[str, Row] = {}
-    for path in sorted((KNOWLEDGE_DIR / "agreement").glob("*.json")):
+    files = (KNOWLEDGE_DIR / "agreement").glob("*.json")
+    for path in sorted(files, key=lambda p: by_workers(p.stem)):
         data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
         verification = data.get("verification") or {}
         reviews = verification.get("reviews") or []
         row = Row(
-            readiness=verification.get("readiness", "exploratory"),
+            readiness=verification.get("readiness", "draft"),
             last_review=reviews[-1]["date"] if reviews else "—",
             review_due=verification.get("review_due") or "—",
         )
@@ -237,8 +252,8 @@ def matrix() -> dict[str, Row]:
     """Return the rows of the page, by CCNL id.
 
     Returns:
-        A row for each CCNL that is ``reviewed`` or ``production`` or that
-        any evidence runs, in id order.
+        A row for each verified CCNL and each one that
+        any evidence runs, most workers first.
     """
     rows = _agreements()
     _add_reference_cases(rows)
@@ -248,7 +263,7 @@ def matrix() -> dict[str, Row]:
     return {
         ccnl: row
         for ccnl, row in rows.items()
-        if row.has_evidence or row.readiness != "exploratory"
+        if row.has_evidence or row.readiness != "draft"
     }
 
 
@@ -290,22 +305,16 @@ def build_page(rows: dict[str, Row]) -> str:
             " do not edit. -->"
         ),
         "",
-        "What validates each CCNL that is `reviewed` or `production` or that any",
-        "evidence runs: reference cases, observed payslips replayed through the",
-        "engine, the hand oracles of each contribution sector, and the",
-        "divergences of the review log. `primary` evidence checks the",
-        "transcription of a signed source; a `hand oracle` recomputes the",
-        "pipeline from the same sources; only a `provider output` (a real",
-        "payslip, an official worked example, the output of another payroll",
-        "program) is independent of them. A `payslip generated on fictitious",
-        "data` is weaker than a real one: nobody was paid with it.",
-        "`Totals` lists the complete outputs compared; `Components` the parts",
-        "of a total (fixed allowances, bases, tax components) and `Rates and",
-        "rules` the rates compared: neither covers the total it belongs to.",
-        "Each label shows the strongest independence of the evidence that",
-        "pins it: a provider output on the base salary says nothing of the",
-        "net a hand oracle pins on the same row.",
-        "Readiness depends on the page: a `production` CCNL must cover every",
+        (
+            "This matrix shows what was checked for each CCNL. Totals are "
+            "complete payroll outputs; components and rates check only parts "
+            "of an output. Source checks verify transcription. Hand oracles "
+            "check calculations from the same sources. A provider output is "
+            "independent of those sources. A fictitious payslip from another "
+            "program is independent but weaker than a real one. A check of "
+            "base salary does not validate net pay."
+        ),
+        "Readiness depends on the page: a verified CCNL must cover every",
         "total (base salary, gross, employee and employer contributions, tax,",
         "net, TFR, employer cost), with any evidence and with a provider",
         "output, or list what it still misses at each level in",
@@ -329,7 +338,7 @@ def build_page(rows: dict[str, Row]) -> str:
         f"| {_cell(row.outcomes)} | {row.last_review} | {row.review_due} |"
         for ccnl, row in rows.items()
     )
-    without = sorted(c for c, r in rows.items() if not r.has_evidence)
+    without = [c for c, r in rows.items() if not r.has_evidence]
     lines += [
         "",
         f"{len(rows)} CCNLs listed; {len(without)} without any evidence"
@@ -363,7 +372,7 @@ def summary(rows: dict[str, Row]) -> str:
     example (its scenario, the totals it matched, those whose difference it
     explained and those it left out), then
     the totals real payslips and official examples pin per CCNL, then the
-    ``production`` CCNLs whose employer cost no independent output covers.
+    verified CCNLs whose employer cost no independent output covers.
 
     Returns:
         The Markdown block, markers included.
@@ -382,8 +391,7 @@ def summary(rows: dict[str, Row]) -> str:
         ),
         "|---|---|---|---|---|---|---|",
     ]
-    for path in sorted(PACKETS_DIR.glob("*.json")):
-        packet: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    for packet in _packets():
         kind = packet["artifact"]["kind"]
         if packet_errors(packet) or INDEPENDENCE_OF[kind] != "provider output":
             continue
@@ -391,6 +399,7 @@ def summary(rows: dict[str, Row]) -> str:
         scenario = (
             f"{inputs['scenario'].replace('_', ' ')}, "
             f"{inputs['year']}-{inputs['month']:02d}, synthetic inputs"
+            + (f", `{inputs['subsector']}`" if "subsector" in inputs else "")
         )
         by_result = {
             group: [o["output"] for o in packet["outputs"] if _group(o) == group]
@@ -420,22 +429,49 @@ def summary(rows: dict[str, Row]) -> str:
     lines += [
         f"- `{ccnl}`: {', '.join(axes)}" for ccnl, axes in matched.items() if axes
     ]
-    uncovered = sorted(
+    uncovered = [
         c
         for c, row in rows.items()
-        if row.readiness == "production" and "employer_cost" not in pinned[c]
-    )
+        if row.readiness in CLEARED and "employer_cost" not in pinned[c]
+    ]
     lines += [
         "",
         "Employer cost has no independent comparison for "
-        + (", ".join(f"`{c}`" for c in uncovered) if uncovered else "no CCNL")
-        + " among the `production` CCNLs.",
+        + ", ".join(f"`{c}`" for c in uncovered)
+        + " among the verified CCNLs."
+        if uncovered
+        else "Employer cost has an independent comparison for every verified CCNL.",
         "",
-        *production_coverage(rows),
+        *verified_coverage(rows),
+        *_limits(),
         "",
         _END,
     ]
     return "\n".join(lines)
+
+
+def _limits() -> list[str]:
+    """Render what the outputs of the providers do not prove.
+
+    Returns:
+        One row per limit a valid packet declares, with the text that stands
+        for it; nothing when none does.
+    """
+    rows = [
+        f"| `{packet['inputs']['ccnl_id']}` | {limit['limit']} "
+        f"| {limit['text_evidence']} |"
+        for packet in _packets()
+        if not packet_errors(packet)
+        for limit in packet.get("limits", [])
+    ]
+    head = [
+        "",
+        "What the output of the provider does not prove, and the text that does:",
+        "",
+        "| CCNL | Not proved | Text evidence |",
+        "|---|---|---|",
+    ]
+    return [*head, *rows] if rows else []
 
 
 def _evidence(row: Row, output: str) -> str:
@@ -454,8 +490,8 @@ def _evidence(row: Row, output: str) -> str:
     return max(kinds, key=INDEPENDENCE.index) if kinds else "—"
 
 
-def production_coverage(rows: dict[str, Row]) -> list[str]:
-    """Render the proof of each total of the ``production`` CCNLs.
+def verified_coverage(rows: dict[str, Row]) -> list[str]:
+    """Render the proof of each total of the verified CCNLs.
 
     A pair of CCNL and total counts once, whatever the examples behind it;
     it says which outputs have an independent check, not the share of
@@ -465,10 +501,10 @@ def production_coverage(rows: dict[str, Row]) -> list[str]:
     Returns:
         The lines of the table and of its counts.
     """
-    production = sorted(c for c, row in rows.items() if row.readiness == "production")
+    verified = [c for c, row in rows.items() if row.readiness in CLEARED]
     lines = [
         (
-            "Proof of each total of the `production` CCNLs: `independent` (a "
+            "Proof of each total of the verified CCNLs: `independent` (a "
             "provider output matched it), `explained` (a provider packet explained "
             "the difference), `hand oracle`, `source-linked`, or a dash for none."
         ),
@@ -477,18 +513,18 @@ def production_coverage(rows: dict[str, Row]) -> list[str]:
         "|---|" + "---|" * len(AXES),
     ]
     independent = dict.fromkeys(AXES, 0)
-    for ccnl in production:
+    for ccnl in verified:
         cells = [_evidence(rows[ccnl], a) for a in AXES]
         for axis, cell in zip(AXES, cells, strict=True):
             independent[axis] += cell == "independent"
         lines.append(f"| `{ccnl}` | " + " | ".join(cells) + " |")
-    total = len(production) * len(AXES)
+    total = len(verified) * len(AXES)
     lines += [
         "",
         (
             f"Totals with an independent match: {sum(independent.values())} of "
-            f"{total}; net {independent['net']} of {len(production)}; employer "
-            f"cost {independent['employer_cost']} of {len(production)}."
+            f"{total}; net {independent['net']} of {len(verified)}; employer "
+            f"cost {independent['employer_cost']} of {len(verified)}."
         ),
     ]
     return lines

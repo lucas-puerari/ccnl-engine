@@ -30,6 +30,7 @@ from ccnl_engine.compensation.sunday_holiday.coincidence import (
     patron_holiday,
     unworked_weekdays,
 )
+from ccnl_engine.compensation.sunday_holiday.models import STATUTORY
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -44,6 +45,7 @@ __all__ = [
     "FOURTH_NOVEMBER",
     "STATUTORY",
     "clause_of",
+    "day_divisor",
     "divisor",
     "employed",
     "hours_divisor",
@@ -51,15 +53,12 @@ __all__ = [
     "rest_day",
     "sundays",
     "unsourced",
-    "whole_year",
 ]
 
 #: Day code of 4 November, celebrated on the first Sunday of November.
 FOURTH_NOVEMBER = "11-04"
 #: Day code of Easter Sunday, a holiday of some CCNLs only.
 EASTER = "easter"
-#: The festa nazionale, 25 April and 1 May (L. 260/1949 art. 5).
-STATUTORY = frozenset({"04-25", "05-01", "06-02"})
 _NOVEMBER = 11
 _SUNDAY = 6
 _ZERO = Decimal(0)
@@ -192,17 +191,18 @@ def clause_of(ctx: RunContext) -> SundayHolidayPay | None:
         The clause of the legacy section for an employer of it, else of the
         worker's category when the CCNL has one, the CCNL clause otherwise;
         ``None`` without a clause, or for an unknown category on a CCNL
-        that pays the categories apart.
+        that pays the categories apart; as it pays the roles of the worker
+        (:meth:`~.models.SundayHolidayPay.for_roles`).
     """
     rules = ctx.contract.ccnl.work_rules
     clause = None if rules is None else rules.sunday_holidays
     legacy = None if clause is None else clause.legacy_section
     if legacy is not None and ctx.request.employer.legacy_section_applicable:
         return legacy
-    if clause is None or not clause.by_category:
-        return clause
-    category = ctx.worker_category
-    return None if category is None else clause.by_category.get(category, clause)
+    if clause is not None and clause.by_category:
+        category = ctx.worker_category
+        clause = None if category is None else clause.by_category.get(category, clause)
+    return None if clause is None else clause.for_roles(ctx.request.roles)
 
 
 def divisor(
@@ -220,6 +220,20 @@ def divisor(
     if absence is None:
         return _DIVISORS[DailyDivisorMethod.BY_26]
     return _DIVISORS.get(absence.daily_divisor_method)
+
+
+def day_divisor(ctx: RunContext, clause: SundayHolidayPay | None) -> Decimal | None:
+    """Return the divisor of the monthly pay of one holiday of the run.
+
+    Returns:
+        That of a worker paid by the hour whose holiday is a share of his week
+        (Portieri art. 79 c. 4: "1/26 della retribuzione mensile ovvero 1/6 di
+        quella settimanale"); else :func:`divisor`.
+    """
+    hourly = ctx.proration.hourly
+    if hourly is not None and hourly.day_divisor is not None:
+        return hourly.day_divisor
+    return divisor(ctx.contract.ccnl.work_rules, clause)
 
 
 def monthly_pay(chain: MonthlyPayChain, excluded: frozenset[str]) -> Decimal:
@@ -260,21 +274,6 @@ def hours_divisor(ctx: RunContext, clause: SundayHolidayPay) -> Decimal | None:
     if hours is None or period is None or period.value is None:
         return None
     return Decimal(period.value) / hours
-
-
-def whole_year(ctx: RunContext) -> bool:
-    """Return whether the employment covers the whole year of the run.
-
-    Returns:
-        True without an employment period, or with one from 1 January to
-        31 December or beyond.
-    """
-    period = ctx.request.employment_period
-    year = ctx.request.period_id.year
-    return period is None or (
-        period.started_on <= dt.date(year, 1, 1)
-        and (period.ended_on is None or period.ended_on >= dt.date(year, 12, 31))
-    )
 
 
 def unsourced(

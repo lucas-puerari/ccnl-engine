@@ -33,14 +33,12 @@ from ccnl_engine.capability.loaders import (
 )
 from ccnl_engine.capability.registry.models import CapabilityImplementation
 from scripts.documentation.coverage.loaders import (
-    IMPLEMENTATION_LEGEND,
     bundled_ccnls,
     capability_scope,
-    coverage_cells,
     latest_catalog_year,
     registry_summary,
 )
-from scripts.provenance.rules import count_by_capability, count_by_file, inventory
+from scripts.provenance.rules import count_by_capability, inventory
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -82,6 +80,10 @@ index](index.md) and this page all derive from the same registry.
 
 ## Capabilities
 
+To check a feature, find its row below. To check a specific contract, open
+its page from [CCNL coverage](index.md#matrix). A capability's presence
+does not make an individual result payable; check `result.blockers`.
+
 Each capability has a **scope** on these pages: `core` (computed or decided
 on every run: the path the contracts index rates), `scenario` (an event, a
 termination, or a decided capability the engine covers only in part) or
@@ -117,20 +119,6 @@ Rules counts the payable rules of the bundle each capability reads, by
 provenance status: verified / derived / assumed / missing. "none bundled"
 means the capability reads no bundled table: it computes from engine
 formulas or caller-declared amounts.
-"""
-
-_CCNL_PREAMBLE = """
-## CCNL coverage
-
-The same cells as the [CCNL Coverage index](index.md). **Limits** names the
-capabilities a `missing` note or a model limitation with a monetary impact
-of the contract file lowers to partial. **Rules** counts the payable rules
-of the contract file by provenance status: verified / derived / assumed /
-missing. The `assumed` and `missing` ones are listed in the shrink-only
-evidence baseline (`scripts/provenance/baseline.json`), so these counts
-never grow.
-
-{legend}
 """
 
 
@@ -202,30 +190,6 @@ def capability_rows(
     return lines
 
 
-def _ccnl_rows(
-    catalog: CapabilityCatalog, by_file: Mapping[str, Mapping[str, int]]
-) -> list[str]:
-    """Return the CCNL coverage table, header included.
-
-    Args:
-        catalog: Capability registry of the year.
-        by_file: Payable rules per data file and provenance status.
-
-    Returns:
-        Markdown table lines, one row per bundled CCNL.
-    """
-    lines = [
-        "| # | CCNL | Core | Limits | Rules (v / d / a / m) |",
-        "|---|---|:---:|---|---|",
-    ]
-    for i, ccnl in enumerate(bundled_ccnls(), 1):
-        cells = coverage_cells(catalog, ccnl)
-        link = f"[{ccnl.meta.name}]({ccnl.meta.ccnl_id}.md)"
-        rules = _rules(by_file.get(f"agreement/{ccnl.meta.ccnl_id}.json", {}))
-        lines.append(f"| {i} | {link} | {cells.core} | {cells.limits} | {rules} |")
-    return lines
-
-
 def build_page(year: int) -> str:
     """Build the full capability-matrix markdown page.
 
@@ -237,16 +201,15 @@ def build_page(year: int) -> str:
     """
     catalog = load_capability_catalog(year)
     rules = inventory()
-    ccnl_rows = _ccnl_rows(catalog, count_by_file(rules))
     lines: list[str] = [
         _AUTO_COMMENT,
         f"<!-- generated: {datetime.now(tz=UTC).date()} -->\n",
-        _PREAMBLE.format(year=year, count=len(ccnl_rows) - 2),
+        _PREAMBLE.format(year=year, count=len(bundled_ccnls())),
         *registry_summary(catalog),
         "",
         *capability_rows(catalog, count_by_capability(rules)),
-        _CCNL_PREAMBLE.format(legend=IMPLEMENTATION_LEGEND),
-        *ccnl_rows,
+        "",
+        "For contract-by-contract rows, see the [contracts index](index.md#matrix).",
     ]
     return "\n".join(lines) + "\n"
 

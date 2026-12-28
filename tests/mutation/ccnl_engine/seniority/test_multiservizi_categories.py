@@ -87,3 +87,22 @@ def test_promotion_preserves_stated_matured_amount() -> None:
         date(2025, 8, 1),
         worker_category=WorkerCategory.IMPIEGATO,
     ) == Decimal("242.42")  # EUR 147.20 + EUR 95.22 at the new level.
+
+
+def test_the_scatti_since_the_stated_amount_keep_their_month() -> None:
+    """Cooperatives, level 4: the scatto of March 2026 is 77.60 still in October.
+
+    Two scatti of 72.46 stated in October 2024 at 55 months; the third, at
+    72 months, starts in March 2026.  October 2026 would price it 82.74.
+    """
+    ccnl = load_ccnl("multiservizi-cooperative-confapi")
+    rules = ccnl.parameters.seniority_increments
+    assert earned_seniority(
+        rules,
+        "4",
+        EarnedIncrements(2, Decimal("144.92")),
+        55,
+        79,
+        date(2026, 10, 1),
+        worker_category=WorkerCategory.IMPIEGATO,
+    ) == Decimal("222.52")

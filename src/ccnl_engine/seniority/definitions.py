@@ -1,11 +1,13 @@
 """Promotion repricing and tier definitions for seniority increments."""
 
 from collections.abc import Mapping
+from datetime import date
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.types import FrozenDict
 
@@ -30,6 +32,15 @@ class PromotionRepricing(BaseModel):
             add up to the maximum count at the new amount, the last one in
             part (Autoscuole art. 17 c. 5: "sarà diviso per il valore dello
             scatto corrispondente al nuovo livello").
+        categories: Categories the clause is written for (Multiservizi art.
+            22: the sentence is among the scatti of the impiegati, the operai
+            have the fixed quota of their level); the others take the new
+            amounts from the promotion.  ``None`` for every worker.
+        full_restarts_cadence: ``True`` when a worker who had the maximum
+            count on the promotion matures the part left a cadence after the
+            promotion, not on the anniversary of the service (Unionchimica
+            art. 29, nota a verbale: "matureranno la frazione di scatto
+            residua trascorsi 24 mesi dal passaggio di parametro").
         provenance: Source of the clause.
     """
 
@@ -37,7 +48,11 @@ class PromotionRepricing(BaseModel):
 
     at_next_increment: bool
     kept_fixed: bool = False
+    # Reprice all prior steps at the new level's current amount on promotion.
+    at_current_rate: bool = False
     up_to_maximum: bool = False
+    categories: frozenset[WorkerCategory] | None = None
+    full_restarts_cadence: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -45,7 +60,40 @@ class PromotionRepricing(BaseModel):
         if self.up_to_maximum and not self.kept_fixed:
             msg = "up_to_maximum counts the increments kept_fixed keeps"
             raise ValueError(msg)
+        if self.full_restarts_cadence and not self.up_to_maximum:
+            msg = "full_restarts_cadence matures the part up_to_maximum leaves"
+            raise ValueError(msg)
         return self
+
+    def keeps_matured(self, category: WorkerCategory | None) -> bool:
+        """Return whether a promotion leaves the matured increments as they are.
+
+        Returns:
+            ``True`` when they are repriced only at the next increment or kept
+            for good, for a worker of ``category``; ``False`` for a category
+            the clause is not written for.
+        """
+        if self.categories is not None and category not in self.categories:
+            return False
+        return self.at_next_increment or self.kept_fixed
+
+
+class RaisedMaximum(BaseModel):
+    """A maximum count a renewal raised, for the increments priced as they mature.
+
+    Portieri art. 125 c. 1: "n. 8 scatti triennali di anzianità. Dal 1° gennaio
+    2004 il numero [...] è elevato a 12"; c. 10: "In ogni caso la decorrenza del
+    9° scatto non potrà essere antecedente il 1° gennaio 2004".
+
+    Attributes:
+        previous_count: The maximum before the renewal.
+        raised_on: First day a later increment can start.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    previous_count: int = Field(gt=0)
+    raised_on: date
 
 
 class SeniorityTier(BaseModel):

@@ -1,4 +1,4 @@
-"""Calendar day on which the CCNL pays an extra month."""
+"""When the CCNL pays an extra month, and the twelve months it accrues over."""
 
 from typing import Self
 
@@ -6,7 +6,31 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
-__all__ = ["PaymentDay"]
+__all__ = ["AccrualYear", "PaymentDay"]
+
+
+class AccrualYear(BaseModel):
+    """The twelve months the CCNL accrues an extra month over.
+
+    Attributes:
+        first_month: Month they start with, 1-12: 7 for "riferita al periodo
+            dal 1° luglio al 30 giugno" (Logistica art. 19).
+        pay_month: Month whose pay the extra month is, when it is paid from
+            then on and the clause names no other: the pay in force on the day
+            of the payment.  ``None`` for that of the last of the twelve.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    first_month: int = Field(ge=1, le=12)
+    pay_month: int | None = Field(default=None, ge=1, le=12)
+    provenance: RuleProvenance
+
+    @property
+    def last_month(self) -> int:
+        """Month they end with, that of the run of the extra month."""
+        return (self.first_month - 2) % 12 + 1
 
 
 class PaymentDay(BaseModel):

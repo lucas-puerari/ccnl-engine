@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Mapping
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -14,11 +14,13 @@ from ccnl_engine.contribution.inail.types import InailCoverage
 from ccnl_engine.contribution.zone.models import AgriculturalZone
 from ccnl_engine.employer.headcount import Headcount
 from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.fund.health.stated.inputs import frozen_fund_rates
 from ccnl_engine.regime.models import EmployerActivity
 from ccnl_engine.types import FrozenDict
 from ccnl_engine.validators import (
     parse_enum,
     require_bool,
+    require_date,
     require_decimal,
     require_instance,
     require_int,
@@ -95,6 +97,29 @@ def _frozen_options(options: object) -> FrozenDict[str, str]:
         )
         raise InvalidInputError(msg, field=field, feature=_FEATURE)
     return FrozenDict(options)
+
+
+def _frozen_joinings(joined: object) -> FrozenDict[str, date]:
+    """Return the days the firm joined its funds as an immutable mapping.
+
+    Returns:
+        The days by fund code.
+
+    Raises:
+        InvalidInputError: When ``joined`` is not a mapping of non-blank
+            strings to dates.
+    """
+    field = "EmployerProfile.funds_joined_on"
+    if not isinstance(joined, Mapping) or not all(
+        isinstance(code, str)
+        and code.strip()
+        and isinstance(day, date)
+        and not isinstance(day, datetime)
+        for code, day in joined.items()
+    ):
+        msg = f"{field} must map fund codes to dates; got {joined!r}"
+        raise InvalidInputError(msg, field=field, feature=_FEATURE)
+    return FrozenDict(joined)
 
 
 def _frozen_shares(shares: object) -> FrozenDict[str, Decimal]:
@@ -188,6 +213,8 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         fixed[name] = value
     _validate_patron_day(profile.patron_saint_day)
     fixed["options"] = _frozen_options(profile.options)
+    fixed["funds_joined_on"] = _frozen_joinings(profile.funds_joined_on)
+    fixed["fund_rates"] = frozen_fund_rates(profile.fund_rates)
     fixed["territorial_shares"] = _frozen_shares(profile.territorial_shares)
     fixed["inail_rate"] = _inail_rate(profile.inail_rate)
     require_int(
@@ -204,6 +231,12 @@ def normalised_fields(profile: EmployerProfile) -> dict[str, object]:
         feature=_FEATURE,
         minimum=Decimal(0),
         maximum=Decimal(1),
+        optional=True,
+    )
+    require_date(
+        profile.platform_presented_on,
+        "EmployerProfile.platform_presented_on",
+        feature=_FEATURE,
         optional=True,
     )
     require_str(

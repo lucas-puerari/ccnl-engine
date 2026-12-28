@@ -1128,11 +1128,15 @@
         "section": "Parte terza art. 2"
       },
       "discriminant": "impiegati_weekday_35_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate — weekday overtime 35%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg overtime_impiegati_weekday_35_percent scenario asserting the signed value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[impiegato-weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_operai_weekday_35_percent",
@@ -1143,11 +1147,15 @@
         "section": "Parte seconda art. 2"
       },
       "discriminant": "operai_weekday_35_percent",
-      "rule": "repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate",
+      "rule": "src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle: repo/src/ccnl_engine/knowledge/agreement/grafica-editoria-aieg.json:work_rules.time_supplements.overtime_bands[OT_DIURNO].rate — weekday overtime 35%. No collected pytest node proves this exact CCNL and clause; add a grafica-editoria-aieg overtime_operai_weekday_35_percent scenario asserting the signed value."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_grafica_overtime_text.py::test_overtime_by_kind_of_day[operaio-weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_periodicals_legacy_40pct",

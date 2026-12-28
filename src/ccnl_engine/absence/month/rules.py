@@ -20,14 +20,23 @@ or hours, and the calendar rarely agrees with it.  Three rules close the gap:
 The second rule is the reading of the engine, modelled on the clause of one
 CCNL (Attività minerarie operai art. 9 c. 5: "si procede alla
 corresponsione delle quote giornaliere corrispondenti alle presenze, quando
-queste non raggiungono metà mese").  The other CCNLs do not state it, and
-Commercio art. 239 deducts "tante quote giornaliere [...] quante sono le
-giornate di assenza" for the unjustified ones.  An absence of up to half of
-the month is not touched: each day deducts its quota.
+queste non raggiungono metà mese").  An absence of up to half of the month is
+not touched: each day deducts its quota.
 
-Beside a sickness or another suspension with its own pay in the same run
-none of the three applies: each absence deducts its quota, and a total above
-the pay is rejected.
+It gives way to a clause of one quota for each day of absence
+(``AbsenceRules.quota_per_absent_day``).  Turismo art. 150 c. 2 holds the
+twenty-sixth good "ivi compresi i casi di trattenuta per assenze non
+retribuite"; Commercio art. 214 applies it "in tutti i casi", withheld or
+paid, and art. 239 deducts "tante quote giornaliere [...] quante sono le
+giornate di assenza".  The clause prices a day of absence and does not speak
+of the day worked: that a month with one, or with a day the employer owes (the
+day of an injury), keeps one quota is the reading of the engine, from the law
+(art. 36 Cost., art. 2094 c.c.).
+
+Beside a sickness or another suspension with its own pay the three hold for
+the leaves without employer pay together, parental and extraordinary leaves
+included (:mod:`ccnl_engine.absence.month.room.services`); the allowances no
+daily quota counts then stay.
 
 Limits:
 
@@ -39,8 +48,16 @@ Limits:
   month the days worked are paid a little less than one quota each, never
   less than the quotas alone would leave: 14 days of absence of 27 leave nine
   quotas for 13 days worked;
-- a CCNL that deducts each hour not worked (Chimica art. 20) keeps the hours,
-  the pay alone being the limit: no day is counted there.
+- a CCNL that deducts each hour not worked (Chimica art. 20, Terme art. 35)
+  keeps one hourly quota for each hour worked, the day being its
+  ``daily_hours``: the 184 hours of July are over the 173 of the month, and 22
+  days off would leave nothing for the one worked.  The clauses price the hours
+  lost and do not say the hours worked are unpaid; the letter of the clause
+  alone, the other reading, leaves what the hours lost do not take;
+- the hours a daily divisor deducts at the hourly quota (Logistica art. 61
+  c. 3) come on top of the days (:mod:`~ccnl_engine.absence.month.limit.rules`);
+- a part-timer deducted by the hour, or on a vertical pattern, has only the pay
+  as limit: the day is another.
 """
 
 from __future__ import annotations
@@ -68,6 +85,7 @@ __all__ = [
     "month_method",
     "month_pay",
     "outside_tfr",
+    "paid_quotas",
     "payable",
     "shares",
     "span_days",
@@ -130,7 +148,13 @@ def month_method(
     return method
 
 
-def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Decimal:
+def deduction_limit(
+    pay: Decimal,
+    quota: Decimal,
+    left: Decimal | int,
+    month: Decimal | int,
+    out: Decimal | int = 0,
+) -> Decimal:
     """Return the most the absences of a month deduct.
 
     Args:
@@ -138,13 +162,33 @@ def deduction_limit(pay: Decimal, quota: Decimal, left: int, month: int) -> Deci
         quota: Pay of one payable day.
         left: Payable days no absence covers.
         month: Payable days of the employed span of the month.
+        out: Payable days out of the employment that ``pay`` has lost already
+            (``AbsenceRules.part_month_less_hours``): they take their part of
+            the half, as an absence of the same days would.
 
     Returns:
         ``pay`` less one quota per day left, never less than the quotas of
         half of the month nor more than ``pay``: an absence up to half
         deducts all its quotas, and the deduction never falls as it grows.
     """
-    return min(pay, max(pay - left * quota, month // 2 * quota))
+    half = max((month + out) // 2 - out, 0)
+    return min(pay, max(pay - left * quota, half * quota))
+
+
+def paid_quotas(
+    left: Decimal | int, *, per_day: bool, one: Decimal | int = 1
+) -> Decimal | int:
+    """Return how many daily quotas the absences of a month leave at least.
+
+    Args:
+        left: Payable days no absence covers.
+        per_day: Whether a clause deducts one quota for each day of absence.
+        one: The quota left under the clause, in days of ``left``.
+
+    Returns:
+        ``left``; ``one`` under the clause, none without a day left.
+    """
+    return min(left, one) if per_day else left
 
 
 def shares(total: Decimal, weights: tuple[Decimal, ...]) -> tuple[Decimal, ...]:

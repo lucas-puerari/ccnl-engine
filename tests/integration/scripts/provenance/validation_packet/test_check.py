@@ -118,6 +118,16 @@ def test_a_complete_packet_is_valid() -> None:
             ],
         ),
         ({"versions__provider": ""}, ["versions.provider missing"]),
+        ({"limits": "none"}, ["limits is not a list"]),
+        (
+            {"limits": [{"limit": "increments"}, 1]},
+            [
+                "limits[0].text_evidence missing",
+                "limits[1].limit missing",
+                "limits[1].text_evidence missing",
+            ],
+        ),
+        ({"limits": [{"limit": "increments", "text_evidence": "art. 39"}]}, []),
         ({"outputs": []}, ["outputs is empty"]),
     ],
 )

@@ -9,8 +9,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.sickness.cumulation.worker import SicknessWorker
 from ccnl_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from ccnl_engine.sickness.integration.entitlement.models import SicknessEntitlement
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.sickness.issue.condition import condition_issues
 from ccnl_engine.sickness.models import SicknessEpisode, SicknessHistory
@@ -100,3 +102,43 @@ def test_the_probation_is_asked_only_while_it_can_last() -> None:
     assert notice.fact is None
     assert "EmploymentPeriod.probation_until" in notice.message
     assert _codes(episode, _terms(hired=date(2025, 3, 2)), paid) == set()
+
+
+def _service_terms(
+    entitlement: SicknessEntitlement | None, hired: date | None
+) -> SicknessTerms:
+    ccnl = _RULES.model_copy(
+        update={
+            "after_probation": False,
+            "hospital_employer_share": None,
+            "entitlement": entitlement,
+        }
+    )
+    rules = SimpleNamespace(ccnl=ccnl, worker=SicknessWorker(hired_on=hired))
+    return cast(
+        "SicknessTerms", SimpleNamespace(rules=rules, history=SicknessHistory())
+    )
+
+
+def test_the_hire_is_asked_by_a_ccnl_that_pays_after_a_service() -> None:
+    """A paid day, three months of service and no hire; nothing else asks."""
+    three = SicknessEntitlement(service_months=3)
+    paid, unpaid = _segment(SickDayKind.CARENZA), _segment(SickDayKind.CARENZA, "0")
+    (issue,) = condition_issues(_EPISODE, _service_terms(three, None), (paid,))
+    assert (issue.code, issue.cause, issue.capability, issue.status) == (
+        "sickness_service_unknown",
+        IssueCause.CONDITION,
+        "sickness",
+        CalculationStatus.PROVISIONAL,
+    )
+    assert issue.message == (
+        "sickness episode 'e': the CCNL pays the sickness after 3 months of "
+        "service; state the hire (EmploymentPeriod.started_on), the treatment is "
+        "paid meanwhile"
+    )
+    hired = date(2026, 1, 1)
+    assert _codes(_EPISODE, _service_terms(three, hired), paid) == set()
+    assert _codes(_EPISODE, _service_terms(three, None), unpaid) == set()
+    assert _codes(_EPISODE, _service_terms(None, None), paid) == set()
+    short = SicknessEntitlement(short_unpaid_days=2)
+    assert _codes(_EPISODE, _service_terms(short, None), paid) == set()

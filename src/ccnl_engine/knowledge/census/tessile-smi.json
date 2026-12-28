@@ -720,11 +720,13 @@
         "section": "Art. 112"
       },
       "discriminant": "impiegati_100_net",
-      "rule": "ccnl/tessile-smi:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full net impiegati maternity first five months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[tessile-smi]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "maternity_impiegati_cohort_1995_27",
@@ -767,9 +769,11 @@
       "discriminant": "operai_100_net",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle models 100% net for 150 days; no collected test for this text."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_five_months_maternity_text.py::test_the_fifth_month_is_topped_up_whole[tessile-smi]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of absence."
     },
     {
       "id": "night_work_home_worker",
@@ -894,6 +898,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement supplemental not overtime 37-40h and collect a variant-specific test."
+    },
+    {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Arts. 36 and 39, PDF pp. 56 and 58"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[tessile-smi]"
+      ],
+      "remediation": "Recheck 61% and 66%, the rates of the festive overtime. The half hour of the workers in teams (67%, 72%) and the 38% of the workers of discontinuous work are not modelled."
     },
     {
       "id": "overtime_teleworker_unmeasured_zero",

@@ -26,11 +26,13 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.handlers import _decision, _no_quota, _span
+from ccnl_engine.absence.insured.handlers import _decision, _span
+from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.posting.services import post_lines
 from ccnl_engine.absence.insured.recall.inputs import FEATURE
 from ccnl_engine.absence.insured.recall.rules import paid_directly
 from ccnl_engine.absence.insured.rules import InsuredPay
+from ccnl_engine.absence.payer.rules import day_cover
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.pay_item.rounding.policies import money
@@ -125,7 +127,7 @@ def _handle_military_recall(
     terms = ctx.insured
     span = _span(event, terms, FEATURE)
     if terms is None or terms.pay is None:
-        return _no_quota(FEATURE)
+        return no_quota(FEATURE)
     rules = None if terms.rules is None else terms.rules.military_recall
     if rules is None:
         return EventEffect(
@@ -170,5 +172,6 @@ def _handle_military_recall(
     effect.decisions = [
         _decision(FEATURE, terms, span, pay, modelled=True, advanced=not direct)
     ]
+    effect.cover = day_cover(pay)
     effect.issues = issues
     return effect

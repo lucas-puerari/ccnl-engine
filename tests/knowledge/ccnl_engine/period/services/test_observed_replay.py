@@ -18,7 +18,7 @@ result of :meth:`~ccnl_engine.PayrollEngine.calculate_period`.
 from __future__ import annotations
 
 import dataclasses
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
@@ -36,6 +36,7 @@ from ccnl_engine import (
 from ccnl_engine.event import facade as event_facade
 from ccnl_engine.event.facade import OvertimeKind, StandbyKind
 from ccnl_engine.inputs import (
+    AgriculturalZone,
     ContributableHours,
     CurrentYearTaxFacts,
     EmploymentPeriod,
@@ -48,6 +49,8 @@ from ccnl_engine.inputs import (
     Permanent,
     PriorYearTaxFacts,
     PublicEndOfService,
+    SecondLevelAgreement,
+    SecondLevelElement,
     SeniorityFact,
     SenioritySource,
     TfrFundBalance,
@@ -259,6 +262,7 @@ def _field(annotation: str, value: object) -> object:
         "Decimal": lambda v: Decimal(str(v)),
         "int": int,
         "bool": bool,
+        "str": str,
         "OvertimeKind": OvertimeKind,
         "StandbyKind": StandbyKind,
         "PeriodId": lambda v: PeriodId(year=int(v[:4]), month=int(v[5:7])),
@@ -297,6 +301,32 @@ _RUNS = {
 }
 
 
+def _territorial(inputs: dict[str, Any]) -> tuple[SecondLevelElement, ...]:
+    """Return the monthly amounts of the whole year, stated again in the month.
+
+    Some CCNLs ask for the amount again once their minimo moves in the year.
+
+    Returns:
+        Two elements for each code, or one in January.
+    """
+    month = date(inputs["year"], inputs["month"], 1)
+    january = date(inputs["year"], 1, 1)
+    spans: list[tuple[date, date | None]] = [(month, None)]
+    if month != january:
+        spans.insert(0, (january, month - timedelta(days=1)))
+    return tuple(
+        SecondLevelElement(
+            code=code if end is None else f"{code}_earlier",
+            monthly=Decimal(monthly),
+            agreement=SecondLevelAgreement.TERRITORIAL,
+            valid_from=start,
+            valid_until=end,
+        )
+        for code, monthly in inputs.get("territorial_elements", {}).items()
+        for start, end in spans
+    )
+
+
 def _request(inputs: dict[str, Any]) -> PeriodInput:
     """Build the request of a record from its observed facts alone.
 
@@ -312,6 +342,12 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
         employment=_employment(inputs),
         employer=EmployerProfile(
             headcount=Headcount(int(inputs["headcount"])),
+            subsector=inputs.get("subsector"),
+            agricultural_zone=(
+                None
+                if "agricultural_zone" not in inputs
+                else AgriculturalZone(inputs["agricultural_zone"])
+            ),
             inail_rate=(
                 None
                 if "inail_rate" not in inputs
@@ -321,6 +357,8 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
             ),
             public_life_insurance=inputs.get("public_life_insurance"),
             provincial_pay_element=inputs.get("provincial_pay_element"),
+            second_level_premium=inputs.get("second_level_premium"),
+            second_level_elements=_territorial(inputs),
             contractual_funds=None
             if inputs.get("contractual_funds") is None
             else frozenset(inputs["contractual_funds"]),
@@ -328,10 +366,14 @@ def _request(inputs: dict[str, Any]) -> PeriodInput:
         facts=PeriodFacts(
             regione=inputs.get("regione"),
             comune_belfiore=inputs.get("comune_belfiore"),
+            work_province=inputs.get("work_province"),
             events=tuple(_event(e) for e in inputs.get("events", [])),  # type: ignore[misc]
             ordinary_hours_worked=None
             if inputs.get("ordinary_hours_worked") is None
             else ContributableHours(Decimal(inputs["ordinary_hours_worked"])),
+            contributable_hours=None
+            if inputs.get("contributable_hours") is None
+            else ContributableHours(Decimal(inputs["contributable_hours"])),
             family_composition=None
             if inputs.get("family_composition") is None
             else FamilyComposition(),
@@ -355,6 +397,8 @@ _EVERY_INPUT: dict[str, Any] = {
     "year": 2026,
     "month": 12,
     "headcount": 20,
+    "subsector": "imprese_viaggi_turismo",
+    "agricultural_zone": "mountain",
     "inail_rate": "12.50",
     "contract_type": "fixed_term",
     "category": "impiegato",
@@ -364,8 +408,10 @@ _EVERY_INPUT: dict[str, Any] = {
     "weekly_hours": 30,
     "full_time_weekly_hours": 40,
     "ordinary_hours_worked": "120.5",
+    "contributable_hours": "130",
     "regione": "IT-34",
     "comune_belfiore": "L736",
+    "work_province": "IT-VE",
     "prior_year_employment_income": "28000.00",
     "tfr_treasury_fund": True,
     "public_end_of_service": "tfr_employer",
@@ -382,6 +428,8 @@ _EVERY_INPUT: dict[str, Any] = {
     "employment_sector": "private",
     "contractual_funds": ["fon_te"],
     "provincial_pay_element": True,
+    "second_level_premium": True,
+    "territorial_elements": {"premio_locale": "120.00"},
     "tfr_fund": {
         "year": 2025,
         "amount": "3000.00",
@@ -389,6 +437,7 @@ _EVERY_INPUT: dict[str, Any] = {
         "advances": "0.00",
     },
     "opening": "zero_balances_at_january",
+    "leave_carried": "none",
     "events": [
         {
             "type": "OvertimeEvent",
@@ -526,6 +575,7 @@ def test_every_input_of_the_checker_reaches_the_request() -> None:
         WeeklyHours(Decimal(40)),
     )
     assert request.facts.ordinary_hours_worked == ContributableHours(Decimal("120.5"))
+    assert request.facts.contributable_hours == ContributableHours(Decimal(130))
     assert employment.seniority == SeniorityFact(
         33, date(2026, 12, 1), SenioritySource.PAYSLIP
     )
@@ -537,6 +587,15 @@ def test_every_input_of_the_checker_reaches_the_request() -> None:
     assert request.employer.headcount == Headcount(20)
     assert request.employer.public_life_insurance is False
     assert request.employer.provincial_pay_element is True
+    assert request.employer.agricultural_zone is AgriculturalZone.MOUNTAIN
+    earlier, element = request.employer.second_level_elements
+    assert (earlier.valid_from, earlier.valid_until, element.valid_from) == (
+        date(2026, 1, 1),
+        date(2026, 11, 30),
+        date(2026, 12, 1),
+    )
+    assert (element.code, element.monthly) == ("premio_locale", Decimal("120.00"))
+    assert element.agreement is SecondLevelAgreement.TERRITORIAL
     assert request.employer.contractual_funds == frozenset({"fon_te"})
     assert request.facts.family_composition == FamilyComposition()
     assert employment.sector is EmploymentSector.PRIVATE
@@ -544,6 +603,7 @@ def test_every_input_of_the_checker_reaches_the_request() -> None:
         2025, Decimal("3000.00"), Decimal("0.00"), Decimal("0.00")
     )
     assert (request.facts.regione, request.facts.comune_belfiore) == ("IT-34", "L736")
+    assert request.facts.work_province == "IT-VE"
     assert request.prior_year.employment_income == Decimal("28000.00")
     assert request.current_year == CurrentYearTaxFacts.employment_only(
         2026, date(2026, 12, 1)

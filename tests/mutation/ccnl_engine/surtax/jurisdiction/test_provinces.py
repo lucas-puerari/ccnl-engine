@@ -16,8 +16,13 @@ _ALGHERO = "A192"
 
 
 def test_every_province_has_a_known_region() -> None:
-    """107 provinces; Bolzano and Trento are their own surtax regions."""
-    assert len(PROVINCE_REGIONS) == 107
+    """110 provinces; Bolzano and Trento are their own surtax regions.
+
+    Three are the provinces of Sardinia instituted again (Gallura, Ogliastra,
+    Medio Campidano), beside the 107 of ISTAT.
+    """
+    assert len(PROVINCE_REGIONS) == 110
+    assert {PROVINCE_REGIONS[p] for p in ("OT", "OG", "VS")} == {"IT-88"}
     assert PROVINCE_REGIONS["SS"] == "IT-88"
     assert (PROVINCE_REGIONS["BZ"], PROVINCE_REGIONS["TN"]) == ("IT-BZ", "IT-TN")
     assert {r.provincia for r in _COMUNALE.values()} == set(PROVINCE_REGIONS)

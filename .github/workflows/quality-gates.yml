@@ -11,8 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  lint-test:
-    name: Lint, typecheck, test
+  static:
+    name: Static checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -80,34 +80,16 @@ jobs:
       - name: Validation matrix drift (check only)
         run: uv run python scripts/documentation/validation_matrix/generate.py --check
 
-      # Coverage runs on the development Python (.python-version, 3.14), whose
-      # sys.monitoring core measures branches at a fraction of the tracer cost.
-      - name: Test (pytest, coverage 100%)
-        env:
-          COVERAGE_CORE: sysmon
-        run: uv run pytest -n auto --dist worksteal
-
-      - name: Upload coverage report (artifact)
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
-        if: always()
-        with:
-          name: coverage-xml
-          path: coverage.xml
-          retention-days: 14
-
-  compatibility:
-    name: Python ${{ matrix.python }} compatibility
+  # The whole suite, in three groups of files on three machines.  Coverage
+  # runs on the development Python (.python-version, 3.14), whose
+  # sys.monitoring core measures branches at a fraction of the tracer cost.
+  test:
+    name: Tests (group ${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # The development Python (3.14) runs the whole suite with coverage in
-        # lint-test; 3.12, the minimum supported, runs the whole suite here.
-        include:
-          - python: "3.12"
-            tests: "tests"
-          - python: "3.13"
-            tests: "tests/integration/ccnl_engine/api tests/knowledge"
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
@@ -116,16 +98,159 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Install dependencies on Python ${{ matrix.python }}
-        run: uv sync --locked --python ${{ matrix.python }} --group dev
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version-file: .python-version
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Install package (editable)
+        run: uv pip install -e .
+
+      - name: Test the group (pytest)
+        env:
+          COVERAGE_CORE: sysmon
+          COVERAGE_FILE: coverage-data-${{ matrix.shard }}
+          SHARD: ${{ matrix.shard }}/3
+        run: |
+          uv run python scripts/quality/test_shard/groups.py \
+            --shard "$SHARD" > test-files.txt
+          uv run pytest -n auto --dist worksteal --durations=40 --cov-report= \
+            --cov-fail-under=0 @test-files.txt
+
+      - name: Upload the coverage of the group
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: coverage-data-${{ matrix.shard }}
+          path: coverage-data-${{ matrix.shard }}
+          if-no-files-found: error
+          retention-days: 1
+
+  # It runs whatever the others did, so a failed group is a red check and
+  # never a skipped one.
+  lint-test:
+    name: Lint, typecheck, test
+    needs: [static, test]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: The static checks and every group of tests passed
+        env:
+          STATIC: ${{ needs.static.result }}
+          TESTS: ${{ needs.test.result }}
+        run: |
+          echo "static checks: $STATIC, tests: $TESTS"
+          [ "$STATIC" = "success" ]
+          [ "$TESTS" = "success" ]
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version-file: .python-version
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+
+      - name: Install package (editable)
+        run: uv pip install -e .
+
+      - name: Download the coverage of every group
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: coverage-data-*
+          merge-multiple: true
+
+      - name: Coverage of the whole suite is 100%
+        run: |
+          uv run coverage combine coverage-data-1 coverage-data-2 coverage-data-3
+          uv run coverage xml
+          uv run coverage report --fail-under=100
+
+      - name: Upload coverage report (artifact)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        if: always()
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          retention-days: 3
+
+  # 3.12, the minimum supported, runs the whole suite too, in two groups.
+  minimum-python-test:
+    name: Python 3.12 tests (group ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/2", "2/2"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        with:
+          enable-cache: true
+
+      - name: Install dependencies on Python 3.12
+        run: uv sync --locked --python 3.12 --group dev
 
       - name: Import the public API
-        run: uv run --python ${{ matrix.python }} python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
+        run: uv run --python 3.12 python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
+
+      - name: Tests without coverage
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          python3 scripts/quality/test_shard/groups.py \
+            --shard "$SHARD" tests > test-files.txt
+          uv run --python 3.12 pytest --no-cov -q -n auto \
+            --dist worksteal @test-files.txt
+
+  # It runs whatever the groups did, so a failed group is a red check.
+  minimum-python:
+    name: Python 3.12 compatibility
+    needs: minimum-python-test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every group passed
+        env:
+          RESULT: ${{ needs.minimum-python-test.result }}
+        run: |
+          echo "tests on Python 3.12: $RESULT"
+          [ "$RESULT" = "success" ]
+
+  # 3.13 runs the API and knowledge tests; 3.14, the development Python,
+  # runs the whole suite with coverage in the test job.
+  middle-python:
+    name: Python 3.13 compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+        with:
+          enable-cache: true
+
+      - name: Install dependencies on Python 3.13
+        run: uv sync --locked --python 3.13 --group dev
+
+      - name: Import the public API
+        run: uv run --python 3.13 python -c "import ccnl_engine, ccnl_engine.inputs, ccnl_engine.results, ccnl_engine.events"
 
       - name: Tests without coverage
         run: >-
-          uv run --python ${{ matrix.python }} pytest --no-cov -q -n auto
-          --dist worksteal ${{ matrix.tests }}
+          uv run --python 3.13 pytest --no-cov -q -n auto --dist worksteal
+          tests/integration/ccnl_engine/api tests/knowledge
 
   docs-build:
     name: Docs build
@@ -186,7 +311,7 @@ jobs:
         with:
           name: bandit-report
           path: bandit-report.json
-          retention-days: 14
+          retention-days: 3
 
   check-provenance:
     name: Check payable rule and reference case provenance
@@ -253,7 +378,9 @@ jobs:
         with:
           name: dist
           path: dist/
-          retention-days: 7
+          # Only the smoke tests of this run need it; a release may have to
+          # publish it again after a failure.
+          retention-days: ${{ startsWith(github.ref, 'refs/tags/') && 7 || 1 }}
 
   wheel-smoke:
     name: Wheel smoke test (Python ${{ matrix.python }})
@@ -285,8 +412,8 @@ jobs:
       - name: Smoke test, end-to-end scenario
         run: .smokeenv/bin/python scripts/quality/smoke/test.py
 
-      # -I keeps the source tree off sys.path: the example imports the wheel.
-      - name: Smoke test, README example
+      # -I keeps the source tree off sys.path: the examples import the wheel.
+      - name: Smoke test, README examples
         run: .smokeenv/bin/python -I scripts/quality/smoke/readme.py
 
   public-snippets:

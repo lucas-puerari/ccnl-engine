@@ -29,7 +29,7 @@ from ccnl_engine.period.services import (
 )
 from ccnl_engine.run.types import PeriodId
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from ccnl_engine.working_time.travel.models import TravelQuotas
+from ccnl_engine.working_time.travel.quota.models import TravelQuotas
 
 _DAY = date(2026, 3, 10)
 _DRIVER = frozenset({"personale_viaggiante"})

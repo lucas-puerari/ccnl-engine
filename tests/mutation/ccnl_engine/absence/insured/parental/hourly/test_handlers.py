@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.absence.insured.handlers import NOT_MODELLED
+from ccnl_engine.absence.insured.issue.rules import NOT_MODELLED
 from ccnl_engine.absence.insured.parental.hourly.rules import (
     HourlyDays,
     hourly_top_up,

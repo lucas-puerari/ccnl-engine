@@ -22,10 +22,11 @@ Reddito complessivo 20,000 EUR, full year 2026:
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
-from ccnl_engine.irpef.net.rules import NetIrpef
+from ccnl_engine.irpef.net.rules import CapacityTest, NetIrpef
 from ccnl_engine.tax_credit.models import TrattamentoIntegrativoRules
 from ccnl_engine.tax_credit.recovery.models import (
     InstallmentRun,
@@ -171,6 +172,9 @@ def test_the_decision_states_every_input_of_the_credit() -> None:
         "work_deduction": _ART13,
         "family_deductions": _D(2500),
         "relevant_deductions": _ART13 + _D(2500),
+        "substitute_income": _D(0),
+        "tested_irpef_gross": _GROSS,
+        "tested_work_deduction": _ART13,
         "eligible_work_days": "365",
         "recovery_in_progress": "false",
         "period_amount": period,
@@ -305,3 +309,53 @@ def test_without_the_credit_in_force_no_reading_is_open() -> None:
     )
     without = _RULES.model_copy(update={"trattamento_integrativo": None})
     assert increment_reading_open(decisions[0], without) is False
+
+
+def _tested(income: str, gross: str, deduction: str, test: CapacityTest) -> object:
+    annual = NetIrpef(_D(gross), _D(deduction), _D(1000), None, test=test)
+    _, _, _, decisions = resolve_trattamento(
+        _D(income), annual, _RULES, _D(0), 12, run=InstallmentRun()
+    )
+    return decisions[0]
+
+
+def test_the_substitute_income_decides_the_test_up_to_15000() -> None:
+    """14,900 ordinary and 500 at 5%: the threshold reads 14,900, the test 15,400.
+
+    TUIR art. 3 c. 3 lett. a) keeps the 500 out of the reddito complessivo, so
+    the credit stays the whole one of the first period.
+    """
+    test = CapacityTest(_D(500), _D("3542.00"), _D("3063.27"))
+
+    decision: Any = _tested("14900", "3427.00", "1955.00", test)
+
+    assert (decision.reason_code, decision.amount) == ("full_amount", _D(1200))
+    assert decision.inputs["substitute_income"] == _D(500)
+    assert decision.inputs["tested_irpef_gross"] == _D("3542.00")
+    assert decision.inputs["tested_work_deduction"] == _D("3063.27")
+    assert decision.inputs["irpef_gross"] == _D("3427.00")
+    assert decision.inputs["work_deduction"] == _D("1955.00")
+
+
+def test_a_test_not_passed_denies_the_credit_whatever_the_ordinary_tax() -> None:
+    """The amounts compared are those of the test, both of them."""
+    failed = CapacityTest(_D(500), _D("1880.00"), _D("1955.00"))
+    passed = CapacityTest(_D(500), _D("1880.01"), _D("1955.00"))
+
+    denied: Any = _tested("7000", "9999.00", "0.00", failed)
+    paid: Any = _tested("7000", "0.00", "9999.00", passed)
+
+    assert (denied.amount, paid.amount) == (_D(0), _D(1200))
+
+
+def test_above_15000_the_ordinary_tax_is_compared() -> None:
+    """2,642.21 + 1,000.00 - 3,500.00 = 142.21, the 3,800.00 of the test unread.
+
+    Circolare di liquidazione mod. 730/2026 par. 8.2.6.2: "Totale Detrazione
+    per Capienza [...] - Rigo 16 mod 730-3", the ordinary gross tax.
+    """
+    test = CapacityTest(_D(900), _D("3800.00"), _D("2500.00"))
+
+    decision: Any = _tested("16000", "3500.00", "2642.21", test)
+
+    assert decision.amount == _D("142.21")

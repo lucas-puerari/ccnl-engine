@@ -7,9 +7,10 @@
 | **Family** | `legno-arredamento` |
 | **Tax sector** | `artigianato` |
 | **Last renewal** | 2024-03-05 |
-| **Workers (est.)** | ~95k |
+| **Workers** | 75,633 |
 | **Ruleset version** | `2026.2` |
-| **Readiness** | 🧪 Exploratory |
+| **Readiness** | 📝 Draft |
+| **Clauses modelled** | 134 of 134 |
 
 [← Contracts index](index.md)
 
@@ -38,48 +39,634 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | — |
 
-1 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
 
 ## Assurance
 
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
-| **Rule provenance** | 75 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🔴 Unverified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🧪 Exploratory | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Rule provenance** | 164 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
 
 | | |
 |---|---|
 | **Last renewal** | 2024-03-05 |
-| **Last review** | 2026-12-16 |
+| **Last review** | 2026-12-27 |
 | **Latest salary tranche** | 2026-10-01 |
 
 ## Review history
 
-| Date | Reviewer | Scope | Outcome | Findings |
-|---|---|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | The accrual rule of the tredicesima (fractions of a month) against the full CCNL text. | confirmed | Art. 47 - Gratifica natalizia per il Settore Legno, Arredamento, Mobili; Art. 47 bis - Gratifica natalizia per il Settore Escavazione e Lavorazione di materiali Lapidei (p. 45): "il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della 13° mensilità quanti sono i mesi di servizio prestati presso l'azienda. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero. [...] La frazione di mese superiore a 15 giorni sarà considerata come mese intero.". Match: more_than 15. |
-| 2026-10-18 | claude-opus-5-5 (ai) | The conglobated retribuzione tabellare of the eight levels of the Imprese Artigiane, Settore Legno, Arredamento, Mobili table against the signed verbale integrativo of 15 March 2024, which prints the table after each of the four tranches (01/03/2024, 01/01/2025, 01/01/2026, 01/10/2026) of the renewal of 5 March 2024. | confirmed | The signed verbale integrativo of 15 March 2024 (signatures of CNA, Confartigianato Legno e Arredo, Confartigianato Marmisti, Casartigiani, CLAAI, Feneal, Filca, Fillea) prints, for the Imprese Artigiane Settore Legno, Arredamento, Mobili, the retribuzione tabellare before and after each tranche (PDF pp. 2-4). Image-only scan, read on the page images. The file models this table (not the PMI or Lapidei tables): all 32 values match.<br>The copy used is published by Confartigianato Imprese Vicenza, a territorial association of the signatory Confartigianato. Cross-checks: the signed ipotesi of 5 March 2024 (FILLEA-CGIL copy, PDF p. 7) prints the level D tranches 55/50/40/35; the FILLEA-CGIL leaflet prints the same 01/09/2022 base, per-level tranches and 01/10/2026 regime values for every level.<br>The printed item is the retribuzione tabellare (conglobated minimo, contingenza conglobata), matching the file's base_salary meaning.<br>Level C 01/03/2024 is printed '1639,4' (trailing zero dropped); recorded as 1639,40, equal to the file value.<br>The ruleset names a document of a signatory association: source_type contracting_party. |
-| 2026-11-08 | claude-opus-5-5 (ai) | FSBA ordinary contribution, art. 3 of the 2024 regulation, read on the text layer (analysis by a separate model session). | corrected | Added parameters.solidarity_fund FSBA: 0.45%+0.15% up to 15 employees, 0.75%+0.25% above, on the INPS base, fixed terms included. |
-| 2026-11-09 | claude-opus-5-5 (ai) | INPS circular 76/2022 p. 7 CIGO activity rates and apprentices. | corrected | Only artisan stone extraction and quarry-linked working incur CIGO; separate-workshop artisan stone working and wood activities retain sector rates. Industrial stone firms remain covered. The supplied headcount is not validated as the previous calendar year's average; 2027 rates are provisional. |
-| 2026-11-09 | claude-opus-5-5 (ai) | INPS circular 76/2022 page 7 rates, with D.Lgs. 148/2015 art. 10(o) workshop exclusion. | corrected | Art. 10(o): con esclusione di quelle che svolgono tale attività di lavorazione in laboratori con strutture e organizzazione distinte dalla attività di escavazione. The circular's art. 13 rates apply only to employers covered by art. 10. |
-| 2026-11-09 | claude-opus-5-5 (ai) | Wood-sector impiegati apprenticeship durations and percentages in art. 55 sections 6 and 8 of the signed 2014 agreement, checked on cached PDF pages 55–56. | confirmed | Art. 55 section 6 fixes impiegati apprenticeship at three years for wood and stone; section 8 prints separate wood impiegati percentage tables for groups 1–3. Group 3 has a sixth semester at 95%, unlike the five-semester operai table. |
-| 2026-11-14 | claude-opus-5-5 (ai) | Lapidei tables of the integrative agreement of 15 March 2024 (pp. 5-7) and Art. 45 bis of the integrative agreement of 17 February 2025 (pp. 3-4). | confirmed | Read the 28 Lapidei amounts and the seniority table of Art. 45 bis on the page images; the Lapidei levels were absent, so a stone worker could only be classified on the Legno levels. Added levels 1-7 on the lapidei ladder with their seniority and closed lapidei_tables_not_modelled; recorded the Lapidei apprenticeship tracks as an open limitation. |
-| 2026-11-14 | claude-opus-5-5 (ai) | INPS circ. 140/2012 par. 3.3 on the apprentice contribution, against the research of a separate model session. | confirmed | The cuneo reductions (0.91) do not apply to apprentices: the artigianato apprentice rates of the bundle are confirmed. |
-| 2026-11-15 | claude-opus-5-5 (ai) | Nuovo art. 56 of the accordo of 13 March 2018 (PDF p. 6-7), read on the page images. | corrected | Added the lapidei apprenticeship tracks (groups 1-3, operai and impiegati). |
-| 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base, bands[6:holiday_compensatory_rest], bands[7:saturday_sixth_day].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night_shift]: more night_shift bands the engine cannot tell apart; bands[2:night]: more night bands the engine cannot tell apart; bands[3:night_shift]: more night_shift bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand; none.day_shift: skipped. |
-| 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
-| 2026-11-28 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: hourly_base.<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night_shift]: more night_shift bands the engine cannot tell apart; bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night_shift]: more night_shift bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand. |
-| 2026-12-04 | claude-opus-5-5 (ai) | Overtime and ordinary night, shift and holiday rates of arts. 29 and 29 bis, read on the page image of the signed 2014 text (CNEL 83, p. 32). | corrected | Overtime 28% in both sectors (was 0.25).<br>Night, shift and holiday bands by sub-sector (legno, lapidei); the festivo with compensatory rest 12% is lapidei only.<br>The 2022 and 2024 renewals do not change these rates (pi job w-src-legno-lapidei). |
-| 2026-12-04 | claude-opus-5-5 (ai) | Sickness pay and comporto of art. 49 by sub-sector and category, read on the page images of the signed 2014 text (CNEL 83) and of the 2022 renewal (CNEL 151126); the 2024 renewal leaves them unchanged. | corrected | The file paid 100% for 180 days from a consulting page; art. 49 sets the carenza only past 7 (legno) or 6 (lapidei) days for the operai, full gross pay for the impiegati, 34% or 45% from day 181 to 270, and a comporto of 12 months over 18 or 24 months. |
-| 2026-12-04 | claude-opus-5-5 (ai) | Trasferta of arts. 48 (legno) and 48 bis (lapidei) of the signed 2014 text (CNEL 83); the 2022 and 2024 renewals leave them unchanged. | corrected | The file had no trasferta; arts. 48 and 48 bis set a share of the daily or hourly pay by sector. |
-| 2026-12-05 | claude-opus-5-5 (ai) | Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_sickness_after_180, travel_daily_divisor. | corrected | After the 180th day the apprentice takes the sickness pay of the category (maintainer decision of 2026-12-05).<br>The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05). |
-| 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
-| 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 91 and 99 of the renewal of 5 March 2024 and art. 86 of the CCNL of 2014. | corrected | The notice was not encoded; the levels that hold operai and impiegati now take the ladder of the worker's category. |
+| Date | Reviewer | Outcome |
+|---|---|---|
+| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
+| 2026-10-18 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-09 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-27 | gpt-6-sol (ai) | confirmed |
+| 2026-12-27 | gpt-6-sol (ai) | corrected |
+
+??? note "Review 2026-10-18: claude-opus-5-5"
+    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+
+    - Art. 47 - Gratifica natalizia per il Settore Legno, Arredamento, Mobili; Art. 47 bis - Gratifica natalizia per il Settore Escavazione e Lavorazione di materiali Lapidei (p. 45): "il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della 13° mensilità quanti sono i mesi di servizio prestati presso l'azienda. La frazione di mese superiore ai 15 giorni sarà considerata come mese intero. [...] La frazione di mese superiore a 15 giorni sarà considerata come mese intero.". Match: more_than 15.
+
+??? note "Review 2026-10-18: claude-opus-5-5"
+    **Scope:** The conglobated retribuzione tabellare of the eight levels of the Imprese Artigiane, Settore Legno, Arredamento, Mobili table against the signed verbale integrativo of 15 March 2024, which prints the table after each of the four tranches (01/03/2024, 01/01/2025, 01/01/2026, 01/10/2026) of the renewal of 5 March 2024.
+
+    - The signed verbale integrativo of 15 March 2024 (signatures of CNA, Confartigianato Legno e Arredo, Confartigianato Marmisti, Casartigiani, CLAAI, Feneal, Filca, Fillea) prints, for the Imprese Artigiane Settore Legno, Arredamento, Mobili, the retribuzione tabellare before and after each tranche (PDF pp. 2-4). Image-only scan, read on the page images. The file models this table (not the PMI or Lapidei tables): all 32 values match.
+    - The copy used is published by Confartigianato Imprese Vicenza, a territorial association of the signatory Confartigianato. Cross-checks: the signed ipotesi of 5 March 2024 (FILLEA-CGIL copy, PDF p. 7) prints the level D tranches 55/50/40/35; the FILLEA-CGIL leaflet prints the same 01/09/2022 base, per-level tranches and 01/10/2026 regime values for every level.
+    - The printed item is the retribuzione tabellare (conglobated minimo, contingenza conglobata), matching the file's base_salary meaning.
+    - Level C 01/03/2024 is printed '1639,4' (trailing zero dropped); recorded as 1639,40, equal to the file value.
+    - The ruleset names a document of a signatory association: source_type contracting_party.
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** FSBA ordinary contribution, art. 3 of the 2024 regulation, read on the text layer (analysis by a separate model session).
+
+    - Added parameters.solidarity_fund FSBA: 0.45%+0.15% up to 15 employees, 0.75%+0.25% above, on the INPS base, fixed terms included.
+
+??? note "Review 2026-11-09: claude-opus-5-5"
+    **Scope:** INPS circular 76/2022 p. 7 CIGO activity rates and apprentices.
+
+    - Only artisan stone extraction and quarry-linked working incur CIGO; separate-workshop artisan stone working and wood activities retain sector rates. Industrial stone firms remain covered. The supplied headcount is not validated as the previous calendar year's average; 2027 rates are provisional.
+
+??? note "Review 2026-11-09: claude-opus-5-5"
+    **Scope:** INPS circular 76/2022 page 7 rates, with D.Lgs. 148/2015 art. 10(o) workshop exclusion.
+
+    - Art. 10(o): con esclusione di quelle che svolgono tale attività di lavorazione in laboratori con strutture e organizzazione distinte dalla attività di escavazione. The circular's art. 13 rates apply only to employers covered by art. 10.
+
+??? note "Review 2026-11-09: claude-opus-5-5"
+    **Scope:** Wood-sector impiegati apprenticeship durations and percentages in art. 55 sections 6 and 8 of the signed 2014 agreement, checked on cached PDF pages 55–56.
+
+    - Art. 55 section 6 fixes impiegati apprenticeship at three years for wood and stone; section 8 prints separate wood impiegati percentage tables for groups 1–3. Group 3 has a sixth semester at 95%, unlike the five-semester operai table.
+
+??? note "Review 2026-11-14: claude-opus-5-5"
+    **Scope:** Lapidei tables of the integrative agreement of 15 March 2024 (pp. 5-7) and Art. 45 bis of the integrative agreement of 17 February 2025 (pp. 3-4).
+
+    - Read the 28 Lapidei amounts and the seniority table of Art. 45 bis on the page images; the Lapidei levels were absent, so a stone worker could only be classified on the Legno levels. Added levels 1-7 on the lapidei ladder with their seniority and closed lapidei_tables_not_modelled; recorded the Lapidei apprenticeship tracks as an open limitation.
+
+??? note "Review 2026-11-14: claude-opus-5-5"
+    **Scope:** INPS circ. 140/2012 par. 3.3 on the apprentice contribution, against the research of a separate model session.
+
+    - The cuneo reductions (0.91) do not apply to apprentices: the artigianato apprentice rates of the bundle are confirmed.
+
+??? note "Review 2026-11-15: claude-opus-5-5"
+    **Scope:** Nuovo art. 56 of the accordo of 13 March 2018 (PDF p. 6-7), read on the page images.
+
+    - Added the lapidei apprenticeship tracks (groups 1-3, operai and impiegati).
+
+??? note "Review 2026-11-15: claude-opus-5-5"
+    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: hourly_base, bands[6:holiday_compensatory_rest], bands[7:saturday_sixth_day].
+    - Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night_shift]: more night_shift bands the engine cannot tell apart; bands[2:night]: more night bands the engine cannot tell apart; bands[3:night_shift]: more night_shift bands the engine cannot tell apart; bands[4:holiday]: more holiday bands the engine cannot tell apart; bands[5:holiday]: more holiday bands the engine cannot tell apart; travel: kind share applied by hand; none.day_shift: skipped.
+
+??? note "Review 2026-11-16: claude-opus-5-5"
+    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+
+    - Sourced: 13 monthly pays.
+
+??? note "Review 2026-11-28: claude-opus-5-5"
+    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: hourly_base.
+    - Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[1:night_shift]: more night_shift bands the engine cannot tell apart; bands[2:holiday]: more holiday bands the engine cannot tell apart; bands[3:saturday_sixth_day]: the bundle already has a saturday_sixth_day band; bands[4:night]: more night bands the engine cannot tell apart; bands[5:night_shift]: more night_shift bands the engine cannot tell apart; bands[6:holiday]: more holiday bands the engine cannot tell apart; bands[7:holiday_compensatory_rest]: the bundle already has a holiday_compensatory_rest band; travel: kind share applied by hand.
+
+??? note "Review 2026-12-04: claude-opus-5-5"
+    **Scope:** Overtime and ordinary night, shift and holiday rates of arts. 29 and 29 bis, read on the page image of the signed 2014 text (CNEL 83, p. 32).
+
+    - Overtime 28% in both sectors (was 0.25).
+    - Night, shift and holiday bands by sub-sector (legno, lapidei); the festivo with compensatory rest 12% is lapidei only.
+    - The 2022 and 2024 renewals do not change these rates (pi job w-src-legno-lapidei).
+
+??? note "Review 2026-12-04: claude-opus-5-5"
+    **Scope:** Sickness pay and comporto of art. 49 by sub-sector and category, read on the page images of the signed 2014 text (CNEL 83) and of the 2022 renewal (CNEL 151126); the 2024 renewal leaves them unchanged.
+
+    - The file paid 100% for 180 days from a consulting page; art. 49 sets the carenza only past 7 (legno) or 6 (lapidei) days for the operai, full gross pay for the impiegati, 34% or 45% from day 181 to 270, and a comporto of 12 months over 18 or 24 months.
+
+??? note "Review 2026-12-04: claude-opus-5-5"
+    **Scope:** Trasferta of arts. 48 (legno) and 48 bis (lapidei) of the signed 2014 text (CNEL 83); the 2022 and 2024 renewals leave them unchanged.
+
+    - The file had no trasferta; arts. 48 and 48 bis set a share of the daily or hourly pay by sector.
+
+??? note "Review 2026-12-05: claude-opus-5-5"
+    **Scope:** Readings the texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_sickness_after_180, travel_daily_divisor.
+
+    - After the 180th day the apprentice takes the sickness pay of the category (maintainer decision of 2026-12-05).
+    - The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05).
+
+??? note "Review 2026-12-05: claude-opus-5-5"
+    **Scope:** The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023.
+
+    - The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
+
+??? note "Review 2026-12-16: claude-opus-5-5"
+    **Scope:** The notice of arts. 91 and 99 of the renewal of 5 March 2024 and art. 86 of the CCNL of 2014.
+
+    - The notice was not encoded; the levels that hold operai and impiegati now take the ladder of the worker's category.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** Art. 49, Trattamento di malattia ed infortunio, B) Trattamento economico (Legno, arredamento e mobili; Lapidei), PDF pp. 48-49, on the page images: the pay of a work injury.
+
+    - Art. 49 pays a work injury in full to the recovery: it was not in the file, and a work injury was paid the measures of the law alone.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The top-up of the compulsory maternity leave: Art. 51 - Trattamento in caso di gravidanza e puerperio, PDF p. 50 (page image).
+
+    - The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 arts. 47, 47 bis PDF p. 45 and 51 PDF p. 50; maternity insurer extra-month offset; checked 2026-12-27T17:55:17+01:00.
+
+    - Art. 51 says 'Nel periodo di congedo di maternità (cinque mesi) ... integrazione ... fino a garantire il 100% della retribuzione di fatto netta'; arts. 47/47 bis count the absence 'ad integrazione delle quote erogate dagli Istituti preposti'. Neither assigns the insurer's Christmas quota to a particular payment. DECLARED: count the entire indemnity including quota once against monthly top-up and pay the full 13th; alternative excludes the quota monthly and nets it on 13th. EUR 100 net target, EUR 60 INPS incl. EUR 5 Christmas: employer monthly EUR 40 versus EUR 45 under alternative; EUR 5 then moves to 13th, not an extra payment. DECLARED five calendar months from the first leave date rather than the whole extended legal leave: art. 51 says '(cinque mesi)' but also 'Nel periodo di congedo di maternità', without ruling out late births or lawful extensions. A sixth 30-day month on EUR 100 net/day and EUR 80 INPS/day costs EUR 0 employer here versus EUR 600 under the leave-duration alternative; caller must state actual dates and separately reconcile extensions. 2024 art. 51 p. 4 counts leave in contractual service but does not choose this cap.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 Art. 41 PDF p. 37 annual leave (checked 2026-12-27 11:42:44 CET)
+
+    - 160 hours equal 20 eight-hour days; the former 22-day tier has no basis in Art. 41.
+    - Checked: work_rules.leave_rules.default_annual_days; work_rules.leave_rules.entitlement_tiers.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** PMI pay tables, signed 15 March 2024 PDF pp. 7-12 (read 2026-12-27 11:48:24 CET)
+
+    - PMI wood D pays 1650.71 instead of artisan 1639.71 in January 2026; PMI stone 5 pays 1729.71 instead of artisan 1718.71. The last row of the stone fourth tranche is split across pages 11 and 12.
+    - Checked: levels[*].base_salary_by_subsector.pmi.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 Art. 55(8) PDF p. 56 and 2018 new Art. 56(8) PDF pp. 6-7 (read 2026-12-27 11:48:24 CET)
+
+    - Same semester percentages in both signed texts; distinguish clerical from manual tracks and wood from stone destination pay. Replaced an incorrect 2024 URL on the 2018-labelled stone track.
+    - Checked: apprenticeship: wood and stone operai and impiegati percentage tracks.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 Art. 26 PDF p. 30, temporary higher-grade pay (read 2026-12-27 11:54:00 CET)
+
+    - Temporary higher duties earn the salary of the higher grade for the duration of the assignment; at wood level D, ten higher-grade working days of March 2026 add EUR 36.50 to base salary. The month_segments input already supports this.
+    - Checked: tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 53(a), 2014 CCNL PDF p. 51, hourly proration (checked 2026-12-27 12:00:53 CET)
+
+    - Art. 53(a) says all contractual pay is proportional to agreed hours; at 20/40 hours the signed January 2026 wood D minimum EUR 1,639.71 gives EUR 819.86 after rounding. This single base salary case passed; other part-time entitlements were not independently checked.
+    - Checked: wood D January 2026 base salary at 20 weekly hours.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL arts. 27, 27 bis, 29, 29 bis, 17 and 18; checked 2026-12-27 12:11:07 CET
+
+    - 2014 CCNL PDF p. 32 arts. 29 and 29 bis specify separate night and festive rates by sector. Sunday on the weekly rest day is festive, but a worker whose rest is elsewhere is excluded. Eleven hourly and salary cases passed.
+    - 2014 CCNL PDF p. 31 art. 27 specifies 25% for wood hours 41 to 44, distinct from art. 29 ordinary 28%; the missing tier is still open.
+    - 2014 CCNL PDF p. 18 art. 18 states the employer SAN.ARTI. contribution of EUR 10.42 per month; 2022 renewal p. 2 incorporates an unavailable 2021 bilateral accord, so current bilateral amounts are unknown.
+    - Art. 27 PDF p. 31 states a 25% premium for the first four hours beyond 40 in wood; art. 29 p. 32 returns to 28% for other ordinary overtime. Art. 29 bis p. 32 states 12% for festive work with compensatory rest in stone. Added and tested distinct sector bands.
+    - Checked: wood D and stone 5 January 2026 ordinary night and shift-night premiums; wood D and stone 5 Sunday on weekly rest-day premiums; wood D weekday overtime at 28%; stone 5 sixth-day first two and subsequent two overtime hours; 40-hour standard and half-time minimum for wood D and stone 5; employer-to-fund payments separated from employee pay; wood D weekday hours 41 to 44 at 25% and above 44 at 28%, stone 5 control at 28%; stone 5 festive work with compensatory rest at 12%, separate from Sunday on the weekly rest day.
+    - Re-read complete 2014 arts. 27 p. 31 and 29 p. 32: art. 27 calls hours 41-44 'in aggiunta alla normale retribuzione' with 25%; art. 29 defines overtime only above that limit, and lists 35% night and 50% night overtime, 60% holiday night overtime. DECLARED worker-favourable reading for a night hour 41-44: retain the 50% night-overtime band (wood D EUR 14.14) against literal ordinary-night 35% (EUR 12.72), difference EUR 1.42/hour; do not combine 25% and 50% or apply the ordinary weekday 25% to this night hour. Night holiday overtime 60% is already derived (EUR 15.08 vs formerly manual 50% EUR 14.14); only wood has this line, stone caller supplies its combined rate. Repeated row 25l follows the same clause.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 arts. 76 p. 66, 81 p. 68, 86 p. 69, 99 p. 74 and 2024 arts. 91 p. 5 and 99 p. 6; reread 2026-12-27T18:01:03+01:00
+
+    - The recipient of notice may end the relationship at once without compensation for unserved notice; this is not the giving party's unilateral waiver. A promoted wood operaio counts half the former operaio service for the impiegato notice band. AS as quadro under the ex-operaio two-month band is declared against 2.5 months under the art. 86 A-B table at over ten years (EUR 1,208.36 on January 2026 AS). Wood D office starts at the half-month; stone 7 has fifteen working days.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL art. 48 p. 46 and art. 48 bis pp. 46-47; checked 2026-12-27 12:20 CET
+
+    - Four hand-calculated travel amounts passed. Art. 48(A)(3) requires deducting the usual commute from paid travel time and bases those hours on minimum plus contingenza plus any third element; caller supplies net eligible hours and separately excluded third element. Art. 48(B) pays 15% on work of day two only for a trip protracted by excessive distance and ending then; the caller must reconcile eligible second-day work hours separately, not misstate the trip as a day trip. After three months away three paid leave days may be requested. Installers are excluded from the day-trip work premium, not the travel-hour pay. The signed text specifies no daily divisor: 26 remains a declared choice; inclusion of the allowance in TFR also rests on a reading.
+    - Checked: wood D overnight 20% and long-mission 15% of a daily wage; wood D day-trip 15% of eight hours worked; stone 5 overnight 20% daily allowance.
+    - Re-read whole 2014 art. 48 bis pp. 46-47: 'Tale indennità, che non fa parte della retribuzione a nessun effetto' refers only to the 20% inconvenience allowance, not the preceding sentence's 'ore di viaggio ... retribuite nella misura del 100% della paga globale di fatto'. Corrected stone travel-hours TFR base: one level 5 travel hour at EUR 1718.71 / 174 adds EUR 9.88 TFR base (EUR 0.73 accrued at /13.5), formerly zero. /26 for the daily allowance is still a declared choice.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2024 renewal art. 45 pp. 4-5; checked 2026-12-27 12:22 CET
+
+    - Restored the seven three-decimal values. Historical and already-maxed cohort computation is not verified; both wood scatto census rows remain open.
+    - Checked: wood AS A B CS C D E three-decimal step amounts that mature from 1 January 2025.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2024 renewal new violence-leave article, PDF p. 3; checked 2026-12-27 12:27 CET
+
+    - The 2024 renewal replaces the unpaid two months in the 2022 amendment with two months of employer indemnity at 30% of table pay. Wood D October 2026 full month EUR 502.41.
+    - Checked: two additional months at 30% of contractual minimum and no indirect or deferred accrual.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL art. 53 lett. b and c, PDF p. 51, checked 2026-12-27 12:32 CET
+
+    - The caller must distinguish moved hours from newly added supplementary hours; article 53 limits the latter to 25% of annual ordinary hours.
+    - Checked: 8% moved hours; 10% supplementary hours in both sectors.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL art. 30 bis PDF p. 33; 2018 amendment art. 30 PDF p. 11, checked 2026-12-27 12:32 CET
+
+    - Wood flexibility remains open until the 2018 signed amendment can be cited with its own established URL and SHA; no wood band added.
+    - Checked: stone 10% flexibility premium; wood 2018 replaced the 2014 96-hour ceiling with 104 hours and annual thresholds 80 and 96.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 signed CCNL art. 18 PDF pp. 18-19, checked 2026-12-27T12:42:09+01:00
+
+    - DECLARED READING (2014 art. 18 pp. 18-19): its EUR 25 SAN.ARTI. substitute is called an E.A.R. 'cosi come previsto dal presente CCNL', but unlike art. 17 it does not explicitly say 'escluso il TFR'. Keep it out of TFR by analogy to art. 17; including it instead would add EUR 325 of yearly TFR pay basis (EUR 25 x 13), roughly EUR 24.07 annual TFR accrual at /13.5. Monthly substitute pay remains EUR 25 under either reading.
+    - Checked: Art. 18 enrollment eligibility, 10.42 employer contribution and 25.00 gross alternative on 13 pays; Art. 18 excludes fixed-term hires originally contracted for less than 12 months even if extended later.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL arts. 35-36 PDF pp. 35-36, checked 2026-12-27 12:45 CET
+
+    - DECLARED READING: arts. 35-36 grant a 'quota giornaliera della retribuzione di fatto' on a Sunday holiday, without divisor. Keep /26: wood D January 2026 EUR 63.07 per day versus EUR 75.39 at 8/174 (+EUR 12.32). Art. 35 also allows 'un altro giorno, sostitutivo da concordare fra le parti' if the patronal holiday falls on Sunday: keep the Sunday quota rather than automatic substitution or both; caller must state any agreed substitute separately. If both were granted, another EUR 63.07 at the minimum would be due, not automatically priced.
+    - Checked: closed holiday list omits 4 October; the 4 November quota is due each year under art. 36, not contingent on a caller's Sunday flag; the patronal substitute requires agreement; daily quota excludes coincident compensatory rest day.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2024 signed renewal arts. 45 and 45 bis PDF pp. 4-5, checked 2026-12-27T12:45:02+01:00
+
+    - The EUR 5 adjustment for workers already at the maximum on 31 December 2024 is not modeled yet.
+    - Checked: a far data dal 1 gennaio 2025 applies to newly matured steps in each sector, not earlier steps.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL arts. 83 and 101 PDF pp. 68 and 74, 2018 classification p. 19 and signed tables pp. 2-12, rechecked 2026-12-27 17:50 CET; cash-role entitlement and table values.
+
+    - Caller gives the maneggio_denaro role only to impiegati whose prevalent duties are handling money for collections and payments with responsibility for errors, including financial errors. Arts. 83 and 101 explicitly require both conditions. F and stone 7 are only operai, so the zero-valued fixed-allowance entries at those levels never authorize this role: EUR 0 with or without a flag. The signed pages do not say contingenza is merged into the tabellare; the existing tabellare-only 6% relies on the table-input reading in coverage.notes.0, and a separately excluded contingenza must be added to the base.
+    - Checked: monthly role cash-handling allowance at 6% of contractual minimum and contingenza in both sectors.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL art. 77 PDF p. 66, checked 2026-12-27T12:49:11+01:00
+
+    - Checked: Fon.Te. replacement for Artifond, employer and employee 1% each on tabellare.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL arts. 27 bis, 36, 37 PDF pp. 31 and 36, checked 2026-12-27T12:51:04+01:00
+
+    - Wood art. 37 alternatively permits transfer to an individual hours bank; this opt-in remains open.
+    - Checked: 32 abolished-festivity hours for both sectors and January settlement; 16 hours in each sector with a more-than-15-days month credit and January payment.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 signed arts. 45/45 bis pp. 42–45 and 2024 renewal art. 54(21) p. 4; timing checked 2026-12-27T17:15:28+01:00
+
+    - DECLARED READING: retain earlier apprenticeship service, but arts. 45/45 bis defer pay until the month after the first biennium: for a 1 January 2024 hire, first EUR 8 in February 2026, eleven monthly payments = EUR 88 through December (not EUR 96); starting the count only in 2025 would defer payment until February 2027.
+    - Checked: EUR 8 per apprentice step from 1 January 2025 including apprentices already in training.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 signed CCNL art. 49 PDF pp. 48-49, art. 87 PDF p. 69 and art. 92 PDF pp. 71-72, checked 2026-12-27T13:05:09+01:00
+
+    - Manual wood post-1990 TFR example passes but the art. 92 row remains open for its older cohorts; no new TFR rule is claimed.
+    - Checked: wood operative sickness waiting days only when duration >7, stone >6; wood 34% and stone 45% of net daily wage on days 181-270; office gross through 180 days and net replacement thereafter; wood office TFR base divided by 13.5 for a 2026 hire, including earned thirteenth.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2018 signed renewal art. 30 PDF p. 11, wood flexibility, checked 2026-12-27T13:19:39+01:00
+
+    - Annual position must be stated by the caller as cumulative flexible programme hours; annual cap 104 is not an engine limit for this event.
+    - Checked: wood flexible programme premiums 10% until 80, 15% from 81 to 96, 18% from 97 to 104; no stone overlap.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 46 2014 signed CCNL PDF p. 45 checked 2026-12-27T13:22:54+01:00
+
+    - Art. 46 applies only to wood operai: tariffs guarantee a normally capable worker at least 5% of tabellare; the group's average at or above 5% presumes this met. An individual shortfall is topped up only when independent of their capacity and will. Caller must attest those conditions before submitting piecework hours and shortfall; the numeric stone ladder does not have this clause. On wood D January 2026 EUR 1,639.71, 5% is EUR 81.99 per full month of qualifying piecework; no automatic change for a nonqualifying worker.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL art. 56 PDF pp. 60-61 checked 2026-12-27T13:40:19.706482+01:00
+
+    - Checked: wood-only 22% indirect, 2% expenses, 7.4% TFR on full tariffs; stone excluded.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 art. 80 PDF p. 67, including the final hot-room paragraph, reread 2026-12-27T17:33:30+01:00
+
+    - Declared TFR exclusion, as the clause does not name a TFR base.
+    - Art. 80 extends the 10% special indemnity to wood operai compelled to work in the stated hot rooms, not merely the listed hazardous jobs. Caller attests actual hours and threshold; the first temperature unit is unreadable in the scan. Use the existing hardship condition: eight D hours add EUR 7.54, formerly omitted if no condition stated. An existing same-title payment may be absorbed. The occasional-pay TFR exclusion is a declared choice (EUR 0.56 per eight hours).
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Complete signed art. 55 sections 4 and 13 pp. 54–59, checked 2026-12-27T17:15:28+01:00; worker's sickness pay during probation versus separate one-month job preservation.
+
+    - Declared conversion of nine calendar months to 270 comporto days.
+    - Corrected the probation pay error: 'non in prova' qualifies only job preservation, not treatment under letter b; both sectors pay the qualified category through day 180 also during probation. On EUR 100 net/day, day eight is EUR 100 rather than zero. During probation the caller separately tracks one-month job preservation under section 4; outside probation the declared 270-day conversion applies.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 art. 49 PDF p. 50 and 2022 art. 49 PDF p. 7 checked 2026-12-27T13:56:24.285000+01:00
+
+    - Earlier mixed provenance attributed the 2022 sentence to the 2014 document and paid 50% for every serious illness. Separated the cohorts.
+    - DECLARED READING: 2014 art. 49 says 'un prolungamento ... per ulteriori 12 mesi in un periodo di 24 mesi consecutivi'; 2022 art. 49 says therapy workers 'hanno diritto ad un periodo di comporto di 12 mesi in un periodo di 24 mesi consecutivi'. Treat the later therapy entitlement as replacing, not adding to, the earlier extension for the same episode: 365, not 730, protected days for therapy (365-day difference). The other reading stacks the two; neither reading grants an automatic extra sickness payment after the 90-day late-pay band (EUR 0 -> EUR 0 contractual late-pay difference); 365 additional days of protected employment, not 365 paid days, are at issue. Six months=180 days, and per-episode pay bands, remain declared conversions, not signed daily equivalences.
+    - Checked: 2014 other certified grave infirmities additional 12 months in 24; 2022 certified life-saving therapy 12 months in 24 and 50% net on days 181-270.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 arts. 42 and 72 PDF pp. 37 and 65 checked 2026-12-27T14:02:04.790899+01:00
+
+    - Art. 72 says even an authorized justified absence does not accrue pay; neither art. 72 nor arts. 41-42 specifies a daily divisor. DECLARED worker-favourable reading: subtract 1/26 of monthly minimum, wood D January 2026 EUR 63.07 per day. Alternative eight hours at the art. 42 hourly divisor 174 subtracts EUR 75.39, EUR 12.32 more per day. Keep the smaller deduction. The earlier unverified absence provenance blocked calculation.
+    - Checked: Unpaid absences do not accrue pay; the hourly wage divides monthly pay by 174.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 arts. 41 and 42 PDF p. 37 checked 2026-12-27T14:04:46.090897+01:00
+
+    - Corrected the initial 26-day divisor: Art. 41 explicitly equates a ferie day to eight hours, and Art. 42 divides pay by 174. The exact equivalent divisor is 21.75; a wood D ferie day pays EUR 75.39, EUR 12.32 more than at 26.
+    - Checked: One-twelfth of ferie per service month; strictly more than 15 days count; accrued ferie paid upon dismissal or resignation at factual pay; day is 8 hours.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Signed 2014 arts. 85 p. 68, 89 p. 70 and 97 p. 73, disciplinary fine by category; checked again against the complete clauses.
+
+    - Wood D January cap EUR 28.27; stone 5 EUR 29.63; fine is withheld from net pay.
+    - Arts. 89 and 97 say 'tre quote orarie della retribuzione base' for wood operai and stone; wood impiegati art. 85 instead says 'tre ore di retribuzione', without 'base'. DECLARED worker-favourable reading retains the three-hour minimum cap for wood impiegati too, though three hours of global pay is plausible. With wood D EUR 1,639.71 and EUR 46.48 seniority monthly, the retained fine cap is EUR 28.27 versus EUR 29.07 on global pay (EUR 0.80 less). Stone and wood operai use the unambiguous base; their three-day suspension cap is separate.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 74 PDF p. 66 checked 2026-12-27T14:13:51.478390+01:00
+
+    - Declared reading on the employer advance for unspecified payer categories; test statutory five-day indemnity EUR 341.61 at wood D.
+    - Checked: Recall suspends work and preserves post; text refers indemnity to the law and sets a 30-day return limit..
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 25 p. 29 and art. 25 bis p. 30 checked 2026-12-27T14:15:33.199781+01:00
+
+    - The existing notice calculation handles the zero indemnity. The special wood impiegato half-month settlement is not covered; this is not a complete probation exit rule.
+    - Checked: Both sectors waive notice and its substitute indemnity during probation for either party..
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Arts. 29 and 29 bis, signed 2014 p. 32 checked 2026-12-27
+
+    - Both sectors exclude ordinary Sunday with alternative rest from festive pay; weekly-rest Sunday still receives its festive rate. Art. 29 bis expressly says 'Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana'. Its separate 'lavoro festivo con riposo compensativo: 12%' may instead be read to include that Sunday. DECLARED READING: keep zero for an ordinary scheduled Sunday because it is explicitly not festivo; use the 12% band on an actual public holiday with compensatory rest. The other reading adds EUR 9.48 for eight ordinary Sunday hours at stone 5, January 2026 (EUR 1,718.71 / 174). No extra monthly pay under the chosen reading. Art. 29 gives the same Sunday exception for wood but no 12% band.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 81 p. 68 and 2024 arts. 91, 99 pp. 5-6 reread 2026-12-27T18:01:03+01:00
+
+    - DECLARED art. 81 reading: heirs receive the applicable dismissal-band indemnity, not an independent one-month death benefit; art. 81 references statute rather than printing a formula. Alternative is no independently derivable death amount from the signed pages (EUR 0 vs EUR 1,791.84 wood D / EUR 1,875.75 stone 5). Including the thirteenth is declared (wood D EUR 1,791.84 vs EUR 1,654.01 without it). Ordinary probation, disciplinary and apprenticeship exceptions require the caller's actual status; no unconditional notice for those cases.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 86 2014 p. 69; 2024 arts. 91 and 99 pp. 5-6 checked 2026-12-27T14:28:33.098283+01:00
+
+    - The signed text does not define just cause; the engine uses the caller statement and correctly pays the notice indemnity on resignation for just cause.
+    - Checked: Art. 86 2014 p. 69 notice indemnity; work_rules.notice.bands for resignation and dismissal.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 arts. 41, 62 and 69 bis pp. 37, 64-65 checked 2026-12-27T14:30:49.439785+01:00
+
+    - Stone sector override had lost shared art. 41 ferie accrual and termination settlement; a full month of certified unpaid rehabilitation leave does not accrue ferie in either sector.
+    - Checked: work_rules.subsector_rules.lapidei.leave_rules.ferie_accrual and termination; work_rules.leave_rules.ferie_accrual; 2014 arts. 41 p. 37, 62 p. 64, 69 bis p. 65.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2024 first tranche artisan and PMI tabular minima before renewal (reviewed 2026-12-27T14:34:47+01:00)
+
+    - The signed 15 March 2024 tables print the 29 February 2024 pre-tranche minima. Wood D: EUR 1,494.71 artisan / EUR 1,505.71 PMI; stone 5: EUR 1,573.71 artisan / EUR 1,584.71 PMI. First tranche adds EUR 55 to each. The renewal signed in 2024 does not itself qualify for the tax window restricted to agreements signed in 2025-2026.
+    - Checked: parameters.renewals[0].minimum_before; parameters.renewals[0].minimum_before_by_subsector.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Stone ROL January deadline, checked 2026-12-27 14:53 CET
+
+    - Stone art. 27 bis PDF p. 31 states the 16-hour deadline; common art. 36 PDF p. 36 states the abolished-holiday deadline. Wood art. 37 is not a stone source.
+    - Checked: work_rules.subsector_rules.lapidei.leave_rules.permit_deadline.provenance.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Signed 2018 renewal art. 44 PDF pp. 26-27, checked 2026-12-27 14:56 CET
+
+    - 2018 art. 44 grants EUR 150 in two payments of EUR 75, with a 70% apprentice share and reductions for specified absences; the worked-month boundary is not specified.
+    - Checked: parameters.una_tantum[2018] payment dates, total and apprentice share.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Signed 2022 renewal art. 44 PDF pp. 7-8, checked 2026-12-27 14:56 CET
+
+    - 2022 art. 44 grants EUR 150 in two payments of EUR 75, with a 70% apprentice share and reductions for specified absences; the worked-month boundary is not specified.
+    - Checked: parameters.una_tantum[2022] payment dates, total and apprentice share.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2018 renewal art. 44 exit payment, checked 2026-12-27 15:00 CET
+
+    - 2018 art. 44 pays the remaining EUR 75 installment upon either resignation or dismissal even before the later installment month.
+    - Checked: parameters.una_tantum[2018].paid_on_exit.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2022 renewal art. 44 exit payment, checked 2026-12-27 15:00 CET
+
+    - 2022 art. 44 pays the remaining EUR 75 installment upon either resignation or dismissal even before the later installment month.
+    - Checked: parameters.una_tantum[2022].paid_on_exit.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2024 art. 44 one-off, checked 2026-12-27T15:07:03+01:00
+
+    - EUR 130 is paid as EUR 65 in April and May; the 15 March 2024 signed tables p. 2 exclude it from TFR, although the OCR misreads the abbreviation. The covered period is a declared reading.
+    - Checked: parameters.una_tantum[2024] installments, eligibility, apprentice share.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Wood impiegato probation settlement, art. 25 PDF p. 30, checked 2026-12-27T15:09:40+01:00
+
+    - The later sentence pays impiegati to the half or end of the month after first two months of group A or first month of B/C. The earlier 'qualora ... per dimissioni' suggests service-only pay even on later resignations; the final 'le dimissioni' suggests half/end-month settlement. Keep the declared worker-favourable later reading: wood A EUR 377.92 extra on April 10 versus EUR 0 under the strict first sentence.
+    - Checked: work_rules.subsector_rules.legno.probation_exit.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Arts. 27 bis and 37 (stone and wood 16h ROL) versus common art. 36 (32h abolished-holiday leave), pp. 31, 36; checked 2026-12-27T17:15:28+01:00
+
+    - Art. 37 PDF p. 36 says unused hours are paid by 31 January or managed under art. 34. Default is payment; caller must move hours for the worker-elected bank. EUR 153.80 is the difference at wood D with three steps.
+    - DECLARED READING: the run allows January use of the 16h ROL before settling, whereas the signed clauses only permit use within the accrual year and pay unused by 31 January. Common art. 36 expressly permits January use of the separate 32h abolished-holiday hours. Strict alternative on 16h unused wood D with three steps: pay EUR 153.80 instead of use; January salary for payout rather than salary at accrual is separately unprinted.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 59 six-month art. 22 trainee pay, checked 2026-12-27T15:12:54+01:00
+
+    - Only hires under art. 22 of law 56/87 qualify, wood D and stone 5. Permanent.entry_pay must be explicitly stated by the caller; a regular permanent hire keeps full pay.
+    - Checked: work_rules.subsector_rules.legno.entry_pay; work_rules.subsector_rules.lapidei.entry_pay.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Reinsertion entry pay on 2018 renewal PDF p. 20, checked 2026-12-27T15:22:50+01:00
+
+    - Caller must attest a reinsertion contract; 12 months two levels below and 12 months one level below final classification. Excludes wood F and stone 7. Wood E has only one lower rank: clamping the first year at F is a DECLARED choice against paying the full E minimum (EUR 88.68 more than F in March 2024). F is below, not above E; the text does not define a second lower level. The same article limits cumulative sickness job preservation AND contractual sick pay to 70 days at equal-category rates, not the ordinary 365 days; caller must enforce both separately because the ordinary absence run cannot detect reinsertion. One additional full month at D January 2026 would be EUR 1,639.71 before insurer offsets.
+    - Checked: work_rules.subsector_rules.legno.entry_pay.alternative; work_rules.subsector_rules.lapidei.entry_pay.alternative.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2022 renewal Art. 12 PDF p. 6, checked 2026-12-27T15:33:00+01:00
+
+    - Art. 12 of the 2022 renewal p. 6 says '1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno'. The caller states the delegated amount. DECLARED READING: the January 2026 wood D EUR 1,639.71 tabellare includes the contingency: 1% rounds to EUR 16.40 monthly. The signed pages do not establish that merger; if EUR 1 of contingency is separately excluded, the base is EUR 1,640.71 and the deduction is EUR 16.41 (+EUR 0.01). Withhold on twelve ordinary payslips (EUR 196.80), rather than thirteen (EUR 213.20, +EUR 16.40); the clause calls the contribution monthly but does not decide the extra month.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2018 renewal Art. 56(5),(7) PDF pp. 5-6, checked 2026-12-27T15:35:22+01:00
+
+    - Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%.
+    - Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario.
+    - Checked: apprenticeship: credited months and calendar pay progression.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2018 renewal Art. 56(7) PDF pp. 5-6, checked 2026-12-27T15:37:56+01:00
+
+    - Episodes over 15 calendar days extend the training end by all eligible days once they total at least 60; 16 + 44 extends 28 February to 29 April. Salary continues to progress on the calendar: wood D is paid the full EUR 1,639.71 March 2026 minimum, EUR 0 wage difference compared with a qualified worker.
+    - Checked: apprenticeship: training_months; apprenticeship: suspension_extension_over_days; apprenticeship: suspension_extension_total_days.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Art. 61 Formazione continua, renewal PDF p. 6, checked 2026-12-27T14:44:12+00:00
+
+    - Paid work-time training leaves the monthly salary whole for up to eight hours exercised by 31 December 2022. No 2022 minimum is supplied: the January 2026 wood D EUR 1,639.71 illustration is not a renewed entitlement; its eight-hour unpaid comparator is EUR 75.39.
+    - Checked: coverage.notes.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** New reinsertion article, sickness preservation, renewal PDF p. 20, checked 2026-12-27T14:44:12+00:00
+
+    - DECLARED READING: 2018 new reinsertion article p. 20 says 'giorni 70, da computarsi per sommatoria' without specifying calendar versus working days or lookback. Retain 70 calendar days across illnesses without a specified lookback; the alternative 70 working days on a five-day week would preserve the post about 98 calendar days, 28 more. One additional full month of sick salary at wood D January 2026 would be EUR 1,639.71 before INPS offsets, if paid. AbsenceBand cannot distinguish reinsertion from regular permanent employment (365-day ordinary comporto); caller must enforce the shorter limit and equal-category pay manually.
+    - Checked: coverage.notes.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 classification p. 25 and 2018 renewal p. 19, language-certificate exception; checked 2026-12-27T15:15:31.413152+00:00
+
+    - Six-month route requires deposited attendance certificate; ordinary F maximum remains twelve calendar months. Caller sets the effective level explicitly.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL art. 50 marriage leave, p. 50; 2026-12-27T15:16:14.608579+00:00
+
+    - 15 consecutive calendar days, 80 hours including INPS, are available only outside probation; census now states that limitation. No new payslip amount is computed.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 CCNL art. 17 pp. 16-18 and 2022 renewal p. 2; 2026-12-27T15:17:00.568013+00:00
+
+    - The signed 2014 clause prints EUR 10.42 x 12 employer contribution and EUR 25 x 13 non-contributor EAR; the signed 2022 incorporation does not state its successor amount. The reader overlooked the 2014 amount, not evidence for replacing later amounts.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 art. 49, complete wood and stone clauses pp. 47–49, especially Nota 2 of each: insurer-paid Christmas quota and whole thirteenth; checked 2026-12-27T17:15:28+01:00.
+
+    - For operai both sectors count the insurer's 13th quota against the 100% sickness top-up, but still pay the full 13th later. Existing counted_indemnity default WHOLE and no extra-month withholding already implement this. On a EUR 100 net target with EUR 60 INPS including EUR 5 rateo, employer pays EUR 40, not EUR 45, on the day, then pays the full separate 13th. Stone carenza >6 and 45% late rate, wood >7 and 34%, remain unchanged. The injury clause also nets the whole insurer indemnity and pays the full 13th. Art. 49 p. 48 and p. 49 separately calls non-work injury 'infortunio non sul lavoro' under illness, whereas 'malattia professionale o infortunio' at 100% until clinical recovery is occupational. Caller must identify occupational status and the certified period; never price a non-work injury with the injury event. At EUR 100 net/day and zero insurer on the first day of a four-day non-work illness, wood and stone carenza thresholds (>7 and >6 days) pay EUR 0 contractual top-up, not the occupational EUR 100; if INAIL pays EUR 60 including EUR 5 Christmas quota on an occupational day, employer pays EUR 40, not EUR 45, and 13th stays whole. INAIL direct payment/advance is not specified here; a 2025 renewal is not among the signed texts, so its continued terms are unverified.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** FSBA regulation arts. 1–3 pp. 1–2 and INPS circular 76/2022 section 3 p. 7; checked 2026-12-27T17:15:28+01:00, employer scope separate from the CCNL and CIGO stone classification.
+
+    - FSBA art. 1 binds qualifying craft CSC 4/7B and listed exceptions, not PMI merely choosing this CCNL. EmployerProfile.solidarity_fund_covered must confirm eligibility (unstated produces a missing-fact blocker). The caller states the previous-semester headcount and actual CIGO activity; stone_working selects CIGO, excludes FSBA. EUR 1639.71 base at 15 staff: FSBA worker EUR 2.46 and employer EUR 7.38 when confirmed; zero otherwise. ACIGS extra 4% on lost pay is outside the ordinary run.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 signed pp. 30-35, arts. 27, 29, 29 bis, 33, 34 and 34 bis: overtime premiums converted to rest for wood and stone; checked 2026-12-27T17:15:28+01:00.
+
+    - Wood night-holiday overtime credits 1.664 hours; weekly wood hours 41-44 credit 1.30, beyond 44 credit 1.3312. Stone first two sixth-day hours credit 1.3312, later hours 1.56. The bank now uses the same overtime tiers as pay, including mixed-tier events; eight wood D hours at 25% lose EUR 2.35 of previously excessive rest and one first-tier stone 5 Saturday hour loses EUR 2.14. Wood art. 34 pays premiums immediately instead; banked=True elects art. 33.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Signed 2014 arts. 27 and 27 bis, pp. 30-31: ordinary Saturday in a six-day week; art. 29 bis p. 32 distinguishes sixth-day overtime.
+
+    - Only the wood article awards 8% on up to four ordinary Saturday hours. The stone article has no such line; remove EUR 3.95 per four stone 5 hours at January 2026 salary EUR 1,718.71 / 174. Stone sixth-day overtime at 28%/50% remains distinct.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Signed 2014 art. 29 p. 32, wood festive night overtime, compared with art. 29 bis stone.
+
+    - Wood says 'lavoro straordinario festivo notturno 60%'; previously night-holiday overtime without a caller multiplier was blocked, while a caller using the holiday overtime 50% would get EUR 14.14. One D hour in January 2026 now earns EUR 15.08 (EUR 1,639.71 / 174). Stone has no combined night-festivo band and still requires a caller multiplier; 1.50 gives EUR 14.82 at level 5.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 arts. 45 and 45 bis pp. 42–45 and signed 2024 renewal pp. 4–5; eligibility after age eighteen, different promotion repricing, and five-step cutoff cohort. Stone promotion is priced on the new level by the lapidei override.
+
+    - Wood keeps the monetary amount of old steps, stone reprices old steps at the promoted level. A wood hire before age 18 must state eligible months separately. The already-maxed cohort receives EUR 5 on the last step only: old wood D EUR 46.48 to EUR 51.48, old stone 5 EUR 38.75 to EUR 43.75; +EUR 65 over thirteen pays. The lapidei override reprices ordinary matured stone steps at the new level; individually frozen 1995 amounts must still be stated by the caller.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 arts. 47 and 47 bis, PDF p. 45, read in full; probation exit versus confirmed probation and pro-rata Christmas pay.
+
+    - The signed words 'non in prova' deny a strict entitlement on exit in probation; the other program agreements pay it anyway. Declared worker-favourable program reading retained: wood D EUR 136.64 and stone 5 EUR 143.23 for one full month, versus zero on the strict reading. Confirmed probation counts under both clauses.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 art. 38 pp. 36–37, including the clarification about loss of discontinuous character and the unprinted 60-hour conversion.
+
+    - Normal 50 hours, or 60 only for a qualifying resident guard; hours over that limit earn 28% on global hourly pay. The signed conversion 217.5/174 is for 50 hours only; a 60/40 scaling is declared, not quoted. EUR 12.06 for one excess D hour, EUR 409.93 difference between proportional 60 and 50 hour monthly minimum.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Complete 2018 art. 56(5)-(8), pp. 5-7: credited service, reduced completion dates and net-pay cap.
+
+    - A relevant title reduces the term by six months; PMI maximum is three years including pay. Caller supplies documented prior periods in elapsed months and changes the contract to permanent on earlier completion. Compare actual net pay with that of an equivalent non-apprentice; gross bands alone do not ensure the ceiling. EUR 77.64 wood E qualified difference and EUR 163.97 wood D artisan-base PMI-end illustration.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Complete 2018 art. 44 p. 26, 2022 art. 44 pp. 7-8 and 2024 art. 44 p. 7: monthly fractions and exit payment.
+
+    - Quote mensili, o frazioni does not prescribe rounding a fraction to a whole month; retain worker-favourable full-month credit, alternative zero when under 15 days. Corrected the claim that EUR 2.88 is half an installment: EUR 75 / 26 = EUR 2.88 per month of one installment; half the installment is EUR 37.50. Exit due is explicit, timing of advance is declared.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Complete arts. 53(c) p. 51 and wood 29 p. 32: 25% of annual ordinary hours and separate overtime limit.
+
+    - Keep declared full-time 40 x 52 x 25% = 520 supplementary hours; alternative part-timer 20 x 52 x 25% = 260 hours, EUR 245.01 in 10% wood D premiums for 260 hours. Ordinary annual hours net of leave are another interpretation. Art. 29 caps wood genuine overtime separately at 250 hours; do not strip earned pay when a cap is exceeded.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 art. 48(B)(d) p. 46 and art. 48 bis pp. 46-47, entire travel clauses: daily allowance divisor choice.
+
+    - The clauses say 20% of daily pay, without a divisor. Retain the existing /26 decision; /174 x 8 is EUR 2.47 more on wood D and EUR 2.58 more on stone 5 for one 20% day. This is a declared choice, not words of the agreement.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** 2014 art. 55 pp. 55-56 and complete 2018 art. 56 pp. 4-9; notes-and-rows 11-12 and values 1, checked 2026-12-27 17:41 CET. Reduced terms, prior service, extension and termination are distinct facts.
+
+    - The 2018 three-year PMI maximum replaces the old four-month cut for longer terms and affects pay. The six-month relevant-qualification reduction changes the agreed end, not the elapsed-month band. A genuine suspension extension keeps the last printed percentage as a declared reading, versus immediate qualified pay: wood E EUR 1,475.18 versus EUR 1,552.82, difference EUR 77.64; the 2018 page does not itself assign 100% on expiry of a percentage table. Earlier same-duty apprenticeship is credited only when documented at hiring with a break of no more than twelve months. Stone pay tables are already modelled.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Notes-and-rows 13: read complete 2018 art. 24 pp. 14–19 and 2014 stone art. 24 bis pp. 26–29; six single-category levels versus the nine mixed levels.
+
+    - AS/1 are quadri; A/2 impiegati; F/7 operai. Previously all fifteen were null, incorrectly treating omission on single-category levels as an assumed operaio. At wood A EUR 2,079.31, employer base rates 26.93% versus 24.71% differ by EUR 46.16 before other contributions; rates are program inputs, not printed in these classifications. Mixed levels still require the actual worker's category.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Groups 4: read INPS circular 76/2022 full CIGO section 3 p. 7 and apprentice paragraph 11.2 p. 23; checked existing activity-dependent rates without changing the engine.
+
+    - P. 23 refers apprentices of any type employed in stone to art. 13(1)(d) at 3.30%, not the office worker 1.70%/2.00% rates. For stone 5 first-semester EUR 1,203.10, extra CIGO EUR 39.70 versus EUR 20.45 at 1.70%, a EUR 19.25 difference. Selection of the stone salary table alone is not proof of CIGO coverage; the caller must attest actual eligible activity. Engine already applies the operaio CIGO tier to all apprentices.
+
+??? note "Review 2026-12-27: gpt-6-sol"
+    **Scope:** Groups 1: cross-checked signed 2014 arts. 26, 38, 48, 55, 65–66, 76 and the entire 2018 classification/apprenticeship clauses against the rewritten notes and prior knowledge tests; all other cited premiums were settled in earlier commits.
+
+    - Wood art. 65 additionally grants three paid working days on documented family death or grave illness; the stone art. 66 annual limit and cohabitant registry condition are not interchangeable. On a stated /26 daily example three wood D days preserve EUR 189.20 rather than unpaid leave; /26 is illustrative, not specified by the clause. Corrected the stale statement calling stone level 1 an impiegato: its signed profile is Quadro. The other group contradictions already have individual corrected notes, rules or declared alternatives; apprenticeship net ceiling must be reconciled with actual net pay.
 
 ## Salary table
 
@@ -94,18 +681,19 @@ Latest effective values per level (monthly gross, EUR).
 | `5` | Lapidei level 5 (Settore Lapidei, Escavazione, Marmo) | € 1,762.71 | 2026-10-01 |
 | `6` | Lapidei level 6 (Settore Lapidei, Escavazione, Marmo) | € 1,681.62 | 2026-10-01 |
 | `7` | Lapidei level 7 (Settore Lapidei, Escavazione, Marmo) | € 1,563.38 | 2026-10-01 |
-| `AS` | Level AS — quadro / senior technical manager (top level) | € 2,278.43 | 2026-10-01 |
-| `A` | Level A — managerial employee / highly specialised technician | € 2,123.69 | 2026-10-01 |
-| `B` | Level B — white-collar employees / expert skilled workers | € 1,941.22 | 2026-10-01 |
-| `CS` | Level CS — expert skilled worker / senior white-collar employee | € 1,856.85 | 2026-10-01 |
-| `C` | Level C — skilled worker / white-collar employee | € 1,771.64 | 2026-10-01 |
-| `D` | Level D — qualified worker / employee | € 1,674.71 | 2026-10-01 |
-| `E` | Level E — general worker / clerical staff | € 1,585.97 | 2026-10-01 |
-| `F` | Level F — entry grade (transitional, max 12 months) | € 1,490.13 | 2026-10-01 |
+| `AS` | Level AS: quadro / senior technical manager (top level) | € 2,278.43 | 2026-10-01 |
+| `A` | Level A: managerial employee / highly specialised technician | € 2,123.69 | 2026-10-01 |
+| `B` | Level B: white-collar employees / expert skilled workers | € 1,941.22 | 2026-10-01 |
+| `CS` | Level CS: expert skilled worker / senior white-collar employee | € 1,856.85 | 2026-10-01 |
+| `C` | Level C: skilled worker / white-collar employee | € 1,771.64 | 2026-10-01 |
+| `D` | Level D: qualified worker / employee | € 1,674.71 | 2026-10-01 |
+| `E` | Level E: general worker / clerical staff | € 1,585.97 | 2026-10-01 |
+| `F` | Level F: entry grade (transitional, max 12 months) | € 1,490.13 | 2026-10-01 |
 
 ## Seniority increments
 
-**Cadence:** every 24 months  
+**Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -128,277 +716,227 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**gruppo_1_legno** (type: `percentage`)  
-Destination levels: `AS`, `A`, `B`  
-percentage: 1.00
+**gruppo_1_legno** (type: `percentage`)
 
-**gruppo_2_legno** (type: `percentage`)  
-Destination levels: `CS`, `C`, `D`  
-percentage: 1.00
+Destination levels: `AS`, `A`, `B`
 
-**gruppo_3_legno** (type: `percentage`)  
-Destination levels: `E`  
-percentage: 1.00
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.73 | not applicable |
+| 24 | 36 | 0.80 | not applicable |
+| 36 | 48 | 0.85 | not applicable |
+| 48 | 60 | 0.90 | not applicable |
+| 60 | end of track | 1.00 | not applicable |
 
-**gruppo_1_legno_impiegati** (type: `percentage`)  
-Destination levels: `AS`, `A`, `B`  
-percentage: 0.80
+**gruppo_2_legno** (type: `percentage`)
 
-**gruppo_2_legno_impiegati** (type: `percentage`)  
-Destination levels: `CS`, `C`, `D`  
-percentage: 0.88
+Destination levels: `CS`, `C`, `D`
 
-**gruppo_3_legno_impiegati** (type: `percentage`)  
-Destination levels: `E`  
-percentage: 0.95
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.75 | not applicable |
+| 24 | 36 | 0.88 | not applicable |
+| 36 | 48 | 0.90 | not applicable |
+| 48 | 60 | 0.95 | not applicable |
+| 60 | end of track | 1.00 | not applicable |
 
-**gruppo_1_lapidei** (type: `percentage`)  
-Destination levels: `1`, `2`, `3`  
-percentage: 1.00
+**gruppo_3_legno** (type: `percentage`)
 
-**gruppo_2_lapidei** (type: `percentage`)  
-Destination levels: `4`, `5`  
-percentage: 1.00
+Destination levels: `E`
 
-**gruppo_3_lapidei** (type: `percentage`)  
-Destination levels: `6`  
-percentage: 1.00
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.75 | not applicable |
+| 12 | 18 | 0.80 | not applicable |
+| 18 | 24 | 0.90 | not applicable |
+| 24 | 30 | 0.95 | not applicable |
+| 30 | end of track | 1.00 | not applicable |
 
-**gruppo_1_lapidei_impiegati** (type: `percentage`)  
-Destination levels: `1`, `2`, `3`  
-percentage: 0.80
+**gruppo_1_legno_impiegati** (type: `percentage`)
 
-**gruppo_2_lapidei_impiegati** (type: `percentage`)  
-Destination levels: `4`, `5`  
-percentage: 0.88
+Destination levels: `AS`, `A`, `B`
 
-**gruppo_3_lapidei_impiegati** (type: `percentage`)  
-Destination levels: `6`  
-percentage: 0.95
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.73 | not applicable |
+| 24 | end of track | 0.80 | not applicable |
+
+**gruppo_2_legno_impiegati** (type: `percentage`)
+
+Destination levels: `CS`, `C`, `D`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.75 | not applicable |
+| 24 | end of track | 0.88 | not applicable |
+
+**gruppo_3_legno_impiegati** (type: `percentage`)
+
+Destination levels: `E`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.75 | not applicable |
+| 12 | 18 | 0.80 | not applicable |
+| 18 | 24 | 0.90 | not applicable |
+| 24 | 30 | 0.95 | not applicable |
+| 30 | end of track | 0.95 | not applicable |
+
+**gruppo_1_lapidei** (type: `percentage`)
+
+Destination levels: `1`, `2`, `3`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.73 | not applicable |
+| 24 | 36 | 0.80 | not applicable |
+| 36 | 48 | 0.85 | not applicable |
+| 48 | 60 | 0.90 | not applicable |
+| 60 | end of track | 1.00 | not applicable |
+
+**gruppo_2_lapidei** (type: `percentage`)
+
+Destination levels: `4`, `5`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.75 | not applicable |
+| 24 | 36 | 0.88 | not applicable |
+| 36 | 48 | 0.90 | not applicable |
+| 48 | 60 | 0.95 | not applicable |
+| 60 | end of track | 1.00 | not applicable |
+
+**gruppo_3_lapidei** (type: `percentage`)
+
+Destination levels: `6`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.75 | not applicable |
+| 12 | 18 | 0.80 | not applicable |
+| 18 | 24 | 0.90 | not applicable |
+| 24 | 30 | 0.95 | not applicable |
+| 30 | end of track | 1.00 | not applicable |
+
+**gruppo_1_lapidei_impiegati** (type: `percentage`)
+
+Destination levels: `1`, `2`, `3`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.73 | not applicable |
+| 24 | end of track | 0.80 | not applicable |
+
+**gruppo_2_lapidei_impiegati** (type: `percentage`)
+
+Destination levels: `4`, `5`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.75 | not applicable |
+| 24 | end of track | 0.88 | not applicable |
+
+**gruppo_3_lapidei_impiegati** (type: `percentage`)
+
+Destination levels: `6`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.75 | not applicable |
+| 12 | 18 | 0.80 | not applicable |
+| 18 | 24 | 0.90 | not applicable |
+| 24 | 30 | 0.95 | not applicable |
+| 30 | end of track | 0.95 | not applicable |
 
 ## Known simplifications
 
+### CCNL-specific coverage notes
+
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! note "legno-lapidei-artigianato-confartigianato/null_category_operaio_rate · inps_employer · impact unknown · resolved"
-    LEVEL CATEGORY: all levels left null. Primary source text shows multiple levels map to both operai and impiegati (e.g. level B = 'Impiegati di concetto - Operai specializzati provetti') — this is a genuine one-to-many mapping that the schema cannot represent as a single category value, not a data gap. 2026-artigianato.json applies rate 0.2693 (default/operaio) for null category; impiegato rate 0.2471 not applied to impiegato-eligible levels.
+No CCNL-specific simplifications are recorded.
 
-    **Applies when:** `inps_employer` applies.
+### Engine-wide limitations
 
-    **Remediation:** Resolved (review of 2026-10-30): a level without category takes the category the employment declares (employment/category/rules.py resolve_worker_category), and contribution/rate/rules.py inps_employer_rate applies employer_rate_by_category to it; a run that declares none gets the provisional issue employer_rate_category_assumed. Tests: tests/mutation/ccnl_engine/contribution/rate/test_rules_wiring.py::test_declared_category_needs_no_issue, ::test_level_without_category_gets_a_provisional_issue.
-
-!!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
-    Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
-
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
-
-!!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, point 7.3 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
-
-!!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
-    The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
-
-    **Applies when:** `irpef` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional ruleset of the year with the values of its published sources, drop its provisional flag, then resolve this limitation.
-
-!!! warning "provisional_inps_ruleset · inps_employer · impact unknown · awaiting_publication"
-    The run reads an INPS ruleset marked provisional: the INPS circulars of its year are not published yet, so the rates, the massimale and the minimale (and the hourly contributions of domestic work) are those of the year before, carried over. The indexed amounts change every January: the carried-over values understate them.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional INPS ruleset of the year with the values of the INPS circulars of the year, drop its provisional flag, then resolve this limitation.
-
-!!! note "tfr_compensation_apprentice_guarantee_fund · inps_employer · impact yes · resolved"
-    An apprentice whose TFR goes to a pension fund or to the Fondo Tesoreria takes the 0.28-point relief of D.L. 203/2005 art. 8 and no Fondo di garanzia exemption: the 10% apprentice rate of L. 296/2006 art. 1 c. 773 is split by the D.M. 28 marzo 2007 among FPLD 9.01, CUAF 0.11, malattia 0.53, maternità 0.05 and INAIL 0.30, with no Fondo di garanzia share to exempt.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Resolved: the apprentice rate holds no Fondo di garanzia share, so none is exempted.
-
-!!! note "maternity_daily_base · maternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `maternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "paternity_daily_base · paternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `paternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "gender_violence_daily_base · gender_violence_leave · impact unknown · resolved"
-    The INPS indemnity of the gender-violence leave is computed on the pay of the month before, its fixed and continuous items, as the maternity base (art. 24 c. 4 D.Lgs. 80/2015; art. 23 D.Lgs. 151/2001 by INPS circ. 65/2016 par. 1): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `gender_violence_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "parental_daily_base · parental_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! warning "parental_income_condition · parental_leave · impact unknown · awaiting_publication"
-    The days of parental leave beyond the indemnified months are paid 30% when the parent's individual income (ParentalLeaveEvent.individual_income) is below 2.5 times the yearly trattamento minimo di pensione (art. 34 c. 3 D.Lgs. 151/2001); a year whose minimum the INPS has not published yet (2027) pays them nothing.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Add the trattamento minimo of each new year to the parental rates when the INPS circular publishes it.
-
-!!! note "parental_month_split · parental_leave · impact unknown · resolved"
-    When a rate band or the indemnified months of the parental leave end inside a calendar month, the days of that month are paid in order at the rate of the period each falls in, one day of counter each, the last day what is left of the thirty. INPS attributes the rates to the periods of leave by day, within a month too: circ. 57/2024, example A, gives 30% to 21-31 December 2023 and 80% to 1-20 January 2024, and counts '10 giorni residui' of the further month after 20 days taken.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the rates follow the days of each period, as INPS circ. 57/2024.
-
-!!! note "parental_extra_month_share · parental_leave · impact unknown · resolved"
-    The days of parental leave accrue the 13th and the other extra months in full at the employer's charge: the leave does not reduce them (art. 34 c. 5 D.Lgs. 151/2001), and no source sets a netting of the share the INPS indemnity holds in its base (art. 23 c. 2); by the maintainer's decision of 2026-11-15 the employer pays the whole rateo, as the text reads.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the employer pays the whole rateo of the extra months.
-
-!!! note "disability_permit_tfr · disability_permits · impact unknown · resolved"
-    The days of permit under L. 104/1992 art. 33 c. 3 keep the TFR base. Art. 33 c. 4 refers to art. 43 D.Lgs. 151/2001, which applies art. 34 c. 5: the days are paid and counted in the seniority; no primary source states their TFR base, and by the maintainer's decision of 2026-11-15 they stay in it, as payroll practice holds.
-
-    **Applies when:** `disability_permits` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the permit days stay in the TFR base.
-
-!!! note "notice_indemnity_partial · termination_notice · impact unknown · resolved"
-    A notice partly worked pays the share of its calendar days left of the indemnity the CCNL band gives in monthly pays; the CCNL clause read (Federmeccanica Sez. Quarta Tit. VIII Art. 1) states the indemnity of the whole notice only, and practice also measures the rest by 30ths or 26ths of the monthly pay.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2118 c. 2 c.c. (https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2118&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0&, sha256 834213e542e77f0f1079835b14c444432e208be59a9d3d4c859ff5ede6c8e11d): 'un'indennità equivalente all'importo della retribuzione che sarebbe spettata per il periodo di preavviso'; a notice partly worked owes the pay of the days left, as the engine computes. How a day of that pay is measured stays the declared residual notice_indemnity_day_measure. Read on 2026-11-15.
-
-!!! note "notice_indemnity_extra_months · termination_notice · impact yes · resolved"
-    The indemnity is the monthly pays of the CCNL band on the monthly pay of art. 2121 c.c.; the 13th and 14th the notice would have accrued are not added, although art. 2121 counts 'ogni altro compenso di carattere continuativo', so the indemnity may be understated.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2121 c. 1 c.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2121&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0, sha256 d0e0175efc4dd4c7e4cc4d8431ed107547531932ccfc6dc5e078b94f0a45e7ec): 'L'indennità di cui all'articolo 2118 deve calcolarsi computando [...] ogni altro compenso di carattere continuativo'. The indemnity carries the rateo of the extra months; read on 2026-11-15.
-
-!!! note "notice_indemnity_tfr · termination_notice · impact yes · resolved"
-    The notice indemnity enters the TFR base only when the CCNL puts it there: the Cassazione holds that it is out of it, being referable to a period not worked after the end of the employment, and art. 2120 c. 2 c.c. leaves a different rule to the collective agreement.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the indemnity is out of the TFR base unless the CCNL notice sets tfr_base true.
-
-!!! note "notice_indemnity_day_measure · termination_notice · impact unknown · resolved"
-    A notice in calendar days is paid at the monthly pay over 30 for each calendar day ('la retribuzione che sarebbe spettata', art. 2118 c. 2 c.c.): no law sets a daily measure, and by the maintainer's decision of 2026-11-15 a calendar day is a thirtieth of the month unless the CCNL sets its own. A CCNL whose daily quota differs records its own limitation.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: a calendar day of notice is a thirtieth of the monthly pay.
-
-!!! note "extraordinary_leave_daily_base · extraordinary_leave · impact unknown · resolved"
-    The daily indemnity of the extraordinary leave is the last monthly pay of fixed and continuous items times the monthly payments of a year, over 365 days (366 in a leap year), as INPS circ. 64/2001 par. 4 sets for a month worked full time; for a vertical part time the circular divides the pay of the month by its paid days, rest days included, which ExtraordinaryLeaveEvent.last_month_paid_days states. A vertical or mixed part time that does not state them is paid on the full-time measure, so its indemnity may be misstated.
-
-    **Applies when:** `extraordinary_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: ExtraordinaryLeaveEvent.last_month_paid_days divides the pay of a vertical part time by its paid days (INPS circ. 64/2001 par. 4); a leave that does not state them is paid on the full-time measure with the provisional issue extraordinary_paid_days_unknown, which names the fact.
-
-!!! note "naspi_dismissal_exceptions · naspi_dismissal · impact unknown · resolved"
-    The NASpI contribution of the end of an employment that does not state its case (EmploymentPeriod.naspi_case) is read from the cause, the just cause and the contract type alone: a resignation in the protected period of maternity and a mutual agreement before the labour office or on a transfer over 50 km would owe it (INPS circ. 44/2013 par. 1), a collective dismissal would owe 82% for an employer owing the CIGS contribution (L. 205/2017 art. 1 c. 137) and three times without union agreement (L. 92/2012 art. 2 c. 35), the changes of contractor with a social clause and the closures of a construction site of c. 34 would leave it out. The service counts the fixed-term periods before the open-ended contract and leaves out the leave of art. 42 c. 5 D.Lgs. 151/2001 only through EmploymentPeriod.started_on.
-
-    **Applies when:** `naspi_dismissal` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: EmploymentPeriod.naspi_case states the cases that owe, leave out or multiply the contribution; an end that could be one and does not state it is decided from its cause alone with the provisional issue naspi_dismissal_case_unknown, which names the fact.
-
-!!! note "personal_withholding_same_kind · personal_withholdings · impact unknown · resolved"
-    Two garnishments of the same kind, or two salary assignments, share the measure of their kind (a fifth, or the tenth or seventh of the agente della riscossione) in the order of notification: art. 545 c. 4 c.p.c. sets 'un quinto per i tributi ... ed in eguale misura per ogni altro credito' and art. 5 DPR 180/1950 a cessione 'fino al quinto', but no text read says how two orders of the same kind split the measure, so the later order may be under- or overstated.
-
-    **Applies when:** `personal_withholdings` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 553 c. 1 c.p.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=4&art.idGruppo=93&art.flagTipoArticolo=1&art.codiceRedazionale=040U1443&art.idArticolo=553&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1940-10-28&art.progressivo=0&, sha256 b41bf831e63fcaacfe95231f9595da5d0e5619c162cc455a80632bba90c147cd): the judge 'le assegna in pagamento [...] ai creditori concorrenti' and 'L'obbligo di pagamento decorre, per il terzo, dalla notifica dell'ordinanza di assegnazione'. The amount each garnishment takes is the fact of its ordinanza: PersonalWithholding.installment, and two garnishments of one kind without it give the missing-fact issue personal_withholding_unassigned. Read on 2026-11-15.
-
-!!! note "mid_month_level_change · base_salary · impact unknown · resolved"
-    A promotion on a day other than the first of a month splits the monthly pay of the run between the level before and the new level by the payable days of the CCNL daily quota on each side of the promotion, component by component, as a month of hire or termination; the hourly quotas of the month read the same split chain. No source sets the split (art. 2103 c.c. gives the higher pay from the assignment): by the maintainer's decision of 2026-11-15 the partial-month rule of the CCNL applies.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the month is split by the partial-month rule of the CCNL.
-
-!!! note "arrears_unused_deductions · contract_renewal_arrears · impact yes · resolved"
-    The engine computes the rate of the separate taxation of arrears from PriorYearTaxFacts.net_income_biennio (art. 21 cc. 1, 3 TUIR) and reduces the tax by ArrearsEvent.unused_deductions, the deductions of artt. 12 and 13 cc. 1-2 the worker did not use in the years the arrears refer to (art. 21 c. 4). An arrears event that does not state them, among which the una tantum the engine pays itself, is taxed without the reduction, so the tax may be overstated.
-
-    **Applies when:** `contract_renewal_arrears` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
-
-!!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
-    A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
-
-    **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the extra deduction is an input of the enrolment.
-
-!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
-    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
-
-    **Applies when:** `inps_employee` applies; the run takes the engine code path.
-
-    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. An adjustment and the ratei settled at termination stay blocked, since there the reading can move the base of the run.
+Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
 
 ## Sources
 
 | Document | Kind | Date | URL |
 |---|---|---|---|
-| SOURCE: Direzionelavoro.it — Base CCNL 2022. Tables: salary base values by level (Sep 2022), hourly divisor 174, seniority amounts pre-Jan-2025, apprenticeship percentages (3 gruppi), mensilita=13, conglobated model confirmed ('Contingenza: conglobata nei minimi retributivi'). | altro | 2022-09-01 | [↗](https://www.direzionelavoro.it/files/ccnl_legno_lapidei_artigianato_2022.pdf) |
-| SOURCE: StudioDalmaschio.it — 2024 rinnovo summary (signed 5 marzo 2024). Agreement date, salary increases per tranche (Mar 2024, Jan 2025, Jan 2026, Oct 2026), new seniority amounts from Jan 2025 per level, new apprentice seniority EUR 8.00 from Jan 2025, signatories confirmed. | altro | 2024-03-05 | [↗](https://www.studiodalmaschio.it/rinnovo-ccnl-legno-lapidei-artigianato-2024) |
-| SOURCE: Kitech.it — CNEL code F060 confirmed. Jan 2026 salary table cross-validated: AS=2230.81, A=2079.31, B=1900.65, CS=1818.04, C=1734.61, D=1639.71, E=1552.82, F=1458.99. All 8 levels match computed values exactly. | tabella_retributiva | 2024-03-05 | [↗](https://www.kitech.it/ccnl/legno-arredo-artigianato) |
+| Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza) | associazione | 2024-03-21 | [↗](https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf) |
+| CCNL Area Legno-Lapidei, 25 March 2014 | cnel | — | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83) |
+| Rinnovo CCNL Area Legno-Lapidei artigianato, 5 marzo 2024 | associazione | — | [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) |
+| Rinnovo CCNL Area Legno-Lapidei 2018 | cnel | — | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966) |
+| Rinnovo CCNL Area Legno Lapidei, 3 maggio 2022 (CNEL 151126) | cnel | — | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126) |
 
 ??? note "Coverage notes"
-    SALARY MODEL: conglobated (minimi tabellari conglobati). Confirmed by primary source ('Contingenza: conglobata nei minimi retributivi'). Back-calculation at Jan 2025: AS=2176.39/174=12.508 EUR/h, D=1599.71/174=9.194 EUR/h, F=1423.40/174=8.180 EUR/h — all consistent with hourly divisor 174, confirming conglobated model.
+    PAY: one monthly amount for each level from the signed tables of 15 March 2024; monthly amounts for 174 hours (2014 text, PDF p. 20). DECLARED INPUT READING: the tables do not separately state contingenza, so treat their tabellare as the total of minimo plus contingenza when pricing art. 83/101 cash handling, but do not claim the CCNL says they were merged. If the caller has a separately documented contingenza excluded from that tabellare, its 6% must also be paid: each additional EUR 1.00 of excluded contingenza adds EUR 0.06 to the monthly allowance. The caller may set maneggio_denaro only for an impiegato whose PREVALENT duty handles cash for collections and payments with responsibility for errors including financial errors (wood art. 83 p. 68; stone art. 101 p. 74), not merely for anyone entrusted with cash. F in wood and 7 in stone classify only operai: their EUR 0 allowance placeholders cannot grant the cash role. An eligible wood D at the January 2026 tabellare EUR 1,639.71 receives EUR 98.38, or EUR 98.44 if EUR 1.00 of contingenza was separately excluded.
     
-    CNEL CODE: F060 confirmed from kitech.it page text ('Area Legno Lapidei (CNEL: F060)') and from direzionelavoro.it PDF URL slug.
+    CNEL CODE: F060. The signed texts are the CNEL deposits 83 (2014), 84966 (2018) and 151126 (2022), the renewal of 5 March 2024 and its tables of 15 March 2024.
     
-    TRANCHE DATES: four tranches — 2024-03-01 (retroactive from renewal 5 Mar 2024), 2025-01-01, 2026-01-01, 2026-10-01. Source: studiodalmaschio.it rinnovo summary, cross-validated Jan 2026 values against kitech.it.
+    PAY DATES: four tranches, 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026 (signed tables of 15 March 2024).
     
-    HOURLY DIVISOR: 174. Source: primary CCNL text ('Coefficiente orario = 174'). Derived: 40h/week x 52/12 = 173.33, rounded to 174 per contract clause.
+    HOURLY DIVISOR: 174 (2014 text, PDF p. 37: "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174").
     
-    ADDITIONAL MONTHS: 13 (tredicesima only). No quattordicesima in this CCNL. Source: direzionelavoro.it base CCNL PDF (mensilita aggiuntive clause).
+    DISCONTINUOUS WOOD WORK (2014 art. 38, PDF pp. 36–37): normal maximum 10 hours/day, 50/week; only a resident guard housed in or immediately near the plant in employer-provided accommodation may work 12/day, 60/week. Hours above the applicable 50 or 60 weekly limit are overtime with 28% on actual global hourly pay. The caller must attest both the discontinuous nature of the work and, for the 60-hour limit, qualifying accommodation; supply hours beyond that limit as overtime at 28%, not as normal hours. If the combined duties in fact remove the discontinuity, classify as an ordinary operaio. The signed conversion prints only 50 hours: wood D January 2026 EUR 1,639.71 x 217.5/174 = EUR 2,049.64 monthly; one excess hour at EUR 1,639.71/174 x 1.28 = EUR 12.06. Scaling a 60-hour month by 60/40 is a declared, unprinted reading: EUR 2,459.57 rather than EUR 2,049.64 (+EUR 409.93), not an automatic award to a nonresident worker.
     
-    SENIORITY: biennale (every 24 months), maximum 5 scatti. Per-level amounts pre-Jan-2025 from 2022 base CCNL: AS=15.494, A=13.944, B=11.879, CS=11.181, C=10.329, D=9.296, E=8.522, F=none. From Jan 2025 (2024 rinnovo): AS=20.49, A=18.94, B=16.88, CS=16.18, C=15.33, D=14.30, E=13.52, F=none. Level F: transitional level (max 12 months), no seniority applies.
+    ADDITIONAL MONTHS: thirteen payments, the gratifica natalizia of arts. 47 (wood) and 47 bis (stone), PDF p. 45. No fourteenth in the texts. DECLARED PROGRAM READING for an exit during probation: both arts. 47 and 47 bis say 'il lavoratore non in prova' for a pro-rata thirteenth; art. 47 bis also restricts its Christmas payment to non-probation workers. A strict reading pays zero on probation exit; the program follows its other agreements and keeps accruing and paying the pro-rata amount, favouring the worker. On one fully accrued month at January 2026 minimum: wood D EUR 1,639.71/12 = EUR 136.64 instead of EUR 0; stone 5 EUR 1,718.71/12 = EUR 143.23 instead of EUR 0. Probation followed by confirmation expressly counts towards the twelfths in both sectors.
     
-    APPRENTICE SENIORITY: EUR 8.00 from Jan 2025. New clause introduced by 2024 rinnovo. Source: studiodalmaschio.it rinnovo summary.
+    SENIORITY: increments every two years, five at most. The 2024 renewal p. 4 prints wood amounts to THREE decimal places (e.g. D 14,296), not rounded steps of 14.30; only the total payment rounds to cents. The old steps are in the 2014 text, not a purported base 2022 CCNL. The amounts that rose on 1 January 2025 are those of the increments that mature from that date. Level F has none: "in quanto la stessa è transitoria" (2014 text, art. 45, PDF p. 42). WOOD art. 45 pp. 42–43 counts only service after the eighteenth birthday and keeps the euro value of already matured steps on promotion: the caller must state months of eligible service (not all employment months) and the old steps in SeniorityFact.earned. STONE art. 45 bis pp. 44–45 instead reprices matured steps at the new level on promotion; lapidei subsector_rules reprices old steps at the current new-level amount ONLY on promotion; without promotion, pre-2025 steps keep their earlier amounts (for ordinary post-1995 steps). The 2024 renewal pp. 4–5 adds EUR 5 only to the LAST step of a worker already at the maximum on 31 December 2024: state the five documented old steps as SeniorityFact.earned(count=5, monthly=Decimal('46.480')) for wood D or monthly=Decimal('38.75') for stone 5, plus a non-absorbable IndividualElement('scatto_maxed_2024', Decimal(5)) for this cohort alone. This is not a EUR 5 increase to each step: EUR 46.48 to EUR 51.48 wood D / EUR 38.75 to EUR 43.75 stone 5, +EUR 5 monthly and +EUR 65 over thirteen payments. Do not assign this cohort amount without documentation of the five steps as of the cutoff.
     
-    LEVEL F: transitional insertion level, maximum duration 12 months. No seniority and no apprenticeship track apply. Workers in F are re-levelled to E or higher after the transitional period.
+    APPRENTICE SENIORITY: 8.00 euro an increment from 1 January 2025 (renewal of 5 March 2024).
     
-    APPRENTICESHIP: 3 gruppi from base CCNL 2022 (unchanged in 2024 rinnovo). Gruppo 1 (dest AS, A, B — operai 5 years = 60m), Gruppo 2 (dest CS, C, D — operai 5 years = 60m), Gruppo 3 (dest E — operai 2.5 years = 30m). Level F has no apprenticeship track.
+    LEVEL F: entry level of wood, twelve calendar months at most (2014 text, PDF p. 25), without seniority increments and without an apprenticeship track. EXCEPTION (2018 renewal PDF p. 19): a worker in F who attends an Italian-language course after hiring (or an Italian worker learning a foreign language), outside working hours, and deposits the final attendance certificate, passes to E after six calendar months from hiring; if six months have already passed on deposit, the passage takes effect in the following month. Caller must explicitly set level E on the resulting date; the engine does not infer a course or certificate from the hire date. January 2026 artisan F EUR 1,458.99 versus E EUR 1,552.82, a difference of EUR 93.83 per full month after passage.
     
-    LAPIDEI (Settore Lapidei, Escavazione, Marmo, imprese artigiane): seven levels 1-7 on a ladder of their own ('lapidei'), retribuzione tabellare of the signed integrative agreement of 15 March 2024 (CNA, pp. 5-7): from 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026, e.g. level 5 1628,71, 1678,71, 1718,71, 1762,71. The October 2026 table runs on until the next renewal ('continuerà a produrre i suoi effetti', renewal of 5 March 2024 p. 2). Seniority (Art. 45 bis, integrative agreement of 17 February 2025, pp. 3-4): every two years up to five, 12,39 (level 1) to 6,20 (level 7), from 1 January 2025 17,39 to 11,20, read on the same switch date as the Legno amounts. The Piccole e Medie Imprese tables (pp. 7-12) are not this ruleset's.
+    APPRENTICESHIP: three groups for each sector, with tracks of their own for operai and impiegati (art. 55 of the signed 2014 CCNL pp. 55–56; art. 56 of the 2018 renewal pp. 4–7, NOT a base 2022 CCNL rule). Both sectors' administrative impiegati have three-year tracks under 2018 art. 56(6). Level F has no track. Under 2018 art. 56(5), document at hiring prior apprenticeship in the same duties with a gap of at most 12 months; caller includes that service in Apprentice.months_elapsed, starting at the interrupted semester. Art. 56(6): a relevant post-compulsory title or vocational certificate cuts six months from the agreed end; in a small/medium industrial firm the maximum is three years including pay. These are end dates, NOT six months of extra credited service: keep actual elapsed months in Apprentice.months_elapsed and switch to Permanent at the earlier agreed completion; do not extend the last percentage beyond completion. Caller selects legno_pmi or lapidei_pmi for the applicable PMI table. At wood E in March 2026, the final group-3 semester pays EUR 1475.18 (95% of EUR 1552.82); after a qualified six-month early completion it pays EUR 1552.82, +EUR 77.64. A PMI group-2 wood D worker completing at 36 rather than 60 months similarly moves from 90% to 100% of the applicable PMI tabellare (EUR 163.97 difference on the artisan D EUR 1639.71 comparison base); use the PMI table for actual pay. The 2018 art. 56(8) net-pay ceiling against a similarly classified non-apprentice after contribution relief must be reconciled with actual net pay, which these gross tracks cannot determine.
     
-    LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018.
+    LAPIDEI (Settore Lapidei, Escavazione, Marmo, imprese artigiane): seven levels 1-7 on a ladder of their own ('lapidei'), retribuzione tabellare of the signed integrative agreement of 15 March 2024 (CNA, pp. 5-7): from 1 March 2024, 1 January 2025, 1 January 2026 and 1 October 2026, e.g. level 5 1628,71, 1678,71, 1718,71, 1762,71. The October 2026 table runs on until the next renewal ('continuerà a produrre i suoi effetti', renewal of 5 March 2024 p. 2). Seniority (2014 art. 45 bis p. 44; signed renewal 5 March 2024 art. 45 bis p. 5): every two years up to five, 12,39 (level 1) to 6,20 (level 7), steps maturing from 1 January 2025 at 17,39 to 11,20. The 17 February 2025 integrative accord is not among the signed pages used here. On a promotion the old steps are revalued at the new level's current amount; without promotion old steps keep their pre-2025 amounts. State frozen pre-1995 amounts explicitly. The Piccole e Medie Imprese tables (pp. 7-12) are not this ruleset's.
     
-    APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. The caller ends the apprentice contract at its agreed end; the last rate remains available for qualifying extensions. The six-month reduction for relevant post-compulsory qualifications and the SME reduction of durations above three years are not derived from these tracks. Lapidei pay tables remain unmodelled.
+    LAPIDEI APPRENTICES: nuovo art. 56 of the accordo of 13 March 2018 (CNEL, PDF p. 4-7): groups 1st (levels 1-3) and 2nd (4-5) of 5 years, 3rd (level 6) of 2 years 6 months, impiegati 3 years; the semester percentages equal the Legno ones (tracks gruppo_*_lapidei on the lapidei ladder). Apply to contracts signed from 13 March 2018. These are maximum terms: art. 56(6) reduces the term by six months for a relevant post-compulsory title or vocational certificate and caps a PMI term at three years including pay. The caller states actual credited prior training, agreed completion and documented qualifying extensions as in coverage.notes.9; neither 30 nor 60 elapsed months automatically changes an apprentice into a qualified worker.
     
-    INPS: reuses 2026-artigianato.json (ARTIGIANATO sector).
+    APPRENTICESHIP: Art. 55 sections 6 and 8 of the signed 2014 CCNL (PDF pp. 55–56) distinguish operai and impiegati in the wood sector. Impiegati use three-year tracks: group 1 pays 70%, 73%, 80% by year; group 2 pays 70%, 75%, 88% by year; group 3 pays 70%, 75%, 80%, 90%, 95%, 95% by semester. For overlapping destination levels set Apprentice.track to gruppo_1_legno_impiegati, gruppo_2_legno_impiegati or gruppo_3_legno_impiegati for clerical apprentices; use the existing gruppo_*_legno tracks for operai. The caller ends the apprentice contract at its agreed end and changes the employment to Permanent only on actual qualification (2018 art. 56(7)-(8) and the continuation rule on p. 9); an elapsed 30 or 60 months alone is not qualification. DECLARED READING for a valid extension: keep the last printed band (wood E at 95% of EUR 1,552.82 = EUR 1,475.18), rather than treating expiry of the printed bands as automatic qualification (EUR 1,552.82; difference EUR 77.64). Document qualifying suspension of at least 60 calendar days (individual cumulative events longer than 15 days), pre-expiry notice and any crisis agreement; suspended time still advances pay progression. The six-month reduction for relevant post-compulsory qualifications and the PMI three-year maximum (including pay) change the caller's completion date, not the elapsed-month input. See coverage.notes.9.
     
-    APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). The wage-integration contribution of the sector is the FSBA, paid outside INPS (F24, code EBNA), not part of the INPS employer rate.
+    CATEGORY (2018 art. 24 pp. 14–19; 2014 stone art. 24 bis pp. 26–29): wood AS and stone 1 are only quadri, wood A and stone 2 only impiegati, wood F and stone 7 only operai. Those six levels supply their own category, including when the caller omits it; an incompatible declared category is invalid. Wood B, CS, C, D, E and stone 3–6 may hold both categories; for these the caller must state operaio or impiegato for the right category-specific INPS and sickness treatment. Before this correction an omitted category on A/2 was provisionally treated as operaio: on EUR 1,718.71 at stone 5 the two artisan employer rates 26.93% vs 24.71% differ by EUR 38.16 (illustration only; stone 5 itself still needs an explicit category).
     
-    TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E, F and stone 3 to 6 hold operai and impiegati: Employment.category selects the ladder. Art. 91 lists AS and A among the ex operai; AS takes its 2 months whatever the category, A (impiegato by the classification) art. 86.
+    INPS SECTOR: the CCNL covers craft firms and small and medium firms (PMI). A run that states no EmployerProfile.inps_sector takes the artigianato rates and the FSBA; a PMI that INPS puts in the industria states inps_sector=industria, takes the industria rates with their wage integration and pays no FSBA. Stating the PMI pay table (legno_pmi, lapidei_pmi) does not change the INPS sector. For a stone employer under CIGO state EmployerProfile.activity=stone_working: the CIGO replaces the FSBA. The headcount to give is the average of the previous semester.
     
-    INPS RATES: the employer and worker INPS rates of the sector (artigianato) are totals no 2026 INPS or association table confirms: the only component split found is the INPS guide of 2012 and the 2026 totals come from a software house page that does not prove its year. The contributions of every run rest on them. The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
+    APPRENTICE INPS RATES (artigianato): 10% of L. 296/2006 art. 1 c. 773 plus the 1.61% NASpI and integrativo, 11.61% for the employer (3.11% and 4.61% in the first two years of a firm up to 9 employees) and 5.84% for the worker. The 0.91 reduction of the artisan employers does not apply to apprentices: 'sul contributo per gli apprendisti non trovano applicazione le riduzioni del cuneo contributivo di cui alle leggi n. 388/2000 e n. 266/2005' (INPS circ. 140/2012 par. 3.3, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare%20numero%20140%20del%2014-12-2012.htm, sha256 67d04317e66825fdb2cf6aa0b3106e644d76461e3e6ec17cd456b307948701a7). When the employer is within FSBA, its ordinary fund contribution is outside INPS (F24, code EBNA); stone employers with activity qualifying for CIGO instead pay the CIGO rate, including apprentices (INPS circ. 76/2022 p. 7).
     
-    APPRENTICE SICKNESS (art. 54 § 13, p. 58): the apprentice takes the sickness pay of the category up to the 180th day of the illness; the text is silent after it, so the engine applies the 34% / 45% of the category. The comporto of the apprentice (9 months, or 9 over 12 months in the legno and over 18 in the lapidei) is not modelled: the rules of the category hold. After the 180th day the apprentice takes the sickness pay of the category (maintainer decision of 2026-12-05).
+    TERMINATION NOTICE: wood operai art. 91 (2024), wood impiegati art. 86 (2014), stone art. 99 (2024). Levels B, CS, C, D, E and stone 3 to 6 can hold both operai and impiegati: Employment.category selects the ladder. F is operai ONLY (2018 art. 24 p. 19); AS is quadro, A impiegato, stone 1 quadro, stone 2 impiegato and stone 7 operaio. A caller must not present F as an impiegato; a false category could select the wrong notice and INPS rates. The six single-category levels now state their category; null on the other nine does not establish a category. Art. 91 lists AS among ex operai, but classification calls AS a quadro: DECLARED worker-favourable AS two-month art. 91 notice even as quadro, versus treating AS as art. 86 cat. A-B (over ten years 2.5 months, worth EUR 1,208.36 more at AS January 2026 EUR 2,230.81 x 13/24). For an operaio promoted to impiegato, art. 76 p. 66 first pays the former operaio's dismissal treatment and treats the new qualification as a new hiring; for notice, half of previous operaio service counts. The caller must state that effective notice seniority rather than all elapsed service: six operaio years plus four impiegato years = seven effective years, so wood D impiegato notice is 1.5 rather than 2 months; at EUR 1,639.71 monthly, excluding extras, the difference is EUR 819.86 for half a month. Arts. 86 p. 69 and 99 p. 74 allow the PARTY RECEIVING notice to terminate immediately or during notice without paying indemnity for the remainder; do not treat this as the giving party's waiver. The caller reconciles an early recipient release separately and does not report it as unserved notice by the giving party. A (impiegato by classification) uses art. 86.
     
-    TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the "retribuzione giornaliera", which the CCNL does not define; the engine takes the monthly pay over 26. The retribuzione giornaliera is the monthly pay over 26 (maintainer decision of 2026-12-05).
+    DIGITAL TRAINING (Art. 61 Formazione continua, 2022 renewal PDF p. 6, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126, sha256 e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88): "A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la
+    scadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare
+    durante l'orario di lavoro." Paid work-time training leaves the monthly salary whole for up to eight hours exercised by 31 December 2022. No 2022 minimum is supplied: the January 2026 wood D EUR 1,639.71 illustration is not a renewed entitlement; its eight-hour unpaid comparator is EUR 75.39.
+    
+    REINSERTION SICKNESS NOTICE (New reinsertion article, sickness preservation, 2018 renewal PDF p. 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966, sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6): "E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari
+    a giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo
+    l'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica
+    (operai e impiegati)." DECLARED READING: the 70 calendar-day job guarantee is summed across illnesses without a specified lookback. AbsenceBand cannot distinguish caller-attested reinsertion from regular permanent employment; ordinary wood and stone comporto is 365 days. The caller must enforce 70 days and equal-category sick pay manually. At wood D January 2026 EUR 1,639.71 monthly, paying one full additional month of sick salary in error is EUR 1,639.71 before INPS offsets; no unsupported 2022 wage is inferred.
+    
+    GROUP CROSS-CHECK (2014 arts. 26 p. 30, 38 p. 36, 48 pp. 46–47, 55(8) p. 56, 65–66 p. 64, 76 p. 66; 2018 art. 24 pp. 14–19 and art. 56 pp. 4–9): notes 6, 8, 12–16 and 19 now distinguish the wood and stone scales, 2014 versus 2018 rule dates, single versus mixed-category levels, FSBA versus CIGO, 3-decimal steps and the F six-month language-certificate route. Temporary higher duties (art. 26) pay the higher category for their actual duration, not a permanent promotion. Wood art. 65 gives THREE PAID WORKING DAYS for documented grave illness or death within the stated family circle; stone art. 66 p. 64 gives three paid working days PER YEAR and requires registry certification for a cohabitant. Do not copy stone's annual wording into wood or infer unlimited wood leave: caller supplies the qualifying documented dates; no separate statutory leave event is inferred from this note. At wood D January 2026 EUR 1,639.71 monthly, three days on a /26 illustrative daily share preserve EUR 189.20 of salary (not EUR 0 unpaid leave); the clause does not specify /26. Apprentice art. 55(8) caps net apprentice pay at net qualified pay when reduced contributions would make it higher; the caller checks actual net, not just gross percentage. Art. 48(B) grants 15% for eligible second-day worked hours only under its distance and two-day conditions (see travel rule). Art. 76 requires paying the former operaio's termination treatment on promotion to impiegato and using half of prior operaio service for the new notice band. Premiums of arts. 27–30, 46, 53 and 80 have separate work rules and signed-word tests; absence of a clause from the old notes is not evidence that the premium was absent from the agreement.
+    
+    INPS RATES: the employer and worker rates of the artigianato come from the INPS tables of 2007 (circ. 136/2007, allegato 2) and 2014 (circ. 194/2014, allegato 1, Tabella 4.1), with the Fondo di garanzia TFR at the 0.20% of circ. 70/2023. No INPS table of the sector later than 2014 was found: that the same rates hold in 2026 is a maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). The base contributions of every run rest on them. INPS circ. 76/2022 p. 7 charges CIGO at 3.30% for stone operai (1.70%/2.00% for stone impiegati/quadri at up to/over 50 workers) when the employer attests covered CIGO activity; FSBA is then excluded. Its p. 23 expressly directs apprentices of ANY type in lapidei to art. 13(1)(d), the 3.30% operaio rate, even where an apprentice's duties are clerical: on EUR 1,203.10 stone 5 first-semester pay that adds EUR 39.70 to employer contributions compared with no CIGO, against EUR 20.45 at 1.70% (+EUR 19.25). The circular alone does not establish whether an individual firm satisfies art. 10(o): caller attests actual CIGO eligibility and headcount separately.
+    
+    APPRENTICE SICKNESS (2014 art. 55 sections 4 and 13, PDF pp. 54, 58): qualified-category sickness pay through day 180 also in probation; only job preservation says 'non in prova'. During probation the job is kept for one month, not nine; caller monitors it. Outside probation job is preserved nine months (nine in twelve in wood, nine in eighteen in stone). The 2022 serious oncology renewal is treated separately.
+    
+    TRAVEL DAILY PAY (arts. 48 B d and 48 bis): the 20% is of the "retribuzione giornaliera", which the CCNL does not define. DECLARED READING (maintainer decision of 2026-12-05): monthly pay /26 for the daily allowance, against eight hourly shares (/174), which would pay more. At wood D January 2026, 20% x EUR 1,639.71 /26 = EUR 12.61; the alternative 20% x 8 x EUR 1,639.71 /174 = EUR 15.08, EUR 2.47 more per day. At stone 5 EUR 1,718.71, /26 yields EUR 13.22 versus /174 x 8 EUR 15.80, EUR 2.58 more. The text does not fix a divisor.
+    
+    2018 renewal Art. 56(5) PDF p. 5: "Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi." Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.
+    
+    2018 renewal Art. 56(7) PDF p. 6: "| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista." Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966 sha256 adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6.
     
 
 ## Raw data

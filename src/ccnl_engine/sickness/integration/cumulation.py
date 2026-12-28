@@ -7,15 +7,18 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.errors import MissingRequiredFactError
+from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.sickness.comporto.chain import ChainComporto
 from ccnl_engine.sickness.comporto.disability import DisabilityExtension
+from ccnl_engine.sickness.comporto.leave.models import LeavePastComporto
 from ccnl_engine.sickness.comporto.models import HospitalComportoRule
 from ccnl_engine.sickness.comporto.prolonged import ProlongedComporto
+from ccnl_engine.sickness.cumulation.doubling.models import ShortAbsenceDoubling
 from ccnl_engine.sickness.cumulation.exclusions import CountExclusions
 from ccnl_engine.sickness.cumulation.pay_count import PayCountRules
+from ccnl_engine.sickness.cumulation.vertical.models import VerticalLimits
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.integration.band.models import (
-    ContractShareComporto,
     SicknessSeniorityBand,
     SicknessTermBand,
 )
@@ -24,6 +27,7 @@ from ccnl_engine.sickness.integration.condition.models import (
     SeriousIllnessRule,
     ShortAbsenceReduction,
 )
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
 from ccnl_engine.sickness.integration.proportion.models import ContractProportion
 
 __all__ = ["SicknessCumulation"]
@@ -56,6 +60,8 @@ class SicknessCumulation(BaseModel):
             the CCNL has one.
         hospital_comporto: Hospital stays left out of the comporto, if the
             CCNL says so.
+        no_hospital_clause: The articles read, when no clause is on hospital
+            stays: such a day is as any other (Comunicazione art. 69).
         hospital_excluded_from_counts: Whether hospital days are excluded
             from both the rolling sick-pay count and the comporto count.
         convalescence_max_days: Days of the certified continuous
@@ -75,6 +81,9 @@ class SicknessCumulation(BaseModel):
             length of the contract (Autoscuole art. 41 c. 14).
         fixed_term_proportion: The full pay and the comporto of a short
             fixed-term contract, in proportion to its planned length.
+        fixed_term_whole: Source of a clause that wants the treatment in
+            proportion to the contract and prints no scale (Logistica art. 55
+            c. 15): it is paid whole while the contract lasts.
         hospital_restart_day: Day of a hospital stay from which the
             treatment starts anew (Concia art. 60 C: "Il trattamento
             economico suindicato ricomincia ex novo [...] dal 16° giorno di
@@ -98,6 +107,10 @@ class SicknessCumulation(BaseModel):
             the window stays of calendar days.
         pay_count: The days a pay count over the window (no
             ``reset_after_days``) leaves out or counts twice, if any.
+        short_doubled: The short absences both counts add once more, if the
+            CCNL says so (Unimatica-Confapi art. 70).
+        vertical: The limits of a vertical part time, counted in the days it
+            agreed to work, if the CCNL has its own (Unimatica-Confapi art. 27).
         disability: The comporto a certified disability extends, if any.
         term_bands: The bands of a fixed-term or apprenticeship contract by
             its planned length (Chimica art. 40 B-C), in place of the
@@ -125,6 +138,12 @@ class SicknessCumulation(BaseModel):
             può sommarsi all'indennità INPS e pertanto opererà esclusivamente
             per i periodi [...] non coperti dall'intervento economico
             dell'INPS"); ``False`` tops the INPS share up to the rate.
+        extra_months_within_comporto: Whether the extra months accrue only
+            for the sick days within the comporto (Lavoro domestico art. 39
+            c. 3: "nei limiti del periodo di conservazione del posto";
+            Commercio, protocol of the operatori di vendita, art. 17).
+        leave_past_comporto: The leave that stops on the sick days past the
+            comporto, if any (Unimatica art. 68).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -137,11 +156,13 @@ class SicknessCumulation(BaseModel):
     hospital_stay: HospitalStayRule | None = None
     serious_illness: SeriousIllnessRule | None = None
     hospital_comporto: HospitalComportoRule | None = None
+    no_hospital_clause: RuleProvenance | None = None
     hospital_excluded_from_counts: bool = False
     convalescence_max_days: int | None = Field(default=None, ge=1)
     disability_increase: Decimal | None = Field(default=None, gt=0, le=1)
     excluded_from_counts: CountExclusions | None = None
     fixed_term_proportion: ContractProportion | None = None
+    fixed_term_whole: RuleProvenance | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
     fixed_term_comporto_share: ContractShareComporto | None = None
@@ -153,6 +174,8 @@ class SicknessCumulation(BaseModel):
     chain_limits: ChainComporto | None = None
     working_days: bool = False
     pay_count: PayCountRules | None = None
+    short_doubled: ShortAbsenceDoubling | None = None
+    vertical: VerticalLimits | None = None
     disability: DisabilityExtension | None = None
     term_bands: tuple[SicknessTermBand, ...] = ()
     disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
@@ -160,6 +183,8 @@ class SicknessCumulation(BaseModel):
     therapy_unpaid: bool = False
     exhausted_restart_stay_days: int | None = Field(default=None, ge=1)
     reduced_uncovered_only: bool = False
+    extra_months_within_comporto: bool = False
+    leave_past_comporto: LeavePastComporto | None = None
 
     @property
     def scales_term(self) -> bool:
@@ -168,6 +193,7 @@ class SicknessCumulation(BaseModel):
             bool(self.term_bands)
             or self.fixed_term_comporto_share is not None
             or self.fixed_term_proportion is not None
+            or self.fixed_term_whole is not None
         )
 
     def in_proportion(self, months: int | None) -> Self:
@@ -219,6 +245,24 @@ class SicknessCumulation(BaseModel):
         months = [b.term_months_until for b in self.term_bands]
         if months != sorted(set(months)):
             msg = f"term bands must increase in months; got {months}"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _no_clause_or_a_rule(self) -> Self:
+        read = self.no_hospital_clause
+        if read is not None and read.location is None:
+            msg = "no_hospital_clause names the articles read"
+            raise ValueError(msg)
+        rules = (
+            self.hospital_stay,
+            self.hospital_comporto,
+            self.hospital_excluded_from_counts,
+            self.hospital_restart_day,
+            self.exhausted_restart_stay_days,
+        )
+        if read is not None and any(rules):
+            msg = "no_hospital_clause goes with no rule on hospital stays"
             raise ValueError(msg)
         return self
 

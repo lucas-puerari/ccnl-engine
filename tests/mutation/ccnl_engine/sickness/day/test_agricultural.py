@@ -67,24 +67,24 @@ def _episode(
 
 
 def test_the_days_of_the_year_before_are_paid() -> None:
-    """60 days in the elenchi of 2025: days 4-63 paid, 4 March to 2 May."""
+    """60 days in the elenchi of 2025: days 1-60, paid from 4 March to 29 April."""
     episode = _episode(date(2026, 3, 1), date(2026, 5, 15), AgriculturalDays(60, 0))
 
     assert _kinds(episode) == [
         (date(2026, 3, 1), date(2026, 3, 3), _C, False),
-        (date(2026, 3, 4), date(2026, 5, 2), _I, True),
-        (date(2026, 5, 3), date(2026, 5, 15), _L, False),
+        (date(2026, 3, 4), date(2026, 4, 29), _I, True),
+        (date(2026, 4, 30), date(2026, 5, 15), _L, False),
     ]
 
 
 def test_51_days_of_the_current_year_pay_30() -> None:
-    """10 days of 2025, 51 of 2026: 4 March to 2 April paid."""
+    """10 days of 2025, 51 of 2026: 30 days, paid from 4 to 30 March."""
     episode = _episode(date(2026, 3, 1), date(2026, 4, 10), AgriculturalDays(10, 51))
 
     assert _kinds(episode) == [
         (date(2026, 3, 1), date(2026, 3, 3), _C, False),
-        (date(2026, 3, 4), date(2026, 4, 2), _I, True),
-        (date(2026, 4, 3), date(2026, 4, 10), _L, False),
+        (date(2026, 3, 4), date(2026, 3, 30), _I, True),
+        (date(2026, 3, 31), date(2026, 4, 10), _L, False),
     ]
 
 
@@ -99,15 +99,15 @@ def test_fewer_than_51_days_pay_nothing() -> None:
 
 
 def test_the_days_are_counted_over_the_calendar_year() -> None:
-    """60 days: January takes 28 after its carenza, March the other 32."""
+    """60 days: January takes 31, its carenza included, March the other 29."""
     days = AgriculturalDays(60, 0)
     january = _episode(date(2026, 1, 1), date(2026, 1, 31), days, "j")
     march = _episode(date(2026, 3, 1), date(2026, 4, 15), days, "m")
 
     assert _kinds(march, SicknessHistory((january,))) == [
         (date(2026, 3, 1), date(2026, 3, 3), _C, False),
-        (date(2026, 3, 4), date(2026, 4, 4), _I, True),
-        (date(2026, 4, 5), date(2026, 4, 15), _L, False),
+        (date(2026, 3, 4), date(2026, 3, 29), _I, True),
+        (date(2026, 3, 30), date(2026, 4, 15), _L, False),
     ]
 
 
@@ -129,3 +129,22 @@ def test_an_open_ended_operaio_is_not_limited() -> None:
     kinds = {s.kind for s in classify_days(episode, span, SicknessHistory(), rules)}
 
     assert _L not in kinds
+
+
+def test_the_next_year_has_the_days_of_the_year_the_illness_started() -> None:
+    """Circ. 157/1984, notes 26 and 27: 55 days of 2026 pay January 2027.
+
+    60 days of 2025 for the 31 of December; 27 of 2026 would pay none of 2027.
+    """
+    span = (date(2026, 12, 1), date(2027, 3, 5))
+
+    assert _kinds(_episode(*span, AgriculturalDays(60, 55))) == [
+        (date(2026, 12, 1), date(2026, 12, 3), _C, False),
+        (date(2026, 12, 4), date(2027, 2, 24), _I, True),
+        (date(2027, 2, 25), date(2027, 3, 5), _L, False),
+    ]
+    assert _kinds(_episode(*span, AgriculturalDays(60, 50))) == [
+        (date(2026, 12, 1), date(2026, 12, 3), _C, False),
+        (date(2026, 12, 4), date(2026, 12, 31), _I, True),
+        (date(2027, 1, 1), date(2027, 3, 5), _L, False),
+    ]

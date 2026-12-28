@@ -12,6 +12,7 @@ import pytest
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
+from ccnl_engine.types import present
 from ccnl_engine.variable_pay.travel.agreed.rules import (
     AGREED_DIARIA,
     agreed_clause,
@@ -34,7 +35,7 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("commercio-confcommercio")
 
 _CCNL = load_ccnl("commercio-confcommercio")
-_CLAUSE = clause_of(_CCNL, "OV1")
+_CLAUSE = clause_of(_CCNL, "OV1", frozenset())
 _OV1 = ("commercio-confcommercio", "OV1")
 _FEATURE = "travel_allowance"
 
@@ -56,13 +57,17 @@ def _terms(
     hourly: bool = True,
     resolved: bool = True,
     ccnl_tfr: str | None = "above_exempt",
+    role: str | None = None,
+    held: frozenset[str] | None = None,
 ) -> TravelTerms:
-    rules = SimpleNamespace(agreed_diaria=_CLAUSE, tfr_base=ccnl_tfr)
+    clause = present(_CLAUSE).model_copy(update={"role": role}) if role else _CLAUSE
+    rules = SimpleNamespace(agreed_diaria=clause, tfr_base=ccnl_tfr)
     return cast(
         "TravelTerms",
         SimpleNamespace(
             resolved=lambda _day: rules if resolved else None,
             hourly=SimpleNamespace(level_code=level) if hourly else None,
+            roles=held,
         ),
     )
 
@@ -79,12 +84,17 @@ def test_the_clause_is_the_levels_own() -> None:
     assert _CLAUSE is not None
     assert _CLAUSE.pay_share == Decimal("0.5")
     assert _CLAUSE.not_travelled_share == Decimal("0.4")
-    assert clause_of(_CCNL, "OV2") is _CLAUSE
-    assert clause_of(_CCNL, "4") is None
-    assert clause_of(_CCNL.model_copy(update={"work_rules": None}), "OV1") is None
-    assert clause_of(_with_work(_CCNL, travel_allowance=None), "OV1") is None
-    assert at_level(None, "OV1") is None
-    assert at_level(_CLAUSE, None) is None
+    assert clause_of(_CCNL, "OV2", frozenset()) is _CLAUSE
+    assert clause_of(_CCNL, "4", frozenset()) is None
+    assert (
+        clause_of(_CCNL.model_copy(update={"work_rules": None}), "OV1", frozenset())
+        is None
+    )
+    assert (
+        clause_of(_with_work(_CCNL, travel_allowance=None), "OV1", frozenset()) is None
+    )
+    assert at_level(None, "OV1", frozenset()) is None
+    assert at_level(_CLAUSE, None, frozenset()) is None
 
 
 def test_the_clause_of_an_event_needs_the_terms() -> None:
@@ -168,15 +178,17 @@ def test_no_tfr_rule_is_a_missing_rule(terms: TravelTerms | None) -> None:
 
 def test_the_average_gives_half_a_month() -> None:
     """1,000.01 gives 500.005, unrounded; none stated gives zero."""
-    assert monthly_pay_share(_CCNL, "OV1", Decimal("1000.01")) == Decimal("500.005")
-    assert monthly_pay_share(_CCNL, "OV1", None) == Decimal(0)
-    assert monthly_pay_share(_CCNL, "4", None) == Decimal(0)
+    assert monthly_pay_share(_CCNL, "OV1", frozenset(), Decimal("1000.01")) == Decimal(
+        "500.005"
+    )
+    assert monthly_pay_share(_CCNL, "OV1", frozenset(), None) == Decimal(0)
+    assert monthly_pay_share(_CCNL, "4", frozenset(), None) == Decimal(0)
 
 
 def test_an_average_for_another_level_is_rejected() -> None:
     """Level 4 has no agreed diaria: the average is an error, zero too."""
     with pytest.raises(InvalidInputError) as raised:
-        monthly_pay_share(_CCNL, "4", Decimal(0))
+        monthly_pay_share(_CCNL, "4", frozenset(), Decimal(0))
     assert raised.value.field == "PeriodFacts.agreed_diaria_average"
     assert raised.value.feature == _FEATURE
     assert str(raised.value).startswith(

@@ -107,8 +107,8 @@ def test_the_programme_sets_the_permit_of_a_fimaa_week(
             False,
         )
         assert issue.message == (
-            "the week of 2026-03-09 is credited the permit of a programme up to 44 "
-            "hours; a programme of a higher limit owes more: state "
+            "the week of 2026-03-09 is credited 45 minutes of permit, the least of "
+            "the programmes of flexibility it can be of; another owes 70: state "
             "FlexibilityWeekEvent.programme_hours"
         )
 
@@ -116,7 +116,7 @@ def test_the_programme_sets_the_permit_of_a_fimaa_week(
 @pytest.mark.parametrize(
     ("worked", "programme", "reason"),
     [
-        ("42", "46", "the programmes of the CCNL reach 44, 48 hours"),
+        ("42", "46", "the programmes of the CCNL reach 44 hours, 48 hours"),
         ("45", "44", "the week has 45 hours, over its programme"),
     ],
 )
@@ -148,3 +148,98 @@ def test_a_programme_of_no_hours_is_refused() -> None:
     """The limit is above 0."""
     with pytest.raises(InvalidInputError, match="programme_hours"):
         _week("42", "0")
+
+
+def _tds() -> LeaveTerms:
+    work = load_ccnl("commercio-confcommercio").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    return LeaveTerms(work.leave_rules, "ccnl/c", "1")
+
+
+@pytest.mark.parametrize(
+    ("worked", "hours", "weeks", "field", "reason"),
+    [
+        (
+            "44",
+            None,
+            20,
+            "programme_weeks 20",
+            (
+                "the programmes of the CCNL reach 44 hours for 16 weeks, 44 hours for "
+                "24 weeks, 48 hours for 16 weeks, 48 hours for 24 weeks"
+            ),
+        ),
+        (
+            "44",
+            "46",
+            24,
+            "programme_hours 46",
+            (
+                "the programmes of the CCNL reach 44 hours for 16 weeks, 44 hours for "
+                "24 weeks, 48 hours for 16 weeks, 48 hours for 24 weeks"
+            ),
+        ),
+        (
+            "50",
+            None,
+            16,
+            "programme_weeks 16",
+            "the week has 50 hours, over its programme",
+        ),
+        (
+            "46",
+            "44",
+            24,
+            "programme_hours 44",
+            "the week has 46 hours, over its programme",
+        ),
+    ],
+)
+def test_the_weeks_of_the_programme_are_checked(
+    worked: str, hours: str | None, weeks: int, field: str, reason: str
+) -> None:
+    """Commercio arts. 140-142: 16 or 24 weeks, up to 44 or 48 hours."""
+    limit = None if hours is None else Decimal(hours)
+    week = FlexibilityWeekEvent(date(2026, 3, 9), Decimal(worked), limit, weeks)
+    with pytest.raises(InvalidInputError) as raised:
+        _handle_flexibility_week(week, _ctx(_tds()))
+    assert str(raised.value) == f"FlexibilityWeekEvent.{field}: {reason}"
+    assert raised.value.field == f"FlexibilityWeekEvent.{field.split(maxsplit=1)[0]}"
+
+
+@pytest.mark.parametrize(
+    ("worked", "least", "most", "asked"),
+    [
+        (
+            "44",
+            "0",
+            "70",
+            (
+                "FlexibilityWeekEvent.programme_hours and "
+                "FlexibilityWeekEvent.programme_weeks"
+            ),
+        ),
+        ("46", "45", "70", "FlexibilityWeekEvent.programme_weeks"),
+    ],
+)
+def test_the_notice_names_what_changes_the_permit(
+    worked: str, least: str, most: str, asked: str
+) -> None:
+    """Up to 44 hours both facts are open, over 44 only the weeks."""
+    (issue,) = _handle_flexibility_week(_week(worked, None), _ctx(_tds())).issues
+    assert issue.message == (
+        f"the week of 2026-03-09 is credited {least} minutes of permit, the least of "
+        f"the programmes of flexibility it can be of; another owes {most}: state "
+        f"{asked}"
+    )
+
+
+def test_a_programme_of_no_weeks_is_refused() -> None:
+    """At least one week."""
+    with pytest.raises(InvalidInputError) as raised:
+        FlexibilityWeekEvent(date(2026, 3, 9), Decimal(42), None, 0)
+    assert raised.value.field == "FlexibilityWeekEvent.programme_weeks"
+    assert raised.value.feature == "leave"
+    week = FlexibilityWeekEvent(date(2026, 3, 9), Decimal(42), None, 1)
+    assert week.programme_weeks == 1

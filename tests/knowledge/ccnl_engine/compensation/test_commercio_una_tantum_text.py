@@ -58,6 +58,7 @@ def _paid(
             category=None,
             prior_year=PriorYearTaxFacts(),
             una_tantum_reduced_months=reduced,
+            employer=SimpleNamespace(subsector=None),
         ),
     )
     events, _ = una_tantum_events(request, _COMMERCIO, RunKind.REGULAR)

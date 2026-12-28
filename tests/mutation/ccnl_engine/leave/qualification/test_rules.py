@@ -1,0 +1,108 @@
+"""The service as an operaio the ferie count in part."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.decision.models import CalculationStatus, IssueCause
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
+from ccnl_engine.leave.accrual.models import AccrualFacts, MonthService
+from ccnl_engine.leave.models import LeaveEntitlementTier, LeaveRules
+from ccnl_engine.leave.qualification.rules import (
+    OPERAIO_SERVICE,
+    ferie_months,
+    operaio_service_notice,
+)
+
+
+def _rules(share: str | None, *, accrues: bool = True) -> LeaveRules:
+    accrual = FerieAccrual(
+        operaio_service_share=None if share is None else Decimal(share)
+    )
+    return LeaveRules(
+        default_annual_days=Decimal(20),
+        entitlement_tiers=(
+            LeaveEntitlementTier(service_months_min=0, annual_days=Decimal(20)),
+            LeaveEntitlementTier(service_months_min=132, annual_days=Decimal(25)),
+        ),
+        ferie_accrual=accrual if accrues else None,
+    )
+
+
+def _facts(months: int | None, as_operaio: int | None = None) -> AccrualFacts:
+    return AccrualFacts(
+        year=2026,
+        month=9,
+        service=MonthService(30, 30),
+        headcount=60,
+        seniority_months=months,
+        operaio_months=as_operaio,
+    )
+
+
+@pytest.mark.parametrize(
+    ("share", "months", "as_operaio", "counted"),
+    [
+        ("0.5", 180, 96, 132),
+        ("0.5", 180, 97, 131),
+        ("0.25", 100, 40, 70),
+        ("0", 100, 40, 60),
+        ("0.5", 180, None, 180),
+        (None, 180, 96, 180),
+        ("0.5", None, 96, None),
+    ],
+)
+def test_the_months_the_ferie_count(
+    share: str | None, months: int | None, as_operaio: int | None, counted: int | None
+) -> None:
+    """The months as an operaio at their share, a part of a month left out."""
+    assert ferie_months(_rules(share), _facts(months, as_operaio)) == counted
+
+
+def test_ferie_without_an_accrual_count_the_whole_service() -> None:
+    """A CCNL whose ferie do not accrue has no clause."""
+    assert ferie_months(_rules("0.5", accrues=False), _facts(180, 96)) == 180
+
+
+@pytest.mark.parametrize(
+    ("share", "months", "as_operaio"),
+    [
+        ("0.5", None, None),
+        ("0.5", 180, 0),
+        ("0.5", 131, None),
+        ("0.5", 264, None),
+        (None, 180, None),
+    ],
+)
+def test_no_notice_where_the_fact_changes_nothing(
+    share: str | None, months: int | None, as_operaio: int | None
+) -> None:
+    """Stated, out of reach or without the clause."""
+    assert operaio_service_notice(_rules(share), _facts(months, as_operaio)) == ()
+
+
+def test_the_notice_names_the_days_and_the_input() -> None:
+    """The run can be paid as it is."""
+    (notice,) = operaio_service_notice(_rules("0.5"), _facts(180))
+
+    assert notice.code == OPERAIO_SERVICE
+    assert (notice.status, notice.blocks) == (CalculationStatus.FINAL, False)
+    assert (notice.capability, notice.cause) == ("leave", IssueCause.CONDITION)
+    assert "at 25 days a year" in notice.message
+    assert "down to 20 days: state SeniorityFact.operaio_months" in notice.message
+
+
+@pytest.mark.parametrize("months", [-1, True])
+def test_the_months_are_a_whole_number_from_zero(months: int) -> None:
+    """The error names the field."""
+    with pytest.raises(InvalidInputError, match=r"SeniorityFact\.operaio_months"):
+        SeniorityFact(
+            180,
+            _facts(1).last_day,
+            SenioritySource.PAYSLIP,
+            operaio_months=months,
+        )

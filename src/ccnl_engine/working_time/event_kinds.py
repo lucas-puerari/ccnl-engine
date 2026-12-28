@@ -40,6 +40,8 @@ class OvertimeKind(StrEnum):
             day (Federmeccanica row m); without it, ``NIGHT_HOLIDAY`` (row l).
         SUPPLEMENTARY: Part-time hours beyond the agreed ones within the full
             week (D.Lgs. 81/2015 art. 6 c. 2), at the supplementare band.
+        SUPPLEMENTARY_NIGHT: Part-time supplementary hours at night where the
+            CCNL pays them apart; without their own band, as SUPPLEMENTARY.
         ELASTIC_PLACEMENT: Part-time hours moved to another time under an
             elastic clause (D.Lgs. 81/2015 art. 6 c. 4): already in the pay,
             they take the premium of their band only.
@@ -64,6 +66,12 @@ class OvertimeKind(StrEnum):
         UNION_MEETING: Paid hours of a union meeting outside the working hours
             (Autoscuole art. 39 c. 1): no work, so no overtime to count; the
             caller states those the clause owes.
+        TRAINING: Hours of training outside the normal hours, which the CCNL
+            pays at the plain hour (Logistica art. 13 c. 13: "esclusivamente la
+            retribuzione oraria ordinaria"); no overtime to count.
+        DAILY_REST_LATE_RECOVERY: Hours of missed daily rest recovered after
+            the contractual deadline; the ordinary wage already paid covers
+            the hours, so only the contractual indemnity is due.
     """
 
     WEEKDAY = "weekday"
@@ -77,6 +85,7 @@ class OvertimeKind(StrEnum):
     SATURDAY = "saturday"
     SUNDAY = "sunday"
     SUPPLEMENTARY = "supplementare"
+    SUPPLEMENTARY_NIGHT = "supplementare_notturno"
     ELASTIC_PLACEMENT = "elastica_collocazione"
     ELASTIC_PLACEMENT_SHORT_NOTICE = "elastica_collocazione_breve_preavviso"
     ELASTIC_INCREASE = "elastica_aumento"
@@ -89,10 +98,13 @@ class OvertimeKind(StrEnum):
     EXTRA_TEACHING = "insegnamento_aggiuntivo"
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
     UNION_MEETING = "assemblea"
+    TRAINING = "formazione"
+    DAILY_REST_LATE_RECOVERY = "recupero_riposo_giornaliero_tardivo"
 
 
 #: Hours already in the pay, which take the premium of their band only.
 PREMIUM_ONLY = frozenset({
+    OvertimeKind.DAILY_REST_LATE_RECOVERY,
     OvertimeKind.ELASTIC_PLACEMENT,
     OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE,
     OvertimeKind.MULTIWEEK,

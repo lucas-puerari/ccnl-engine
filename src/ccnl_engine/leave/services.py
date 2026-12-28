@@ -1,29 +1,22 @@
 """Leave of one run: accrual of its month, leave taken, residual paid.
 
-The stage reads the leave account of the opening state and returns the
-account the closing state carries, in one fixed order:
+From the leave account of the opening state to the closing one, in this order:
 
-1. a regular run credits its competence month
-   (:func:`~ccnl_engine.leave.accrual.rules.accrue_month`), when the CCNL
-   states an accrual;
-2. each :class:`~ccnl_engine.leave.inputs.LeaveTakenEvent` of the run
-   consumes its bucket;
-3. the run that closes the employment pays the residual
-   (:func:`~ccnl_engine.leave.settlement.services.settle_leave`).
-
-A run closes once: its month is credited and its residual paid once.
+1. a regular run credits its competence month, when the CCNL states an accrual;
+2. each leave-taken event of the run consumes its bucket, and the days that
+   matured at other hours pay their difference (:mod:`~ccnl_engine.leave.hours`);
+3. the permits and the banked overtime left at their deadline are paid;
+4. a closing run pays the residual.
 """
 
 from __future__ import annotations
 
 from dataclasses import replace
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.inputs import AbsenceEvent
-from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
-from ccnl_engine.apprenticeship.progress.rules import request_half
-from ccnl_engine.compensation.element.indemnity import indemnity_allowances
-from ccnl_engine.compensation.presence.rules import ferie_day_rate
+from ccnl_engine.compensation.element.indemnity import indemnity_allowances, outside_tfr
+from ccnl_engine.compensation.intermittent.rules import intermittent_clause
 from ccnl_engine.compensation.service_percentage.policies import service_percentage
 from ccnl_engine.decision.models import (
     CalculationDecision,
@@ -31,22 +24,28 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.employment.full_time.rules import part_time_ratio
-from ccnl_engine.employment.inputs import FixedTerm, Permanent
-from ccnl_engine.leave.accrual.abolished.rules import festivities_served
-from ccnl_engine.leave.accrual.absence.services import month_absences
-from ccnl_engine.leave.accrual.banked import accrue_banked
-from ccnl_engine.leave.accrual.models import AccrualFacts
-from ccnl_engine.leave.accrual.patron import patron_permit_day
-from ccnl_engine.leave.accrual.rules import accrue_month, month_service
+from ccnl_engine.leave.accrual.ferie.rules import leave_year
+from ccnl_engine.leave.accrual.rules import accrue_month
+from ccnl_engine.leave.accrual.services import accrual_facts
 from ccnl_engine.leave.balance.models import LeaveAccount
-from ccnl_engine.leave.deadline.rules import carries_permits, lapsing_year
+from ccnl_engine.leave.bank.services import accrue_banked, bank_payout, bank_premiums
+from ccnl_engine.leave.deadline.rules import (
+    PERMIT_CARRYOVER_UNKNOWN,
+    carries_permits,
+    deadline_of,
+    lapsing_year,
+)
 from ccnl_engine.leave.flexibility.services import (
     accrue_weeks,
     flexibility_payout,
     flexibility_premiums,
 )
 from ccnl_engine.leave.handlers import LeaveTerms
+from ccnl_engine.leave.hours.change.rules import ferie_share
+from ccnl_engine.leave.hours.services import day_ratio, hours_shares, taken_difference
+from ccnl_engine.leave.hours.unstated.rules import hours_notice
 from ccnl_engine.leave.inputs import LeaveTakenEvent
+from ccnl_engine.leave.qualification.rules import operaio_service_notice
 from ccnl_engine.leave.run.models import RunLeave
 from ccnl_engine.leave.settlement.models import (
     PERMIT_DEADLINE,
@@ -58,11 +57,15 @@ from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.seniority.services import seniority_months_at
-from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import (
+    ferie_day_extra,
+    run_pay_share,
+)
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 from ccnl_engine.working_time.overtime.policies import CCNLOvertimeBands
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.period.context.services import RunContext
 
@@ -70,13 +73,14 @@ __all__ = ["RunLeave", "leave_terms", "run_leave"]
 
 
 def leave_rules(ctx: RunContext) -> LeaveRules | None:
-    """Return the leave rules of the CCNL of the run.
+    """Return the leave rules of the CCNL for the roles of the run.
 
     Returns:
         The rules, ``None`` when the CCNL file has none.
     """
     work = ctx.contract.ccnl.work_rules
-    return None if work is None else work.leave_rules
+    rules = None if work is None else work.leave_rules
+    return None if rules is None else rules.for_roles(ctx.request.roles)
 
 
 def leave_terms(ctx: RunContext) -> LeaveTerms:
@@ -86,98 +90,94 @@ def leave_terms(ctx: RunContext) -> LeaveTerms:
         The terms the leave handler and the settlement read.
     """
     bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.contract.tctx.competence.year)
-    ratio = part_time_ratio(ctx.request)
-    request = ctx.request
-    spec = service_percentage(ctx.contract.ccnl, request.roles, request.level_code)
+    ccnl, request = ctx.contract.ccnl, ctx.request
+    part = part_time_ratio(request)
+    spec = service_percentage(ccnl, request.roles, request.level_code)
     apart = frozenset() if spec is None else frozenset({LeaveBucket.GIORNATE_PERMESSO})
-    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, ratio, apart)
+    paid = intermittent_clause(ccnl, request.roles) is not None
+    return LeaveTerms(leave_rules(ctx), bands.ruleset, bands.version, part, apart, paid)
 
 
-def _accrual_facts(ctx: RunContext) -> AccrualFacts:
-    """Return the facts the accrual of the run's month reads.
+def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:
+    """Return the monthly pay of ``chain`` the leave is paid at.
 
     Returns:
-        The days served, the employer size, the hire date, the seniority,
-        the part-time ratio, the full-time week and the patron day of the
-        run.
+        Its base, seniority and allowances, with the variable pay of the run.
     """
-    request = ctx.request
-    absences = [e for e in request.events if isinstance(e, AbsenceEvent)]
-    # An extraordinary leave, a recall, an unpaid parental leave accrue no leave.
-    suspended = frozenset(
-        day for event in absences if event.suspends_accrual for day in event.days
-    ) | unaccrued_days(request.events, ctx.contract.ccnl)
-    month, period = request.period_id, request.employment_period
-    week = request.full_time_weekly_hours
-    known = all(e.suspends_accrual is not None for e in absences)
-    competence = ctx.contract.tctx.competence
-    unpaid = month_absences(ctx, suspended)
-    return AccrualFacts(
-        year=month.year,
-        month=month.month,
-        service=month_service(month.year, month.month, period, suspended, known=known),
-        employment=month_service(
-            month.year, month.month, period, frozenset(), known=True
-        ),
-        unpaid_share=unpaid.share,
-        festivities=festivities_served(competence, period, unpaid.whole | suspended),
-        headcount=request.employer.headcount.value,
-        hired_on=None if period is None else period.started_on,
-        seniority_months=seniority_months_at(
-            request.seniority, ctx.contract.tctx.competence
-        ),
-        part_time_ratio=part_time_ratio(ctx.request),
-        full_time_week=None if week is None else week.value,
-        subsector=request.employer.subsector,
-        qualifying_shifts=request.qualifying_shifts,
-        weekly_shifts=request.weekly_shifts,
-        roles=request.roles,
-        entry_pay=isinstance(request.contract_type, Permanent)
-        and request.contract_type.entry_pay,
-        seasonal_term=request.contract_type.seasonal_or_peak
-        if isinstance(request.contract_type, FixedTerm)
-        else False,
-        apprentice_half=request_half(ctx.contract.ccnl, request),
-        apprenticeship_over=ctx.completed_apprentice is not None,
-        patron=patron_permit_day(
-            ctx.contract.ccnl.parameters.employer_options,
-            request.employer,
-            ctx.contract.tctx.competence,
-            period,
-            suspended,
-        ),
-    )
+    fixed = chain.base + chain.seniority + indemnity_allowances(chain)
+    return money(fixed + run_pay_share(ctx))
 
 
-def _settlement_terms(ctx: RunContext, terms: LeaveTerms) -> SettlementTerms:
+def _settlement_terms(
+    ctx: RunContext, terms: LeaveTerms, account: LeaveAccount | None = None
+) -> SettlementTerms:
+    """Return the pay in force, and what the days of ``account`` are worth in it.
+
+    A month whose terms change pays at the last ones, but for the ferie of
+    :func:`~ccnl_engine.leave.hours.change.rules.ferie_share`.
+
+    Returns:
+        The terms of an indemnity or of a payment of leave.
+    """
     ccnl, competence = ctx.contract.ccnl, ctx.contract.tctx.competence
     period = ctx.request.employment_period
     divisor = ccnl.parameters.hourly_divisor.period_at(competence)
-    chain = ctx.regular_chain
-    monthly = chain.base + chain.seniority + indemnity_allowances(chain)
+    chains = ctx.month_chains
+    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
+    monthly, mean = (_monthly_pay(ctx, c) for c in (chains.closing, chains.month))
+    ratio = part_time_ratio(ctx.request)
+    kept = LeaveAccount() if account is None else account
     return SettlementTerms(
         leave=terms,
-        monthly_pay=money(monthly + run_pay_share(ctx)),
+        monthly_pay=monthly,
         hourly_divisor=None if divisor is None else divisor.value,
         hourly_pay_elements=ctx.request.hourly_pay_elements,
-        part_time_ratio=part_time_ratio(ctx.request),
+        part_time_ratio=ratio,
+        hours_shares=ferie_share(kept, monthly, mean, pays)
+        | hours_shares(kept, competence.year, ratio or Decimal(1), terms.period_hours),
         competence_period=ctx.cp,
         payment_date=ctx.contract.tctx.payment,
         tag=ctx.run_id,
         resolver=ctx.resolver,
         context=ctx.policy_context,
-        premiums=flexibility_premiums(ccnl, terms.rules, competence),
-        ferie_day_extra=ferie_day_rate(
-            ccnl.parameters.daily_presence_allowances,
-            competence,
-            ctx.request.roles or frozenset(),
+        premiums=(
+            flexibility_premiums(ccnl, terms.rules, competence)
+            | bank_premiums(
+                kept, None if terms.rules is None else terms.rules.banked_overtime
+            )
         ),
+        ferie_day_extra=ferie_day_extra(ctx),
         recover_excess=None if period is None else period.recover_excess_ferie,
+        outside_tfr=outside_tfr(chains.closing)
+        + shift_average_outside_tfr(ccnl, ctx.request),
     )
 
 
-def run_leave(ctx: RunContext) -> RunLeave:
+def _taken(
+    ctx: RunContext, account: LeaveAccount, terms: LeaveTerms
+) -> tuple[LeaveAccount, LeaveSettlement | None]:
+    """Take the leave of the run from the account.
+
+    Returns:
+        The account after it, and the difference of days matured at other hours.
+    """
+    after = [(account, Decimal(1))]
+    for event in ctx.request.events:
+        if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
+            year = leave_year(terms.rules, event.event_date)
+            account = account.taken(event.bucket, year, event.quantity)
+            after.append((account, day_ratio(ctx.request, event.event_date)))
+    clause = terms.period_hours
+    if clause is None:
+        return account, None
+    now = _settlement_terms(ctx, terms)
+    return account, taken_difference(tuple(after), now, clause)
+
+
+def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
     """Accrue the month, take the leave of the run and pay the residual.
+
+    ``bank_pay_change`` is added to the monthly pay the banked hours are paid at.
 
     Returns:
         The leave account after the run, with the indemnity of a run that
@@ -186,39 +186,42 @@ def run_leave(ctx: RunContext) -> RunLeave:
     account = ctx.opening.accrual.leave
     terms = leave_terms(ctx)
     rules = terms.rules
+    notices: tuple[CalculationIssue, ...] = ()
     if ctx.run_kind is RunKind.REGULAR and rules is not None and rules.buckets:
-        account = accrue_month(account, rules, _accrual_facts(ctx))
-        account = accrue_banked(account, rules, ctx.request.events)
+        facts = accrual_facts(ctx, rules)
+        account = accrue_month(account, rules, facts)
+        notices = operaio_service_notice(rules, facts)
+        bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.cp.year)
+        account = accrue_banked(account, rules, ctx.request.events, bands)
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)
-    for event in ctx.request.events:
-        if isinstance(event, LeaveTakenEvent) and terms.counts(event.bucket):
-            account = account.taken(event.bucket, event.event_date.year, event.quantity)
+    run = _paid(ctx, account, terms, bank_pay_change)
+    if terms.period_hours is not None:
+        notices += hours_notice(ctx.request, account, run.account)
+    return replace(run, issues=notices)
+
+
+def _paid(
+    ctx: RunContext, account: LeaveAccount, terms: LeaveTerms, bank_pay_change: Decimal
+) -> RunLeave:
+    """Take the leave of the run and pay what lapses or is left.
+
+    Returns:
+        The account after the run with its payments.
+    """
+    account, hours = _taken(ctx, account, terms)
     if not ctx.closes_employment:
+        month = ctx.request.employer.flexibility_programme_month
         flex = _flexibility_payout(ctx, account, terms, month)
         account = account if flex is None else flex.account
         deadline = _deadline_payout(ctx, account, terms)
-        if deadline is None:
-            return RunLeave(account, None, flex)
-        return RunLeave(deadline.account, deadline, flex)
-    account = rounded_ferie(account, rules)
-    settlement = settle_leave(account, _settlement_terms(ctx, terms))
-    return RunLeave(settlement.account, settlement)
-
-
-#: The employer's choice for the permits of a year left untaken is unknown.
-PERMIT_CARRYOVER_UNKNOWN = CalculationIssue(
-    code="permit_carryover_unknown",
-    message=(
-        "the CCNL pays the permits not taken within their year at its end or "
-        "at the deadline of the next year, at the employer's choice: state "
-        "EmployerProfile.permit_carryover; nothing is paid"
-    ),
-    status=CalculationStatus.PROVISIONAL,
-    fact="permit_carryover",
-    capability=PERMIT_DEADLINE,
-)
+        account = account if deadline is None else deadline.account
+        bank = _bank_payout(ctx, account, terms, bank_pay_change)
+        return RunLeave(bank.account if bank else account, deadline, flex, bank, hours)
+    pay = _settlement_terms(ctx, terms, account)
+    settlement = settle_leave(rounded_ferie(account, terms.rules), pay)
+    return RunLeave(settlement.account, settlement, hours=hours)
 
 
 def _deadline_payout(
@@ -236,11 +239,10 @@ def _deadline_payout(
         deadline, a provisional decision paying nothing when the employer's
         choice is unknown, ``None`` on any other run.
     """
-    rules = terms.rules
-    deadline = None if rules is None else rules.permit_deadline
+    period = ctx.request.period_id
+    deadline = deadline_of(terms.rules, period.month)
     if deadline is None or ctx.run_kind is not RunKind.REGULAR:
         return None
-    period = ctx.request.period_id
     carry = carries_permits(deadline, ctx.request.employer)
     if carry is None:
         if period.month not in {12, deadline.carry_until_month}:
@@ -267,8 +269,9 @@ def _deadline_payout(
         for b in account.unsettled()
         if b.bucket in deadline.buckets and b.year == year
     )
-    base = replace(_settlement_terms(ctx, terms), deadline=deadline)
-    settlement = settle_leave(LeaveAccount(lapsing, account.known), base)
+    lapsed = LeaveAccount(lapsing, account.known)
+    base = replace(_settlement_terms(ctx, terms, lapsed), deadline=deadline)
+    settlement = settle_leave(lapsed, base)
     return replace(
         settlement, account=account.with_balances(*settlement.account.balances)
     )
@@ -289,3 +292,13 @@ def _flexibility_payout(
     return flexibility_payout(
         account, flex, _settlement_terms(ctx, terms), month, period
     )
+
+
+def _bank_payout(
+    ctx: RunContext, account: LeaveAccount, terms: LeaveTerms, change: Decimal
+) -> LeaveSettlement | None:
+    if ctx.run_kind is not RunKind.REGULAR:
+        return None
+    now = _settlement_terms(ctx, terms)
+    then = replace(now, monthly_pay=money(now.monthly_pay + change))
+    return bank_payout(account, then, ctx.request.period_id)

@@ -30,6 +30,7 @@ import ast
 import re
 import subprocess  # noqa: S404 - runs pytest of this repository only
 import sys
+from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
@@ -159,7 +160,16 @@ def _named_ccnls(params: str, root: Path) -> frozenset[str]:
     Returns:
         The ids named.
     """
-    known = {p.stem for p in (root / _AGREEMENTS).glob("*.json")}
+    return _named(params, _bundled(root))
+
+
+@cache
+def _bundled(root: Path) -> frozenset[str]:
+    return frozenset(p.stem for p in (root / _AGREEMENTS).glob("*.json"))
+
+
+@cache
+def _named(params: str, known: frozenset[str]) -> frozenset[str]:
     found = {
         c
         for c in known
@@ -190,6 +200,11 @@ def _census_marks(node: ast.expr) -> set[str]:
     return found
 
 
+@cache
+def _statements(source: str) -> list[ast.stmt]:
+    return ast.parse(source).body
+
+
 def declared_ccnls(scenario: str, root: Path = ROOT) -> frozenset[str]:
     """Return the CCNLs the test of *scenario* declares with ``census``.
 
@@ -201,9 +216,8 @@ def declared_ccnls(scenario: str, root: Path = ROOT) -> frozenset[str]:
     """
     file, _, rest = scenario.partition("::")
     names = [part.partition("[")[0] for part in rest.split("::")]
-    tree = ast.parse((root / file).read_text(encoding="utf-8"))
     found: set[str] = set()
-    body: list[ast.stmt] = list(tree.body)
+    body = _statements((root / file).read_text(encoding="utf-8"))
     for statement in body:
         if isinstance(statement, ast.Assign) and any(
             isinstance(t, ast.Name) and t.id == "pytestmark" for t in statement.targets

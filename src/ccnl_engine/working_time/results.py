@@ -38,6 +38,8 @@ class WorkResolution:
             the monthly pay (public holiday work), apart from the supplement.
         tfr: The pay of the event, ``apart`` included, by its place in the
             TFR base; empty for an absence.
+        ordinary_tax: Whether the band pays an allowance outside the
+            work-time substitute tax (``SupplementBand.ordinary_tax``).
     """
 
     event: TimeWorkEvent
@@ -46,3 +48,4 @@ class WorkResolution:
     limitations: tuple[str, ...] = ()
     apart: Decimal = Decimal(0)
     tfr: TfrShare = field(default_factory=TfrShare)
+    ordinary_tax: bool = False

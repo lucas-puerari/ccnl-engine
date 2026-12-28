@@ -233,6 +233,14 @@ def test_the_service_percentage_and_its_fourteenth_are_payable() -> None:
     }
 
 
+def test_the_pay_of_the_home_workers_is_payable() -> None:
+    """Comunicazione art. 54: one clause, one rule."""
+    data = {"parameters": {"home_work": {"provenance": _RECORD}}}
+    found = [r for r in ccnl_rules("x.json", data) if r.path == "home_work"]
+
+    assert [rule.capabilities for rule in found] == [("base_salary",)]
+
+
 def test_the_rise_of_the_hourly_rates_is_payable() -> None:
     """Pubblici esercizi art. 164 c. 4 has its own record."""
     hourly = {"provenance": _RECORD, "subsector_rise": {"provenance": _RECORD}}
@@ -243,3 +251,22 @@ def test_the_rise_of_the_hourly_rates_is_payable() -> None:
     ]
 
     assert paths == ["hourly_pay", "hourly_pay.subsector_rise"]
+
+
+def test_subsector_pay_and_leave_are_payable_under_their_prefix() -> None:
+    """The allowances, the yearly bonus and the leave a sub-sector sets."""
+    own = {
+        "allowances_by_level": {"D1": [{"code": "EDR"}]},
+        "holiday_bonus": {},
+        "leave_rules": {"permits": [{"bucket": "rol"}], "termination": {}},
+    }
+    data = {"work_rules": {"subsector_rules": {"mill": own}}}
+
+    prefix = "work_rules.subsector_rules[mill]"
+    paths = [r.path for r in ccnl_rules("x.json", data) if "mill" in r.path]
+    assert paths == [
+        f"{prefix}.allowances[D1][EDR]",
+        f"{prefix}.holiday_bonus",
+        f"{prefix}.leave_rules.permits[rol]",
+        f"{prefix}.leave_rules.termination",
+    ]

@@ -562,9 +562,14 @@
       "discriminant": "weekday_night_holiday",
       "rule": "src/ccnl_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an autorimesse-ic35 pytest node exercising overtime/weekday_night_holiday against the quoted Art. 21 value and all applicable boundaries; the bundle path work_rules.time_supplements.overtime_bands alone is not test proof."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_autorimesse_overtime_text.py::test_the_overtime_of_each_kind_of_day[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_autorimesse_overtime_text.py::test_the_overtime_of_each_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_autorimesse_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_autorimesse_overtime_text.py::test_the_overtime_of_each_kind_of_day[holiday-at-night]"
+      ],
+      "remediation": "Recheck art. 21 when the text changes."
     },
     {
       "id": "paid_leave_bereavement",

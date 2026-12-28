@@ -44,13 +44,86 @@ _CATALOG = load_capability_catalog(2026)
 
 #: ``requires_fact`` fields without a case, and why.
 _NOT_EXERCISED: dict[str, str] = {
+    "HigherDuties.replaces_absent": (
+        "honoured by the non-blocking higher_duties_passage_reached notice; "
+        "test_unimatica_higher_duties_text.py::"
+        "test_five_months_in_a_row_give_the_level"
+    ),
+    "SicknessEpisode.during_notice": (
+        "honoured by the non-blocking sickness_during_notice_unstated notice; "
+        "test_unimatica_notice_sickness_text.py::"
+        "test_the_run_asks_when_a_notice_may_run"
+    ),
+    "DamageClaim.thing": (
+        "honoured by the non-blocking damage_facts_unknown notice; "
+        "tests/mutation/ccnl_engine/personal_withholding/damage/"
+        "test_services.py shows it"
+    ),
+    "DamageClaim.gross_fault": (
+        "honoured by the non-blocking damage_facts_unknown notice; "
+        "tests/mutation/ccnl_engine/personal_withholding/damage/"
+        "test_services.py shows it"
+    ),
+    "DamageClaim.event_in_year": (
+        "honoured by the non-blocking damage_facts_unknown notice; "
+        "tests/mutation/ccnl_engine/personal_withholding/damage/"
+        "test_services.py shows it"
+    ),
+    "Employment.paid_into_fund_before": (
+        "honoured by the non-blocking fund_contributions_before_unknown notice; "
+        "tests/knowledge/ccnl_engine/fund/test_prevedi_new_hires_text.py shows it"
+    ),
+    "PeriodFacts.earlier_ordinary_hours": (
+        "read only for an operaio of the building trade in the fourth month or "
+        "at the end; tests/knowledge/ccnl_engine/fund/"
+        "test_prevedi_new_hires_text.py exercises the missing fact and the hours"
+    ),
+    "Permanent.entry_pay_clause": (
+        "honoured by the non-blocking entry_pay_clause_unstated notice; "
+        "tests/knowledge/ccnl_engine/compensation/"
+        "test_logistica_craft_drivers_text.py shows it"
+    ),
     "WorkInjuryEvent.inail_extra_months_pay": (
-        "honoured by a non-blocking missing_fact notice; tests/mutation/"
-        "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"
+        "derived when not stated; tests/mutation/ccnl_engine/absence/insured/"
+        "ratei/test_handlers.py shows it"
     ),
     "WorkInjuryEvent.inail_ferie_pay": (
         "honoured by a non-blocking missing_fact notice; tests/mutation/"
         "ccnl_engine/absence/insured/ratei/test_handlers.py shows it"
+    ),
+    "TfrAdvancePaid.taxable": (
+        "read only when the TFR of the year of an advance is settled, which no "
+        "registry pair reaches; tests/mutation/ccnl_engine/severance/settlement/"
+        "test_partial_fund.py exercises the stated and the missing fact"
+    ),
+    "TfrAdvancePaid.tax": (
+        "read only when the TFR of the year of an advance is settled, which no "
+        "registry pair reaches; tests/mutation/ccnl_engine/severance/settlement/"
+        "test_partial_fund.py exercises the stated and the missing fact"
+    ),
+    "WeatherStopEvent.days_in_year": (
+        "read only for the CISOA of a farm worker, which no registry pair states; "
+        "tests/mutation/ccnl_engine/absence/insured/weather/farm/"
+        "test_handlers.py exercises the stated and the missing fact"
+    ),
+    "WeatherStopEvent.daily_pay_before": (
+        "read only for the CISOA of a farm worker, which no registry pair states; "
+        "tests/mutation/ccnl_engine/absence/insured/weather/farm/"
+        "test_pay_before.py exercises the stated and the missing fact"
+    ),
+    "WorkInjuryEvent.contractual_wage_by_year": (
+        "read only for the injury of a florovivaista, which no registry pair states; "
+        "tests/mutation/ccnl_engine/absence/insured/reference/test_rules.py "
+        "exercises the stated and the missing fact"
+    ),
+    "WorkInjuryEvent.top_up_days_in_year": (
+        "read only for the injury of a fixed-term florovivaista, which no registry "
+        "pair states; tests/mutation/ccnl_engine/absence/insured/term/"
+        "test_policies.py exercises the stated and the missing fact"
+    ),
+    "WorkInjuryEvent.disease_days_before": (
+        "honoured by the non-blocking occupational_disease_unstated notice; "
+        "tests/mutation/ccnl_engine/absence/insured/disease/test_rules.py shows it"
     ),
     "ImportedRatei.insurer_ratei": (
         "honoured by the non-blocking insurer_ratei_unknown notice; "
@@ -71,8 +144,8 @@ _NOT_EXERCISED: dict[str, str] = {
         "test_rules.py exercises the stated and the unknown fact"
     ),
     "Employment.una_tantum_reduced_months": (
-        "read only by the una tantum of the Terziario Confesercenti, paid in "
-        "July 2024 and July 2025, years the bundle has no tax tables for; "
+        "read only in the month of an una tantum whose clause reduces for the "
+        "months lost, which no registry pair reaches; "
         "tests/mutation/ccnl_engine/compensation/test_terziario_una_tantum.py "
         "exercises the stated and the missing fact"
     ),
@@ -104,6 +177,16 @@ _NOT_EXERCISED: dict[str, str] = {
         "states; tests/mutation/ccnl_engine/working_time/overtime/test_quota.py "
         "exercises the missing fact and the stated status"
     ),
+    **dict.fromkeys(
+        (
+            "OvertimeEvent.third_shift_week",
+            "HolidayWorkEvent.third_shift_week",
+            "NightShiftEvent.third_shift_week",
+        ),
+        "read only by a CCNL with another hour in the week of the third shift; "
+        "tests/mutation/ccnl_engine/working_time/week/shift/test_rules.py "
+        "exercises the notice and the stated week",
+    ),
     "OvertimeEvent.supplementary_hours_before": (
         "read only by part-time supplementary hours of a CCNL whose rate rises "
         "past a yearly share; tests/mutation/ccnl_engine/working_time/overtime/"
@@ -128,6 +211,10 @@ _NOT_EXERCISED: dict[str, str] = {
         "read only past the indemnified months, which no registry pair "
         "reaches; tests/mutation/ccnl_engine/absence/insured/parental/"
         "test_handlers.py exercises the missing fact and both sides of the income"
+    ),
+    "ParentalLeaveEvent.prolonged": (
+        "honoured by the non-blocking parental_prolongation_unstated notice past "
+        "the indemnified months, not a blocker; test_prolongation shows it"
     ),
     "HourlyParentalLeaveEvent.individual_income": (
         "read only past the indemnified months; tests/mutation/ccnl_engine/"
@@ -194,6 +281,16 @@ _NOT_EXERCISED: dict[str, str] = {
         "local patron saint dates are specific to each CCNL and employer; "
         "tests/mutation/ccnl_engine/sickness/holiday/test_patron_day.py and "
         "test_rollout.py compare stated and unknown dates directly"
+    ),
+    "EmployerProfile.funds_joined_on": (
+        "read only for a fund whose fee is owed when the firm joins (Fondo Est, "
+        "Autoscuole), which the cases do not run; tests/knowledge/ccnl_engine/"
+        "fund/test_first_enrolment_fees_text.py compares stated and unknown days"
+    ),
+    "EmployerProfile.fund_rates": (
+        "read only for a fund the employer names and the CCNL prints no rate of "
+        "(Commercio art. 259), which the cases do not run; tests/mutation/"
+        "ccnl_engine/fund/health/test_on_statement.py compares both"
     ),
     "EmployerProfile.territorial_shares": (
         "read only on a run of an edilizia-industria province whose CCNL "
@@ -279,6 +376,13 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/apprenticeship/test_benefit.py shows its "
         "blocker and both stated hires"
     ),
+    "Apprentice.valuation_passed": (
+        "read only by a track with a valuation (Lavanderie industriali to A2), "
+        "which the cases do not run; "
+        "tests/knowledge/ccnl_engine/apprenticeship/"
+        "test_lavanderie_apprentice_valuation_text.py shows its notice and "
+        "both outcomes"
+    ),
     "Apprentice.objective_one_area": (
         "a CCNL paying the apprentices of the Objective 1 areas apart raises "
         "MissingRequiredFactError without it: no result to compare; "
@@ -300,11 +404,22 @@ _NOT_EXERCISED: dict[str, str] = {
         "tests/mutation/ccnl_engine/fund/health/test_opt_in.py shows its "
         "missing_fact"
     ),
+    "Employment.union_dues_amount": (
+        "read only under a signed delegation of a CCNL that sets no share "
+        "(Commercio, Terziario Confesercenti, DMO), which no registry pair "
+        "states; tests/knowledge/ccnl_engine/personal_withholding/"
+        "test_delegated_union_dues_text.py shows its missing_fact"
+    ),
     "Employment.funds_joined_before": (
         "read only for a fee owed at the first enrolment in a fund, by a worker "
         "hired in the month of the run, which no registry pair states; "
         "tests/mutation/ccnl_engine/fund/health/test_enrolment_rules.py shows "
         "the notice and the stated values"
+    ),
+    "Employment.funds_paid_this_year": (
+        "read only for a quadro of QuAS in the month of the hiring, which no "
+        "registry pair states; tests/knowledge/ccnl_engine/fund/"
+        "test_quas_first_year_text.py shows the notice and the stated values"
     ),
     "Dependent.birth_date": (
         "a child without it raises InvalidInputError, and no other dependant "
@@ -328,6 +443,9 @@ _NOT_EXERCISED: dict[str, str] = {
 #: ``reported`` or ``requirement`` fields whose cases show no blocker naming
 #: the fact, and why.
 _NAMES_NOT_SHOWN: dict[str, str] = {
+    "SeniorityFact.apprenticeship_months": (
+        "a notice names it: the increments of the service alone are paid"
+    ),
     "Employment.weekly_hours": (
         "every CCNL whose notice is set by the weekly hours is domestic, and a "
         "domestic run without them raises MissingRequiredFactError before the "
@@ -346,6 +464,10 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "honoured by the non-blocking service_lodging notice, not a blocker; "
         "test_lodging_rules shows the notice",
     ),
+    "Employment.assigned_tasks": (
+        "honoured by the non-blocking assigned_tasks_unstated notice, not a "
+        "blocker; the tests of compensation.task show the notice"
+    ),
     "Employment.work_pattern": (
         "honoured by the non-blocking holiday_weekdays_unknown notice, not a "
         "blocker; test_domestic_night_text shows the notice"
@@ -361,13 +483,29 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     "DisciplinaryFineEvent.absence_days": (
         "honoured by the same notice, not a blocker; test_turismo_fine_text shows it"
     ),
+    "TerminationTFREvent.official_rate": (
+        "honoured by the non-blocking tfr_late_interest_rate_unstated notice, "
+        "not a blocker; the late TFR interest tests show the notice"
+    ),
     "PeriodFacts.agreed_diaria_average": (
         "honoured by the non-blocking agreed_diaria_average_unknown notice, not "
         "a blocker; test_diaria_issue shows the notice"
     ),
+    "PeriodFacts.piecework_hourly_average": (
+        "honoured by the non-blocking piecework_hourly_average_unknown notice, not "
+        "a blocker; test_piecework_absence_text shows the notice"
+    ),
     "PeriodFacts.agreed_diaria_days": (
         "honoured by the non-blocking agreed_diaria_days_unknown notice, not a "
         "blocker; test_diaria_issue shows the notice"
+    ),
+    "PeriodFacts.thirteenth_shift_months": (
+        "honoured by the non-blocking thirteenth_shift_months_unknown notice, not a "
+        "blocker; test_shift_months_issue shows the notice"
+    ),
+    "PeriodFacts.fourteenth_shift_months": (
+        "honoured by the non-blocking fourteenth_shift_months_unknown notice, not a "
+        "blocker; test_shift_months_issue shows the notice"
     ),
     "InpsBaseYtd.other_employers_additional_ivs": (
         "read by the December run settling the additional 1% IVS with a base "

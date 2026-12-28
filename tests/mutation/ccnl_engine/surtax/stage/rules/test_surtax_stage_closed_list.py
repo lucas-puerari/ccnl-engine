@@ -1,18 +1,15 @@
-"""A closed municipal list makes the carried rates of the capoluoghi final.
+"""The closed municipal list makes the rates of the capoluoghi final.
 
-The bundled 2026 list was retrieved before 20 December 2026, so a comune
-without a 2026 delibera carries its 2025 rates as ``assumed`` and blocks the
-conguaglio.  Once a list retrieved after 20 December is bundled, the build
-marks those rows ``derived`` (D.Lgs. 23/2011 art. 14 c. 8): this test
-injects that table and runs the base case of a payable pilot for a resident
-of each capoluogo di regione.
+The bundled 2026 list was retrieved after 20 December 2026, when a delibera
+can no longer take effect for the year (D.Lgs. 23/2011 art. 14 c. 8): the
+base case of a payable pilot has no surtax blocker for a resident of any
+capoluogo di regione.
 """
 
 from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
 
 import pytest
 
@@ -38,21 +35,6 @@ from ccnl_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from ccnl_engine.period.repositories import BundledKnowledgeRepository
-from ccnl_engine.provenance.ruleset.models import RulesetReadiness
-from ccnl_engine.provenance.source.models import (
-    SourceDocument,
-    SourceKind,
-    SourceLocation,
-)
-from ccnl_engine.provenance.source.rule.models import (
-    ProvenanceStatus,
-    RuleProvenance,
-)
-
-if TYPE_CHECKING:
-    from ccnl_engine.agreement.models import CCNL
-    from ccnl_engine.surtax.models import SurtaxRules
 
 _HIRED = date(2026, 1, 1)
 #: Capoluoghi di regione and their region: (Belfiore code, region code).
@@ -80,59 +62,23 @@ _CAPOLUOGHI = (
 )
 #: Perugia exempts a category of income, which the engine does not apply.
 _SPECIFIC_EXEMPTIONS = frozenset({"G478"})
-_CLOSED = RuleProvenance(
-    status=ProvenanceStatus.DERIVED,
-    location=SourceLocation(
-        source_document=SourceDocument(
-            document_id="mef-addizionale-comunale-elenco-2026",
-            title="MEF elenco generale 2026, retrieved after 20 December 2026",
-            kind=SourceKind.AMMINISTRAZIONE,
-        ),
-        section="elenco generale 2026, closed on 20 December",
-    ),
-)
-
-
-class _ClosedListRepository(BundledKnowledgeRepository):
-    """The bundle, with the 2026 municipal list as if closed.
-
-    Chimica is ``reviewed``; the stub reads it as ``production`` so that
-    only the surtax decides whether the operational run pays.
-    """
-
-    def load_ccnl(self, ccnl_id: str) -> CCNL:
-        ccnl = super().load_ccnl(ccnl_id)
-        verification = ccnl.verification.model_copy(
-            update={"readiness": RulesetReadiness.PRODUCTION}
-        )
-        return ccnl.model_copy(update={"verification": verification})
-
-    def load_surtax_rules(self, year: int) -> SurtaxRules:
-        rules = super().load_surtax_rules(year)
-        comunale = {
-            code: entry.model_copy(update={"provenance": _CLOSED})
-            if entry.rates_year is not None and entry.rates_year < year
-            else entry
-            for code, entry in rules.comunale.items()
-        }
-        return rules.model_copy(update={"comunale": comunale})
 
 
 @pytest.fixture(scope="module")
 def engine() -> PayrollEngine:
-    """Return an operational engine reading the closed list.
+    """Return the bundled engine in operational mode.
 
     Returns:
         The engine.
     """
-    return PayrollEngine(repository=_ClosedListRepository(), mode="operational")
+    return PayrollEngine.bundled(mode="operational")
 
 
 @pytest.mark.parametrize(("comune", "regione"), _CAPOLUOGHI)
 def test_a_closed_list_leaves_no_surtax_blocker(
     engine: PayrollEngine, comune: str, regione: str
 ) -> None:
-    """A resident of a capoluogo has no surtax blocker, the carried rates final.
+    """A resident of a capoluogo has no surtax blocker.
 
     Chimica pays 1 November on a Sunday (art. 11); 4 October, a holiday since
     L. 151/2025, is the one other blocker of the year.

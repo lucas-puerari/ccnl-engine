@@ -84,10 +84,13 @@ def test_the_ferie_of_the_workers_hired_by_july_1990(
     assert got == Decimal(days)
 
 
-def test_an_unstated_hire_date_changes_no_amount() -> None:
-    """No accrual of ferie in this CCNL: the open cohort raises no issue."""
+def test_an_unstated_hire_date_blocks_the_ferie() -> None:
+    """The ferie mature: without the hire date their days are not known."""
     context = SimpleNamespace(
         request=_request("E", None), contract=SimpleNamespace(ccnl=_CCNL)
     )
 
-    assert cohort_issue(cast("RunContext", context)) is None
+    issue = cohort_issue(cast("RunContext", context))
+
+    assert issue is not None
+    assert issue.code == "hire_cohort_unknown"

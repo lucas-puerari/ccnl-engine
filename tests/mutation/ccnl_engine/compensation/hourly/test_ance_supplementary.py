@@ -1,11 +1,11 @@
 """Edilizia ANCE Art. 78: the supplementary hours of a part-time operaio.
 
 Level 1, January 2026, 20 of 40 weekly hours, 86.5 hours worked: the hourly
-elements of the percentages are (1,067.36 + 512.87) / 173 = 9.134277.  Ten
+elements of the percentages are 6.17 + 2.96 = 9.13.  Ten
 supplementary hours paid at the hour and its 20% count 12 hours in the
 bases of the riposi annui and of the Cassa Edile accrual: 98.5 hours, base
-899.73, riposi 4.95% 44.54, Cassa Edile 18.5% 166.45.  The TFR takes their
-compensation, 12 x 9.134277 = 109.61, over 13.5: 8.12 more quota.
+899.31, riposi 4.95% 44.52, Cassa Edile 18.5% 166.37.  The TFR takes their
+compensation, 12 hours at 1,580.23 / 173 = 109.61, over 13.5: 8.12 more quota.
 """
 
 from __future__ import annotations
@@ -83,9 +83,9 @@ def _extra_quota(result: PeriodResult) -> Decimal:
 @pytest.mark.parametrize(
     ("kind", "riposi", "cassa"),
     [
-        (None, "39.11", "146.17"),
-        (OvertimeKind.SUPPLEMENTARY, "44.54", "166.45"),
-        (OvertimeKind.WEEKDAY, "39.11", "146.17"),
+        (None, "39.09", "146.10"),
+        (OvertimeKind.SUPPLEMENTARY, "44.52", "166.37"),
+        (OvertimeKind.WEEKDAY, "39.09", "146.10"),
     ],
     ids=["none", "supplementary", "overtime"],
 )

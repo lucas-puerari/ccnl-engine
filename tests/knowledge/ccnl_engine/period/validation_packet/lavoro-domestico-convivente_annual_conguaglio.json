@@ -1,0 +1,117 @@
+{
+  "_description": "lavoro-domestico-convivente level CS, 2026: December, last regular run of the year. Input packet for a payroll provider.",
+  "artifact": {
+    "id": "engine-provisional/lavoro-domestico-convivente/annual_conguaglio",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Input packet written for an independent payroll provider; the values are computed by ccnl-engine while no provider output exists.",
+    "obtained_on": "2026-12-23",
+    "independence": "None yet: the values are an output of this engine, so the packet covers no output until a provider computes the same inputs.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "annual_conguaglio",
+    "ccnl_id": "lavoro-domestico-convivente",
+    "level_code": "CS",
+    "year": 2026,
+    "month": 12,
+    "headcount": 1,
+    "contract_type": "permanent",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 54,
+    "full_time_weekly_hours": 54,
+    "contributable_hours": "234",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 23,
+    "seniority_as_of": "2026-12-01",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "500.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1193.84",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "gross",
+      "value": "1193.84",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employee_contributions",
+      "value": "72.54",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_contributions",
+      "value": "217.62",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tax",
+      "value": "0.00",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "net",
+      "value": "1116.62",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tfr",
+      "value": "103.23",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_cost",
+      "value": "1524.05",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-23",
+    "owner": "maintainer",
+    "review_by": "2027-06-23"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled"
+  }
+}

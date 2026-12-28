@@ -98,19 +98,19 @@
   "apprenticeship_uc_checks": [
     {
       "level_code": "ASQ",
-      "track_name": "professionalizzante_36",
+      "track_name": "professionalizzante_36_quadri",
       "months_elapsed": 1,
+      "expected_levels_below": 3
+    },
+    {
+      "level_code": "ASQ",
+      "track_name": "professionalizzante_36_quadri",
+      "months_elapsed": 13,
       "expected_levels_below": 2
     },
     {
       "level_code": "ASQ",
-      "track_name": "professionalizzante_36",
-      "months_elapsed": 13,
-      "expected_levels_below": 1
-    },
-    {
-      "level_code": "ASQ",
-      "track_name": "professionalizzante_36",
+      "track_name": "professionalizzante_36_quadri",
       "months_elapsed": 25,
       "expected_levels_below": 0
     },

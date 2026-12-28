@@ -8,8 +8,8 @@ from decimal import Decimal
 
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
 )
 from ccnl_engine.period.requests import PeriodCalculationRequest

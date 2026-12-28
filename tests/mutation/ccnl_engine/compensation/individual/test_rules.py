@@ -36,6 +36,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 from ccnl_engine.results import AccountKind
+from ccnl_engine.working_time.tfr.models import SupplementTfr
 
 _HIRED = date(2025, 1, 1)
 _CCNL = "commercio-confcommercio"
@@ -184,3 +185,34 @@ def test_no_elements_or_an_unknown_level_leave_the_ccnl_as_it_is() -> None:
         added = changed.level_by_code(code).fixed_allowances[-2:]
         assert [a.code for a in added] == ["ad_personam", "superminimo"]
         assert [a.monthly.value_at(day) for a in added] == [Decimal(10), Decimal(65)]
+
+
+@pytest.mark.parametrize(
+    ("individual", "held"),
+    [(None, True), (SupplementTfr.INCLUDED, True), (SupplementTfr.EXCLUDED, False)],
+)
+def test_the_ccnl_may_keep_the_elements_out_of_the_tfr(
+    individual: SupplementTfr | None, *, held: bool
+) -> None:
+    """Whatever the element says; its amount and its months stay."""
+    ccnl = load_ccnl("chimica-affini-pmi-unionchimica")
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.supplement_tfr is not None
+    rule = work.supplement_tfr.model_copy(update={"individual": individual})
+    ccnl = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"supplement_tfr": rule})}
+    )
+    merit = IndividualElement("merit", Decimal(100), extra_months=False)
+    out = IndividualElement("other", Decimal(50), tfr_relevant=False)
+    level = with_individual_elements(
+        ccnl, "D", (merit, out), date(2026, 9, 1)
+    ).level_by_code("D")
+    lines = {a.code: a for a in level.fixed_allowances if a.individual}
+
+    assert {c: a.tfr_relevant for c, a in lines.items()} == {
+        "merit": held,
+        "other": False,
+    }
+    assert lines["merit"].months_per_year == 12
+    assert lines["merit"].monthly.value_at(date(2026, 9, 1)) == Decimal(100)

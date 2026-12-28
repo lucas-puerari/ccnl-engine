@@ -8,14 +8,16 @@ fino a raggiungere il cento per cento della retribuzione".  Art. 193: the
 INAIL indemnity advanced to the workers with an open-ended contract.
 
 The article is in the general part: collective catering has no other rule.
+INAIL includes the 13th and 14th months, so its daily base is multiplied by
+14 / 12 without rounding before the indemnity of the run.
 Level 4 in September 2026, 1,692.69, hurt on Monday 7 and absent to Friday 18:
 
 - ten payable days taken off, 1,692.69 x 10 / 26 = 651.03;
 - 8, 9 and 10 September, 0.60 x 1,692.69 x 3 / 26 = 0.60 x 195.31 = 117.19;
 - INAIL for the eight days from the 11th, 0.60 of 1,692.69 / 172 x 40 / 6 =
-  65.6081 a day, 314.92 in all;
+  45.9257 a day after the 60% rate and 14 / 12 factor, 367.41 in all;
 - the employer brings the seven payable days of them to 100%:
-  651.03 - 195.31 = 455.72, less 314.92 = 140.80.
+  651.03 - 195.31 = 455.72, less 367.41 = 88.31.
 """
 
 from __future__ import annotations
@@ -60,6 +62,6 @@ def test_an_injury_of_ten_payable_days(ccnl: str) -> None:
     assert parts == [
         Decimal("651.03"),
         Decimal("117.19"),
-        Decimal("314.92"),
-        Decimal("140.80"),
+        Decimal("367.41"),
+        Decimal("88.31"),
     ]

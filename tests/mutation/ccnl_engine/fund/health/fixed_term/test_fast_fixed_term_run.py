@@ -41,9 +41,11 @@ _END = date(2026, 9, 30)
 
 
 def _run(
-    month: int, funds: frozenset[str] | None = frozenset({"fast", "ebnt"})
+    month: int,
+    funds: frozenset[str] | None = frozenset({"fast", "ebnt"}),
+    end: date = _END,
 ) -> PeriodResult:
-    ended = _END if month == _END.month else None
+    ended = end if month == end.month else None
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -69,10 +71,10 @@ def _run(
     )
 
 
-def _fast(month: int) -> dict[str, Decimal]:
+def _fast(month: int, end: date = _END) -> dict[str, Decimal]:
     return {
         i.item_id.rsplit("_", 1)[-1]: i.amount
-        for i in _run(month).pay_items
+        for i in _run(month, end=end).pay_items
         if i.item_id.startswith("fast_")
     }
 
@@ -110,3 +112,15 @@ def test_the_year_of_the_months_left_is_a_notice(
     assert [
         i.blocks for i in issues if i.code == "fund_idle_months_calendar_year"
     ] == said
+
+
+def test_the_fee_of_the_enrolment_is_not_repeated_on_the_worker() -> None:
+    """Hired on 1 June, ended on 30 June: 2.00 and 6 x 12.00 for the worker.
+
+    The 15.00 of the enrolment are the firm's, once: 25.00 and 2.50.
+    """
+    assert _fast(6, date(2026, 6, 30)) == {
+        "er": Decimal("25.00"),
+        "solidarity": Decimal("2.50"),
+        "emp": Decimal("74.00"),
+    }

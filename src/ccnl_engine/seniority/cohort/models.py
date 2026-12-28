@@ -49,9 +49,14 @@ class FrozenCohort(BaseModel):
     Attributes:
         in_service_on: The day the worker must have been in service on.
         categories: The categories the clause names.
+        legacy_section: Whether the cohort is only of the employers of the
+            legacy section (Logistica art. 17, norma transitoria "Ex CCNL
+            magazzini generali": the increments matured at 30 December 1983
+            "saranno definitivamente congelati").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     in_service_on: date
     categories: tuple[WorkerCategory, ...] = Field(min_length=1)
+    legacy_section: bool = False

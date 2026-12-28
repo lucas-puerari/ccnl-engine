@@ -41,7 +41,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from ccnl_engine.absence.insured.handlers import NOT_MODELLED
+from ccnl_engine.absence.insured.issue.rules import NOT_MODELLED
 from ccnl_engine.events import ParentalLeaveEvent, ParentalLeaveTaken
 from ccnl_engine.inputs import (
     EmploymentPeriod,

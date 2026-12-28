@@ -5,7 +5,8 @@ employer states (``EmployerProfile.contractual_funds``): left unstated, it
 is a missing fact.  A fund ``default_paid`` is posted when the employer
 states no funds, with a notice that does not block the run, and only when
 named once the employer states them.  A fund ``on_statement``, whose
-measure the CCNL leaves to other agreements (Commercio art. 259) or whose
+measure the CCNL leaves to other agreements (Commercio art. 259, with the rate
+in ``EmployerProfile.fund_rates``) or whose
 payment a worker may refuse (Turismo art. 249), is posted only when named,
 with a notice when no funds are stated.  A fund of named provinces is posted
 only when the work province is one of them; an unstated province
@@ -21,11 +22,16 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.fund.health.association.rules import association_notice
 from ccnl_engine.fund.health.enrolment.rules import first_enrolment_notice
+from ccnl_engine.fund.health.first_year.rules import first_year_notice
 from ccnl_engine.fund.health.fixed_term.rules import idle_year_notice
+from ccnl_engine.fund.health.probation.rules import arrears_notice
+from ccnl_engine.fund.health.solidarity.rules import solidarity_notice
 
 if TYPE_CHECKING:
     from ccnl_engine.fund.health.models import ContractualFund
+    from ccnl_engine.pay_item.models import PayItem
     from ccnl_engine.period.context.services import RunContext
 
 __all__ = [
@@ -85,6 +91,8 @@ def statement_notice(
     named = [f.code for f in funds if f.on_statement]
     if stated is not None or not named:
         return ()
+    unrated = any(f.on_statement and f.employer is None for f in funds)
+    rate = ", with its rate in EmployerProfile.fund_rates" if unrated else ""
     return (
         CalculationIssue(
             code=ON_STATEMENT,
@@ -93,7 +101,7 @@ def statement_notice(
                 "the payment depends on facts the run does not hold (a "
                 "provincial agreement, the refusal of the worker): nothing "
                 "is posted; name it in "
-                "EmployerProfile.contractual_funds if the employer pays it"
+                f"EmployerProfile.contractual_funds if the employer pays it{rate}"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,
@@ -135,36 +143,48 @@ def default_notice(
 
 
 def fund_notices(
-    ctx: RunContext, funds: _Funds, stated: frozenset[str] | None
+    ctx: RunContext,
+    funds: _Funds,
+    stated: frozenset[str] | None,
+    items: tuple[PayItem, ...],
 ) -> tuple[CalculationIssue, ...]:
-    """Return the notices of the funds of the run.
+    """Return the notices of the funds of the run, whose ``items`` are posted.
 
     Returns:
         Those of :func:`default_notice`, :func:`statement_notice`,
         :func:`idle_notice`, :func:`province_notice`,
-        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`
-        and :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
+        :func:`~ccnl_engine.fund.health.enrolment.rules.first_enrolment_notice`,
+        :func:`~ccnl_engine.fund.health.first_year.rules.first_year_notice`,
+        :func:`~ccnl_engine.fund.health.fixed_term.rules.idle_year_notice`,
+        :func:`~ccnl_engine.fund.health.probation.rules.arrears_notice` and
+        :func:`~ccnl_engine.fund.health.solidarity.rules.solidarity_notice`,
+        :func:`~ccnl_engine.fund.health.association.rules.association_notice`,
         the funds of the CCNL ``on_statement`` that cover the work province
-        and the level included.
+        and the level and are charged in the month included.
     """
     listed, province = (
         ctx.contract.ccnl.parameters.health_funds,
         ctx.request.work_province,
     )
-    level = ctx.contract.level.code
+    level, day = ctx.contract.level.code, ctx.contract.tctx.competence
     paid = tuple(f for f in funds if f.code in (stated or ()))
     here = tuple(
         f
         for f in listed
         if (f.provinces is None or province in f.provinces)
         and (f.levels is None or level in f.levels)
+        and f.charged_on(day) is not False
     )
     return (
         *default_notice(funds, stated),
         *statement_notice(here, stated),
         *idle_notice(funds, ctx.proration.idle),
         *first_enrolment_notice(funds, ctx),
+        *first_year_notice(funds, ctx),
         *idle_year_notice(paid, ctx),
+        *arrears_notice(funds, ctx),
+        *solidarity_notice(funds, items, ctx.run_id),
+        *association_notice(funds, ctx.request.employer.options),
         *province_notice(listed, province),
     )
 
@@ -208,7 +228,9 @@ def idle_notice(funds: _Funds, idle: bool) -> tuple[CalculationIssue, ...]:
     vertical part time not worked included (Fondo Est, FAQ "part time
     verticale": "sia per i mesi di effettivo svolgimento dell'attività
     lavorativa, sia per i mesi non lavorati"); the payslip of such a month
-    has no pay to withhold the worker's share from.
+    has no pay to withhold the worker's share from.  A month without pay for
+    the events is read alike for a fund that does not suspend its
+    contribution (``fund.health.suspension.rules``).
 
     Returns:
         A provisional, non-blocking notice naming the funds whose worker's
@@ -221,10 +243,11 @@ def idle_notice(funds: _Funds, idle: bool) -> tuple[CalculationIssue, ...]:
         CalculationIssue(
             code=IDLE_SHARE,
             message=(
-                f"the month is not worked: the funds {', '.join(named)} are "
-                "owed by the employer, and the worker's share is not withheld "
-                "from a payslip without pay; recover it as agreed with the "
-                "worker"
+                "the month has no pay: the employer owes its fixed share of "
+                f"the funds {', '.join(named)} it pays, and the share of the "
+                "worker is not withheld. The texts are silent and this is our "
+                "reading; in the other one the share stays a debt of the "
+                "worker, to recover as agreed with the worker"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,

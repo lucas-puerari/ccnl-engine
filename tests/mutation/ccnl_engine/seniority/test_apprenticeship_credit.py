@@ -16,6 +16,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.element.services import _resolve_chain
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.employment.period.inputs import EmploymentPeriod
 from ccnl_engine.period.requests import PeriodCalculationRequest
 from ccnl_engine.seniority.credit import credited_increment_months
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -47,7 +48,13 @@ def _request(duration: int | None) -> PeriodCalculationRequest:
     )
     return cast(
         "PeriodCalculationRequest",
-        SimpleNamespace(seniority=fact, contract_type=Permanent(), roles=frozenset()),
+        SimpleNamespace(
+            employment_period=EmploymentPeriod(_RETENTION),
+            seniority=fact,
+            contract_type=Permanent(),
+            roles=frozenset(),
+            held_roles=frozenset(),
+        ),
     )
 
 
@@ -74,7 +81,7 @@ def test_fractional_credit_moves_first_increment_to_february() -> None:
     assert _amount(date(2027, 1, 1), 0) == Decimal("21.59")
 
 
-def test_unknown_duration_blocks_and_apprentices_do_not_get_credit() -> None:
+def test_unknown_duration_is_noticed_and_apprentices_do_not_get_credit() -> None:
     """An absent duration counts the service alone and names the fact.
 
     Current apprentices have no credited step.
@@ -87,7 +94,7 @@ def test_unknown_duration_blocks_and_apprentices_do_not_get_credit() -> None:
             contract=SimpleNamespace(
                 ccnl=_CCNL,
                 level=_CCNL.level_by_code("2"),
-                tctx=SimpleNamespace(competence=date(2025, 2, 1)),
+                tctx=SimpleNamespace(competence=date(2025, 2, 1), pay=date(2025, 2, 1)),
             ),
             request=request,
             worker_category=None,
@@ -101,10 +108,16 @@ def test_unknown_duration_blocks_and_apprentices_do_not_get_credit() -> None:
     issue = run.issue()
     assert issue is not None
     assert issue.fact == "apprenticeship_months"
-    assert issue.status is CalculationStatus.INCOMPLETE
+    assert issue.status is CalculationStatus.PROVISIONAL
+    assert not issue.blocks
     assert run.months == 1
     apprentice = cast(
         "PeriodCalculationRequest",
-        SimpleNamespace(seniority=request.seniority, contract_type=Apprentice(1)),
+        SimpleNamespace(
+            seniority=request.seniority,
+            contract_type=Apprentice(1),
+            roles=frozenset(),
+            held_roles=frozenset(),
+        ),
     )
     assert credited_increment_months(1, _RULES, apprentice) == 1

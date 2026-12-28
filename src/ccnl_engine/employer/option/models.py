@@ -22,6 +22,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
+    "ASSOCIATION_SHARE",
+    "ASSOCIATION_SHARE_DUE",
+    "ASSOCIATION_SHARE_NOT_DUE",
     "EQUALISATION",
     "EQUALISATION_NOT_DUE",
     "EQUALISATION_NO_AGREEMENT",
@@ -35,6 +38,9 @@ __all__ = [
     "INTEGRATIVE_LEAVE",
     "INTEGRATIVE_NO_AGREEMENT",
     "KNOWN_OPTIONS",
+    "OIL_SECTOR",
+    "OIL_SECTOR_GPL",
+    "OIL_SECTOR_LUBRICANTS",
     "PATRON_HOLIDAY",
     "PATRON_PERMITS",
     "PATRON_REPLACED",
@@ -47,6 +53,14 @@ __all__ = [
     "EmployerOption",
     "check_declared",
 ]
+
+#: The share of a contractual fund the members of one association do not owe
+#: (Logistica art. 66, nota a verbale of the FAI: 0.6% to the FASC).
+ASSOCIATION_SHARE = "fund_association_share"
+#: Choice of :data:`ASSOCIATION_SHARE`: the firm owes the whole rate.
+ASSOCIATION_SHARE_DUE = "due"
+#: Choice of :data:`ASSOCIATION_SHARE`: the firm is a member and owes less.
+ASSOCIATION_SHARE_NOT_DUE = "not_due"
 
 #: The patron saint holiday, or paid permits in its place (Logistica art. 60
 #: c. 7).
@@ -110,8 +124,16 @@ EQUALISATION_NO_AGREEMENT = "no_agreement"
 #: Choice of :data:`EQUALISATION`: a special transport firm, which no territorial
 #: agreement covers, owes a larger allowance instead (Logistica art. 45 c. 2).
 EQUALISATION_SPECIAL_TRANSPORT = "special_transport"
+#: Which of the two sectors of the chapter "Lubrificanti e GPL" the firm is of
+#: (Chimica art. 50, note 1: the elemento perequativo is of the GPL alone).
+OIL_SECTOR = "oil_sector"
+#: Choice of :data:`OIL_SECTOR`: a firm of the GPL.
+OIL_SECTOR_GPL = "gpl"
+#: Choice of :data:`OIL_SECTOR`: a firm of the lubricants.
+OIL_SECTOR_LUBRICANTS = "lubricants"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
+    ASSOCIATION_SHARE: frozenset({ASSOCIATION_SHARE_DUE, ASSOCIATION_SHARE_NOT_DUE}),
     PATRON_PERMITS: frozenset({PATRON_HOLIDAY, PATRON_REPLACED}),
     SHORT_SICKNESS: frozenset({SHORT_APPLIED, SHORT_NOT_APPLIED}),
     GUARANTEE: frozenset({GUARANTEE_CASH, GUARANTEE_WELFARE, GUARANTEE_NOT_DUE}),
@@ -125,6 +147,7 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
         EQUALISATION_NO_AGREEMENT,
         EQUALISATION_SPECIAL_TRANSPORT,
     }),
+    OIL_SECTOR: frozenset({OIL_SECTOR_GPL, OIL_SECTOR_LUBRICANTS}),
     SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
 })
 

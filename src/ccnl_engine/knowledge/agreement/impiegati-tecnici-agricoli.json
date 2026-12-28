@@ -50,33 +50,33 @@
       "valid_from": "2024-07-01",
       "valid_until": "2027-12-31"
     },
-    "workers_estimate": "~80k"
+    "workers_estimate": "~80000"
   },
   "coverage": {
     "notes": [
       {
         "kind": "info",
-        "text": "SALARY MODEL: conglobated retribuzione tabellare minima (levels 1-6). Single base_salary per level with no separate contingenza or EDR columns in the lavoro-economia.it table (consistent with A011 agricultural model). Level 1Q additionally carries an indennità di funzione of 100.00 EUR/month, additive to the base tabellare (source: lavoro-economia.it/ccnl/ccnl.aspx?c=3 showing 1Q total=1888.38 'with function allowance', decomposed as base 1788.38 + IND_FUN 100.00)."
+        "text": "SALARY MODEL: the national Table 1 supplies one conglobated minimum by level, not the complete territorial stipendio contrattuale. Art. 31 expressly lists minimo, contingenza, EDR and territorial integrative minimum as separate components; the caller must supply missing territorial components for the relevant province. Example: EUR 1217.23 at level 6 without a stated territorial component versus EUR 1317.23 when the caller states EUR 100.00. Level 1Q additionally carries the art. 18 function allowance EUR 100.00 for fourteen months."
       },
       {
         "kind": "info",
-        "text": "RENEWAL: CCNL signed 18/06/2024 (quadriennio 2024-2027). One salary tranche modelled, effective 01/07/2024; the +1.9% tranche of 01/01/2025 is not modelled (tranche_2025_01_missing) (review of 2026-10-30)"
+        "text": "NATIONAL MINIMA: Art. 31, PDF pp. 34-35 has one table from 1 July 2024. The increase of 1 January 2025 applies to territorial wages, not the national minima; territorial renewal timing varies (up to 1 January 2027)."
       },
       {
         "kind": "info",
-        "text": "CNEL CODE: A021. Source: contratticcnl.it/ccnl/a021/."
+        "text": "CNEL CODE: A021; signed CCNL of 18 June 2024."
       },
       {
         "kind": "info",
-        "text": "LEVELS: 7 levels (1Q, 1, 2, 3, 4, 5, 6). Level 1Q = Quadri (managerial cadre). Levels 1-6 = Impiegati/Tecnici from senior professional to entry-level clerk. Level 6 corresponds to first-year apprentice destination baseline."
+        "text": "LEVELS: 7 levels (1Q, 1, 2, 3, 4, 5, 6). Level 1Q = Quadri (managerial cadre). Levels 1-6 = Impiegati/Tecnici from senior professional to entry-level clerk."
       },
       {
         "kind": "info",
-        "text": "HOURLY DIVISOR: 169 hours/month. Formula: 39 h/week x 52 weeks / 12 = 169.00. Consistent with operai-agricoli-florovivaisti (A011) which also uses 169 for the 39h/week agricultural regime."
+        "text": "HOURLY DIVISOR: Art. 31, PDF p. 34: monthly pay divided by 169 for the contractual hourly quota; daily pay is divided by 26."
       },
       {
         "kind": "info",
-        "text": "ADDITIONAL MONTHS: 14 (tredicesima + quattordicesima). Standard for impiegati in the agricultural sector."
+        "text": "ADDITIONAL MONTHS: Art. 35, PDF p. 37: 13th by 15 December, 14th by 10 August, using December and August pay respectively."
       },
       {
         "kind": "info",
@@ -88,15 +88,15 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP. A021 specifica apprendistato professionalizzante per D.Lgs. 81/2015. Le percentuali retributive sono definite nel Piano Formativo Individuale (PFI) concordato tra le parti del singolo rapporto di lavoro e non pubblicate come tabella contrattuale. Non esiste una tabella fissa di percentuali nel testo del CCNL: l'array apprenticeship è vuoto per struttura contrattuale, non per omissione di modellazione. Analogo ai contratti pubblici dove l'apprendistato è escluso dall'ambito di applicazione. (Fonte: contratticcnl.it/ccnl/a021, leggeinchiaro.it CCNL A021.)"
+        "text": "INCREMENTS OF APPRENTICES (art. 34, PDF p. 36): 'L'impiegato, per l'anzianità di servizio prestato presso la stessa azienda, ha diritto, per ogni biennio di anzianità, ad un aumento retributivo in cifra fissa'. The text names no exception for apprentices. DECLARED READING: an apprentice has the whole increment of the level of classification, 22.21 a month at level 6 after two years."
       },
       {
         "kind": "info",
-        "text": "INDENNITA DI FUNZIONE: level 1Q receives +100.00 EUR/month additive to base_salary 1788.38. Modelled as fixed_allowance code IND_FUN. Source: lavoro-economia.it/ccnl/ccnl.aspx?c=3 (total 1888.38 'with function allowance')."
+        "text": "INDENNITA DI FUNZIONE: art. 18(b), PDF p. 24 (https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): \"una indennità mensile pari a 100 euro, da corrispondersi per 14 mensilità\". Level 1Q receives EUR 100.00/month in IND_FUN, outside the art. 31 hourly base."
       },
       {
         "kind": "info",
-        "text": "INPS CONTRIBUTION BASE. The retribuzione convenzionale regime (INPS annual decree) applies to operai agricoli OTD/OTI (braccianti), NOT to impiegati agricoli. For impiegati OTI, contributions are computed on actual contractual salary pursuant to DL 338/1989 Art. 1 minimale (contribution base cannot fall below CCNL minimum). The engine applies rates to actual gross salary, which is correct for impiegati. Source: INPS Circ. 43/2026 covers operai only; standard regime applies to impiegati. (Confirmed by confagricolturapadova.it/wp-content/uploads/2020/02/Contributi_minimi_2020.pdf, laprevidenza.it.)"
+        "text": "INPS CONTRIBUTION BASE: operai agricoli use their separate regime, not the impiegati base. For impiegati the 2026 statutory daily minimum is EUR 67.84 (contribution/2026/agricoltura.json): 26 days give EUR 1763.84, greater than the national level 6 EUR 1217.23. The engine charges employee INPS EUR 155.94 and employer INPS EUR 452.11 on that minimum in a whole month, not on EUR 1217.23. ENPAIA contributions are separate from INPS. Art. 40, PDF p. 41: \"I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale\". ENPAIA uses actual pay, at least the contractual minimum (EUR 1217.23 for level 6), not the INPS minimum of EUR 1763.84."
       },
       {
         "kind": "simplification",
@@ -139,7 +139,7 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS (Art. 39 A, CCNL 18 giugno 2024, PDF pp. 39-40, https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): comporto of 12 months; full pay for 3/5/6 months and half pay for 3/5/6 months by seniority (under 5 years, 5 to 10, over 10), the sick periods summed over 12 months. Modelled as sickness_rules.cumulation over a 1-year window, months of 30 days; how the comporto itself sums the episodes is not stated, and 365 days within one year end it only after a whole year of sickness."
+        "text": "SICKNESS (Art. 39 A, CCNL 18 giugno 2024, PDF pp. 39-40, https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf, sha256 94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076): comporto of 12 months; full pay for 3/5/6 months and half pay for 3/5/6 months by seniority (under 5 years, 5 to 10, over 10), the sick periods summed over 12 months. Modelled as sickness_rules.cumulation over a 1-year window, months of 30 days; how the comporto itself sums the episodes is not stated, and 365 days within one year end it only after a whole year of sickness. The day_until bounds 181/301/361 are exclusive: the last half-pay days are 180/300/360; no extra day is paid."
       },
       {
         "kind": "source",
@@ -151,14 +151,72 @@
       },
       {
         "kind": "source",
-        "text": "Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The engine default (at least 15 days) applies with a missing source, so a run with a partial month is not payable. A fraction of a month of more than 15 days counts as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+        "text": "Fraction of a month of the extra-month ratei: Art. 35 of the CCNL of 18 June 2024 makes the 13th and 14th 'frazionabili in dodicesimi' for a year begun or ended in its course, without saying when a fraction of a month counts; so did art. 34 of 2021 and art. 31 of 2017 (footnote 9 concerns resident workers). The recorded reading (more than 15 days, not 15) counts a fraction as a whole month for the extra-month ratei, the rule of the CCNLs that state one, where the texts read are silent (maintainer decision of 2026-12-05, parameters.accrual_rule)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 22: four former festivities normally grant rest, EUR 0.00 extra; to take EUR 1/26 instead, the caller states a HolidayWorkEvent for the date with supplement_amount=0. Ascension and Corpus Domini are movable."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 39 B declared reading: ENPAIA advance is posted in the existing INAIL-labelled work injury line (e.g. EUR 43.70 for one day at level 6); it is treated as an insurer indemnity outside employer INPS but inside ordinary IRPEF (EUR 43.70 of taxable indemnity, about EUR 10.05 at 23% before credits); this tax treatment is uncertain for ENPAIA. The worker must refund the advance after ENPAIA pays: the refund is not automatically posted (EUR 43.70 for that day). The first three days are treated as the injury day plus two waiting days; ratei on waiting days are not separately paid (EUR 7.80 per day at level 6). The injury-day ratei also do not enter the normal day wage (EUR 7.80). This must be reconciled with ENPAIA tax and settlement evidence."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 17 higher duties become definitive after two continuous months, EXCEPT temporary quadri duties: Art. 18(c) requires three months. The caller changes the level after the applicable threshold. The cash difference for ten level 5 days at level 6 in March 2026 is EUR 23.61 (rounded segments). Art. 54: ENPAIA, not the employer or an INPS treasury fund, holds and pays the TFR (EUR 81.35 accrual in the example month). The internal TFR ledger does not direct the remittance."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 56 has no numeric maximum for cumulative war credit. The conventional_seniority_max_months value 1200 (100 years) is a technical ceiling, not a contractual limit: additional service beyond it does not change the highest notice band (EUR 0.00 difference), but the caller checks unusually large credits manually."
+      },
+      {
+        "kind": "info",
+        "text": "ENPAIA Manuale contributi, October 2025, section 11 Aliquote, printed p. 8 (PDF p. 10), https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf, sha256 6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea: \"Impiegati e quadri 6% 4% 1% 11%\"; \"FP 2,5% 1,5%\"; \"INF. 0,5% 0,5%\"; \"Alla contribuzione complessiva va aggiunto il contributo addizionale del 4% sui contributi, a totale carico del datore di lavoro\"; section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Art. 40, PDF p. 41: \"I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale\"; actual level 6 pay EUR 1217.23, not INPS EUR 1763.84 minimum; suspended figurative income has no ENPAIA base. A birthday month splits the actual paid calendar span; without a supplied birth date the rate remains the under-65 rate. The ENPAIA TFR fund contribution replaces the TFR accrual in employer cost; the accrual remains informational. Section 25 excludes sending the TFR to a pension fund."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 19, PDF p. 26: the normal week can be 39 hours on average over up to twelve months and reach 44, within 85 hours a year, the longer weeks set off by shorter ones, without overtime. The caller states only true overtime (EUR 0 premium for five hours of a long week at level 6); hours not set off by the end of the period are overtime to state."
+      },
+      {
+        "kind": "info",
+        "text": "Refunds are stated by the caller, EUR 0 without them. Art. 37, PDF pp. 37-38: the travel between home and the firm, a fifth of the price of petrol for each km, one return trip a day. Art. 38, p. 38: the documented costs of a trip, with 10% on board and lodging for the small ones; the daily 15.00 euro (25.00 abroad) of a trip out of the municipality is computed from a TravelEvent. Art. 48, p. 45: 15% on the costs of a relocation."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 20, PDF p. 27, and art. 11, p. 17: territorial agreements may substitute specific indemnities for overtime or part-time premiums; the caller states the replacement (EUR 0 without it)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 46, PDF p. 45: in the first three months of a military recall the family keeps the lodging and the goods in kind, or their value: the caller states it (EUR 0 if not supplied). The pay of the recall is computed (military_recall)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 20, PDF p. 27: DECLARED READING: night overtime 50% and night holiday overtime 65%, since no separate combined overtime rows are printed. At level 6, one hour is EUR 10.80 or EUR 11.88 including the hour (1217.23 / 169 x 1.50 or 1.65), versus EUR 12.96 or EUR 14.04 for summed 30+50 or 30+65."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 21, PDF p. 27: ordinary Sunday work with rest elsewhere in the week pays only a 50% premium (eight level 6 hours: EUR 28.81); night Sunday pays 65% (EUR 37.45)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 22, PDF p. 28: 4 November is observed on the first Sunday of November and grants one additional daily quota (level 6: EUR 46.82)."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 31, PDF p. 34: the hourly base includes the caller-supplied territorial integrative minimum but excludes the function and cashier allowances. A caller-supplied individual superminimo is excluded by gross_incl_allowances; if it is instead classified as a non-individual allowance it enters the base. Clarify its contractual classification before calculation."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 9, PDF p. 15: a probation exit by either party pays the entire exit month plus accrued leave, extra months and TFR. Level 6 on 10 March receives EUR 1217.23 rather than EUR 374.53 (eight payable Monday-to-Saturday days / 26) for the salary month; the longest probation is six months. If the employer ends it, the worker is also owed the refund of the journey home, and of moving the furniture when the family had agreed to move: the caller states them (EUR 0 without them)."
       }
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "ai_verified",
     "verified_cases": 0,
+    "generated_cases": 1,
+    "owner": "maintainer",
+    "review_due": "2027-02-28",
     "reviews": [
       {
         "id": "2026-10-18-ai-tables",
@@ -563,6 +621,704 @@
         "findings": [
           "The provenance read the indemnity as without the rateo of the extra months, while the run pays it (14 payments over 12). The amount is right and stays; the text now says why."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-overtime-rates",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Overtime: artt. 19, 20 and 21, PDF p. 26 and 27 (page images).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+            "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+          }
+        ],
+        "findings": [
+          "Overtime on a holiday was 50%, the rate of the ordinary holiday work: art. 20 d) has 60%.",
+          "Overtime on a Sunday took the weekday or the night rate: art. 21 gives it the 60% and the 65% of the holiday.",
+          "30%, 50% and 65% match the text.",
+          "Not modelled: the Banca delle ore, by option of the worker, with the premiums paid at once."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-pay",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "National minimum, seniority increments, contractual divisors and payment deadlines, arts. 18 and 31-36, PDF pp. 24, 34-37. Checked at 2026-12-27T10:50:48+01:00.",
+        "checked": [
+          "parameters.hourly_divisor",
+          "parameters.seniority_increments",
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day",
+          "parameters.fourteenth_accrual",
+          "work_rules.absence_rules.daily_divisor_method",
+          "levels.base_salary"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Seven national minima and the 24-month fixed increments agree with tables 1 and art. 34; 169 hours and 26 days are printed in art. 31. Art. 35 specifies 15 December and 10 August, previously missing. The accrual year of the fourteenth is not expressly specified."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-hours",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T10:52:24+01:00. Arts. 19-25, pp. 26-31: hours, bank, leave and national holidays.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.leave_rules.default_annual_days",
+          "work_rules.sunday_holidays.holidays"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "The signed text pays only the overtime premium immediately when an hour is banked; 30 working days of holiday leave yearly; 4 November is working, but its celebration on the first Sunday of November pays one daily quota. The closed list does not include 4 October."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-leaving",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T10:54:02+01:00. Art. 12 p. 18; arts. 39-43 pp. 39-43; arts. 46-56 pp. 45-51.",
+        "checked": [
+          "entry_pay.periods",
+          "work_rules.notice.bands",
+          "work_rules.notice.starts",
+          "work_rules.notice.tfr_base",
+          "work_rules.sickness_rules.cumulation"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "First employment under art. 12 has 70/80/90 percent in three five-month periods, previously absent. Notice is calendar months starting at half or end of month and its indemnity contributes to TFR. Sickness pays whole then half wages over rolling twelve months."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-maternity",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Checked at 2026-12-27T10:59:12+01:00. Art. 40 lett. c, PDF p. 41: mandatory maternity top-up.",
+        "checked": [
+          "work_rules.insured_absence.maternity.integration_rate",
+          "work_rules.insured_absence.maternity.integration_whole_leave"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Compulsory maternity is integrated to 100% of normal pay for the whole compulsory absence, not optional parental leave; previously missing."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-nonpay-census",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Twelve census clauses compared directly with signed text at 2026-12-27T11:04:06+01:00.",
+        "checked": [
+          "census: worker_category_level_one",
+          "census: worker_category_levels_two_to_six",
+          "census: working_hours_standard",
+          "census: base_salary_territorial_minimum",
+          "census: paid_leave_marriage",
+          "census: paid_leave_family_reasons",
+          "census: paid_leave_bereavement",
+          "census: paid_leave_dependent_care",
+          "census: paid_leave_study",
+          "census: paid_leave_union_officers",
+          "census: paid_leave_union_assemblies",
+          "census: paid_leave_safety_representative"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Exact Italian quotations and page numbers for twelve rows are in the census. Job placement and territorial starting pay are caller inputs; paid leave and scheduled hours do not add wages to monthly salary."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-quadri",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Q function allowance compared against signed Art. 18(b), PDF p. 24 at 2026-12-27T11:08:28+01:00.",
+        "checked": [
+          "levels[1Q].fixed_allowances[IND_FUN]",
+          "census.fixed_allowance_quadri_function"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "100 EUR monthly for fourteen payments; national Q minimum is 1788.38, so an entire regular month and an accrued extra month each total 1888.38."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-holiday-night",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Holiday night premium checked against the signed Art. 20(e), PDF p. 27 at 2026-12-27T11:09:51+01:00.",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_3]",
+          "census.night_work_holiday"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Holiday work at night pays the 65% premium, not an additive combination of the separate night and holiday rates."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-part-time",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Part-time supplementary and elastic hours checked against signed Art. 11, PDF pp. 16-17 at 2026-12-27T11:11:12+01:00.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+          "work_rules.time_supplements.supplementary_excess"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Supplementary and elastic hours pay 15%; supplementary hours above a quarter of the agreed annual reduced hours pay 35% instead. A territorial flat substitute has no national amount."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-part-time-limits",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Yearly hours limits checked against signed Art. 11, PDF pp. 16-17 and Art. 20, p. 26 at 2026-12-27T11:13:17+01:00.",
+        "checked": [
+          "work_rules.time_supplements.annual_limits"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Annual supplementary and elastic shares are 25% of agreed reduced hours; overtime is limited to 300 hours per year. Exceeding an hours limit does not forfeit payment."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-apprentice-continuation",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Allegato E pp. 72-74 professional and seasonal apprenticeship; Allegato F pp. 86-88 first-level rates; Arts. 11 and 22 monthly and holiday work.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "checked": [
+          "apprenticeship",
+          "dual_apprenticeship",
+          "work_rules.time_supplements"
+        ],
+        "findings": [
+          "Annex E has 12-month periods for level 4, with pay two levels below, then one, then the destination; level 5 has only two 12-month periods. Seasonal apprentice pay must not fall below level 4.",
+          "Annex F qualification year 3 uses 55% and diploma year 5 70%, with company training paid 10% of the work rate.",
+          "Art. 11 halves level 6 monthly pay at 19.5/39 hours; Art. 22 pays worked weekday holidays at the holiday-work rate in addition to the monthly salary.",
+          "Art. 17 higher duties cannot be safely configured with the current HigherDutiesPay model: it requires a split_passage rule that the signed text does not state."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-tfr-and-cac",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 54 PDF p. 50 and Art. 67 PDF p. 55 against signed text; payroll scenarios for the statutory TFR and recorded bilateral contribution.",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "checked": [
+          "parameters.health_funds[cac].provenance.transformation"
+        ],
+        "findings": [
+          "Art. 54 refers post-June-1982 TFR to L. 297/1982; level 6 ordinary month accrues 84.08 EUR, using the statutory 13.5 divisor and 0.5% IVS offset.",
+          "Art. 67 requires an annual contribution and delegates its amount to a separate agreement. The current 0.86 EUR per side monthly is supported by a recorded quote of an external ENPAIA manual, not independently re-read in this continuation; scenario confirms the engine pays it, not the manual itself."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-cashier",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 36 p. 37 cashier ordinary pay checked against signed text at 2026-12-27T11:30:53+01:00.",
+        "checked": [
+          "levels[*].fixed_allowances[IND_CASSA]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Cash handling on an ongoing basis pays 45 EUR monthly in twelve whole instalments, outside remuneration. Absence exceeding a month is an exception not represented by this fixed allowance."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-27-gpt-agri-staff-enpaia",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "ENPAIA contribution rates and age limit in section 11, printed p. 8 and section 12, printed p. 9 of the October 2025 manual.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          }
+        ],
+        "findings": [
+          "Compared fund rates: TFR 6% employer; FP 2.5% employer and 1.5% worker before 65; injury 0.5% each at all ages; employer surcharge 4% on the contributions; FP stops on the birthday."
+        ],
+        "independence": "same_process",
+        "checked": [
+          "parameters.occupational_fund"
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-apprentice-increments",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 34 for the apprentices, and the note on the apprenticeship tracks, false since they are modelled.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.seniority_increments",
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "The increments of the apprentices had no rule: whole, like the other workers.",
+          "A note said the agreement has no apprentice percentages: Allegato F has them and the file computes them."
+        ]
+      },
+      {
+        "id": "2026-12-27-gpt-agri-staff-second-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Second reading of signed arts. 9, 20-22, 31 and 40, PDF pp. 15, 27-28, 34, 41.",
+        "checked": [
+          "coverage.notes",
+          "parameters.occupational_fund.provenance",
+          "work_rules.probation_exit",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.supplement_bands[AG_SUNDAY]",
+          "work_rules.time_supplements.supplement_bands[AG_NIGHT_SUNDAY]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "Sunday compensatory rest pays only the premium; art. 31 excludes cashier and function allowances but includes territorial stipendio; probation exits pay through month end; art. 40 sets the ENPAIA contractual floor, not the INPS minimum."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-old-minimi-and-recall",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "The table of 1 August 2021 of the CCNL of 7 July 2021 (p. 18), for the increment the 5% tax falls on; art. 46 of the CCNL of 2024 (p. 45); notes the second reading asked to complete.",
+        "checked": [
+          "parameters.renewals",
+          "work_rules.insured_absence.military_recall",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.27.text",
+          "coverage.notes.32.text"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/137787",
+            "sha256": "e7d0ab8600102267cb7781188f3a6047f28132d365e275a30faa173c7755ccfc"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "The seven minimi of 2021 are read on the page: the renewal of 2024 raised each by ten per cent, 110.66 at level 6 and 121.45 at level 4. The recall to arms had no rule and posted nothing."
+        ]
+      },
+      {
+        "id": "2026-12-27-sonnet-agri-staff-whole-reading",
+        "date": "2026-12-27",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Second reading of the values written by the other model, each statement from scratch against the cleaned text of the CCNL and the ENPAIA manual; the parts corrected after it were read once more. The list is of the names of the statements, fixed before each reading. Entry written at 13:09.",
+        "independence": "separate_model",
+        "checked": [
+          "levels.base_salary",
+          "levels[*].fixed_allowances[IND_CASSA]",
+          "levels[*].fixed_allowances[IND_FUN]",
+          "apprenticeship",
+          "parameters.hourly_divisor",
+          "parameters.additional_months",
+          "parameters.seniority_increments",
+          "parameters.employer_funds",
+          "parameters.contractual_fund_contribution",
+          "parameters.health_funds",
+          "parameters.accrual_rule",
+          "parameters.thirteenth_payment_day",
+          "parameters.fourteenth_payment_day",
+          "parameters.fourteenth_accrual",
+          "parameters.occupational_fund",
+          "work_rules.time_supplements.hourly_base_method",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.supplementary_excess",
+          "work_rules.time_supplements.annual_limits",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.sickness_rules",
+          "work_rules.notice",
+          "work_rules.sunday_holidays",
+          "work_rules.capability_basis",
+          "work_rules.parental_hourly",
+          "work_rules.travel_allowance",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.injury",
+          "coverage.notes.0",
+          "coverage.notes.1",
+          "coverage.notes.2",
+          "coverage.notes.3",
+          "coverage.notes.4",
+          "coverage.notes.5",
+          "coverage.notes.6",
+          "coverage.notes.7",
+          "coverage.notes.8",
+          "coverage.notes.9",
+          "coverage.notes.10",
+          "coverage.notes.11",
+          "coverage.notes.12",
+          "coverage.notes.13",
+          "coverage.notes.14",
+          "coverage.notes.15",
+          "coverage.notes.16",
+          "coverage.notes.17",
+          "coverage.notes.18",
+          "coverage.notes.19",
+          "coverage.notes.20",
+          "coverage.notes.21",
+          "coverage.notes.22",
+          "coverage.notes.23",
+          "census.base_salary_territorial_minimum",
+          "census.base_salary_tranche_2025",
+          "census.board_lodging_territorial_withholdings",
+          "census.fixed_allowance_historic_degree",
+          "census.paid_leave_bereavement",
+          "census.paid_leave_dependent_care",
+          "census.paid_leave_family_reasons",
+          "census.paid_leave_marriage",
+          "census.paid_leave_military_recall",
+          "census.paid_leave_safety_representative",
+          "census.paid_leave_study",
+          "census.paid_leave_union_assemblies",
+          "census.paid_leave_union_officers",
+          "census.termination_tfr_pre_1982",
+          "census.travel_expenses_meals_lodging_extra",
+          "census.worker_category_level_one",
+          "census.worker_category_levels_two_to_six",
+          "census.working_hours_standard",
+          "census.fixed_allowance_quadri_function",
+          "census.night_work_holiday",
+          "census: base_salary_territorial_minimum",
+          "census: paid_leave_bereavement",
+          "census: paid_leave_dependent_care",
+          "census: paid_leave_family_reasons",
+          "census: paid_leave_marriage",
+          "census: paid_leave_safety_representative",
+          "census: paid_leave_study",
+          "census: paid_leave_union_assemblies",
+          "census: paid_leave_union_officers",
+          "census: worker_category_level_one",
+          "census: worker_category_levels_two_to_six",
+          "census: working_hours_standard",
+          "coverage.notes",
+          "coverage.notes.13.text",
+          "dual_apprenticeship",
+          "entry_pay.periods",
+          "levels[1Q].fixed_allowances[IND_FUN]",
+          "parameters.health_funds[cac].provenance.transformation",
+          "work_rules.absence_rules.daily_divisor_method",
+          "work_rules.insured_absence.maternity.integration_rate",
+          "work_rules.insured_absence.maternity.integration_whole_leave",
+          "work_rules.leave_rules.default_annual_days",
+          "work_rules.notice.bands",
+          "work_rules.notice.starts",
+          "work_rules.notice.tfr_base",
+          "work_rules.sickness_rules.cumulation",
+          "work_rules.sunday_holidays.holidays",
+          "work_rules.time_supplements",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_AUMENTO]",
+          "work_rules.time_supplements.overtime_bands[OT_ELASTICA_COLLOCAZIONE]",
+          "work_rules.time_supplements.overtime_bands[OT_SUPPLEMENTARE]",
+          "work_rules.time_supplements.supplement_bands[U_NIGHT_HOLIDAY_3]",
+          "work_rules.time_supplements.hourly_base_excluded",
+          "work_rules.probation_exit",
+          "coverage.notes.24",
+          "coverage.notes.25",
+          "coverage.notes.26",
+          "coverage.notes.27",
+          "coverage.notes.28",
+          "coverage.notes.29",
+          "coverage.notes.30",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "parameters.occupational_fund.provenance",
+          "work_rules.time_supplements.hourly_base_provenance",
+          "work_rules.time_supplements.supplement_bands[AG_NIGHT_SUNDAY]",
+          "work_rules.time_supplements.supplement_bands[AG_SUNDAY]"
+        ],
+        "rechecks": [
+          "2026-12-27-ai-agri-staff-pay",
+          "2026-12-27-ai-agri-staff-hours",
+          "2026-12-27-ai-agri-staff-leaving",
+          "2026-12-27-ai-agri-staff-maternity",
+          "2026-12-27-ai-agri-staff-nonpay-census",
+          "2026-12-27-ai-agri-staff-quadri",
+          "2026-12-27-ai-agri-staff-holiday-night",
+          "2026-12-27-ai-agri-staff-part-time",
+          "2026-12-27-ai-agri-staff-part-time-limits",
+          "2026-12-27-ai-agri-staff-apprentice-continuation",
+          "2026-12-27-ai-agri-staff-tfr-and-cac",
+          "2026-12-27-ai-agri-staff-cashier",
+          "2026-12-27-gpt-agri-staff-enpaia",
+          "2026-12-27-gpt-agri-staff-second-reading"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          {
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          }
+        ],
+        "findings": [
+          "No amount of a table is contradicted: the minimi, the increments, the sickness bands and the ENPAIA rates are on the pages.",
+          "Corrected after it: work on an ordinary Sunday with rest on another day pays 50% (65% at night), 28.81 for eight hours at level 6; the hourly base leaves out the function and the cashier's allowance (art. 31); the pay runs to the end of the month when the probation is ended (art. 9); the base of ENPAIA is the actual pay, never under the contractual one (art. 40). These were read once more.",
+          "Its last reading contradicted three notes (flat allowances of the territorial contracts, refunds and trips, the recall to arms), rewritten or turned into a rule since.",
+          "Left as declared readings: overtime at night 50% and not 80%, the ratei of the first three days of an injury, the quadri in the overtime bands."
+        ]
+      },
+      {
+        "id": "2026-12-27-ai-agri-staff-leave-and-fines",
+        "date": "2026-12-27",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Arts. 9, 23, 31, 48-50, 53 and 55 of the CCNL of 18 June 2024 (PDF pp. 15, 29, 34, 45-50): the clauses the census did not list.",
+        "checked": [
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.termination",
+          "work_rules.fine_caps",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.probation_exit"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "The ferie left at the end of the employment were not paid by any rule: 2.5 days for a month of service, 117.04 at level 6.",
+          "The rule of the unpaid absences was not marked as verified, so that a day off without pay was refused: a 26th of the month, 46.82 at level 6."
+        ]
+      },
+      {
+        "id": "2026-12-27-gpt-agri-staff-reading",
+        "date": "2026-12-27",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Second reading of the values written by Claude, each statement from scratch against the cleaned text of the CCNL, p. 18 of the CCNL of 2021 and the ENPAIA manual. The list is of the names of the statements, fixed before each reading. Entry written at 13:27.",
+        "independence": "separate_model",
+        "checked": [
+          "coverage.notes",
+          "coverage.notes.13.text",
+          "dual_apprenticeship",
+          "parameters.contractual_fund_contribution",
+          "parameters.employer_funds",
+          "parameters.health_funds",
+          "parameters.seniority_increments",
+          "work_rules.notice",
+          "work_rules.sickness_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.travel_allowance",
+          "work_rules.insured_absence.military_recall",
+          "coverage.notes.24",
+          "coverage.notes.25",
+          "coverage.notes.27",
+          "coverage.notes.32",
+          "coverage.notes.24.text",
+          "coverage.notes.25.text",
+          "coverage.notes.27.text",
+          "coverage.notes.32.text",
+          "parameters.renewals",
+          "work_rules.leave_rules.ferie_accrual",
+          "work_rules.leave_rules.termination",
+          "work_rules.fine_caps",
+          "work_rules.absence_rules",
+          "work_rules.leave_rules",
+          "work_rules.probation_exit"
+        ],
+        "rechecks": [
+          "2026-11-15-ai-impiegati-tecnici-agricoli-sickness-cumulation",
+          "2026-11-28-ai-impiegati-tecnici-agricoli-close",
+          "2026-11-29-ai-impiegati-tecnici-agricoli-fia-waiver",
+          "2026-11-29-ai-impiegati-tecnici-agricoli-fia-year",
+          "2026-12-10-ai-impiegati-tecnici-agricoli-stale-notes",
+          "2026-12-22-ai-impiegati-tecnici-agricoli-seniority-threshold",
+          "2026-12-22-ai-impiegati-tecnici-agricoli-notice-extra-months",
+          "2026-12-23-ai-overtime-rates",
+          "2026-12-27-ai-agri-staff-apprentice-increments",
+          "2026-12-27-ai-agri-staff-old-minimi-and-recall",
+          "2026-12-27-ai-agri-staff-leave-and-fines"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          {
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          },
+          {
+            "url": "https://www.consulenzaagricola.it/files/file/vari/circolare-aziende-co_-15062022.pdf",
+            "sha256": "c798a2f3c5ac51fff4f237f0de38f7062ddc299735195f97931699877c23e7c2"
+          },
+          {
+            "url": "https://agrifondo.it/wp-content/uploads/2026/07/4-Parte-I-%E2%80%93-Scheda-I-destinatari-e-i-contributi.pdf",
+            "sha256": "d5e2e016bdb59397845635a739fddc981c3659af2eeba400f5d079a89089dd32"
+          },
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli.pdf",
+            "sha256": "b07ddc16fda23b119d1620e48b6b85c3f0a745deffc7c1f096a54fe8ea34b679"
+          },
+          {
+            "url": "https://www.fondofia.it/wp-content/uploads/2025/06/REGOLAMENTO-2025-NEW.pdf",
+            "sha256": "010f18450252e4a82bf3a6f32dc7f253fddeb9710257c33572958931f826a7a6"
+          },
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+            "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/137787",
+            "sha256": "e7d0ab8600102267cb7781188f3a6047f28132d365e275a30faa173c7755ccfc"
+          }
+        ],
+        "findings": [
+          "The seven minimi of 1 August 2021 and that of level 6 of 2024 match the signed pages.",
+          "It does not find on the pages the rates of INPS, FIA Sanitario and Agrifondo and the tax rules: they come from other sources, not given to it.",
+          "Disagreement on the recall to arms: the three months of art. 46 are an obligation of the employer, not said to be set against the indemnity of L. 653/1940. Kept as declared: not added, up to 1217.23 once at level 6.",
+          "Disagreement on the overtime at night: art. 20 names 50% and 65% for night work, not for overtime at night. Kept as declared, the other reading being 80%.",
+          "Disagreement on the injury: the indemnity of the first three days holds the share of the extra months, 7.80 a day at level 6. Kept as declared: the extra months are paid whole at their date.",
+          "Exactly ten years of service are in the band 'da 5 a 10 anni' of the sickness, where the file opens the next one at 120 months: one day of difference.",
+          "The ferie left at the end, the fine of four hours, the day without pay at a 26th and the whole month of the probation are on the pages; that a fraction above fifteen days is a month of ferie is ours, declared."
+        ]
       }
     ]
   },
@@ -572,7 +1328,31 @@
         {
           "valid_from": "2024-07-01",
           "valid_until": null,
-          "value": "169"
+          "value": "169",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "34",
+              "section": "Art. 31 - Retribuzione",
+              "quote": "la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26, mentre la quota di retribuzione oraria si ottiene dividendo l’importo mensile per 169."
+            },
+            "transformation": "Use 169 for the hourly base, including contractual economic institutions.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
         }
       ]
     },
@@ -611,7 +1391,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "33.05"
+              "value": "33.05",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 1Q: fixed increment 33.05 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -620,7 +1424,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "33.05"
+              "value": "33.05",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 1: fixed increment 33.05 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -629,7 +1457,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "29.44"
+              "value": "29.44",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 2: fixed increment 29.44 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -638,7 +1490,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "26.86"
+              "value": "26.86",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 3: fixed increment 26.86 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -647,7 +1523,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "24.79"
+              "value": "24.79",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 4: fixed increment 24.79 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -656,7 +1556,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "23.76"
+              "value": "23.76",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 5: fixed increment 23.76 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         },
@@ -665,7 +1589,31 @@
             {
               "valid_from": "2024-07-01",
               "valid_until": null,
-              "value": "22.21"
+              "value": "22.21",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                    "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                    "kind": "associazione",
+                    "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                    "published_on": "2024-06-18",
+                    "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+                  },
+                  "page": "36",
+                  "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+                  "quote": "Quadro e 1Categoria €33,05; 2Categoria € 29,44; 3 Categoria € 26,86; 4° Categoria €24,79; 5° Categoria € 23,76; 6Categoria €22,21"
+                },
+                "transformation": "Category 6: fixed increment 22.21 EUR after each biennium.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+                  "effective_from": "2024-07-01",
+                  "verification_status": "unverified"
+                }
+              }
             }
           ]
         }
@@ -674,20 +1622,27 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "impiegati-tecnici-agricoli",
-            "title": "impiegati-tecnici-agricoli",
-            "kind": "rivista",
-            "url": "https://www.contratticcnl.it/ccnl/a021/"
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
-          "section": "Scatti di anzianità"
+          "page": "36",
+          "section": "Art. 34 - Aumenti periodici per anzianità di servizio",
+          "quote": "per ogni biennio di anzianità, ad un aumento retributivo in cifra fissa."
         },
+        "transformation": "One increment each 24 months, at most twelve; effective the first day of the following month. Values by category are those printed on page 36.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "employer_funds": [
       {
@@ -1016,7 +1971,168 @@
           "verification_status": "unverified"
         }
       }
-    }
+    },
+    "thirteenth_payment_day": {
+      "month": 12,
+      "day": 15,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "37",
+          "section": "Art. 35 - Tredicesima e quattordicesima mensilità",
+          "quote": "La 13° mensilità deve essere corrisposta all’impiegato entro il 15 dicembre, mentre la 14° mensilità entro il 10 agosto"
+        },
+        "transformation": "Pay the thirteenth by 15 December and the fourteenth by 10 August.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fourteenth_payment_day": {
+      "month": 8,
+      "day": 10,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "37",
+          "section": "Art. 35 - Tredicesima e quattordicesima mensilità",
+          "quote": "La 13° mensilità deve essere corrisposta all’impiegato entro il 15 dicembre, mentre la 14° mensilità entro il 10 agosto"
+        },
+        "transformation": "Pay the thirteenth by 15 December and the fourteenth by 10 August.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 9,
+      "pay_month": 8,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "37",
+          "section": "Art. 35 - Tredicesima e quattordicesima mensilità",
+          "quote": "dette mensilità aggiuntive sono frazionabili in dodicesimi nell’ipotesi di inizio o di cessazione del rapporto nel corso dell’anno. In quest’ultimo caso, il calcolo dei dodicesimi delle anzidette mensilità aggiuntive deve essere fatto in base alla retribuzione del mese di cessazione del rapporto stesso."
+        },
+        "transformation": "DECLARED READING: the twelve months for the August payment run from September through August; the text does not state the beginning of its year. At level 6 a full payment is 1217.23 versus 811.49 for eight calendar-year months at the August payment, a difference of 405.74. A leaver on 31 August receives the whole year.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "occupational_fund": {
+      "pension_employer": "0.025",
+      "pension_employee": "0.015",
+      "injury_employer": "0.005",
+      "injury_employee": "0.005",
+      "tfr_employer": "0.06",
+      "surcharge": "0.04",
+      "pension_until_age": 65,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "enpaia-manuale-contributi-2025-10",
+            "title": "Fondazione ENPAIA, Manuale contributi per aziende, iscritti e consulenti, ottobre 2025",
+            "kind": "altro",
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "published_on": "2025-11-01",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          },
+          "page": "10",
+          "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
+          "quote": "Impiegati e quadri 6% 4% 1% 11%"
+        },
+        "transformation": "The five ENPAIA shares on actual contributable pay, not the INPS daily minimum: pension 2.5% firm and 1.5% worker until the 65th birthday, injury 0.5% each, TFR 6% firm, surcharge 4% of all shares on the firm. Section 12: \"dal giorno del compimento del 65mo anno d’età si interrompe l’accantonamento del fondo di previdenza\". Art. 40 of the signed CCNL, PDF p. 41: \"I contributi sono calcolati dall’Ente in base alla retribuzione lorda anzidetta e, comunque, in base ad una retribuzione non inferiore a quella minima contrattuale\". The birthday month apportions actual pay by calendar days (declared reading).",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T00:00:00Z",
+          "effective_from": "2025-10-01",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-27T00:00:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-27-gpt-agri-staff-enpaia"
+        }
+      }
+    },
+    "renewals": [
+      {
+        "signed_on": "2024-06-18",
+        "tables_from": "2024-07-01",
+        "source": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "35",
+          "section": "Art. 31, Tab. 1, categoria 6°; signed on 18 June 2024 (cover)",
+          "quote": "6° 1.217,23"
+        },
+        "minimum_before": {
+          "1Q": "1625.80",
+          "1": "1533.42",
+          "2": "1401.28",
+          "3": "1288.99",
+          "4": "1214.48",
+          "5": "1162.36",
+          "6": "1106.57"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "cnel-137787-ccnl-quadri-impiegati-agricoli-2020-2023",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 7 luglio 2021 (1 gennaio 2020 - 31 dicembre 2023), testo firmato (archivio CNEL, accordo 137787)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/137787",
+            "published_on": "2021-07-20",
+            "sha256": "e7d0ab8600102267cb7781188f3a6047f28132d365e275a30faa173c7755ccfc"
+          },
+          "page": "18",
+          "section": "Art. 31, Norma transitoria, Tab. 1, minimi from 1 August 2021",
+          "quote": "Q 1.625,80 1° 1.533,42 2° 1.401,28 3° 1.288,99 4° 1.214,48 5° 1.162,36 6° 1.106,57"
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -1054,12 +2170,57 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 6 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1115,12 +2276,57 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 5 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1176,12 +2382,57 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 4 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1237,12 +2488,57 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 3 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1298,12 +2594,57 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 2 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1359,12 +2700,57 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category 1 from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ],
       "category": null,
       "provenance": {
         "status": "derived",
@@ -1420,7 +2806,8 @@
                 "verified_at": "2026-10-18T11:42:18Z",
                 "review_id": "2026-10-18-ai-tables"
               },
-              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021."
+              "note": "Minimo nazionale di stipendio mensile conglobato (Art. 31, Tab. 1), applicable from 01/07/2024 where the territorial contract was not renewed under the CCNL 7/07/2021.",
+              "transformation": "National monthly minimum for category Q from 1 July 2024; territorial agreements renewed under the 2021 contract may defer it until their renewal, no later than 1 January 2027 (Art. 31, PDF p. 35)."
             }
           }
         ]
@@ -1442,18 +2829,67 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "impiegati-tecnici-agricoli",
-                "title": "impiegati-tecnici-agricoli",
-                "kind": "rivista",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
               },
-              "section": "Tabella retributiva"
+              "page": "24",
+              "section": "Art. 18 lett. b - Indennità di funzione",
+              "quote": "una indennità mensile pari a 100 euro, da corrispondersi per 14 mensilità."
             },
+            "transformation": "The Q level receives 100 EUR on top of its 1788.38 EUR national minimum on each of fourteen monthly payments. Only Q carries this allowance.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:08:28+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "IND_CASSA",
+          "description": "Cash handling risk allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2008-06-01",
+                "valid_until": null,
+                "value": "45.00"
+              }
+            ]
+          },
+          "role": "cassiere",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "indemnity_relevant": false,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "37",
+              "section": "Art. 36 - Indennità di cassa",
+              "quote": "Agli impiegati cui è affidata la mansione di cassiere con responsabilità del movimento di cassa e relativo rischio è riconosciuta, per tale rischio contabile - amministrativo, a decorrere dal 1° giugno 2008, una indennità mensile nella misura di € 45,00.\n\nDetta indennità compete sia agli impiegati che svolgono tale mansione in via esclusiva, sia a coloro che la svolgono congiuntamente ad altre mansioni purché, in questo ultimo caso, non si tratti di mansione occasionale ma di carattere continuativo nel corso del rapporto di lavoro.\n\nL'indennità è corrisposta per dodici mensilità, salvo casi di assenza per periodi superiori al mese, e nella sua misura mensile non è frazionabile.\n\nTale indennità non fa parte, a tutti gli effetti, della retribuzione."
+            },
+            "transformation": "Pay 45 EUR to a worker assigned ongoing cash-handling risk in each of twelve regular months, not the extra months and not the salary, TFR or absence/notice bases. A long absence exceeding a month suspends payment; the present fixed allowance mechanism cannot express that exception, so the census row remains open.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:30:53+01:00",
+              "effective_from": "2008-06-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -1479,15 +2915,249 @@
       }
     }
   ],
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "seasonal_third",
+      "destination_levels": [
+        "3"
+      ],
+      "seasonal": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "74",
+          "section": "Allegato E - Apprendistato a tempo determinato",
+          "quote": "per gli impiegati: a quello previsto per la 4 categoria."
+        },
+        "transformation": "For a fixed-term third-category apprentice, the fourth-category pay floors the first and second periods, while the third reaches category three. Track applies only to seasonal contracts; other seasonal destinations require separate tracks.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "seasonal_upper",
+      "destination_levels": [
+        "1Q",
+        "1",
+        "2"
+      ],
+      "seasonal": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "74",
+          "section": "Allegato E - Apprendistato a tempo determinato",
+          "quote": "per gli impiegati: a quello previsto per la 4 categoria."
+        },
+        "transformation": "For seasonal apprentices in 1Q, 1, 2, use the three twelve-month periods, never below fourth-category pay; this track applies only to fixed-term apprentices.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "seasonal_fourth",
+      "destination_levels": [
+        "4"
+      ],
+      "seasonal": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "74",
+          "section": "Allegato E - Apprendistato a tempo determinato",
+          "quote": "per gli impiegati: a quello previsto per la 4 categoria."
+        },
+        "transformation": "For seasonal apprentices in 4, use the three twelve-month periods, never below fourth-category pay; this track applies only to fixed-term apprentices.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_36",
+      "destination_levels": [
+        "1Q",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "72-73",
+          "section": "Allegato E - Inquadramento e retribuzione",
+          "quote": "nel primo periodo: due livelli sotto quello di destinazione finale;"
+        },
+        "transformation": "For destination levels 4 through Q, each period lasts twelve months; pay at two levels below, then one, then the destination level. Level 5 has a different two-period duration.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_24",
+      "destination_levels": [
+        "5"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "training_months": 24,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "72-73",
+          "section": "Allegato E - Durata e Inquadramento e retribuzione",
+          "quote": "nel secondo periodo: un livello sotto quello di destinazione finale;"
+        },
+        "transformation": "Fifth category has two twelve-month periods, starting one level below and ending at its destination; the first of three periods is absent from the printed fifth-category table.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:15:05+01:00",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/impiegati-tecnici-agricoli",
     "version": "2026.2",
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "04517a6679a964185a3947f56602b76ecde300fc18e38c4a25e5d97b7fa9d908",
+    "source_hash": "c5fa4b2e5bdae3a7285b445dce664addfccf8c084e854acdc93f1831cea5e6dc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1497,7 +3167,7 @@
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
-          "description": "Straordinario feriale diurno",
+          "description": "Straordinario",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1513,27 +3183,35 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
               },
-              "section": "Art. straordinario — maggiorazione 30%"
+              "page": "27",
+              "section": "Art. 20",
+              "quote": "a) lavoro straordinario 30%"
             },
+            "transformation": "Overtime: 30%; the free Saturday is not festivo (art. 19, p. 26).",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO",
-          "description": "Straordinario feriale notturno",
+          "description": "Straordinario notturno",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1552,60 +3230,77 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
               },
-              "section": "Art. straordinario — maggiorazione notturno 50%"
+              "page": "27",
+              "section": "Art. 20",
+              "quote": "a) lavoro straordinario 30% b) lavoro notturno 50%"
             },
+            "transformation": "The article has no rate for overtime at night: the larger of the two, 50%. The rates it prints for two reasons together (60% and 65%) are not sums. The other reading adds them, 80%.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_FESTIVO",
-          "description": "Straordinario festivo",
+          "description": "Straordinario festivo, domenica compresa",
           "kind": "percentage",
           "rate": {
             "periods": [
               {
                 "valid_from": "2022-01-01",
-                "value": 0.5,
+                "value": "0.60",
                 "provenance": null,
                 "valid_until": null
               }
             ]
           },
           "applies_to_kinds": [
-            "holiday"
+            "holiday",
+            "sunday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
               },
-              "section": "Art. straordinario — maggiorazione festivo 50%"
+              "page": "27",
+              "section": "Artt. 20 e 21",
+              "quote": "d) lavoro straordinario festivo 60% [...] Ove nella giornata della domenica l'impiegato effettuasse ore straordinarie o notturne, verranno corrisposte le rispettive percentuali di maggiorazione previste per il lavoro straordinario festivo e per il lavoro festivo notturno."
             },
+            "transformation": "Overtime on a holiday or on a Sunday: 60%, also with the weekly rest on another day.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
             }
           }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
-          "description": "Straordinario notturno festivo",
+          "description": "Straordinario notturno in un giorno festivo o di domenica",
           "kind": "percentage",
           "rate": {
             "periods": [
@@ -1618,24 +3313,158 @@
             ]
           },
           "applies_to_kinds": [
-            "night_holiday"
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
+                "title": "216332",
+                "kind": "associazione",
+                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
+                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+              },
+              "page": "27",
+              "section": "Artt. 20 e 21",
+              "quote": "e) lavoro festivo notturno 65% [...] Ove nella giornata della domenica l'impiegato effettuasse ore straordinarie o notturne, verranno corrisposte le rispettive percentuali di maggiorazione previste per il lavoro straordinario festivo e per il lavoro festivo notturno."
+            },
+            "transformation": "65% at night on a holiday or on a Sunday; the article has no higher rate when the hours are overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T14:01:43Z",
+              "effective_from": "2022-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T14:01:43Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-overtime-rates"
+            }
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary hours, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
           ],
           "provenance": {
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-agricoltura-impiegati-2022",
-                "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-                "kind": "tabella_retributiva",
-                "url": "https://www.contratticcnl.it/ccnl/a021/"
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
               },
-              "section": "Art. straordinario — notturno festivo 65%"
+              "page": "16",
+              "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+              "quote": "con una maggiorazione del 15 per cento."
             },
+            "transformation": "Pay an extra 15% of the contractual hourly quota for each qualifying part-time hour; art. 11 lets a territorial contract replace the premium with a flat allowance, which the caller states.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2022-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_COLLOCAZIONE",
+          "description": "Part-time elastic placement, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione",
+            "elastica_collocazione_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "17",
+              "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+              "quote": "Le ore di lavoro prestate in attuazione delle clausole elastiche sono retribuite con una maggiorazione del 15"
+            },
+            "transformation": "Pay an extra 15% of the contractual hourly quota for each qualifying part-time hour; art. 11 lets a territorial contract replace the premium with a flat allowance, which the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTICA_AUMENTO",
+          "description": "Part-time elastic increase, 15%",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento",
+            "elastica_aumento_breve_preavviso"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "17",
+              "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+              "quote": "Le ore di lavoro prestate in attuazione delle clausole elastiche sono retribuite con una maggiorazione del 15"
+            },
+            "transformation": "Pay an extra 15% of the contractual hourly quota for each qualifying part-time hour; art. 11 lets a territorial contract replace the premium with a flat allowance, which the caller states.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
             }
           }
         }
@@ -1644,17 +3473,18 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
-            "title": "216332",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
-            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
-            "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "34",
-          "section": "Art. 31, commi 1–2",
-          "quote": "La retribuzione degli impiegati agricoli è così composta: Minimo di stipendio-base mensile (art. 70) Indennità di contingenza (art. 33) Elemento distinto della retribuzione (EDR) Minimo di stipendio integrativo Aumenti periodici di anzianità (art. 34) Agli effetti del computo dei vari istituti economici contrattuali, la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26, mentre la quota di retribuzione oraria si ottiene dividendo l'importo mensile per 169."
+          "section": "Art. 31, paragraphs 1 and 4",
+          "quote": "Il calcolo degli istituti economici contrattuali quali, ad esempio, le mensilità aggiuntive, il lavoro straordinario, etc., si dovrà effettuare sugli elementi della retribuzione indicati al primo comma del presente articolo."
         },
-        "transformation": "The supplements are measured on gross_incl_allowances over the hourly divisor of the CCNL.",
+        "transformation": "Include national minimum, seniority and territorial integrative minimum; exclude function and cashier allowances from the hourly base (169 divisor).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -1764,53 +3594,232 @@
           },
           "hours_paid_apart": null,
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "https-pub-44429b7b330a431e94aea589bd6b8bed-r2-dev-a021-216332-pdf",
-                "title": "216332",
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
                 "kind": "associazione",
-                "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/A021/216332.pdf",
-                "sha256": "b251e33ea1f92bdd5572933f14dbbc89603cbeef5e5be2a2f3bee37c17067ab1"
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
               },
               "page": "27",
-              "section": "Art. 20, elenco maggiorazioni, lett. e",
-              "quote": "e) lavoro festivo notturno 65%"
+              "section": "Art. 20 lett. e - Lavoro festivo notturno",
+              "quote": "lavoro festivo notturno                                                 65%"
             },
-            "transformation": "Lavoro festivo notturno; maggiorazione complessiva non cumulata con le bande separate.",
+            "transformation": "The holiday night premium is 65 percent of the hourly contractual pay on hours actually worked, not the sum of separate holiday and night premiums.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-15T00:00:00Z",
+              "extraction_timestamp": "2026-12-27T11:09:51+01:00",
               "effective_from": "2024-07-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T00:00:00Z",
-              "verification_status": "verified",
-              "review_id": "2026-11-15-ai-impiegati-tecnici-agricoli-time-supplements"
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "AG_SUNDAY",
+          "description": "Ordinary Sunday with compensatory rest",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.50"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "27",
+              "section": "Art. 21",
+              "quote": "Nel caso di lavoro prestato di domenica, all’impiegato spetta la sola maggiorazione prevista dall’art. 20 per il lavoro festivo."
+            },
+            "transformation": "Only the premium, since ordinary Sunday hours are paid in the normal salary; weekly rest is taken another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:09:51+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "AG_NIGHT_SUNDAY",
+          "description": "Ordinary night Sunday with compensatory rest",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-07-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+                "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+                "published_on": "2024-06-18",
+                "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+              },
+              "page": "27",
+              "section": "Art. 21",
+              "quote": "Ove nella giornata della domenica l’impiegato effettuasse ore straordinarie o notturne, verranno corrisposte le rispettive percentuali di maggiorazione previste per il lavoro straordinario festivo e per il lavoro festivo notturno."
+            },
+            "transformation": "Only the premium, since ordinary Sunday hours are paid in the normal salary; weekly rest is taken another day.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-27T11:09:51+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "unverified"
             }
           }
         }
+      ],
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "27",
+          "section": "Art. 20 - Lavoro straordinario, festivo, notturno",
+          "quote": "optare per il percepimento delle sole maggiorazioni previste, maturando correlativamente il diritto a riposi compensativi delle prestazioni effettuate"
+        },
+        "transformation": "Pay the full premium immediately when the worker banks the ordinary hour, and bank the hour; if the rest cannot be taken pay the ordinary hour as well.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:52:24+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
+      },
+      "supplementary_excess": {
+        "share": "0.25",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": null,
+              "value": "0.35"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "16",
+            "section": "Art. 11 - Rapporti di lavoro a tempo parziale",
+            "quote": "maggiorazione del 35 per cento."
+          },
+          "transformation": "After 25% of the agreed annual reduced hours, replace the 15% supplementary rate with 35% on the exceeding hours, not an additional 35%.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "annual_limits": {
+        "overtime_hours": "300",
+        "supplementary_share": "0.25",
+        "elastic_share": "0.25",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "17",
+            "section": "Art. 11 - Rapporti di lavoro a tempo parziale; Art. 20, p. 26",
+            "quote": "25 per cento rispetto all'orario ridotto concordato."
+          },
+          "transformation": "Part-time supplementary and elastic hours are limited to 25% of the agreed reduced annual schedule; excess supplementary hours still pay 35%. Ordinary overtime is limited to 300 hours per year (Art. 20, p. 26). Exceeding these scheduling limits produces a notice, not an unpaid hour.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T11:11:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "hourly_base_excluded": [
+        "IND_FUN",
+        "IND_CASSA"
       ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-agricoltura-impiegati-2022",
-            "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/ccnl/a021/"
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
-          "section": "Art. orario — divisore per 169 ore mensili"
+          "page": "34",
+          "section": "Art. 31 - Retribuzione",
+          "quote": "la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26"
         },
+        "transformation": "Use 26 for the daily contractual pay.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:50:48+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T12:14:01Z",
+          "review_id": "2026-12-27-ai-agri-staff-leave-and-fines"
         }
       }
     },
@@ -1823,21 +3832,91 @@
         }
       ],
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-agricoltura-impiegati-2022",
-            "title": "CCNL Agricoltura Impiegati e Quadri (Confagricoltura) 2022-2025",
-            "kind": "tabella_retributiva",
-            "url": "https://www.contratticcnl.it/ccnl/a021/"
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
-          "section": "Art. ferie — 30 giorni lavorativi annui"
+          "page": "29",
+          "section": "Art. 23 - Ferie",
+          "quote": "L’impiegato ha diritto, per ogni anno di servizio prestato presso la stessa azienda - compreso il primo- a un periodo di ferie retribuite di giorni 30 lavorativi"
         },
+        "transformation": "Thirty paid working days every year, prorated in twelfths on termination.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:52:24+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T12:14:01Z",
+          "review_id": "2026-12-27-ai-agri-staff-leave-and-fines"
+        }
+      },
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "29",
+            "section": "Art. 23 - Ferie",
+            "quote": "Qualora l'impiegato, al momento della cessazione del rapporto, non abbia maturato il diritto al periodo completo di ferie, gli spetteranno tanti dodicesimi del periodo di ferie, quanti sono i mesi di servizio prestati nell'anno."
+          },
+          "transformation": "A twelfth of the 30 days for each month. DECLARED READING on the silence, as for the 13th and the 14th: a fraction above fifteen days counts as a month, 2.5 days, 117.04 at level 6.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T12:12:25Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T12:12:25Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-agri-staff-leave-and-fines"
+          }
+        }
+      },
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "34",
+            "section": "Art. 31 - Retribuzione; art. 23, p. 29",
+            "quote": "la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26, mentre la quota di retribuzione oraria si ottiene dividendo l'importo mensile per 169."
+          },
+          "transformation": "At the end of the employment the days of ferie left are paid ('l'impiegato ha diritto all'indennità sostitutiva per ferie non godute', art. 23, p. 29), a 26th of the month each, the measure art. 23 takes from art. 31; the hours of the bank a 169th.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T12:12:25Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T12:12:25Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-agri-staff-leave-and-fines"
+          }
         }
       }
     },
@@ -1845,29 +3924,28 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "flai-ccnl-impiegati-agricoli-2024-2027",
-            "title": "CCNL quadri e impiegati agricoli 18 giugno 2024 (FLAI-CGIL)",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
             "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
             "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "39-40",
-          "section": "Art. 39 Malattia e infortunio, A) Malattia",
-          "quote": "a) inferiore a 5 anni 3 3 b) da 5 a 10 anni 5 5 c) oltre i 10 anni 6 [...] Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell'arco di tempo di 12 mesi; mentre non si calcolano nella sommatoria i periodi di assenza per malattia verificatisi anteriormente ai 12 mesi considerati."
+          "section": "Art. 39 - Malattia e infortunio",
+          "quote": "a) inferiore a 5 anni 3 3 b) da 5 a 10 anni 5 5 c) oltre i 10 anni 6 6. Agli effetti del trattamento economico previsto dalla tabella precedente, i periodi di sospensione per malattia si sommano quando si verificano nell’arco di tempo di 12 mesi"
         },
+        "transformation": "Full pay for 3, 5 or 6 months by service, then half pay for as many months, with sick days added across a rolling twelve months. The right to retain the job lasts twelve months.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-11-15T00:00:00",
-          "verification_status": "verified",
-          "effective_from": "2024-01-01",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-22T20:00:12Z",
-          "review_id": "2026-12-22-ai-impiegati-tecnici-agricoli-seniority-threshold"
-        },
-        "transformation": "Full pay for 3, 5 or 6 months and half pay for as many (anzianita under 5 years, 5 to 10, over 10), months of 30 days, summed over the 12 months that end on the day; comporto 12 months (365 days). 'Oltre N anni' starts at 12 x N completed months: with a recognised start date, the anniversary is the first day after N whole years (corrected on 2026-12-22 from 12 x N + 1, a month late)."
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:54:02+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
+        }
       },
       "cumulation": {
         "window_years": 1,
@@ -2601,30 +4679,30 @@
       "starts": "first_or_sixteenth",
       "tfr_base": true,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "impiegati-tecnici-agricoli-notice-text",
-            "title": "CCNL text with the notice clause (Art. 51 - Preavviso di risoluzione del rapporto)",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
             "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
             "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "47-48",
           "section": "Art. 51 - Preavviso di risoluzione del rapporto",
-          "quote": "In caso di licenziamento Per i quadri e gli impiegati di 1°, 2° e 3° categoria: a) 2 mesi per anzianità di servizio non superiore a 2 anni; b) 4 mesi per anzianità di servizio dai 2 ai 5 anni; c) 6 mesi per anzianità di servizio dai 5 ai 10 anni; d) 9 mesi per anzianità di servizio dai 10 ai 15 anni; e) 12 mesi per anzianità di servizio oltre 15 anni. Per gli impiegati di 4°, 5° e 6° categoria: a) 1 mese per anzianità di servizio non superiore a 2 anni; b) 3 mesi [...] c) 5 mesi [...] d) 7 mesi [...] e) 9 mesi per anzianità di servizio oltre i 15 anni. Per il personale assunto a decorrere dal 1° dicembre 2012 [...] d) 9 mesi per anzianità di servizio superiore ai 10 anni [...] d) 7 mesi per anzianità di servizio superiore ai 10 anni. Per il personale assunto a decorrere dal 7 luglio 2021 Per i quadri e gli impiegati di 1°, 2° e 3 categoria: a) 2 mesi [...] b) 3 mesi [...] c) 5 mesi [...] d) 8 mesi per anzianità di servizio superiore ai 10 anni. Per gli impiegati di 4°, 5° e 6° categoria: a) 1 mese per anzianità di servizio non superiore a 2 anni; b) 2 mesi per anzianità di servizio dai 2 ai 5 anni; c) 4 mesi per anzianità di servizio dai 5 ai 10 anni; d) 6 mesi per anzianità di servizio superiore ai 10 anni. In caso di dimissioni a) 2 mesi per il quadro e l’impiegato di 1°, 2° e 3° categoria; b) 1 mese per l’impiegato di 4°, 5° e 6° categoria. I termini di preavviso decorrono, in ogni caso, dalla metà o dalla fine di ciascun mese."
+          "quote": "I termini di preavviso decorrono, in ogni caso, dalla metà o dalla fine di ciascun mese. In caso di mancato preavviso è dovuta, dall’una all’altra parte, una indennità sostitutiva pari all’importo della retribuzione globale corrispondente al periodo di omesso preavviso. L’indennità sostitutiva del preavviso va considerata ai fini del trattamento di fine rapporto."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. The indemnity is 'pari all'importo della retribuzione globale' of the period (p. 48) and the clause does not name the extra months. The run adds their ratei: art. 2121 c.c. computes the indemnity of art. 2118 with 'ogni altro compenso di carattere continuativo', and the 13th and 14th are such pay. 'L'indennità sostitutiva del preavviso va considerata ai fini del trattamento di fine rapporto' (p. 48). The dismissal ladders are three, by the hire date: before 1 December 2012, from 1 December 2012, from 7 July 2021 (hired_from/hired_until); 'non superiore a 2 anni' closes the first band at 24 months, 'dai 2 ai 5 anni' the second at 60.",
+        "transformation": "The month-long notice begins the 16th or the first day of a month; the omitted notice is global pay and enters the TFR base. Dismissal terms differ by hire cohort and seniority; resignation is two months for Q and levels 1-3, one month for levels 4-6.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T18:19:31Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T18:19:31Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice-2"
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T10:54:02+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
         }
-      }
+      },
+      "conventional_seniority_max_months": 1200
     },
     "sunday_holidays": {
       "holidays": [
@@ -2637,25 +4715,33 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-quadri-impiegati-agricoli-2024-2027",
-            "title": "CCNL quadri e impiegati agricoli 2024-2027",
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
             "kind": "associazione",
             "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
             "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
           },
           "page": "28",
-          "section": "art. 22, ex giornate festive, lett. a)",
-          "quote": "a) per la festività nazionale del 4 novembre la cui celebrazione è stata spostata alla prima domenica di novembre, si applicherà il trattamento previsto dalla citata legge n. 90 del 31/3/1954 per il caso di feste nazionali coincidenti con la domenica come stabilito dal precedente 3° comma, punto 1). Pertanto il 4 novembre è una giornata lavorativa a tutti gli effetti;"
+          "section": "Art. 22 - Giorni festivi - festività nazionali e infrasettimanali",
+          "quote": "Qualora la festività ricorra nel giorno di domenica, spetterà agli impiegati una ulteriore retribuzione corrispondente all’aliquota giornaliera; per la festività nazionale del 4 novembre la cui celebrazione è stata spostata alla prima domenica di novembre, si applicherà il trattamento previsto"
         },
-        "transformation": "L'art. 22, punto 1, riconosce un'ulteriore aliquota giornaliera per le festività nazionali della lettera a) cadenti di domenica: 25 aprile, 1° maggio e 2 giugno. La lettera a) sulle ex giornate festive applica lo stesso trattamento alla celebrazione del 4 novembre, spostata alla prima domenica di novembre (11-04). Il testo non specifica un divisore per questa aliquota.",
+        "transformation": "The three national holidays on a Sunday and the first Sunday in November pay one additional daily rate. The 4th of November itself is a working day. The closed list excludes 4 October.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-11-14T00:00:00Z",
-          "effective_from": "2024-01-01",
+          "extraction_timestamp": "2026-12-27T10:52:24+01:00",
+          "effective_from": "2024-07-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "former_days": [
+        "03-19",
+        "ascension",
+        "corpus_domini",
+        "06-29"
+      ],
+      "former_days_on_request": true
     },
     "capability_basis": {
       "shift_work": {
@@ -2760,7 +4846,182 @@
           "review_id": "2026-11-28-ai-impiegati-tecnici-agricoli-close"
         }
       }
-    }
+    },
+    "insured_absence": {
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "41",
+            "section": "Art. 40 lett. c - Tutela della maternità",
+            "quote": "A decorrere dal 1° dicembre 2012 il datore di lavoro è tenuto ad integrare l’indennità riconosciuta dall’INPS nel periodo di astensione obbligatoria fino al raggiungimento del 100 per cento della retribuzione alla quale la lavoratrice/il lavoratore avrebbe avuto diritto in caso di normale prestazione."
+          },
+          "transformation": "Top up the INPS maternity indemnity to the whole gross normal pay for the complete compulsory leave, including extensions; no integration is owed in the optional parental leave. At level 6 the target for a whole normal month is EUR 1217.23.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T10:59:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "injury": {
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "40",
+            "section": "Art. 39 B",
+            "quote": "dal 4° al 90° giorno di assenza, l'indennità giornaliera è per l'80 per cento a carico del Fondo ENPAIA e per il restante 20 per cento a carico del datore di lavoro"
+          },
+          "transformation": "ENPAIA replaces INAIL for agricultural staff; daily pay is the monthly pay /26 plus two extra-month twelfths. The employer advances the ENPAIA share.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-27T10:59:12+01:00",
+            "effective_from": "2024-07-01",
+            "verification_status": "unverified"
+          }
+        },
+        "insurer_waiting_days": 2,
+        "insurer_bands": [
+          {
+            "day_from": 3,
+            "rate": "0.8"
+          },
+          {
+            "day_from": 90,
+            "rate": "1"
+          }
+        ],
+        "insurer_daily_divisor": 26,
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "average_pay": true,
+        "advanced": true,
+        "advanced_to_recovery": true,
+        "insurer_until_months": 24
+      },
+      "military_recall": {
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "45",
+            "section": "Art. 46 - Richiamo alle armi",
+            "quote": "In caso di richiamo alle armi il datore di lavoro conserverà il posto all'impiegato e gli corrisponderà per il periodo di tre mesi un'indennità mensile pari allo stipendio in danaro. [...] L'impiegato richiamato per esigenze militari di carattere eccezionale gode del particolare trattamento giuridico ed economico contemplato dalle leggi speciali. I periodi di richiamo di cui sopra saranno computati agli effetti dell'anzianità di servizio."
+          },
+          "transformation": "DECLARED READING: the indemnity of L. 653/1940, two months at the whole pay with the share of the extra months and then the pay above the military treatment, which the employer advances and sets off. The three months of the clause are the same pay from the employer and are not added to it. In the third month the clause may give the whole pay beside the military treatment: at level 6 up to 1217.23 once, not posted. The clause speaks of the seniority alone: as in the other agreements the recall days stop the ferie and the ratei and stay in the TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T11:54:19Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T11:54:19Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-agri-staff-old-minimi-and-recall"
+          }
+        }
+      }
+    },
+    "probation_exit": {
+      "longest_months": 6,
+      "whole_month": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+            "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "published_on": "2024-06-18",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          },
+          "page": "15",
+          "section": "Art. 9",
+          "quote": "In caso di recesso nel corso del periodo di prova o al termine di esso, l’impiegato ha diritto allo stipendio per l’intero mese nel quale è avvenuto il recesso"
+        },
+        "transformation": "Both parties: pay through the end of the exit month; longest post-2012 probation is six months.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-27T11:09:51+01:00",
+          "effective_from": "2024-07-01",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T12:14:01Z",
+          "review_id": "2026-12-27-ai-agri-staff-leave-and-fines"
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "6",
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "1Q"
+        ],
+        "hours": "4",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+              "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+              "published_on": "2024-06-18",
+              "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+            },
+            "page": "46",
+            "section": "Art. 50 - Provvedimenti disciplinari",
+            "quote": "c) multa, da applicarsi fino ad un massimo dell'importo di 4 ore di retribuzione;"
+          },
+          "transformation": "Four hours of the pay at most, a 169th of the month each.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-27T12:12:25Z",
+            "effective_from": null,
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-27T12:12:25Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-27-ai-agri-staff-leave-and-fines"
+          }
+        }
+      }
+    ]
   },
   "dual_apprenticeship": [
     {
@@ -3090,5 +5351,52 @@
         }
       }
     }
-  ]
+  ],
+  "entry_pay": {
+    "periods": [
+      {
+        "months_from": 0,
+        "months_until": 5,
+        "percentage": "0.70",
+        "levels_below": 0
+      },
+      {
+        "months_from": 5,
+        "months_until": 10,
+        "percentage": "0.80",
+        "levels_below": 0
+      },
+      {
+        "months_from": 10,
+        "months_until": 15,
+        "percentage": "0.90",
+        "levels_below": 0
+      }
+    ],
+    "excluded_levels": [],
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "flai-ccnl-quadri-impiegati-agricoli-2024-2027",
+          "title": "CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)",
+          "kind": "associazione",
+          "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+          "published_on": "2024-06-18",
+          "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+        },
+        "page": "18",
+        "section": "Art. 12 - Primo impiego",
+        "quote": "Per il periodo di 15 mesi dall’inizio del rapporto, al personale dipendente di cui al precedente comma, sarà rispettivamente corrisposta una retribuzione pari al 70, 80 e 90 per cento del corrispondente stipendio contrattuale mensile, in ragione di ciascun terzo della durata complessiva del contratto."
+      },
+      "transformation": "Five months at 70%, next five at 80%, next five at 90%, then the whole wage. The caller states eligibility outside apprenticeship with Permanent.entry_pay. Percentages apply to the category minimum, with individual and other elements paid separately.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6-sol",
+        "extraction_timestamp": "2026-12-27T10:54:02+01:00",
+        "effective_from": "2024-07-01",
+        "verification_status": "unverified"
+      }
+    }
+  }
 }

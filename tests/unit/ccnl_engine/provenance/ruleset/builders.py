@@ -12,14 +12,13 @@ from ccnl_engine.provenance.ruleset.models import (
     RulesetIdentity,
     RulesetReadiness,
     SourceType,
-    VerificationStatus,
 )
 
 __all__ = ["ccnl_ruleset", "ruleset_identity", "tax_ruleset"]
 
 
 def ruleset_identity(ruleset_id: str) -> RulesetIdentity:
-    """Return an unverified identity of version 2026.1 for ``ruleset_id``.
+    """Return an identity of version 2026.1 for ``ruleset_id``.
 
     Returns:
         The identity.
@@ -32,7 +31,6 @@ def ruleset_identity(ruleset_id: str) -> RulesetIdentity:
         source="unavailable",
         source_type=SourceType.DERIVED,
         source_hash="0" * 64,
-        verification_status=VerificationStatus.UNVERIFIED,
     )
 
 
@@ -47,7 +45,6 @@ def tax_ruleset(ruleset_id: str) -> RulesetAssurance:
 
 def ccnl_ruleset(
     readiness: RulesetReadiness,
-    confidence: VerificationStatus = VerificationStatus.VERIFIED,
     ruleset_id: str = "ccnl/x",
     review_due: date | None = None,
 ) -> RulesetAssurance:
@@ -60,6 +57,5 @@ def ccnl_ruleset(
         ruleset_identity(ruleset_id),
         RulesetKind.CCNL,
         readiness,
-        confidence,
         review_due,
     )

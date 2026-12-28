@@ -32,6 +32,7 @@ from ccnl_engine.event.standard.handlers import _standard_event_gross
 from ccnl_engine.types import present
 from ccnl_engine.working_time.results import WorkResolution
 from ccnl_engine.working_time.services import resolve_work_event
+from ccnl_engine.working_time.tfr.policies import in_tfr_terms
 from ccnl_engine.working_time.tfr.rules import tfr_share
 
 if TYPE_CHECKING:
@@ -109,6 +110,25 @@ def premium_terms(
 
 
 def resolve_worked_event(
+    event: TimeWorkEvent, bands: CCNLOvertimeBands, hourly: HourlyTerms
+) -> WorkResolution:
+    """Return ``event`` as paid, with what of its pay the TFR base holds.
+
+    An individual element out of the TFR, as the one of an omitted fund
+    ("escluso il TFR"), is in the hour and in its premium and not in the TFR
+    base: the share is that of the event paid without it.
+
+    Returns:
+        The resolution of :func:`_resolved`.
+    """
+    paid = _resolved(event, bands, hourly)
+    without = in_tfr_terms(hourly)
+    if without is hourly or isinstance(event, AbsenceEvent):
+        return paid
+    return replace(paid, tfr=_resolved(event, bands, without).tfr)
+
+
+def _resolved(
     event: TimeWorkEvent, bands: CCNLOvertimeBands, hourly: HourlyTerms
 ) -> WorkResolution:
     """Return ``event`` as paid, its premium left out when it asks the category.

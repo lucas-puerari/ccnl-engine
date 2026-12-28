@@ -24,6 +24,7 @@ from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
 from ccnl_engine.events import NightShiftEvent, OvertimeEvent, ShiftWorkEvent
 from ccnl_engine.inputs import (
     EmploymentPeriod,
+    LeaveBalance,
     NoPensionFund,
     Permanent,
     SeniorityFact,
@@ -31,6 +32,7 @@ from ccnl_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.working_time.inputs import ShiftKind
 from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
@@ -114,3 +116,46 @@ def test_the_end_leaves_the_ferie_out() -> None:
 
     assert result.period_gross == Decimal("1234.27")
     assert tfr_quota(result) == Decimal("76.46")
+
+
+def test_the_end_leaves_the_rests_out() -> None:
+    """The same end with 16 hours of rests and 8 of art. 32 still to take.
+
+    The rests are 16 x 8.446951 = 135.15 and the days 67.58, added to those
+    of March before the rounding: 202.72 more of gross and nothing in the
+    base, less the 0.50% of L. 297/1982, 1.01.
+    """
+    left = (
+        LeaveBalance(LeaveBucket.ROL, 2026, Decimal(16 * 12), Decimal(0)),
+        LeaveBalance(LeaveBucket.EX_FESTIVITA, 2026, Decimal(8 * 12), Decimal(0)),
+    )
+    results = [
+        ENGINE.calculate_period(
+            PeriodInput(
+                run=PayrollRun.regular(2026, 3),
+                payment_date=date(2026, 3, 27),
+                employment=Employment(
+                    ccnl_id=_ID,
+                    level_code="5",
+                    category=WorkerCategory.IMPIEGATO,
+                    contract_type=Permanent(),
+                    employment_period=EmploymentPeriod(_HIRED, date(2026, 3, 31)),
+                    seniority=SeniorityFact.since(
+                        _HIRED, SenioritySource.EMPLOYER_RECORDS
+                    ),
+                    roles=frozenset(),
+                    pension_fund=NoPensionFund(),
+                    tfr_fund=no_tfr_fund(2026),
+                    tfr_treasury_fund=False,
+                ),
+                employer=EMPLOYER,
+                facts=PeriodFacts(),
+                opening_state=fresh_tax_year(2026, leave_balances=balances),
+            )
+        )
+        for balances in ((), left)
+    ]
+    none, rests = results
+
+    assert rests.period_gross - none.period_gross == Decimal("202.72")
+    assert tfr_quota(rests) - tfr_quota(none) == Decimal("-1.01")

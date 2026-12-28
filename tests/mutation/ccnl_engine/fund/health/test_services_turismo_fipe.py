@@ -44,6 +44,8 @@ from ccnl_engine.inputs import (
 from ccnl_engine.results import AccountKind
 
 _HIRED = date(2026, 1, 1)
+#: A quadro past the year of the enrolment in QuAS.
+_YEAR_BEFORE = date(2025, 1, 1)
 _CENT = Decimal("0.01")
 _TURISMO = Decimal("1695.69")
 _FIPE = Decimal("1800.73")
@@ -54,7 +56,12 @@ def _pct(rate: str, base: Decimal) -> Decimal:
 
 
 def _run(
-    ccnl_id: str, level: str, funds: frozenset[str], *, thirteenth: bool = False
+    ccnl_id: str,
+    level: str,
+    funds: frozenset[str],
+    *,
+    thirteenth: bool = False,
+    hired: date = _HIRED,
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -66,8 +73,8 @@ def _run(
                 ccnl_id=ccnl_id,
                 level_code=level,
                 contract_type=Permanent(),
-                employment_period=EmploymentPeriod(_HIRED, None),
-                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                employment_period=EmploymentPeriod(hired, None),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
             ),
             employer=EmployerProfile(headcount=Headcount(60), contractual_funds=funds),
@@ -159,7 +166,9 @@ def test_turismo_quadro_pays_quas_a_twelfth_a_month() -> None:
 
     Art. 144, p. 48, from 2026; FAST does not cover the quadri.
     """
-    result = _run("turismo-federalberghi", "A", frozenset({"quas", "fast"}))
+    result = _run(
+        "turismo-federalberghi", "A", frozenset({"quas", "fast"}), hired=_YEAR_BEFORE
+    )
 
     assert _entries(result, "quas_") == {
         "er": Decimal("31.67"),
@@ -308,7 +317,10 @@ def test_commercio_quadro_pays_quas_and_quadrifor_a_twelfth_a_month() -> None:
     fund without an element needs the fact.
     """
     result = _run(
-        "commercio-confcommercio", "Q", frozenset({"quas", "quadrifor", "fondo_est"})
+        "commercio-confcommercio",
+        "Q",
+        frozenset({"quas", "quadrifor", "fondo_est"}),
+        hired=_YEAR_BEFORE,
     )
 
     assert _entries(result, "quas_") == {
@@ -376,7 +388,12 @@ def test_dmo_funds(
 
 def test_dmo_quadro_pays_quas_a_twelfth_a_month() -> None:
     """Cassa QuAS 390 + 56 EUR a year from 2026 (art. 20): 32.50 and 4.67."""
-    result = _run("dmo-federdistribuzione", "Q", frozenset({"ebidim", "quas"}))
+    result = _run(
+        "dmo-federdistribuzione",
+        "Q",
+        frozenset({"ebidim", "quas"}),
+        hired=_YEAR_BEFORE,
+    )
 
     assert _entries(result, "quas_") == {
         "er": Decimal("32.50"),
@@ -389,14 +406,17 @@ def test_dmo_quadro_pays_quas_a_twelfth_a_month() -> None:
 @pytest.mark.parametrize(
     ("funds", "employer", "elements"),
     [
-        (frozenset({"fondo_est"}), Decimal(12), []),
-        (frozenset(), Decimal(0), [Decimal("16.00")]),
+        (frozenset({"fondo_est"}), Decimal(12), [Decimal("10.54")]),
+        (frozenset(), Decimal(0), [Decimal("10.54"), Decimal("16.00")]),
     ],
 )
 def test_ristorazione_collettiva_fondo_est(
     funds: frozenset[str], employer: Decimal, elements: list[Decimal]
 ) -> None:
-    """Art. 186 covers ristorazione collettiva: 12 EUR, or 16 EUR not paid."""
+    """Arts. 24 and 186 cover ristorazione collettiva: 12 EUR, or 16 EUR not paid.
+
+    The EBT is not paid in either case: 0.60% of 1,757.14, June 2026, is 10.54.
+    """
     result = _run("pubblici-esercizi-fipe-angem-ristorazione-collettiva", "3", funds)
 
     assert _posted(result, AccountKind.BILATERAL_FUND_EMPLOYER) == employer

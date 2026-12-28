@@ -40,7 +40,9 @@ class CalendarOverrideReason(StrEnum):
             extra month in a different month than the engine default
             (quattordicesima in June), e.g. a quattordicesima paid with the
             July salary.  The extra months and their fractions must equal the
-            ones the CCNL grants.
+            ones the CCNL grants.  The run also ends the twelve months of the
+            accrual: where the clause names them (July to June), another
+            month is refused and only the day moves, with ``payment_dates``.
         MORE_FAVOURABLE_TREATMENT: An individual or company agreement grants
             more than the CCNL (trattamento di miglior favore, art. 2077 c.c.):
             an extra month the CCNL does not grant, or a larger fraction of

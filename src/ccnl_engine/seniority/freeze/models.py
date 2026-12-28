@@ -19,12 +19,15 @@ class SeniorityFreeze(BaseModel):
     Attributes:
         valid_from: First day of the frozen period.
         valid_until: First day after it.
+        hired_until: Last hire date of the staff it applies to (UNEBA art. 48:
+            "con esclusione del personale neoassunto"); ``None`` for all.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     valid_from: date
     valid_until: date
+    hired_until: date | None = None
 
     @model_validator(mode="after")
     def _check_order(self) -> Self:

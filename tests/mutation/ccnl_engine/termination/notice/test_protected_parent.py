@@ -11,7 +11,8 @@ from ccnl_engine.employment.period.causes import NaspiCase
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.inputs import EmploymentPeriod
 from ccnl_engine.termination.notice.handlers import _cause
-from ccnl_engine.termination.notice.services import NoticeTerms, _period_terms
+from ccnl_engine.termination.notice.period.rules import period_terms
+from ccnl_engine.termination.notice.services import NoticeTerms
 
 _HIRED = date(2016, 1, 1)
 _ENDED = date(2026, 3, 10)
@@ -50,7 +51,7 @@ def test_the_period_states_whether_the_parent_is_protected(
         _HIRED, _ENDED, TerminationCause.RESIGNATION, None, naspi_case=case
     )
 
-    assert _period_terms(period)["protected_parent"] is protected
+    assert period_terms(period)["protected_parent"] is protected
 
 
 def test_a_protected_resignation_has_a_just_cause() -> None:

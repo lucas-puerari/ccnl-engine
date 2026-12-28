@@ -3,13 +3,13 @@
 The run is computed in four stages: the request is normalised into a
 :class:`~ccnl_engine.period.context.services.RunContext`; the
 pipeline of :mod:`~ccnl_engine.period.step.services` posts
-(1) variable events and extra-month settlements, (2) INPS contributions,
-TFR accrual, IRPEF via conguaglio YTD and surtax, (3) the Cassa Edile
-accruals of a run without hours worked net of their real withholdings,
-the TFR settlement the engine computes and the employer charges, (4)
-credits and recoveries, (5) pay items and ledger entries after the
-withholding cap; the result is then assembled
-with its closing YTD state and checked.
+(1) variable events, extra-month settlements and the renewal increment, (2)
+INPS contributions, TFR accrual, IRPEF via conguaglio YTD and surtax, (3) the
+Cassa Edile accruals of a run without hours worked net of their real
+withholdings, the TFR settlement the engine computes and the employer charges,
+(4) credits and recoveries, (5) pay items and ledger entries after the
+withholding cap; the result is then assembled with its closing YTD state and
+checked.
 
 The API layer builds its defaults through these factories so that it depends
 on the application layer only, never on the concrete loaders.
@@ -21,6 +21,7 @@ from dataclasses import replace
 from functools import cache
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.commission.services import days_without_commissions
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.compensation.board.price.services import board_due
 from ccnl_engine.pay_item.loaders import load_policy_resolver
@@ -30,13 +31,15 @@ from ccnl_engine.period.posting.services import post_run, run_credits
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.result.services import assemble_result
 from ccnl_engine.period.step.accrual import run_accruals
+from ccnl_engine.period.step.arrears.services import run_arrears
 from ccnl_engine.period.step.employer import run_employer_charges
+from ccnl_engine.period.step.renewal.services import run_renewal
 from ccnl_engine.period.step.services import (
     run_amounts,
     run_decisions,
     run_events,
-    run_tfr_settlement,
 )
+from ccnl_engine.period.step.severance.services import run_tfr_settlement
 from ccnl_engine.personal_withholding.fine.services import fine_due
 from ccnl_engine.surtax.jurisdiction.services import with_domicile_region
 from ccnl_engine.termination.notice.debt.services import owed_by_worker
@@ -72,7 +75,7 @@ def calculate_period(
         bundle_version: Knowledge-bundle version string to embed in the result.
             ``None`` when called outside a :class:`PayrollEngine` context.
         mode: Payability policy recorded on the result; ``operational``
-            blocks every ruleset short of ``production``.
+            blocks every ``draft`` ruleset.
 
     Returns:
         A :class:`~ccnl_engine.period.results.PeriodResult`
@@ -90,15 +93,24 @@ def calculate_period(
     """
     request = with_domicile_region(request, repo)
     ctx = build_context(request, repo, resolver)
+    left_out = days_without_commissions(ctx)
+    if left_out:
+        request = replace(request, days_without_commissions=left_out)
+        ctx = build_context(request, repo, resolver)
     events = run_events(ctx)
     pay = ctx.monthly_gross + events.totals.inps_base
     check_excess_leave_within_pay(events.items, pay)
+    events = run_renewal(ctx, events)
     amounts = run_amounts(ctx, events.totals)
+    events, amounts = run_arrears(ctx, events, amounts)
     events = run_accruals(ctx, events, amounts)
     events = run_tfr_settlement(ctx, events, amounts)
     events = run_employer_charges(ctx, events, amounts)
     decisions = run_decisions(ctx, events.totals, amounts)
-    recoveries = run_credits(ctx, amounts.tax_computation)
+    ulteriore = amounts.amounts.ulteriore
+    recoveries = run_credits(
+        ctx, amounts.tax_computation, None if ulteriore is None else ulteriore.balance
+    )
     posted = post_run(
         ctx,
         amounts.amounts,

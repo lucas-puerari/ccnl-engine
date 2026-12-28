@@ -29,7 +29,7 @@ _TEST = "tests/integration/scripts/completeness/test_report.py"
 _COMPLETE = report.CcnlCompleteness(
     ccnl_id="x",
     family="commercio",
-    readiness="exploratory",
+    readiness="draft",
     census_rows=3,
     open_rows=(),
     census_errors=(),
@@ -191,9 +191,8 @@ def test_a_reference_case_is_checked_against_the_census_ccnl() -> None:
     assert errors == (f"a: reference case {case} runs concia-unic, not x",)
 
 
-def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
+def test_the_bundle_totals_match_the_evidence_snapshot(built: report.Report) -> None:
     """The report counts every weak rule and every open limitation once."""
-    built = report.build_report()
     evidence = snapshot()
 
     pending = sum(len(evidence.weak_rules.get(path, {})) for path in built.pending)
@@ -208,7 +207,7 @@ def test_the_bundle_totals_match_the_evidence_snapshot() -> None:
     )
     opened = sum(map(len, evidence.open_limitations.values()))
     assert built.open_limitations + before == opened
-    assert len(built.rows) == 136
+    assert len(built.rows) == 137
     assert built.census_errors == ()
 
 
@@ -350,18 +349,50 @@ _COMPLETE_CCNLS = [
 ]
 
 
-def test_the_complete_ccnls() -> None:
-    """127 CCNLs have a survey; the census of four files is closed."""
-    built = report.build_report()
-
-    assert [row.ccnl_id for row in built.complete] == [
+def test_the_complete_ccnls(built: report.Report) -> None:
+    """127 CCNLs have a survey; the census of thirty-six files is closed."""
+    assert sorted(row.ccnl_id for row in built.complete) == [
+        "acconciatura-estetica-confartigianato",
         "autoscuole-unasca",
+        "aziende-termali-federterme",
+        "chimica-farmaceutica-federchimica",
+        "commercio-confcommercio",
+        "comunicazione-artigianato-confartigianato",
+        "cooperative-sociali",
+        "dmo-federdistribuzione",
+        "edilizia-ance",
+        "edilizia-ance-impiegati",
+        "edilizia-cooperative-ancpl",
+        "edilizia-pmi-confapi-aniem",
+        "impiegati-tecnici-agricoli",
+        "industria-turistica-federturismo",
+        "informatica-pmi-unimatica",
+        "istituzioni-servizi-socio-assistenziali-anaste",
+        "lavoro-domestico-convivente",
+        "lavoro-domestico-convivente-orario-ridotto",
+        "lavoro-domestico-non-convivente",
+        "logistica-trasporto-confetra",
+        "logistica-trasporto-confetra-viaggiante",
+        "metalmeccanico-artigianato",
+        "metalmeccanico-confapi",
+        "metalmeccanico-federmeccanica",
+        "multiservizi-cooperative-confapi",
+        "operai-agricoli-florovivaisti",
+        "portieri-fabbricati-confedilizia",
         "pubblici-esercizi-fipe-angem",
+        "pubblici-esercizi-fipe-angem-ristorazione-collettiva",
+        "pulizia-artigianato-confartigianato",
+        "scuole-materne-fism",
+        "studi-professionali-confprofessioni",
+        "terziario-confesercenti",
         "turismo-federalberghi",
         "turismo-federalberghi-alberghi-minori",
+        "uneba-uneba",
     ]
     assert len([row for row in built.rows if "survey missing" in row.gaps]) == 9
-    assert [row.ccnl_id for row in built.rows if "survey missing" not in row.gaps] == [
+    assert sorted(
+        row.ccnl_id for row in built.rows if "survey missing" not in row.gaps
+    ) == [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
         "agenti-immobiliari-fiaip",
@@ -451,6 +482,7 @@ def test_the_complete_ccnls() -> None:
         "metalmeccanico-confimi-pmi",
         "metalmeccanico-federmeccanica",
         "multiservizi-anip",
+        "multiservizi-cooperative-confapi",
         "noleggio-autobus-conducente-anav",
         "occhiali-occhialeria-industria",
         "ooss-unsic-confsal",
@@ -492,21 +524,22 @@ def test_the_complete_ccnls() -> None:
     ]
 
 
-def test_the_page_names_every_ccnl_and_the_totals() -> None:
+def test_the_page_names_every_ccnl_and_the_totals(built: report.Report) -> None:
     """One table row per CCNL, the totals above it."""
-    built = report.build_report()
     page = report.render(built)
 
-    assert f"**Complete: 4/{len(built.rows)} CCNLs**" in page
-    assert "complete except declared residuals: 0." in page
+    assert f"**Complete: 36/{len(built.rows)} CCNLs**" in page
+    assert "complete except declared residuals: 2." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
 
 
 def test_strict_fails_on_open_work(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    built: report.Report,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     """One open requirement fails ``--strict``; residuals alone do not."""
-    built = report.build_report()
     first = replace(built.rows[0], open_rows=("open",), residuals=())
     monkeypatch.setattr(
         report, "build_report", lambda: replace(built, rows=(first, *built.rows[1:]))
@@ -514,14 +547,18 @@ def test_strict_fails_on_open_work(
     monkeypatch.setattr(report, "OUTPUT", tmp_path / "completeness.md")
 
     assert report.main(["--strict"]) == 1
-    assert "open: 132." in capsys.readouterr().out
+    assert "open: 100." in capsys.readouterr().out
 
 
 def test_check_and_strict_modes(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    built: report.Report,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     """``--check`` fails on drift, ``--strict`` only while a CCNL has open work."""
     page = tmp_path / "completeness.md"
+    monkeypatch.setattr(report, "build_report", lambda: built)
     monkeypatch.setattr(report, "OUTPUT", page)
     monkeypatch.setattr(report, "ROOT", tmp_path)
 
@@ -531,16 +568,15 @@ def test_check_and_strict_modes(
     assert report.main(["--check"]) == 0
     assert report.main(["--check", "--strict"]) == 1
     assert (
-        "Complete: 4/136 CCNLs; complete except declared residuals: 0; open: 132."
+        "Complete: 36/137 CCNLs; complete except declared residuals: 2; open: 99."
         in capsys.readouterr().out
     )
 
 
 def test_a_census_error_fails_every_mode(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    built: report.Report, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     """A dangling name in a census fails even the plain write."""
-    built = report.build_report()
     broken = replace(built.rows[0], census_errors=("a: no rule r",))
     monkeypatch.setattr(
         report, "build_report", lambda: replace(built, rows=(broken, *built.rows[1:]))
@@ -741,26 +777,28 @@ def test_a_limitation_before_the_window_is_not_open_work() -> None:
 
 
 @pytest.mark.parametrize(
-    ("readiness", "change", "errors"),
+    ("readiness", "weak_rules", "residuals", "errors"),
     [
-        ("production", {"weak_rules": 1}, ["x: production while not complete"]),
-        ("production", {}, []),
-        ("production", {"residuals": ("x/a",)}, []),
-        ("reviewed", {"weak_rules": 1}, []),
+        ("ai_verified", 1, (), ["x: ai_verified while not complete"]),
+        ("ai_verified", 0, (), []),
+        ("human_verified", 0, ("x/a",), []),
+        ("draft", 1, (), []),
     ],
-    ids=["production-open", "production-complete", "residuals-only", "reviewed"],
+    ids=["verified-open", "verified-complete", "residuals-only", "draft"],
 )
-def test_a_production_ccnl_must_be_complete(
-    readiness: str, change: dict[str, object], errors: list[str]
+def test_a_verified_ccnl_must_be_complete(
+    readiness: str, weak_rules: int, residuals: tuple[str, ...], errors: list[str]
 ) -> None:
-    """Only a complete CCNL, declared residuals aside, may be production."""
-    row = replace(_COMPLETE, readiness=readiness, **change)  # type: ignore[arg-type]
+    """A verified CCNL must be complete, apart from declared residuals."""
+    row = replace(
+        _COMPLETE, readiness=readiness, weak_rules=weak_rules, residuals=residuals
+    )
     found = report.Report(
         rows=(row,),
         weak_rules=0,
         open_limitations=0,
         monetary_limitations=0,
         window=report.Window.of((2026,)),
-    ).unready_production
+    ).unready_verified
 
     assert [e.split(" (")[0] for e in found] == errors

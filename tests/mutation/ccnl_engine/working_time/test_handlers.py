@@ -17,7 +17,13 @@ from ccnl_engine.employer.inputs import (
     EmployerProfile,
     Headcount,
 )
-from ccnl_engine.event.facade import BonusEvent, NightShiftEvent, OvertimeEvent
+from ccnl_engine.event.facade import (
+    AbsenceEvent,
+    BonusEvent,
+    HolidayWorkEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+)
 from ccnl_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -248,3 +254,72 @@ def test_the_overtime_band_decision_states_the_amount_paid() -> None:
     )
 
     assert decision.amount == item.amount > Decimal(0)
+
+
+def test_the_hours_of_a_holiday_worked_are_pay_beside_the_supplement() -> None:
+    """Eight hours on Sunday 8 March at C3: 2,158.26 / 173 = 12.4755 an hour.
+
+    The hours, 99.80, are an item of their own beside the supplement of 50%,
+    49.90.  Without the sector of the employer no part has the substitute tax:
+    both are taxable, less the contributions of the worker.
+    """
+    plain = _bonus_run()
+    worked = _bonus_run(HolidayWorkEvent(date(_YEAR, 3, 8), hours=Decimal(8)))
+    paid = {
+        i.item_id.rsplit("evt0", 1)[1]: (i.kind, i.amount)
+        for i in worked.pay_items
+        if "_evt0" in i.item_id
+    }
+    assert paid == {
+        "": ("night_holiday_shift_earning", Decimal("49.90")),
+        "_hours": ("night_holiday_shift_earning", Decimal("99.80")),
+    }
+    posted = {
+        e.pay_item_id.rsplit("evt0", 1)[1]: (e.amount, e.policy_decision_id)
+        for e in worked.ledger_entries
+        if e.account == AccountKind.CASH_EARNINGS and "_evt0" in e.pay_item_id
+    }
+    assert posted == {
+        "": (Decimal("49.90"), "it/earning/supplement"),
+        "_hours": (Decimal("99.80"), "it/earning/supplement"),
+    }
+    before, after = (r.closing_state.cash.earnings for r in (plain, worked))
+    contributions = after.inps_employee - before.inps_employee
+    # 9.49% of 2,308 is 219.03 and of 2,158 is 204.79: both parts are in the base.
+    assert contributions == Decimal("14.24")
+    assert after.gross - before.gross == Decimal("149.70")
+    assert after.taxable - before.taxable == Decimal("149.70") - contributions
+
+
+def test_the_tfr_goes_on_in_a_suspension_the_ccnl_counts_for_it() -> None:
+    """Autoscuole art. 23 A c. 11: 1,509.81 / 13.5 = 111.84 in a month unpaid."""
+
+    def tfr(reason: str) -> Decimal:
+        leave = AbsenceEvent(
+            date(_YEAR, 6, 1),
+            Decimal("171.6"),
+            end_date=date(_YEAR, 6, 30),
+            working_days=22,
+            no_pay_due=True,
+            reason=reason,
+        )
+        result = calculate_period(
+            PeriodCalculationRequest(
+                employer=EmployerProfile(headcount=Headcount(10)),
+                period_id=PeriodId(year=_YEAR, month=6),
+                payment_date=date(_YEAR, 6, 27),
+                ccnl_id="autoscuole-unasca",
+                level_code="4",
+                opening_state=PeriodState.zero(),
+                events=(leave,),
+            ),
+            repo=bundled_repository(),
+            resolver=bundled_policies(),
+        )
+        return sum(
+            (i.amount for i in result.pay_items if i.kind == "tfr_accrual_item"),
+            Decimal(0),
+        )
+
+    assert tfr("suspension_after_leave") == Decimal("111.84")
+    assert tfr("leave_after_comporto") == Decimal(0)

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.variable_pay.travel.agreed.rules import at_level
+from ccnl_engine.working_time.travel.night.rules import night_amount
 
 if TYPE_CHECKING:
     from datetime import date
@@ -16,6 +17,7 @@ if TYPE_CHECKING:
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
     from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+    from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = ["TravelTerms"]
 
@@ -46,6 +48,7 @@ class TravelTerms:
         hourly: The hourly base of the worker, for the hours of travel.
         events: The trasferta events of the run, in order, for a CCNL that
             pays a number of days a month.
+        superminimi: Monthly individual elements paid in the extra months.
     """
 
     rules: CcnlTravelAllowance | None
@@ -60,6 +63,7 @@ class TravelTerms:
     subsector: str | None = None
     hourly: HourlyTerms | None = None
     events: tuple[TravelAllowanceEvent, ...] = ()
+    superminimi: Decimal = _ZERO
 
     def monthly(
         self,
@@ -81,6 +85,24 @@ class TravelTerms:
             return self.monthly_normal
         left_out = (v for code, v in self.pay_parts if code in excluded)
         return self.monthly_pay - sum(left_out, _ZERO)
+
+    def share_base(self, share: TravelDailyShare, day: date) -> Decimal:
+        """Return the pay ``share`` is taken of on ``day``.
+
+        Returns:
+            The hour of the premiums of the CCNL for a share of base
+            ``hourly``, else the monthly pay of :meth:`monthly`.
+
+        Raises:
+            MissingRuleError: When the run has no hourly base.
+        """
+        if share.base != "hourly":
+            return self.monthly(share.base, share.excluded, share.included)
+        if self.hourly is None:
+            msg = "the CCNL pays the trasferta on the hour, which the run cannot derive"
+            raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
+        field = "TravelAllowanceEvent.daily_amount"
+        return self.hourly.base(day, field, "travel_allowance", supplement=True).rate
 
     def resolved(self, day: date) -> CcnlTravelAllowance | None:
         """Return the CCNL allowance of the employer's section and the category.
@@ -162,6 +184,28 @@ class TravelTerms:
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
         return self.subsector in rules.subsectors
 
+    def _left_out(self, rules: CcnlTravelAllowance) -> bool:
+        """Return whether the worker's level has none of the allowance.
+
+        Returns:
+            ``True`` for one of ``excluded_levels``.
+        """
+        return self.hourly is not None and (
+            self.hourly.level_code in rules.excluded_levels
+        )
+
+    def night(self, event: TravelAllowanceEvent) -> Decimal:
+        """Return the CCNL night allowance of the days of the event.
+
+        Returns:
+            The amount of :func:`night_amount`; zero without CCNL rules and
+            for a level without a trasferta, which the allowance goes with
+            (Logistica art. 16: "per ciascuna indennità di trasferta").
+        """
+        if self.rules is None or self._left_out(self.rules):
+            return _ZERO
+        return night_amount(event, self.rules, self.ruleset)
+
     def entitled(self, rules: CcnlTravelAllowance, day: date) -> bool:
         """Return whether the worker has the CCNL allowance by sector, category, role.
 
@@ -170,15 +214,16 @@ class TravelTerms:
             the employer's sub-sector and the worker's category are among
             them and the worker holds one of the roles; ``False`` for a
             worker holding a role whose allowance absorbs the diaria or of a
-            level whose diaria is agreed (``agreed_diaria``).
+            level left out or whose diaria is agreed (``agreed_diaria``).
 
         Raises:
             MissingRuleError: When the allowance is of some sub-sectors,
                 categories or roles and the employer's or worker's is unknown.
         """
         level = None if self.hourly is None else self.hourly.level_code
-        agreed = at_level(rules.agreed_diaria, level) is not None
-        if not self.in_subsector(rules, day) or agreed:
+        held = self.roles or frozenset()
+        agreed = at_level(rules.agreed_diaria, level, held) is not None
+        if not self.in_subsector(rules, day) or agreed or self._left_out(rules):
             return False
         if rules.categories and self.category is None:
             msg = "the CCNL pays the trasferta to some categories only: state it"
@@ -187,7 +232,6 @@ class TravelTerms:
             msg = "the CCNL pays the trasferta to some roles only: state them"
             raise MissingRuleError(msg, as_of=day, feature="travel_allowance")
         by_category = not rules.categories or self.category in rules.categories
-        held = self.roles or frozenset()
         by_role = not rules.roles or any(role in held for role in rules.roles)
         absorbed = any(role in held for role in rules.absorbing_roles)
         return by_category and by_role and not absorbed

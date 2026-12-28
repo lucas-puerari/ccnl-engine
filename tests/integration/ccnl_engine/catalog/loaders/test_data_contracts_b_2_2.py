@@ -162,13 +162,13 @@ class TestLoadEserciziCinematograficiAnec:
         assert si.maximum_count == 5
 
     def test_laterizi_industria_f021_apprenticeship_tracks(self) -> None:
-        """4 under_classification tracks (Art. 9 CCNL 12/02/2020)."""
+        """5 under_classification tracks (Art. 9 CCNL 12/02/2020)."""
         ccnl = load_ccnl("laterizi-industria-f021")
         tracks = ccnl.apprenticeship
-        assert len(tracks) == 4
+        assert len(tracks) == 5
         assert all(isinstance(t, ApprenticeshipUnderClassification) for t in tracks)
         track36 = next(t for t in tracks if t.name == "professionalizzante_36")
-        assert set(track36.destination_levels) == {"ASQ", "AS", "A", "B"}
+        assert set(track36.destination_levels) == {"AS", "A", "B"}
         assert track36.periods[0].levels_below == 2  # type: ignore[union-attr]
         track12 = next(t for t in tracks if t.name == "professionalizzante_12")
         assert track12.destination_levels == ("E",)

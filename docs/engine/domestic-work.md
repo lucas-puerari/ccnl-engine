@@ -1,5 +1,7 @@
 # Domestic work (*lavoro domestico*)
 
+Use this guide to prepare a domestic payroll run. For example, a non-live-in worker on 20 weekly hours uses the CCNL 40-hour full-time week.
+
 Domestic employment (*lavoro domestico*) follows a contribution system entirely
 different from the general regime. Understanding the differences is essential before
 computing payrolls for this sector.
@@ -18,6 +20,26 @@ for the background on the general and flat-rate systems.
 | IRPEF and surcharges withheld | Yes | No |
 | Trattamento integrativo, somma esente, ulteriore detrazione | Paid on the payslip | No |
 | Substitute taxes (PdR, renewal, night and shift regimes) | When eligible | No, the amount is ordinary income |
+
+## Usage
+
+Pass `weekly_hours` on `Employment` and the `contributable_hours` of the run
+on `PeriodFacts`. The engine uses them together with the flat-rate INPS table
+to compute contributions. For a standard live-in worker whose agreed hours are below 54, also pass
+`full_time_weekly_hours` so the engine can scale monthly pay. Non-live-in
+work defaults to the CCNL 40-hour full-time week. Reduced-hours live-in pay
+is flat up to 30 hours.
+
+Both facts are value objects validated when they are built: `WeeklyHours` must
+be a positive `Decimal` of at most two decimal places (and not above
+`full_time_weekly_hours` when that is given), and
+`ContributableHours` must be a non-negative `Decimal`. Impossible values raise
+`InvalidInputError` instead of producing negative
+contributions.
+
+```python
+--8<-- "docs/examples/domestic/example.py"
+```
 
 ## Convivente vs. non-convivente
 
@@ -89,6 +111,7 @@ as the allowance `vitto_alloggio`, flagged `in_kind`:
 | Tredicesima | Paid in cash: 1,193.84 + 199.80 = €1,393.64 for a full year | art. 39 c. 1, chiarimento a verbale 5 |
 | Ratei at termination | Included in the tredicesima ratei | art. 39 c. 2 |
 | Notice indemnity and ferie left | Included in the monthly pay they are measured on | arts. 17 c. 6 and 40 c. 4, chiarimento a verbale 5, art. 2121 c. 3 c.c. |
+| Overtime and premiums (night, Sunday, holiday) | Paid on the global pay, board and lodging included, and in the TFR base whether regular or not: ten hours of Sunday overtime of level B super, €85.69, take the TFR of the month from €92.83 to €99.18 | art. 41 c. 1 |
 | Unpaid absence | A day off is 1/26 of the cash pay, €40.52 for level B super; 1/26 of the value in kind, €7.68, leaves the TFR base. Hours stated without `working_days` leave it. A month without pay takes off the whole value, an almost empty one the same share as the cash | art. 19 c. 6, chiarimento a verbale 1 |
 | Reduced hours | Not reduced | art. 14 c. 2 |
 
@@ -115,7 +138,7 @@ the year, or one above 70%, is paid with a notice. Level B super convivente
 with a fund of €1,000.00 and an advance of €700.00 on 20 January 2026: at an
 end on 31 March the €300.00 left are revalued by 1.4373% and the €700.00 by
 the 0.3630% of January, €6.85 instead of €14.37. See
-[Advance during the employment](pay-components.md#advance-during-the-employment).
+[TFR advance](work-rules-taxed-events.md#tfr-advance-during-the-employment).
 
 ## Leaves of a domestic worker
 
@@ -136,9 +159,15 @@ The parental leave of the law does not reach domestic work (D.Lgs. 151/2001
 art. 62): a `ParentalLeaveEvent` is the unpaid leave of art. 25 c. 7. The engine
 does not check its four months, nor that it follows the maternity at once.
 
+A sickness accrues the tredicesima while the job is kept, 10, 45 or 180 days by
+seniority and half as long again for an oncological illness (arts. 27 and 39 c.
+3): a year of service and a sickness from 1 March to 30 June leave nine twelfths.
+
 The tredicesima accrues in a maternity leave or an injury "per la parte non
-liquidata dagli enti preposti" (art. 39 c. 3). The part INPS or INAIL pays is
-not known to the run, which pays the whole rateo: an upper bound.
+liquidata dagli enti preposti" (art. 39 c. 3). The clause sets no deduction, and
+the run pays the ratei whole. The other reading takes off the part inside the
+INPS indemnity: five months of maternity of a live-in level CS on 54 hours are
+580.68 here and about 134.28 by the other. The part of INAIL is not known.
 
 ## Notice
 
@@ -152,16 +181,32 @@ Art. 40 sets the days by weekly hours and service. On top of them:
   `notice_housed_resignation_reading` with the amount if they were halved;
 - the role `first_hire_other_region` in `Employment.roles` gives three days of
   notice on a dismissal within the probation (art. 12 c. 4);
-- a resignation with `naspi_case` `PROTECTED_MATERNITY` owes no notice and has
-  no indemnity: art. 62 does not extend art. 55 to domestic work.
+- a resignation with `naspi_case` `PROTECTED_MATERNITY` owes no notice (art. 25
+  c. 5) and has the notice indemnity of a dismissal, €754.89 for 15 days of
+  level C super: art. 25 c. 1 applies the law on maternity, and D.Lgs. 151/2001
+  art. 55 c. 1 gives it. The case is also that of a father, only after a
+  paternity leave (art. 55 c. 2). It is a reading: art. 25 c. 1 applies that law
+  "con le limitazioni ivi indicate", and art. 62 of the decree does not name art.
+  55 for domestic work. By it nothing is owed: the run says so with both
+  amounts, in the notice `notice_protected_resignation_reading`.
 
 ## A shared job
 
-Two workers may share one job (lavoro ripartito, art. 8). Under art. 14 c. 2 the
-pay does not depend on the hours, so state `SharedWeeklyHours(value,
-job_hours)` as `weekly_hours`: each worker takes the share of the hours worked,
-board and lodging included. B super at 15 of the 30 hours is €368.70 a month.
-Elsewhere the full time already scales the pay, and `WeeklyHours` is enough.
+Two workers may share one job (lavoro ripartito, art. 8). The pay of a
+convivente is by the month, so state `SharedWeeklyHours(value, job_hours)` as
+`weekly_hours`: each worker takes the share of the hours worked. Level B at 30
+of the 54 hours of the job is €546.20 a month, with no full time to state; B
+super of art. 14 c. 2 at 15 of 30 is €368.70. The non convivente is paid by the
+hour, and `WeeklyHours` is enough.
+
+The run is not told who of the two lives in, and the board and lodging differ:
+
+| Shared job | Applied | Tredicesima and monthly TFR | The other reading |
+|---|---|---|---|
+| Level B, 30 of 54 hours | The whole €199.80 to each | €746.00 and €55.26 | Scaled by the hours: €657.20 and €48.68 |
+| B super of art. 14 c. 2, 15 of 30 | Scaled by the hours | €468.60 and €34.71 | Whole, when both live in: €568.50 and €42.11 |
+
+A worker of the two who does not live in is owed no such value.
 
 ## Night care and relief carers
 
@@ -215,27 +260,6 @@ A `TravelAllowanceEvent` with `relocation` pays 20% of the global pay of the
 first 15 days in the new comune (art. 32 c. 2): €125.32 for a B super
 convivente. State the whole transfer in one event. The refund of the travel and
 transport costs (c. 3) is not pay and is not computed.
-
-## Usage
-
-Pass `weekly_hours` on `Employment` and the `contributable_hours` of the run
-on `PeriodFacts`. The engine uses them together with the flat-rate INPS table
-to compute contributions. Pass `full_time_weekly_hours` too: the monthly
-minimum of the bundle is the pay of a full-time week (54 hours for
-conviventi, 40 for non conviventi, the weeks of its hourly divisors), and
-weekly hours without it leave the part-time fraction unknown, with a
-`missing_fact` blocker.
-
-Both facts are value objects validated when they are built: `WeeklyHours` must
-be a positive `Decimal` of at most two decimal places (and not above
-`full_time_weekly_hours` when that is given), and
-`ContributableHours` must be a non-negative `Decimal`. Impossible values raise
-`InvalidInputError` instead of producing negative
-contributions.
-
-```python
---8<-- "docs/examples/domestic/example.py"
-```
 
 ## No withholding on the payslip
 

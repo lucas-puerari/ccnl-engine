@@ -11,6 +11,7 @@ from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.absence.month.rules import (
     deduction_limit,
     month_method,
+    paid_quotas,
     payable,
     shares,
     span_days,
@@ -110,6 +111,28 @@ def test_july_at_a_twenty_second() -> None:
     assert deduction_limit(_D(22), _D(1), 11, 23) == _D(11)
 
 
+@pytest.mark.parametrize(
+    ("left", "month", "out", "limit"),
+    [
+        pytest.param(20, 20, 3, 8, id="part-of-the-half-left"),
+        pytest.param(11, 12, 11, 0, id="half-used-up"),
+        pytest.param(7, 12, 11, 4, id="days-worked-kept"),
+        pytest.param(5, 5, 18, 0, id="more-than-half-out"),
+        pytest.param(0, 12, 11, 11, id="none-left"),
+    ],
+)
+def test_the_days_out_of_the_employment_take_their_part_of_the_half(
+    left: int, month: int, out: int, limit: int
+) -> None:
+    """23 weekdays, half 11: three before the hire leave eight to deduct whole.
+
+    The pay is 22 quotas less the days out, one a day worked at least.
+    """
+    pay = _D(max(22 - out, min(month, 11)))
+
+    assert deduction_limit(pay, _D(1), left, month, out) == _D(limit)
+
+
 def test_the_shares_add_up_to_the_total() -> None:
     """100.00 by thirds: the first of the heaviest takes the cent."""
     assert shares(_D("100.00"), (_D(1), _D(1), _D(1))) == (
@@ -153,3 +176,14 @@ def test_a_saturday_after_the_month_is_not_of_the_run() -> None:
     )
     assert week_of_five(week, _JULY[-1]) is None
     assert week_of_five(week, date(2026, 8, 1)) == 6
+
+
+@pytest.mark.parametrize(
+    ("left", "per_day", "quotas"),
+    [(10, False, 10), (10, True, 1), (1, True, 1), (0, True, 0), (0, False, 0)],
+)
+def test_the_clause_leaves_one_quota_for_a_day_to_pay(
+    left: int, per_day: bool, quotas: int
+) -> None:
+    """One quota for any number of days under the clause, none without a day."""
+    assert paid_quotas(left, per_day=per_day) == quotas

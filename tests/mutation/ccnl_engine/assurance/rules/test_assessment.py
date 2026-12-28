@@ -263,7 +263,7 @@ def test_nothing_computed_is_never_payable() -> None:
     assert [b.code for b in simulation.blockers] == [BlockerCode.RULE_SOURCE_WEAK]
     assert [b.code for b in operational.blockers] == [
         BlockerCode.RULE_SOURCE_WEAK,
-        BlockerCode.RULESET_NOT_PRODUCTION,
+        BlockerCode.RULESET_NOT_VERIFIED,
     ]
     assert not simulation.is_payable
     assert operational.mode is EngineMode.OPERATIONAL

@@ -8,12 +8,16 @@ pays 13/12 of the element and the tredicesima the element once.
 from __future__ import annotations
 
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
 from ccnl_engine.fund.health.models import ContractualFund
+from ccnl_engine.fund.health.services import _element
+from ccnl_engine.run.models import RunKind
 
 _FUND = next(
     f
@@ -58,3 +62,12 @@ def test_the_extra_payments_are_bounded(payments: int) -> None:
             **_FUND.model_dump(),
             "alternative_extra_payments": payments,
         })
+
+
+def test_an_element_of_the_regular_months_is_not_on_an_extra_one() -> None:
+    """A fund due on the 13th whose element is not: omitted, it owes nothing."""
+    fund = _FUND.model_copy(update={"alternative_extra_months": False})
+    ctx = SimpleNamespace(
+        proration=SimpleNamespace(idle=False), run_kind=RunKind.THIRTEENTH
+    )
+    assert _element(ctx, fund) == ExtraMonthSettlement()  # type: ignore[arg-type]

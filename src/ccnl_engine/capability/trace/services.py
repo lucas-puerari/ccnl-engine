@@ -22,7 +22,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
 )
-from ccnl_engine.event.total.handlers import EVENT_FEATURES
+from ccnl_engine.event.total.policies import EVENT_FEATURES
 from ccnl_engine.pension_fund.rules import NOT_ENROLLED
 from ccnl_engine.period.decision.override.services import (
     CALLER_DECLARED_AMOUNT,

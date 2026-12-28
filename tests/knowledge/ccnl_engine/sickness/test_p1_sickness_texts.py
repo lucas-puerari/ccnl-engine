@@ -108,8 +108,8 @@ def test_artisan_operai_sickness() -> None:
     assert sickness.net_basis is True
     assert sickness.carenza_min_days == 7
     assert sickness.max_duration_days == 274
-    assert [t.month_from for t in sickness.tiers] == [6]
-    assert sickness.tiers[0].integration_rate == 0
+    (after,) = sickness.day_bands
+    assert (after.day_from, after.integration_rate) == (151, Decimal(0))
     (window,) = sickness.comporto_windows
     assert (window.window_months, window.comporto_days) == (24, 304)
 

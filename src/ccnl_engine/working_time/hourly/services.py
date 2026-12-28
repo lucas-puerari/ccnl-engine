@@ -7,9 +7,14 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.inputs import AbsenceEvent
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fact.inputs import PublicEndOfService
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.employment.full_time.rules import (
+    hours_changes,
+    is_vertical,
+    part_time_ratio,
+)
 from ccnl_engine.types import present
 from ccnl_engine.variable_pay.commission.window.rules import Window
 from ccnl_engine.variable_pay.reflection.services import run_commission
@@ -46,11 +51,13 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
     """Return what the hourly base of the run's worker is derived from.
 
     Returns:
-        The CCNL with its ruleset identity, the full-time chain and the
-        chain of the run, the level, the roles, the full-time week, whether
-        the employment is part time or an apprenticeship, the province of
+        The CCNL with its ruleset identity, the full-time chain and those of
+        the run and of its whole month, the level, the roles, the full-time
+        week, whether the employment is part time, on a stated pattern or an
+        apprenticeship, the province of
         work, the premiums by category when it is not known, the employed
-        days of the month, and whether the worker is under the TFS.
+        days of the month, its unpaid absences, and whether the worker is under
+        the TFS.
     """
     ccnl, request = ctx.contract.ccnl, ctx.request
     weekly = _hours(request.weekly_hours)
@@ -60,10 +67,15 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         ccnl=ccnl,
         chain=ctx.full_time_chain,
         pay_chain=ctx.chain,
+        month_chain=ctx.regular_chain,
         level_code=request.level_code,
         roles=request.roles,
         full_time_weekly_hours=full_time,
         part_time=weekly is not None and full_time is not None and weekly < full_time,
+        day_share=part_time_ratio(request) or Decimal(1),
+        hours_changes=hours_changes(request),
+        vertical=is_vertical(request.work_pattern, request.full_time_week_days),
+        pattern=request.work_pattern,
         apprentice=isinstance(request.contract_type, Apprentice),
         work_province=request.work_province,
         ruleset=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
@@ -78,6 +90,11 @@ def hourly_terms(ctx: RunContext) -> HourlyTerms:
         / (part_time_ratio(request) or 1),
         full_time_week_days=request.full_time_week_days,
         employed=_employed(ctx),
+        absences=tuple(
+            e
+            for e in request.events
+            if isinstance(e, AbsenceEvent) and e.hourly_rate is None
+        ),
     )
 
 

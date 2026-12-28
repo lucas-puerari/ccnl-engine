@@ -8,7 +8,6 @@ from pydantic import ValidationError
 from ccnl_engine.provenance.ruleset.models import (
     RulesetIdentity,
     SourceType,
-    VerificationStatus,
     source_hash,
 )
 
@@ -23,7 +22,6 @@ def _identity(**overrides: object) -> RulesetIdentity:
         "source": "https://example.com/ccnl",
         "source_type": "official_primary",
         "source_hash": "0" * 64,
-        "verification_status": "verified",
     }
     block.update(overrides)
     return RulesetIdentity.model_validate(block)
@@ -88,11 +86,6 @@ class TestRulesetIdentity:
         ident = _identity()
         assert str(ident) == "ccnl/metalmeccanico-federmeccanica@2026.1"
 
-    def test_verification_status_coerced_to_enum(self) -> None:
-        """verification_status string is coerced to the StrEnum member."""
-        ident = _identity()
-        assert ident.verification_status is VerificationStatus.VERIFIED
-
     def test_extra_keys_rejected(self) -> None:
         """Unknown extra keys raise ValidationError (extra='forbid')."""
         with pytest.raises(ValidationError, match="extra_forbidden"):
@@ -102,13 +95,6 @@ class TestRulesetIdentity:
         """Missing required fields raise ValidationError."""
         with pytest.raises(ValidationError):
             RulesetIdentity.model_validate({"id": "x"})
-
-    def test_all_status_values_serialisable(self) -> None:
-        """VerificationStatus members round-trip through Validation."""
-        for status in VerificationStatus:
-            ident = _identity(verification_status=status.value)
-            assert ident.verification_status is status
-            assert str(status) == status.value
 
     def test_version_mutation_blocked(self) -> None:
         """RulesetIdentity.version must reject direct assignment (N02).
@@ -133,7 +119,7 @@ class TestRulesetIdentity:
         payload = ident.model_dump_json()
         restored = RulesetIdentity.model_validate_json(payload)
         assert str(restored) == str(ident)
-        assert restored.verification_status is ident.verification_status
+        assert restored.source_type is ident.source_type
 
     def test_source_type_coerced_to_enum(self) -> None:
         """source_type string is coerced to the SourceType member."""
@@ -150,7 +136,6 @@ class TestRulesetIdentity:
             "published_at": "2026-09-07",
             "source": "https://example.com",
             "source_hash": "0" * 64,
-            "verification_status": "unverified",
         }
         with pytest.raises(ValidationError):
             RulesetIdentity.model_validate(block)

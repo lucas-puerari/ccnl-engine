@@ -23,6 +23,9 @@ class AgreedDiaria(BaseModel):
 
     Attributes:
         levels: Level codes the clause applies to.
+        role: Role (``Employment.roles``) of the workers of those levels it is
+            for (Chimica art. 19 point 2, the operatori di vendita); ``None``
+            for every one.
         not_travelled_share: Share of the diaria paid for a day the worker
             was not sent travelling (``TravelAllowanceEvent.not_travelled``).
         pay_share: Share of the diaria that is pay for the istituti
@@ -35,6 +38,7 @@ class AgreedDiaria(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     levels: tuple[str, ...] = Field(min_length=1)
+    role: str | None = None
     not_travelled_share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
     pay_share: Decimal = Field(gt=Decimal(0), le=Decimal(1))
     provenance: RuleProvenance

@@ -2,14 +2,90 @@
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.seniority.freeze.models import SeniorityFreeze
+
 if TYPE_CHECKING:
-    from datetime import date
+    from ccnl_engine.seniority.models import SeniorityIncrements
 
-    from ccnl_engine.seniority.freeze.models import SeniorityFreeze
+__all__ = [
+    "freezes_at",
+    "freezes_of_hire",
+    "frozen_training",
+    "months_in_cohort",
+    "months_without_freeze",
+]
 
-__all__ = ["months_in_cohort", "months_without_freeze"]
+
+def frozen_training(
+    rules: SeniorityIncrements, hired_on: date | None, training_end: date | None
+) -> SeniorityIncrements:
+    """Return ``rules`` with the training that matures no increment left out.
+
+    Args:
+        rules: Seniority rules of the CCNL.
+        hired_on: First day of the apprenticeship, ``None`` when unknown.
+        training_end: Its last day, ``None`` while it lasts.
+
+    Returns:
+        ``rules`` with a freeze from the hire to ``apprentice_counted_from``,
+        or to the end of a training over before that day when the CCNL leaves
+        it out too (``former_training_excluded``); ``rules`` itself without the
+        clause, for a later hire or for a former training that counts.
+    """
+    start = rules.apprentice_counted_from
+    if start is None or hired_on is None or hired_on >= start:
+        return rules
+    if training_end is not None and training_end < start:
+        if not rules.former_training_excluded:
+            return rules
+        start = training_end + timedelta(days=1)
+    freeze = SeniorityFreeze(valid_from=hired_on, valid_until=start)
+    return rules.model_copy(update={"freezes": (*rules.freezes, freeze)})
+
+
+def freezes_at(
+    rules: SeniorityIncrements, level_code: str
+) -> tuple[SeniorityFreeze, ...]:
+    """Return the freezes of the increments of ``level_code``.
+
+    Portieri art. 129: "Le anzianità utili ai fini della decorrenza della
+    maturazione degli scatti per i vari profili professionali dei lavoratori non
+    possono essere antecedenti alle seguenti".
+
+    Returns:
+        Those of the CCNL, with the time before the first day the CCNL counts
+        for the level (``counted_from_by_level``).
+    """
+    start = rules.counted_from_by_level.get(level_code)
+    if start is None:
+        return rules.freezes
+    return (*rules.freezes, SeniorityFreeze(valid_from=date.min, valid_until=start))
+
+
+def freezes_of_hire(
+    freezes: tuple[SeniorityFreeze, ...],
+    months: int,
+    competence: date,
+    hired_on: date | None,
+) -> tuple[SeniorityFreeze, ...]:
+    """Return the ``freezes`` that apply to a worker by the day of the hire.
+
+    UNEBA art. 48: the seniority is suspended from 1 June 2020 to 31 December
+    2022 "con esclusione del personale neoassunto" of art. 80.  The hire date
+    decides when stated; else the start of the service of ``months``.
+
+    Returns:
+        The freezes without the ones of staff hired by an earlier day.
+    """
+    return tuple(
+        f
+        for f in freezes
+        if months_in_cohort(1, f.hired_until, competence, hired_on)
+        or (hired_on is None and months_in_cohort(months, f.hired_until, competence))
+    )
 
 
 def _whole_months(start: date, end: date) -> int:

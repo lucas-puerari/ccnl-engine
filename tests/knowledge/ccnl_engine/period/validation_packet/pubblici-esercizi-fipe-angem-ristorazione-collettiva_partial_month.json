@@ -55,7 +55,7 @@
     },
     {
       "output": "gross",
-      "value": "1001.21",
+      "value": "1007.16",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -63,7 +63,7 @@
     },
     {
       "output": "employee_contributions",
-      "value": "97.66",
+      "value": "98.25",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -71,7 +71,7 @@
     },
     {
       "output": "employer_contributions",
-      "value": "309.15",
+      "value": "310.99",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -79,7 +79,7 @@
     },
     {
       "output": "tax",
-      "value": "41.78",
+      "value": "33.29",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -87,7 +87,7 @@
     },
     {
       "output": "net",
-      "value": "995.38",
+      "value": "1006.65",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -95,7 +95,7 @@
     },
     {
       "output": "tfr",
-      "value": "69.15",
+      "value": "69.56",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -103,7 +103,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "1379.51",
+      "value": "1387.71",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -112,10 +112,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-11-05",
+    "date": "2026-12-24",
     "owner": "maintainer",
-    "review_by": "2027-05-06",
-    "rewritten_because": "Art. 186 Fondo Est now covers ristorazione collettiva: an employer that states no fund owes the EUR 16 element on 14 months"
+    "review_by": "2027-06-24",
+    "rewritten_because": "the EBT element of art. 24 and the 5% renewal regime reach the collective catering file"
   },
   "versions": {
     "engine": "0.6.0",

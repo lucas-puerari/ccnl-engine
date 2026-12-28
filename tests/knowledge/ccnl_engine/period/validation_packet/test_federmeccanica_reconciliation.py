@@ -47,10 +47,10 @@ def _hand(inputs: dict[str, Any]) -> dict[str, Decimal]:
         minimum["provenance"]["location"]["source_document"]["document_id"]
         == "uilm-2025"
     )
-    # C3 verbale 12/06/2025 p. 1: 2158.26; fixed_allowances (including EDR)
-    # is empty for this level. No variable pay or pension fund in the inputs.
+    # C3 verbale 12/06/2025 p. 1: 2158.26; the one fixed allowance is of who
+    # handles cash, not of this worker. No variable pay or pension fund in the inputs.
     base = Decimal(minimum["value"])
-    assert level["fixed_allowances"] == []
+    assert [a["role"] for a in level["fixed_allowances"]] == ["maneggio_denaro"]
     gross = base
     inps = _source("contribution/2026/industria.json")["inps"]
     employee_rate = Decimal(

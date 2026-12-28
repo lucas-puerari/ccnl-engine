@@ -1,78 +1,112 @@
-"""FISM art. 46: the salario di anzianità from 1 September 2025.
+"""FISM art. 46: the salario di anzianità, by the day of the hire.
 
-15 EUR a month for the levels I-IV, 20 EUR for the levels V-VIII held on 1
-September 2025, on 13 payments, to the staff with two years of
-uninterrupted service with the same Ente on that day.  The role
-``salario_anzianita_2025_i_iv`` or ``salario_anzianita_2025_v_viii`` states
-both facts; a worker hired after 1 September 2023 cannot have the two years.
+- CCNL 2021-2023 (CNEL, PDF p. 32), table: 27.00 from 31 December 2018 for who was
+  hired before that day, 15.00 from 1 September 2023 for who was hired by 31 August
+  2023.  The table asks no two years of service, the text above it does: the table
+  is followed.
+- CCNL 2024-2027 (PDF pp. 35-36): from 1 September 2025, for who had two years of
+  service on that day, 15.00 at the levels I-IV and 20.00 at V-VIII held then.
+
+Thirteen payments, in proportion to the hours.  The scatti frozen on 31 December
+2015 are on the payslip of each worker: 93.00 for three biennia of a level VI.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
-from ccnl_engine import Employment, PeriodResult
-from ccnl_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from tests.knowledge.ccnl_engine.seniority.builders import new_hire
-from tests.knowledge.ccnl_engine.support import regular_period
-
-_I_IV = "salario_anzianita_2025_i_iv"
-_V_VIII = "salario_anzianita_2025_v_viii"
-
-
-def _run(level: str, hired: date, roles: frozenset[str] | None) -> PeriodResult:
-    employment = Employment(
-        ccnl_id="scuole-materne-fism",
-        level_code=level,
-        seniority=new_hire(),
-        pension_fund=NoPensionFund(),
-        contract_type=Permanent(),
-        employment_period=EmploymentPeriod(hired),
-        roles=roles,
-    )
-    return regular_period(ccnl_id="scuole-materne-fism", employment=employment)
-
-
-def _salario(result: PeriodResult) -> list[Decimal]:
-    return [i.amount for i in result.pay_items if "SALARIO_ANZIANITA" in i.item_id]
-
-
-@pytest.mark.census("scuole-materne-fism")
-@pytest.mark.parametrize(
-    ("level", "hired", "roles", "expected"),
-    [
-        ("III", date(2020, 1, 1), {_I_IV}, [Decimal("15.00")]),
-        ("VI", date(2023, 9, 1), {_V_VIII}, [Decimal("20.00")]),
-        ("VI", date(2020, 1, 1), {_I_IV}, [Decimal("15.00")]),
-        ("III", date(2020, 1, 1), {_V_VIII}, [Decimal("20.00")]),
-        ("VI", date(2020, 1, 1), set(), []),
-        ("VI", date(2023, 9, 2), {_V_VIII}, []),
-    ],
-    ids=[
-        "level-iii",
-        "two-years-exactly",
-        "promoted-after-the-day",
-        "demoted-after-the-day",
-        "interrupted-or-another-ente",
-        "short-of-two-years",
-    ],
+from ccnl_engine import PayrollRun
+from ccnl_engine.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.seniority.earned import EarnedIncrements
+from tests.knowledge.ccnl_engine.fism_cases import (
+    NO_ROLES,
+    item,
+    items,
+    school,
 )
-def test_the_salario_di_anzianita_by_the_level_held_on_the_day(
-    level: str, hired: date, roles: set[str], expected: list[Decimal]
+
+pytestmark = pytest.mark.census("scuole-materne-fism")
+
+_I_IV = frozenset({"salario_anzianita_2025_i_iv"})
+_V_VIII = frozenset({"salario_anzianita_2025_v_viii"})
+_THIRTEENTH = PayrollRun.thirteenth(2026, 12)
+
+
+@pytest.mark.parametrize(
+    ("hired", "paid"),
+    [
+        (date(2018, 12, 30), ["27.00", "15.00", "20.00"]),
+        (date(2018, 12, 31), ["15.00", "20.00"]),
+        (date(2023, 8, 31), ["15.00", "20.00"]),
+        (date(2023, 9, 1), ["20.00"]),
+        (date(2023, 9, 2), []),
+    ],
+    ids=["before-2019", "31-december-2018", "31-august-2023", "two-years", "later"],
+)
+def test_the_sums_of_the_three_renewals(hired: date, paid: list[str]) -> None:
+    """Level VI: 62.00 a month for who was hired before 2019."""
+    assert items(school(hired=hired), "SALARIO_ANZIANITA") == [
+        Decimal(amount) for amount in paid
+    ]
+
+
+@pytest.mark.parametrize(
+    ("level", "roles", "paid"),
+    [
+        ("IV", NO_ROLES, "15.00"),
+        ("V", NO_ROLES, "20.00"),
+        ("V", _I_IV, "15.00"),
+        ("IV", _V_VIII, "20.00"),
+        ("IV", _I_IV, "15.00"),
+        ("V", None, "20.00"),
+    ],
+    ids=["iv", "v", "raised-since", "lowered-since", "same-group", "roles-unknown"],
+)
+def test_the_sum_of_2025_is_of_the_level_held_on_the_day(
+    level: str, roles: frozenset[str] | None, paid: str
 ) -> None:
-    """The role states the group of the level held on 1 September 2025."""
-    assert _salario(_run(level, hired, frozenset(roles))) == expected
+    """The level of the run stands for it, unless a role states the other group."""
+    result = school(level=level, week=37, hired=date(2023, 9, 1), roles=roles)
+
+    assert items(result, "SALARIO_ANZIANITA") == [Decimal(paid)]
 
 
-def test_unknown_roles_block_only_a_worker_who_can_qualify() -> None:
-    """Hired by 1 September 2023 the roles matter; hired after, they do not."""
-    veteran = _run("VI", date(2020, 1, 1), None)
-    newcomer = _run("VI", date(2023, 9, 2), None)
+def test_the_thirteenth_and_the_part_time() -> None:
+    """The 13th holds the three sums, half the hours half of them."""
+    hired = date(2018, 1, 1)
+    december = school(hired=hired, run=_THIRTEENTH, month=12)
 
-    assert _salario(veteran) == []
-    assert "roles_unknown" in {i.code for i in veteran.issues}
-    assert _salario(newcomer) == []
-    assert "roles_unknown" not in {i.code for i in newcomer.issues}
+    assert december.period_gross == Decimal("1761.55")
+    assert school(hired=hired, hours=16).period_gross == Decimal("860.78")
+
+
+def test_the_run_asks_the_day_of_the_hire() -> None:
+    """Without it the sums are left out, and the run is not payable."""
+    seniority = SeniorityFact.since(date(2018, 1, 1), SenioritySource.EMPLOYER_RECORDS)
+    result = school(employment_period=None, seniority=seniority)
+    (issue,) = (i for i in result.issues if i.code == "allowance_hire_date_unknown")
+
+    assert result.period_gross == Decimal("1659.55")
+    assert "SALARIO_ANZIANITA_2018, SALARIO_ANZIANITA_2023" in issue.message
+    assert issue.blocks
+
+
+def test_the_frozen_scatti_are_those_of_the_payslip() -> None:
+    """In service on 31 December 2015: 93.00 as stated, or a missing fact."""
+    hired = date(2009, 9, 1)
+    since = SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS)
+    stated = replace(since, earned=EarnedIncrements(3, Decimal("93.00")))
+    paid = school(hired=hired, seniority=stated)
+    codes = {
+        day: {i.code for i in school(hired=day).issues}
+        for day in (date(2015, 12, 31), date(2016, 1, 1))
+    }
+
+    assert item(paid, "seniority") == Decimal("93.00")
+    assert paid.period_gross == Decimal("1814.55")
+    assert "frozen_increments_unknown" in codes[date(2015, 12, 31)]
+    assert "frozen_increments_unknown" not in codes[date(2016, 1, 1)]

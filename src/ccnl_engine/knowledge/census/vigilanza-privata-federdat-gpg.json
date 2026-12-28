@@ -261,11 +261,11 @@
       "discriminant": "non_payment_allowance",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav].alternative",
       "calculation": "src/ccnl_engine: bilateral_funds",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
       ],
-      "remediation": "Recheck the linked test against Art. 21 when the text changes."
+      "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
     {
       "id": "bonus_pdr_agile",
@@ -563,11 +563,11 @@
       "discriminant": "non_payment_allowance",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#parameters.health_funds[ebilav_sanitario].alternative",
       "calculation": "src/ccnl_engine: health_fund",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
         "tests/mutation/ccnl_engine/fund/test_federdat_funds.py::test_the_guards_owe_the_elements_once_a_month"
       ],
-      "remediation": "Recheck the linked test against Art. 64 when the text changes."
+      "remediation": "OPEN: the element is paid apart, once a month. Its clause puts it in the retribuzione di fatto of art. 125 and not in the normale retribuzione of art. 118, the base of the overtime and of the 13th; the pay of the sickness names the retribuzione di fatto. Read for each institute which of the two it names, then put the element in those of art. 125 alone."
     },
     {
       "id": "higher_duties_temporary",
@@ -790,9 +790,11 @@
       "discriminant": "rest_day",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_shift_replacement",
@@ -820,9 +822,13 @@
       "discriminant": "weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_assembly_all",
@@ -1381,9 +1387,12 @@
       "discriminant": "holiday_overtime",
       "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-federdat-gpg.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/ccnl_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted rule, but no collected GPG-specific test proves this variant; add an exact pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_vigilanza_federdat_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "sunday_holiday_holiday_work",

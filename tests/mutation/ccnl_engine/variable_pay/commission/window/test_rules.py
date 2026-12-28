@@ -18,6 +18,8 @@ from ccnl_engine.variable_pay.commission.window.rules import (
     field_of,
     month_commissions,
     reads_average_only,
+    role_leave_average,
+    suspension_average,
     window_amount,
 )
 from ccnl_engine.variable_pay.inputs import BonusEvent
@@ -192,3 +194,73 @@ def test_a_negative_amount_is_refused(name: str) -> None:
     with pytest.raises(InvalidInputError) as raised:
         CommissionFacts(**{name: Decimal("-0.01")})
     assert raised.value.field == f"CommissionFacts.{name}"
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "request_", "average"),
+    [
+        (_COMMERCIO, _request("4", _ALL), Decimal(1)),
+        (_COMMERCIO, _request("OV1"), None),
+        (_COMMERCIO, _request(), Decimal(0)),
+        (_COOPERATIVE, _request("2", _ALL, roles=_VP), Decimal(1)),
+        (_COOPERATIVE, _request("3", CommissionFacts(), roles=_VP), None),
+        (_COOPERATIVE, _request("2", roles=_VP), None),
+        (_COOPERATIVE, _request("2"), Decimal(0)),
+        (_COOPERATIVE, _request("1", roles=_VP), Decimal(0)),
+        (_BARE, _request("4"), Decimal(0)),
+    ],
+    ids=[
+        "level-4",
+        "unstated-OV1",
+        "no-commissions",
+        "vp",
+        "vp-without-the-average",
+        "vp-without-facts",
+        "not-a-vp",
+        "vp-of-another-level",
+        "no-rules",
+    ],
+)
+def test_the_tfr_of_a_suspension_reads_the_twelve_months(
+    ccnl: CCNL, request_: PeriodCalculationRequest, average: Decimal | None
+) -> None:
+    """Art. 2120 c. 3 c.c., whatever the CCNL pays in the absence."""
+    assert suspension_average(ccnl, request_) == average
+
+
+_CHIMICA = load_ccnl("chimica-farmaceutica-federchimica")
+_SALES = frozenset({"operatore_vendita"})
+_HUNDRED = CommissionFacts(twelve_month_average=Decimal(100))
+
+
+@pytest.mark.census("chimica-farmaceutica-federchimica")
+@pytest.mark.parametrize(
+    ("ccnl", "request_", "average"),
+    [
+        (_CHIMICA, _request("D1", _HUNDRED, roles=_SALES), "100"),
+        (_CHIMICA, _request("D1", roles=_SALES), "0"),
+        (_CHIMICA, _request("D1", _HUNDRED), "0"),
+        (_COOPERATIVE, _request("2", _HUNDRED, roles=_VP), "0"),
+        (_COMMERCIO, _request("4", _ALL), "0"),
+    ],
+    ids=["role", "unstated", "no-role", "thirteenth-only", "level"],
+)
+def test_the_ferie_of_a_role(
+    ccnl: CCNL, request_: PeriodCalculationRequest, average: str
+) -> None:
+    """Chimica, Appendix 3 art. 31 point 1; a level of Commercio reads its own."""
+    assert role_leave_average(ccnl, request_) == Decimal(average)
+
+
+def test_the_ferie_alone_read_the_average() -> None:
+    """A clause on the ferie only: the average is no amount to refuse."""
+    work = _CHIMICA.work_rules
+    assert work is not None
+    assert work.commission_levels is not None
+    levels = work.commission_levels.model_copy(update={"runs": ("leave",)})
+    changed = work.model_copy(update={"commission_levels": levels})
+    ccnl = _CHIMICA.model_copy(update={"work_rules": changed})
+    request = _request("D1", _HUNDRED, roles=_SALES)
+    check_commission(ccnl, request)
+    assert field_of(ccnl, request, Window.LEAVE) == "twelve_month_average"
+    assert field_of(ccnl, request, Window.THIRTEENTH) is None

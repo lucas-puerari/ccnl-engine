@@ -64,6 +64,12 @@ class NoticeBand(BaseModel):
             caso di adozione della settimana corta, il sabato [...] non
             lavorati saranno considerati giorni lavorativi", each a sixth of
             the weekly hours).
+        month_working_days: With :attr:`working_days`, the days of a month
+            their pay is of on a five-day week, in place of 22 (Area
+            comunicazione art. 63: "la retribuzione delle ore lavorative
+            mancanti", eight a day and 173 a month: 173 / 8 = 21.625); six
+            fifths of them on six days, 25.95 in place of 26, since a day is
+            then of six hours and forty minutes.  ``None`` keeps 22 and 26.
         tfr_base: Whether the indemnity of the band is in the TFR base, in
             place of :attr:`.NoticeRules.tfr_base` (Metalmeccanico
             artigianato: art. 67 of the impiegati says so, art. 62 of the
@@ -102,6 +108,7 @@ class NoticeBand(BaseModel):
     working_days: bool = False
     six_day_week: bool = False
     saturday_counts: bool = False
+    month_working_days: Decimal | None = Field(default=None, gt=Decimal(0))
     tfr_base: bool | None = None
     grounds: tuple[DismissalGround, ...] = ()
     completed_months: bool = False

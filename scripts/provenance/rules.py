@@ -62,6 +62,8 @@ KNOWLEDGE_DIR: Final = (
     Path(__file__).resolve().parents[2] / "src" / "ccnl_engine" / "knowledge"
 )
 STATUSES: Final = ("verified", "derived", "assumed", "missing")
+#: Readiness of a CCNL whose values were checked, by an AI model or a person.
+CLEARED: Final = ("ai_verified", "human_verified")
 #: Code prefix of the overtime bands; other bands are ordinary work supplements.
 OVERTIME_PREFIX: Final = "OT_"
 
@@ -123,6 +125,7 @@ _NAMED_BLOCKS: Final[dict[str, _Blocks]] = {
         ("disability_permit", ("disability_permits",), False),
         ("extraordinary_leave", ("extraordinary_leave",), False),
         ("injury", ("workplace_injury",), False),
+        ("wage_guarantee", ("weather_stop",), False),
     ),
 }
 #: CCNL work rules read by every run that needs them: key and capabilities.
@@ -224,6 +227,27 @@ def _level_rules(file: str, level: dict[str, object]) -> Iterator[PayableRule]:
         yield _rule(file, path, ("base_salary",), record)
 
 
+def _accrual_rules(file: str, params: Mapping[str, Any]) -> Iterator[PayableRule]:
+    """Yield the clauses on the fraction of a month of the extra months.
+
+    Yields:
+        The general clause, ``missing`` without one, that of each category
+        and that of the fixed terms.
+    """
+    accrual = params.get("accrual_rule")
+    if isinstance(accrual, dict):
+        yield _rule(file, "accrual_rule", ("base_salary",), accrual.get("provenance"))
+    else:
+        yield PayableRule(file, "accrual_rule", ("base_salary",), "missing")
+    for category, rule in (params.get("accrual_rule_by_category") or {}).items():
+        path = f"accrual_rule_by_category[{category}]"
+        yield _rule(file, path, ("base_salary",), rule.get("provenance"))
+    fixed = params.get("accrual_rule_fixed_term")
+    if isinstance(fixed, dict):
+        record = fixed.get("provenance")
+        yield _rule(file, "accrual_rule_fixed_term", ("base_salary",), record)
+
+
 def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     """Yield the payable rules of one CCNL file.
 
@@ -251,22 +275,19 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     for period in _periods(params.get("additional_months")):
         path = f"additional_months[{period.get('valid_from')}]"
         yield _rule(file, path, ("base_salary",), period.get("provenance"))
-    accrual = params.get("accrual_rule")
-    if isinstance(accrual, dict):
-        yield _rule(file, "accrual_rule", ("base_salary",), accrual.get("provenance"))
-    else:
-        yield PayableRule(file, "accrual_rule", ("base_salary",), "missing")
-    for category, rule in (params.get("accrual_rule_by_category") or {}).items():
-        path = f"accrual_rule_by_category[{category}]"
-        yield _rule(file, path, ("base_salary",), rule.get("provenance"))
+    yield from _accrual_rules(file, params)
     raccordo = params.get("raccordo_element")
     if isinstance(raccordo, dict):
         record = raccordo.get("provenance")
         yield _rule(file, "raccordo_element", ("base_salary",), record)
     yield from _hourly_rules(file, params.get("hourly_pay"))
     yield from _percentage_rules(file, params.get("service_percentage"))
+    home_work = params.get("home_work")
+    if isinstance(home_work, dict):
+        yield _rule(file, "home_work", ("base_salary",), home_work.get("provenance"))
     yield from _work_rules(file, data.get("work_rules"))
     yield from _leave_rules(file, data.get("work_rules"))
+    yield from _subsector_rules(file, data.get("work_rules"))
     yield from _overtime_rules(file, data.get("work_rules"))
     yield from _supplement_rules(file, data.get("work_rules"))
     yield from _fund_rules(file, params.get("employer_funds"))
@@ -275,6 +296,9 @@ def ccnl_rules(file: str, data: Mapping[str, object]) -> Iterator[PayableRule]:
     if isinstance(fund, dict):
         record = fund.get("provenance")
         yield _rule(file, "solidarity_fund", _INPS, record)
+    for index, entry in enumerate(params.get("solidarity_funds", ())):
+        path = f"solidarity_funds[{index}]"
+        yield _rule(file, path, _INPS, entry.get("provenance"))
     assistance = params.get("assistance_contribution")
     if isinstance(assistance, dict):
         record = assistance.get("provenance")
@@ -332,7 +356,32 @@ def _work_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
             yield _rule(file, path, capabilities, block.get("provenance"))
 
 
-def _leave_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
+def _subsector_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
+    """Yield the allowances, the yearly bonus and the leave of each sub-sector.
+
+    Yields:
+        One ``base_salary`` rule per allowance of a level and for the bonus,
+        and the leave rules as for the CCNL (:func:`_leave_rules`).
+    """
+    rules = work_rules if isinstance(work_rules, dict) else {}
+    sectors = rules.get("subsector_rules")
+    for code, own in sectors.items() if isinstance(sectors, dict) else ():
+        if not isinstance(own, dict):
+            continue
+        prefix = f"work_rules.subsector_rules[{code}]"
+        for level, allowances in (own.get("allowances_by_level") or {}).items():
+            for allowance in allowances:
+                path = f"{prefix}.allowances[{level}][{allowance.get('code')}]"
+                yield _rule(file, path, ("base_salary",), allowance.get("provenance"))
+        if isinstance(bonus := own.get("holiday_bonus"), dict):
+            path = f"{prefix}.holiday_bonus"
+            yield _rule(file, path, ("base_salary",), bonus.get("provenance"))
+        yield from _leave_rules(file, own, f"{prefix}.leave_rules")
+
+
+def _leave_rules(
+    file: str, work_rules: object, prefix: str = "work_rules.leave_rules"
+) -> Iterator[PayableRule]:
     """Yield the leave accrual rules and the residual basis of a CCNL.
 
     The yearly ferie days alone pay nothing: only a CCNL that states how
@@ -347,7 +396,6 @@ def _leave_rules(file: str, work_rules: object) -> Iterator[PayableRule]:
     rules = work_rules if isinstance(work_rules, dict) else {}
     leave = rules.get("leave_rules")
     leave = leave if isinstance(leave, dict) else {}
-    prefix = "work_rules.leave_rules"
     accrual = leave.get("ferie_accrual")
     if isinstance(accrual, dict):
         record = accrual.get("provenance")

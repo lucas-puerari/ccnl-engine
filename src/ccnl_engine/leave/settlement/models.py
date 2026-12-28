@@ -59,9 +59,13 @@ class SettlementTerms:
         premiums: Premium the hours of a bucket are paid with on top of
             the quota (the overtime premium of the flexibility permits).
         ferie_day_extra: Amount added to each residual day of ferie on top
-            of its share of the monthly pay (Assaeroporti G24 c. 4).
+            of its share of the monthly pay (Assaeroporti G24 c. 4; Chimica
+            art. 10, the average shift premium).
+        hours_shares: What a day left of a bucket is worth in days of the pay
+            in force, by the hours it matured at; one for the buckets not in it.
         recover_excess: Whether the employer withholds the ferie taken beyond
             the accrual, where the CCNL allows it; ``None`` when not stated.
+        outside_tfr: The elements of ``monthly_pay`` the TFR leaves out.
     """
 
     leave: LeaveTerms
@@ -78,6 +82,8 @@ class SettlementTerms:
     premiums: Mapping[LeaveBucket, Decimal] = field(default_factory=dict)
     ferie_day_extra: Decimal = Decimal(0)
     recover_excess: bool | None = None
+    hours_shares: Mapping[LeaveBucket, Decimal] = field(default_factory=dict)
+    outside_tfr: Decimal = Decimal(0)
 
 
 @dataclass(frozen=True)

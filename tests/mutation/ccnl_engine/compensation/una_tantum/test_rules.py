@@ -29,6 +29,7 @@ def _request(hired: date) -> PeriodCalculationRequest:
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2025, month=9),
+            employer=SimpleNamespace(subsector=None),
             payment_date=date(2025, 9, 27),
             level_code="IV",
             employment_period=EmploymentPeriod(hired),
@@ -44,6 +45,15 @@ def test_a_hire_of_the_year_of_payment_is_taxed_with_the_run() -> None:
     events, _ = una_tantum_events(_request(date(2025, 1, 1)), _FIAIP, RunKind.REGULAR)
     assert [(e.reference_period, e.amount) for e in events] == [
         (PeriodId(2025, 4), Decimal("25.00"))
+    ]
+
+
+def test_an_una_tantum_is_out_of_the_tfr_base() -> None:
+    """Hired in 2023: 12 of 16 months of 2024, 4 of 2025; art. 178 leaves both out."""
+    events, _ = una_tantum_events(_request(date(2023, 1, 1)), _FIAIP, RunKind.REGULAR)
+    assert [(e.reference_period, e.amount, e.in_tfr_base) for e in events] == [
+        (PeriodId(2024, 12), Decimal("75.00"), False),
+        (PeriodId(2025, 4), Decimal("25.00"), False),
     ]
 
 
@@ -83,7 +93,7 @@ def _una(**fields: Any) -> UnaTantum:  # noqa: ANN401
     ("paid_in", "amounts", "message"),
     [
         (date(2025, 3, 2), {"A": Decimal(1)}, "first day"),
-        (date(2025, 3, 1), {}, "above zero"),
+        (date(2025, 3, 1), {}, "one table"),
         (date(2025, 3, 1), {"A": Decimal(0)}, "above zero"),
     ],
 )
@@ -130,6 +140,7 @@ def _may_2026(
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2026, month=5),
+            employer=SimpleNamespace(subsector=None),
             payment_date=date(2026, 5, 27),
             level_code="IV",
             employment_period=EmploymentPeriod(hired),
@@ -194,6 +205,7 @@ def _january_2026(hired: date) -> PeriodCalculationRequest:
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2026, month=1),
+            employer=SimpleNamespace(subsector=None),
             payment_date=date(2026, 1, 27),
             level_code="C2",
             employment_period=EmploymentPeriod(hired),
@@ -335,6 +347,7 @@ def test_a_whole_una_tantum_needs_the_employment_period() -> None:
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2027, month=1),
+            employer=SimpleNamespace(subsector=None),
             level_code="4",
             contract_type=None,
             employment_period=None,
@@ -360,6 +373,7 @@ def test_a_whole_una_tantum_paid_within_its_period_ends_with_the_service() -> No
         "PeriodCalculationRequest",
         SimpleNamespace(
             period_id=PeriodId(year=2024, month=10),
+            employer=SimpleNamespace(subsector=None),
             payment_date=date(2024, 10, 27),
             level_code="A",
             employment_period=EmploymentPeriod(date(2024, 9, 1), date(2024, 10, 20)),
@@ -378,6 +392,7 @@ def test_a_whole_una_tantum_paid_within_its_period_ends_with_the_service() -> No
 
 def _crafted(
     period: EmploymentPeriod,
+    subsector: str | None = None,
     **fields: Any,  # noqa: ANN401
 ) -> list[Decimal]:
     """Return what an una tantum of 12.00 for the year 2024 pays in March 2025.
@@ -392,6 +407,7 @@ def _crafted(
     parameters = _FIAIP.parameters.model_copy(update={"una_tantum": (una,)})
     request = SimpleNamespace(
         period_id=PeriodId(year=2025, month=3),
+        employer=SimpleNamespace(subsector=subsector),
         payment_date=date(2025, 3, 27),
         level_code="A",
         employment_period=period,
@@ -451,6 +467,7 @@ def test_a_whole_una_tantum_follows_the_hours_and_the_months_served(
     """Autoscuole level 4, January 2027: 500.00, half of it on 20 hours of 40."""
     request = SimpleNamespace(
         period_id=PeriodId(year=2027, month=1),
+        employer=SimpleNamespace(subsector=None),
         payment_date=date(2027, 1, 27),
         level_code="4",
         contract_type=None,
@@ -467,3 +484,35 @@ def test_a_whole_una_tantum_follows_the_hours_and_the_months_served(
     assert [(e.reference_period, e.amount) for e in events] == [
         (reference, Decimal(amount))
     ]
+
+
+@pytest.mark.parametrize(
+    ("fields", "subsector", "paid"),
+    [
+        ({}, None, True),
+        ({}, "travel", True),
+        ({"subsectors": ("travel",)}, "travel", True),
+        ({"subsectors": ("travel",)}, "hotels", False),
+        ({"subsectors": ("travel",)}, None, False),
+        ({"excluded_subsectors": ("travel",)}, "travel", False),
+        ({"excluded_subsectors": ("travel",)}, "hotels", True),
+        ({"excluded_subsectors": ("travel",)}, None, True),
+    ],
+)
+def test_an_una_tantum_of_some_sub_sectors(
+    fields: dict[str, tuple[str, ...]],
+    subsector: str | None,
+    paid: bool,
+) -> None:
+    """Paid by the sub-sectors it names, or by every one it does not exclude."""
+    period = EmploymentPeriod(date(2023, 1, 1))
+
+    amounts = _crafted(period, subsector, **fields)
+
+    assert amounts == ([Decimal("12.00")] if paid else [])
+
+
+def test_the_sub_sectors_are_named_or_excluded() -> None:
+    """Not both: the two lists would contradict each other."""
+    with pytest.raises(ValidationError, match="not both"):
+        _una(subsectors=("a",), excluded_subsectors=("b",))

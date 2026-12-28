@@ -500,6 +500,24 @@
       "remediation": "Test the Art. 19 18%/22%/30% weekly bands and thresholds in this CCNL, including actual pay; no collected full-band scenario."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Arts. 19, 20 and 22 (CNEL 192160, PDF pp. 86, 88 and 90)"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[vetro-meccanizzato-assovetro]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_glass_shift_worker_has_the_sunday_premium_by_day"
+      ],
+      "remediation": "Recheck: not festive with a compensatory rest. Out of the shifts 18%, 22% and 30%, at night 50%; in shifts 38%, at night 58%."
+    },
+    {
       "id": "overtime_time_bank",
       "institute": "overtime",
       "variant": "time_bank",
@@ -1083,6 +1101,24 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test the Art. 23 Sunday-coincidence 1/25 payment for this CCNL; the generic divisor alone does not establish this condition."
+    },
+    {
+      "id": "sunday_work_ordinary_hours_with_rest",
+      "institute": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Arts. 19 and 20 (CNEL 192160, PDF pp. 86 and 88)"
+      },
+      "discriminant": "HolidayWorkEvent.kind",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[vetro-meccanizzato-assovetro]",
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_glass_shift_worker"
+      ],
+      "remediation": "Recheck the 10%, and the 38% of the role turnista, the premium alone."
     },
     {
       "id": "termination_notice_just_cause",

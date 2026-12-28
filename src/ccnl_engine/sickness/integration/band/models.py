@@ -2,25 +2,19 @@
 
 from __future__ import annotations
 
-import math
 from datetime import date
 from decimal import Decimal
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.provenance.source.rule.models import RuleProvenance
-from ccnl_engine.sickness.window.rules import months_after
+from ccnl_engine.sickness.window.rules import day_after_months
 
 __all__ = [
-    "ContractShareComporto",
     "SicknessDayBand",
     "SicknessSeniorityBand",
     "SicknessTermBand",
 ]
-
-#: Days of a contractual month, as in the bands of the CCNL that use it.
-_MONTH = 30
 
 
 class SicknessDayBand(BaseModel):
@@ -100,8 +94,12 @@ class SicknessSeniorityBand(BaseModel):
             day of an extra step takes its rate, not the one of its illness.
         full_pay_months: ``full_pay_days`` in calendar months, for a single
             illness in the window (Commercio protocol 1 art. 12: 5 months);
-            stated with ``comporto_months`` and ``window_months``.
+            stated with ``window_months`` and one of the two below or both.
         comporto_months: ``comporto_days`` in calendar months, likewise.
+        treatment_months: The end of the last of the ``steps`` in calendar
+            months from the first day of the illness, where the comporto does
+            not end them (Logistica art. 63 A cc. 7 and 12: 3 months in full
+            and 5 at half, a comporto of 245 days).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -120,12 +118,20 @@ class SicknessSeniorityBand(BaseModel):
     extra_steps: tuple[SicknessDayBand, ...] = ()
     full_pay_months: int | None = Field(default=None, ge=1)
     comporto_months: int | None = Field(default=None, ge=1)
+    treatment_months: int | None = Field(default=None, ge=1)
 
     @model_validator(mode="after")
     def _months_together(self) -> Self:
-        stated = {self.full_pay_months is None, self.comporto_months is None}
-        if len(stated) > 1 or (self.comporto_months and self.window_months is None):
-            msg = "full_pay_months and comporto_months go together, with window_months"
+        end = self.comporto_months or self.treatment_months
+        stated = {self.full_pay_months is None, end is None}
+        if len(stated) > 1 or (end and self.window_months is None):
+            msg = (
+                "full_pay_months goes with comporto_months or treatment_months, "
+                "and window_months"
+            )
+            raise ValueError(msg)
+        if self.treatment_months and not (self.steps and self.steps[-1].day_until):
+            msg = "treatment_months is the end of the last of the steps"
             raise ValueError(msg)
         return self
 
@@ -134,11 +140,20 @@ class SicknessSeniorityBand(BaseModel):
 
         Returns:
             The band with the full pay, the comporto and the steps that start
-            or end with them on the days of the calendar months.
+            or end with them on the days of the calendar months.  A comporto
+            in days keeps its own.
         """
-        full = (months_after(first, self.full_pay_months or 0) - first).days
-        comporto = (months_after(first, self.comporto_months or 0) - first).days
+
+        def days(months: int) -> int:
+            return (day_after_months(first, months) - first).days
+
+        full, comporto = days(self.full_pay_months or 0), self.comporto_days
+        if self.comporto_months:
+            comporto = days(self.comporto_months)
         moved = {self.full_pay_days + 1: full + 1, self.comporto_days + 1: comporto + 1}
+        if self.treatment_months:
+            last = self.steps[-1].day_until or 0
+            moved[last] = days(self.treatment_months) + 1
         steps = tuple(
             step.model_copy(
                 update={
@@ -206,35 +221,6 @@ class SicknessSeniorityBand(BaseModel):
         """
         steps = self.serious_steps if serious and self.serious_steps else self.steps
         return next((s.integration_rate for s in steps if s.holds(count)), None)
-
-
-class ContractShareComporto(BaseModel):
-    """Comporto of a fixed-term contract as a part of its planned length.
-
-    Autoscuole art. 41 c. 14: "complessivamente pari ad un terzo della durata
-    del contratto a termine con un minimo di 60 giorni"; the pay of the
-    company "cessa alla scadenza del periodo di comporto".
-
-    Attributes:
-        divisor: The part, as the number the length is divided by (3).
-        minimum_days: Days of the comporto at least.
-        provenance: The clause.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    divisor: int = Field(ge=1)
-    minimum_days: int = Field(ge=1)
-    provenance: RuleProvenance
-
-    def days(self, months: int) -> int:
-        """Return the comporto of a contract of ``months``.
-
-        Returns:
-            The part of its months of 30 days, a fraction as a whole day, at
-            least the minimum.
-        """
-        return max(self.minimum_days, math.ceil(months * _MONTH / self.divisor))
 
 
 class SicknessTermBand(SicknessSeniorityBand):

@@ -19,12 +19,25 @@ class TravelHoursTiers(BaseModel):
     not an "indennità" of art. 51 c. 5 TUIR: none of it is exempt, and it
     enters no TFR base.
 
+    Metalmeccanica Federmeccanica art. 7 pays every hour outside the working
+    hours "un importo pari all'85 per cento", with no first hours whole: zero.
+    It is a "compenso per il tempo di viaggio", apart from the "indennità di
+    trasferta" of the same article, so it is read as wage; the other reading
+    puts it under the exempt cap of the trasferta.
+
     Attributes:
         whole_hours: Hours of travel of the day paid whole, those travelled
             within the working hours (``travel_hours_at_work``) first; the
-            later ones are paid ``CcnlTravelAllowance.travel_hours_share``.
+            later ones are paid ``CcnlTravelAllowance.travel_hours_share``;
+            zero when that share pays them all.
+        excluded_role: Role (``Employment.roles``) without that pay
+            (Federmeccanica: "ad esclusione del personale direttivo").
+        quiet_levels: Levels of that personnel for sure: hours not stated
+            raise no notice, hours stated are paid unless the role is held.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    whole_hours: Decimal = Field(gt=0)
+    whole_hours: Decimal = Field(ge=0)
+    excluded_role: str | None = None
+    quiet_levels: tuple[str, ...] = ()

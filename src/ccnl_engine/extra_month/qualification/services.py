@@ -18,17 +18,25 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.accrual.rules import unaccrued_days
+from ccnl_engine.calendar.holiday.loaders import load_national_holidays
 from ccnl_engine.employment.category.models import parse_worker_category
 from ccnl_engine.event.facade import AbsenceEvent
-from ccnl_engine.extra_month.days import absence_days
 from ccnl_engine.extra_month.injury.rules import late_injury_days
 from ccnl_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
     ExtraMonthAccrual,
     MonthAccrualRule,
 )
+from ccnl_engine.extra_month.schedule.rules import due_at_the_end
+from ccnl_engine.extra_month.sickness.rules import late_sickness_days
+from ccnl_engine.extra_month.unpaid.rules import (
+    deducts_unpaid_periods,
+    unpaid_days,
+    unplaced_days,
+)
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 from ccnl_engine.run.models import PayrollRun
+from ccnl_engine.sickness.cumulation.worker import worker_facts
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -39,11 +47,14 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.employment.fact.inputs import WorkPattern
+    from ccnl_engine.employment.inputs import Employment
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.event.facade import WorkEvent
     from ccnl_engine.extra_month.parental.services import KindDays
     from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
-    from ccnl_engine.seniority.inputs import SeniorityFact
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.sickness.cumulation.worker import SicknessWorker
+    from ccnl_engine.sickness.models import SicknessEpisode
 
 
 __all__ = [
@@ -51,6 +62,7 @@ __all__ = [
     "accrual_rule_id",
     "month_accrual_rule",
     "non_accruing_days",
+    "run_non_accruing_days",
     "termination_settlements",
     "unknown_accrual_days",
     "worker_accrual_rule",
@@ -60,52 +72,76 @@ __all__ = [
 def non_accruing_days(
     events: Iterable[WorkEvent],
     ccnl: CCNL | None = None,
-    seniority: SeniorityFact | None = None,
+    worker: SicknessWorker | None = None,
+    recorded: Iterable[SicknessEpisode] = (),
 ) -> frozenset[date]:
     """Return the days of the year's absences that suspend accrual.
 
     Args:
         events: Every event of the year, of any run.
         ccnl: The contract, whose clauses may end the accrual of a long
-            injury and suspend it in an unpaid parental leave.
-        seniority: The recognised seniority, for an injury clause that ends
-            the accrual by seniority.
+            injury or sickness and suspend it in an unpaid parental leave.
+        worker: The facts of a clause by seniority or within the comporto.
+        recorded: The sickness episodes the opening state records.
 
     Returns:
         Every calendar day of an :class:`AbsenceEvent` with
         ``suspends_accrual`` set, of an extraordinary leave and a recall to
-        arms, which accrue no 13th (``unaccrued_days``), and of a work
-        injury past the days its clause sets (``late_injury_days``).
+        arms, which accrue no 13th (``unaccrued_days``), of a work injury
+        past the days its clause sets (``late_injury_days``) and of a
+        sickness past the comporto (``late_sickness_days``).
     """
+    events = tuple(events)
     return (
         _absence_days(events, suspends=True)
         | unaccrued_days(events, ccnl)
-        | late_injury_days(events, ccnl, seniority)
+        | late_injury_days(events, ccnl, None if worker is None else worker.seniority)
+        | late_sickness_days(events, recorded, ccnl, worker)
     )
 
 
-def unknown_accrual_days(events: Iterable[WorkEvent]) -> frozenset[date]:
+def run_non_accruing_days(
+    request: PeriodCalculationRequest, ccnl: CCNL
+) -> frozenset[date]:
+    """Return the days of the absences one run knows that suspend accrual.
+
+    Returns:
+        Its :func:`non_accruing_days`, recorded too, and :func:`unpaid_days`.
+    """
+    recorded = request.opening_state.accrual.sickness_episodes
+    worker = worker_facts(request, load_national_holidays())
+    days = non_accruing_days(request.events, ccnl, worker, recorded)
+    return days | unpaid_days(request.events, ccnl, request)
+
+
+def unknown_accrual_days(
+    events: Iterable[WorkEvent],
+    ccnl: CCNL | None,
+    worker: PeriodCalculationRequest | Employment,
+) -> frozenset[date]:
     """Return the days of the year's absences whose suspension is not stated.
 
     Args:
         events: Every event of the year, of any run.
+        ccnl: The contract, whose clause may decide in place of the caller.
+        worker: Who states the hours and the days of the week.
 
     Returns:
-        Every calendar day of an :class:`AbsenceEvent` whose
-        ``suspends_accrual`` is ``None``.
+        Every day of an :class:`AbsenceEvent` of unstated ``suspends_accrual``;
+        the :func:`unplaced_days` alone under a clause on the unpaid periods.
     """
+    if ccnl is not None and deducts_unpaid_periods(ccnl):
+        return unplaced_days(events, ccnl, worker)
     return _absence_days(events, suspends=None)
 
 
 def _absence_days(
     events: Iterable[WorkEvent], *, suspends: bool | None
 ) -> frozenset[date]:
-    days: set[date] = set()
-    for event in events:
-        if isinstance(event, AbsenceEvent) and event.suspends_accrual is suspends:
-            last = event.end_date or event.event_date
-            days |= absence_days(event.event_date, last)
-    return frozenset(days)
+    absences = (e for e in events if isinstance(e, AbsenceEvent))
+    return frozenset(
+        d for e in absences if e.suspends_accrual is suspends for d in e.days
+    )
 
 
 def termination_settlements(
@@ -133,7 +169,8 @@ def termination_settlements(
     ``rule``; the days of ``unknown_days`` count as accruing and mark
     an accrual they change as undetermined, the months ``pattern``
     does not work accrue nothing, and the days of ``kind_days`` accrue
-    nothing of their extra month only.
+    nothing of their extra month only.  An end in the probation pays no
+    quattordicesima when ``rule`` says so.
 
     Returns:
         The accruals keyed by the ``run_id`` of the termination month's
@@ -159,7 +196,7 @@ def termination_settlements(
         )
 
     accruals: list[ExtraMonthAccrual] = []
-    for extra in calendar.extra_months:
+    for extra in due_at_the_end(calendar, employment_period, ended_on, rule):
         paid_after = dates.get(extra.kind.value, ended_on) > ended_on
         if extra.payment_month < ended_on.month:
             if paid_after:
@@ -253,9 +290,11 @@ def _month_rule(
         source=f"CCNL {ccnl.meta.name}: {section or 'accrual clause'}",
         comparison=stored.comparison,
         working_days=stored.working_days,
+        unpaid_deducted=stored.unpaid_periods_deducted,
         rule=rule or accrual_rule_id(ccnl),
         provenance=stored.provenance,
         valid_from=stored.valid_from,
         previous=None if previous is None else _month_rule(ccnl, previous, rule),
         fourteenth=None if fourteenth is None else _month_rule(ccnl, fourteenth, rule),
+        fourteenth_after_probation=stored.fourteenth_after_probation,
     )

@@ -21,11 +21,28 @@ if TYPE_CHECKING:
 
 _ZERO = Decimal(0)
 
-__all__ = ["DISCIPLINARY_SUSPENSION", "AbsenceEvent", "SickLeaveEvent"]
+__all__ = [
+    "DISCIPLINARY_SUSPENSION",
+    "IMPUTABLE_ABSENCE",
+    "MISCONDUCT_REASONS",
+    "UNJUSTIFIED_ABSENCE",
+    "AbsenceEvent",
+    "SickLeaveEvent",
+]
 
 
 #: Reason of an absence that is a disciplinary suspension.
 DISCIPLINARY_SUSPENSION = "disciplinary_suspension"
+#: Reason of an absence the worker has not justified.
+UNJUSTIFIED_ABSENCE = "unjustified_absence"
+#: Reason of an absence of another cause imputable to the worker.
+IMPUTABLE_ABSENCE = "imputable_to_worker"
+#: The absences the worker's own conduct brings about: none is a leave.
+MISCONDUCT_REASONS = frozenset((
+    DISCIPLINARY_SUSPENSION,
+    UNJUSTIFIED_ABSENCE,
+    IMPUTABLE_ABSENCE,
+))
 
 
 @dataclass(frozen=True)
@@ -37,12 +54,13 @@ class AbsenceEvent:
         hours: Number of absent hours.  Must be > 0.
         hourly_rate: Rate at which the pay is deducted in EUR, above 0;
             reported as caller-supplied.  ``None`` (the default) derives the
-            deduction from the CCNL absence rule when it is sourced: ``hours``
-            at the hourly quota of a ``by_hourly`` CCNL, ``working_days`` at
-            the daily quota of a CCNL with a daily divisor; otherwise the run
-            is rejected.  A month without any work or pay needs none
-            (``no_pay_due``).  An amount stated here is never limited: above
-            the pay of the run it is rejected.
+            deduction from the CCNL when it is sourced: ``working_days`` at
+            the daily quota of a CCNL with a daily divisor, ``hours`` without
+            them at its hourly quota, the hours of one date up to its daily
+            quota, or over the hours of the month of a ``by_month_hours``
+            CCNL; otherwise the run is rejected.  A month without any work or
+            pay needs none (``no_pay_due``).  An amount stated here is never
+            limited: above the pay of the run it is rejected.
         end_date: Last day of the absence range.  ``None`` for single-day
             absences where ``event_date`` is both start and end.
             When set must be >= ``event_date``.
@@ -56,6 +74,11 @@ class AbsenceEvent:
             days count as accruing, and a rateo they could change has a
             ``missing_fact`` blocker, unless the CCNL names the ``reason`` as
             out of the seniority.
+            A CCNL that takes the periods without pay off the
+            extra months (``parameters.accrual_rule.unpaid_periods_deducted``,
+            Turismo art. 160 c. 3) decides by itself: the days absent whole
+            accrue none, whatever is stated here; an absence worth a day or
+            more that does not fill its days is still asked.
         no_pay_due: ``True`` when no pay at all is due for every calendar
             day of the absence (aspettativa senza assegni): the days leave
             the days of the art. 13 TUIR deductions (AdE circ. 15/E/2007 par.
@@ -76,18 +99,26 @@ class AbsenceEvent:
             162 and FIPE art. 134 count it so for the ferie), Mondays to
             Fridays for ``by_22``.  Five days for a week of a ``by_26`` CCNL
             have a notice and are deducted as stated.  ``None`` for an
-            absence of hours.
+            absence of hours, spread evenly over its dates.
         reason: Why the worker is absent, when the CCNL names absences of
             that reason (``AbsenceRules.reasons``): paid in part, e.g.
             ``child_sickness``, the deduction is the pay less that share; out
             of the seniority, e.g. ``drug_rehabilitation``, the days suspend
-            the accrual.  The run where such a leave ends asks for
+            the accrual; taken off a smaller pay, e.g. ``strike``.  The run
+            where such an unpaid leave ends asks for
             ``Employment.seniority`` without it; a leave that ends on the
             last day of a month gives no such notice, since it may go on and
             the state keeps no absence for the next run to see.
-            :data:`DISCIPLINARY_SUSPENSION` for a suspension as a sanction: a
-            CCNL may owe no holiday pay in it.  ``None`` for an unpaid absence
-            of a reason not stated.
+            :data:`DISCIPLINARY_SUSPENSION` for a suspension as a sanction,
+            :data:`UNJUSTIFIED_ABSENCE` and :data:`IMPUTABLE_ABSENCE`: a CCNL
+            may owe no holiday pay in them.  ``None`` for an unpaid absence of
+            a reason not stated.
+        child_born_on: Birth of the sick child, for a public employee: the
+            agreements pay the leave up to a birthday.  ``None`` for any other
+            absence, not known for the sickness of a child.
+        child_paid_days_before: Calendar days of the year of that child the
+            administrations of the two parents already paid for its sickness,
+            read with ``child_born_on``.
     """
 
     event_date: date
@@ -98,6 +129,8 @@ class AbsenceEvent:
     no_pay_due: bool | None = None
     working_days: int | None = None
     reason: str | None = None
+    child_born_on: date | None = None
+    child_paid_days_before: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "absence"
@@ -116,6 +149,7 @@ class AbsenceEvent:
         require_date(
             self.end_date, "AbsenceEvent.end_date", feature=feature, optional=True
         )
+        self._check_child(feature)
         for name in ("suspends_accrual", "no_pay_due"):
             if getattr(self, name) is not None:
                 require_bool(
@@ -135,6 +169,16 @@ class AbsenceEvent:
                 minimum=1,
                 maximum=len(self.days),
             )
+
+    def _check_child(self, feature: str) -> None:
+        name = "AbsenceEvent.child_born_on"
+        require_date(self.child_born_on, name, feature=feature, optional=True)
+        if self.child_born_on is not None and self.child_born_on > self.event_date:
+            msg = f"{name} must not follow event_date"
+            raise InvalidInputError(msg, field=name, feature=feature)
+        if self.child_paid_days_before is not None:
+            name = "AbsenceEvent.child_paid_days_before"
+            require_int(self.child_paid_days_before, name, feature=feature, minimum=0)
 
     @property
     def days(self) -> tuple[date, ...]:

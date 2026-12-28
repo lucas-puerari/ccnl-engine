@@ -147,8 +147,8 @@ class WorkPattern:
     """How the contracted hours are spread over the week and the year.
 
     A horizontal part time needs no pattern: :class:`WeeklyHours` below the
-    full time scale every month.  A pattern states a vertical or mixed part
-    time (D.Lgs. 81/2015 art. 5 c. 2): the hours of each day of the week,
+    full time scale every month; the hours of its days price their absences.
+    Of a vertical or mixed one (D.Lgs. 81/2015 art. 5 c. 2) it states the hours,
     and the months of the year the worker works.  In a month the worker
     works the pay is the weekly-hours ratio of a horizontal part time; a
     month outside :attr:`months` pays nothing and accrues no extra-month
@@ -160,7 +160,8 @@ class WorkPattern:
             at least one positive.  Their sum must equal the contracted
             ``weekly_hours`` of the employment.  ``None`` when not stated.
         months: Calendar months (1-12) the worker works, at least one.
-            ``None`` for every month.
+            ``None`` for every month.  The contracted ``weekly_hours`` are
+            then those of a week worked, not the average of the year.
 
     Raises:
         InvalidInputError: When neither field is stated, ``weekday_hours``
@@ -238,44 +239,6 @@ def check_pattern_hours(
         )
         raise InvalidInputError(msg, feature=FEATURE)
     return weekly_hours
-
-
-@dataclass(frozen=True, slots=True)
-class ContributableHours:
-    """Hours worked and paid in a period that are subject to INPS contributions.
-
-    Zero is valid (a period with no paid hours).
-
-    Attributes:
-        value: Finite :class:`~decimal.Decimal` number of hours, ``>= 0``.
-        services: Hours of each separate service of the month, summing to
-            ``value``, for a worker a CCNL pays a minimum per service (the
-            extra of Turismo art. 155 c. 3); empty when not stated.
-
-    Raises:
-        InvalidInputError: When ``value`` is not a finite Decimal or is
-            negative, or a service is not positive or the services do not
-            sum to ``value``.
-    """
-
-    value: Decimal
-    services: tuple[Decimal, ...] = ()
-
-    def __post_init__(self) -> None:  # noqa: D105
-        require_decimal(
-            self.value, "ContributableHours.value", feature=FEATURE, minimum=_ZERO
-        )
-        path = "ContributableHours.services"
-        services = tuple_of(self.services, path, _service, feature=FEATURE)
-        object.__setattr__(self, "services", services)
-        if services and sum(services, _ZERO) != self.value:
-            msg = f"{path} must sum to value {self.value}, got {sum(services)}"
-            raise InvalidInputError(msg, field=path, feature=FEATURE)
-
-
-def _service(value: object, path: str) -> Decimal:
-    require_decimal(value, path, feature=FEATURE, positive=True)
-    return cast("Decimal", value)
 
 
 def check_within_full_time(

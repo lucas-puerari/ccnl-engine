@@ -41,6 +41,8 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.compensation.duties.rules import duties_rules
+from ccnl_engine.compensation.home_work.policies import home_work_basis
 from ccnl_engine.compensation.probation_exit.rules import (
     owed_clause,
     paid_until,
@@ -58,6 +60,7 @@ from ccnl_engine.compensation.proration.hourly_rules import (
 from ccnl_engine.compensation.proration.hourly_rules import (
     hourly_rule as _hourly_rule,
 )
+from ccnl_engine.compensation.proration.month.services import counted_month
 from ccnl_engine.compensation.proration.policies import (
     PAYING_KINDS,
     partial_span,
@@ -66,6 +69,7 @@ from ccnl_engine.compensation.proration.policies import (
 from ccnl_engine.compensation.proration.results import FULL_MONTH, RunProration
 from ccnl_engine.compensation.proration.rules import MonthProration
 from ccnl_engine.compensation.service_percentage.policies import percentage_basis
+from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.types import present
 
@@ -101,8 +105,10 @@ def _hourly_basis(
         if spec.rates
         else None
     )
-    if selected is None and worker_category not in spec.categories:
+    if selected is None and not spec.pays_by_hour(worker_category, request.level_code):
         return None
+    if selected is None and spec.month is not None:
+        return counted_month(request, ccnl, spec.month, span)
     reject_deducted_absences(request, "PeriodFacts.ordinary_hours_worked")
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     month = request.period_id
@@ -137,8 +143,22 @@ def _hourly_basis(
             holiday_hours,
             paid,
             elements_unknown=rate is not None and request.hourly_pay_elements is None,
+            in_cents=printed.allowances if (printed := spec.printed_hour) else None,
         ),
     )
+
+
+def _exit_clause(
+    clause: ProbationExitPay | None, request: PeriodCalculationRequest
+) -> ProbationExitPay | None:
+    """Return the clause unless it leaves the apprentice out.
+
+    Returns:
+        ``clause``, ``None`` for an apprentice it is not for.
+    """
+    if clause is None or clause.apprentices:
+        return clause
+    return None if isinstance(request.contract_type, Apprentice) else clause
 
 
 def _exit_rule(
@@ -164,23 +184,25 @@ def run_proration(
 
     Returns:
         That of :func:`_table_proration`; on a run that posts the monthly
-        pay of a worker paid by the service percentage, with the percentage
-        received in place of the base of the table.
+        pay of a worker paid by the service percentage or at home by the piece,
+        with what the worker received in place of the pay of the table.
     """
     table = _table_proration(request, ccnl, run_kind, worker_category)
+    duties = duties_rules(request, ccnl)
+    table = replace(table, rules=(*table.rules, *duties)) if duties else table
     if run_kind not in PAYING_KINDS or not table.posts_pay:
         return table
-    month = request.period_id
-    basis = percentage_basis(
-        request, ccnl, date(month.year, month.month, 1), table.apply
-    )
+    day = date(request.period_id.year, request.period_id.month, 1)
+    home = home_work_basis(request, ccnl, day, worker_category)
+    basis = home or percentage_basis(request, ccnl, day, table.apply)
     if basis is None:
         return table
+    clause = "service_percentage" if home is None else "home_work"
+    provenance = present(getattr(ccnl.parameters, clause)).provenance
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
-    provenance = present(ccnl.parameters.service_percentage).provenance
     return replace(
         table,
-        rules=((f"{name}:service_percentage", provenance), *table.rules),
+        rules=((f"{name}:{clause}", provenance), *table.rules),
         source=provenance.location,
         hourly=basis,
     )
@@ -222,12 +244,24 @@ def _table_proration(
     provenance = rules.provenance
     absence: Rule = (f"{name}:work_rules.absence_rules", provenance)
     source = None if provenance is None else provenance.location
-    period = request.employment_period
-    exit_pay = owed_clause(
-        work_rules.probation_exit, period, span[1], request.level_code, worker_category
+    period, roles = request.employment_period, request.roles
+    employer = getattr(request, "employer", None)
+    sector = work_rules.subsector_rules.get(getattr(employer, "subsector", None) or "")
+    probation = (
+        sector.probation_exit
+        if sector is not None and sector.probation_exit is not None
+        else work_rules.probation_exit
     )
-    until = paid_until(exit_pay, period, span[1], worker_category)
-    notice = probation_unknown(exit_pay, period, span[1], worker_category)
+    exit_pay = owed_clause(
+        _exit_clause(probation, request),
+        period,
+        span[1],
+        request.level_code,
+        worker_category,
+        roles,
+    )
+    until = paid_until(exit_pay, period, span[1], worker_category, roles)
+    notice = probation_unknown(exit_pay, period, span[1], worker_category, roles)
     cited = (absence, *_exit_rule(exit_pay, name, until))
     paid = (span[0], until or span[1])
     if rules.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY:
@@ -238,6 +272,7 @@ def _table_proration(
                 paid,
                 absent_past_half=worker_category in rules.half_month_categories
                 or _whole_month(paid),
+                rest_day=request.weekly_rest_day.number,
             ),
             rules=cited,
             source=source,
@@ -252,6 +287,8 @@ def _table_proration(
             paid,
             hourly_divisor=divisor,
             daily_hours=rules.daily_hours,
+            less_hours=rules.part_month_less_hours,
+            rest_day=request.weekly_rest_day.number,
         ),
         rules=(*cited, hourly),
         source=source,

@@ -10,15 +10,16 @@ retribuzione normale di fatto per il periodo di malattia eccedente il 6°
 mese compiuto e fino a termine della conservazione del posto".
 
 EUR 2600 a month, 100 a day (1/26), Sundays out; a synthetic INPS of 50%
-from day 4 to day 180.  An illness from Monday 6 July 2026:
+from day 4.  An illness from Monday 6 July 2026:
 
 - 3 days: 3 x 50 of carenza;
 - 10 days: 3 x 50, then 6 days of INPS 50 and 40 of integration (90%);
 - 200 days, July: the 3 waiting days at 100, 20 days of 50 + 50;
 - December, a whole month: 26 quotas of 50 + 50;
-- January 2027: 1 January is day 180, INPS and integration; 2 to 21
-  January (17 days without Sundays) are past the sixth month, INPS ends and
-  the employer pays 50 a day: 50 + 17 x 50 = 900.
+- January 2027: 179 days of 2026 leave the new year its own 180 INPS days
+  (circ. 145/1993 point 6): 18 quotas of 50 to 21 January.  1 January, day
+  180, has the integration of 50 too; from 2 January, past the sixth month,
+  the 50% of the employer is due only once INPS has ceased.
 """
 
 from __future__ import annotations
@@ -71,7 +72,7 @@ def _terms() -> SicknessTerms:
         (10, (_FIRST, date(2026, 7, 15)), ("150.00", "300.00", "240.00")),
         (200, (_FIRST, date(2026, 7, 31)), ("300.00", "1000.00", "1000.00")),
         (200, (date(2026, 12, 1), date(2026, 12, 31)), ("0", "1300.00", "1300.00")),
-        (200, (date(2027, 1, 1), date(2027, 1, 21)), ("0", "50.00", "900.00")),
+        (200, (date(2027, 1, 1), date(2027, 1, 21)), ("0", "900.00", "50.00")),
     ],
     ids=["three-days", "ten-days", "long-july", "long-december", "past-month-six"],
 )

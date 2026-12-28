@@ -231,3 +231,102 @@ def test_a_month_of_23_working_days_pays_one_monthly_pay_by_22() -> None:
 
     assert proration is not None
     assert proration.full
+
+
+@pytest.mark.parametrize(
+    ("method", "day", "expected"),
+    [
+        (_BY_26, date(2026, 3, 9), 0),
+        (_BY_26, date(2026, 3, 10), 1),
+        (_BY_26, date(2026, 3, 15), 1),
+        (DailyDivisorMethod.BY_22, date(2026, 3, 14), 1),
+        (DailyDivisorMethod.BY_22, date(2026, 3, 15), 0),
+        (_BY_30, date(2026, 3, 9), 1),
+    ],
+    ids=["rest", "tuesday", "sunday", "saturday", "day-before", "commercial"],
+)
+def test_the_week_ends_with_the_rest_of_the_worker(
+    method: DailyDivisorMethod, day: date, expected: int
+) -> None:
+    """Rest on Monday: the day before it is free too in a week of five days."""
+    assert payable_days(method, day, day, 0) == expected
+
+
+def test_the_working_days_of_a_month_with_the_rest_on_monday() -> None:
+    """March 2026: five Tuesdays and four Wednesdays to Saturdays, 21 days.
+
+    From the 16th they are 17-21, 24-28 and 31, eleven.
+    """
+    assert month_working_days(date(2026, 3, 9), 0) == Decimal(21)
+    proration = MonthProration.of(
+        _BY_MONTH_HOURS, (date(2026, 3, 16), date(2026, 3, 31)), rest_day=0
+    )
+    assert proration is not None
+    assert (proration.units, proration.divisor) == (Decimal(11), Decimal(21))
+
+
+def test_the_days_not_covered_follow_the_rest_too() -> None:
+    """1-20 May 2026, rest on Monday: 17 days of 27, 10 taken from 25."""
+    proration = MonthProration.of(
+        DailyDivisorMethod.BY_25,
+        (date(2026, 5, 1), date(2026, 5, 20)),
+        absent_past_half=True,
+        rest_day=0,
+    )
+    assert proration is not None
+    assert (proration.days, proration.absent_days) == (17, 10)
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "units"),
+    [
+        # 2-6 and 9-12 February are 9 of 20 weekdays: 175 less 11 x 8 = 87.
+        pytest.param(date(2026, 2, 1), date(2026, 2, 12), 87, id="short-month"),
+        # The month starts on a Sunday: no hour is missed.
+        pytest.param(date(2026, 2, 2), date(2026, 2, 28), 175, id="first-monday"),
+        # 16-31 July are 12 of 23 weekdays: 175 less 11 x 8 = 87, not 96.
+        pytest.param(date(2026, 7, 16), date(2026, 7, 31), 87, id="long-month"),
+        # 1-10 September are 8 of 22: 175 less 112 is 63, the 64 worked stay.
+        pytest.param(date(2026, 9, 1), date(2026, 9, 10), 64, id="hours-worked"),
+        # One weekday of July: 175 less 176 leaves nothing, its 8 hours stay.
+        pytest.param(date(2026, 7, 31), date(2026, 7, 31), 8, id="one-day"),
+        # 17-31 July are 11 of 23: 88 worked, half of the month off leaves 87.
+        pytest.param(date(2026, 7, 17), date(2026, 7, 31), 87, id="half-month"),
+        # A Sunday alone is no work, whatever the hours of the month.
+        pytest.param(date(2026, 2, 1), date(2026, 2, 1), 0, id="sunday-only"),
+    ],
+)
+def test_less_hours_deducts_the_hours_not_worked(
+    first: date, last: date, units: int
+) -> None:
+    """Chimica art. 16: the monthly pay less 1/175 for each hour not worked."""
+    proration = MonthProration.of(
+        _BY_HOURLY,
+        (first, last),
+        hourly_divisor=Decimal(175),
+        daily_hours=Decimal(8),
+        less_hours=True,
+    )
+
+    assert proration is not None
+    assert proration.units == units
+
+
+def test_hours_deducted_are_named() -> None:
+    """1-12 February 2026: 88 hours come off the monthly pay."""
+    span = (date(2026, 2, 1), date(2026, 2, 12))
+
+    deducted, worked = (
+        MonthProration.of(
+            _BY_HOURLY,
+            span,
+            hourly_divisor=Decimal(175),
+            daily_hours=Decimal(8),
+            less_hours=less_hours,
+        )
+        for less_hours in (True, False)
+    )
+
+    assert deducted is not None
+    assert worked is not None
+    assert (deducted.absent_hours, worked.absent_hours) == (Decimal(88), None)

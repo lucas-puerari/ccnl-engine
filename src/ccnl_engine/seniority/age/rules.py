@@ -14,9 +14,10 @@ from typing import TYPE_CHECKING
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
 
 if TYPE_CHECKING:
+    from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.seniority.age.models import SeniorityAge
 
-__all__ = ["months_from_age"]
+__all__ = ["age_rule", "months_from_age"]
 
 
 def _birthday(birth: date, age: int) -> date:
@@ -32,6 +33,20 @@ def _birthday(birth: date, age: int) -> date:
         except ValueError:
             return date(year, 3, 1)
     return date(year, birth.month, birth.day)
+
+
+def age_rule(
+    rule: SeniorityAge | None, category: WorkerCategory | None
+) -> SeniorityAge | None:
+    """Return the age rule of a worker of ``category``.
+
+    Returns:
+        ``rule``; ``None`` when its clause is of other categories, or of some
+        and the category of the worker is not known.
+    """
+    if rule is None or (rule.categories and category not in rule.categories):
+        return None
+    return rule
 
 
 def months_from_age(

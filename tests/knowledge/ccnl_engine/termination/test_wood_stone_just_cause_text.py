@@ -1,0 +1,30 @@
+"""2014 signed CCNL art. 86 PDF p. 69 and 2024 arts. 91, 99 pp. 5-6.
+
+A worker who resigns immediately for just cause receives the indemnity
+instead of owing it. Wood D operaio, hired January 2024, leaves January
+2026: (EUR 1,639.71 + EUR 14.296 first step) x 13/12 = EUR 1,791.84.
+The contract does not define the grounds for just cause: caller supplies it.
+"""
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.employment.period.inputs import TerminationCause
+from ccnl_engine.inputs import WorkerCategory
+from tests.knowledge.ccnl_engine.termination.builders import Leaver, decision, terminate
+
+pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
+_ID = "legno-lapidei-artigianato-confartigianato"
+
+
+def test_just_cause_resignation_receives_notice_indemnity() -> None:
+    """The caller's just cause changes the direction of the notice payment."""
+    worker = Leaver(
+        _ID, "D", date(2024, 1, 1), WorkerCategory.OPERAIO, subsector="legno"
+    )
+    result = terminate(
+        worker, date(2026, 1, 10), TerminationCause.RESIGNATION, just_cause=True
+    )
+    assert decision(result, "notice_indemnity_due").amount == Decimal("1791.84")

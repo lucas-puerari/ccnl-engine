@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from scripts.documentation.review_plan.generate import (
     FIRST_ROUND,
     PAGE,
@@ -11,23 +9,11 @@ from scripts.documentation.review_plan.generate import (
     agreements,
     build_page,
     main,
-    workers,
 )
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [("~120k", 120_000), ("35533", 35_533), ("~1.2M", 1_200_000), ("", 0), (None, 0)],
-)
-def test_workers_reads_the_estimate(text: object, expected: int) -> None:
-    """Thousands, millions, plain numbers, nothing."""
-    assert workers(text) == expected
 
 
 def _agreement(slug: str, sector: str, workers_: int, weak: int) -> Agreement:
-    return Agreement(
-        slug, sector, workers_, "exploratory", None, None, False, weak, 0, 0
-    )
+    return Agreement(slug, sector, workers_, "draft", None, None, False, weak, 0, 0)
 
 
 def test_groups_follow_workers_then_weak_rules() -> None:
@@ -43,11 +29,11 @@ def test_groups_follow_workers_then_weak_rules() -> None:
 
 
 def test_the_bundled_plan_has_every_ccnl_and_every_anchor() -> None:
-    """136 CCNLs in eight groups, the ten of the first round as anchors."""
+    """137 CCNLs in eight groups, the ten of the first round as anchors."""
     items = agreements()
     page = build_page(items)
 
-    assert len(items) == 136
+    assert len(items) == 137
     assert len({a.sector for a in items}) == 10
     assert {a.slug for a in items} >= FIRST_ROUND
     assert page.count("(anchor)") == len(FIRST_ROUND)

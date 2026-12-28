@@ -114,7 +114,7 @@ def second_level_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
         worker nor to the level the run's chain is paid on (the chain of
         the competence date holds only the elements in force then).
     """
-    day = ctx.contract.tctx.competence
+    day = ctx.contract.tctx.pay
     chained = {a.code for a, _ in ctx.regular_chain.allowances}
     return tuple(
         CalculationDecision(

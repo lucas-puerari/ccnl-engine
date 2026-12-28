@@ -23,6 +23,8 @@ NOTICE_INDEMNITY = "notice_indemnity_item"
 #: Pay item of the pay left to the term of a fixed-term contract ended early,
 #: paid on the same act as the notice indemnity.
 FIXED_TERM_INDEMNITY = "fixed_term_indemnity_item"
+#: Pay item of who leaves without notice after a change of ownership.
+OWNERSHIP_CHANGE_INDEMNITY = "ownership_change_indemnity_item"
 
 
 def held_tfr(entries: tuple[LedgerEntry, ...]) -> Decimal:
@@ -55,5 +57,7 @@ def settled(
     return state.after(
         run_id,
         settles_tfr=posted(TFR_SETTLEMENT),
-        pays_notice=posted(NOTICE_INDEMNITY) or posted(FIXED_TERM_INDEMNITY),
+        pays_notice=posted(NOTICE_INDEMNITY)
+        or posted(FIXED_TERM_INDEMNITY)
+        or posted(OWNERSHIP_CHANGE_INDEMNITY),
     )

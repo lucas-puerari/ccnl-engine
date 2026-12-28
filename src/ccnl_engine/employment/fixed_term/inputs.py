@@ -102,21 +102,35 @@ class FixedTerm:
             a sickness episode such a CCNL scales raises
             ``MissingRequiredFactError``, or has a ``missing_fact`` blocker
             where the CCNL scales the days in direct proportion
-            (Federmeccanica Titolo I art. 4).
+            (Federmeccanica Titolo I art. 4).  With ``entry_pay`` it is the
+            length first agreed, without the extensions, and needed.
         term_ends_on: Last day of the term agreed in the contract ("termine
-            del periodo di ingaggio"), for a CCNL that pays the remaining
-            pay of a contract ended before it (Turismo art. 211, Pubblici
-            esercizi arts. 96-97), or raises the pay by the length of the
-            engagement (Pubblici esercizi art. 95).  ``None`` means not
-            known: the run of such an end has a ``missing_fact`` blocker,
-            a run of such a raise raises ``MissingRequiredFactError``.
+            del periodo di ingaggio"), its extensions included, for the
+            surcharge of the days past it (D.Lgs. 81/2015 art. 22) and for a
+            CCNL that pays the remaining pay of a contract ended before it
+            (Turismo art. 211, Pubblici esercizi arts. 96-97), or raises the
+            pay by the length of the engagement (Pubblici esercizi art. 95).
+            ``None`` means not known: the run of such an end has a
+            ``missing_fact`` blocker, a run of such a raise raises
+            ``MissingRequiredFactError``.
+        first_term_ends_on: Last day of the term first agreed, when it was
+            extended after, for a fund that reads the first length alone
+            (FISM, accord of 2026, art. 6).  ``None``: never extended.
+        entry_pay: Whether the contract is one of reinsertion the CCNL places
+            below the level of its duties (Comunicazione artigianato art. 38
+            bis: two levels in the first half, one in the second).  The caller
+            states the level of the duties.
+        paid_as_permanent: Whether the employer pays the worker as a permanent
+            one, where the CCNL lets it and else pays him by the hour with a
+            percentage (operai agricoli artt. 21-22: who has more than 100
+            days a year guaranteed, or 180 in one employment).
 
     Raises:
         InvalidInputError: When ``renewals`` or ``qualifying_years`` is not
             a non-negative int, ``planned_months`` not a positive int,
-            ``term_ends_on`` not a date,
-            ``naspi_exclusion`` names no exclusion or ``peak_period`` is not
-            a bool.
+            ``term_ends_on`` or ``first_term_ends_on`` not a date,
+            ``naspi_exclusion`` names no exclusion or ``peak_period``,
+            ``entry_pay`` or ``paid_as_permanent`` is not a bool.
     """
 
     renewals: int | None = None
@@ -125,6 +139,9 @@ class FixedTerm:
     peak_period: bool | None = None
     planned_months: int | None = None
     term_ends_on: date | None = None
+    first_term_ends_on: date | None = None
+    entry_pay: bool = False
+    paid_as_permanent: bool = False
     type: Literal["fixed_term"] = field(default="fixed_term", init=False)
 
     def __post_init__(self) -> None:  # noqa: D105
@@ -149,6 +166,12 @@ class FixedTerm:
             feature="termination_notice",
             optional=True,
         )
+        require_date(
+            self.first_term_ends_on,
+            "FixedTerm.first_term_ends_on",
+            feature="health_fund",
+            optional=True,
+        )
         if self.naspi_exclusion is not None:
             exclusion = parse_enum(
                 self.naspi_exclusion,
@@ -157,6 +180,8 @@ class FixedTerm:
                 feature=_FEATURE,
             )
             object.__setattr__(self, "naspi_exclusion", exclusion)
+        for name in ("entry_pay", "paid_as_permanent"):
+            require_bool(getattr(self, name), f"FixedTerm.{name}", feature=_FEATURE)
         if self.peak_period is not None:
             require_bool(self.peak_period, "FixedTerm.peak_period", feature=_FEATURE)
 

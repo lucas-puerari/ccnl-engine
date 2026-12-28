@@ -23,7 +23,10 @@ from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.issue import daily_share as share
 from ccnl_engine.sickness.issue.condition import condition_issues
+from ccnl_engine.sickness.issue.continuous.rules import continuous_issues
+from ccnl_engine.sickness.issue.restart.rules import restart_issues
 from ccnl_engine.sickness.issue.rules import fixed_term_fact, payer_issues
+from ccnl_engine.sickness.notice.rules import notice_issues
 
 if TYPE_CHECKING:
     from datetime import date
@@ -114,6 +117,7 @@ def episode_issues(
         *share.daily_share_issues(episode, pay, terms),
         *share.share_recognition_issues(episode, pay, terms),
         *share.reference_issues(episode, pay, terms),
+        *notice_issues(episode, terms),
     ]
     rules = terms.rules
     kinds = {segment.kind for segment in pay.segments}
@@ -170,6 +174,7 @@ def episode_issues(
         )
     issues.extend(condition_issues(episode, terms, pay.segments))
     issues.extend(payer_issues(episode, pay, rules))
+    issues.extend(restart_issues(episode, pay, rules))
     direct = rules is not None and rules.seasonal_direct is True
     if (pay.inps > _ZERO or (direct and SickDayKind.INDEMNIFIED in kinds)) and (
         pay.inps_base is None
@@ -190,7 +195,7 @@ def episode_issues(
     year = None if rules is None else rules.year(episode, terms.history)
     if year is not None:
         issues.extend((*year_issues(episode, year), *contract_length_issues(year)))
-    return tuple(issues)
+    return (*issues, *continuous_issues(episode, pay, terms))
 
 
 def _segments(pay: EpisodePay) -> str:

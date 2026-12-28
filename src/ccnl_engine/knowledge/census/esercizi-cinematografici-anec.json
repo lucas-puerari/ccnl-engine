@@ -463,11 +463,21 @@
         "section": "Art. 60 lett. a"
       },
       "discriminant": "ordinary: worker contract, category, level, service, date and/or event as applicable",
-      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements.overtime_bands[OT_DIURNO] (engine: src/ccnl_engine/leave/flexibility/services.py)",
+      "rule": "src/ccnl_engine/knowledge/agreement/esercizi-cinematografici-anec.json#work_rules.time_supplements.overtime_bands",
       "calculation": "not computed",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Correct the bundle's 35% OT_DIURNO to Art. 60(a)'s 30%, verify the overtime engine path, and add an exact collected ANEC ordinary-overtime test. The frozen calculation field describes the earlier survey, not the current bundle."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[holiday-9th]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-9th]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-holiday-9th]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[rest-day-9th]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_anec_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "part_time_elastic_hours",

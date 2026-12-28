@@ -3,7 +3,7 @@
 D.Lgs. 151/2001 art. 22 c. 3 counts the compulsory leave for the 13th and the
 other extra months, and the employer pays the whole rateo.  A CCNL may limit it
 to a share, the INPS indemnity holding the rest in its base (art. 23 c. 2):
-ANASTE art. 45 c. 23, "la 13° mensilità limitatamente all'aliquota
+ANASTE art. 46 c. 23, "la 13° mensilità limitatamente all'aliquota
 corrispondente al 20% della retribuzione".  The months the leave alone makes
 accrue are then paid at that share; the share scales the fraction of the
 rateo, as the change of hours does.

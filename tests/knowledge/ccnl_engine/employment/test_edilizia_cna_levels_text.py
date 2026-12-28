@@ -9,10 +9,13 @@ Hired in January 2018, March 2026:
 - the impiegato of level 3 is paid by the month, with four biennial scatti of
   10.78: 1,426.72 + 517.85 + 10.33 + 43.12 = 1,998.02;
 - dismissed on 31 March, the impiegato of level 5 has two months of notice
-  (art. 72), the month counting thirteenth and fourteenth: (1,646.04 + 522.92
-  + 10.33 + 50.20) x 14 / 12 x 2 = 5,202.14;
+  (art. 72), the month counting thirteenth and fourteenth: (1,646.04 + 522.91
+  + 10.33 + 50.20) x 14 / 12 x 2 = 5,202.12;
 - the operaio of level 5 has ten working days (art. 33), from 1 to 13 April,
-  without scatti and extra months: 2,179.29 x 10 / 26 = 838.19.
+  without scatti and extra months: 2,179.28 x 10 / 26 = 838.18.
+
+Level 6 is of the impiegati alone (p. 103: "Appartengono a questo livello gli
+impiegati sia tecnici che amministrativi con funzioni direttive").
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.decision.models import CalculationStatus
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import Apprentice, WorkerCategory
 from tests.knowledge.ccnl_engine.employment.builders import (
     dismissed,
@@ -46,7 +50,7 @@ def test_the_impiegato_of_level_3_is_paid_by_the_month() -> None:
 
 @pytest.mark.parametrize(
     ("category", "amount"),
-    [(_O, "838.19"), (_I, "5202.14")],
+    [(_O, "838.18"), (_I, "5202.12")],
     ids=["operaio", "impiegato"],
 )
 def test_the_notice_of_each_category(category: WorkerCategory, amount: str) -> None:
@@ -63,9 +67,17 @@ def test_a_category_not_stated_is_asked_for(level: str) -> None:
     _assert_not_payable(result)
 
 
+def test_level_6_has_no_operai() -> None:
+    """An operaio is refused, an impiegato needs no category."""
+    with pytest.raises(InvalidInputError, match="category"):
+        march_run(_CCNL, "6", _O)
+    issues = march_run(_CCNL, "6", None).issues
+    assert "category" not in {i.fact for i in issues}
+
+
 def test_the_apprentice_without_a_category_is_not_payable() -> None:
     """The INPS rate of the apprentices is one: the pay asks for the category."""
-    track = Apprentice(14, track="standard_gruppi_1_3")
+    track = Apprentice(14, track="gruppo_2_operai")
 
     _assert_not_payable(march_run(_CCNL, "3", None, contract=track))
 

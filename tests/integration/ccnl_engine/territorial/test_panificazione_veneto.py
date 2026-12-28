@@ -24,7 +24,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
-from ccnl_engine.absence.insured.inputs import WorkInjuryEvent
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.inputs import (

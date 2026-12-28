@@ -3024,6 +3024,17 @@
       "requirement_ids": [
         "workplace_injury_non_cumulative_insurance"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "level_passages",
+      "clause": "Art. 10 B",
+      "text": 0,
+      "page": 112,
+      "quote": "dopo 18 mesi di ininterrotta permanenza passeranno alla 3ª",
+      "requirement_ids": [
+        "level_passages"
+      ]
     }
   ],
   "exclusions": [

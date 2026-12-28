@@ -127,6 +127,7 @@ def _resolve_inps(
         base_whole_euro=raw.base_whole_euro,
         sick_pay_supplements=raw.sick_pay_supplements,
         fpls=raw.fpls,
+        insured_groups=raw.insured_groups,
     )
 
 

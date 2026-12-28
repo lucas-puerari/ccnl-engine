@@ -97,7 +97,7 @@ def test_hourly_rate_cannot_double_count_monthly_pay() -> None:
     allowance = source.level_by_code("BS").fixed_allowances[0]
     invalid = allowance.model_dump()
     invalid["monthly"]["periods"][0]["value"] = Decimal(1)
-    with pytest.raises(ValidationError, match="zero monthly placeholder"):
+    with pytest.raises(ValidationError, match="zero monthly amount"):
         Allowance.model_validate(invalid)
 
 

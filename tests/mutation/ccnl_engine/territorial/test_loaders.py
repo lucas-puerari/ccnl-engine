@@ -13,26 +13,30 @@ from ccnl_engine.territorial.loaders import load_territorial_tables, parse_table
 from tests.mutation.ccnl_engine.territorial.builders import FAMILY, document
 
 
-def test_the_bundle_holds_the_tables_of_thirty_provincial_groups() -> None:
+def test_the_bundle_holds_the_tables_of_thirty_seven_groups() -> None:
     """Edilizia industria: one table a Cassa (C.E.I.V. one a province).
 
-    Milano, Bari and Cagliari cover more provinces.
+    Milano, Bari, Cagliari and Campobasso cover more provinces.
     """
     load_territorial_tables.cache_clear()
     provinces = [sorted(t.provinces) for t in load_territorial_tables(FAMILY)]
     assert provinces == [
         ["IT-AL"],
         ["IT-AN"],
+        ["IT-AO"],
         ["IT-BA", "IT-BT"],
         ["IT-BG"],
         ["IT-BO"],
         ["IT-BS"],
         ["IT-CA", "IT-SU"],
+        ["IT-CB", "IT-IS"],
         ["IT-CT"],
         ["IT-CO"],
+        ["IT-CS"],
         ["IT-FI"],
         ["IT-GE"],
         ["IT-LE"],
+        ["IT-MT"],
         ["IT-LO", "IT-MB", "IT-MI"],
         ["IT-MO"],
         ["IT-NA"],
@@ -40,11 +44,14 @@ def test_the_bundle_holds_the_tables_of_thirty_provincial_groups() -> None:
         ["IT-PA"],
         ["IT-PR"],
         ["IT-PG"],
+        ["IT-PZ"],
         ["IT-RE"],
         ["IT-RM"],
         ["IT-RO"],
         ["IT-SA"],
+        ["IT-TE"],
         ["IT-TO"],
+        ["IT-TN"],
         ["IT-TV"],
         ["IT-UD"],
         ["IT-VA"],

@@ -1,0 +1,46 @@
+{
+  "verification": "verified",
+  "axes": [
+    "gross",
+    "tfr"
+  ],
+  "elements": [
+    "hourly_percentages"
+  ],
+  "_description": "CCNL operai agricoli e florovivaisti, agricoli, Area 2, fixed-term worker, one ordinary hour of July 2026, against the pay table of the province of Perugia published by Confagricoltura Umbria.",
+  "_notes": [
+    "Row 2ª area, 5° livello, O.T.D., orario: salario contrattuale 9,80, terzo elemento (30,44%) 2,98, totale 12,78, T.F.R. (8,63%) 0,85.",
+    "The salario contrattuale is an input: the monthly wage of the province less the minimo di area, 258.06. The case proves the hour out of the month, the terzo elemento, the gross and the TFR, not the wage of the province."
+  ],
+  "source": {
+    "kind": "official_worked_example",
+    "document": "Confagricoltura Umbria, Retribuzione degli operai agricoli della provincia di Perugia, in vigore dal 1° giugno 2026 (Vers. 1/2026)",
+    "url": "https://www.confagricolturaumbria.it/wp-content/uploads/2026/06/Perugia-Retribuzioni-Operai-Agricoli-dallo-01.06.2026.pdf",
+    "sha256": "e6a4f7c65b4770d85bf71677d93b644100b0a44f23158b082e57885577107446",
+    "page": "1",
+    "section": "Row 2ª area, 5° livello, O.T.D. orario, columns 1 to 4",
+    "verified_by": "claude-opus-5-6",
+    "verified_at": "2026-12-27",
+    "independence": "The amounts are worked out and published by Confagricoltura Umbria, the territorial body of an association that signed the CCNL, for its member firms; this engine did not produce them. It is not a document of a public body."
+  },
+  "tolerance": "0.00",
+  "inputs": {
+    "ccnl_id": "operai-agricoli-florovivaisti",
+    "level_code": "Area2",
+    "year": 2026,
+    "month": 7,
+    "headcount": 10,
+    "subsector": "agricoli",
+    "contract_type": "fixed_term",
+    "category": "operaio",
+    "ordinary_hours_worked": "1",
+    "territorial_elements": {
+      "contratto_provinciale": "258.06"
+    }
+  },
+  "expected": {
+    "period_gross": "12.78",
+    "hourly_percentages": "2.98",
+    "tfr_accrual": "0.85"
+  }
+}

@@ -96,6 +96,20 @@ def _inps_share(
     return money(part * employee_rate)
 
 
+def _alone_in_the_run(inp: _AmountsInput, part: Decimal, irpef_base: Decimal) -> bool:
+    """Whether ``part``, the pay taxed apart, is all the pay of the run.
+
+    A sum of the firm can be in the INPS base without any pay (15% of a fixed
+    contribution to the Cassa Edile): the pay taxed apart still takes the whole
+    INPS, or its cents would leave an ordinary taxable below zero.
+
+    Returns:
+        True when the base is larger than ``part`` with no ordinary pay in it.
+    """
+    larger = _ZERO < part < inp.event_inps_base
+    return larger and not inp.monthly_gross and not irpef_base
+
+
 def pdr_split(
     inp: _AmountsInput, inps_employee: Decimal, employee_rate: Decimal
 ) -> _PdrSplit:
@@ -150,7 +164,11 @@ def taxable_income(
     together = inp.event_apart_inps_base
     if pdr.inps:
         together += inp.event_substitute_base
-    apart_inps = _inps_share(inp, inps_employee, employee_rate, together) - pdr.inps
+    if inp.rules.inps and _alone_in_the_run(inp, together, irpef_base):
+        apart_inps = inps_employee - pdr.inps
+    else:
+        share = _inps_share(inp, inps_employee, employee_rate, together)
+        apart_inps = share - pdr.inps
     # The employee INPS of the PdR is already out of the PdR split, net.
     period_taxable = money(
         inp.monthly_gross - inps_employee + apart_inps + pdr.inps + irpef_base

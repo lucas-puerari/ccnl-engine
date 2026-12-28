@@ -1,7 +1,7 @@
-"""Readiness bound to the validation matrix: what a production CCNL covers.
+"""Readiness bound to the validation matrix: what a verified CCNL covers.
 
-A ``production`` CCNL must hold evidence, in the validation matrix
-(:mod:`scripts.documentation.validation_matrix.generate`), for every
+An ``ai_verified`` or ``human_verified`` CCNL must hold evidence, in the
+validation matrix (:mod:`scripts.documentation.validation_matrix.generate`), for every
 complete output of the definition of done for operational use: base
 salary, gross, employee and employer contributions, tax, net pay, TFR and
 employer cost (:data:`AXES`).  Only the totals of a row count: a component
@@ -13,10 +13,10 @@ union of the outputs and the kinds of evidence of a row, at two levels
 evidence independent of the sources the bundle was read from.  A hand
 oracle covers an output at the first level, never at the second.
 
-``baseline.json`` lists, per level, what each production CCNL still misses.
+``baseline.json`` lists, per level, what each verified CCNL still misses.
 The lists only shrink: a CCNL that misses an output its entry does not list
-fails, and an entry that names an output now covered, or a CCNL no longer
-``production``, is stale and fails too.
+fails, and an entry that names an output now covered, or a CCNL back to
+``draft``, is stale and fails too.
 
 The module reads raw JSON with the standard library only.
 
@@ -36,6 +36,7 @@ from typing import TYPE_CHECKING, Final
 
 from scripts.documentation.validation_matrix.generate import matrix
 from scripts.provenance.reference_case.check import AXES
+from scripts.provenance.rules import CLEARED
 
 if TYPE_CHECKING:
     from scripts.documentation.validation_matrix.generate import Row
@@ -49,7 +50,7 @@ __all__ = [
     "readiness_errors",
 ]
 
-#: Outputs each production CCNL still misses, per level, shrink only.
+#: Outputs each verified CCNL still misses, per level, shrink only.
 BASELINE: Final = Path(__file__).with_name("baseline.json")
 #: The levels of the gate: any evidence, then an independent one.
 LEVELS: Final = ("any", "provider output")
@@ -58,7 +59,7 @@ Gaps = dict[str, frozenset[str]]
 
 
 def load_baseline(path: Path = BASELINE) -> dict[str, Gaps]:
-    """Read the outputs each listed production CCNL may still miss, per level.
+    """Read the outputs each listed verified CCNL may still miss, per level.
 
     Returns:
         The missing outputs by level, then by CCNL id.
@@ -75,15 +76,15 @@ def _covers(row: Row, output: str, level: str) -> bool:
 
 
 def missing_outputs(rows: dict[str, Row], level: str = "any") -> Gaps:
-    """Return the outputs each production CCNL has no evidence of ``level`` for.
+    """Return the outputs each verified CCNL has no evidence of ``level`` for.
 
     Returns:
-        The missing outputs of each production CCNL that misses any.
+        The missing outputs of each verified CCNL that misses any.
     """
     found = {
         ccnl: frozenset(a for a in AXES if not _covers(row, a, level))
         for ccnl, row in rows.items()
-        if row.readiness == "production"
+        if row.readiness in CLEARED
     }
     return {ccnl: axes for ccnl, axes in found.items() if axes}
 
@@ -91,7 +92,7 @@ def missing_outputs(rows: dict[str, Row], level: str = "any") -> Gaps:
 def _level_errors(level: str, gaps: Gaps, allowed: Gaps) -> list[str]:
     what = "evidence" if level == "any" else f"{level} evidence"
     errors = [
-        f"agreement/{ccnl}.json: production without {what} for "
+        f"agreement/{ccnl}.json: verified without {what} for "
         + ", ".join(sorted(axes - allowed.get(ccnl, frozenset())))
         for ccnl, axes in sorted(gaps.items())
         if axes - allowed.get(ccnl, frozenset())
@@ -99,7 +100,7 @@ def _level_errors(level: str, gaps: Gaps, allowed: Gaps) -> list[str]:
     errors += [
         f"agreement/{ccnl}.json: stale {level!r} entry of {BASELINE.name}: "
         + ", ".join(sorted(axes - gaps.get(ccnl, frozenset())))
-        + " now covered or the CCNL is not production"
+        + " now covered or the CCNL is a draft"
         for ccnl, axes in sorted(allowed.items())
         if axes - gaps.get(ccnl, frozenset())
     ]
@@ -110,7 +111,7 @@ def readiness_errors(
     rows: dict[str, Row] | None = None,
     baseline: dict[str, Gaps] | None = None,
 ) -> list[str]:
-    """Return the production CCNLs whose evidence falls short of the rule.
+    """Return the verified CCNLs whose evidence falls short of the rule.
 
     Returns:
         ``"agreement/<id>.json: ..."`` messages; empty when every gap is
@@ -128,17 +129,17 @@ def readiness_errors(
 
 
 def main() -> int:
-    """Check the production CCNLs and say how many were checked.
+    """Check the verified CCNLs and say how many were checked.
 
     Returns:
-        The exit code: 1 when any production CCNL falls short.
+        The exit code: 1 when any verified CCNL falls short.
     """
     rows = matrix()
     errors = readiness_errors(rows)
     for error in errors:
         print(error, file=sys.stderr)
-    checked = sum(row.readiness == "production" for row in rows.values())
-    print(f"Production CCNLs checked: {checked}; errors: {len(errors)}")
+    checked = sum(row.readiness in CLEARED for row in rows.values())
+    print(f"Verified CCNLs checked: {checked}; errors: {len(errors)}")
     return 1 if errors else 0
 
 

@@ -65,6 +65,7 @@ def _cut(result: PeriodResult, name: str) -> Decimal:
     )
 
 
+@pytest.mark.census("cooperative-sociali")
 def test_both_shares_fall_to_zero() -> None:
     """The run withholds and owes no INPS; the taxable income rises by it."""
     plain = _run(None)
@@ -144,6 +145,7 @@ def _detainee(disadvantaged: bool | None = None) -> PeriodResult:
     return regular_period(employment=employment, current_year=employment_only())
 
 
+@pytest.mark.census("cooperative-sociali")
 def test_a_detainee_takes_95_percent_less_the_l_845_rate() -> None:
     """D.M. 148/2014 art. 8, INPS circ. 27/2019: 95%, the 0.30% left out.
 

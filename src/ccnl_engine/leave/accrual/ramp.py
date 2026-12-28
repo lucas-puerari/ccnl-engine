@@ -5,6 +5,8 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.plan.rules import plan_months
+
 if TYPE_CHECKING:
     from ccnl_engine.leave.accrual.models import AccrualFacts
     from ccnl_engine.leave.permit.models import PermitRules
@@ -23,10 +25,13 @@ def ramp_applies(ramp: NewHireRamp, facts: AccrualFacts) -> bool:
     all'articolo 89 e [...] all'articolo 90".
 
     Returns:
-        ``True`` for a ramp that covers the employer and does not spare a
-        seasonal or peak fixed term the worker is known to have.
+        ``True`` for a ramp that covers the employer, reaches a role the
+        worker holds when it is kept to some, and does not spare a seasonal
+        or peak fixed term the worker is known to have.
     """
     if not ramp.covers(facts.headcount, facts.subsector):
+        return False
+    if ramp.whole_from and plan_months(ramp.whole_from, facts.roles) is None:
         return False
     return not (ramp.seasonal_terms_excluded and facts.seasonal_term)
 
@@ -82,6 +87,9 @@ def ramp_factor(
         return _ONE, True
     if facts.hired_on is None or months is None:
         return ramp.steps[0].share, False
-    share = ramp.share(facts.hired_on, ramp_months(ramp, facts, months))
+    end = plan_months(ramp.whole_from, facts.roles)
+    over = end is not None and months >= end
+    served = ramp_months(ramp, facts, months)
+    share = _ONE if over else ramp.share(facts.hired_on, served)
     unknown = ramp.seasonal_terms_excluded and facts.seasonal_term is None
     return share, not (unknown and share < _ONE)

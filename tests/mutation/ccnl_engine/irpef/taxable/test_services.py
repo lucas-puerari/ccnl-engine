@@ -176,6 +176,28 @@ def test_the_pay_taxed_apart_alone_takes_the_whole_inps() -> None:
     assert (found.period, found.apart_inps) == (_D(0), _D("70.99"))
 
 
+@pytest.mark.parametrize(
+    ("facts", "apart", "period"),
+    [
+        ({}, "70.99", "0.00"),
+        ({"event_irpef_base": _D(100)}, "70.98", "99.99"),
+        ({"rules": SimpleNamespace(inps=None)}, "0", "-70.99"),
+    ],
+    ids=["no_ordinary_pay", "ordinary_pay", "no_inps_rules"],
+)
+def test_a_sum_of_the_firm_in_the_base_leaves_the_inps_to_the_notice(
+    facts: dict[str, object], apart: str, period: str
+) -> None:
+    """751.88 of notice and 0.30 for the 2.00 the firm owes the Cassa Edile."""
+    inp = _alone(
+        event_inps_base=_D("752.18"), event_apart_inps_base=_D("751.88"), **facts
+    )
+
+    found = taxable_income(inp, _D("70.99"), _D("0.0944"), _NO_PDR)
+
+    assert (found.apart_inps, found.period) == (_D(apart), _D(period))
+
+
 def test_the_pdr_alone_takes_the_whole_inps() -> None:
     """751.88 of PdR leave 680.89 to the substitute tax and nothing else."""
     amount = _D("751.88")

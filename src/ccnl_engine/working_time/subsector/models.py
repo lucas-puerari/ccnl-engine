@@ -9,18 +9,37 @@ overtime, night and holiday premiums in place of the general art. 19.
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Self
 
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from ccnl_engine.absence.insured.injury_models import InjuryRules
 from ccnl_engine.absence.models import AbsenceRules
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
+from ccnl_engine.compensation.allowance.models import Allowance
+from ccnl_engine.compensation.entry.models import EntryPay
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
+from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
+from ccnl_engine.compensation.home_work.models import HomeWorkRules
+from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
+from ccnl_engine.leave.models import LeaveRules
+from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.seniority.definitions import PromotionRepricing
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
+from ccnl_engine.variable_pay.commission.models import (
+    CommissionGuarantee,
+    CommissionPay,
+)
+from ccnl_engine.variable_pay.crew.models import CrewCover
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.standby.models import StandbyRules
+from ccnl_engine.working_time.tfr.models import SupplementTfrRule
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["SubsectorRules"]
@@ -30,18 +49,21 @@ class SubsectorRules(BaseModel):
     """The rules of a sub-sector that replace the CCNL's.
 
     Attributes:
+        home_work: Home worker tariffs of this sub-sector alone.
         sickness_rules: Sickness rules of the sub-sector, ``None`` to keep
             the CCNL's.
         sickness_rules_by_category: Sickness rules of the workers of a
             category in the sub-sector, in place of the CCNL's by category
             (Legno-lapidei artigianato art. 49: operai and impiegati of the
             lapidei apart from those of the legno); empty to keep them.
+        injury_rules_by_category: Injury rules of the workers of a category in
+            the sub-sector, in place of the CCNL's by category (Tessile-moda
+            artigianato art. 118: the impiegati of the occhialeria to the
+            recovery); empty to keep them.
+        injury_rules: Injury rules of every worker of the sub-sector, in
+            place of the CCNL's and of its legacy section's.
         hourly_divisor_by_category: Hourly divisor of the workers of a
             category, in place of the CCNL's.
-        hourly_minimum_by_level: Directly quoted hourly minimums, not monthly
-            salaries to be divided by the CCNL divisor. Unavailable dates
-            require an explicit caller rate.
-        hourly_minimum_provenance: Source of those hourly minimums.
         sunday_holidays: The holidays the sub-sector pays on a Sunday, in
             place of the CCNL's (operai florovivaisti art. 42).
         travel_allowance: The trasferta of the sub-sector, in place of the
@@ -58,6 +80,9 @@ class SubsectorRules(BaseModel):
         additional_months: The monthly payments of the sub-sector, in place
             of the CCNL's (Chimica, Lubrificanti e GPL art. 52: a
             quattordicesima at the end of June).
+        accrual_rule: When a fraction of a month is a rateo of its extra months,
+            in place of the CCNL's (Chimica, Lubrificanti e GPL art. 17: "pari o
+            superiori a 15 giorni").
         standby_rules: The reperibilità of the sub-sector, in place of the
             CCNL's (Commercio, sosta e parcheggi protocol art. 2: the only
             standby of the CCNL).
@@ -65,19 +90,64 @@ class SubsectorRules(BaseModel):
             the sub-sector, in place of the CCNL's (Commercio, agenti
             immobiliari FIMAA protocol art. 5: 45 minutes a week up to 44
             hours, 70 up to 48).
+        entry_pay: The entry pay of the sub-sector, in place of the CCNL's
+            (Logistica, craft section Art. 5: 85% of the minimo in the first
+            year of a hire over 29).
+        other_entry_pay: A second entry pay clause of the sub-sector, beside
+            the CCNL's, which the caller names (Logistica, a driver of a
+            craft firm); ``None`` when it has none.
+        crew_cover: The pay of an absent member the crew shares in the
+            sub-sector (Federmeccanica, steel plants, art. 9).
+        monthly_extra_months: The clause that lets the employers of the
+            sub-sector pay the 13th and 14th ratei with each month, by written
+            consent (Logistica, craft section art. 8).
+        accrual_by_hour: The clause that matures the 13th, the 14th, the ferie
+            and the permits on the hours of the month (Logistica, cooperative
+            section art. 61).
+        allowances_by_level: The fixed allowances of a level, every one the
+            sub-sector pays, in place of the level's; a level left out keeps
+            its own (Chimica, Abrasivi arts. 15 and 50: another elemento
+            perequativo, the EAR of the quadri of category A alone).
+        holiday_bonus: The yearly bonus of the sub-sector, in place of the
+            CCNL's (Chimica, Abrasivi p. 220: 22% of the TEM in July).
+        leave_rules: The ferie and the permits of the sub-sector, in place of
+            the CCNL's, those by level and by category included (Chimica
+            art. 13, Lubrificanti e GPL: 20, 23 and 27 days).
+        leave_rules_by_category: The leave rules of a category in the
+            sub-sector, beside ``leave_rules`` (Chimica affini PMI, annex 8 of
+            2006: the operai of the tanneries).
+        supplement_tfr: What enters the TFR base in the sub-sector, in place of
+            the CCNL's (the same, annex 12: no increase of merit).
+        commission_pay: The institutes that hold the average commissions in
+            the sub-sector alone (Industria turistica arts. 193, 210 and 211:
+            the travel firms).
+        commission_guarantee: The monthly minimum of the staff paid by
+            commission in the sub-sector alone (Industria turistica art. 204).
+        fine_caps: The caps of the disciplinary fines of the sub-sector, in place
+            of the CCNL's (operai florovivaisti art. 79: half a day); empty to
+            keep them.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
+    # Stone art. 45 bis reprices old steps on promotion; wood art. 45 keeps them.
+    seniority_on_promotion: PromotionRepricing | None = None
+    home_work: HomeWorkRules | None = None
+    hardship: HardshipAllowances | None = None
     sickness_rules: SicknessRules | None = None
     sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
         default_factory=dict
     )
+    apprentice_sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
+        default_factory=dict
+    )
+    injury_rules_by_category: dict[WorkerCategory, InjuryRules] = Field(
+        default_factory=dict
+    )
+    injury_rules: InjuryRules | None = None
     hourly_divisor_by_category: dict[WorkerCategory, TimeSeries] = Field(
         default_factory=dict
     )
-    hourly_minimum_by_level: dict[str, TimeSeries] = Field(default_factory=dict)
-    hourly_minimum_provenance: RuleProvenance | None = None
     sunday_holidays: SundayHolidayPay | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     time_supplements: TimeSupplements | None = None
@@ -85,6 +155,49 @@ class SubsectorRules(BaseModel):
         default_factory=dict
     )
     notice: NoticeRules | None = None
+    probation_exit: ProbationExitPay | None = None
     additional_months: TimeSeries | None = None
+    accrual_rule: ExtraMonthAccrualRule | None = None
     standby_rules: StandbyRules | None = None
     leave_flexibility: FlexibilityPermits | None = None
+    entry_pay: EntryPay | None = None
+    other_entry_pay: EntryPay | None = None
+    crew_cover: CrewCover | None = None
+    monthly_extra_months: RuleProvenance | None = None
+    accrual_by_hour: RuleProvenance | None = None
+    commission_pay: CommissionPay | None = None
+    commission_guarantee: CommissionGuarantee | None = None
+    allowances_by_level: dict[str, tuple[Allowance, ...]] = Field(default_factory=dict)
+    holiday_bonus: HolidayBonus | None = None
+    leave_rules: LeaveRules | None = None
+    leave_rules_by_category: dict[WorkerCategory, LeaveRules] = Field(
+        default_factory=dict
+    )
+    supplement_tfr: SupplementTfrRule | None = None
+    fine_caps: tuple[FineCap, ...] = ()
+
+    @model_validator(mode="after")
+    def _leave_of_any_week(self) -> Self:
+        own = (self.leave_rules, *self.leave_rules_by_category.values())
+        if any(
+            leave is not None
+            and (leave.week_days_annual_days or leave.rota_annual_days)
+            for leave in own
+        ):
+            msg = "the leave rules of a sub-sector do not vary with the working week"
+            raise ValueError(msg)
+        if self.leave_rules_by_category and self.leave_rules is None:
+            msg = "the leave rules by category need those of the others"
+            raise ValueError(msg)
+        return self
+
+    def entry_pay_beside(self, general: EntryPay | None) -> EntryPay | None:
+        """Return the entry pay of the sub-sector on a CCNL that pays ``general``.
+
+        Returns:
+            :attr:`entry_pay`, else ``general`` with :attr:`other_entry_pay`
+            as its alternative.
+        """
+        if self.entry_pay is not None or general is None:
+            return self.entry_pay
+        return general.model_copy(update={"alternative": self.other_entry_pay})

@@ -28,6 +28,14 @@ from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 from ccnl_engine.absence.insured.parental.models import ParentalRates
 from ccnl_engine.absence.insured.parental.top_up import ParentalTopUp
 from ccnl_engine.absence.insured.paternity.models import PaternityRules
+from ccnl_engine.absence.insured.payer.models import InjuryAdvanceShare
+from ccnl_engine.absence.insured.permit.models import (
+    MarriageLeaveRates,
+    MarriageLeaveRules,
+    MedicalPermitRates,
+    MedicalPermitRules,
+)
+from ccnl_engine.absence.insured.public.models import EmployerPaidLeave
 from ccnl_engine.absence.insured.recall.models import (
     MilitaryRecallRates,
     MilitaryRecallRules,
@@ -36,11 +44,17 @@ from ccnl_engine.absence.insured.violence.models import (
     GenderViolenceRates,
     GenderViolenceRules,
 )
+from ccnl_engine.absence.insured.weather.farm.models import FarmStopRules
+from ccnl_engine.absence.insured.weather.models import (
+    WageGuaranteeRates,
+    WeatherStopRules,
+)
 from ccnl_engine.provenance.ruleset.models import RulesetIdentity
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "ExtraordinaryLeaveRates",
+    "InjuryAdvanceShare",
     "InjuryBand",
     "InjuryIntegrationBand",
     "InjuryRates",
@@ -180,10 +194,13 @@ class InsuredAbsenceRates(BaseModel):
         military_recall: The indemnity of a recall to arms.
         parental: The INPS indemnity of the parental leave.
         disability_permit: The INPS indemnity of the L. 104/1992 permits.
+        medical_permit: The INPS indemnity of the hours of L. 106/2025.
+        marriage_leave: The INPS allowance of the marriage leave.
         nursing_rest: The INPS indemnity of the daily rests of the first
             year of a child (artt. 39-41).
         extraordinary_leave: The INPS indemnity of the extraordinary leave.
         injury: The pay of a temporary inability after a work injury.
+        wage_guarantee: The INPS integration of the hours the weather stops.
         ruleset: Identity of the data file.
     """
 
@@ -195,9 +212,12 @@ class InsuredAbsenceRates(BaseModel):
     military_recall: MilitaryRecallRates
     parental: ParentalRates
     disability_permit: RestPermitRates
+    medical_permit: MedicalPermitRates
+    marriage_leave: MarriageLeaveRates
     nursing_rest: RestPermitRates
     extraordinary_leave: ExtraordinaryLeaveRates
     injury: InjuryRates
+    wage_guarantee: WageGuaranteeRates
     ruleset: RulesetIdentity | None = None
 
 
@@ -222,10 +242,16 @@ class InsuredAbsenceRules(BaseModel):
     clause has not been read.
     ``gender_violence`` the days the CCNL adds to the leave of art. 24
     D.Lgs. 80/2015, paid by the employer; ``military_recall`` what a recall
-    to arms does to the employment.  ``legacy_section_injury``
+    to arms does to the employment; ``medical_permit`` the top-up of the hours
+    of L. 106/2025; ``marriage_leave`` the pay of the marriage leave, for a
+    CCNL whose operai INPS owes the allowance to; ``weather_stop`` the hours a
+    building site stops for the weather; ``farm_stop`` the days of CISOA of a
+    farm worker.  ``legacy_section_injury``
     replaces ``injury`` for an employer of the legacy section
     (``EmployerProfile.legacy_section_applicable``; Logistica viaggianti:
     art. 77 of section two, art. 63 B 5 bis for the others).
+    ``employer_paid`` the leaves a public administration pays itself, one
+    clause each.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -241,11 +267,19 @@ class InsuredAbsenceRules(BaseModel):
     paternity: PaternityRules | None = None
     gender_violence: GenderViolenceRules | None = None
     military_recall: MilitaryRecallRules | None = None
+    medical_permit: MedicalPermitRules | None = None
+    marriage_leave: MarriageLeaveRules | None = None
+    weather_stop: WeatherStopRules | None = None
+    farm_stop: FarmStopRules | None = None
+    employer_paid: tuple[EmployerPaidLeave, ...] = ()
 
     @model_validator(mode="after")
     def _check_direct(self) -> Self:
         tops_up = self.maternity or self.paternity or self.gender_violence
         if self.inps_pays_directly is not None and tops_up is not None:
             msg = "no top-up is modelled on an indemnity INPS pays directly"
+            raise ValueError(msg)
+        if len({c.leave for c in self.employer_paid}) < len(self.employer_paid):
+            msg = "employer_paid holds one clause for each leave"
             raise ValueError(msg)
         return self

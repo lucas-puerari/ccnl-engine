@@ -34,7 +34,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~25k"
+    "workers_estimate": "9963"
   },
   "coverage": {
     "notes": [
@@ -85,8 +85,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3896,8 +3895,7 @@
     "effective_from": "2024-12-31",
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
-    "verification_status": "verified",
-    "source_hash": "061cc7483cda232d67dd1e67c58b057aa221301d4536b692576ddbd898453ef8",
+    "source_hash": "d1f684499892a9c61405fcc2311ed2d388adb2c37cfda07c64eb9a876659119e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -7,7 +7,6 @@ steps only orchestrate, the formulas live in the collaborators they call.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.holiday_bonus.services import holiday_bonus
@@ -19,11 +18,8 @@ from ccnl_engine.compensation.individual.rules import individual_element_decisio
 from ccnl_engine.compensation.legacy_holiday.services import legacy_holiday_payment
 from ccnl_engine.compensation.loyalty.notice import loyalty_award
 from ccnl_engine.compensation.meal.services import meal_benefit_decisions
+from ccnl_engine.compensation.overrun.services import overrun_surcharge
 from ccnl_engine.compensation.raccordo.services import erc_settlement
-from ccnl_engine.compensation.renewal_minimum.services import (
-    renewal_minimum,
-    renewal_settlement,
-)
 from ccnl_engine.compensation.season_end.services import season_end_bonus
 from ccnl_engine.compensation.second_level.rules import second_level_decisions
 from ccnl_engine.compensation.sunday_holiday.services import sunday_holiday
@@ -36,12 +32,14 @@ from ccnl_engine.contribution.ceiling.services import (
 from ccnl_engine.contribution.exemption.mothers import mother_cap
 from ccnl_engine.contribution.exemption.services import exempted, exemption_decisions
 from ccnl_engine.contribution.exemption.social import social_relief
+from ccnl_engine.contribution.minimum_base.end.rules import with_end_pay
 from ccnl_engine.contribution.minimum_base.services import run_minimum_base
 from ccnl_engine.decision.rules import contract_decisions_for_run
 from ccnl_engine.extra_month.decision.services import accrual_decisions
 from ccnl_engine.extra_month.insurer.services import withheld_ratei
 from ccnl_engine.extra_month.settlement.run import run_settlement
 from ccnl_engine.fund.assistance.policies import assistance_decision
+from ccnl_engine.fund.contractual.end_sum.services import end_sum
 from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.leave.insurer.services import withheld_ferie
 from ccnl_engine.leave.permit.monetised import monetised_permit_payment
@@ -53,6 +51,7 @@ from ccnl_engine.pension_fund.decision.services import (
 )
 from ccnl_engine.period.amount.services import _compute_amounts
 from ccnl_engine.period.context.request.window_terms import window_chains
+from ccnl_engine.period.context.year_end.services import bank_pay_change
 from ccnl_engine.period.decision.override.services import caller_supplied_decisions
 from ccnl_engine.period.decision.services import base_stage_decisions
 from ccnl_engine.period.payslip.services import check_absences_within_pay
@@ -64,7 +63,6 @@ from ccnl_engine.seniority.services import (
     run_seniority,
     seniority_decision,
 )
-from ccnl_engine.severance.advance.services import pay_tfr
 from ccnl_engine.severance.public.services import public_tfr_reduction
 from ccnl_engine.severance.revaluation.services import (
     tfr_revaluation_decisions,
@@ -72,12 +70,11 @@ from ccnl_engine.severance.revaluation.services import (
 from ccnl_engine.sickness.month.validators import (
     WITH_UNPAID_ABSENCE,
 )
-from ccnl_engine.termination.services import termination_charges
 from ccnl_engine.working_time.hourly.services import hourly_terms
 
-_NO_QUOTA = Decimal(0)
-
 if TYPE_CHECKING:
+    from decimal import Decimal
+
     from ccnl_engine.amount.types import _PeriodAmounts
     from ccnl_engine.contribution.minimum_base.results import MinimumBase
     from ccnl_engine.contribution.results import ContributionBreakdown
@@ -142,23 +139,26 @@ def run_events(ctx: RunContext) -> RunEvents:
         with_sickness=any(i.code == WITH_UNPAID_ABSENCE for i in events.totals.issues),
     )
     paid = (*legacy_holiday_payment(ctx), monetised_permit_payment(ctx))
-    leave = run_leave(ctx)
+    leave = run_leave(ctx, bank_pay_change(ctx))
+    ratei = withheld_ratei(ctx, events.totals)
+    ferie = withheld_ferie(ctx, events.totals.insurer_ferie, leave.account)
     parts = (  # noqa: RUF005
         settlement,
         erc,
         reduction,
         hourly,
-        renewal_settlement(ctx),
         run_funds(ctx).settlement,
         leave,
         sunday_holiday(ctx),
         loyalty_award(ctx),
         holiday_bonus(ctx),
         season_end_bonus(ctx),
-        withheld_ratei(ctx, events.totals),
-        withheld_ferie(ctx, events.totals.insurer_ferie, leave.account),
+        end_sum(ctx),
+        overrun_surcharge(ctx),
+        ratei,
+        ferie,
     ) + paid
-    totals = events.totals
+    totals = with_end_pay(ctx, events.totals, (settlement, ratei), (leave, ferie))
     for part in parts:
         totals = part.added_to(totals)
     return RunEvents(
@@ -170,6 +170,21 @@ def run_events(ctx: RunContext) -> RunEvents:
 
 def run_amounts(ctx: RunContext, totals: _EventTotals) -> RunAmounts:
     """Compute contributions, taxable income, IRPEF and surtax of the run.
+
+    Returns:
+        The amounts on the minimum INPS base of the month, or on the actual
+        base when the pay is less than the contributions on the minimum.
+    """
+    minimum = run_minimum_base(ctx, totals)
+    run = _amounts_on(ctx, totals, minimum)
+    borne = None if minimum is None else minimum.within_pay(run.amounts.inps_employee)
+    return run if borne is minimum else _amounts_on(ctx, totals, borne)
+
+
+def _amounts_on(
+    ctx: RunContext, totals: _EventTotals, minimum: MinimumBase | None
+) -> RunAmounts:
+    """Compute the amounts of the run with ``minimum`` as its INPS minimum.
 
     The surtax and family deduction rules are loaded only when the employer
     is a withholding agent and the request declares a residence or a family
@@ -189,7 +204,6 @@ def run_amounts(ctx: RunContext, totals: _EventTotals) -> RunAmounts:
         if withholds and request.family_composition is not None
         else None
     )
-    minimum = run_minimum_base(ctx, totals.inps_base)
     actual = ctx.monthly_gross + totals.inps_base
     inps = ctx.contract.year_rules.inps
     whole_euro = inps is None or inps.base_whole_euro
@@ -217,38 +231,6 @@ def run_amounts(ctx: RunContext, totals: _EventTotals) -> RunAmounts:
     )
 
 
-def run_tfr_settlement(
-    ctx: RunContext, events: RunEvents, run: RunAmounts
-) -> RunEvents:
-    """Add the TFR settlements the engine computes to the events of the run.
-
-    A settlement without a caller payout needs the TFR the run accrues, so
-    it follows the amounts; it changes none of them (the TFR is taxed
-    apart from the ordinary IRPEF of the run).
-
-    Returns:
-        ``events`` with the items, entries, decisions and issues of the
-        advances, the computed settlements and the termination charges.
-    """
-    tfr = run.amounts.tfr
-    whole = tfr.to_pension_fund and not tfr.kept_amount
-    quota = _NO_QUOTA if whole else tfr.kept_amount
-    effect = pay_tfr(ctx, quota, run_to_pension_fund=whole)
-    end = termination_charges(ctx, events.items, run.amounts.apart_inps, effect.rate)
-    if not effect.decisions and not end.decisions and not end.issues:
-        return events
-    totals = events.totals
-    return RunEvents(
-        replace(
-            totals,
-            decisions=totals.decisions + effect.decisions + end.decisions,
-            issues=totals.issues + effect.issues + end.issues,
-        ),
-        events.items + effect.items + end.items,
-        events.entries + effect.entries + end.entries,
-    )
-
-
 def run_decisions(
     ctx: RunContext, totals: _EventTotals, run: RunAmounts
 ) -> tuple[CalculationDecision, ...]:
@@ -268,7 +250,6 @@ def run_decisions(
     assistance = assistance_decision(contract.ccnl, amounts.assistance, year)
     ivs = run.ivs_ceiling
     ivs_decision = () if ivs is None else (ivs_ceiling_decision(ctx, ivs),)
-    renewal = renewal_minimum(ctx)
     return (
         base_stage_decisions(ctx, totals, run)
         + ivs_decision
@@ -278,7 +259,7 @@ def run_decisions(
         + ((pension,) if pension is not None else ())
         + ((assistance,) if assistance is not None else ())
         + tfr_revaluation_decisions(ctx)
-        + (() if renewal is None else (renewal.decision,))
+        + (() if totals.renewal is None else (totals.renewal,))
         + run_funds(ctx).decisions
         + individual_element_decisions(ctx)
         + second_level_decisions(ctx)

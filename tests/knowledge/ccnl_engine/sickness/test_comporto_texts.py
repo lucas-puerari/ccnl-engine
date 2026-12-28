@@ -9,10 +9,12 @@
   defines as "un periodo di 365 giorni partendo a ritroso dell'ultimo
   evento morboso", the 12 months before the day.
 - Multiservizi (p. 22): "12 mesi di assenza nell'arco di 36 mesi
-  consecutivi"; Cooperative sociali (p. 104): "12 mesi nell'arco
-  dell'ultimo triennio"; 360 days of 30-day months.
+  consecutivi", read as the 365 days of twelve calendar months;
+  Cooperative sociali (p. 104): "12 mesi nell'arco dell'ultimo triennio",
+  360 days of 30-day months.
 - Laterizi (p. 9): "425 giorni (14 mesi) di calendario su 912 (30 mesi)".
-- Agenzie di viaggio (p. 67) and Industria turistica (p. 130): "centottanta
+- Agenzie di viaggio (p. 67), Industria turistica (p. 130) and Turismo
+  Confesercenti (art. 177, p. 129): "centottanta
   giorni per anno, intendendosi per tale il periodo compreso tra il 1°
   gennaio e il 31 dicembre"; Fiori recisi (p. 33): "180 giorni in un anno
   solare".
@@ -63,6 +65,7 @@ def _sickness(ccnl_id: str) -> SicknessRules:
         "agenzie-viaggio-fiavet",
         "industria-turistica-federturismo",
         "fiori-recisi-ancef",
+        "turismo-confesercenti",
     ],
 )
 def test_the_comporto_of_the_calendar_year(ccnl_id: str) -> None:
@@ -78,10 +81,11 @@ def test_the_comporto_of_the_calendar_year(ccnl_id: str) -> None:
     [
         ("panificazione-assipan", 12, 180),
         ("studi-professionali-confprofessioni", 12, 180),
-        ("multiservizi-anip", 36, 360),
+        ("multiservizi-anip", 36, 365),
+        ("multiservizi-cooperative-confapi", 36, 365),
         ("cooperative-sociali", 36, 360),
         ("funivie-anef", 24, 180),
-        ("istituzioni-servizi-socio-assistenziali-anaste", 36, 180),
+        ("istituzioni-servizi-socio-assistenziali-anaste", 36, 270),
         ("uneba-uneba", 36, 365),
         ("dirigenza-funzioni-centrali-aran", 36, 540),
         ("dirigenza-funzioni-locali-aran", 36, 540),

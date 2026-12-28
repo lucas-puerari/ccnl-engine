@@ -299,6 +299,17 @@
       ]
     },
     {
+      "id": "injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 66, last paragraph, whose treatment art. 67 gives for the injury",
+      "text": 5,
+      "page": 52,
+      "quote": "All’impiegato in prova colpito da malattia non compete il trattamento del presente articolo",
+      "requirement_ids": [
+        "injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "marriage_leave",
       "variant": "all",
       "clause": "Art. 68 CONGEDO MATRIMONIALE",

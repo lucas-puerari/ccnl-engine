@@ -16,16 +16,16 @@ two days INPS pays 50% of 132.08 = 66.04, topped up to 132.08 + 500 x 2 / 26 =
 170.54: 104.50 (66.04 without).
 
 Average 3,000, half 1,500.  Sick since 1 October 2025, March is past the 152
-days of full pay.  2 to 29 March, 24 days: 1,584.96 + 1,384.62 = 2,969.58, half
-1,484.79, less the INPS 66.66% of 1,584.96, 1,056.53: 428.26.  30 and 31 March,
-past the 180 days of INPS: (132.08 + 115.38) / 2 = 123.73.  In all 551.99;
-66.04 without the diaria.
+days of full pay: 1,717.04 + 1,500 = 3,217.04, half 1,608.52, less the INPS
+66.66% of 1,717.04, 1,144.58, which has its own 180 days in 2026: 463.94.
+Nothing without the diaria, the half pay being below the INPS.
 
-Injured on 9 January 2026, the INAIL day 68.1365.  Average 1,000: January, two
-waiting days 2,217.04 x 2 / 26 = 170.54 (132.08 without); March, 2,217.04 less
-60% of 31 days, 1,267.34 = 949.70 (449.70 without).  Average 3,000, July at half
-pay: 3,217.04 / 2 = 1,608.52 less 75% of 31 days, 1,584.17 = 24.35 (nothing
-without).
+Injured on 9 January 2026, the INAIL day is 68.1365 x 14 / 12 for the 13th
+and 14th, without rounding it. Average 1,000: January, two waiting days
+2,217.04 x 2 / 26 = 170.54 (132.08 without); March, 60% of 31 days is
+1,478.56. The top-up is 2,217.04 - 1,478.56 = 738.48 (238.48 without).
+Average 3,000, July at half pay: 3,217.04 / 2 = 1,608.52 is below INAIL's
+75% of 31 days, 1,848.20, so there is no top-up.
 """
 
 from __future__ import annotations
@@ -116,18 +116,15 @@ def test_a_sickness_at_full_pay(average: int, expected: dict[str, str]) -> None:
 
 @pytest.mark.parametrize(
     ("average", "expected"),
-    [(0, "66.04"), (3000, "551.99")],
+    [(0, None), (3000, "463.94")],
     ids=["no-diaria", "diaria"],
 )
-def test_a_sickness_at_half_pay(average: int, expected: str) -> None:
-    """Half of the whole pay less the INPS, which stays 1,056.53."""
+def test_a_sickness_at_half_pay(average: int, expected: str | None) -> None:
+    """Half of the whole pay less the INPS, which stays 1,144.58."""
     lines = _lines(_run(3, _LONG, Decimal(average)))
 
-    assert lines == {
-        "abs": Decimal("1717.04"),
-        "inps": Decimal("1056.53"),
-        "intg": Decimal(expected),
-    }
+    assert (lines["abs"], lines["inps"]) == (Decimal("1717.04"), Decimal("1144.58"))
+    assert lines.get("intg") == (None if expected is None else Decimal(expected))
 
 
 @pytest.mark.parametrize(
@@ -135,10 +132,10 @@ def test_a_sickness_at_half_pay(average: int, expected: str) -> None:
     [
         (1, 0, "crnz", "132.08"),
         (1, 1000, "crnz", "170.54"),
-        (3, 0, "intg", "449.70"),
-        (3, 1000, "intg", "949.70"),
+        (3, 0, "intg", "238.48"),
+        (3, 1000, "intg", "738.48"),
         (7, 1000, "intg", None),
-        (7, 3000, "intg", "24.35"),
+        (7, 3000, "intg", None),
     ],
 )
 def test_an_injury(month: int, average: int, line: str, expected: str | None) -> None:

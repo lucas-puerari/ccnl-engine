@@ -78,6 +78,45 @@ class TestMonthlyPayChain:
         assert result.allowances[0][1] == Decimal("1.11")
         assert result.limitations == ("limit",)
 
+    def test_prorated_pays_a_printed_hour_in_cents(self) -> None:
+        """160 of 173 hours of the base and of the allowances named in cents.
+
+        1,307.31 / 173 = 7.5567 -> 7.56 x 160 = 1,209.60, not 1,209.07;
+        516.43 / 173 = 2.9851 -> 2.99 x 160 = 478.40, not 477.62.  The
+        seniority and an allowance not named are rounded once: 50.00 x 160 /
+        173 = 46.24, not 0.29 x 160 = 46.40.
+        """
+        chain = MonthlyPayChain(
+            base=Decimal("1307.31"),
+            seniority=Decimal("50.00"),
+            allowances=(
+                (_allowance(code="CONTINGENZA"), Decimal("516.43")),
+                (_allowance(code="OTHER"), Decimal("50.00")),
+            ),
+        )
+
+        result = chain.prorated(Decimal(160), Decimal(173), in_cents=("CONTINGENZA",))
+
+        assert result.base == Decimal("1209.60")
+        assert result.seniority == Decimal("46.24")
+        assert [v for _, v in result.allowances] == [
+            Decimal("478.40"),
+            Decimal("46.24"),
+        ]
+
+    def test_prorated_in_cents_with_no_allowance_named(self) -> None:
+        """An empty list still prints the hour of the base, and of it alone."""
+        chain = MonthlyPayChain(
+            base=Decimal("1307.31"),
+            seniority=Decimal("0.00"),
+            allowances=((_allowance(), Decimal("50.00")),),
+        )
+
+        result = chain.prorated(Decimal(160), Decimal(173), in_cents=())
+
+        assert result.base == Decimal("1209.60")
+        assert result.allowances[0][1] == Decimal("46.24")
+
     def test_for_extra_month_filters_by_months_per_year(self) -> None:
         """for_extra_month excludes allowances paid fewer than threshold times/year."""
         a_all = _allowance(code="ALL", monthly="10.00")

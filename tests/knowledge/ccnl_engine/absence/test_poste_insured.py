@@ -7,9 +7,10 @@ INPS pays 572.72 on December's 1,800.00 and the CCNL integrates the rest,
 64.51, to the whole pay.
 
 Injury (art. 50 c. V, pp. 127-128): the day of the injury is paid, the three
-days after it at 100% (carenza, 3 x 70.80 = 212.41), then INAIL (283.22) is
-integrated to 100% of the daily pay (70.79): with the carenza, the days
-withheld (566.44) are paid within a cent of rounding a day.
+days after it at 100% (carenza, 3 x 70.80 = 212.41), then INAIL (297.38)
+is integrated by 56.63 to the target of 354.01. With the carenza, the days
+withheld (566.44) are paid within two cents of rounding a day. The INAIL base
+includes x 14 / 12 for the 13th and 14th.
 """
 
 from __future__ import annotations
@@ -131,15 +132,19 @@ def test_maternity_includes_only_unit_productivity_variable_pay() -> None:
 
 
 def test_injury_pays_the_carenza_and_tops_inail_up() -> None:
-    """Three days at 100%, then INAIL integrated to 100%."""
+    """Three days at 100%, then INAIL integrated to 100%.
+
+    INAIL: 1,840.90 / 156 x 36 / 6 x 14 / 12 x 0.60 x 6 = 297.38.
+    Top-up: 354.01 - 297.38 = 56.63.
+    """
     found = _decision(
         WorkInjuryEvent(date(2026, 1, 12), date(2026, 1, 21)), "workplace_injury"
     )
 
     assert (found["carenza"], found["indemnity"], found["integration"]) == (
         Decimal("212.41"),
-        Decimal("283.22"),
-        Decimal("70.79"),
+        Decimal("297.38"),
+        Decimal("56.63"),
     )
     amounts = {k: Decimal(str(v)) for k, v in found.items() if isinstance(v, Decimal)}
     paid = amounts["carenza"] + amounts["indemnity"] + amounts["integration"]

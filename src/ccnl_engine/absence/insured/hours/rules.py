@@ -16,6 +16,7 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, Iss
 from ccnl_engine.errors import MissingRuleError
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.working_time.hourly.components import in_kind
+from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
     from datetime import date
@@ -26,6 +27,7 @@ if TYPE_CHECKING:
 __all__ = ["hours_pay"]
 
 _ZERO = Decimal(0)
+_WHOLE = HourlyBaseMethod.GROSS_INCL_ALLOWANCES
 _BASE_FIELD = "the hourly base of LeaveHours.hours"
 
 
@@ -35,8 +37,20 @@ def hours_pay(
     hourly: HourlyTerms,
     capability: str,
     code: str,
+    *,
+    whole: bool = False,
 ) -> Decimal | CalculationIssue:
     """Return the pay of the hours of ``items`` in ``span``, or why not.
+
+    Args:
+        items: The hours of leave.
+        span: First and last day of the month they count in.
+        hourly: The hourly base of the run.
+        capability: Capability of the leave.
+        code: Code of the issue of a base that cannot be derived.
+        whole: Whether the hour is of every monthly element, as the leaves a
+            public administration pays ("l'intera retribuzione"), and not of
+            those of the overtime hour.
 
     Returns:
         Each hour at the CCNL hourly base of its day, rounded once; the
@@ -47,7 +61,11 @@ def hours_pay(
         if not span[0] <= item.day <= span[1]:
             continue
         try:
-            base = hourly.base(item.day, _BASE_FIELD, capability)
+            base = (
+                hourly.base(item.day, _BASE_FIELD, capability, _WHOLE, excluded=())
+                if whole
+                else hourly.base(item.day, _BASE_FIELD, capability)
+            )
             cash = base.without(in_kind(hourly.chain))
         except MissingRuleError as error:
             return CalculationIssue(

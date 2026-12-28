@@ -1,5 +1,7 @@
 # Opening state and imported balances
 
+Use this guide to start a payroll chain with known history. For example, import three earlier payments with `OpeningBalances` before computing April.
+
 A run computes the progressive IRPEF of the tax year (art. 23 c. 1 and c. 3
 DPR 600/1973) and the INPS base of the competence year toward the IVS
 massimale (L. 335/1995 art. 2 c. 18) from the state it opens with, and the
@@ -99,7 +101,7 @@ every episode. Left `None`, the list covers the tax year only, from
 1 January. A CCNL that counts the sickness of earlier years
 (Metalmeccanici Federmeccanica: comporto over three years, treatment chain
 across episodes, see
-[Sickness counted over several episodes](work-rules.md#sickness-counted-over-several-episodes))
+[Sickness counted over several episodes](work-rules-sickness.md#sickness-counted-over-several-episodes))
 cannot count the days before it. As many sick days as calendar days
 between the start of the window (or of the employment, if stated and
 later) and that day could be missing, so a mid-employment import without
@@ -126,24 +128,24 @@ that built it, with no `bundle_version`, and keeps them when read and
 written again. `inps_bases`, `recoveries` and
 `surtax_obligations` have no default: what the previous provider
 determined is stated, `()` when there is nothing, and every competence year
-of `payments` and `competence_runs` needs its `InpsBaseYtd`. They are
-validated with the rules of the state the engine produces: every amount non-negative with at most two
-decimals, credit recovered not above recognized (`trattamento_*`,
-`somma_esente_*`), taxed fringe not above fringe value, payments
-(`payments`, a tuple of `PaymentId`) of the tax year in payment order, each
-of a different run, YTD totals only with the payments that produced them,
-competence runs closed in earlier tax years (`competence_runs`, e.g. the
-2026 runs paid in 2026 before a December paid in 2027), the INPS base per
-competence year with the base of other employers (`inps_bases`), the surtax
-already settled at an earlier termination (`regional_settled`,
-`municipal_settled`), the shortfalls not yet withheld (`irpef_shortfall`,
-`surtax_shortfall`, `credit_recovery_shortfall`), no recovery opened after
-the tax year, surtax
-obligations (`surtax_obligations`) determined by the conguaglio of an
-earlier year, an acconto withheld (`municipal_advance_withheld`) not
-above the surtax withheld, and IRPEF deferred on written request
-(`deferred_shortfall`) by the conguaglio of `tax_year - 1` only. A violation raises
-`InvalidInputError` with feature `opening_balances`.
+of `payments` and `competence_runs` needs its `InpsBaseYtd`. `import_opening_balances` validates each supplied balance. Amounts must be
+non-negative and have at most two decimal places. Additional checks follow:
+
+| Balance group | Validation rule |
+|---|---|
+| `payments` | `PaymentId` values belong to the tax year, in payment order, with distinct runs. YTD totals require the payments that produced them. |
+| `competence_runs` | Runs closed in earlier tax years are recorded here. This includes earlier competence runs when December is paid in the next tax year. |
+| `inps_bases` | One base per competence year includes the base of other employers. |
+| `trattamento_*`, `somma_esente_*` | Recovered credit cannot exceed recognized credit. |
+| Fringe balances | Taxed fringe cannot exceed fringe value. |
+| `regional_settled`, `municipal_settled` | Record surtax settled at an earlier termination. |
+| `irpef_shortfall`, `surtax_shortfall`, `credit_recovery_shortfall` | Record shortfalls not yet withheld. |
+| `recoveries` | No recovery may open after the tax year. |
+| `surtax_obligations` | Obligations come from the conguaglio of an earlier year. |
+| `municipal_advance_withheld` | The advance cannot exceed surtax withheld. |
+| `deferred_shortfall` | Written-request IRPEF deferral comes only from the conguaglio of `tax_year - 1`. |
+
+A violation raises `InvalidInputError` with feature `opening_balances`.
 
 When the totals hold an earlier employment of the year with the same
 employer (a rehire), state its days in `employment_spells`, one
@@ -171,6 +173,7 @@ month imported.
 from datetime import date
 from decimal import Decimal
 
+from ccnl_engine import PayrollEngine
 from ccnl_engine.inputs import (
     ExtraMonthKind,
     ImportedRatei,
@@ -179,6 +182,7 @@ from ccnl_engine.inputs import (
     PaymentId,
 )
 
+engine = PayrollEngine.bundled()
 taken_over = engine.import_opening_balances(OpeningBalances(
     tax_year=2026,
     payments=tuple(
@@ -210,6 +214,7 @@ imported one and April to June).
 ```python
 from decimal import Decimal
 
+from ccnl_engine import PayrollEngine
 from ccnl_engine.inputs import (
     InpsBaseYtd,
     OpeningBalances,
@@ -217,6 +222,7 @@ from ccnl_engine.inputs import (
     RecoveryPlan,
 )
 
+engine = PayrollEngine.bundled()
 opening = engine.import_opening_balances(OpeningBalances(
     tax_year=2027,
     recoveries=(

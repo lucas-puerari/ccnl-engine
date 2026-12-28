@@ -25,14 +25,16 @@ from ccnl_engine.sickness.comporto.rules import excluded_days, for_worker, hospi
 from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.cumulation.year.cap import year_capped
 from ccnl_engine.sickness.cumulation.year.count import count_day
+from ccnl_engine.sickness.cumulation.year.history.rules import history_reach
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
-from ccnl_engine.sickness.cumulation.year.serious import serious_rate
+from ccnl_engine.sickness.cumulation.year.serious import certified_limit, serious_rate
 from ccnl_engine.sickness.cumulation.year.vertical.rules import vertical_beyond
 from ccnl_engine.sickness.day.episode_extension import (
     disability_limit,
     disability_window,
 )
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
+from ccnl_engine.sickness.event.rules import event_rate, event_unsure
 from ccnl_engine.sickness.history import relapse_chain
 from ccnl_engine.sickness.short.rules import doubled_days
 
@@ -147,22 +149,38 @@ class YearTreatment:
 
     @property
     def limit(self) -> int:
-        """Comporto of one illness: of the seniority band, if the CCNL has bands."""
+        """Comporto of one illness, extended only for a timely certified episode."""
         band = self.band
-        ordinary = (
-            self._limit(band) if band is not None else self.rules.max_duration_days
-        )
+        plain = certified_limit(self.episode, self.rules)
+        plain = plain or self.rules.max_duration_days
+        ordinary = plain if band is None else self.limit_of(band)
+        extended = self.rules.single_episode_comporto_days
+        certified = self.episode.same_episode_certified_on
+        if (
+            extended is not None
+            and certified is not None
+            and self.chain[-1].started_on <= certified <= self.episode.ended_on
+            and self.year_days(certified) < ordinary
+            and all(
+                e in self.chain or e.ended_on < date(self.episode.started_on.year, 1, 1)
+                for e in self.earlier
+            )
+        ):
+            ordinary = max(ordinary, extended)
         return disability_limit(
             ordinary, self.worker.disabled, self.rules.disabled_comporto_days
         )
 
-    def _limit(self, band: ComportoBand) -> int:
+    def limit_of(self, band: ComportoBand) -> int:
         """Select the documented diagnosis-specific limit, if provided.
 
         Returns:
             The qualifying limit, otherwise the ordinary limit.
         """
         kind = self.episode.serious_illness_kind
+        certified = certified_limit(self.episode, self.rules)
+        if certified is not None:
+            return certified
         if band.oncological_comporto_days is None:  # Studi: the stated illness
             serious = bool(self.episode.serious_illness)
         elif kind is SeriousIllnessKind.ONCOLOGICAL:  # ABI c. 5
@@ -229,6 +247,8 @@ class YearTreatment:
     def exemption_reach(self) -> bool:
         """Whether an unstated exemption could lower the carenza paid."""
         low, high = self.ranks
+        if self.rules.event_pay is not None:
+            return event_unsure(self, self.rules.event_pay)
         events = self.rules.carenza_by_event
         exempt = self.episode.short_absence_exempt is True
         if exempt or not events or not events.exemptions:
@@ -249,12 +269,7 @@ class YearTreatment:
     @property
     def history_reach(self) -> bool:
         """Whether sick days before the known history could change the count."""
-        known = self.worker.known_from
-        start = self.episode.started_on
-        firsts = [date(start.year, 1, 1)] if self.rules.counts_the_year else []
-        if self.window is not None:
-            firsts.append(self.window.first_day(start))
-        return known is not None and bool(firsts) and known > min(firsts)
+        return history_reach(self)
 
     def day(self, index: int, day: date) -> CcnlDay:
         """Return the CCNL treatment of ``day``.
@@ -267,20 +282,28 @@ class YearTreatment:
             Whether the day is past a comporto (of the illness, year or
             window), and its rates, none past the integration cap of the year.
         """
-        limit = self.limit
         count = count_day(self, index, day, self.chain)
-        window = self.window
-        summed = window is not None and self.window_days(window, day) > self._limit(
-            window
-        )
-        serious = serious_rate(self, day, count)
+        window, beyond = self.window, count > self.limit
+        if window is not None:
+            most = self.limit_of(window)
+            summed = self.window_days(window, day) > most
+            # One number over the days counted back: the window alone ends the
+            # job, not the relapses of an illness spread over a longer time.
+            alone = window.window_days is not None and most == self.limit
+            beyond = summed or (beyond and not alone)
+        serious = event_rate(self, index, day)
+        serious = serious_rate(self, day, count) if serious is None else serious
         vertical = vertical_beyond(self, day)
         treatment = CcnlDay(
-            beyond_comporto=count > limit or summed if vertical is None else vertical,
+            beyond_comporto=beyond if vertical is None else vertical,
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
         )
         last = last_period(self.rules, self._months, index, treatment)
+        if self.rules.excluded_treatment_days and day in (
+            self.episode.excluded_comporto_days or ()
+        ):
+            return last  # a treatment day is out of the days of the year too
         episodes = (*self.earlier, self.episode)
         return year_capped(self.rules, lambda: self.year_days(day), last, episodes, day)
 

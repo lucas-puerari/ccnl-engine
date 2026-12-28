@@ -2,8 +2,9 @@
 
 from decimal import Decimal
 from enum import StrEnum
+from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.absence.paid import AbsenceReason
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -54,6 +55,53 @@ class WeekDaysMethod(BaseModel):
     provenance: RuleProvenance
 
 
+class HoursMethod(StrEnum):
+    """What an absence of hours (a late arrival, a short leave) deducts.
+
+    * ``up_to_day``: each hour at the hourly quota, the hours of one date never
+      more than the daily quota: the rule of a CCNL that states none.
+    * ``each_hour``: each hour at the hourly quota, whatever the day costs, for
+      a clause that prices the hours lost (Cooperative sociali art. 41).
+    """
+
+    UP_TO_DAY = "up_to_day"
+    EACH_HOUR = "each_hour"
+
+
+class AbsentHours(BaseModel):
+    """The clause read on an absence of hours, or on the hour of the month.
+
+    ``each_hour_reasons`` are the reasons whose own clause prices each hour, in
+    a CCNL whose other hours stop at the day (Comparto Sanità art. 57 c. 1: a
+    strike, "la trattenuta per ogni ora").
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    method: HoursMethod = HoursMethod.UP_TO_DAY
+    each_hour_reasons: tuple[str, ...] = ()
+    provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _reasons_of_a_day(self) -> Self:
+        if self.each_hour_reasons and self.method is not HoursMethod.UP_TO_DAY:
+            msg = "each_hour_reasons need the up_to_day method"
+            raise ValueError(msg)
+        return self
+
+    def each_hour(self, reason: str | None) -> bool:
+        """Whether each hour of an absence for ``reason`` has its price.
+
+        Returns:
+            False when the hours of a date stop at its daily quota.
+        """
+        return self.method is HoursMethod.EACH_HOUR or reason in self.each_hour_reasons
+
+
+#: Days of the week whose hours ``by_month_hours`` counts.
+_WEEK_DAYS = 5
+
+
 class AbsenceRules(BaseModel):
     """Layer 3 rules for unpaid-absence (assenza non retribuita) deductions.
 
@@ -68,6 +116,8 @@ class AbsenceRules(BaseModel):
     * ``by_month_hours``: ``gross_monthly / Mondays to Fridays of the month``
       per Monday to Friday.
 
+    ``daily_hours`` also gives ``by_month_hours`` the hours of a full day, to
+    count the hours of the month an absence of hours is divided by;
     ``provenance`` links this rule to its source CCNL article;
     ``week_days_methods`` the methods of a stated full-time week;
     ``half_month_categories`` the worker categories whose partly employed
@@ -76,9 +126,22 @@ class AbsenceRules(BaseModel):
     c. 5), the others being paid the quotas of the days covered;
     ``reasons`` the absences the CCNL names, paid in part or out of the
     seniority;
-    ``hours_at_hourly_quota`` whether a daily rule deducts an absence of
-    hours (a late arrival) at the hourly quota of the hourly base
-    (Commercio arts. 215 and 240: "le spettanze corrispondenti al ritardo").
+    ``hours`` the clause read on an absence of hours, deducted at the hourly
+    quota of the hourly base (Commercio arts. 215 and 240: "le spettanze
+    corrispondenti al ritardo"); ``None`` when none was read;
+    ``quota_per_absent_day`` whether a clause withholds one daily quota for
+    each day of absence in any month (Turismo art. 150 c. 2): a month with
+    a day to pay keeps one quota (:mod:`ccnl_engine.absence.month.rules`);
+    ``part_month_less_hours`` whether, under ``by_hourly``, a month the
+    employment covers in part is paid the monthly pay less the hours not
+    worked, as an unpaid absence of the same days (Chimica art. 16 point 1 b:
+    "Ai lavoratori che abbiano prestato la loro opera per un periodo
+    inferiore ad un mese [...] verrà detratta la retribuzione afferente le
+    ore non lavorate"), in place of the hours worked;
+    ``base_excluded`` the pay an absence divides, when its clause names other
+    elements than the overtime hour (Alimentari art. 51: "la retribuzione
+    mensile"): every monthly element but the allowances listed, ``None`` for
+    the hourly base of the CCNL.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -89,4 +152,34 @@ class AbsenceRules(BaseModel):
     week_days_methods: tuple[WeekDaysMethod, ...] = ()
     half_month_categories: tuple[WorkerCategory, ...] = ()
     reasons: tuple[AbsenceReason, ...] = ()
-    hours_at_hourly_quota: bool = False
+    hours: AbsentHours | None = None
+    quota_per_absent_day: bool = False
+    part_month_less_hours: bool = False
+    base_excluded: tuple[str, ...] | None = None
+
+    @model_validator(mode="after")
+    def _less_hours_by_the_hour(self) -> Self:
+        if (
+            self.part_month_less_hours
+            and self.daily_divisor_method is not DailyDivisorMethod.BY_HOURLY
+        ):
+            msg = "part_month_less_hours needs the by_hourly method"
+            raise ValueError(msg)
+        return self
+
+    def hours_of_day(
+        self, week: Decimal | None, week_days: int | None
+    ) -> Decimal | None:
+        """Return the hours of a full-time day, Monday to Friday.
+
+        Args:
+            week: Full-time weekly hours, when stated.
+            week_days: Days of the full-time week, when stated.
+
+        Returns:
+            A fifth of ``week``, or ``daily_hours`` when it is not stated;
+            ``None`` without both, or for a week of other than five days.
+        """
+        if week_days not in {None, _WEEK_DAYS}:
+            return None
+        return self.daily_hours if week is None else week / _WEEK_DAYS

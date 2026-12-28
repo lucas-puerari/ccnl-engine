@@ -16,8 +16,8 @@ The Italian payroll terms the pages use, then the engine's own concepts
 | Ferie, permessi, ex festività | Annual leave, paid leave hours, hours for abolished holidays | `LeaveTakenEvent`; balances in the state |
 | Malattia | Sickness: INPS indemnity and the employer integration | `SickLeaveEvent`, `SicknessEpisode` |
 | Maternità | Maternity leave and its INPS indemnity | `MaternityLeaveEvent` |
-| Infortunio | Work injury: INAIL indemnity | Not computed (INAIL is outside the engine) |
-| Una tantum | A one-off amount a CCNL renewal pays | Not computed as such; state it as a `BonusEvent` |
+| Infortunio | Work injury: INAIL indemnity | `WorkInjuryEvent` computes INAIL indemnity and CCNL integration; ordinary INAIL premiums require `EmployerProfile.inail_rate` when the sector supplies none |
+| Una tantum | A one-off amount a CCNL renewal pays | `una_tantum`, from the CCNL data, as arrears of the months it covers; one the data do not carry is an event of the caller |
 | Arretrati | Arrears of earlier periods, taxed separately when of earlier years | `ArrearsEvent` |
 | Premio di risultato | Performance bonus of a second-level agreement, with its substitute tax | `BonusEvent` of kind `productivity_bonus` |
 | TFR | Severance pay accrued every month and paid at the end of the employment | Total `tfr`; `TerminationTFREvent` |
@@ -83,7 +83,7 @@ regardless of when the cash is paid.  TFR, extra months (tredicesima,
 quattordicesima), and leave accrue in each payroll period.
 
 `TFR_ACCRUAL ledger account`  
-`ExtraMonthAccrual` pay item (to be introduced in PR-11)
+`ExtraMonthAccrual` models the accrual; see [Payroll state](../engine/payroll-state.md) for how it is carried and paid
 
 ### settlement (liquidazione / pagamento / conguaglio)
 
@@ -250,8 +250,8 @@ fact): the surtax is undetermined, never not applicable.  The region is the
 ISO 3166-2:IT code (`IT-45`), with `IT-BZ` / `IT-TN` for the autonomous
 provinces.  A malformed code is invalid input, not an unknown table.
 
-`CalculationDecision`, `REGION_CODES`, `PeriodCalculationRequest.regione`,
-`PeriodCalculationRequest.comune_belfiore`
+`CalculationDecision`, `REGION_CODES`, `PeriodFacts.regione`,
+`PeriodFacts.comune_belfiore`
 
 ### fringe benefit decision (decisione sul fringe benefit)
 
@@ -387,7 +387,7 @@ over a missing fact.  Recorded as a calculation decision with a stable
 ## Reconciliation invariants
 
 These checks run after every period calculation (`reconcile()` in
-`payroll/assurance/validators.py`). A violation is an engine error:
+`src/ccnl_engine/reconciliation/validators.py`). A violation is an engine error:
 `calculate_period` raises `DataIntegrityError` listing each one as
 `[code] message`. Caller inputs that cannot produce a payslip are rejected
 before, with `InvalidInputError` (for example a field of the wrong type, a
@@ -416,6 +416,7 @@ The code is stable and is the `invariant_id` of the violation.
 | `carried_recovery_advance` | each recovery carried from an earlier tax year posts its next installment and advances one step, or posts its whole residual on the last run of the employment |
 | `substitute_tax_plafond` | the work-time regime cap account advances by the eligible amounts, stays within the annual cap and agrees with the `cap_available` of each decision; the PdR eligible YTD advances by the `bonus_pdr` decision and stays within the PdR limit |
 | `substitute_tax_eligibility` | `SUBSTITUTE_TAX` posted = substitute tax of the regime and PdR decisions; a decision that is not `eligible` taxes nothing at the substitute rate |
+| `amount_has_decision` | Every non-zero ledger posting has a decision from a capability that can post it. |
 | `decision_provenance` | every final decision names a rule and a rule version |
 | `run_within_employment` | a regular run is for a month with at least one day of employment |
 | `extra_month_accrual_limit` | the ratei a run pays for one extra month and window add up to at most 12 months |
@@ -458,7 +459,7 @@ a directory uses it.
 `domestic`, `element`, `eligibility`, `enam`, `enrolment`, `entitlement`,
 `extraction`, `fact`, `fis`, `fixed_term`, `foreign`, `gap`, `headcount`,
 `health`, `hourly`, `indemnity`, `individual`, `input`, `insured`,
-`integration`, `issue`, `jurisdiction`, `ladder`, `lifecycle`, `line`,
+`insured_group`, `integration`, `issue`, `jurisdiction`, `ladder`, `lifecycle`, `line`,
 `liquidation`, `metadata`, `minimum`, `minimum_base`, `month`, `naspi`,
 `net`, `obligation`, `opening`, `other_employment`, `other_income`,
 `override`, `overtime`, `pay`, `payment`, `payslip`, `permit`,

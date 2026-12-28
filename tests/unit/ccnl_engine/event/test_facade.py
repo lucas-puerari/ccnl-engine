@@ -171,6 +171,20 @@ class TestAbsenceEvent:
         with pytest.raises(FrozenInstanceError):
             evt.hours = Decimal(8)  # type: ignore[misc]
 
+    def test_the_child_is_born_by_the_first_day(self) -> None:
+        """A child born on the day of the absence is accepted, later is not."""
+        evt = AbsenceEvent(event_date=_DATE, hours=Decimal(4), child_born_on=_DATE)
+        assert evt.child_born_on == _DATE
+        with pytest.raises(
+            InvalidInputError,
+            match=r"^AbsenceEvent\.child_born_on must not follow event_date$",
+        ) as raised:
+            AbsenceEvent(
+                event_date=_DATE, hours=Decimal(4), child_born_on=date(2026, 1, 16)
+            )
+        assert raised.value.field == "AbsenceEvent.child_born_on"
+        assert raised.value.feature == "absence"
+
 
 class TestSickLeaveEvent:
     """SickLeaveEvent stores employer-paid gross, waiting period and is frozen."""

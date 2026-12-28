@@ -1,0 +1,174 @@
+{
+  "_description": "aziende-termali-federterme level 3, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data. The pay was entered by us.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/aziende-termali-federterme/3-2026-03",
+    "kind": "provider_output",
+    "sha256": "29ef9cfc894b0110d1efcec03ac800d88f62a656756a6083d598ec3f8c1c7d4a"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 71 (Terme), level 3, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-23",
+    "independence": "Independent software with its own tax tables, not derived from ccnl-engine. The pay was entered by us, so the packet confirms neither the base salary nor the gross that follows from it: the provider table of detail 71 has a minimo of 761.44 at level 3, and 393.76 was added by hand to reach the 1155.20 of the signed text (art. 82, PDF p. 69); its EDR of 10.33 was taken to the 10.32 of art. 83 II. Its contingenza, 516.42, is the signed one. Entered by hand too: the increase of the renewal, 142.19, in the option of the program for the increases of 2026 taxed at 5%: the minimo of March less the one before the renewal, 1155.20 - 1013.01, both printed in art. 82; 16.00, the element of a firm that does not pay the health fund (art. 77 VIII, PDF p. 68), and the coefficients detail 71 lacks: the divisors 26 and 173.33 and the 14 payments a year (art. 37). The run used a rate row entered from the INPS circular, the source the engine reads: the INPS totals are not counted. The pay is monthly and the month is worked in full, so the two divisors move no total; the 14 payments give the yearly income the program presumes, and so its work deduction. The INPS minimum base (1511.00 a month) is below this pay and moves nothing here; the origin of the 58.13 a day in the program's table is not known: not evidence.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "aziende-termali-federterme",
+    "level_code": "3",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1155.20",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Entered by us, not a value of the provider: its table has a minimo of 761.44 at level 3, the one of 1 January 2007. Its own table is compared in aziende-termali-federterme_ordinary_month_own_table."
+    },
+    {
+      "output": "gross",
+      "value": "1697.94",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Provider 1697.94, one daily line 65.30538 x 26. It is the sum of the pay entered by us, 1155.20 + 516.42 + 10.32 + 16.00: not independent. The contingenza of 516.42 is in the provider's own table too, equal to art. 83 I."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "165.67",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Provider 165.67 computed on a rate row taken from the INPS circular the engine reads, not on a provider row: not independent."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "511.32",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Provider 511.32 computed on a rate row taken from the INPS circular the engine reads, not on a provider row: not independent."
+    },
+    {
+      "output": "tax",
+      "value": "98.17",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 28.77 (IRPEF 21.66 + substitute tax 7.11) against 98.17 (91.06 + 7.11). Both take the 142.19 of the renewal out of the IRPEF base and tax it at 5% (L. 199/2025 art. 1 c. 7). The provider counts it in the presumed income of the year, 1532.27 x 14 = 21,451.80: above 20,000 it gives the ulteriore detrazione, 84.93 in March, in place of the somma esente (L. 207/2024 art. 1 cc. 4 and 6): 319.72 - 213.13 - 84.93 = 21.66. AdE circ. 2/E of 24 February 2026, p. 7: 'i redditi assoggettati a tassazione con l'imposta sostitutiva non concorrono alla formazione del reddito complessivo e, pertanto, non rilevano ai fini della determinazione delle detrazioni a esso commisurate': the provider is wrong. The provider figure recomputed by hand with the 142.19 left out: presumed income 1390.08 x 14 = 19,461, below 20,000, so no ulteriore detrazione; art. 13 TUIR work deduction 2,691.59 a year, 228.60 in March (31/365); 319.72 - 228.60 = 91.12, with the substitute tax 98.23. The 0.06 left is the EDR: the provider presumes 14 equal months, a number we entered; the engine leaves it out of the 14th, 19,452.67 a year, deduction 228.66. Art. 83 II (PDF p. 69) pays it 'per 13 mensilità'."
+    },
+    {
+      "output": "net",
+      "value": "1499.15",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1503.50 against 1499.15. Recomputed by hand as the tax, with the 142.19 out of the presumed income, the provider would pay 1697.94 - 165.67 - 98.23 + 66.72 of somma esente (4.8% of 1390.08) = 1500.76. The 1.61 left is 1.67 for the Osservatorio nazionale, 0.10% of paga base and contingenza (art. 1 C, PDF p. 10), which the program does not hold and we did not enter, less the 0.06 of the tax."
+    },
+    {
+      "output": "tfr",
+      "value": "116.52",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 117.28 against 116.52: 0.76 = 10.32 / 13.5. The program counts the EDR in the TFR; art. 43 II (PDF p. 51) builds the base 'esclusivamente' from a list that does not name it. Both count the health element of 16.00, which art. 77 VIII (PDF p. 68) puts in the pay 'di cui all'artt. 82 e 83'. The rest is equal: the pay over 13.5, less 0.5% of the INPS base."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2327.45",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The provider stores no employer cost, and its INPS is not independent."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-23",
+    "owner": "maintainer",
+    "review_by": "2027-06-23"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "gross": "1697.94",
+      "employee_contributions": "165.67",
+      "tax": "28.77",
+      "net": "1503.50",
+      "tfr": "117.28"
+    },
+    "pending": [
+      "base_salary",
+      "gross",
+      "employee_contributions",
+      "employer_contributions",
+      "employer_cost"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "pay entered by us: no evidence for the base salary and the gross",
+      "INPS totals computed on a rate row taken from the engine's source",
+      "contribution to the Osservatorio nazionale: not entered in the provider",
+      "no employer cost total in the provider"
+    ],
+    "perimeter": {
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund"
+    },
+    "tolerances": {
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-23",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Tax and net differ by 69.40 and 4.35: the provider counts the income taxed at 5% in the presumed income of the deductions, against AdE circ. 2/E/2026 p. 7; without it 0.06 and 1.61 are left, explained to the cent by arts. 83 II and 1 C. TFR differs by 0.76, art. 43 II",
+    "artifact_sha256": "29ef9cfc894b0110d1efcec03ac800d88f62a656756a6083d598ec3f8c1c7d4a",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

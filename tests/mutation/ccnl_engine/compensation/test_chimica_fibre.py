@@ -49,7 +49,10 @@ def test_the_fibre_row_of_july_2026() -> None:
 
 
 def test_no_sub_sector_is_the_general_table() -> None:
-    """Unstated, the chemical table and no sub-sector issue."""
+    """Unstated, the chemical table, with a notice that names the other two."""
     result = _run(None)
     assert result.period_gross == Decimal("2420.26")
-    assert not any("subsector" in issue.code for issue in result.issues)
+    (notice,) = [i for i in result.issues if "subsector" in i.code]
+    assert notice.code == "pay_table_subsector_default"
+    assert "(abrasivi, fibre)" in notice.message
+    assert not notice.blocks

@@ -25,12 +25,16 @@ class MonthService:
             accrual.
         working: Days from Monday to Saturday among the ``served`` ones, the
             days worked counted in twenty-sixths.
+        weekdays: Days from Monday to Friday among the ``served`` ones.
+        month_weekdays: Days from Monday to Friday of the month.
     """
 
     served: int
     days: int
     known: bool = True
     working: int = 0
+    weekdays: int = 0
+    month_weekdays: int = 1
 
     @property
     def whole(self) -> bool:
@@ -50,6 +54,8 @@ class AccrualFacts:
         hired_on: First day of the employment, ``None`` when not stated.
         seniority_months: Months of recognised service, ``None`` when not
             known.
+        operaio_months: Those served as an operaio before the passage to
+            impiegato (``SeniorityFact.operaio_months``).
         part_time_ratio: Weekly hours over the full-time hours of a part
             time worker, ``None`` for a full-time worker.
         full_time_week: Full-time weekly hours of the contract, ``None``
@@ -72,10 +78,27 @@ class AccrualFacts:
             apprenticeship; ``None`` for any other worker.
         apprenticeship_over: Whether the worker is an apprentice whose
             training has ended (the run goes on as a permanent contract).
+        first_level: Whether the worker is a first-level apprentice.
         festivities: Abolished festivities of the month served.
         employment: Days of the employment alone, the absences left in;
             ``None`` for :attr:`service`.
         unpaid_share: Share of the working days of the month without pay.
+        parental_share: The same share, the days of a parental leave among
+            the absences.
+        paid: Days of the employment less every day without any pay; ``None``
+            for :attr:`service`.
+        paid_no_parental: The same days, those of a parental leave taken off
+            too; ``None`` for :attr:`service`.
+        ferie_service: The days served that mature the ferie above the four
+            weeks of the law, in a month with sick days past the comporto that
+            mature those alone; ``None`` for :attr:`service`.
+        permit_service: The days served that mature the permits, in a month with
+            sick days that do not, by its month rule; ``None`` for
+            :attr:`service`.
+        week_days: Days of ferie in a week: the working days of the full-time
+            week, or five where the CCNL counts them in fifths.
+        hours_ratio: Part-time ratio of the month the days accrued keep,
+            ``None`` under a CCNL that does not pay them at it.
     """
 
     year: int
@@ -84,6 +107,7 @@ class AccrualFacts:
     headcount: int
     hired_on: date | None = None
     seniority_months: int | None = None
+    operaio_months: int | None = None
     part_time_ratio: Decimal | None = None
     full_time_week: Decimal | None = None
     subsector: str | None = None
@@ -95,9 +119,17 @@ class AccrualFacts:
     patron: PatronDay | None = None
     apprentice_half: bool | None = None
     apprenticeship_over: bool = False
+    first_level: bool = False
     festivities: int = 0
     employment: MonthService | None = None
     unpaid_share: Decimal = Decimal(0)
+    parental_share: Decimal = Decimal(0)
+    paid: MonthService | None = None
+    paid_no_parental: MonthService | None = None
+    ferie_service: MonthService | None = None
+    permit_service: MonthService | None = None
+    week_days: int = 5
+    hours_ratio: Decimal | None = None
 
     @property
     def last_day(self) -> date:

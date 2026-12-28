@@ -18,7 +18,9 @@ of the validation review asks:
   ``result`` of the comparison;
 - ``review``: reviewer, date, owner and the date the packet is looked at
   again;
-- ``versions``: engine, bundle and provider the comparison ran on.
+- ``versions``: engine, bundle and provider the comparison ran on;
+- ``limits``, optional: what the artifact does not prove, each ``limit`` with
+  the ``text_evidence`` that stands for it.
 
 Each output is judged on its own: a rate never stands for the total it
 sets, a base salary never for the gross, a net never for the employer
@@ -189,6 +191,17 @@ def _outputs_errors(outputs: list[object]) -> list[str]:
     return errors
 
 
+def _limits_errors(limits: object) -> list[str]:
+    if not isinstance(limits, list):
+        return ["limits is not a list"]
+    return [
+        f"limits[{index}].{key} missing"
+        for index, limit in enumerate(limits)
+        for key in ("limit", "text_evidence")
+        if not isinstance(limit, dict) or not _text(limit.get(key))
+    ]
+
+
 def packet_errors(packet: object) -> list[str]:
     """Return what a validation packet lacks.
 
@@ -205,6 +218,7 @@ def packet_errors(packet: object) -> list[str]:
         *_provenance_errors(packet["provenance"]),
         *_inputs_errors(packet["inputs"]),
         *_review_errors(packet["review"]),
+        *_limits_errors(packet.get("limits", [])),
     ]
     outputs = packet["outputs"]
     if not isinstance(outputs, list) or not outputs:

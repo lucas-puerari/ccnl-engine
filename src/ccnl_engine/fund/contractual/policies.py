@@ -1,9 +1,8 @@
 """Whether a worker owes the contractual contribution of the CCNL.
 
-The length of a fixed term (CNCE vademecum on Prevedi: "superiore a tre
-mesi"), the contract of a worker not enrolled voluntarily (Previambiente
-art. 65 c. 11: "dipendenti a tempo indeterminato, anche apprendisti") and
-the calendar days worked in the month.
+The contract of a worker not enrolled voluntarily (Previambiente
+art. 65 c. 11: "dipendenti a tempo indeterminato, anche apprendisti"), the
+calendar days worked in the month and the length an employment must reach.
 """
 
 from __future__ import annotations
@@ -25,7 +24,6 @@ __all__ = [
     "contributing",
     "falls_short",
     "not_permanent",
-    "short_fixed_term",
     "worked_days",
 ]
 
@@ -59,29 +57,6 @@ def not_permanent(spec: ContractualFundContribution, ctx: RunContext) -> bool:
         and isinstance(request.contract_type, FixedTerm)
         and not contributing(request.pension_fund)
     )
-
-
-def short_fixed_term(spec: ContractualFundContribution, ctx: RunContext) -> bool:
-    """Return whether a fixed term too short for the clause owes nothing.
-
-    A worker enrolled voluntarily owes it whatever the length; a fixed term
-    without a stated end has not ended (``EmploymentPeriod.ended_on``).
-
-    Returns:
-        True when the fixed term lasts no more than the minimum months.
-    """
-    request = ctx.request
-    period = request.employment_period
-    if (
-        spec.minimum_fixed_term_months is None
-        or not isinstance(request.contract_type, FixedTerm)
-        or isinstance(request.pension_fund, PensionFundEnrolment)
-        or period is None
-        or period.ended_on is None
-    ):
-        return False
-    months = spec.minimum_fixed_term_months
-    return falls_short(period.started_on, period.ended_on, months, over=True)
 
 
 def falls_short(start: date, end: date, months: int, *, over: bool) -> bool:

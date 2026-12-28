@@ -769,6 +769,17 @@
       ]
     },
     {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Art. 56",
+      "text": 0,
+      "page": 49,
+      "quote": "non computandosi",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "parents",
       "clause": "Art. 26",
@@ -1261,6 +1272,17 @@
       "quote": "In coincidenza con la Vigilia di Natale di ogni anno",
       "requirement_ids": [
         "thirteenth_month_ordinary"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Artt. 77-78",
+      "text": 0,
+      "page": 61,
+      "quote": "saranno detratti i ratei relativi",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
       ]
     },
     {

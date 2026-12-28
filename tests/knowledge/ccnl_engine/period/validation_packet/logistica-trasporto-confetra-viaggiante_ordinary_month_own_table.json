@@ -1,0 +1,178 @@
+{
+  "_description": "logistica-trasporto-confetra-viaggiante operaio level C3, 2026: Ordinary month, full time, on the pay table and the INPS row of an independent payroll program, synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/logistica-trasporto-confetra-viaggiante/C3-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "deae0e203941dd3bf75aafafd8422f38d805f9bd82068538499ad519b740af16"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 88 (Autotrasporto merci e logistica), level C3, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-24",
+    "independence": "Independent software with its own pay table, INPS row and tax tables, not derived from ccnl-engine: no amount was typed. Its table of this CCNL has the amounts of 1 January 2026, equal to the minimo of the bundle at all 13 levels of the travelling staff; it has neither the EDR of 18 May 2021 nor the elements of the bilateral funds. INPS on its own row 1006, industry from 16 to 50 employees, operai (employee 9.49%, employer 31.28%), dated 2019, chosen by content and not changed.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "logistica-trasporto-confetra-viaggiante",
+    "level_code": "C3",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "operaio",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 39,
+    "full_time_weekly_hours": 39,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1971.61",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "Provider 1971.61 in its own table from 1 January 2026, beside the EPA of 50.00: its one daily line, 91.89136 x 22 = 2021.61, is the sum of the two."
+    },
+    {
+      "output": "gross",
+      "value": "2039.65",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 2021.61, the minimo 1971.61 and the EPA 50.00 of its own table. The 18.04 more are two elements it does not hold: 10.04 is the EDR of the agreement of 18 May 2021, 'erogato da gennaio 2022 per 13 mensilità' (testo unico of 25 September 2025, table of p. 82 and p. 83); 8.00 is the EAR of an employer that does not pay the Ebilog, 'pari ad Euro 8 mensili per dodici mensilità' (art. 52 c. 3, p. 65)."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "193.60",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 191.89 = 2022 x 9.49%, engine 193.60 = 2040 x 9.49%. The rate is the same; the 1.71 is 18 x 9.49%, on the two elements of the gross."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "639.36",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 632.48 = 2022 x 31.28%, engine 639.36 = 2040 x 31.28% + 1.25. The rate is the same; the 6.88 is 5.63 on the two elements of the gross and 1.25, the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991) on the 12.50 of Sanilog (art. 51), which the program does not know. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "108.50",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, on a pay without the two elements. The tax on equal pay is in logistica-trasporto-confetra-viaggiante_ordinary_month."
+    },
+    {
+      "output": "net",
+      "value": "1737.55",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Not compared here, as the tax. The net on equal pay is in logistica-trasporto-confetra-viaggiante_ordinary_month."
+    },
+    {
+      "output": "tfr",
+      "value": "140.29",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider 139.64 = 2021.61 / 13.5 - 0.5% x 2022, engine 140.29 = 2031.65 / 13.5 - 0.5% x 2040. The 0.65 is 10.04 / 13.5 = 0.74 for the EDR, which art. 37 c. 2 (p. 54) names in the TFR base, less 0.5% x 18 = 0.09. The EAR is not in that closed list and gives no TFR."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2831.80",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2793.73, engine 2831.80. The 38.07 is 18.04 of gross, 6.88 of INPS, 0.65 of TFR and 12.50 of Sanilog."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-24",
+    "owner": "maintainer",
+    "review_by": "2027-06-24",
+    "rewritten_because": "The renewal of 6 December 2024 is listed: its increments in the minimo and the EPA are taxed at 5% (L. 199/2025 art. 1 c. 7)"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1971.61",
+      "gross": "2021.61",
+      "employee_contributions": "191.89",
+      "employer_contributions": "632.48",
+      "tfr": "139.64",
+      "employer_cost": "2793.73"
+    },
+    "pending": [
+      "tax",
+      "net"
+    ],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no EDR of 2021, no element or contribution of the bilateral funds, no INAIL in the provider payslip",
+      "tax and net on a lower pay: compared on equal pay in the other packet"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-24",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary equal; each other difference is explained to the cent by the EDR of 2021, the EAR and the Sanilog with its solidarity contribution",
+    "artifact_sha256": "deae0e203941dd3bf75aafafd8422f38d805f9bd82068538499ad519b740af16",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

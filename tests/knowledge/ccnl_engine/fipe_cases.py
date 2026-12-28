@@ -52,10 +52,12 @@ def run(
     employment: dict[str, Any] | None = None,
     employer: dict[str, Any] | None = None,
     opening: PeriodState | None = None,
+    payroll: PayrollRun | None = None,
 ) -> PeriodResult:
     """Calculate an actual level-four, full-time 2026 payroll run.
 
-    ``employment`` and ``employer`` replace or add facts of the two.
+    ``employment`` and ``employer`` replace or add facts of the two;
+    ``payroll`` takes the place of the regular run of the month.
 
     Returns:
         The payroll result for the specified period and events.
@@ -79,7 +81,7 @@ def run(
     }
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(2026, month),
+            run=payroll or PayrollRun.regular(2026, month),
             payment_date=date(2026, month, 27),
             employment=Employment(**{**worker, **(employment or {})}),
             employer=EmployerProfile(**{

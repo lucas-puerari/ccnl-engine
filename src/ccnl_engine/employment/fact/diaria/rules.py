@@ -9,12 +9,13 @@ from ccnl_engine.event.facade import (
     GenderViolenceLeaveEvent,
     LeaveTakenEvent,
     MaternityLeaveEvent,
+    PaternityLeaveEvent,
     PollingDutyEvent,
     SicknessEpisode,
     StudyPermitEvent,
     WorkInjuryEvent,
 )
-from ccnl_engine.leave.deadline.rules import lapsing_year
+from ccnl_engine.leave.deadline.rules import deadline_of, lapsing_year
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.travel.agreed.rules import clause_of
 
@@ -25,6 +26,7 @@ __all__ = [
     "DIARIA_DAYS_FACT",
     "DIARIA_FACT",
     "HOLDING_ABSENCES",
+    "TFR_SUSPENSIONS",
     "diaria_issue",
     "pays_lapsed_permits",
 ]
@@ -32,6 +34,14 @@ __all__ = [
 DIARIA_FACT = "agreed_diaria_average"
 DIARIA_DAYS_FACT = "agreed_diaria_days"
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
+#: Causes of art. 2120 c. 3 c.c., whose days hold the variable elements in the TFR.
+TFR_SUSPENSIONS = (
+    GenderViolenceLeaveEvent,
+    MaternityLeaveEvent,
+    PaternityLeaveEvent,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
 #: Absences whose CCNL pay holds the variable elements.  Not the recall to arms: its
 #: indemnity is that of the law.
 HOLDING_ABSENCES = (
@@ -43,6 +53,8 @@ HOLDING_ABSENCES = (
     StudyPermitEvent,
     WorkInjuryEvent,
 )
+#: Absences the diaria share enters, in the pay or in the TFR alone.
+_READING = (*HOLDING_ABSENCES, *TFR_SUSPENSIONS)
 
 
 def pays_lapsed_permits(ctx: RunContext) -> bool:
@@ -53,7 +65,7 @@ def pays_lapsed_permits(ctx: RunContext) -> bool:
     """
     work = ctx.contract.ccnl.work_rules
     leave = None if work is None else work.leave_rules
-    deadline = None if leave is None else leave.permit_deadline
+    deadline = deadline_of(leave, ctx.request.period_id.month)
     if deadline is None or ctx.run_kind is not RunKind.REGULAR:
         return False
     request = ctx.request
@@ -100,7 +112,7 @@ def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
         the days without the diaria (:func:`_days_issue`); else ``None``.
     """
     request = ctx.request
-    clause = clause_of(ctx.contract.ccnl, request.level_code)
+    clause = clause_of(ctx.contract.ccnl, request.level_code, request.held_roles)
     if clause is None:
         return None
     if request.agreed_diaria_average is not None:
@@ -108,7 +120,7 @@ def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
     reads = (
         ctx.run_kind in _EXTRA_MONTHS
         or ctx.closes_employment
-        or any(isinstance(event, HOLDING_ABSENCES) for event in request.events)
+        or any(isinstance(event, _READING) for event in request.events)
         or pays_lapsed_permits(ctx)
     )
     if not reads:
@@ -120,7 +132,8 @@ def diaria_issue(ctx: RunContext) -> CalculationIssue | None:
             f"{clause.pay_share:.0%} of a diaria fissa agreed with the worker is "
             "pay for the extra months, the ferie, the paid permits, the sickness, "
             "injury, maternity and gender-violence leave (in the last at the "
-            "employer's charge, as the law does not say that INPS refunds it) and "
+            "employer's charge, as the law does not say that INPS refunds it), "
+            "for the TFR of these and of the compulsory paternity leave, and "
             "the indemnities of the termination, and its monthly average is not "
             "stated: the run pays none; state PeriodFacts.agreed_diaria_average, zero "
             "for a worker without a diaria fissa"

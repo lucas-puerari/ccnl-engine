@@ -56,14 +56,13 @@ class TestLoadMetalmeccanico:
         value = ccnl.parameters.additional_months.value_at(date(2026, 1, 1))
         assert value == Decimal(13)
 
-    def test_metalmeccanico_no_fixed_allowances(self) -> None:
-        """All levels have empty fixed_allowances (minimi conglobati)."""
+    def test_metalmeccanico_allowances_of_a_role_alone(self) -> None:
+        """The minimi are conglobati: the one allowance is of who handles cash."""
         ccnl = load_ccnl("metalmeccanico-federmeccanica")
         for level in ccnl.levels:
-            assert level.fixed_allowances == (), (
-                f"Level {level.code} should have no fixed_allowances "
-                "(base_salary is already the minimo conglobato)"
-            )
+            (allowance,) = level.fixed_allowances
+            assert allowance.code == "MANEGGIO_DENARO"
+            assert allowance.role == "maneggio_denaro"
 
     def test_metalmeccanico_federmeccanica_pre_2024_salary(self) -> None:
         """Base salary available from Jun 2021 (all 4 pre-2025 tranches present).
@@ -182,19 +181,29 @@ class TestLoadMetalmeccanicoConfapi:
         value = ccnl.parameters.additional_months.value_at(date(2026, 1, 1))
         assert value == Decimal(13)
 
-    def test_confapi_fixed_allowances_are_the_edr_and_the_quadri_allowance(
+    def test_confapi_fixed_allowances_of_each_level(
         self,
     ) -> None:
-        """The EDR on every level (Protocollo 1992); quadri of 8 and 9 (Art. 98)."""
+        """The EDR (Protocollo 1992) and two percentages of the minimo on every level.
+
+        The cash handling is of art. 46, the lines of art. 7 XI a); the quadri
+        allowance of 8 and 9 is of art. 98.
+        """
+        rates = ("MANEGGIO_DENARO", "LINEE_ITINERANTI")
         ccnl = load_ccnl("metalmeccanico-confapi")
         codes = {
             level.code: tuple(a.code for a in level.fixed_allowances)
             for level in ccnl.levels
         }
         assert codes == {
-            **{str(n): ("EDR",) for n in range(1, 8)},
-            "8": ("EDR", "IND_FUNZIONE_QUADRO", "IND_FUNZIONE_QUADRO_OREFICERIA"),
-            "9": ("EDR", "IND_FUNZIONE_QUADRO"),
+            **{str(n): ("EDR", *rates) for n in range(1, 8)},
+            "8": (
+                "EDR",
+                "IND_FUNZIONE_QUADRO",
+                "IND_FUNZIONE_QUADRO_OREFICERIA",
+                *rates,
+            ),
+            "9": ("EDR", "IND_FUNZIONE_QUADRO", *rates),
         }
 
 
@@ -280,13 +289,17 @@ class TestLoadChimicaFederchimica:
         assert si.amount_by_level == {}
 
     def test_chimica_apprenticeship_by_category(self) -> None:
-        """One track by halves for every level but F, by categories."""
+        """A track by halves for each table of minimi, F never a destination."""
         ccnl = load_ccnl("chimica-farmaceutica-federchimica")
-        (track,) = ccnl.apprenticeship
-        assert isinstance(track, ApprenticeshipUnderClassification)
-        assert "F" not in track.destination_levels
-        assert len(track.destination_levels) == 14
-        assert set(track.minimum_by_group) == set("ABCDEF")
+        found = {}
+        for track in ccnl.apprenticeship:
+            assert isinstance(track, ApprenticeshipUnderClassification)
+            if track.subsectors == ("lubrificanti",):
+                continue
+            assert "F" not in track.destination_levels
+            assert set(track.minimum_by_group) == set("ABCDEF")
+            found[track.subsectors] = len(track.destination_levels)
+        assert found == {(): 14, ("fibre",): 14, ("abrasivi",): 11}
 
     def test_chimica_thirteen_months(self) -> None:
         """Contract has 13 monthly salaries per year (tredicesima only)."""

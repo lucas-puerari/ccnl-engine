@@ -1,5 +1,7 @@
 # Employer funds and contribution options
 
+Use this guide to declare employer contribution choices. For example, state an empty `contractual_funds` set when no optional fund is paid.
+
 ## Contribution exemptions
 
 `Employment.contribution_exemption` states the exemption of the employer
@@ -77,110 +79,23 @@ from the default.
 | Option | CCNL | Choices | Effect |
 |---|---|---|---|
 | `patron_permits` | Logistica Confetra, personale viaggiante, Sezione prima only (art. 60 c. 7) | `holiday` (default), `permits` | `permits`: the patron saint day is a working day, with no coincidence quota of art. 60 c. 2. The 10 hours of permits that replace it are not accrued yet: the run of the month of the patron day reports the open limitation `patron_permit_accrual` and is not payable |
+| `fund_association_share` | Logistica Confetra, staff, art. 66 | `due` (default), `not_due` | `not_due`, a member of the FAI: the firm pays the FASC 2.5% and not 3.1%. Not named: 3.1% and the provisional notice `contractual_fund_association_share_unstated`, no blocker |
 
 ## Bilateral funds (*fondi bilaterali*)
 
-Many CCNLs require contributions to sector bilateral bodies (health funds,
-training funds) for every worker, and owe the worker of an employer that does
-not pay them an *elemento distinto* instead. A CCNL that models them lists
-them in `parameters.health_funds`; the employer states the codes of the funds
-it pays in `EmployerProfile.contractual_funds` (an empty set for none):
+Check the selected CCNL's `parameters.health_funds`. State the funds the
+employer pays in `EmployerProfile.contractual_funds`; use an empty set for
+none. A fund without an alternative is owed regardless of this choice.
 
-A fund the CCNL owes with no alternative element and no group (mètaSalute,
-EBM Salute, Qu.A.S., Quadrifor, the flexible benefits) is posted whatever the
-employer states: there is nothing to choose. The fact decides the funds with
-an element or a group:
-
-| Employer fact | Effect on the run (capability `contractual_funds`) |
+| Question | What to check |
 |---|---|
-| `None` | the owed funds posted, the others not, `missing_fact contractual_funds` blocker |
-| the fund is named | employer share to `bilateral_fund_employer`, INPS solidarity on it (10% for a health fund) to `employer_contributions`, worker share withheld to `bilateral_fund_employee` and, for a health fund, taken out of the IRPEF base (TUIR art. 51 c. 2 lett. a); on the extra months only when the CCNL says so |
-| the fund is not named | the elemento distinto as an earning in the INPS and IRPEF bases (and the TFR base when the CCNL says so), on the extra months when it is due "per 14 mensilità" |
+| Does the CCNL declare a fund? | Check `parameters.health_funds` for the selected contract. |
+| Is it mandatory or an alternative to an allowance? | Mandatory funds post regardless of the choice; alternatives pay an elemento distinto when not enrolled. |
+| What does `EmployerProfile.contractual_funds` state? | `None` blocks when a choice is required; a named fund posts its shares; an omitted alternative pays the allowance. |
 
-The shares are per capita: a fixed share is due in full whatever the part
-time, a share in percent follows the minimo of the run. A health fund is
-owed for every month of the employment, the months of a vertical part time
-not worked included (Fondo Est, FAQ "part time verticale": "sia per i mesi
-di effettivo svolgimento dell'attività lavorativa, sia per i mesi non
-lavorati"): such a month posts the employer share and its solidarity, and
-does not withhold the worker share from a payslip without pay; the
-non-blocking notice `contractual_fund_share_not_withheld` names the funds,
-whose worker share the employer recovers as agreed with the worker. The
-contractual contribution of a CCNL to its pension fund, the bilateral
-bodies and the elements are not owed in such a month. The element is pay:
-part time, a partial month and the ratei of an extra month scale it, unless
-the CCNL owes it in full (`alternative_scaled: false`). A yearly amount
-(`annual`, e.g. Qu.A.S.) is charged a twelfth a month. Funds that are
-alternative ways to meet one obligation share a `group` (the E.B.M. of
-Confapi: 5 EUR for a firm with an internal RLS, 6 EUR without): the employer
-names the one it pays, and naming none owes the element once. Funds paid
-together with a single element share it through `alternative_in` (CADIPROF and
-EBIPRO of the Studi professionali: 43 EUR for 14 months for both): the fund
-that names another's element is a choice too, and not naming either owes the
-element once. A fund may set
-a reduced employer share for a part-timer up to a number of weekly hours
-(`reduced_employer`, `reduced_up_to_weekly_hours`). A yearly amount charged
-whole in one month (`charged_in_month`) is posted only on the regular run of
-that month; a `welfare` fund (the flexible benefits of Federmeccanica) posts
-the employer amount as a non-cash benefit, an employer cost outside the pay,
-its bases and the TFR. A CCNL whose funds are not modelled
-yet keeps its open limitation; for those, pass the amounts due in the period
-as a `BilateralFundEvent`. The employee portion
-reduces net pay; the employer portion increases employer cost. Under a CCNL
-with a Cassa Edile, 15% of both portions of an operaio's event joins the INPS
-base and the employee portion, withheld from a pay already in it, leaves it
-in full (L. 153/1969 art. 12 c. 6: the worker's sums paid to the Cassa enter
-at 15% only); state the quote di adesione contrattuale, and
-any line the provincial Cassa leaves out of its 15%, in an event of their own
-with `in_cassa_edile_share=False`. For the
-pension fund of the CCNL use the enrolment described in
-[Pension funds](#pension-funds-previdenza-complementare) instead.  A CCNL that
-fixes its contribution per paid hour in the bundle (the Cas.Sa.Colf of the
-CCNL lavoro domestico, see [Domestic work](domestic-work.md)) is charged by the
-engine itself, on the same accounts, under the `assistance_contribution`
-capability.
-
-```python
-from datetime import date
-from decimal import Decimal
-
-from ccnl_engine import (
-    EmployerProfile,
-    Employment,
-    Headcount,
-    PayrollEngine,
-    PayrollRun,
-    PeriodFacts,
-    PeriodInput,
-)
-from ccnl_engine.events import BilateralFundEvent
-from ccnl_engine.inputs import Permanent
-
-engine = PayrollEngine.bundled()
-
-result = engine.calculate_period(
-    PeriodInput(
-        run=PayrollRun.regular(year=2026, month=3),
-        payment_date=date(2026, 3, 27),
-        employment=Employment(
-            ccnl_id="metalmeccanico-federmeccanica",
-            level_code="C3",
-            contract_type=Permanent(),
-        ),
-        employer=EmployerProfile(headcount=Headcount(50)),
-        facts=PeriodFacts(
-            events=(
-                BilateralFundEvent(
-                    event_date=date(2026, 3, 1),
-                    employee_amount=Decimal("2.00"),
-                    employer_amount=Decimal("13.00"),
-                ),
-            ),
-        ),
-    )
-)
-print(result.period_net, result.period_employer_cost)
-```
+See the [bilateral fund reference](pay-components-fund-reference.md) for
+enrolment fees, annual charging, regional examples, solidarity, tax bases,
+and exceptional absences. These rules and their legal sources remain there.
 
 ## Pension funds (*previdenza complementare*)
 
@@ -204,15 +119,9 @@ the capability is not applicable. `pension_fund=None`, the default, means
 not known: on every CCNL but domestic work, whether or not the bundle holds
 its negotiated fund, the decision is `incomplete` with the reason
 `required_fact_missing`, no fund line is posted and the run has a
-`missing_fact` blocker for `pension_fund`. The bundle holds the fund data of
-thirteen CCNLs (Cometa for metalmeccanico Federmeccanica, Alifond for
-tabacco and alimentari Federalimentare, Fondapi
-for alimentari PMI, Fonchim for chimica farmaceutica and vetro
-meccanizzato, Prevedi for edilizia industria and artigianato, and Fon.Te. for
-commercio, turismo Confcommercio and Federalberghi, pubblici esercizi FIPE
-and agenzie di viaggio FIAVET): an enrolment in the
-fund of another CCNL raises `InvalidInputError`, since its rates are not in
-the bundle. Whether the TFR of a worker who
+`missing_fact` blocker for `pension_fund`. See the [contract coverage catalog](../contracts/index.md) for current
+fund support. Enrolment in a fund not declared by the selected CCNL raises
+`InvalidInputError`, since its rates are not in the bundle. Whether the TFR of a worker who
 expressed no choice goes to the fund (silent consent, D.Lgs. 252/2005 art.
 8 c. 7) is for the caller to establish: the engine does not infer it.
 

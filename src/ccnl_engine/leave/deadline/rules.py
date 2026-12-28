@@ -4,14 +4,46 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+
 if TYPE_CHECKING:
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.leave.deadline.models import PermitDeadline
+    from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.run.types import PeriodId
 
-__all__ = ["carries_permits", "lapsing_year"]
+__all__ = [
+    "PERMIT_CARRYOVER_UNKNOWN",
+    "carries_permits",
+    "deadline_of",
+    "lapsing_year",
+]
 
 _DECEMBER = 12
+
+#: The employer's choice for the permits of a year left untaken is unknown.
+PERMIT_CARRYOVER_UNKNOWN = CalculationIssue(
+    code="permit_carryover_unknown",
+    message=(
+        "the CCNL pays the permits not taken within their year at its end or "
+        "at the deadline of the next year, at the employer's choice: state "
+        "EmployerProfile.permit_carryover; nothing is paid"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    fact="permit_carryover",
+    capability="leave",
+)
+
+
+def deadline_of(rules: LeaveRules | None, month: int) -> PermitDeadline | None:
+    """Return the deadline of the permits a pay of ``month`` reads.
+
+    Returns:
+        That of the month, for a CCNL whose buckets lapse in two months;
+        ``None`` without a deadline.
+    """
+    deadline = None if rules is None else rules.permit_deadline
+    return None if deadline is None else deadline.of_month(month)
 
 
 def carries_permits(deadline: PermitDeadline, employer: EmployerProfile) -> bool | None:
@@ -19,9 +51,13 @@ def carries_permits(deadline: PermitDeadline, employer: EmployerProfile) -> bool
 
     Returns:
         ``True`` when the CCNL itself carries them, else the choice of the
-        employer, ``None`` when not stated.
+        employer; not stated, ``False`` where the parties must agree on the
+        carry and ``None`` elsewhere.
     """
-    return True if deadline.carry_fixed else employer.permit_carryover
+    if deadline.carry_fixed:
+        return True
+    stated = employer.permit_carryover
+    return False if stated is None and deadline.carry_by_agreement else stated
 
 
 def lapsing_year(

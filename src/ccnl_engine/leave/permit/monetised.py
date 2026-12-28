@@ -19,6 +19,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.extra_month.settlement.services import ExtraMonthSettlement
 from ccnl_engine.ledger.models import AccountKind
@@ -33,6 +34,7 @@ from ccnl_engine.pay_item.services import (
 from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
+    from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.leave.permit.supplements import PermitExtraHours
     from ccnl_engine.period.context.services import RunContext
 
@@ -42,22 +44,30 @@ _KIND = "fixed_allowance_earning"
 _ZERO = Decimal(0)
 
 
-def _thirteenth_gross(ctx: RunContext) -> Decimal | None:
-    """Return the gross of the thirteenth the run pays.
+def _thirteenth(ctx: RunContext) -> MonthlyPayChain | None:
+    """Return the pay chain of the thirteenth the run pays.
 
     Returns:
-        The pay of a thirteenth run, the ratei of the thirteenth a run
-        liquidates at the termination, ``None`` on any other run.
+        The chain of a thirteenth run, the one of the ratei of the thirteenth
+        a run liquidates at the termination, ``None`` on any other run.
     """
     if ctx.run_kind is RunKind.THIRTEENTH:
-        return ctx.monthly_gross
+        return ctx.chain
     ratei = [s for s in ctx.settlements if s.kind is ExtraMonthKind.THIRTEENTH]
     if not ratei or ratei[0].accrued <= 0:
         return None
-    scaled = _apply_extra_month_policy(
+    return _apply_extra_month_policy(
         ctx.ratei_chain, ExtraMonthKind.THIRTEENTH.value, ratei[0].fraction
     )
-    return money(scaled.base + scaled.seniority + scaled.allowances_total)
+
+
+def _gross(chain: MonthlyPayChain) -> Decimal:
+    """Return the gross of ``chain``: base, seniority and allowances.
+
+    Returns:
+        The rounded gross.
+    """
+    return money(chain.base + chain.seniority + chain.allowances_total)
 
 
 def _monetised(ctx: RunContext) -> tuple[PermitExtraHours, ...]:
@@ -81,8 +91,9 @@ def monetised_permit_payment(ctx: RunContext) -> ExtraMonthSettlement:
         no hours (``Employment.qualifying_shifts`` is a pending fact).
     """
     items = _monetised(ctx)
-    gross = None if not items else _thirteenth_gross(ctx)
-    if gross is None or gross <= _ZERO:
+    chain = None if not items else _thirteenth(ctx)
+    gross = _ZERO if chain is None else _gross(chain)
+    if chain is None or gross <= _ZERO:
         return ExtraMonthSettlement()
     request, day = ctx.request, ctx.contract.tctx.competence
     subsector, shifts = request.employer.subsector, request.qualifying_shifts
@@ -117,6 +128,6 @@ def monetised_permit_payment(ctx: RunContext) -> ExtraMonthSettlement:
         items=(item,),
         entries=(entry,),
         inps_base=amount if treatment.inps else _ZERO,
-        tfr_base=amount if treatment.tfr else _ZERO,
+        tfr_base=in_tfr(amount, gross, outside_tfr(chain)) if treatment.tfr else _ZERO,
         irpef_base=amount if treatment.irpef else _ZERO,
     )

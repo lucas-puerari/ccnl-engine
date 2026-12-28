@@ -619,9 +619,11 @@
       "discriminant": "ata_day_35",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agidae_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_ata_holiday_50",
@@ -634,9 +636,12 @@
       "discriminant": "ata_holiday_50",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agidae_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_agidae_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_ata_night_40",
@@ -649,9 +654,11 @@
       "discriminant": "ata_night_40",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agidae_overtime_text.py::test_overtime_by_kind_of_day[night]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_ata_night_holiday_60",
@@ -664,9 +671,12 @@
       "discriminant": "ata_night_holiday_60",
       "rule": "src/ccnl_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.time_supplements.overtime_bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_agidae_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_agidae_overtime_text.py::test_overtime_by_kind_of_day[night-sunday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_teacher_excess_over_limits_15",

@@ -7,7 +7,9 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.bundle.loaders import resources
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.documentation.trust_count.generate import (
     TRUST_DIR,
     bundle_counts,
@@ -19,7 +21,7 @@ from scripts.provenance.rules import inventory
 if TYPE_CHECKING:
     from pathlib import Path
 
-_READINESS = "<!-- trust:readiness-production -->{}<!-- /trust:readiness-production -->"
+_READINESS = "<!-- trust:readiness-ai -->{}<!-- /trust:readiness-ai -->"
 
 
 @pytest.fixture
@@ -55,9 +57,9 @@ def test_render_fills_known_markers_and_keeps_unknown_ones() -> None:
 
 def test_stale_count_fails_check_and_is_rewritten(trust_copy: Path) -> None:
     """A drifted count fails the check untouched; write mode restores it."""
-    page = _page_with(trust_copy, "trust:readiness-production")
+    page = _page_with(trust_copy, "trust:readiness-ai")
     original = page.read_text(encoding="utf-8")
-    current = bundle_counts()["readiness-production"]
+    current = bundle_counts()["readiness-ai"]
     stale = original.replace(_READINESS.format(current), _READINESS.format(999))
     page.write_text(stale, encoding="utf-8")
 
@@ -78,7 +80,7 @@ def test_unknown_marker_fails(trust_copy: Path) -> None:
 
 def test_count_quoted_by_no_page_fails(trust_copy: Path) -> None:
     """Deleting the page that quotes a count cannot hide a stale number."""
-    _page_with(trust_copy, "trust:readiness-table").unlink()
+    _page_with(trust_copy, "trust:readiness-draft").unlink()
 
     assert main(["--check"], trust_dir=trust_copy) == 1
 
@@ -86,13 +88,18 @@ def test_count_quoted_by_no_page_fails(trust_copy: Path) -> None:
 def test_readiness_counts_follow_the_loader_default() -> None:
     """Files without a readiness key count as the model default."""
     counts = bundle_counts()
-    listed = counts["readiness-reviewed-list"]
-    reviewed = [] if listed == "none" else listed.split(", ")
+    readiness = [
+        load_ccnl(path.name.removesuffix(".json")).verification.readiness
+        for path in resources("agreement")
+    ]
 
-    assert len(reviewed) == int(counts["readiness-reviewed"])
-    for ccnl_id in reviewed:
-        ccnl = load_ccnl(ccnl_id.strip("`"))
-        assert ccnl.verification.readiness.value == "reviewed"
+    assert len(readiness) == int(counts["ccnl-total"])
+    for level, marker in (
+        (RulesetReadiness.DRAFT, "readiness-draft"),
+        (RulesetReadiness.AI_VERIFIED, "readiness-ai"),
+        (RulesetReadiness.HUMAN_VERIFIED, "readiness-human"),
+    ):
+        assert readiness.count(level) == int(counts[marker])
 
 
 def test_provenance_table_splits_ccnl_rules_from_fiscal_blocks() -> None:

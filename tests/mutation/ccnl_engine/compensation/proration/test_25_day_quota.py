@@ -8,11 +8,11 @@ gli altri casi".  Vetro art. 28, lampade e display: "Per i lavoratori di
 cui al gruppo 1) e 2) [...] si divide lo stipendio stesso per 25".
 
 June 2026 has 26 Mondays to Saturdays.  LD_C (1.939,82) hired on 15 June:
-14 days, 1939.82 x 14 / 25 = 1086.30.  Minerarie level 5 (2.103,19) hired
-on 10 June, 18 days: the impiegato 18 / 25 = 1514.30, the operaio past half
-the month 25 - 8 = 17 / 25 = 1430.17; hired on 22 June, 8 days, both 8 / 25
-= 673.02.  One day of parental leave deducts a 25th: 77.59 (LD_C), 69.58
-(LD_D, impiegato in the bundle), 84.13 (Minerarie); the LD_L operaio a 26th,
+14 days, 1939.82 x 14 / 25 = 1086.30.  Minerarie level 5 (2.183,19) hired
+on 10 June, 18 days: the impiegato 18 / 25 = 1571.90, the operaio past half
+the month 25 - 8 = 17 / 25 = 1484.57; hired on 22 June, 8 days, both 8 / 25
+= 698.62.  One day of parental leave deducts a 25th: 77.59 (LD_C), 69.58
+(LD_D, impiegato in the bundle), 87.33 (Minerarie); the LD_L operaio a 26th,
 1125.88 / 26 = 43.30.
 """
 
@@ -83,10 +83,10 @@ def _run(
     ("ccnl", "level", "category", "started_on", "base"),
     [
         (_VETRO, "LD_C", None, date(2026, 6, 15), "1086.30"),
-        (_MINERARIE, "5", WorkerCategory.IMPIEGATO, date(2026, 6, 10), "1514.30"),
-        (_MINERARIE, "5", WorkerCategory.OPERAIO, date(2026, 6, 10), "1430.17"),
-        (_MINERARIE, "5", WorkerCategory.IMPIEGATO, date(2026, 6, 22), "673.02"),
-        (_MINERARIE, "5", WorkerCategory.OPERAIO, date(2026, 6, 22), "673.02"),
+        (_MINERARIE, "5", WorkerCategory.IMPIEGATO, date(2026, 6, 10), "1571.90"),
+        (_MINERARIE, "5", WorkerCategory.OPERAIO, date(2026, 6, 10), "1484.57"),
+        (_MINERARIE, "5", WorkerCategory.IMPIEGATO, date(2026, 6, 22), "698.62"),
+        (_MINERARIE, "5", WorkerCategory.OPERAIO, date(2026, 6, 22), "698.62"),
     ],
 )
 def test_a_hire_mid_month_is_paid_in_25ths(
@@ -107,7 +107,7 @@ def test_a_hire_mid_month_is_paid_in_25ths(
         (_VETRO, "LD_C", None, "77.59"),
         (_VETRO, "LD_D", None, "69.58"),
         (_VETRO, "LD_L", None, "43.30"),
-        (_MINERARIE, "5", WorkerCategory.OPERAIO, "84.13"),
+        (_MINERARIE, "5", WorkerCategory.OPERAIO, "87.33"),
     ],
 )
 def test_a_day_of_insured_absence_takes_the_daily_quota(

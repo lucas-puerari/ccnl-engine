@@ -20,7 +20,14 @@ before the renewal: 1,509.81 a month, 1509.81 / 170 = 8.881235 an hour.
   superiore".  The daily base holds the ratei of the 13th and 14th: 1509.81 / 30
   x 14/12 = 58.71483, at 80%.  February, 28 days: INPS 1315.21, over 0.905433
   (9.19% and a third of 0.80% for the FIS) 1452.58, top-up 57.23.  March, 31
-  days: 1456.13, over it 1608.21, above the pay: nothing.
+  days: 1456.13, over it 1608.21, above the pay: nothing.  The clause pays the
+  whole "periodo di astensione obbligatoria", most often five months.  From
+  1 October 2025 to 28 February 2026 they are 151 days, and the 28th has its
+  share too: 57.23.  From 1 July to 30 November 2026 they are 153; INPS on the
+  pay of June gives 1409.16, over 0.905433 1556.34, and the new pay is 1649.81:
+  93.47.  A birth expected on 15 November 2025 and born on the 29th carries the
+  leave of 15 September from 14 to 28 February 2026 (D.Lgs. 151/2001 art. 16 c.
+  1 b): the whole month again, 57.23.
 - Art. 24 c. 6 (p. 28): 40% of the monthly pay in the first 30 days.  June at
   30%: INPS 58.71483 x 30 x 30% = 528.43, the target 603.92, top-up 75.49.
 - Art. 48 (p. 58): three months at the last pay, the leave of art. 24 D.Lgs.
@@ -47,6 +54,7 @@ from ccnl_engine import (
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import (
     GenderViolenceLeaveEvent,
+    InpsSicknessBase,
     LeaveBucket,
     MaternityLeaveEvent,
     ParentalLeaveEvent,
@@ -195,6 +203,44 @@ def test_the_maternity_leave() -> None:
         Decimal("57.23"),
     )
     assert (march["evt0_inps"], march.get("evt0_intg")) == (Decimal("1456.13"), None)
+
+
+@pytest.mark.census("autoscuole-unasca")
+@pytest.mark.parametrize(
+    ("leave", "month", "top_up"),
+    [
+        pytest.param(
+            MaternityLeaveEvent(date(2025, 10, 1), date(2026, 2, 28)),
+            2,
+            "57.23",
+            id="151-days",
+        ),
+        pytest.param(
+            MaternityLeaveEvent(
+                date(2026, 7, 1),
+                date(2026, 11, 30),
+                InpsSicknessBase(
+                    theoretical_pay=Decimal("1509.81"), recurring_annual=Decimal(0)
+                ),
+            ),
+            11,
+            "93.47",
+            id="153-days",
+        ),
+        pytest.param(
+            MaternityLeaveEvent(date(2025, 9, 15), date(2026, 2, 28)),
+            2,
+            "57.23",
+            id="late-birth",
+        ),
+    ],
+)
+def test_the_top_up_lasts_the_whole_leave(
+    leave: MaternityLeaveEvent, month: int, top_up: str
+) -> None:
+    """The days past the 150th, or past the fifth month, are like the others."""
+    items = _items(_run(month, leave), f"2026-{month:02d}-regular_")
+    assert items["evt0_intg"] == Decimal(top_up)
 
 
 @pytest.mark.census("autoscuole-unasca")

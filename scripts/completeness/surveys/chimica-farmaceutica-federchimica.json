@@ -48,9 +48,26 @@
       "sha256": "614506cd0a95cd3151c56a2c391590f060631a40b9dfb610b6f998e10f25f519",
       "version": "Testo ufficiale coordinato CCNL 19 luglio 2018",
       "signed_on": "2018-07-19"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/220613_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2022____30-6-2025.pdf",
+      "sha256": "5abde284ab10a190f76b932107fff951182ed6df098183ace78a01902e7000b6",
+      "version": "Rinnovo 13 giugno 2022",
+      "signed_on": "2022-06-13"
     }
   ],
   "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "abrasivi_rest_days_and_reductions",
+      "clause": "Settore Abrasivi, art. 12",
+      "text": 7,
+      "page": 214,
+      "quote": "4 gior",
+      "requirement_ids": [
+        "annual_leave_abrasivi_rest_days_and_reductions"
+      ]
+    },
     {
       "id": "annual_leave",
       "variant": "cycle_3x7_28_5_rest_days",
@@ -404,6 +421,28 @@
       ]
     },
     {
+      "id": "disciplinary_deduction",
+      "variant": "fine_four_hours",
+      "clause": "Art. 39",
+      "text": 7,
+      "page": 95,
+      "quote": "La multa non può superare l’importo di 4 ore di retribuzione.",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_four_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension_eight_days",
+      "clause": "Art. 39",
+      "text": 7,
+      "page": 95,
+      "quote": "sospensione",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension_eight_days"
+      ]
+    },
+    {
       "id": "equalisation_element",
       "variant": "without_pdp",
       "clause": "Art.15(B)(4)",
@@ -547,6 +586,17 @@
       ]
     },
     {
+      "id": "health_fund",
+      "variant": "faschim_member_shares",
+      "clause": "Art.62 punto 4",
+      "text": 7,
+      "page": 160,
+      "quote": "a carico delle imprese 252 euro annui da corrispondere al Fondo con",
+      "requirement_ids": [
+        "health_fund_faschim_member_shares"
+      ]
+    },
+    {
       "id": "holiday_bonus",
       "variant": "abrasivi_22_percent_tem_july",
       "clause": "Gratifica feriale",
@@ -658,6 +708,17 @@
     },
     {
       "id": "night_work",
+      "variant": "outside_the_shifts",
+      "clause": "Art. 9 A(4)",
+      "text": 7,
+      "page": 49,
+      "quote": "4) Lavoro notturno non compreso in turni avvicendati",
+      "requirement_ids": [
+        "night_work_outside_the_shifts"
+      ]
+    },
+    {
+      "id": "night_work",
       "variant": "shift_34_46_day_4",
       "clause": "Art.9 A(5)",
       "text": 7,
@@ -676,6 +737,17 @@
       "quote": "sulla base della maggiorazione media relativa al ciclo completo",
       "requirement_ids": [
         "night_work_shift_average_in_leave_sickness_thirteenth"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "abrasivi_hours",
+      "clause": "Settore Abrasivi, art. 9",
+      "text": 7,
+      "page": 211,
+      "quote": "oltre le 48 ore",
+      "requirement_ids": [
+        "overtime_abrasivi_hours"
       ]
     },
     {
@@ -801,6 +873,17 @@
     },
     {
       "id": "overtime",
+      "variant": "multi_period_programme_and_saturday",
+      "clause": "Art. 9 A(9), A(10)",
+      "text": 7,
+      "page": 49,
+      "quote": "9) Lavoro pluriperiodale (lettera B4b, dell’articolo 8):",
+      "requirement_ids": [
+        "overtime_multi_period_programme_and_saturday"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "night_50_60_75",
       "clause": "Art.9 A(8)",
       "text": 7,
@@ -819,6 +902,17 @@
       "quote": "la maggiore assorbe la minore.",
       "requirement_ids": [
         "overtime_noncumulative_except_shift_holiday"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "clause": "Art. 9 A(7), A(8)",
+      "text": 7,
+      "page": 49,
+      "quote": "7) Lavoro straordinario festivo:",
+      "requirement_ids": [
+        "overtime_sunday_rest_on_another_day"
       ]
     },
     {
@@ -874,6 +968,17 @@
       "quote": "retribuire tali permessi in ragione del 30%",
       "requirement_ids": [
         "paid_leave_family_disability_30_percent_three_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "faschim_bodies_and_assembly_hour",
+      "clause": "Art. 62(3)",
+      "text": 7,
+      "page": 159,
+      "quote": "semblea retribuita della durata di un’ora",
+      "requirement_ids": [
+        "paid_leave_faschim_bodies_and_assembly_hour"
       ]
     },
     {
@@ -966,6 +1071,17 @@
     },
     {
       "id": "paid_leave",
+      "variant": "rsu_and_union_hours",
+      "clause": "Art. 51",
+      "text": 7,
+      "page": 135,
+      "quote": "monte ore annuo",
+      "requirement_ids": [
+        "paid_leave_rsu_and_union_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
       "variant": "safety_assembly_extra_hour",
       "clause": "Art.66(B)",
       "text": 3,
@@ -977,13 +1093,35 @@
     },
     {
       "id": "paid_leave",
-      "variant": "training_company_match_1_5_days",
+      "variant": "training_company_match_2_5_days",
       "clause": "Art.63(4)",
-      "text": 3,
-      "page": 38,
-      "quote": "Le imprese concorreranno, in modo paritetico, con uiteriori 1,5 giornate",
+      "text": 8,
+      "page": 12,
+      "quote": "Le imprese concorreranno, in modo paritetico, con ulteriori 2,5 giornate",
       "requirement_ids": [
-        "paid_leave_training_company_match_1_5_days"
+        "paid_leave_training_company_match_2_5_days"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_assembly_ten_hours",
+      "clause": "Art. 52",
+      "text": 7,
+      "page": 138,
+      "quote": "10 ore",
+      "requirement_ids": [
+        "paid_leave_union_assembly_ten_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_office_seven_days",
+      "clause": "Art. 53",
+      "text": 7,
+      "page": 138,
+      "quote": "7 giornate all’anno",
+      "requirement_ids": [
+        "paid_leave_union_office_seven_days"
       ]
     },
     {
@@ -1087,6 +1225,17 @@
     },
     {
       "id": "seniority",
+      "variant": "leave_for_public_or_union_office",
+      "clause": "Art. 54",
+      "text": 7,
+      "page": 139,
+      "quote": "anzianità di servizio",
+      "requirement_ids": [
+        "seniority_leave_for_public_or_union_office"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "qualification_transfer_actual_service",
       "clause": "Art.6 B",
       "text": 7,
@@ -1094,6 +1243,28 @@
       "quote": "si farà riferimento alla effettiva anzianità",
       "requirement_ids": [
         "seniority_qualification_transfer_actual_service"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "abrasivi_night_sunday_and_shifts",
+      "clause": "Settore Abrasivi, art. 9",
+      "text": 7,
+      "page": 212,
+      "quote": "due turni",
+      "requirement_ids": [
+        "shift_work_abrasivi_night_sunday_and_shifts"
+      ]
+    },
+    {
+      "id": "shift_work",
+      "variant": "abrasivi_paid_rest",
+      "clause": "Settore Abrasivi, art. 9",
+      "text": 7,
+      "page": 213,
+      "quote": "Pause retribuite per turnisti",
+      "requirement_ids": [
+        "shift_work_abrasivi_paid_rest"
       ]
     },
     {
@@ -1138,6 +1309,17 @@
       "quote": "— 3° turno (notturno) : 15%",
       "requirement_ids": [
         "shift_work_lub_gpl_three_shift_2_2_15"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_permanent_8_10_12_months",
+      "clause": "Art. 31 B",
+      "text": 7,
+      "page": 87,
+      "quote": "mesi 8",
+      "requirement_ids": [
+        "sickness_comporto_permanent_8_10_12_months"
       ]
     },
     {
@@ -1193,6 +1375,17 @@
       "quote": "intera retribuzione netta per tre mesi",
       "requirement_ids": [
         "sickness_seniority_3_5_4_6_5_7_months_pay"
+      ]
+    },
+    {
+      "id": "study_leave",
+      "variant": "triennial_150_hours",
+      "clause": "Art. 63, 7(b)",
+      "text": 7,
+      "page": 168,
+      "quote": "150 ore",
+      "requirement_ids": [
+        "study_leave_triennial_150_hours"
       ]
     },
     {
@@ -1273,6 +1466,17 @@
       ]
     },
     {
+      "id": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "clause": "Art. 9 A(3), A(6)",
+      "text": 7,
+      "page": 49,
+      "quote": "3) Lavoro compiuto di domenica con riposo compensativo",
+      "requirement_ids": [
+        "sunday_work_ordinary_hours_with_rest"
+      ]
+    },
+    {
       "id": "termination_notice",
       "variant": "apprentice_15_days",
       "clause": "Art.3 A(10)",
@@ -1347,6 +1551,17 @@
       "quote": "1 mese e mezzo",
       "requirement_ids": [
         "termination_notice_qualifica_speciale_d_e_service_bands"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_after_suspension_15_days",
+      "clause": "Art. 25",
+      "text": 7,
+      "page": 82,
+      "quote": "compreso il preavviso",
+      "requirement_ids": [
+        "termination_notice_resignation_after_suspension_15_days"
       ]
     },
     {
@@ -1482,6 +1697,39 @@
       ]
     },
     {
+      "id": "union_dues",
+      "variant": "one_percent",
+      "clause": "Art. 56",
+      "text": 7,
+      "page": 140,
+      "quote": "l’impresa dovrà versare il contributo nonché della percentuale dell’1% da",
+      "requirement_ids": [
+        "union_dues_one_percent"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "assisted_fertilisation_20_days",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 34,
+      "quote": "ASPETTATIVA PER FECONDAZIONE ASSISTITA",
+      "requirement_ids": [
+        "unpaid_absence_assisted_fertilisation_20_days"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "late_arrival_half_hour",
+      "clause": "Art. 35",
+      "text": 7,
+      "page": 92,
+      "quote": "mezz’ora dopo",
+      "requirement_ids": [
+        "unpaid_absence_late_arrival_half_hour"
+      ]
+    },
+    {
       "id": "wage_withholding",
       "variant": "damages_max_10_percent",
       "clause": "Art.18",
@@ -1553,14 +1801,6 @@
       "page": 30,
       "quote": "I. Conoscenza: complesso di nozioni necessarie nella",
       "reason": "Classification glossary, not economic formula."
-    },
-    {
-      "institute": "disciplinary_fines",
-      "clause": "Art.51",
-      "text": 6,
-      "page": 43,
-      "quote": "La multa non può superare l'importo di 3 ore di retribuzione.",
-      "reason": "Disciplinary sanction, not ordinary wage entitlement."
     },
     {
       "institute": "disciplinary_procedure",
@@ -1675,12 +1915,12 @@
       "reason": "Apprenticeship curriculum, not additional pay."
     },
     {
-      "institute": "isf_c1_c2_new_hire_36_months_2018",
+      "institute": "isf_c1_c2_new_hire_36_months",
       "clause": "Appendice 1 art. 4, B figure ISF",
       "text": 7,
       "page": 299,
       "quote": "La permanenza in C dei lavoratori assunti quali ISF senza esperienza speciﬁca nella mansione, sarà di",
-      "reason": "2018 contract-cohort temporary classification lasts 36 months from hires during the 2018–2022 validity; expired for all hires by 2026; later renewal requires independent review."
+      "reason": "The new informatori without experience stay at C1 or C2 for 36 months (p. 36), a clause of the text of 2012 kept in the one of 2018 and not touched by the renewals: a rule on the level, which the caller states, not an amount."
     },
     {
       "institute": "premio_presenza_abolished",
@@ -1704,9 +1944,9 @@
       "text": 7,
       "page": 378,
       "quote": "contributo a carico del dipendente = € 3 al mese",
-      "reason": "Promotional leaflet rates and reimbursements not established as current 2026 contractual contribution; independently verify with current fund documents."
+      "reason": "Leaflet with the shares of 2018; the shares in force are those of art. 62 point 4, surveyed as health_fund."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "All 640 PDF pages of the seven paginated texts read and decided by hand. Not certified: the 2006 text is a DOC without page boundaries, the 2022 renewal was not read a second time, and the later sector tables are not all compared with the bundle."
+  "perimeter_verified": true,
+  "perimeter_reason": "All 640 PDF pages of the paginated texts read and decided by hand. On 26 December 2026 a second model went through the texts in force (the coordinated text of 2018, the renewals of 2022 and 2025, the accord of 2024) article by article for a clause with no row: it named 18, now a row each or an exclusion with its reason; the profiles of the classification and the skills of the apprentices were skimmed. The pay tables of the four sectors were compared with their images. The text of 2006, superseded, is a DOC without page boundaries."
 }

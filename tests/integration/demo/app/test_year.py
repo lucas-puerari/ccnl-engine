@@ -145,19 +145,18 @@ def test_trace_adds_up_to_the_monthly_gross(demo_app: types.ModuleType) -> None:
 
 
 @pytest.mark.parametrize(
-    ("params", "readiness", "production"),
+    ("params", "readiness"),
     [
-        (_STANDARD, "reviewed", False),
-        (_COMMERCIO, "reviewed", False),
-        ({**_COMMERCIO, "ccnl": "concia-unic", "level": "D2"}, "reviewed", False),
+        (_STANDARD, "ai_verified"),
+        (_COMMERCIO, "ai_verified"),
+        ({**_COMMERCIO, "ccnl": "concia-unic", "level": "D2"}, "draft"),
         (
             {
                 **_COMMERCIO,
-                "ccnl": "acconciatura-estetica-confartigianato",
-                "level": "3",
+                "ccnl": "fiori-recisi-ancef",
+                "level": "1",
             },
-            "exploratory",
-            False,
+            "draft",
         ),
     ],
 )
@@ -165,13 +164,11 @@ def test_readiness_is_the_ruleset_used(
     demo_app: types.ModuleType,
     params: dict[str, object],
     readiness: str,
-    production: bool,
 ) -> None:
     """The reliability message reads the CCNL ruleset of the run."""
     ruleset = _year(demo_app, **params)["ruleset"]
 
-    assert ruleset["readiness"] == readiness
-    assert ruleset["production"] is production
+    assert ruleset == {"readiness": readiness}
 
 
 def test_sources_link_only_public_addresses(demo_app: types.ModuleType) -> None:

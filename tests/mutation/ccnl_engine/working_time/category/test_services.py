@@ -57,7 +57,7 @@ if TYPE_CHECKING:
     from ccnl_engine.working_time.results import TimeWorkEvent
 
 _D = Decimal
-_SUNDAY = OvertimeEvent(SUNDAY, _D(2), kind=OvertimeKind.SUNDAY)
+_SUNDAY = OvertimeEvent(SUNDAY, _D(2), kind=OvertimeKind.REST_DAY)
 _NIGHT = NightShiftEvent(WEEKDAY, hours=_D(4))
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
 
@@ -82,7 +82,7 @@ def test_a_premium_that_differs_is_left_out_and_asks_the_category() -> None:
     assert issue.status is CalculationStatus.INCOMPLETE
     assert (issue.fact, issue.capability) == ("category", "overtime")
     assert issue.message == (
-        "the CCNL sets the premium of the sunday overtime of 2026-03-15 by the "
+        "the CCNL sets the premium of the rest_day overtime of 2026-03-15 by the "
         "category of the worker, which neither the level nor the request gives: "
         "the hours are paid without it; state Employment.category"
     )

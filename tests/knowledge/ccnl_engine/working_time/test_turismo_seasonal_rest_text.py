@@ -26,8 +26,10 @@ on June-September and 3/26 of October, 1,695.69 x (4 + 3/26) / 12 = 581.535,
 EUR 581.53, the 14th (from July) 1,695.69 x (3 + 3/26) / 12 = 440.227, EUR
 440.23, the ferie of October, 26 x 3/26 / 12 = 0.25 days at 1/26 of the
 month, EUR 16.30, and its permits, 104 x 3/26 / 12 = 1 hour at 1/172, EUR
-9.86.  All of it is in the TFR base: 195.66 + 581.53 + 440.23 + 16.30 + 9.86
-= 1,243.58, quota 1,243.58 / 13.5 = 92.117, EUR 92.12.
+9.86.  With no clause left that moves the term, the three days are owed the 20%
+of D.Lgs. 81/2015 art. 22: 1,695.69 / 30 x 0.6 = 33.9138, EUR 33.91.  All of it
+is in the TFR base: 195.66 + 581.53 + 440.23 + 16.30 + 9.86 + 33.91 = 1,277.49,
+quota 1,277.49 / 13.5 = 94.629, EUR 94.63.
 """
 
 from __future__ import annotations
@@ -125,7 +127,7 @@ def test_the_hours_stated_as_rested_are_refused(
 
 @pytest.mark.census("turismo-federalberghi")
 def test_the_days_past_the_term_are_ordinary_employment() -> None:
-    """The three days accrue the ratei, the permits and the TFR."""
+    """They accrue ratei, permits and TFR, and are owed the 20% of the law."""
     period = EmploymentPeriod(
         _HIRED, date(2026, 10, 3), TerminationCause.MUTUAL_AGREEMENT
     )
@@ -147,6 +149,8 @@ def test_the_days_past_the_term_are_ordinary_employment() -> None:
         "base_salary_earning": [Decimal("195.66")],
         "extra_month_earning": [Decimal("581.53"), Decimal("440.23")],
     }
+    (surcharge,) = (i for i in result.pay_items if "overrun" in i.item_id)
+    assert surcharge.amount == Decimal("33.91")
     leave = {
         i.item_id: i.amount
         for i in result.pay_items
@@ -158,6 +162,6 @@ def test_the_days_past_the_term_are_ordinary_employment() -> None:
     }
     (tfr,) = (d for d in result.decisions if d.reason_code == "accrued")
     assert (tfr.inputs["base"], tfr.inputs["quota"]) == (
-        Decimal("1243.58"),
-        Decimal("92.12"),
+        Decimal("1277.49"),
+        Decimal("94.63"),
     )

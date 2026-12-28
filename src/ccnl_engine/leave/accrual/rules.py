@@ -23,11 +23,14 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.extra_month.days import week_days
 from ccnl_engine.leave.accrual.abolished.rules import festivity_twelfths
-from ccnl_engine.leave.accrual.credit.rules import month_credit
+from ccnl_engine.leave.accrual.credit.rules import month_credit, paid_month_credit
+from ccnl_engine.leave.accrual.ferie.rules import leave_year
 from ccnl_engine.leave.accrual.models import MonthService
 from ccnl_engine.leave.accrual.ramp import ramp_factor
 from ccnl_engine.leave.permit.seniority.rules import seniority_hours
+from ccnl_engine.leave.qualification.rules import ferie_months
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
@@ -42,6 +45,8 @@ __all__ = ["accrue_month", "month_service"]
 _ZERO = Decimal(0)
 _TWELVE = Decimal(12)
 _SUNDAY = 6
+#: Weeks of ferie of the law (D.Lgs. 66/2003 art. 10), which any sickness matures.
+_LEGAL_WEEKS = 4
 
 
 def month_service(
@@ -78,7 +83,14 @@ def month_service(
         and day not in suspended
     )
     return MonthService(
-        served=max(0, employed - off), days=days, known=known, working=working
+        served=max(0, employed - off),
+        days=days,
+        known=known,
+        working=working,
+        weekdays=week_days(first, last, suspended, 5),
+        month_weekdays=week_days(
+            date(year, month, 1), date(year, month, days), frozenset(), 5
+        ),
     )
 
 
@@ -88,18 +100,53 @@ def _ferie(
     """Return the twelfths of ferie the month accrues, whether exact, days summed.
 
     Returns:
-        ``None`` when the CCNL states no accrual of the ferie.
+        The twelfths of the days served, each day that suspends the accrual a
+        twenty-sixth under that rule; in a month with sick days past the
+        comporto that stop the ferie of the CCNL, no less than the four weeks of
+        the law on every day served; ``None`` when the CCNL states no accrual of
+        the ferie.
     """
     accrual = rules.ferie_accrual
     if accrual is None:
         return None
-    credited, exact, summed = month_credit(accrual.month_credit, facts.service, before)
+    credited, exact, summed = paid_month_credit(
+        accrual.month_credit, facts.employment or facts.service, facts.service, before
+    )
     day = facts.last_day
-    days = rules.annual_days(facts.seniority_months, day)
+    days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(
         day
     )
-    return days * credited, exact and known, summed
+    own = facts.ferie_service
+    if own is None:
+        return days * credited, exact and known, summed
+    within, sure, _ = paid_month_credit(
+        accrual.month_credit, facts.employment or facts.service, own, before
+    )
+    legal = min(days, Decimal(_LEGAL_WEEKS * facts.week_days))
+    twelfths = legal * credited + (days - legal) * within
+    return twelfths, exact and known and (sure or not own.served), summed
+
+
+def _month(
+    permit: PermitRules, facts: AccrualFacts, service: MonthService, before: int
+) -> tuple[Decimal, bool, int]:
+    """Return the part of the month a permit bucket credits, by its measure.
+
+    Returns:
+        The credit, whether it is exact and the days summed: the month rule on
+        the days of ``service``; on the days with a pay under ``unpaid_days_unserved``;
+        less the share of the days without pay under ``absences_by_day``.
+    """
+    parental = permit.parental_leave_unserved
+    if permit.absences_by_day:
+        credited, exact, summed = month_credit(permit.month_credit, service, before)
+        share = facts.parental_share if parental else facts.unpaid_share
+        return credited * (1 - share), exact, summed
+    paid = facts.paid_no_parental if parental else facts.paid
+    if permit.unpaid_days_unserved and facts.employment and paid:
+        return paid_month_credit(permit.month_credit, facts.employment, paid, before)
+    return month_credit(permit.month_credit, service, before)
 
 
 def _permit(
@@ -113,18 +160,25 @@ def _permit(
         month is credited; the hours of a year at once on the patron day of
         a bucket accrued then, a quarter on each abolished festivity.  A
         bucket that counts the absences by day follows the month rule on the
-        days of the employment, less the share of the days without pay.
+        days of the employment, less the share of the days without pay; one
+        that leaves the unpaid days unserved credits the paid ones alone.  A
+        first-level apprentice accrues the hours the CCNL names for one.
     """
     if permit.patron_day:
         return (*_patron(permit, facts), before)
-    service = facts.service
+    service = facts.permit_service or facts.service
     if permit.absences_by_day:
         service = facts.employment or service
-    credited, exact, summed = month_credit(permit.month_credit, service, before)
-    if permit.absences_by_day:
-        credited *= 1 - facts.unpaid_share
+    credited, exact, summed = _month(permit, facts, service, before)
+    if facts.permit_service is not None and not service.served:
+        exact = service.known
     if permit.abolished_festivities:
         credited, exact = festivity_twelfths(facts.festivities), service.known
+    ratio = Decimal(1)
+    if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
+        ratio = facts.part_time_ratio
+    if facts.first_level and permit.first_level_hours is not None:
+        return permit.first_level_hours * ratio * credited, exact, summed
     hours = permit.hours_for(
         facts.headcount,
         facts.full_time_week,
@@ -152,10 +206,7 @@ def _permit(
     ):
         exact = False
     share, known = ramp_factor(permit, facts, facts.months_since_hire())
-    hours, exact = (hours + more) * share, exact and known and sure
-    if facts.part_time_ratio is not None and permit.bucket.unit == "hours":
-        hours *= facts.part_time_ratio
-    return hours * credited, exact, summed
+    return (hours + more) * share * ratio * credited, exact and known and sure, summed
 
 
 def _patron(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
@@ -185,9 +236,10 @@ def accrue_month(
         a bucket left at zero when the month does not accrue; the bucket
         accrued on the patron day only for an employer that replaced it.
     """
+    year = leave_year(rules, facts.last_day)
 
     def before(bucket: LeaveBucket) -> int:
-        return account.balance(bucket, facts.year).fraction_days
+        return account.balance(bucket, year).fraction_days
 
     credited: list[tuple[LeaveBucket, tuple[Decimal, bool, int]]] = []
     ferie = _ferie(rules, facts, before(LeaveBucket.FERIE))
@@ -200,6 +252,11 @@ def accrue_month(
     )
     for bucket, (twelfths, exact, summed) in credited:
         account = account.credited(
-            bucket, facts.year, twelfths, exact=exact, fraction_days=summed
+            bucket,
+            year,
+            twelfths,
+            exact=exact,
+            fraction_days=summed,
+            ratio=facts.hours_ratio if bucket.unit == "days" else None,
         )
     return account

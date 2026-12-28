@@ -18,6 +18,7 @@ from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
 from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 if TYPE_CHECKING:
+    from ccnl_engine.leave.hours.models import PeriodHours
     from ccnl_engine.leave.inputs import LeaveTakenEvent
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.types import LeaveBucket
@@ -46,6 +47,8 @@ class LeaveTerms:
             and without a balance: the leaves of arts. 138-140 of the
             Pubblici esercizi for the staff paid by the service percentage,
             whose pay does not hold them (art. 141).
+        with_hours: Whether the ferie and the permits are paid with each hour
+            worked, so none is left at the end (Studi art. 58, FISM annex 4).
     """
 
     rules: LeaveRules | None
@@ -53,6 +56,12 @@ class LeaveTerms:
     version: str
     part_time_ratio: Decimal | None = None
     by_event: frozenset[LeaveBucket] = frozenset()
+    with_hours: bool = False
+
+    @property
+    def period_hours(self) -> PeriodHours | None:
+        """The clause that pays the ferie at the hours they matured at."""
+        return None if self.rules is None else self.rules.period_hours
 
     def counts(self, bucket: LeaveBucket) -> bool:
         """Return whether the leave taken from ``bucket`` has a balance.

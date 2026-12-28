@@ -53,23 +53,23 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~350k"
+    "workers_estimate": "592364"
   },
   "coverage": {
     "notes": [
       {
         "kind": "info",
-        "text": "2024 RENEWAL: CCNL signed 5 June 2024, validity 1 June 2024 – 31 December 2027 (CNEL H05Y, ~592,364 workers Uniemens 2022 / over 1 million according to FIPE). Pay table source: fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf."
+        "text": "2024 RENEWAL: CCNL signed 5 June 2024, validity 1 June 2024 – 31 December 2027 (CNEL code H05Y, deposit 192253). Pay tables: accordo integrativo of 26 June 2024."
       },
       {
         "kind": "simplification",
-        "text": "SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 1-2), the same as the FIPE pay tables. fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027).",
+        "text": "SALARY MODEL: the contractual pay structure provides for a separate national base pay and contingenza. For engine purposes they are consolidated into base_salary (monthly total per tranche). The totals are read in the accordo integrativo of 26 June 2024 (pp. 1-2). fixed_allowances models the function allowance for quadri: Qa=75 EUR and Qb=70 EUR, from Art. 154 of the CCNL of 8 February 2018 (CCNL 2024-2027), 'assorbibile fino a concorrenza' by the better treatment the employer already gives the worker: what is absorbed is stated by the caller.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
       {
         "kind": "source",
-        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base. The 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04). The stabilimenti balneari of the third and fourth category take the same table with the rules of the balneari through the sub-sector stabilimenti_balneari_terza_quarta_categoria (art. 249, PDF p. 167: 'Resta confermata l'applicazione della riduzione [...] ai dipendenti dagli stabilimenti balneari addetti ai servizi di bar, ristoranti e similari')."
+        "text": "SMALLER COMPANIES (Art. 162; accordo integrativo of 26 June 2024, PDF p. 4, sha256 0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922): the aziende minori dei pubblici esercizi and the stabilimenti balneari of the third and fourth category pay a reduced paga base, from 2.58 EUR less at level 7 to 5.68 EUR less at Qa, modelled as the base_salary_by_subsector aziende_minori (EmployerProfile.subsector). The lower contingenza of art. 163 c. 2 of the 2018 text (PDF p. 120, up to 0.51 EUR) is not applied: the 2024 table of the aziende minori prints the general contingenza ('Livello Contingenza Paga Base Paga base ridotta [...] Qa 542,70 € 1.788,71 € 1.783,03 €') and reduces only the paga base. The 2024 table of the aziende minori keeps the general contingenza (review of 2026-12-04). The stabilimenti balneari of the third and fourth category take the same table with the rules of the balneari through the sub-sector stabilimenti_balneari_terza_quarta_categoria (art. 249, PDF p. 167: 'Resta confermata l'applicazione della riduzione [...] ai dipendenti dagli stabilimenti balneari addetti ai servizi di bar, ristoranti e similari'). That sub-sector is for the staff of the bar, restaurant and similar services alone: art. 162 names 'il personale' of these establishments, art. 249 confirms the reduction for that staff only, and the general criterion takes the narrower reduction. For the others (lifeguards, attendants) state stabilimenti_balneari: from 2.58 to 5.68 EUR a month more."
       },
       {
         "kind": "simplification",
@@ -79,7 +79,7 @@
       },
       {
         "kind": "info",
-        "text": "SENIORITY INCREMENTS: 6 quadrennial increments (48 months). Per-level amounts from FIPE pay tables (fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf). Paid over 14 monthly instalments."
+        "text": "SENIORITY INCREMENTS: 6 quadrennial increments (48 months). Per-level amounts of art. 182 of the CCNL of 8 February 2018 (PDF pp. 126-127), paid from the first day of the month after. Paid in the twelve months and the thirteenth, not in the fourteenth (art. 184)."
       },
       {
         "kind": "info",
@@ -91,7 +91,7 @@
       },
       {
         "kind": "info",
-        "text": "INPS: uses 2026-terziario.json (tax_sector terziario, same as commercio-confcommercio and turismo-federalberghi)."
+        "text": "INPS: the rates of the terziario (contribution/2026/terziario.json), the sector of the tourist activities (art. 49 c. 1 d L. 88/1989: 'commerciali, ivi comprese quelle turistiche')."
       },
       {
         "kind": "source",
@@ -103,11 +103,11 @@
       },
       {
         "kind": "source",
-        "text": "BALNEARI AND ALBERGHI DIURNI (artt. 245, 250, 266 of the text of 8 February 2018): for an employer of the sub-sector stabilimenti_balneari or alberghi_diurni (EmployerProfile.subsector) the sickness pays the whole pay for the three days of carenza and 28% of the pay from the employer over the INPS indemnity (work_rules.subsector_rules); the non impiegati of the balneari have the hourly divisor 190 of the 44-hour week, which reaches the engine through the divisor alone: the caller states the overtime hours (OvertimeEvent). 'L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico' (art. 250 c. 3, art. 266 c. 3): the 28% is paid for an illness INPS recognizes (SicknessEpisode.inps_recognized); an unknown recognition pays no share and has a provisional sickness_recognition_unknown issue; the carenza is not conditioned. The 28% is a fixed share of the pay, not a top-up to a target, so the part of an indemnity INPS reduces is never made up ('il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta'). Within a recognised illness the 28% is due on every day the engine computes an INPS indemnity, a day INPS reduces or withholds included: the text conditions it on the recognition of the illness alone (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). An indemnity INPS reduces (a sanction) is a rare case the caller states through SicknessEpisode.inps_base, the daily base of the INPS share, scaled by the share INPS pays; a reduction of some days only is stated by splitting the episode at those days (relapse_of), each part with its base. The 28% is computed on the pay alone and never makes up the difference. The balneari are not paid the seasonal supplement of art. 95 (art. 240 c. 3); arts. 246-247 and 261-264 repeat the rates of the general arts. 124, 126 and 132, so the bands of the CCNL price them. No clause of either special part leaves out the rest of art. 127."
+        "text": "BALNEARI AND ALBERGHI DIURNI (artt. 245, 250, 266 of the text of 8 February 2018): for an employer of the sub-sector stabilimenti_balneari or alberghi_diurni (EmployerProfile.subsector) the sickness pays the whole pay for the three days of carenza and 28% of the pay from the employer over the INPS indemnity, 50% to day 20 and two thirds after, without the 80% and the additional contribution of 0.77% of the pubblici esercizi (work_rules.subsector_rules); the staff of a bar or restaurant attached to them (art. 1 c. 1, I g) is under the general rule, with no sub-sector stated; the non impiegati of the balneari have the hourly divisor 190 of the 44-hour week, which reaches the engine through the divisor alone: the caller states the overtime hours (OvertimeEvent). 'L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico' (art. 250 c. 3, art. 266 c. 3): the 28% is paid for an illness INPS recognizes (SicknessEpisode.inps_recognized); an unknown recognition pays no share and has a provisional sickness_recognition_unknown issue; the carenza is not conditioned. The 28% is a fixed share of the pay, not a top-up to a target, so the part of an indemnity INPS reduces is never made up ('il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta'). Within a recognised illness the 28% is due on every day the engine computes an INPS indemnity, a day INPS reduces or withholds included: the text conditions it on the recognition of the illness alone (maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)). An indemnity INPS reduces (a sanction) is a rare case the caller states through SicknessEpisode.inps_base, the daily base of the INPS share, scaled by the share INPS pays; a reduction of some days only is stated by splitting the episode at those days (relapse_of), each part with its base. The 28% is computed on the pay alone and never makes up the difference. The balneari are not paid the seasonal supplement of art. 95 (art. 240 c. 3); arts. 246-247 and 261-264 repeat the rates of the general arts. 124, 126 and 132, so the bands of the CCNL price them. No clause of either special part leaves out the rest of art. 127."
       },
       {
         "kind": "source",
-        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. Not modelled: the welfare alternative of comma 11, the worker's choice to pay the amount to Fon.Te. (comma 12) and the crisis exemption of comma 13. Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
+        "text": "Art. 13 c. 10 of the renewal of 5 June 2024 (p. 7), with commi 5-8 of the CCNL 2018 (p. 29): the amounts of November 2027 (A and B 186, 1-3 158, 4-5 140, 6S-7 112) are parameters.equalisation_element. Approximated: the trigger, read from the second-level facts of 2026 where the text asks whether an agreement on the premio di risultato was defined by 31 October 2026 after a platform was presented; the eligibility of comma 5, 'in forza nel mese precedente la scadenza', read as in service in October 2027 with six months of service; the proportion to the days actually worked in 2026, counted in months of more than 15 days; the absorption of comma 8, which takes any individual or collective treatment granted after 1 June 2024 except the fixed amounts of collective agreements signed before 1 July 1993, the engine deducting only the individual elements. The welfare alternative of comma 11 (140 EUR) and the crisis exemption of comma 13 are the employer option guarantee_element. Not modelled: the worker's choice to pay the amount to Fon.Te. (comma 12). Unlike the Federalberghi clause, art. 13 has no territorial floor. The four readings of art. 13 (trigger, eligibility, proportion, absorption) are the rule; the welfare alternative, the Fon.Te. choice and the crisis exemption are facts of the employer and the worker the caller states (maintainer decision of 2026-12-05)."
       },
       {
         "kind": "info",
@@ -467,6 +467,7 @@
     ],
     "accrual_rule": {
       "comparison": "cumulated_fractions",
+      "unpaid_periods_deducted": true,
       "provenance": {
         "status": "verified",
         "location": {
@@ -492,7 +493,7 @@
           "verified_at": "2026-10-13T06:13:39Z",
           "review_id": "2026-10-13-ai-production"
         },
-        "transformation": "A whole month accrues a rateo; the calendar days of the months worked in part (start, end, or reduced work) are summed: a rateo for each 30 days and one for a remainder of 15 days or more.",
+        "transformation": "A whole month accrues a rateo; the calendar days of the months worked in part (start, end, or reduced work) are summed: a rateo for each 30 days and one for a remainder of 15 days or more. Art. 183 c. 3 (2018 text, PDF p. 128): 'Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti per una delle cause previste dal presente Contratto'; art. 184 c. 5 sends the quattordicesima there. Each day absent whole without pay accrues nothing (unpaid_periods_deducted), whatever the caller states of the accrual, and an absence of some hours leaves the day served; sickness, injury, maternity and the leaves of the parents follow their own clauses. READING: 'una delle cause previste dal presente contratto' reaches every absence without pay, a strike and an unjustified one too. The month left is a fraction of c. 2, its calendar days cumulated.",
         "note": "Scanned CCNL read by OCR and checked on the page images (pp. 127-128). Same wording for the tredicesima (art. 183 c. 2) and the quattordicesima (art. 184 c. 4)."
       }
     },
@@ -536,6 +537,7 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -549,7 +551,7 @@
             "page": "40",
             "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura globale dello 0,40 per cento di paga base e contingenza, per quattordici mensilità, di cui lo 0,20 per cento a carico del datore di lavoro e lo 0,20 per cento a carico del lavoratore. [...] (3) Conseguentemente l'azienda che ometta il versamento della quota di cui al comma 1 è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione, non assorbibile, di importo pari allo 0,60% di paga base e contingenza per 14 mensilità, che rientra nella retribuzione di fatto di cui all'art. 157 e la stessa rimane comunque obbligata, verso i lavoratori aventi diritto all'erogazione delle prestazioni assicurate dall'Ente bilaterale. [...] è escluso dalla quota annua della retribuzione utile ai fini del calcolo del trattamento di fine rapporto, l'importo degli scatti di anzianità, dalla data del 1° gennaio 2018 fino al 31 ottobre 2021."
           },
-          "note": "Not in the repo coverage note. The 2024 renewal (pe2024, 23 pp., only the amended articles) does not amend Art. 24. valid_from 2018-01-01 = CCNL 2018 start; the rate predates it. Art. 24 page image checked; the TFR quote (p. 149) is OCR only."
+          "note": "alternative_in_pay: c. 3 puts the element 'nella retribuzione di fatto di cui all'art. 157', the pay arts. 159 and 160 divide: it is in the hour, the day, the overtime and the deduction of an unpaid day. Not in the repo coverage note. The 2024 renewal (pe2024, 23 pp., only the amended articles) does not amend Art. 24. valid_from 2018-01-01 = CCNL 2018 start; the rate predates it. Art. 24 page image checked; the TFR quote (p. 149) is OCR only."
         }
       },
       {
@@ -633,6 +635,8 @@
         },
         "alternative_extra_months": true,
         "alternative_tfr": true,
+        "alternative_in_pay": true,
+        "suspended_in_unpaid_leave": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -647,7 +651,7 @@
             "quote": "(5) A decorrere dal 1° febbraio 2018, per il finanziamento del fondo è dovuto un contributo pari a 11,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2019, per il finanziamento del fondo è dovuto un contributo pari a 12,00 euro mensili, per dodici mensilità, a carico del datore di lavoro. A decorrere dal 1° gennaio 2027, il contributo obbligatorio a favore del Fondo è incrementato di tre euro mensili a carico del datore di lavoro. [...] (12) L'azienda che ometta il versamento delle suddette quote è tenuta ad erogare al lavoratore un elemento distinto della retribuzione non assorbibile di importo pari ad euro 16,00 lordi, da corrispondere per 14 mensilità e che rientra nella retribuzione, di cui all'articolo 157, fermo restando il diritto del lavoratore al risarcimento del maggior danno subito."
           },
           "note": "No worker share in this CCNL (unlike TDS). Alternative valid_from = CCNL 2018 signature (exact start not stated in the clause).",
-          "transformation": "Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring."
+          "transformation": "alternative_in_pay: c. 12 puts the 16 euro 'nella retribuzione, di cui all'articolo 157', the pay arts. 159 and 160 divide: the element is in the hour, the day, the overtime and the deduction of an unpaid day. Art. 186 c. 3-4 (renewal p. 17): 'All'atto dell'iscrizione è dovuta al fondo una quota una tantum pari a quindici euro per ciascun iscritto a carico del datore di lavoro' for a full-time worker, 'una quota di iscrizione pari a otto euro' for a part-timer: enrolment_fee, charged in the month of hiring. suspended_in_unpaid_leave: Regolamento delle attività of the fund, art. 3, in the same words in the texts of 2016, of 5 June 2023 and of 26 November 2026: 'Di norma nei periodi di aspettativa non retribuita o di applicazione degli ammortizzatori sociali l'Azienda non ha l'obbligo della contribuzione al Fondo Est, salvo che l'azienda medesima, per accordo sindacale o per sua scelta, non prosegua i versamenti [...] facendosi carico del relativo onere'. A month wholly in an unpaid leave posts no share; an employer that goes on paying bears it. The circular 2/2010 of the fund lists these leaves, the parental leave and the unpaid leave for sickness among them. The enrolment fee is owed once for each worker: the regulation of the fund in force from 26 November 2026 (par. 4.1.2, p. 5, sha256 813e3b86...) asks for it 'per ogni nuovo dipendente assunto, ad esclusione di quei dipendenti già iscritti in precedenza al Fondo', where the CCNL says 'all'atto dell'iscrizione'. A worker enrolled before, by an earlier employer or by this one, owes none (first_only, Employment.funds_joined_before); not stated, the fee is charged with a notice."
         },
         "enrolment_fee": {
           "employer": {
@@ -667,7 +671,8 @@
                 "value": "8.00"
               }
             ]
-          }
+          },
+          "first_only": true
         }
       },
       {
@@ -711,6 +716,18 @@
         },
         "employee_deductible": true,
         "solidarity_rate": "0.1",
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2018-02-08",
+                "valid_until": null,
+                "value": "340.00"
+              }
+            ]
+          }
+        },
+        "first_year_whole_from": "2025-01-01",
         "provenance": {
           "status": "derived",
           "location": {
@@ -724,19 +741,8 @@
             "page": "114",
             "quote": "(2) La relativa quota contributiva annua è fissata in euro 340,00 a carico dell'azienda e in euro 50,00 a carico del dipendente. (3) La quota costitutiva una tantum è fissata in euro 340,00 a carico dell'azienda."
           },
-          "transformation": "Also: CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata), p. 15: A decorrere dal 1° gennaio 2025, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri.",
+          "transformation": "Also: CCNL Pubblici Esercizi FIPE, accordo di rinnovo 5 giugno 2024 (scansione firmata), p. 15: A decorrere dal 1° gennaio 2025, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. A decorrere dal 1° gennaio 2026, il contributo obbligatorio annuo a favore della cassa è incrementato di euro 20,00 € a carico del datore di lavoro a favore della categoria dei Quadri. Year of the enrolment (first_year_whole_from). QuAS regulation 2026, art. 3 (printed p. 8, PDF p. 2, https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf, sha256 8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d): 'Limitatamente al primo anno di iscrizione a QuAS, il contributo annuale deve essere versato interamente per la parte di competenza del Quadro (€ 50,00), mentre è frazionabile quella a carico dell'Azienda (€ 380,00) come descritto nella tabella in calce'. The table (printed p. 13) counts the months from the one of the appointment up to its 15th day and from the next one after it: 12 months 380.00, 11 months 348.00, 10 months 317.00, 4 months 126.00, none from 16 December, the quadro always 50.00. The regulation of 2025 has the same rule (p. 8, table p. 12); those before it were not read, so the rule starts on 1 January 2025. Art. 153 of the CCNL sets the yearly amounts and says nothing on a year begun after 1 January; the regulation names H05Y. Charged in the month of the hiring, or of the passage to quadro stated in SeniorityFact.promotion: the worker's 50.00 whole and the months left of the employer's share, by exact twelfths (the table rounds them to the euro, by 0.67 at most); nothing in the other months of that year, a twelfth a month from the 1 January after it. DECLARED READING: no text names the payslip of the withholding; the firm pays the year in one sum within 30 days of the communication of the enrolment, itself due within 30 days of the hiring, or by the 16th of the month after it (artt. 2.4 and 3.1), so the share is withheld in the payslip of the enrolment. In the other reading the same 50.00 is spread over the payslips left in the year. The year is not given back when the employment ends (art. 3.1; operating guide of November 2026, p. 17: 'non frazionabile né rimborsabile'), and the first employer of the year pays it (guide, p. 22: 'a carico del primo datore di lavoro presso cui i Quadri hanno prestato attività lavorativa nell'anno'): a later one owes nothing (Employment.funds_paid_this_year). DECLARED READING: for a quadro enrolled in an earlier year whom a new firm hires during the year the months are counted too, as the guide has it for every 'iscrizioni che decorrono in corso d'anno' (p. 19). In the other reading the table is only for the first year in QuAS ever and the new firm owes the whole 380.00; the 50.00 of the worker do not change. LIMIT: a quadro enrolled in an earlier year who leaves during the year is charged a twelfth for each month worked, while the fund is owed the whole year.",
           "note": "Not in the repo coverage note. 340 valid_from set to CCNL 2018 start; it predates it. The quota costitutiva una tantum of c. 3 is enrolment_fee, charged in the month of hiring."
-        },
-        "enrolment_fee": {
-          "employer": {
-            "periods": [
-              {
-                "valid_from": "2018-02-08",
-                "valid_until": null,
-                "value": "340.00"
-              }
-            ]
-          }
         }
       },
       {
@@ -924,15 +930,15 @@
           "section": "Art. 13 commi 5-10 - Premio di risultato, elemento di garanzia",
           "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8 del presente articolo. (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente. Tale somma sarà riproporzionata per il personale a tempo parziale."
         },
-        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione lavorativa' of 2026 (c. 5, the same words as Turismo art. 13 c. 5) is the days of employment less the unpaid absence days over 365 (worked_days, maintainer decision of 2026-12-07 for Turismo, worker-favourable reading); the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run. The option guarantee_element settles it in cash (default, with a notice), as the 140 EUR welfare of c. 11 in proportion to a part time, or not at all when no platform was presented (c. 10); the renewal has no crisis exemption like Turismo c. 13. A seasonal business (option seasonal_business) owes it only by a local agreement: art. 11 c. 6 of the 2018 text (PDF p. 27), which the renewal of 5 June 2024 leaves in force, 'Salvo diverse intese locali, per le aziende stagionali continuano a trovare applicazione le norme di cui all'articolo 95 del presente CCNL, con conseguente inapplicabilità delle disposizioni inerenti il premio di risultato'. Such an agreement is stated with the option guarantee_element (cash or welfare). The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, have nothing in its place and keep the element (general criterion). The other reading, the comma for the premio alone, pays a level 4 140 in November 2027.",
+        "transformation": "The table of comma 10 (livello / Euro: A, B 186,00; 1, 2, 3 158,00; 4, 5 140,00; 6S, 6, 7 112,00) by level code (Qa and Qb for A and B, 6s for 6S), paid with the November 2027 pay; commi 5-8 apply ('Si applicano a tali importi le disposizioni di cui ai commi 5, 6, 7 e 8'): in proportion to a part-time (comma 6), outside every legal and contractual institute, the TFR included (comma 7). Readings settled by the maintainer decision of 2026-12-05 (note on art. 13 c. 10): the condition of comma 10 (a platform presented and no agreement on the premio di risultato by 31 October 2026) is read from the employer's second-level facts of 2026 (EmployerProfile.second_level_premium, second_level_elements); the eligibility of comma 5 ('in forza nel mese precedente la scadenza', six months in the LUL) is read as in service in October 2027 with six months of service by 1 October; the proportion 'alle giornate di effettiva prestazione lavorativa' of 2026 (c. 5, the same words as Turismo art. 13 c. 5) is the days of employment less the unpaid absence days over 365 (worked_days, maintainer decision of 2026-12-07 for Turismo, worker-favourable reading); the absorption of comma 8 (treatments granted after 1 June 2024) deducts only the individual elements of the run. The option guarantee_element settles it in cash (default, with a notice), as the 140 EUR welfare of c. 11 in proportion to a part time, which the caller states only after a company or territorial agreement and is no choice of the firm alone, or not at all when no platform was presented (c. 10) or in a crisis or an extreme natural event ascertained by the signatories (c. 13, p. 8). A seasonal business (option seasonal_business) owes it only by a local agreement: art. 11 c. 6 of the 2018 text (PDF p. 27), which the renewal of 5 June 2024 leaves in force, 'Salvo diverse intese locali, per le aziende stagionali continuano a trovare applicazione le norme di cui all'articolo 95 del presente CCNL, con conseguente inapplicabilità delle disposizioni inerenti il premio di risultato'. Such an agreement is stated with the option guarantee_element (cash or welfare). The stabilimenti balneari, which art. 240 c. 3 leaves out of art. 95, have nothing in its place and keep the element (general criterion). The other reading, the comma for the premio alone, pays a level 4 140 in November 2027.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-23T11:36:33Z",
+          "extraction_timestamp": "2026-12-23T12:47:15Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-23T11:36:33Z",
+          "verified_at": "2026-12-23T12:47:15Z",
           "verification_status": "verified",
-          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal"
+          "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo"
         }
       },
       "local_for_seasonal_business": true
@@ -1063,11 +1069,11 @@
               "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
               "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
             },
-            "page": "7",
-            "section": "Art. 13 commi 10-11",
-            "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente."
+            "page": "7-8",
+            "section": "Art. 13 commi 10-13",
+            "quote": "(10) Qualora, nonostante la presentazione di una piattaforma integrativa ai sensi delle disposizioni dei precedenti articoli, non venga definito un accordo sul premio di risultato entro il 31 ottobre 2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027, i seguenti importi: [...] (11) In alternativa, alle modalità e alle somme descritte al comma 10, a seguito di accordo aziendale/territoriale, l'azienda destinerà la somma di euro 140,00 a strumenti di welfare di cui alla normativa vigente. [...] (13) A fronte di situazioni di crisi economiche di particolare rilievo o con riferimento ad eventi naturali estremi, accertate dalle organizzazioni stipulanti il presente accordo, anche a livello territoriale o aziendale, le aziende saranno esonerate dall'importo previsto ai commi 10 e 11."
           },
-          "transformation": "Cash by default (c. 10), maintainer decision of 2026-12-07 (pay by default with a non-blocking notice): the presentation of a platform and the absence of an agreement by 31 October 2026 are facts of the firm; welfare (c. 11) after a company or territorial agreement; not_due without a platform."
+          "transformation": "Cash by default (c. 10), maintainer decision of 2026-12-07 (pay by default with a non-blocking notice): the presentation of a platform and the absence of an agreement by 31 October 2026 are facts of the firm; welfare (c. 11) after a company or territorial agreement; not_due without a platform or with the crisis exemption of c. 13 (p. 8)."
         }
       },
       "seasonal_business": {
@@ -2024,7 +2030,7 @@
           "section": "Retribuzione dei lavoratori extra e di surroga, art. 164 c. 3",
           "quote": "La retribuzione dei lavoratori extra e di surroga di cui all’art. 164 e, in particolare, il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore di cui al comma 3 dello stesso art., è fissato nella seguente misura."
         },
-        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'.",
+        "note": "The caller selects the role extra and the level. All-inclusive (art. 164 c. 3 of the 2018 text, PDF p. 120): 'comprensivo degli effetti derivanti da tutti gli istituti economici diretti ed indiretti, determinati per contratto nazionale e/o aziendale e/o territoriale, ivi compresi i ratei di tredicesima e quattordicesima mensilità, nonché di trattamento di fine rapporto'. Sickness, injury and maternity: art. 164 c. 3 has the hour include 'tutti gli istituti economici [...] determinati per contratto nazionale', art. 190 gives the waiting days and the top-up to 'il lavoratore' and neither names the other. General criterion, the reading more favourable to the worker: this staff has the waiting days and the top-ups on top of the hour. The reading not taken: the hour pays them, and an extra of level 4 sick from 8 to 14 June 2026 has 195.31 of waiting days less. Art. 104 (PDF p. 90) hires this staff 'per una durata non superiore a tre giorni' and nothing is due after the term (D.L. 463/1983 art. 5 c. 2), so an extra who worked the first of the three days has a difference of two days, 130.21, and only for a sickness longer than five days (art. 190 c. 3).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -2094,6 +2100,36 @@
           "verified_at": "2026-12-23T02:11:35Z",
           "verification_status": "verified",
           "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows"
+        }
+      }
+    },
+    "fourteenth_accrual": {
+      "first_month": 7,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "fipe-ccnl-2018-02-08",
+            "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+            "kind": "associazione",
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "published_on": "2018-02-08",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          "page": "128",
+          "section": "Art. 184 cc. 3-4 - Quattordicesima mensilità",
+          "quote": "solo nel caso che abbiano prestato servizio nella stessa azienda per i dodici mesi precedenti il 1° luglio."
+        },
+        "transformation": "The twelve months before 1 July, the day of the payment or the one the clause counts from: 1 July to 30 June.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-24T22:55:00Z",
+          "effective_from": "2018-02-08",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T22:55:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-fourteenth-accrual"
         }
       }
     }
@@ -7400,8 +7436,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "6b05db2b77cdd74254f04cf70a6d57574b992884b108cb66845ba97fc5b78fe9",
+    "source_hash": "23f8c7d319601fe75378c687faae4e65545310374733a8e2b3f17c425b0e764d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7437,9 +7472,9 @@
         }
       },
       "individual_elements": {
-        "in_hourly_base": "excluded",
+        "in_hourly_base": "included",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "fipe-ccnl-2018-02-08",
@@ -7449,20 +7484,20 @@
               "published_on": "2018-02-08",
               "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
             },
-            "section": "Art. 157 c. 1 - Elementi della retribuzione",
+            "section": "Arts. 157 c. 1, 159 and 160 - Elementi della retribuzione, retribuzione giornaliera e oraria",
             "quote": "(1) Di norma, la retribuzione del lavoratore è distinta nelle seguenti voci: a) paga base nazionale; b) eventuali trattamenti salariali integrativi comunque denominati previsti per ciascun comparto nelle parti generale e speciale del presente Contratto; c) indennità di contingenza; d) eventuali scatti di anzianità nelle misure e con le modalità previste all'articolo 182;",
             "page": "116"
           },
-          "transformation": "The retribuzione art. 160 divides is the one of art. 157, whose voci are all collective: individual elements are not in the hourly base. Read on the scanned page (printed page 114).",
+          "transformation": "Individual elements (superminimi, assegni ad personam) are in the hourly pay, by the general criterion: the words do not settle it. Arts. 159, 160 (p. 116) and 126 (p. 99) say 'retribuzione' alone; art. 157 c. 1 gives its items only 'di norma', and its letter b) names the integrativi of the Contratto without shutting out the others. The 10% of an ordinary Sunday stays without them: art. 130 c. 1 (p. 101) names its base, 'la quota oraria della paga base e della contingenza'. It cuts both ways: with a superminimo of 100 a month at level 4, an unpaid day of August 2026 takes 3.85 more and the cap of a fine, three hours, is 1.74 higher. The reading not taken, the list of art. 157 closed on the collective items: ten hours of daytime overtime are 127.94 in place of 135.49. Read on the page images.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T21:00:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T21:00:00Z",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-23T12:47:15Z",
+            "effective_from": "2018-02-08",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-23T12:47:15Z",
             "verification_status": "verified",
-            "review_id": "2026-10-20-ai-individual-hourly-base",
-            "effective_from": "2024-06-01"
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo"
           }
         }
       },
@@ -7483,7 +7518,8 @@
             ]
           },
           "applies_to_kinds": [
-            "weekday"
+            "weekday",
+            "rest_day"
           ],
           "provenance": {
             "status": "verified",
@@ -7501,14 +7537,16 @@
               "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento se diurno o 60 per cento se notturno."
             },
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "verified",
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-23T12:47:15Z",
               "effective_from": "2024-06-01",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-10-11T19:46:50Z",
-              "review_id": "2026-10-11-ai"
-            }
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-23T12:47:15Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo"
+            },
+            "note": "The same 30% on the weekly rest day: arts. 128-130 (PDF pp. 100-101) set no premium for overtime on it, and the 20% of art. 132 (p. 103) is for the holidays of art. 131. At night the caller states it as night overtime, 60%. Read on the page images."
           }
         },
         {
@@ -7588,15 +7626,15 @@
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T16:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T00:26:09Z",
               "effective_from": "2018-02-08",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T16:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T00:26:09Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
+              "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay"
             },
-            "transformation": "The 30% (60% at night) of art. 126 plus the 20% of art. 132 for overtime on a festività: 50%, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+            "transformation": "The 30% of art. 126 (p. 99) plus the 20% of art. 132 (p. 103) for the overtime of a festività of art. 131: 50%, by maintainer decision of 2026-12-23. The text does not say whether the two add up: art. 126 keeps from adding up only the two premiums for the night. The other reading, the overtime premium alone (30%): ten daytime hours of a level 4 on 15 August 2026 are 127.94 in place of 147.62. On 4 November the 20% is not due (art. 133 c. 2): the caller states that overtime as weekday or night overtime."
           }
         },
         {
@@ -7633,15 +7671,15 @@
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-06T16:00:00Z",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T00:26:09Z",
               "effective_from": "2018-02-08",
-              "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-06T16:00:00Z",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T00:26:09Z",
               "verification_status": "verified",
-              "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
+              "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay"
             },
-            "transformation": "The 30% (60% at night) of art. 126 plus the 20% of art. 132 for overtime on a festività: 80%, by maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)."
+            "transformation": "The 60% of art. 126 (p. 99) plus the 20% of art. 132 (p. 103) for the overtime of a festività of art. 131: 80%, by maintainer decision of 2026-12-23. The text does not say whether the two add up: art. 126 keeps from adding up only the two premiums for the night. The other reading, the overtime premium alone (60%): ten night hours of a level 4 on 15 August 2026 are 157.46 in place of 177.14. On 4 November the 20% is not due (art. 133 c. 2): the caller states that overtime as weekday or night overtime."
           }
         },
         {
@@ -8101,14 +8139,47 @@
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "extraction_timestamp": "2026-12-24T20:34:08Z",
           "verification_status": "verified",
           "effective_from": "2024-06-01",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-11T19:46:50Z",
-          "review_id": "2026-10-11-ai"
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-24T20:34:08Z",
+          "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-uneven-day",
+          "model": "claude-opus-5-6"
+        },
+        "transformation": "Art. 159 c. 2 (p. 116): 'Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite': each day of absence deducts 1/26 in a month of 27 working days too. The clause prices a day of absence and does not speak of the day worked: that it is paid is our reading, from the law (art. 36 Cost., art. 2094 c.c.), and not the clause's. Absent on 26 working days of the 27 of July 2026 the 4th level keeps one quota for the day worked, 67.65 in the pubblici esercizi and 66.11 in the ristorazione collettiva. The clause taken alone deducts 26/26 and pays nothing for it. A part-timer: no clause names his day. Art. 78 c. 1 (p. 79) and D.Lgs. 81/2015 art. 7 c. 2 proportions the pay to the reduced work, so the day of a horizontal one is 1/26 of the pay at his hours: our reading, the one more favourable to the worker. At level 4, 20 hours of 40, April 2026: 31.78. The other reading, his 4 hours at the 172 of art. 160, deducts 38.43. A day of a vertical one is not derived. Uneven hours: a part-timer with fewer hours than the full-time day on each of its days (art. 77 c. 5 a), p. 79) deducts the same 1/26 for a long day and for a short one, as art. 159 is valid 'a tutti i fini contrattuali' and names no hours of the day: our reading. With 6, 6, 4, 2 and 2 hours, level 4, April 2026: 31.78 for the day of six hours and 31.78 for that of two. The other readings follow the hours of the day missed: 57.65 and 19.22 at the 172 of art. 160, or 47.67 and 15.89 with the 26th in proportion to the four hours of the mean day (art. 78 c. 1)."
+      },
+      "hours": {
+        "method": "up_to_day",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "fipe-ccnl-2018-02-08",
+              "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+              "kind": "associazione",
+              "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+              "published_on": "2018-02-08",
+              "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+            },
+            "page": "116",
+            "section": "Art. 160 - Retribuzione oraria",
+            "quote": "(1) La retribuzione oraria si ottiene dividendo la retribuzione per: - 190 per il personale con orario normale di quarantaquattro ore settimanali; - 172 per il personale con orario normale di quaranta ore settimanali."
+          },
+          "transformation": "No clause speaks of an absence of some hours. Art. 159 c. 2 (p. 116) makes the 26th valid for the deduction of unpaid absences, and prices days: an absence of hours takes the price the CCNL prints for the hour, our reading. No clause stops the hours of a date at the day: that they do is our reading, the one more favourable to the worker. Level 4, 1,685.74 a month, April 2026: 9.80 for one hour, 29.40 for three, 64.84 for 8, the 1/26; 78.41 with each hour whatever the day costs, the other reading. A third one takes the hour as an eighth of the 26th, 8.10: no clause prints a fraction of the day, and the article on the hour prints its price.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T22:55:00Z",
+            "effective_from": "2024-06-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T22:55:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-absence-hour"
+          }
         }
-      }
+      },
+      "quota_per_absent_day": true
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -8182,6 +8253,7 @@
             }
           ],
           "month_credit": "cumulated",
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -8207,7 +8279,7 @@
               "verification_status": "verified",
               "review_id": "2026-10-19-ai-leave"
             },
-            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. Cumulated month fractions (c.13) not modelled."
+            "note": "The 32 hours of the abolished festivities, kept apart from the rest of the 104 hours because Art. 114 c.4 grants only them to the hires after 1 January 2018 for two years. The month fractions of c. 13 are cumulated (month_credit). C. 14 (p. 95) takes out the absences without pay, as for the rol bucket."
           }
         },
         {
@@ -8271,6 +8343,7 @@
             "seasonal_terms_excluded": true,
             "sector_seniority": true
           },
+          "unpaid_days_unserved": true,
           "provenance": {
             "status": "verified",
             "location": {
@@ -8296,7 +8369,7 @@
               "verification_status": "verified",
               "review_id": "2026-12-06-ai-pubblici-esercizi-fipe-angem-balneari-seasonal"
             },
-            "transformation": "72 = 104 - 32 and, for the stabilimenti balneari (EmployerProfile.subsector), 76 = 108 - 32: the text states the totals holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (an unpaid absence suspends the accrual). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED)."
+            "transformation": "72 = 104 - 32 and, for the stabilimenti balneari (EmployerProfile.subsector), 76 = 108 - 32: the text states the totals holding the 32 hours of ex festività. Art. 114 c.13 (PDF p. 95 of the 2018 text, read on the page image): 'ai fini della determinazione dei ratei di permessi di cui al comma 2, 3 e 8, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni'; c.14: 'I permessi di cui sopra non maturano per i periodi di assenza del lavoratore senza diritto alla retribuzione' (unpaid_days_unserved). The month fractions of each bucket are cumulated on its own balance (MonthCredit.CUMULATED). The renewal of 5 June 2024 (p. 15) keeps c. 14 and adds: 'Tuttavia i periodi di congedo per maternità, per paternità e di congedo parentale sono utili ai fini della maturazione.' Every day without any pay is out, a strike too, whatever the caller states of the other institutes (suspends_accrual); a day worked in part is worked, and an absence the CCNL pays in part, a sickness and an injury keep a right to pay and stay in. The month left by the absence is a fraction of c. 13, its calendar days cumulated: one day off a month still gives the month's rateo, a whole month none."
           }
         }
       ],
@@ -8398,7 +8471,7 @@
           "model": "claude-opus-5-6"
         },
         "transformation": "Art. 190 c. 3: INPS pays the indemnity at 80% (regime pubblici_esercizi of sickness/indemnity/rates.json) and the CCNL adds no top-up, so the target is 0.8; the employer pays the normal pay for the three days of carenza only when the sickness lasts more than five days (carenza_min_days 5). Art. 194: 180 days a year, from 1 January to 31 December, the absences of several illnesses of the year summed ('Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili'): comporto_calendar_year. Art. 190 c. 3 a) has the indemnity advanced to permanent staff: a seasonal worker is paid by INPS (D.L. 663/1979 art. 1 c. 6), the waiting days staying with the employer.",
-        "note": "The clause names no other fixed-term worker: the indemnity is advanced to them, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only."
+        "note": "The clause names no other fixed-term worker: the indemnity is advanced to them, since D.L. 663/1979 art. 1 has the employer advance it and c. 6 takes out the seasonal ones only. READING, vertical part time by the week (Employment.work_pattern): of the waiting days the CCNL does not pay whole only those agreed as days of work are taken off, at the quota of the CCNL, since a day without work due has no pay to lose. Three days a week, Monday to Wednesday, 24 hours of 40, level 3, ill from Thursday to Sunday: nothing off, against 127.08 on the days of the calendar (124.06 in the ristorazione collettiva). From the fourth day the indemnity stands on every day INPS counts, worked or not (circular INPS 182 of 4 August 1997, par. 1: a week with 'giornate di totale inattivita'' is 'equiparabile [...] al part time orizzontale'). OPEN: circular INPS 41 of 13 March 2006, par. 6-2, on the part time 'verticale e misto', pays 'in misura ridotta' an illness that starts in a pause; it does not name the week, nor the circular of 1997. Taken, the first: an illness that starts on a day off of the week has the whole rate; other reading, the lower rate of who is out of work."
       },
       "carenza_min_days": 5,
       "inps_regime": "pubblici_esercizi",
@@ -8410,6 +8483,7 @@
         ],
         "includes_patron_saint": true,
         "includes_fourth_november": true,
+        "when_denied": "whole",
         "provenance": {
           "status": "verified",
           "location": {
@@ -8425,16 +8499,16 @@
             "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
             "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
           },
-          "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted.",
-          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3).",
+          "transformation": "On a weekday holiday of the list of art. 131 c. 1 falling in a sickness, the day reaches a whole day of contractual pay, gross ('una giornata di retribuzione contrattuale'), the insurer's share of the day netted. The whole day too when INPS denies the sickness.",
+          "note": "The list of c. 1 is closed ('sono le seguenti'): it names the 'Patrono della Città' (includes_patron_saint) and not 4 October, a holiday from 2026 by L. 151/2025 (excluded_days). Whether the day adds to the indemnity of the insurer or takes it in is not said: read as reaching a whole day, not two, since c. 4 owes 'una giornata'. 4 November has left the national calendar (L. 54/1977) and art. 133 c. 5 keeps the hundred per cent for it (includes_fourth_november). The renewal of 2024 leaves arts. 131-133 as they are. The staff paid by the percentuale di servizio (art. 132 c. 2) is not modelled. L. 90/1954 arts. 2 and 3 keep the pay of every holiday of L. 260/1949 art. 2, 4 October now among them, in a sickness or an injury of the private workers paid by the hours they work: the staff under this rule is paid by the month (arts. 159-160 draw the day and the hour from the monthly pay), and the extra and surroga staff, the only one paid by the hour, is hired for at most three days (art. 104 c. 1) at a rate that takes in every institute (art. 164 c. 3). In a sickness INPS denies, which counts only when the caller states inps_recognized=False, the employer owes the whole day (when_denied): c. 4 owes 'una giornata di retribuzione contrattuale' for the holiday itself, not a top-up of the indemnity. For 4 November art. 133 c. 5 names 'la integrazione delle indennità corrisposte dagli Istituti medesimi': the whole day is the reading more favourable to the worker (general criterion). The reading not taken owes nothing on 4 November of a denied sickness, 65.10 EUR less for a level 4 in 2026.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-23T09:19:49Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+            "verified_at": "2026-12-23T09:19:49Z",
+            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-denied-sickness"
           }
         }
       },
@@ -8728,7 +8802,7 @@
           "quote": "(4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. (6) Il trattamento di cui al presente articolo non è dovuto nei casi di coincidenza delle festività sopra elencate con uno dei giorni di sospensione dal servizio o dalla retribuzione per provvedimenti disciplinari. [Art. 133] (4) Al lavoratore assente nella stessa giornata per riposo settimanale dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 159] La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
         "transformation": "The national and weekday holidays of art. 131 c.1 and 4 November (art. 133) falling on the worker's weekly rest day (Employment.weekly_rest_day): one day of the monthly pay of the chain over 26 (art. 159). The statutory holidays on a Sunday stay paid by L. 260/1949 art. 5 when the rest day is another day. The Patrono della Città is EmployerProfile.patron_saint_day: on the rest day it pays the same day. On a day of an AbsenceEvent with the reason disciplinary_suspension the holidays of art. 131 owe nothing (c. 6, 'il trattamento di cui al presente articolo': unpaid_in_suspension); 4 November stands in art. 133, which has no such clause, and stays owed. An absence without a reason keeps the day and gives a notice.",
-        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026 (L. 151/2025), is not in the list: its rest day stays open. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is in the holiday target of the sickness and of the work injury. L. 260/1949 art. 5 (as replaced by L. 90/1954) owes the Sunday holiday without naming a suspension, and L. 90/1954 art. 2 keeps the holiday pay in a suspension 'indipendente dalla volontà del lavoratore': one that the worker's own conduct brings about is hardly that, but the law does not say it. The CCNL is followed (art. 131 c. 6). The reading not taken, the law owing the day all the same, pays 65.10 EUR more to a level 4 suspended on 1 November 2026.",
+        "note": "OCR (tesseract) of the 2018 signed scan; the 2024 renewal of 5 June 2024 amends arts. 114, 135, 161, 183-184 and 199-202, not arts. 131-133. 4 October, a holiday from 2026, is not in the list, which is closed ('sono le seguenti'): a 4 October on the weekly rest day pays no extra day, 65.10 EUR for a level 4 on Sunday 4 October 2026. The law does not owe it either: L. 151/2025 art. 1 c. 2 adds the day to art. 2 of L. 260/1949, while art. 5 pays the Sunday for its own four days (2 June, 25 April, 1 May, 4 November), and L. 90/1954 art. 3 extends art. 5 to the other holidays only for workers 'retribuiti non in misura fissa'. A rotating rest day is not modelled. The staff paid on the percentuale di servizio take the day on the art. 179 pay (art. 132 c.2), not modelled. The absence for sickness or injury on a holiday (same comma) is in the holiday target of the sickness and of the work injury. L. 260/1949 art. 5 (as replaced by L. 90/1954) owes the Sunday holiday without naming a suspension, and L. 90/1954 art. 2 keeps the holiday pay in a suspension 'indipendente dalla volontà del lavoratore': one that the worker's own conduct brings about is hardly that, but the law does not say it. The CCNL is followed (art. 131 c. 6). The reading not taken, the law owing the day all the same, pays 65.10 EUR more to a level 4 suspended on 1 November 2026.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -8759,7 +8833,7 @@
       "maternity": {
         "integration_rate": "1",
         "net_basis": true,
-        "integration_days": 150,
+        "integration_months": 5,
         "provenance": {
           "status": "verified",
           "location": {
@@ -8774,16 +8848,16 @@
             "section": "Articolo 200, comma 1 — Integrazione congedo di maternità",
             "quote": "Durante il congedo di maternità (astensione obbligatoria) la lavoratrice ha diritto, per un periodo di cinque mesi, ad un’integrazione dell’indennità a carico dell’INPS, da corrispondersi dal datore di lavoro, a proprio carico, in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta cui avrebbe avuto diritto in caso di normale svolgimento del rapporto."
           },
-          "transformation": "Employer tops up INPS allowance to 100% of net daily pay during compulsory maternity leave for five months; five months is not converted to an integer number of days. Five months of the compulsory leave (art. 200 c. 1): 150 days; read on the page image (no text layer). A seasonal worker is paid the indemnity by INPS (art. 199 c. 10 of the renewal of 5 June 2024, p. 21: 'Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'Inps provvede direttamente al pagamento delle prestazioni di maternità'; seasonal_advanced false): the employer pays the top-up of art. 200, measured on that indemnity.",
+          "transformation": "Employer tops up INPS allowance to 100% of net daily pay during compulsory maternity leave for five months (art. 200 c. 1, read on the page image: no text layer). integration_months 5: five months of the calendar from the first day of the leave, as the clause counts them. The days a leave lasts past the five months have the INPS indemnity alone. A seasonal worker is paid the indemnity by INPS (art. 199 c. 10 of the renewal of 5 June 2024, p. 21: 'Nei confronti delle lavoratrici assunte a tempo determinato per i lavori stagionali, l'Inps provvede direttamente al pagamento delle prestazioni di maternità'; seasonal_advanced false): the employer pays the top-up of art. 200, measured on that indemnity.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-23T07:50:22Z",
+            "extraction_timestamp": "2026-12-24T01:12:00Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-23T07:50:22Z",
+            "verified_at": "2026-12-24T01:12:00Z",
             "verification_status": "verified",
-            "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+            "review_id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months"
           }
         }
       },
@@ -8817,7 +8891,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
           },
-          "note": "C. 4 sets the top-up 'fatto salvo quanto previsto al comma precedente': the three days of carenza stay at 60%, as c. 3 owes. The reading not taken: the top-up 'sin dal giorno di cui si verifica l'infortunio' brings them to 100% too, 78.12 EUR more for a level 4 hurt on 7 September 2026; c. 5 ties the top-up to the indemnity INAIL pays, and INAIL pays none for those days. The special part of collective catering (arts. 222-235) and the renewal of 5 June 2024 have no rule on the injury; arts. 251 and 267 say the same of the beach establishments and the day hotels."
+          "note": "C. 4 sets the top-up 'fatto salvo quanto previsto al comma precedente': the three days of carenza stay at 60%, as c. 3 owes. The reading not taken: the top-up 'sin dal giorno di cui si verifica l'infortunio' brings them to 100% too, 78.12 EUR more for a level 4 hurt on 7 September 2026; c. 5 ties the top-up to the indemnity INAIL pays, and INAIL pays none for those days. The special part of collective catering (arts. 222-235) and the renewal of 5 June 2024 have no rule on the injury; arts. 251 and 267 say the same of the beach establishments and the day hotels. READING, vertical part time by the week (Employment.work_pattern): of the three waiting days one without work due is neither taken off nor paid. D.P.R. 1124/1965 art. 73 owes the 60% 'per i giorni successivi fino a quando sussiste la carenza' and adds that the duty 'compete, altresì, per le giornate Festive' (Normattiva, read on 2026-12-25): the monthly pay, left whole, already holds that day at more than the 60%, as it holds the Sunday. Level 3, Monday to Wednesday, 24 hours of 40, hurt on Wednesday 10 June 2026 and away to Saturday: nothing off. OTHER READINGS: the day taken off and paid 60%, 50.83 lost with no day of work missed (49.62 in the ristorazione collettiva); the 60% on top of the whole month, 76.25 more (74.44). A holiday in those days keeps its own rule. LIMIT: from the fourth day a day off is still taken off and paid by INAIL."
         },
         "holiday": {
           "rate": "1",
@@ -8924,7 +8998,43 @@
           "employer_share": "0.28",
           "max_duration_days": 180,
           "comporto_calendar_year": true,
-          "inps_regime": "pubblici_esercizi",
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "excluded_days": [
+              "10-04"
+            ],
+            "includes_patron_saint": true,
+            "includes_fourth_november": true,
+            "when_denied": "whole",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "100-102 (PDF 102-104)",
+                "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+                "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+              },
+              "transformation": "Arts. 131 and 133 are in the general part and the special part does not set them aside: art. 247 refers to 'le festività di cui all'articolo 131'. On a weekday holiday of the list falling in a sickness the day reaches a whole day of contractual pay, gross; the employer pays the higher of the 28% of art. 250 c. 1 b) and what the day exceeds the INPS indemnity by. The whole day too when INPS denies the sickness.",
+              "note": "The list and the days left out are those of the general rule (work_rules.sickness_rules.holiday). Art. 250 c. 3 takes away the integration 'sub b)' of an illness INPS does not recognize, or pays at a reduced rate: the pay of the holiday is not that integration but 'una giornata di retribuzione contrattuale' (art. 131 c. 4), so it is owed whole. For 4 November art. 133 c. 5 names 'la integrazione delle indennità': the whole day of a denied sickness is the reading more favourable to the worker (general criterion); the one not taken owes nothing on it, 65.10 EUR less for a level 4 in November 2026. When the caller does not state whether INPS recognized the illness, the 28% is left out as on the other days and the day stops at the whole pay, 65.10 EUR, below what a recognized one can reach.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T09:30:56Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T09:30:56Z",
+                "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -8936,22 +9046,22 @@
                 "published_on": "2018-02-08",
                 "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
               },
-              "page": "166 (PDF 168)",
+              "page": "165-166 (PDF 167-168)",
               "section": "Art. 250",
-              "quote": "b) ad una integrazione della indennità di malattia corrisposta dall'INPS pari al 28 per cento della retribuzione, da corrispondersi da parte del datore di lavoro; c) alla normale retribuzione per i primi tre giorni di malattia (periodo di carenza), da corrispondersi da parte del datore di lavoro, sempre che il dipendente abbia provveduto a denunciare la malattia al proprio datore di lavoro nel termine previsto dall'articolo 188. [...] (3) L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico"
+              "quote": "a) ad una indennità pari al 50 per cento della retribuzione per i giorni di malattia dal quarto al ventesimo e pari a due terzi della retribuzione per i giorni di malattia dal ventunesimo in poi, posta a carico dell'INPS [...]; b) ad una integrazione della indennità di malattia corrisposta dall'INPS pari al 28 per cento della retribuzione, da corrispondersi da parte del datore di lavoro; c) alla normale retribuzione per i primi tre giorni di malattia (periodo di carenza), da corrispondersi da parte del datore di lavoro, sempre che il dipendente abbia provveduto a denunciare la malattia al proprio datore di lavoro nel termine previsto dall'articolo 188. [...] (3) L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico"
             },
-            "transformation": "The whole pay for the three days of carenza, then the INPS indemnity (50% to day 20, two thirds after) plus 28% of the pay from the employer on the days INPS pays; the comporto of the general rule (art. 190 c. 5 excludes only the treatment). The 28% is due only for an illness INPS recognizes (art. 250 c. 3; SicknessEpisode.inps_recognized); as a fixed share of the pay it never makes up an indemnity INPS reduces. A seasonal worker is paid the indemnity by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), the employer keeping the waiting days and the 28%.",
+            "transformation": "The whole pay for the three days of carenza, then the INPS indemnity of the general bands (50% to day 20, two thirds after; no inps_regime, so no additional contribution of 0.77%) plus 28% of the pay from the employer on the days INPS pays; the comporto of the general rule (art. 190 c. 5 excludes only the treatment). The 28% is due only for an illness INPS recognizes (art. 250 c. 3; SicknessEpisode.inps_recognized); as a fixed share of the pay it never makes up an indemnity INPS reduces. A seasonal worker is paid the indemnity by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), the employer keeping the waiting days and the 28%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T07:50:22Z",
+              "extraction_timestamp": "2026-12-23T09:33:17Z",
               "effective_from": "2018-02-08",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T07:50:22Z",
+              "verified_at": "2026-12-23T09:33:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate"
             },
-            "note": "A weekday holiday in the sickness (art. 131 c. 4) has no rule of its own here: the 80% of INPS and the 28% already pass a whole day. Left to the caller: a day whose indemnity INPS denies, or measures on a lower pay."
+            "note": "INPS RATE. Art. 190 c. 5 leaves the treatment of art. 190 to the general part: 'Il trattamento previsto al presente articolo non si applica al comparto degli stabilimenti balneari per cui si fa rinvio a quanto previsto nella relativa parte speciale'. INPS ties the 80% and the additional 0.77% to 'l'inclusione delle aziende stesse nella categoria dei pubblici esercizi operata dal contratto collettivo' (circ. 71 of 21 March 1985, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+71+del+21-3-1985.htm, sha256 c458734062b4f2184933f3afaebd7d14fd81a4a82ec489c33ac1c411f87c9cad; same test for the hotels in circ. 235 of 10 October 1992), and art. 1 c. 1 (PDF pp. 18-19) lists 'I) Aziende pubblici esercizi', 'IV) Stabilimenti balneari' and 'V) Alberghi diurni' apart. A bar or restaurant attached to them is a pubblico esercizio (art. 1 c. 1, I g): its staff follows the general rule, with no EmployerProfile.subsector. No INPS text was found that names the rate of CSC 7.05.03 or of the alberghi diurni. The reading not taken is the 80% with the 0.77%: on days 4 to 20 a level 4 in November 2026 would have 61.11 of INPS in place of 38.19 a day, 79.34 EUR in all in place of 56.42, and the employer would pay about 13 EUR a month more. It is not the general criterion: the article states the rate."
           },
           "seasonal_advanced": false
         },
@@ -9000,7 +9110,43 @@
           "employer_share": "0.28",
           "max_duration_days": 180,
           "comporto_calendar_year": true,
-          "inps_regime": "pubblici_esercizi",
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "excluded_days": [
+              "10-04"
+            ],
+            "includes_patron_saint": true,
+            "includes_fourth_november": true,
+            "when_denied": "whole",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "100-102 (PDF 102-104)",
+                "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+                "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+              },
+              "transformation": "Arts. 131 and 133 are in the general part and the special part does not set them aside: art. 264 refers to 'le festività di cui all'articolo 131'. On a weekday holiday of the list falling in a sickness the day reaches a whole day of contractual pay, gross; the employer pays the higher of the 28% of art. 266 c. 1 b) and what the day exceeds the INPS indemnity by. The whole day too when INPS denies the sickness.",
+              "note": "The list and the days left out are those of the general rule (work_rules.sickness_rules.holiday). Art. 266 c. 3 takes away the integration 'sub b)' of an illness INPS does not recognize, or pays at a reduced rate: the pay of the holiday is not that integration but 'una giornata di retribuzione contrattuale' (art. 131 c. 4), so it is owed whole. For 4 November art. 133 c. 5 names 'la integrazione delle indennità': the whole day of a denied sickness is the reading more favourable to the worker (general criterion); the one not taken owes nothing on it, 65.10 EUR less for a level 4 in November 2026. When the caller does not state whether INPS recognized the illness, the 28% is left out as on the other days and the day stops at the whole pay, 65.10 EUR, below what a recognized one can reach.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T09:30:56Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T09:30:56Z",
+                "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -9012,22 +9158,22 @@
                 "published_on": "2018-02-08",
                 "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
               },
-              "page": "174 (PDF 176)",
+              "page": "173-174 (PDF 175-176)",
               "section": "Art. 266",
-              "quote": "b) ad una integrazione della indennità di malattia corrisposta dall'INPS pari al 28 per cento della retribuzione, da corrispondersi da parte del datore di lavoro; c) alla normale retribuzione per i primi tre giorni di malattia (periodo di carenza), da corrispondersi da parte del datore di lavoro, sempre che il dipendente abbia provveduto a denunciare la malattia al proprio datore di lavoro nel termine previsto dall'articolo 188. [...] (3) L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico"
+              "quote": "a) ad una indennità pari al 50 per cento della retribuzione per i giorni di malattia dal quarto al ventesimo e pari a due terzi della retribuzione per i giorni di malattia dal ventunesimo in poi, posta a carico dell'INPS [...]; b) ad una integrazione della indennità di malattia corrisposta dall'INPS pari al 28 per cento della retribuzione, da corrispondersi da parte del datore di lavoro; c) alla normale retribuzione per i primi tre giorni di malattia (periodo di carenza), da corrispondersi da parte del datore di lavoro, sempre che il dipendente abbia provveduto a denunciare la malattia al proprio datore di lavoro nel termine previsto dall'articolo 188. [...] (3) L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico"
             },
-            "transformation": "The whole pay for the three days of carenza, then the INPS indemnity (50% to day 20, two thirds after) plus 28% of the pay from the employer on the days INPS pays; the comporto of the general rule (art. 190 c. 5 excludes only the treatment). The 28% is due only for an illness INPS recognizes (art. 266 c. 3; SicknessEpisode.inps_recognized); as a fixed share of the pay it never makes up an indemnity INPS reduces. A seasonal worker is paid the indemnity by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), the employer keeping the waiting days and the 28%.",
+            "transformation": "The whole pay for the three days of carenza, then the INPS indemnity of the general bands (50% to day 20, two thirds after; no inps_regime, so no additional contribution of 0.77%) plus 28% of the pay from the employer on the days INPS pays; the comporto of the general rule (art. 190 c. 5 excludes only the treatment). The 28% is due only for an illness INPS recognizes (art. 266 c. 3; SicknessEpisode.inps_recognized); as a fixed share of the pay it never makes up an indemnity INPS reduces. A seasonal worker is paid the indemnity by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), the employer keeping the waiting days and the 28%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T07:50:22Z",
+              "extraction_timestamp": "2026-12-23T09:33:17Z",
               "effective_from": "2018-02-08",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T07:50:22Z",
+              "verified_at": "2026-12-23T09:33:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate"
             },
-            "note": "A weekday holiday in the sickness (art. 131 c. 4) has no rule of its own here: the 80% of INPS and the 28% already pass a whole day. Left to the caller: a day whose indemnity INPS denies, or measures on a lower pay."
+            "note": "INPS RATE. Art. 190 c. 5 names only the stabilimenti balneari as left out of the 80%; the alberghi diurni are left out by their own special part, art. 266 c. 1 a), which states another INPS rate for them. INPS ties the 80% and the additional 0.77% to 'l'inclusione delle aziende stesse nella categoria dei pubblici esercizi operata dal contratto collettivo' (circ. 71 of 21 March 1985, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+71+del+21-3-1985.htm, sha256 c458734062b4f2184933f3afaebd7d14fd81a4a82ec489c33ac1c411f87c9cad; same test for the hotels in circ. 235 of 10 October 1992), and art. 1 c. 1 (PDF pp. 18-19) lists 'I) Aziende pubblici esercizi', 'IV) Stabilimenti balneari' and 'V) Alberghi diurni' apart. A bar or restaurant attached to them is a pubblico esercizio (art. 1 c. 1, I g): its staff follows the general rule, with no EmployerProfile.subsector. No INPS text was found that names the rate of CSC 7.05.03 or of the alberghi diurni. The reading not taken is the 80% with the 0.77%: on days 4 to 20 a level 4 in November 2026 would have 61.11 of INPS in place of 38.19 a day, 79.34 EUR in all in place of 56.42, and the employer would pay about 13 EUR a month more. It is not the general criterion: the article states the rate."
           },
           "seasonal_advanced": false
         }
@@ -9039,7 +9185,43 @@
           "employer_share": "0.28",
           "max_duration_days": 180,
           "comporto_calendar_year": true,
-          "inps_regime": "pubblici_esercizi",
+          "holiday": {
+            "rate": "1",
+            "gross_basis": true,
+            "excluded_days": [
+              "10-04"
+            ],
+            "includes_patron_saint": true,
+            "includes_fourth_november": true,
+            "when_denied": "whole",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "fipe-ccnl-2018-02-08",
+                  "title": "CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo, 8 febbraio 2018 (scansione firmata)",
+                  "kind": "associazione",
+                  "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+                  "published_on": "2018-02-08",
+                  "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+                },
+                "page": "100-102 (PDF 102-104)",
+                "section": "Art. 131 cc. 1 and 4 - Festività; Art. 133 c. 5 - IV novembre",
+                "quote": "[Art. 131] (1) Le festività per le quali viene stabilito il trattamento economico di cui al presente articolo sono le seguenti: [...] Patrono della Città [...] (4) A tutto il personale assente nelle giornate di festività, per riposo settimanale, per malattia, infortunio, dovrà essere corrisposta una giornata di retribuzione contrattuale senza alcuna maggiorazione. [Art. 133, IV novembre] (5) Al lavoratore assente nella suddetta giornata per malattia, infortunio, gravidanza o puerperio [...] dovrà essere corrisposta [...] la integrazione delle indennità corrisposte dagli Istituti medesimi fino a raggiungere il cento per cento della retribuzione giornaliera."
+              },
+              "transformation": "Arts. 131 and 133 are in the general part and the special part does not set them aside: art. 247 refers to 'le festività di cui all'articolo 131'. On a weekday holiday of the list falling in a sickness the day reaches a whole day of contractual pay, gross; the employer pays the higher of the 28% of art. 250 c. 1 b) and what the day exceeds the INPS indemnity by. The whole day too when INPS denies the sickness.",
+              "note": "The list and the days left out are those of the general rule (work_rules.sickness_rules.holiday). Art. 250 c. 3 takes away the integration 'sub b)' of an illness INPS does not recognize, or pays at a reduced rate: the pay of the holiday is not that integration but 'una giornata di retribuzione contrattuale' (art. 131 c. 4), so it is owed whole. For 4 November art. 133 c. 5 names 'la integrazione delle indennità': the whole day of a denied sickness is the reading more favourable to the worker (general criterion); the one not taken owes nothing on it, 65.10 EUR less for a level 4 in November 2026. When the caller does not state whether INPS recognized the illness, the 28% is left out as on the other days and the day stops at the whole pay, 65.10 EUR, below what a recognized one can reach.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-23T09:30:56Z",
+                "effective_from": "2018-02-08",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-23T09:30:56Z",
+                "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors"
+              }
+            }
+          },
           "provenance": {
             "status": "verified",
             "location": {
@@ -9051,22 +9233,22 @@
                 "published_on": "2018-02-08",
                 "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
               },
-              "page": "166 (PDF 168)",
+              "page": "165-166 (PDF 167-168)",
               "section": "Art. 250",
-              "quote": "b) ad una integrazione della indennità di malattia corrisposta dall'INPS pari al 28 per cento della retribuzione, da corrispondersi da parte del datore di lavoro; c) alla normale retribuzione per i primi tre giorni di malattia (periodo di carenza), da corrispondersi da parte del datore di lavoro, sempre che il dipendente abbia provveduto a denunciare la malattia al proprio datore di lavoro nel termine previsto dall'articolo 188. [...] (3) L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico"
+              "quote": "a) ad una indennità pari al 50 per cento della retribuzione per i giorni di malattia dal quarto al ventesimo e pari a due terzi della retribuzione per i giorni di malattia dal ventunesimo in poi, posta a carico dell'INPS [...]; b) ad una integrazione della indennità di malattia corrisposta dall'INPS pari al 28 per cento della retribuzione, da corrispondersi da parte del datore di lavoro; c) alla normale retribuzione per i primi tre giorni di malattia (periodo di carenza), da corrispondersi da parte del datore di lavoro, sempre che il dipendente abbia provveduto a denunciare la malattia al proprio datore di lavoro nel termine previsto dall'articolo 188. [...] (3) L'integrazione prevista sub b) non è dovuta se l'INPS non riconosce per qualsiasi motivo l'indennità a suo carico"
             },
-            "transformation": "The whole pay for the three days of carenza, then the INPS indemnity (50% to day 20, two thirds after) plus 28% of the pay from the employer on the days INPS pays; the comporto of the general rule (art. 190 c. 5 excludes only the treatment). The 28% is due only for an illness INPS recognizes (art. 250 c. 3; SicknessEpisode.inps_recognized); as a fixed share of the pay it never makes up an indemnity INPS reduces. A seasonal worker is paid the indemnity by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), the employer keeping the waiting days and the 28%.",
+            "transformation": "The whole pay for the three days of carenza, then the INPS indemnity of the general bands (50% to day 20, two thirds after; no inps_regime, so no additional contribution of 0.77%) plus 28% of the pay from the employer on the days INPS pays; the comporto of the general rule (art. 190 c. 5 excludes only the treatment). The 28% is due only for an illness INPS recognizes (art. 250 c. 3; SicknessEpisode.inps_recognized); as a fixed share of the pay it never makes up an indemnity INPS reduces. A seasonal worker is paid the indemnity by INPS (D.L. 663/1979 art. 1 c. 6; seasonal_advanced false), the employer keeping the waiting days and the 28%.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-23T07:50:22Z",
+              "extraction_timestamp": "2026-12-23T09:33:17Z",
               "effective_from": "2018-02-08",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T07:50:22Z",
+              "verified_at": "2026-12-23T09:33:17Z",
               "verification_status": "verified",
-              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice"
+              "review_id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate"
             },
-            "note": "A weekday holiday in the sickness (art. 131 c. 4) has no rule of its own here: the 80% of INPS and the 28% already pass a whole day. Left to the caller: a day whose indemnity INPS denies, or measures on a lower pay."
+            "note": "INPS RATE. Art. 190 c. 5 leaves the treatment of art. 190 to the general part: 'Il trattamento previsto al presente articolo non si applica al comparto degli stabilimenti balneari per cui si fa rinvio a quanto previsto nella relativa parte speciale'. INPS ties the 80% and the additional 0.77% to 'l'inclusione delle aziende stesse nella categoria dei pubblici esercizi operata dal contratto collettivo' (circ. 71 of 21 March 1985, https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+71+del+21-3-1985.htm, sha256 c458734062b4f2184933f3afaebd7d14fd81a4a82ec489c33ac1c411f87c9cad; same test for the hotels in circ. 235 of 10 October 1992), and art. 1 c. 1 (PDF pp. 18-19) lists 'I) Aziende pubblici esercizi', 'IV) Stabilimenti balneari' and 'V) Alberghi diurni' apart. A bar or restaurant attached to them is a pubblico esercizio (art. 1 c. 1, I g): its staff follows the general rule, with no EmployerProfile.subsector. No INPS text was found that names the rate of CSC 7.05.03 or of the alberghi diurni. The reading not taken is the 80% with the 0.77%: on days 4 to 20 a level 4 in November 2026 would have 61.11 of INPS in place of 38.19 a day, 79.34 EUR in all in place of 56.42, and the employer would pay about 13 EUR a month more. It is not the general criterion: the article states the rate."
           },
           "seasonal_advanced": false
         },
@@ -10665,10 +10847,944 @@
         "findings": [
           "The fine for an unjustified absence stops at the three hours of every fine too, by the general criterion: art. 144 c. 7 a) names those absences among the cases of its own fine and art. 145 c. 2 does not set the cap aside. Level 4 in March 2026, five days: 31.78 before, 28.83 now; six days and more, which had the four hours of the law alone, 28.83 too. Up to four days nothing changes."
         ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-fondo-est-unpaid-leave",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Regulation of Fondo Est, arts. 3, 4.1 and 4.2, on the contribution in a month without pay.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds fondo_est"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2023-06-21/Circ-3-23-Modifiche-Regolamento-Attivit%C3%A0.pdf",
+            "sha256": "84653f4cc7f0b2ee97f6c4b1fd4f4f600793af808bca9ca85cd6efda9b9c28fb"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/circolare%202.16%20mod.%20Regolamento%20+%20all..pdf",
+            "sha256": "58d46b88bb99079e1d0bfd7b5c28beda31a75f6845e7040cd77aebe6bd0b5d96"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/files/CIRCOLARE_2_2010%20-%20Versamento%20volontario.pdf",
+            "sha256": "d309e2e86a79c14dce16c49a25df3e3f1e27fce74316fc8879368b822d0858fa"
+          }
+        ],
+        "findings": [
+          "A month of 2026 wholly in an unpaid leave charged the employer 12.0 EUR and the 10% of solidarity. Nothing is due: the regulation suspends the contribution."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-fipe-fondo-est-first-enrolment",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The enrolment fee of Fondo Est: art. 186 cc. 3-4 (renewal of 2024, p. 17) against par. 4.1.2 (p. 5) of the regulation of the fund in force from 26 November 2026.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          }
+        ],
+        "findings": [
+          "The fee was charged at every hiring. The regulation leaves out the 'dipendenti già iscritti in precedenza al Fondo': none is charged for a worker stated as enrolled before. Not stated, it is charged as before, now with a notice of the amount."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-quota-per-absent-day",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 159 cc. 1-2 of the 2018 text (p. 116, OCR of the scan), on the deduction of an unpaid absence past half of the month; the renewal of 5 June 2024 (OCR of the scan) searched for a change of the article.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "An unpaid absence of 1 to 20 July 2026 (17 working days) deducted 1,082.33 EUR at the 4th level, one quota less than the days: the clause deducts 17/26, 1,149.98 EUR.",
+          "The renewal does not replace art. 159.",
+          "The note took the pay of the day worked from the clause: it is our reading, from art. 36 Cost. and art. 2094 c.c., and the note now says so. The clause taken alone deducts 26/26 for 26 days of absence. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-denied-sickness",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 131 cc. 1-6 and 133 c. 5 of the CCNL of 8 February 2018 on the page images (PDF pp. 102 and 104), for a holiday in a sickness INPS denies.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules.holiday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "In a sickness INPS denies, a holiday paid only the day less the INPS rate that INPS had not paid: 13.02 in place of 65.10 EUR for a level 4 from June 2026, a figure of no reading of art. 131 c. 4.",
+          "The reading not taken for 4 November (art. 133 c. 5, an integration of the indemnity) is in the note with its amount."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 131 cc. 1-6, 133 c. 5, 247, 250, 264 and 266 of the CCNL of 8 February 2018 on the page images (PDF pp. 102, 104, 167, 168, 175 and 176), for a holiday in a sickness of the beach establishments and the day hotels.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules.holiday",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules.holiday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "In a sickness INPS denies, a holiday after the third day paid nothing in the three sections: art. 131 c. 4 owes a day of contractual pay, 65.10 EUR for a level 4 in November 2026.",
+          "The holiday had no rule in these sections, on the ground that the INPS indemnity and the 28% pass a whole day: true only where INPS recognizes the sickness and pays it in full."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The overtime of the weekly rest day and the individual elements in the hourly pay: arts. 126 (PDF p. 99), 128-132 (pp. 100-103), 157, 159 and 160 (p. 116) of the CCNL of 8 February 2018; art. 13 cc. 10, 11 and 13 of the renewal of 5 June 2024 (pp. 7-8). On the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.individual_elements",
+          "parameters.employer_options.guarantee_element",
+          "parameters.equalisation_element"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "Art. 132 gives its 20% for the holidays of art. 131 alone, and arts. 128-130 set no premium for overtime on the rest day. Stated as rest-day overtime it took the premium of a holiday: ten hours of a level 4 in August 2026 were 147.62, 127.94 now.",
+          "Arts. 157, 159, 160 and 126 do not say whether a superminimo is in the hourly pay: it was left out and now it is in, by the general criterion. Ten hours of overtime of a level 4 with 100 a month, August 2026: 127.94 before, 135.49 now. The deduction of an unpaid day and the cap of a fine rise with it.",
+          "The note on the guarantee element said that the renewal has no crisis exemption: art. 13 c. 13 (p. 8) has one. The option not_due already paid nothing, so no amount changes. The welfare of c. 11 needs a company or territorial agreement: the element did not say so."
+        ]
+      },
+      {
+        "id": "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate",
+        "date": "2026-12-23",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 1 c. 1, 190 cc. 3 and 5, 250 and 266 of the CCNL of 8 February 2018 on the page images (PDF pp. 18, 19, 134, 167, 168, 175 and 176), INPS circ. 71/1985 and 235/1992, and the tables of circ. 194/2014, for the INPS rate of the beach establishments and the day hotels.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+71+del+21-3-1985.htm",
+            "sha256": "c458734062b4f2184933f3afaebd7d14fd81a4a82ec489c33ac1c411f87c9cad"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/visualizzadoc.aspx?sVirtuAlURL=%2FCircolari%2Fcircolare+numero+235+del+10-10-1992.htm",
+            "sha256": "c61caca9179695dba46999d2754074d59154c9fe6f5f1fd52bf93116e9af9686"
+          }
+        ],
+        "findings": [
+          "The three sections had the INPS regime of the pubblici esercizi, 80% and the additional contribution of 0.77%, against arts. 250 and 266 c. 1 a): 50% to day 20 and two thirds after. A sick day from 4 to 20 of a level 4 in November 2026 goes from 79.34 to 56.42 EUR.",
+          "The employer paid 0.77% of the taxable pay on every payslip of these sections, about 13 EUR a month for a level 4: it is due where INPS pays the 80%.",
+          "No INPS text was found with the sickness rate of CSC 7.05.03 (its tables of 2014 list 7.05.01 with code 9P, 7.05.02 and 7.05.04) nor of the day hotels: the rate rests on the CCNL and on the test of circ. 71/1985."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Art. 24 c. 3 (PDF p. 40) and arts. 157, 159 and 160 (p. 116) of the CCNL of 8 February 2018, art. 186 c. 12 of the renewal of 5 June 2024 (p. 18), on the page images: whether the element of an employer that does not pay the bilateral body or Fondo Est is in the hourly and daily pay. The holiday overtime bands: the text of the note only.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds",
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "The element was paid each month, in the thirteenth, the fourteenth and the TFR, and left out of the hourly and daily pay. Both clauses say that it 'rientra nella retribuzione' of art. 157. Level 4 in August 2026, ten hours of overtime: 127.94 before; 128.70 without the bilateral body, 129.15 without Fondo Est, 129.91 without both. The deduction of an unpaid day rises too: 65.10 before, 66.11 without both. CO.VE.L.CO., 0.10% of the 'retribuzioni corrisposte' (art. 40), follows: 1.69 before, 1.71 without Fondo Est.",
+          "The 50% by day and 80% at night on a holiday are a decision of the maintainer of 2026-12-23: the note now says so and gives the other reading with its amount. No amount changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Which staff of a bathing establishment of the third or fourth category has the reduced pay: arts. 161 c. 3 and 162 (PDF p. 118) and 249 (p. 167) of the CCNL of 8 February 2018, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Art. 249: 'Resta confermata l'applicazione della riduzione [...] ai dipendenti dagli stabilimenti balneari addetti ai servizi di bar, ristoranti e similari'. The note let every employee take the reduced table; it now says the others state stabilimenti_balneari. No amount of the file changes."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether the extra and surroga staff has the waiting days and the top-ups of the CCNL in a sickness: arts. 104 (PDF p. 90), 164 c. 3 (pp. 119-120) and 190 c. 3 (p. 134) of the CCNL of 8 February 2018, on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.hourly_pay"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The text is ambiguous: the all-inclusive hour of art. 164 c. 3 does not name the sickness, art. 190 does not name this staff. The file keeps paying the waiting days and the top-ups (general criterion) and the note of parameters.hourly_pay declares the other reading: 195.31 less for an extra of level 4 sick from 8 to 14 June 2026."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "How long the maternity top-up lasts: art. 200 c. 1 of the renewal of 5 June 2024, p. 21.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "The clause says five months and the file counted 150 days: the top-up ended up to three days early. Level 4, leave from 1 July to 10 December 2026, 1,300.00 paid in the month before: 119.22 in November before, 132.46 now."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Recheck by a separate model in three parts, with 57 open questions on the page images and on the text of the fund and INPS documents. It had neither the file nor our answers; signatures were masked. Part 1: arts. 11 to 144 of the CCNL of 8 February 2018 (24 pages). Part 2: arts. 144 to 217 and the renewal of 5 June 2024 (25 pages). Part 3: arts. 1, 124-134, 157-162 and 190 again, and the special parts of the beach establishments, the day hotels and the stations, the table of the extra staff of 26 June 2024, the regulation of Fondo Est, the instructions of Fon.Te. and INPS circ. 71/1985 and 235/1992. Each answer was compared with the file, and read again on the page where it differed, by the process that keeps this file.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship.professionalizzante_stagionale",
+          "dual_apprenticeship",
+          "parameters.employer_funds",
+          "parameters.employer_options.guarantee_element",
+          "parameters.employer_options.seasonal_business",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "parameters.health_funds.fondo_est.fixed_term_opt_in",
+          "parameters.health_funds.quadrifor",
+          "parameters.hourly_pay",
+          "parameters.hourly_pay.subsector_rise",
+          "parameters.seasonal_supplement",
+          "parameters.seasonal_supplement.excluded_subsectors",
+          "work_rules.absence_fine_cap",
+          "work_rules.absence_rules",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.notice",
+          "work_rules.notice.apprentice_end_days",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.paid_training",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules",
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules.holiday",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.elastic_allowance",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_PLURISETTIMANALE",
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE_PT",
+          "work_rules.time_supplements.overtime_bank_fixed_term_only",
+          "work_rules.time_supplements.overtime_bank_seasonal_only",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.rest_extension_26ths",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "outcome": "corrected",
+        "rechecks": [
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-covelco",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-supplementary",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-apprentice-end-notice",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-multiperiod-schedule",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-parental-statutory",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-compensatory-rest",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-paid-training",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-fonte-enrolment-fee",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-seasonal-rest-scope",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-fondo-est-quadrifor",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-supplement-tfr",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-fondo-est-unpaid-leave",
+          "2026-12-23-ai-fipe-fondo-est-first-enrolment",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-quota-per-absent-day",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-denied-sickness",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months"
+        ],
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          {
+            "url": "https://www.fondoest.it/public/uploads/2026-11-26/Regolamento-delle-attivit%C3%A0-2027.pdf",
+            "sha256": "813e3b864457858332fa60489b58e3e67d85f7fd5937eca2ce322d7871033e6a"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=%2FCircolari%2FCircolare+numero+71+del+21-3-1985.htm",
+            "sha256": "c458734062b4f2184933f3afaebd7d14fd81a4a82ec489c33ac1c411f87c9cad"
+          },
+          {
+            "url": "https://servizi2.inps.it/servizi/Bussola/visualizzadoc.aspx?sVirtuAlURL=%2FCircolari%2Fcircolare+numero+235+del+10-10-1992.htm",
+            "sha256": "c61caca9179695dba46999d2754074d59154c9fe6f5f1fd52bf93116e9af9686"
+          }
+        ],
+        "findings": [
+          "MATCH: beyond the points corrected below, no value of the file is contradicted: the readings behind these reviews are the same on every point the text settles.",
+          "Corrected after it: art. 24 c. 3, the element of an employer that does not pay the bilateral body is 'retribuzione di fatto', so it is in the hourly and daily pay (2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay); art. 249, the reduced pay of the beach establishments of the third and fourth category names the staff of bar and restaurant alone (2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff); art. 200 c. 1, the maternity top-up lasts 'cinque mesi' and the file counted 150 days (2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months).",
+          "SILENT, declared in the file: the premium of the overtime done on the weekly rest day or on a holiday (arts. 126-132); who pays a holiday in a sickness INPS denies.",
+          "AMBIGUOUS, declared in the file: whether the superminimo of one worker is in the hourly pay (arts. 157, 159 and 160); whether the hour of the extra staff holds the waiting days and the top-up of a sickness (arts. 164 and 190); whether art. 190 or art. 266 rules the day hotels; the enrolment fee of Fondo Est for a full-time fixed term, charged as for a permanent worker.",
+          "Not settled by the text and not in the file: what accrues in the extension of the leave for gender violence. The passage from level 6 to 6S of a later hire is silent: it concerns the staff of the canteens, which the other CCNL of the collective catering covers (census).",
+          "Not read: art. 2120 c.c., to which art. 217 sends the TFR base through L. 297/1982; art. 104 (PDF p. 90), the three days of a hiring of the extra staff, cited after the reading.",
+          "The checked list of this entry had been copied from the earlier entries it rechecks and was corrected on 26 December 2026: cut from 52 to 50, out go what the packets of this file read in part or not at all and what is no value of a source (coverage.notes, levels.base_salary_by_subsector.stabilimenti_balneari_terza_quarta_categoria). With them go 2 of the 34 ids of rechecks, whose list the entry no longer covers: 2026-12-22-ai-pubblici-esercizi-fipe-angem-seaside-day-hotels, 2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-day",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a part-timer, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "The quotes of art. 159 (p. 116) and art. 78 c. 1 (p. 79) are those of the page images. No amount of a full-timer changes. The day of a part-timer was refused; it is now 1/26 of the pay at his hours, declared as our reading with the amount of the other one."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-part-time-day-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid absence of a full-timer and of a part-timer, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-day"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Confirmed: art. 159 divides the monthly pay by 26, \"ivi compresi i casi di trattenuta per assenze non retribuite\"; art. 160 by 172 for each hour of a week of 40.",
+          "Confirmed: art. 78 c. 1 proportions the treatment of a part-timer and art. 79 c. 1 applies the clauses compatible with his employment; no clause names his day or his hour. A first reading had been given the wrong pages for this point and was done again on pp. 78-81.",
+          "OPEN: no clause gives the deduction of one day of a part-timer; the text does not settle it for a worker present on fewer days of the week. The reader gives two readings for a day of half the hours: the pay at his hours over 26, or his hours at the hourly quota. The file takes the first and declares the second."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-quas-first-year",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What QuAS charges in the year a quadro is enrolled: the regulations of 2026 and 2025 on the page images (art. 3 and the tables), the guide for the firms of November 2026 (pp. 13, 17, 19, 22), the FAQ of the fund and the article of the agreement.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "The worker's yearly 50.00 is due whole in the year of the enrolment, not a twelfth a month: a quadro hired on 10 March 2026 bore 41.70 and bears 50.00, all in the payslip of March.",
+          "The employer's share follows the table of the regulation, by months left with the 15th as the last day: hired on 10 March 2026, 10 months, 316.67, charged in March; hired on 20 March, 9 months, 285.00, where the file charged 10.",
+          "A quadro enrolled in an earlier year is charged as before, a twelfth a month."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-quas-first-year-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the first year in QuAS by a separate model, on the pages alone: regulations of 2026 and 2025 with the images of the tables, guide for the firms, FAQ and the article of the agreement. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.health_funds[quas]"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-quas-first-year"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/01/Regolamento2026_GestioneOrdinaria.pdf",
+            "sha256": "8882a8afb69a3f4bfebdf9bb5bcb51e050783ecd5fd28dbdf6c7d4b59075023d"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2025/10/0_Nomenclatore2025_autocopertinato_v3.pdf",
+            "sha256": "f5d38d4833092541f78451f39b48b040428103de47b5e374abff2106d9339182"
+          },
+          {
+            "url": "https://www.quas.it/wp-content/uploads/2026/11/Miniguida_Aziende_V3.pdf",
+            "sha256": "94bd94469183e0e87fc37bf245bb1178008160949b548e5b924fd525eca85841"
+          }
+        ],
+        "findings": [
+          "MATCH: the worker's share of the first year is whole, 50.00, and the firm's is divided by the table: 10 months, 317.00, for 10 March, 9 for 20 March, 11 for 16 January, none from 16 December. It read the same rule in the regulation of 2025.",
+          "MATCH: nothing more and nothing back for who leaves in the year; part-timers, fixed terms and the trial period owe the same; a passage to quadro counts from its own day; the first employer of the year pays the year and a second one owes and withholds nothing.",
+          "MATCH: art. 153 of 2018 and its renewal of 2024: silent on the first year, no mention of the regulation.",
+          "NOT SETTLED for it: the payslip of the withholding. No text names it; it is sure only that the whole 50.00 is of the worker and that the firm pays it at once. The payslip of the enrolment stays a declared reading.",
+          "DIFFERENT, only on the cost of the firm: for a quadro enrolled in an earlier year whom a new firm hires on 15 June 2026 it prefers the whole 380.00 to the 222.00 of the table, on the words 'primo anno di iscrizione a QuAS', and calls the texts ambiguous. Kept on the table, as the guide counts every enrolment begun during the year (p. 19).",
+          "OPEN: a quadro of an earlier year who leaves in March still owes the fund the whole 50.00; no text says who bears the part not yet withheld. The run withholds a twelfth a month, as before."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-permits-unpaid-absence",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The paid permits in an absence without pay: art. 114 cc. 13-14 (2018 text, PDF p. 95) and c. 14 of the renewal of 5 June 2024 (p. 15), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "An absence without pay took the permits only when the caller stated that it suspends the accrual: a month of unpaid leave of April 2026 still matured 8.67 hours, a strike too. The days without pay are now out of the fraction of month of c. 13: nothing matures in a whole month, and a day alone changes nothing until the days cumulated in the year fall below a rateo."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-permits-unpaid-absence-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Restaurant, art. 114 (2018 text, PDF pp. 94-96; renewal of 5 June 2024, p. 15), on the text of the pages with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.leave_rules.permits"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-permits-unpaid-absence"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          }
+        ],
+        "findings": [
+          "Confirmed: 72 and 32 hours a year; nothing in a month without pay; the whole rateo with fifteen days or more left; April with 15 days, May less a strike day and June with 18 make 63 days, two rateos in three months; the parental and the maternity leave stay in.",
+          "OPEN: c. 13 counts the thirty calendar days for the permits of 'comma 2, 3 e 8' and does not name c. 1, where the 104 hours are: the reader applies it to them with moderate confidence, as c. 3 speaks of the same reductions. The file does the same.",
+          "OPEN: the pages do not say whether a sickness is an absence without a right to pay; the file keeps the permits in it. C. 11 keeps the sickness in for the ferie only."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-uneven-day",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The unpaid day of a part-timer with uneven hours, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "No amount changes. What the file deducts for a long and for a short day is now declared as our reading, with the amounts of the others."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-part-time-uneven-day-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "The kinds of part time and the unpaid day of a part-timer with uneven hours, arts. 77-79 and 159-160 (PDF pp. 78-81 and 116), on the page images with open questions, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-uneven-day"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Confirmed: under art. 77 c. 5 a) 4 hours on five days, or 6, 6, 4, 2 and 2, are the first kind of part time: the text does not ask that the reduced hours be equal.",
+          "Confirmed: the words of art. 159 favour one deduction whether the day missed had six or two hours; no clause makes it depend on the hours of the day, for a full-timer or for a part-timer.",
+          "OPEN: art. 78 c. 1 ('criteri di proporzionalità all'entità della prestazione lavorativa') also allows the 26th in proportion to the hours of the day missed. The file keeps the 26th and declares the amounts.",
+          "OPEN: five hours on four days (fewer days, all of them shorter), and a full day beside shorter ones on the other four, are not classified by the text; the reader infers the first kind for the former and the combined kind of art. 77 c. 5 c) for the latter. The engine reads the number of days: the former is vertical or mixed, the latter horizontal."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-unpaid-periods",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The 13th and the 14th in the periods without pay: Art. 183 c. 3 and art. 184 c. 5 (2018 text, PDF p. 128).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "April 2026 without pay, level 4: 13th and 14th from 1,692.69 to 1,551.63; a day or a week change nothing. Before, the caller had to state the suspension."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-unpaid-periods-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Restaurant, arts. 183 and 184 (2018 text, PDF pp. 127-128), on the text of the pages with nine cases, without this file nor its answers.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.accrual_rule"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-unpaid-periods"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Confirmed: eleven twelfths for a month without pay and for a leave from the 1st to the 16th; nothing lost for a day, two or a week; one twelfth lost for a leave from 16 April to 16 May; the same for the 14th; the words decide, not a choice of the parties.",
+          "OPEN: a leave of exactly fifteen days of April. The reader prefers to add up the days absent, and fifteen make a rateo lost; the file adds up the days left, and fifteen make a rateo kept, the reading more favourable to the worker (1,692.69 in place of 1,551.63 at level 4).",
+          "OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-fourteenth-accrual",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The months the quattordicesima accrues over, Art. 184 cc. 3-4 - Quattordicesima mensilità, p. 128 (page image).",
+        "independence": "same_process",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "Added the twelve months of the quattordicesima, July to June. The run of June computed them already; a run of July, which counted August to July and read the pay of July, is now refused."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-fourteenth-accrual-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the clause by a separate model on the OCR text of p. 128 alone: the months, the day and the pay of the quattordicesima, and a worker hired on 17 March 2026. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "parameters.fourteenth_accrual"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-fourteenth-accrual"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
+          "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-pubblici-esercizi-fipe-angem-absence-hour",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "What an unpaid absence of some hours deducts, read on the page of the signed text: the price of the hour, and whether a clause stops the hours of a date at the day.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "One hour of absence, until now refused without AbsenceEvent.hourly_rate, deducts 1/172: 9.80 at level 4 in April 2026. Eight hours of one date stop at the 1/26, 64.84, not 78.41. A part-timer's day stated in hours takes his 1/26 too.",
+          "Declared as our reading: no clause stops the hours of a date at the day; the other reading and its amount are in the note of the rule."
+        ]
+      },
+      {
+        "id": "2026-12-24-gpt-pubblici-esercizi-fipe-angem-absence-hour-recheck",
+        "date": "2026-12-24",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Blind reading of the price of an hour and of a day of unpaid absence by a separate model, on the page images alone, with open questions. It saw neither our data nor our reading.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.hours"
+        ],
+        "rechecks": [
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-absence-hour"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          }
+        ],
+        "findings": [
+          "MATCH: the hour is the monthly pay over 172 for the 40-hour week (art. 160, p. 116): on 1,720.00 it finds 10.00 for one hour, 30.00 for three and 80.00 for eight at the hourly quota.",
+          "MATCH: art. 159 c. 2 names the deductions for unpaid absences for the 26th, 66.15, and art. 160 names no purpose for the hour.",
+          "It does not propose the eighth of the 26th, which the file declares as another reading.",
+          "MATCH: no clause it read prices an unpaid absence of some hours, and none stops the hours of a date at the day or says which of the two amounts applies: both are declared in the file as our reading."
+        ]
+      },
+      {
+        "id": "2026-12-26-gpt-pubblici-esercizi-fipe-angem-read-values",
+        "date": "2026-12-26",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "What a second model compared with the sources, by the packets kept and an audit of them on 26 December 2026. Packets: fipe (3 packets, 57 questions; blind); fipe pay tables (1 packet, 3 questions; blind); fipe service percentage (1 packet, 10 questions; blind); QuAS (2 packets, 40 questions; blind). Blind: the pages and the questions, without our values. On 26 December, blind, the single questions the audit had left; then the notes of this file one by one, as statements, with our words in view. Entry written on 26 December 2026 at 11:17. The list is of what was read, not of the lists of earlier entries.",
+        "independence": "separate_model",
+        "checked": [
+          "apprenticeship.professionalizzante_stagionale",
+          "coverage.notes",
+          "coverage.notes.0.text",
+          "coverage.notes.1.text",
+          "coverage.notes.10.text",
+          "coverage.notes.11.text",
+          "coverage.notes.12.text",
+          "coverage.notes.13.text",
+          "coverage.notes.14.text",
+          "coverage.notes.15.text",
+          "coverage.notes.16.text",
+          "coverage.notes.17.text",
+          "coverage.notes.2.text",
+          "coverage.notes.3.text",
+          "coverage.notes.4.text",
+          "coverage.notes.5.text",
+          "coverage.notes.6.text",
+          "coverage.notes.7.text",
+          "coverage.notes.8.text",
+          "coverage.notes.9.text",
+          "dual_apprenticeship",
+          "levels.base_salary_by_subsector.stabilimenti_balneari_terza_quarta_categoria",
+          "parameters.accrual_rule",
+          "parameters.employer_funds",
+          "parameters.employer_options.guarantee_element",
+          "parameters.employer_options.seasonal_business",
+          "parameters.equalisation_element",
+          "parameters.fourteenth_accrual",
+          "parameters.health_funds",
+          "parameters.health_funds fondo_est",
+          "parameters.health_funds.fondo_est.fixed_term_opt_in",
+          "parameters.health_funds.quadrifor",
+          "parameters.health_funds[quas]",
+          "parameters.hourly_pay",
+          "parameters.hourly_pay.subsector_rise",
+          "parameters.seasonal_supplement",
+          "parameters.seasonal_supplement.excluded_subsectors",
+          "parameters.service_percentage",
+          "work_rules.absence_fine_cap",
+          "work_rules.absence_rules",
+          "work_rules.absence_rules.hours",
+          "work_rules.fine_caps",
+          "work_rules.insured_absence",
+          "work_rules.insured_absence.gender_violence",
+          "work_rules.insured_absence.injury",
+          "work_rules.insured_absence.maternity",
+          "work_rules.insured_absence.parental_none",
+          "work_rules.leave_rules.permit_deadline",
+          "work_rules.leave_rules.permits",
+          "work_rules.notice",
+          "work_rules.notice.apprentice_end_days",
+          "work_rules.notice.fixed_term_end",
+          "work_rules.paid_training",
+          "work_rules.sickness_rules",
+          "work_rules.sickness_rules.holiday",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules",
+          "work_rules.subsector_rules.alberghi_diurni.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules",
+          "work_rules.subsector_rules.stabilimenti_balneari.sickness_rules.holiday",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules",
+          "work_rules.subsector_rules.stabilimenti_balneari_terza_quarta_categoria.sickness_rules.holiday",
+          "work_rules.sunday_holidays",
+          "work_rules.supplement_tfr",
+          "work_rules.time_supplements.elastic_allowance",
+          "work_rules.time_supplements.individual_elements",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_ELASTICA",
+          "work_rules.time_supplements.overtime_bands.OT_CLAUSOLA_FLESSIBILE",
+          "work_rules.time_supplements.overtime_bands.OT_PLURISETTIMANALE",
+          "work_rules.time_supplements.overtime_bands.OT_SUPPLEMENTARE_PT",
+          "work_rules.time_supplements.overtime_bank_seasonal_only",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.rest_extension_26ths",
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "rechecks": [
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-covelco",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-supplementary",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-elastic",
+          "2026-12-18-ai-pubblici-esercizi-fipe-angem-apprentice-end-notice",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-multiperiod-schedule",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-parental-statutory",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-fixed-term-end",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-supplement",
+          "2026-12-19-ai-pubblici-esercizi-fipe-angem-paid-training",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-fonte-enrolment-fee",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-extras",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-seasonal-rest-scope",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-seaside-day-hotels",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-fondo-est-quadrifor",
+          "2026-12-22-ai-pubblici-esercizi-fipe-angem-service-percentage",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-last-rows",
+          "2026-12-23-ai-patron-saint-holiday",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-absences-fines-notice",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-supplement-tfr",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-guarantee-element-seasonal",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-absence-fine-cap",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-fondo-est-unpaid-leave",
+          "2026-12-23-ai-fipe-fondo-est-first-enrolment",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-quota-per-absent-day",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-denied-sickness",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-holiday-subsectors",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-rest-day-overtime-superminimo",
+          "2026-12-23-ai-pubblici-esercizi-fipe-angem-subsector-inps-rate",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-omitted-fund-in-pay",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-low-category-staff",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-extra-absences",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-maternity-months",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-day",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-quas-first-year",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-permits-unpaid-absence",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-part-time-uneven-day",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-unpaid-periods",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-fourteenth-accrual",
+          "2026-12-24-ai-pubblici-esercizi-fipe-angem-absence-hour"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf",
+            "sha256": "32a2831b6ff1965adf82da1714f46ac6dc46102971012d6f646368837f72cf85"
+          },
+          {
+            "url": "https://fondofonte.it/wp-content/uploads/2025/11/11_2025_ISTRUZIONI-OPERATIVE-PER-LE-AZIENDE_28.11.25.pdf",
+            "sha256": "96d5275f584b7f52ffdcd4dcb883370e51cb1886657789cb584564ac6c54916a"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2024/06/Contratto-CCNL-05_06_24.pdf",
+            "sha256": "b133dcca1351c72309389e53eeea21cb9b0459c82736423749206d6f11235c43"
+          },
+          {
+            "url": "https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf",
+            "sha256": "0e6cb39be926cbf8f461e01a2a841e7141c2d0350b5714feb96176821aedc922"
+          },
+          {
+            "url": "https://www.fipe.it/wp-content/uploads/2021/12/CCNL-FIPE-FIRMATO-completo-low.pdf",
+            "sha256": "fd96943d477e6cfee703c130723cdf61bf39935d3deef58791032616f9ef9520"
+          }
+        ],
+        "findings": [
+          "parameters.service_percentage, not settled in one part: the text is silent on the increments of a worker paid by percentage; the file pays them on top, and declares it. No packet of the entry of 23 December on this value was found: it was read again on 26 December.",
+          "The second model contradicts these notes; read again on the page, the file is right: note 12: the note says that no rate is set for overtime on a holiday, not that art. 126 is empty.",
+          "Names of earlier entries that the file no longer has, listed here under the current one: work_rules.time_supplements.overtime_bank_seasonal_only (was work_rules.time_supplements.overtime_bank_fixed_term_only).",
+          "Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it."
+        ]
       }
     ],
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "ai_verified",
     "owner": "maintainer",
     "review_due": "2027-06-01",
     "verified_cases": 1

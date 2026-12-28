@@ -26,12 +26,13 @@ from ccnl_engine.compensation.proration.results import (
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
     WorkPattern,
 )
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.run.models import PayrollRun, RunKind
 from tests.integration.ccnl_engine.period.degraded import (
     DEGRADED,
@@ -43,7 +44,7 @@ if TYPE_CHECKING:
     from ccnl_engine.run.models import PayrollRunId
 
 _FEDERMECCANICA = "metalmeccanico-federmeccanica"
-_SANITA = "dirigenza-sanitaria-area-sanita-aran"
+_LAPIDEI = "lapidei-industria"
 _EDILIZIA = "edilizia-ance"
 _CHAIN = MonthlyPayChain(
     base=Decimal("2158.26"), seniority=Decimal("0.00"), allowances=()
@@ -56,22 +57,25 @@ def _request(
     month: int = 3,
     closed: tuple[PayrollRunId, ...] = (),
     pattern: WorkPattern | None = None,
+    rest: Weekday = Weekday.SUNDAY,
 ) -> PeriodCalculationRequest:
     """Return the fields of a request the proration reads.
 
     Returns:
         A request of ``year``-``month`` for an employment from ``started_on``,
         opening on a state that closed the runs ``closed``, with the work
-        pattern ``pattern``.
+        pattern ``pattern`` and the weekly rest on ``rest``.
     """
     fake = SimpleNamespace(
         employment_period=EmploymentPeriod(started_on=started_on),
         period_id=SimpleNamespace(year=year, month=month),
         opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=closed)),
         work_pattern=pattern,
+        weekly_rest_day=rest,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
+        home_work=None,
     )
     return cast("PeriodCalculationRequest", fake)
 
@@ -109,6 +113,29 @@ def test_termination_run_closing_the_month_is_prorated() -> None:
     assert proration.apply(_CHAIN).base == Decimal("1162.14")
 
 
+@pytest.mark.parametrize(
+    ("ccnl_id", "sunday", "monday"),
+    [(_FEDERMECCANICA, 14, 13), (_LAPIDEI, 12, 11)],
+)
+def test_the_days_are_those_of_the_week_of_the_worker(
+    ccnl_id: str, sunday: int, monday: int
+) -> None:
+    """From Monday 16 March: with the rest on Monday the 16th, 23rd, 30th go.
+
+    By 26: 16-21, 23-28 and 30-31, or 17-22, 24-29 and 31.  By the hour:
+    16-20, 23-27 and 30-31, or Tuesday to Saturday, 17-21, 24-28 and 31.
+    """
+    days = []
+    for rest in (Weekday.SUNDAY, Weekday.MONDAY):
+        run = run_proration(
+            _request(date(2026, 3, 16), rest=rest), load_ccnl(ccnl_id), RunKind.REGULAR
+        )
+        assert run.proration is not None
+        days.append(run.proration.days)
+
+    assert days == [sunday, monday]
+
+
 def test_termination_run_after_the_regular_run_posts_no_monthly_pay() -> None:
     """The regular run of March already posted its 14 daily quotas."""
     regular = PayrollRun.regular(2026, 3).identifier
@@ -141,9 +168,11 @@ def test_untracked_employment_is_a_full_month() -> None:
         employment_period=None,
         period_id=SimpleNamespace(year=2026, month=3),
         work_pattern=None,
+        weekly_rest_day=Weekday.SUNDAY,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
+        home_work=None,
     )
     proration = run_proration(
         cast("PeriodCalculationRequest", fake),
@@ -214,31 +243,31 @@ def test_ccnl_without_rule_pays_nothing_and_raises_an_issue() -> None:
 
 
 def test_hourly_rule_reads_the_hourly_divisor() -> None:
-    """16-30 April 2026: 11 weekdays of 7.6 hours over 165 monthly hours."""
+    """16-30 April 2026: 11 weekdays of 8 hours over 174 monthly hours."""
     proration = run_proration(
-        _request(date(2026, 4, 16), month=4), load_ccnl(_SANITA), RunKind.REGULAR
+        _request(date(2026, 4, 16), month=4), load_ccnl(_LAPIDEI), RunKind.REGULAR
     )
 
     assert proration.proration is not None
     assert proration.proration.method is DailyDivisorMethod.BY_HOURLY
-    assert proration.proration.units == Decimal("83.6")
+    assert proration.proration.units == Decimal(88)
     assert [rule for rule, _ in proration.rules] == [
-        "ccnl/dirigenza-sanitaria-area-sanita-aran:work_rules.absence_rules",
-        "ccnl/dirigenza-sanitaria-area-sanita-aran:hourly_divisor[2019-12-19]",
+        "ccnl/lapidei-industria:work_rules.absence_rules",
+        "ccnl/lapidei-industria:hourly_divisor[2022-12-31]",
     ]
 
 
 def test_hourly_rule_before_the_divisor_series_is_missing() -> None:
-    """The hourly divisor starts on 19 December 2019: no quota before it."""
+    """The hourly divisor starts on 31 December 2022: no quota before it."""
     proration = run_proration(
-        _request(date(2019, 6, 16), year=2019, month=6),
-        load_ccnl(_SANITA),
+        _request(date(2022, 6, 16), year=2022, month=6),
+        load_ccnl(_LAPIDEI),
         RunKind.REGULAR,
     )
 
     assert proration.reason == RULE_MISSING
     assert proration.rules[-1] == (
-        "ccnl/dirigenza-sanitaria-area-sanita-aran:hourly_divisor",
+        "ccnl/lapidei-industria:hourly_divisor",
         None,
     )
 
@@ -263,15 +292,17 @@ def _hourly_request(
         hourly_pay_elements=None,
         events=(),
         work_pattern=None,
+        weekly_rest_day=Weekday.SUNDAY,
         roles=None,
         level_code="1",
         service_percentage_pay=None,
+        home_work=None,
     )
     return cast("PeriodCalculationRequest", fake)
 
 
 def test_operaio_is_paid_the_hours_worked() -> None:
-    """Edilizia operaio, 160 hours: 2,158.26 x 160 / 173 = 1,996.08."""
+    """Edilizia operaio, 160 hours: 2,158.26 / 173 = 12.48, x 160 = 1,996.80."""
     proration = run_proration(
         _hourly_request(date(2020, 1, 1), Decimal(160)),
         load_ccnl(_EDILIZIA),
@@ -290,7 +321,7 @@ def test_operaio_is_paid_the_hours_worked() -> None:
         "ccnl/edilizia-ance:hourly_pay",
         "ccnl/edilizia-ance:hourly_divisor[2025-02-01]",
     ]
-    assert proration.apply(_CHAIN).base == Decimal("1996.08")
+    assert proration.apply(_CHAIN).base == Decimal("1996.80")
 
 
 def test_hours_replace_the_days_of_a_partial_month() -> None:
@@ -303,7 +334,7 @@ def test_hours_replace_the_days_of_a_partial_month() -> None:
     )
 
     assert proration.partial
-    assert proration.apply(_CHAIN).base == Decimal("998.04")
+    assert proration.apply(_CHAIN).base == Decimal("998.40")
 
 
 def test_hours_unknown_pay_nothing_and_name_the_fact() -> None:
@@ -338,7 +369,7 @@ def test_part_time_divides_by_the_part_time_hours() -> None:
     )
 
     assert proration.inputs()["hourly_divisor"] == Decimal("86.5")
-    assert proration.apply(half).base == Decimal("1079.13")
+    assert proration.apply(half).base == Decimal("1079.52")
 
 
 @pytest.mark.parametrize(
@@ -408,9 +439,11 @@ def test_an_exit_in_probation_names_the_day_paid_to() -> None:
             period_id=SimpleNamespace(year=2026, month=6),
             opening_state=SimpleNamespace(accrual=SimpleNamespace(competence_runs=())),
             work_pattern=None,
+            weekly_rest_day=Weekday.SUNDAY,
             roles=None,
             level_code="4",
             service_percentage_pay=None,
+            home_work=None,
         ),
     )
     ccnl = load_ccnl("autoscuole-unasca")
@@ -441,6 +474,7 @@ def _waiter_request(started_on: date) -> PeriodCalculationRequest:
         "roles": frozenset({"percentualista"}),
         "level_code": "4",
         "service_percentage_pay": Decimal(1000),
+        "home_work": None,
         "paid_holiday_days": None,
     })
     return cast("PeriodCalculationRequest", fake)

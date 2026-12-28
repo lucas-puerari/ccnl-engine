@@ -1,22 +1,30 @@
-"""What a residual of leave is valued at, and whether an excess is recovered."""
+"""What a residual of leave is valued at, and which buckets cannot be settled."""
 
 from __future__ import annotations
 
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.leave.models import LeaveTermination
+from ccnl_engine.leave.settlement.basis.models import LeaveTermination
 from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.settlement.models import SettlementTerms
 
-__all__ = ["EXCESS_NOT_STATED", "basis_of", "excess_reason", "quota_of", "unvalued"]
+__all__ = [
+    "EXCESS_NOT_STATED",
+    "TAKEN_BEYOND_ACCRUAL",
+    "basis_of",
+    "faults_of",
+    "quota_of",
+]
 
 _ZERO = Decimal(0)
 #: Reason of ferie taken in excess whose recovery the employer did not state.
 EXCESS_NOT_STATED = "excess_recovery_not_stated"
+#: Reason of a bucket taken beyond its accrual that no clause lets withhold.
+TAKEN_BEYOND_ACCRUAL = "leave_taken_beyond_accrual"
 
 
 def basis_of(rules: LeaveRules, terms: SettlementTerms) -> LeaveTermination | None:
@@ -31,28 +39,66 @@ def basis_of(rules: LeaveRules, terms: SettlementTerms) -> LeaveTermination | No
     return rules.termination
 
 
-def unvalued(
-    basis: LeaveTermination,
-    rules: LeaveRules,
-    residuals: dict[LeaveBucket, Decimal],
-    terms: SettlementTerms,
-) -> str | None:
-    """Return why a residual left has no basis to be valued at.
+def _bucket_basis(
+    bucket: LeaveBucket, rules: LeaveRules, terms: SettlementTerms
+) -> LeaveTermination | None:
+    """Return the basis of ``bucket``: hourly for a bank that prices its hours.
+
+    A clause that pays the unspent hours of the bank with the premium of
+    their kind values them by the hour (ASSIV art. 82); a bank without one
+    keeps the termination basis (Sanità: no clause values the hour).
 
     Returns:
-        The reason code, ``None`` when every residual has a basis.
+        The basis with hourly permits for a bank with ``kind_premiums``; the
+        original basis for ferie, the other permits and the other banks.
     """
-    daily = {p.bucket for p in rules.permits if p.day_hours is not None}
-    if basis.ferie_divisor is None and any(
-        v > _ZERO for b, v in residuals.items() if b in daily or b.unit == "days"
+    basis = basis_of(rules, terms)
+    bank = rules.banked_overtime
+    if (
+        basis is not None
+        and bank is not None
+        and bank.kind_premiums
+        and bank.bucket is bucket
     ):
-        return "termination_basis_not_sourced"
-    hourly = any(
-        b.unit == "hours" and b not in daily and v > _ZERO for b, v in residuals.items()
-    )
-    if hourly and (not basis.permits_hourly or terms.hourly_divisor is None):
-        return "permit_basis_not_sourced"
-    return None
+        return basis.model_copy(update={"permits_hourly": True})
+    return basis
+
+
+def faults_of(
+    rules: LeaveRules, residuals: dict[LeaveBucket, Decimal], terms: SettlementTerms
+) -> dict[LeaveBucket, str]:
+    """Return the buckets that cannot be settled, each with its reason.
+
+    Returns:
+        The reason code of each faulty bucket; empty when all can be settled.
+    """
+    found = {b: _fault(b, value, rules, terms) for b, value in residuals.items()}
+    return {bucket: reason for bucket, reason in found.items() if reason is not None}
+
+
+def _fault(
+    bucket: LeaveBucket, twelfths: Decimal, rules: LeaveRules, terms: SettlementTerms
+) -> str | None:
+    """Return why the residual of ``bucket`` cannot be paid or withheld.
+
+    Returns:
+        :data:`TAKEN_BEYOND_ACCRUAL` for an excess no clause lets the employer
+        withhold, :data:`EXCESS_NOT_STATED` when its choice is not stated, the
+        code of the missing basis of a residual; ``None`` without a fault.
+    """
+    basis = _bucket_basis(bucket, rules, terms)
+    if basis is None or twelfths == _ZERO:
+        return None
+    if twelfths < _ZERO:
+        if basis.excess_recovery is None or bucket is not LeaveBucket.FERIE:
+            return TAKEN_BEYOND_ACCRUAL
+        return EXCESS_NOT_STATED if terms.recover_excess is None else None
+    daily = {p.bucket for p in rules.permits if p.day_hours is not None}
+    if bucket.unit == "days" or bucket in daily:
+        missing = basis.ferie_divisor is None
+        return "termination_basis_not_sourced" if missing else None
+    hourly = basis.permits_hourly and terms.hourly_divisor is not None
+    return None if hourly else "permit_basis_not_sourced"
 
 
 def quota_of(
@@ -68,7 +114,7 @@ def quota_of(
         At an expiry requiring hourly elements, the permit pay also includes
         their hourly value multiplied by the divisor.
     """
-    basis = basis_of(rules, terms)
+    basis = _bucket_basis(bucket, rules, terms)
     divisor = None if basis is None else basis.ferie_divisor
     if bucket.unit == "days":
         extra = terms.ferie_day_extra if bucket is LeaveBucket.FERIE else _ZERO
@@ -81,24 +127,3 @@ def quota_of(
     if terms.deadline is not None and terms.deadline.hourly_elements:
         pay += (terms.hourly_pay_elements or _ZERO) * terms.hourly_divisor  # type: ignore[operator]
     return terms.hourly_divisor, pay  # type: ignore[return-value]
-
-
-def excess_reason(
-    basis: LeaveTermination,
-    residuals: dict[LeaveBucket, Decimal],
-    terms: SettlementTerms,
-) -> str | None:
-    """Return why leave taken beyond the accrual cannot be settled.
-
-    Returns:
-        ``leave_taken_beyond_accrual`` for a bucket other than the ferie, or
-        for the ferie of a CCNL without a clause on the days in excess;
-        :data:`EXCESS_NOT_STATED` when the employer's choice is not stated;
-        ``None`` without an excess or with the choice.
-    """
-    overdrawn = {bucket for bucket, value in residuals.items() if value < _ZERO}
-    if not overdrawn:
-        return None
-    if basis.excess_recovery is None or overdrawn != {LeaveBucket.FERIE}:
-        return "leave_taken_beyond_accrual"
-    return EXCESS_NOT_STATED if terms.recover_excess is None else None

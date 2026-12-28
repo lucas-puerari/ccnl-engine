@@ -17,6 +17,7 @@ from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.events import OvertimeEvent, OvertimeKind
 from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
 from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
+from tests.mutation.ccnl_engine.working_time.category.builders import context
 
 _CCNL = load_ccnl("autoscuole-unasca")
 _NIGHT = OvertimeEvent(
@@ -69,3 +70,35 @@ def test_the_weekly_overtime_table() -> None:
     bands = CCNLOvertimeBands.of(_CCNL, 2026, "2", roles=frozenset())
     rate = resolve_overtime_rate(event, bands)
     assert Decimal(4) * Decimal(10) * rate.multiplier == Decimal("48.50")
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "names"),
+    [("autoscuole-unasca", "2", "istruttore_guida"), (None, None, "a role")],
+    ids=["run", "bands-alone"],
+)
+def test_the_block_names_the_role_to_state(
+    ccnl: str | None, level: str | None, names: str
+) -> None:
+    """The run knows the roles of its level; the bands taken alone do not."""
+    bands = CCNLOvertimeBands.of(_CCNL, 2026, "2", roles=None)
+    if ccnl is not None and level is not None:
+        bands = CCNLOvertimeBands.of_run(context(ccnl, level, _NIGHT, roles=None))
+    with pytest.raises(MissingRequiredFactError) as caught:
+        resolve_overtime_rate(_NIGHT, bands)
+    assert (
+        f"pays night overtime apart for {names} and Employment.roles is not stated"
+        in str(caught.value)
+    )
+    assert caught.value.remediation == (
+        f"State Employment.roles: {names}, or an empty set."
+    )
+
+
+def test_only_the_role_bands_of_the_level_are_named() -> None:
+    """Terme: the intermedi are at level 3, none at level 6."""
+    terme = "aziende-termali-federterme"
+    third = CCNLOvertimeBands.of_run(context(terme, "3", _NIGHT, roles=None))
+    sixth = CCNLOvertimeBands.of_run(context(terme, "6", _NIGHT, roles=None))
+    assert {b.role for b in third.role_bands} == {"intermedio"}
+    assert sixth.role_bands == ()

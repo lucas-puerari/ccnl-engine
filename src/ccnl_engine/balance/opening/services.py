@@ -49,6 +49,7 @@ def opening_state(balances: OpeningBalances) -> PeriodState:
             taxable=balances.taxable,
             inps_employee=balances.inps_employee,
             pension_deducted=balances.pension_deducted,
+            renewal_taxed=balances.renewal_taxed,
         ),
         fringe=FringeYtd(
             value=balances.fringe_value, taxed=balances.fringe_taxed, pdr=balances.pdr

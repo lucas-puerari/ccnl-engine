@@ -346,7 +346,8 @@
       "calculation": "bilateral_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_nonpayment_owes_060_percent_edr"
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_ebnt_nonpayment_owes_060_percent_edr",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-ebnt-9.96]"
       ],
       "remediation": "Recheck the linked test against Art. 23 commi 3–4 (2024) when the text changes"
     },
@@ -789,7 +790,10 @@
       "calculation": "health_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_nonpayment_owes_14_euros_per_month"
+        "tests/knowledge/ccnl_engine/fund/test_turismo_fast_ebnt_text.py::test_fast_nonpayment_owes_14_euros_per_month",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_overtime_holds_the_element[turismo-federalberghi-fast-10-131.57]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_month_and_the_thirteenth_pay_it_once[turismo-federalberghi-fast-14.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_in_pay_text.py::test_the_ratei_of_the_end_hold_it[turismo-federalberghi-fast-3.50-10.50]"
       ],
       "remediation": "Recheck the linked test against Art. 163 comma 10 when the text changes"
     },
@@ -1180,6 +1184,7 @@
       "calculation": "leave_accrual",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_tourism_suspended_ferie_text.py::test_each_suspended_day_takes_a_twenty_sixth[turismo-federalberghi]",
         "tests/knowledge/ccnl_engine/leave/test_turismo_partial_month_text.py::test_a_partial_month_accrues_in_twenty_sixths"
       ],
       "remediation": "Recheck the linked full-year test against art. 225 c. 1 (2010 text, PDF p. 183) when the text changes"
@@ -1703,6 +1708,31 @@
       "remediation": "Art. 40 (p. 79): 'Permessi sindacali retribuiti' for the members of the union bodies: union time paid as normal hours, which the run pays as worked hours: no amount or rate of its own (as the Commercio survey and FIPE arts. 45-49)"
     },
     {
+      "id": "paid_permits_unpaid_absence",
+      "institute": "paid_permits",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 111 comma 9 (2024)"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "paid_permits",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_left_are_paid_without_the_days_lost[turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[february-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[half-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[hour-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[july-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[month-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[parental-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[strike-turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/leave/test_turismo_unpaid_permits_text.py::test_the_permits_mature_on_the_days_worked[week-turismo-federalberghi]"
+      ],
+      "remediation": "Each day absent takes a twenty-sixth off the month (art. 225 cc. 1-2, 2010 text p. 183): our reading, in the note of the rule. The caller states a strike or an unpaid leave as an AbsenceEvent. Recheck the linked tests against the clause when the text changes"
+    },
+    {
       "id": "parental_leave_hourly",
       "institute": "parental_leave",
       "variant": "hourly",
@@ -2199,6 +2229,27 @@
       "remediation": "Recheck the linked test against art. 228 c. 1 a) (2010 text, p. 184) and D.L. 663/1979 art. 1 c. 6 when they change; other fixed-term workers are still advanced the indemnity"
     },
     {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 228"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[turismo-federalberghi-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
+    },
+    {
       "id": "sub_sector_alpine_huts",
       "institute": "sub_sector",
       "variant": "alpine_huts",
@@ -2645,6 +2696,26 @@
       "remediation": "Recheck the linked ratei tests against art. 160 c. 4 of the 2024 ipotesi (PDF p. 45) when the text changes"
     },
     {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "intranet-federalberghi-it-pubblicazioni-ccnl-20turismo-ccnl-20turismo-205-20lugl",
+        "section": "Art. 160 comma 3 (2024); Art. 161 comma 5 (2024)"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_each_day_without_pay_takes_a_twenty_sixth[turismo-federalberghi]",
+        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_end_pays_the_ratei_without_the_april_leave",
+        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_words_decide_whatever_the_caller_states[False]",
+        "tests/knowledge/ccnl_engine/extra_month/test_tourism_unpaid_periods_text.py::test_the_words_decide_whatever_the_caller_states[True]"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause when the text changes"
+    },
+    {
       "id": "training_fund_historical_quadrifor_quadro",
       "institute": "training_fund",
       "variant": "historical_quadrifor_quadro",
@@ -2768,6 +2839,25 @@
         "tests/knowledge/ccnl_engine/absence/test_turismo_insured_absence_text.py::test_first_three_injury_days_pay_60_percent"
       ],
       "remediation": "Recheck the linked test against Art. 170 comma 3 when the text changes"
+    },
+    {
+      "id": "work_injury_waiting_days_vertical",
+      "institute": "work_injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "uiltucs-it-pdf-turismo-ccnl_turismo_confcommercio_2010-pdf",
+        "section": "Art. 170 comma 3"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "work_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[turismo-federalberghi-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },
     {
       "id": "working_time_average_flexibility",

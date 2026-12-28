@@ -1,0 +1,2502 @@
+{
+  "family": "edilizia-industria",
+  "provinces": [
+    "IT-MT"
+  ],
+  "description": "Cassa Edile Basilicata, province of Matera (CCNL edilizia industria; provincial agreement of 1 June 2016).",
+  "checked_on": "2026-12-26",
+  "sources": [
+    {
+      "document_id": "cassa-edile-basilicata-matera-2025-02",
+      "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+      "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+    },
+    {
+      "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+      "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+      "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+    },
+    {
+      "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+      "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+      "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+    },
+    {
+      "document_id": "confindustria-basilicata-evr-2025",
+      "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+      "kind": "associazione",
+      "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+      "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+    },
+    {
+      "document_id": "confindustria-basilicata-evr-2026",
+      "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+      "kind": "associazione",
+      "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+      "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+    },
+    {
+      "document_id": "cassa-edile-basilicata-matera-costo-2026-03",
+      "title": "Costo mano d'opera edile in vigore nella provincia di Matera dal 01/03/2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/COSTO-MANO-DOPERA.pdf",
+      "sha256": "c5f9815289aa89812dc9e95f3de37bff4b1f2a3ba56ce918018a30a066dcc665"
+    },
+    {
+      "document_id": "cassa-edile-basilicata-contributi-2026-01",
+      "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+      "kind": "tabella_retributiva",
+      "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+      "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+    },
+    {
+      "document_id": "accordo-fnape-2018-01-31",
+      "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+      "kind": "associazione",
+      "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+      "published_on": "2018-01-31",
+      "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+    }
+  ],
+  "elements": [
+    {
+      "code": "its",
+      "description": "Indennità territoriale di settore, operai. Indennità territoriale di settore (CCNL art. 12 nota verbale; art. 24 point 3): per hour of ordinary work and of paid festività, in the base of the riposi annui 4.95% and of the Cassa Edile 18.5%, and in the TFR base (art. 33).",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "percentage_base": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.13",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-2025-02",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+                    "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 6,17 € 2,96 € 1,13"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.13",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+                    "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 6,46 € 2,96 € 1,13"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-2025-02",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+                    "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 7,22 € 2,99 € 1,30"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+                    "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 7,56 € 2,99 € 1,30"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-2025-02",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+                    "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 8,02 € 3,00 € 1,45"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.45",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+                    "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 8,40 € 3,00 € 1,45"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-2025-02",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+                    "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 8,64 € 3,01 € 1,54"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.54",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+                    "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 9,04 € 3,01 € 1,54"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "1.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-2025-02",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+                    "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 5,54 € 2,46 € 1,00"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "1.00",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+                    "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 5,80 € 2,46 € 1,00"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "value": "0.89",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-2025-02",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+                    "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 4,94 € 2,46 € 0,89"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-02-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "0.89",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+                    "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+                    "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+                  },
+                  "page": "1",
+                  "section": "Tabella dei minimi di paga orari, provincia di Matera",
+                  "quote": "€ 5,17 € 2,46 € 0,89"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-matera-2025-02",
+            "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° febbraio 2025",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/TABELLE-PAGA-1-FEBBRAIO-2025.pdf",
+            "sha256": "92133370fe8fae806296d24a1ce7d851e009e2d873eeefe5449836e1981f0206"
+          },
+          "page": "1",
+          "section": "Tabella dei minimi di paga orari, provincia di Matera",
+          "quote": "€ 6,17 € 2,96 € 1,13"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "premio_produzione",
+      "description": "Premio di produzione, impiegati e quadri (the pages of February 2025 print the same). Premio di produzione (CCNL art. 44 n. 5): monthly, in the tredicesima and the premio annuo (artt. 63-64, elements 1-15 of art. 44) and in the TFR base (art. 72).",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "extra_months": true,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "179.37",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+                    "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+                    "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+                  },
+                  "page": "1",
+                  "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+                  "quote": "€ 512,87 € 179,37"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "209.13",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+                    "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+                    "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+                  },
+                  "page": "1",
+                  "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+                  "quote": "€ 516,43 € 209,13"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "232.02",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+                    "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+                    "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+                  },
+                  "page": "1",
+                  "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+                  "quote": "€ 519,16 € 232,02"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "249.83",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+                    "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+                    "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+                  },
+                  "page": "1",
+                  "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+                  "quote": "€ 521,25 € 249,83"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "273.83",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+                    "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+                    "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+                  },
+                  "page": "1",
+                  "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+                  "quote": "€ 523,35 € 273,83"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "328.55",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+                    "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+                    "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+                  },
+                  "page": "1",
+                  "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+                  "quote": "€ 529,63 € 328,55"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-02-01",
+              "valid_until": "2026-03-01",
+              "gap_kind": "missing"
+            },
+            {
+              "valid_from": "2026-03-01",
+              "valid_until": null,
+              "value": "361.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+                    "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+                    "kind": "tabella_retributiva",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+                    "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+                  },
+                  "page": "1",
+                  "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+                  "quote": "€ 533,82 € 361,32"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-03-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-matera-impiegati-2026-03",
+            "title": "Cassa Edile Basilicata: stipendi minimi mensili impiegati, provincia di Matera, dal 1° marzo 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/IMP.pdf",
+            "sha256": "12e1e1fc0d425698e79f6f0884f1bc36aea3dc52c88a1aa44c3cd0f11333e4ba"
+          },
+          "page": "1",
+          "section": "Stipendi minimi mensili impiegati, provincia di Matera",
+          "quote": "€ 512,87 € 179,37"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-03-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR operai per hour, 4%, October to September. Elemento variabile della retribuzione (CCNL artt. 12 and 38): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included. At most 173 hours a month (CCNL art. 38, coordinated text of 2025, PDF p. 39).",
+      "kind": "hourly_allowance",
+      "month_hours_cap": 173,
+      "categories": [
+        "operaio"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio comune € 0,23"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "0.23",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio comune € 0,23"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio qualificato € 0,27"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "0.27",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio qualificato € 0,27"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "0.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio specializzato € 0,30"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "0.30",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio specializzato € 0,30"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio IV° Livello € 0,32"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "0.32",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Operaio IV° Livello € 0,32"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "0.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Custodi,guardiani, portinai,fattorini,usceri € 0,21"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "0.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Custodi,guardiani, portinai,fattorini,usceri € 0,21"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "0.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Custodi,portinai,guardiani con alloggio € 0,18"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "0.18",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "Custodi,portinai,guardiani con alloggio € 0,18"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confindustria-basilicata-evr-2025",
+            "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+            "kind": "associazione",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+            "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+          },
+          "page": "2",
+          "section": "Tabella A, imprese con entrambi i parametri positivi",
+          "quote": "Operaio comune € 0,23"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "evr",
+      "description": "EVR impiegati e quadri, monthly, 4%, October to September. Elemento variabile della retribuzione (CCNL artt. 12 and 38): the provincial amount, owed in full when both company indicators are equal or positive; a company with negative indicators pays a reduced amount or none after the procedure of art. 38, which the engine does not read. No incidence on any institute, TFR included.",
+      "kind": "monthly_allowance",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "tfr_relevant": false,
+      "amount_by_level": {
+        "1": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "39.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "I° Livello € 39,49"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "39.49",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "I° Livello € 39,49"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "46.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "II° Livello € 46,21"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "46.21",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "II° Livello € 46,21"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "51.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "III° Livello € 51,34"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "51.34",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "III° Livello € 51,34"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "55.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "IV° Livello € 55,29"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "55.29",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "IV° Livello € 55,29"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "59.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "V° Livello € 59,24"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "59.24",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "V° Livello € 59,24"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "71.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "VI° Livello € 71,09"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "71.09",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "VI° Livello € 71,09"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        },
+        "7": {
+          "periods": [
+            {
+              "valid_from": "2025-10-01",
+              "valid_until": "2026-10-01",
+              "value": "78.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2025",
+                    "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+                    "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "VII° Livello € 78,99"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2025-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-10-01",
+              "valid_until": "2027-10-01",
+              "value": "78.99",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "confindustria-basilicata-evr-2026",
+                    "title": "Confindustria Basilicata, circolare 126 del 1 dicembre 2026: erogazione EVR 2026",
+                    "kind": "associazione",
+                    "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/12/circ126.pdf",
+                    "sha256": "09690955bf2826fca0995c5545babdc6c29939b9bcaf1011081ef8642111d462"
+                  },
+                  "page": "2",
+                  "section": "Tabella A, imprese con entrambi i parametri positivi",
+                  "quote": "VII° Livello € 78,99"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-26T10:30:00Z",
+                  "effective_from": "2026-10-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-26T10:30:00Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+                }
+              }
+            },
+            {
+              "valid_from": "2027-10-01",
+              "valid_until": null,
+              "gap_kind": "missing"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "confindustria-basilicata-evr-2025",
+            "title": "Confindustria Basilicata, circolare 169/2025: verifica dell'EVR 2025",
+            "kind": "associazione",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2025/12/Circ.-169-2025-Verifica-EVR-2025.pdf",
+            "sha256": "10fd9250af827a210344156a12db73a0167f46855fbf4efbf195f6bf43eb4089"
+          },
+          "page": "2",
+          "section": "Tabella A, imprese con entrambi i parametri positivi",
+          "quote": "I° Livello € 39,49"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-10-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "mensa",
+      "description": "Indennità sostitutiva di mensa operai, 0.33 EUR an hour (art. 12 of the agreement of 2016, from 1 January 2019). Owed only when the employer runs no canteen or equivalent service.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.33",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-matera-costo-2026-03",
+                  "title": "Costo mano d'opera edile in vigore nella provincia di Matera dal 01/03/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/COSTO-MANO-DOPERA.pdf",
+                  "sha256": "c5f9815289aa89812dc9e95f3de37bff4b1f2a3ba56ce918018a30a066dcc665"
+                },
+                "page": "1",
+                "section": "Tabella n. 1/2026, riga 9",
+                "quote": "indennità sostitutiva di mensa € 0,3300"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-matera-costo-2026-03",
+            "title": "Costo mano d'opera edile in vigore nella provincia di Matera dal 01/03/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/COSTO-MANO-DOPERA.pdf",
+            "sha256": "c5f9815289aa89812dc9e95f3de37bff4b1f2a3ba56ce918018a30a066dcc665"
+          },
+          "page": "1",
+          "section": "Tabella n. 1/2026, riga 9",
+          "quote": "indennità sostitutiva di mensa € 0,3300"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "trasporto",
+      "description": "Indennità sostitutiva di trasporto operai, 0.15 EUR an hour (art. 13 of the agreement of 2016, from 1 January 2018). The further 1% or 2% of the sites out of the towns is stated by the employer.",
+      "kind": "hourly_allowance",
+      "categories": [
+        "operaio"
+      ],
+      "value": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": null,
+            "value": "0.15",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-matera-costo-2026-03",
+                  "title": "Costo mano d'opera edile in vigore nella provincia di Matera dal 01/03/2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/COSTO-MANO-DOPERA.pdf",
+                  "sha256": "c5f9815289aa89812dc9e95f3de37bff4b1f2a3ba56ce918018a30a066dcc665"
+                },
+                "page": "1",
+                "section": "Tabella n. 1/2026, riga 8",
+                "quote": "indennità di trasporto € 0,1500"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2025-02-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-matera-costo-2026-03",
+            "title": "Costo mano d'opera edile in vigore nella provincia di Matera dal 01/03/2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/COSTO-MANO-DOPERA.pdf",
+            "sha256": "c5f9815289aa89812dc9e95f3de37bff4b1f2a3ba56ce918018a30a066dcc665"
+          },
+          "page": "1",
+          "section": "Tabella n. 1/2026, riga 8",
+          "quote": "indennità di trasporto € 0,1500"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "cassa_edile_contributi",
+      "description": "Contributo contrattuale Cassa Edile, 2.25% in two shares (Cassa Edile Basilicata)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01875",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-contributi-2026-01",
+                  "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+                  "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+                },
+                "page": "1",
+                "section": "Contributo contrattuale",
+                "quote": "Contributo contrattuale Cassa Edile Matera 1,875% 0,375% 2,250%"
+              },
+              "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'. The table names Matera; the accord of 17 October 2025 sets the same rates for the region.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "employee_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.00375",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-contributi-2026-01",
+                  "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+                  "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+                },
+                "page": "1",
+                "section": "Contributo contrattuale",
+                "quote": "Contributo contrattuale Cassa Edile Matera 1,875% 0,375% 2,250%"
+              },
+              "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'. The table names Matera; the accord of 17 October 2025 sets the same rates for the region.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-contributi-2026-01",
+            "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+            "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+          },
+          "page": "1",
+          "section": "Contributo contrattuale",
+          "quote": "Contributo contrattuale Cassa Edile Matera 1,875% 0,375% 2,250%"
+        },
+        "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'. The table names Matera; the accord of 17 October 2025 sets the same rates for the region.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "ape",
+      "description": "Anzianità Professionale Edile (Cassa Edile Basilicata)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.018",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-contributi-2026-01",
+                  "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+                  "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+                },
+                "page": "1",
+                "section": "Contributo contrattuale",
+                "quote": "Anzianità Professionale Edile 1,800% 0,000% 1,800%"
+              },
+              "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'. The regional rate of Allegato 49 is 2.11%: the accord of 17 October 2025 of the region takes the other 0.31% from the reserves of the Casse.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "floor": {
+        "base": "1875.56",
+        "started_after": 13,
+        "ended_before": 19,
+        "absence_hours": "60",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "accordo-fnape-2018-01-31",
+              "title": "Accordo nazionale 31 gennaio 2018 sul contributo APE e sul contributo minimo (ANCE, ACI PL, ANAEPA, CNA, FIAE, CLAAI, Feneal, Filca, Fillea), con il documento della Commissione APE del 13 dicembre 2017",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/VILLANI/AccNazFnape31gennaio18.pdf",
+              "published_on": "2018-01-31",
+              "sha256": "824931631ee496bc1e0b7552d995fa6248e828736f8cdeab4651211b1ac0bd00"
+            },
+            "page": "2, 6",
+            "section": "Punto 4 e tabella 2",
+            "quote": "conferma che il contributo minimo di cui sopra non si applicherà nei seguenti casi: inizio rapporti di lavoro successivo al giorno 13 del mese; termine rapporto di lavoro antecedente il giorno 19 del mese; assenza di durata complessiva non inferiore a 60 ore nello stesso mese per cassa integrazione, malattia e infortunio, ferie e permessi retribuiti (nei limiti, rispettivamente, di 160 e 88 ore annue), ore denunciate ad altre Casse Edili."
+          },
+          "transformation": "The least contribution is 34 euro, on the regional 2.11% (accord of 17 October 2025: 'CONTRIBUTO MINIMO APE € 34'): 1,600 x 2.11 / 1.80 is 1,875.56. Least A.P.E. contribution of a month for each worker, on 160 hours from 1 October 2024 (Allegato 34 of the coordinated text of 2025, PDF p. 296: 'Tale contributo minimo sarà elevato a 150 ore dal 1° ottobre 2023 e a 160 ore dal 1° ottobre 2024'). The accord turns the hours into euro at 10.00 an hour: tabella 2 gives 30.00 for 2.5%, 36.00 for 3.0%, 42.00 for 3.5% on 120 hours, so 160 hours are 1,600 euro times the rate, rounded to the euro. The Casse print the same sums: 45 euro at 2.80% (Torino) and 2.83% (Brescia) and 36 at 2.24% (Bari). Point 4 has no reduction for a part time: the minimum is whole. The absences are read as the hours of the worker's own week the run does not pay; the caps of 160 and 88 hours a year and an unjustified absence are not seen.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-24T18:49:53Z",
+            "effective_from": "2024-10-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-24T18:49:53Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-24-ai-edilizia-ance-fnape"
+          }
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-contributi-2026-01",
+            "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+            "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+          },
+          "page": "1",
+          "section": "Contributo contrattuale",
+          "quote": "Anzianità Professionale Edile 1,800% 0,000% 1,800%"
+        },
+        "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'. The regional rate of Allegato 49 is 2.11%: the accord of 17 October 2025 of the region takes the other 0.31% from the reserves of the Casse.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "formazione_sicurezza",
+      "description": "Formedil, scuola edile e C.P.T. (Cassa Edile Basilicata)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-contributi-2026-01",
+                  "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+                  "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+                },
+                "page": "1",
+                "section": "Contributo contrattuale",
+                "quote": "Formedil 1,000% 0,000% 1,000%"
+              },
+              "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-contributi-2026-01",
+            "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+            "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+          },
+          "page": "1",
+          "section": "Contributo contrattuale",
+          "quote": "Formedil 1,000% 0,000% 1,000%"
+        },
+        "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "fondo_qualificazione_settore",
+      "description": "Fondo territoriale (Cassa Edile Basilicata)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-contributi-2026-01",
+                  "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+                  "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+                },
+                "page": "1",
+                "section": "Contributo contrattuale",
+                "quote": "Fondo territoriale 0,200% 0,000% 0,200%"
+              },
+              "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-contributi-2026-01",
+            "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+            "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+          },
+          "page": "1",
+          "section": "Contributo contrattuale",
+          "quote": "Fondo territoriale 0,200% 0,000% 0,200%"
+        },
+        "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "rlst",
+      "description": "Fondo R.L.S.T. (Cassa Edile Basilicata)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.0035",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-contributi-2026-01",
+                  "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+                  "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+                },
+                "page": "1",
+                "section": "Contributo contrattuale",
+                "quote": "Fondo R.L.S.T. 0,350% 0,000% 0,350%"
+              },
+              "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-contributi-2026-01",
+            "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+            "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+          },
+          "page": "1",
+          "section": "Contributo contrattuale",
+          "quote": "Fondo R.L.S.T. 0,350% 0,000% 0,350%"
+        },
+        "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    },
+    {
+      "code": "fondo_prepensionamenti",
+      "description": "Fondo prepensionamento (Cassa Edile Basilicata)",
+      "kind": "fund_rate",
+      "categories": [
+        "operaio"
+      ],
+      "employer_rate": {
+        "periods": [
+          {
+            "valid_from": "2025-02-01",
+            "valid_until": "2026-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.002",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cassa-edile-basilicata-contributi-2026-01",
+                  "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+                  "kind": "tabella_retributiva",
+                  "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+                  "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+                },
+                "page": "1",
+                "section": "Contributo contrattuale",
+                "quote": "Fondo prepensionamento 0,200% 0,000% 0,200%"
+              },
+              "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-26T10:30:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-26T10:30:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+              }
+            }
+          }
+        ]
+      },
+      "rate_allowances": [
+        "CONTINGENZA",
+        "EDR",
+        "its"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-contributi-2026-01",
+            "title": "Cassa Edile Basilicata: accantonamenti e contributi in vigore da gennaio 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/01/Tabella-Contributi-012026.pdf",
+            "sha256": "da86e172a1db39de5689510731704fd44c247604b42f421cc324b3f7a2145045"
+          },
+          "page": "1",
+          "section": "Contributo contrattuale",
+          "quote": "Fondo prepensionamento 0,200% 0,000% 0,200%"
+        },
+        "transformation": "Base of the table: 'Paga base, contingenza, indennità territoriale di settore, elemento economico territoriale, edr per le ore lavorate e festività'.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2026-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    }
+  ],
+  "caller_stated": [
+    {
+      "code": "mensa",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
+    },
+    {
+      "code": "trasporto",
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
+    }
+  ],
+  "counted_allowances": [
+    {
+      "code": "EDR",
+      "percentages": [
+        "RIPOSI_ANNUI",
+        "CASSA_EDILE"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cassa-edile-basilicata-matera-operai-2026-03",
+            "title": "Cassa Edile Basilicata: minimi di paga orari operai, provincia di Matera, dal 1° marzo 2026",
+            "kind": "tabella_retributiva",
+            "url": "https://www.cassaedilebasilicata.it/wp-content/uploads/2026/03/OPE.pdf",
+            "sha256": "d63a121024a16d4baf13fafb79787b22c4fe07836470229e2406845e32e1da03"
+          },
+          "page": "1",
+          "section": "Percentuali del 4,95% e del 18,50%",
+          "quote": "operaio qualificato € 7,56 € 2,99 € 1,30 € 0,06 € 11,91 € 2,20 € 0,59"
+        },
+        "transformation": "Art. 24 point 3 of the CCNL does not name the EDR, and its note keeps the 'eventuali specifiche discipline in atto a livello locale'. Here both are on TOTALE1, with the EDR: 11.91 at level 2 gives 2.20 and 0.59. The contributions table of the same Cassa (January 2026) lists the base of the 18.5% without the EDR; the pay table is followed, the higher of the two.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-26T10:30:00Z",
+          "effective_from": "2025-02-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-26T10:30:00Z",
+          "verification_status": "verified",
+          "review_id": "2026-12-26-ai-edilizia-provincial-tables-5"
+        }
+      }
+    }
+  ]
+}

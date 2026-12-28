@@ -104,6 +104,17 @@
       ]
     },
     {
+      "id": "annual_leave",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 91",
+      "requirement_ids": [
+        "annual_leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 47,
+      "quote": "i periodi in cui non è dovuta, a carico del datore di lavoro, retribuzione"
+    },
+    {
       "id": "apprenticeship",
       "variant": "absence_extension",
       "clause": "Articolo 28",
@@ -1072,6 +1083,17 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Articolo 142",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 74,
+      "quote": "saranno detratti i ratei relativi ai"
+    },
+    {
       "id": "transfer_allowance",
       "variant": "family_and_nonfamily",
       "clause": "Articolo 116",
@@ -1113,6 +1135,17 @@
       "quote": "il datore di lavoro è tenuto a corrispondere\nl'intera retribuzione per la giornata in cui avviene l'infortunio e una indennità pari al 60% (sessanta per\ncento) della normale retribuzione giornaliera per i tre giorni successivi",
       "requirement_ids": [
         "workplace_injury_initial_60_then_75"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 123",
+      "text": 0,
+      "page": 66,
+      "quote": "il datore di lavoro è tenuto a corrispondere\nl'intera retribuzione per la giornata in cui avviene l'infortunio e una indennità pari al 60% (sessanta per\ncento) della normale retribuzione giornaliera per i tre giorni successivi",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
       ]
     },
     {
@@ -1894,6 +1927,6 @@
       "reason": "The protected choice of workplace and prohibition on transfer without consent concern job placement, not an additional monetary allowance; paid disability leave is inventoried separately."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "The signed CCNL of February 2024 (78 pages) and the official printing of April 2026 with Annexes A-F (162 pages) read and decided by hand, page by page, every decision reconciled with a census row or a quoted exclusion. Not certified: in both texts the printed totals of the Confedertecnica table differ from the sum of their components."
+  "perimeter_verified": true,
+  "perimeter_reason": "The signed CCNL of February 2024 (78 pages) and the official printing of April 2026 with Annexes A-F (162 pages) read and decided by hand, page by page, every decision reconciled with a census row or a quoted exclusion. In the tables of art. 140 (PDF pp. 124-126) the total printed for the staff of Confedertecnica is above the sum of its parts by 0.06 EUR at level 2 and 0.10 at level 3S in the first three tranches, and equal to it from 1 December 2026: the sum of the parts is paid, minimo and element of art. 141 (PDF p. 128), as the last table does."
 }

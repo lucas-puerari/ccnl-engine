@@ -231,6 +231,34 @@ def test_unpaid_days_have_no_employer_hourly_payment(kind: SickDayKind) -> None:
     ) == Decimal(0)
 
 
+def test_a_missed_check_takes_the_share_of_each_day() -> None:
+    """INPS days 4 to 6 at 0.3795 x 10 x 40/6 = 25.30: none, half and whole."""
+    segment = SickDaySegment(
+        first=date(2026, 3, 3),
+        last=date(2026, 3, 5),
+        first_index=4,
+        kind=SickDayKind.INDEMNIFIED,
+        inps_rate=Decimal("0.5"),
+        worker_rate=Decimal("0.5"),
+    )
+    shares = {
+        (4, date(2026, 3, 3)): Decimal(0),
+        (5, date(2026, 3, 4)): Decimal("0.5"),
+        (6, date(2026, 3, 5)): Decimal(1),
+    }
+    paid = hourly_employer_pay(
+        _hourly_rule(),
+        segment,
+        MonthlyPayChain(Decimal(1730), Decimal(0), ()),
+        Decimal(173),
+        Decimal(40),
+        frozenset(),
+        30,
+        kept=lambda index, day: shares[index, day],
+    )
+    assert paid == Decimal("37.95")
+
+
 def test_hourly_exclusion_leaves_inps_advance_unchanged() -> None:
     """EUR 5.00 advanced by INPS stays EUR 5.00; excluded employer pays zero."""
     day = date(2026, 3, 2)
@@ -284,24 +312,24 @@ def test_unjustified_absence_of_the_month_before_reduces_the_treatment(
 
 
 @pytest.mark.parametrize(
-    ("divisor", "hours", "share"),
+    ("reduces", "divisor", "hours", "share"),
     [
-        (None, Decimal(8), Decimal(1)),
-        (Decimal(173), None, Decimal(1)),
-        (Decimal(173), Decimal(0), Decimal(1)),
-        (Decimal(208), Decimal(52), Decimal("0.75")),
-        (Decimal(173), Decimal(173), Decimal(0)),
-        (Decimal(173), Decimal(500), Decimal(0)),
+        (False, Decimal(173), Decimal(8), Decimal(1)),
+        (True, Decimal(173), None, Decimal(1)),
+        (True, Decimal(173), Decimal(0), Decimal(1)),
+        (True, Decimal(208), Decimal(52), Decimal("0.75")),
+        (True, Decimal(173), Decimal(173), Decimal(0)),
+        (True, Decimal(173), Decimal(500), Decimal(0)),
     ],
 )
 def test_the_reduction_share_of_the_treatment(
-    divisor: Decimal | None, hours: Decimal | None, share: Decimal
+    *, reduces: bool, divisor: Decimal, hours: Decimal | None, share: Decimal
 ) -> None:
-    """One less the hours over the divisor, never below zero."""
-    spec = _hourly_rule().model_copy(update={"absence_reduction_divisor": divisor})
-    assert spec.reduction(hours) == share
+    """One less the hours over the worker's divisor, never below zero."""
+    spec = _hourly_rule().model_copy(update={"absence_reduction": reduces})
+    assert spec.reduction(hours, divisor) == share
 
 
-def test_the_ance_operai_reduce_by_173() -> None:
-    """The bundle states the divisor of Art. 26 for the operai."""
-    assert _hourly_rule().absence_reduction_divisor == Decimal(173)
+def test_the_ance_operai_have_the_reduction() -> None:
+    """The bundle states the reduction of Art. 26 for the operai."""
+    assert _hourly_rule().absence_reduction

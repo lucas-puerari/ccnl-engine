@@ -13,23 +13,23 @@ the repository and
 by slug or CNEL code: the same value the run reports in `result.rulesets`.
 
 ```python
+from ccnl_engine import PayrollEngine
+
 engine = PayrollEngine.bundled(mode="operational")
 ruleset = engine.inspect_ruleset("commercio-confcommercio")
-if not ruleset.is_production:
-    print(ruleset.readiness, ruleset.confidence)  # the run of this CCNL is blocked
+if not ruleset.is_verified:
+    print(ruleset.readiness)  # the run of this CCNL is blocked
 ```
 
 | `RulesetAssurance` field | Meaning |
 |---|---|
 | `identity` | `RulesetIdentity`: id, version, validity, source and `source_hash` |
 | `kind` | `RulesetKind`: `ccnl`, `tax`, `inps` or `surtax`, set by the loader |
-| `readiness` | `RulesetReadiness` for a CCNL; `None` when the kind tracks no tier |
-| `confidence` | `VerificationStatus`: the CCNL `verification.confidence`, or the identity `verification_status` |
-| `confidence_contradicts_readiness` | `True` when a `reviewed` or `production` tier lacks a `verified` confidence |
-| `is_production` | `production` and a confidence that agrees |
+| `readiness` | `RulesetReadiness` for a CCNL; `None` when the kind tracks no level |
+| `is_verified` | `True` when an AI model or a person checked the values (`ai_verified`, `human_verified`) |
 | `review_due` | Day the next review of a CCNL is due (`verification.review_due`); `None` for the other kinds |
 | `review_overdue(day)` | `True` when `review_due` is before `day`; an `operational` run paid after it is blocked |
-| `axes` | `AssuranceAxes` of a CCNL (`source_checked`, `externally_compared`, `program_compared`, `human_signed_off`); `None` for the other kinds |
+| `axes` | `AssuranceAxes` of a CCNL (`externally_compared`, `program_compared`); `None` for the other kinds |
 
 `ContractSummary.validity` is the `ValidityWindow` (`first_day`,
 `last_day`, both included, `last_day` `None` when open-ended) on which every
@@ -43,6 +43,9 @@ on 1 June): a competence or tax year of theirs from January is partial (see
 [Results](ccnl_engine.md#results)).
 
 ```python
+from ccnl_engine import PayrollEngine
+
+engine = PayrollEngine.bundled()
 (anas,) = (c for c in engine.list_contracts() if c.ccnl_id == "anas")
 anas.validity.first_day  # → datetime.date(2026, 3, 1)
 ```
@@ -61,6 +64,10 @@ keep the CCNLs of one family, in the bundle and in a custom repository
 alike; an id the catalog does not hold raises `InvalidInputError`.
 
 ```python
+from ccnl_engine import PayrollEngine
+from ccnl_engine.catalog import list_families
+
+engine = PayrollEngine.bundled()
 for family in list_families():
     print(family.id, family.name)
 engine.list_contracts(family="edilizia")  # the five construction CCNLs
@@ -95,8 +102,6 @@ engine.list_contracts(family="edilizia")  # the five construction CCNLs
 ::: ccnl_engine.catalog.RulesetReadiness
 
 ::: ccnl_engine.catalog.ValidityWindow
-
-::: ccnl_engine.catalog.VerificationStatus
 
 ::: ccnl_engine.catalog.get_ccnl
 

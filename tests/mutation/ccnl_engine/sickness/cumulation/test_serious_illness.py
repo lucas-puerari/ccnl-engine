@@ -7,10 +7,12 @@ over 24 months.  A serious illness (INPS circ. 95/2016) is paid in full for
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
@@ -82,6 +84,28 @@ def test_serious_illness_is_paid_in_full_outside_the_comporto(
     assert (ccnl.rate, ccnl.beyond_comporto) == (rate, beyond)
 
 
+@pytest.mark.parametrize(("day", "rate"), [(546, _ONE), (547, Decimal(0))])
+def test_the_months_of_a_serious_illness_are_of_the_calendar(
+    day: int, rate: Decimal
+) -> None:
+    """Eighteen months from 1 January 2026 end on 30 June 2027, day 546."""
+    rule = SeriousIllnessRule(
+        full_pay_days=540, full_pay_months=18, outside_comporto=True
+    )
+    treatment = replace(
+        _treatment(True),
+        cumulation=_CUMULATION.model_copy(update={"serious_illness": rule}),
+    )
+    assert treatment.day(day, _START + timedelta(days=day - 1)).rate == rate
+
+
+def test_the_months_restate_the_days() -> None:
+    """Months alone are refused; without either no day is in full."""
+    with pytest.raises(ValidationError, match="restates full_pay_days"):
+        SeriousIllnessRule(full_pay_months=18)
+    assert not SeriousIllnessRule().in_full_on(_START, _START)
+
+
 def test_earlier_serious_episodes_leave_the_window() -> None:
     """An earlier serious illness is not summed into the comporto."""
     earlier = SicknessEpisode(
@@ -96,3 +120,28 @@ def test_the_fact_must_be_a_bool() -> None:
     """``serious_illness`` is a bool or unstated."""
     with pytest.raises(InvalidInputError, match="serious_illness"):
         SicknessEpisode("e", _START, _START, serious_illness="yes")  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("serious", "rate"), [(True, Decimal("0.75")), (False, _HALF), (None, _HALF)]
+)
+def test_the_steps_of_a_serious_illness(serious: bool | None, rate: Decimal) -> None:
+    """Day 200: past 90 days in full at half, past 180 of a serious one at 75%."""
+    band = SicknessSeniorityBand(
+        seniority_months_from=0,
+        full_pay_days=90,
+        serious_full_pay_days=180,
+        comporto_days=365,
+        steps=(SicknessDayBand(day_from=91, day_until=None, integration_rate=_HALF),),
+        serious_steps=(
+            SicknessDayBand(
+                day_from=181, day_until=None, integration_rate=Decimal("0.75")
+            ),
+        ),
+    )
+    cumulation = SicknessCumulation(
+        window_years=2, reduced_integration_rate=Decimal(0), bands=(band,)
+    )
+    treatment = replace(_treatment(serious), cumulation=cumulation)
+
+    assert treatment.day(200, _START + timedelta(days=199)).rate == rate

@@ -15,6 +15,7 @@ from ccnl_engine.assurance.ruleset.services import run_rulesets
 from ccnl_engine.balance.closing.services import RunOutcome, closing_state
 from ccnl_engine.capability.registry.services import capability_report, case_facts
 from ccnl_engine.compensation.entry.absences import entry_absences
+from ccnl_engine.compensation.home_work.validators import home_work_issues
 from ccnl_engine.compensation.meal.services import meal_benefit_issue
 from ccnl_engine.compensation.proration.holiday import paid_holiday_issue
 from ccnl_engine.compensation.renewal_minimum.services import renewal_minimum
@@ -29,10 +30,7 @@ from ccnl_engine.contribution.additional_ivs.services import additional_ivs_issu
 from ccnl_engine.contribution.base.other_employment.services import (
     other_employers_issue,
 )
-from ccnl_engine.contribution.minimum_base.services import (
-    extra_month_issue,
-    minimum_base_issue,
-)
+from ccnl_engine.contribution.minimum_base.notice.services import minimum_base_issues
 from ccnl_engine.contribution.naspi.services import naspi_issue
 from ccnl_engine.contribution.rate.rules import category_rate_issue
 from ccnl_engine.decision.models import CalculationIssue
@@ -47,6 +45,7 @@ from ccnl_engine.extra_month.decision.services import accrual_issue, run_accrual
 from ccnl_engine.extra_month.insurer.services import recorded_ratei
 from ccnl_engine.extra_month.liquidation.services import settlement_issues
 from ccnl_engine.extra_month.progress.services import run_extra_month_progress
+from ccnl_engine.fund.contractual.deferral.rules import deferral_issue
 from ccnl_engine.fund.health.run import run_funds
 from ccnl_engine.fund.solidarity.coverage import solidarity_coverage_issue
 from ccnl_engine.ledger.models import AccountKind
@@ -56,8 +55,7 @@ from ccnl_engine.period.payslip.services import check_net_covered, run_facts
 from ccnl_engine.period.result.rules import employer_cost
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.reconciliation.validators import check_period
-from ccnl_engine.seniority.services import run_seniority
-from ccnl_engine.severance.advance.rules import advances_of_run
+from ccnl_engine.seniority.promotion.services import seniority_issues
 from ccnl_engine.severance.revaluation.services import tfr_revaluation_issues
 from ccnl_engine.termination.notice.deferral.rules import notice_spans
 from ccnl_engine.variable_pay.benefit.results import BenefitBreakdown
@@ -119,7 +117,7 @@ def _closing(
             uncomputed=ctx.request.uncovered_runs,
             windows=recorded_ratei(ctx, run_windows(ctx), events.totals.insurer_ratei),
             notice_spans=notice_spans(ctx),
-            tfr_advances=advances_of_run(ctx),
+            tfr_advances=events.totals.tfr_advances,
         ),
     )
 
@@ -127,12 +125,9 @@ def _closing(
 def _chainable(ctx: RunContext) -> bool:
     """Return whether a later run can open with the closing state of the run.
 
-    It cannot when the run opened without the history of the employment,
-    or when it is the conguaglio of a withholding agent and the request
-    omits the residence: the surtax of the tax year is then undetermined,
-    so the conguaglio withholds no saldo, opens no installment and no municipal
-    acconto for the next year (D.Lgs. 446/1997 art. 50 c. 4, D.Lgs. 360/1998
-    art. 1 cc. 4-5) and drops the acconto carried, which the saldo absorbs.
+    Not when the opening history is missing or the conguaglio has no
+    residence for the surtax (D.Lgs. 446/1997 art. 50 c. 4;
+    D.Lgs. 360/1998 art. 1 cc. 4-5).
 
     Returns:
         ``False`` when the closing state misses part of the history.
@@ -159,9 +154,8 @@ def _input_issues(
     """Return the issues of the facts and rules the run read.
 
     Returns:
-        The issues of the employment facts, the proration, the INPS amounts,
-        the opening state, the TFR revaluation and the renewal regime on the
-        minimo, in the order listed below, when raised.
+        The issues of the facts, the amounts, the opening state, the TFR
+        revaluation and the renewal regime, in the order below, when raised.
     """
     ivs = amounts.ivs_ceiling
     base = amounts.inps_base(ctx.monthly_gross + events.totals.inps_base)
@@ -170,16 +164,17 @@ def _input_issues(
         category_rate_issue(
             ctx.contract.year_rules, ctx.request.contract_type, ctx.worker_category
         ),
-        run_seniority(ctx).issue(),
+        *seniority_issues(ctx),
         *fact_issues(ctx),
         pension_fund_issue(ctx),
+        deferral_issue(ctx),
         accrual_issue(ctx),
         ctx.proration.issue(),
         paid_holiday_issue(ctx),
         *service_percentage_issues(ctx),
+        *home_work_issues(ctx),
         meal_benefit_issue(ctx),
-        minimum_base_issue(amounts.minimum_base),
-        extra_month_issue(ctx, amounts.minimum_base),
+        *minimum_base_issues(ctx, amounts.minimum_base),
         naspi_issue(ctx),
         None if ivs is None else ivs.issue(),
         additional_ivs_issue(ctx),
@@ -241,12 +236,16 @@ def _result(
         + _input_issues(ctx, events, amounts)
         + missing_source_issues(sources)
     )
+    fund = ctx.contract.ccnl.parameters.occupational_fund
     return PeriodResult(
         period_id=ctx.request.period_id,
         payment_date=ctx.request.payment_date,
         period_gross=_sum_ledger(entries, AccountKind.CASH_EARNINGS),
         period_net=run_net(entries),
-        period_employer_cost=employer_cost(entries),
+        period_employer_cost=employer_cost(
+            entries,
+            occupational_tfr=bool(fund and fund.tfr_employer),
+        ),
         unpaid_absence_deduction=_sum_ledger(entries, AccountKind.EMPLOYEE_DEDUCTIONS),
         closing_state=closing,
         pay_items=posted.pay_items + events.items + somma.items + carried.items,

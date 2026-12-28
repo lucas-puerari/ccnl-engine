@@ -14,14 +14,12 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.insured.base.rules import leave_base
 from ccnl_engine.absence.insured.days.rules import deducted_days
-from ccnl_engine.absence.insured.handlers import (
-    _INTEGRATION,
-    _decision,
-    _no_quota,
-    _span,
-)
+from ccnl_engine.absence.insured.handlers import _INTEGRATION, _decision, _span
+from ccnl_engine.absence.insured.issue.rules import no_quota
 from ccnl_engine.absence.insured.paternity.rules import employer_split, paternity_pay
 from ccnl_engine.absence.insured.posting.services import post_lines
+from ccnl_engine.absence.payer.rules import day_cover
+from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.inputs import PaternityLeaveEvent
@@ -53,7 +51,7 @@ def _handle_paternity_leave(
     terms = ctx.insured
     span = _span(event, terms, PATERNITY)
     if terms is None or terms.pay is None:
-        return _no_quota(PATERNITY)
+        return no_quota(PATERNITY)
     base = leave_base(
         event.paternity_base_pay,
         terms,
@@ -100,5 +98,9 @@ def _handle_paternity_leave(
         )
     ]
     effect.issues = [*base.issues, *terms.payer(PATERNITY)]
+    effect.cover = day_cover(pay)
     effect.limitations = base.limitations
+    effect.tfr_delta += suspension_tfr(
+        terms, pay.units + own_units, (*days, *employer_days)
+    )
     return effect

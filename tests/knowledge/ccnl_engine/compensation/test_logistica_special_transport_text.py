@@ -114,8 +114,8 @@ def test_the_increments_stay_out_of_its_base(ccnl: str) -> None:
 
 @_BOTH
 def test_it_takes_the_place_of_the_equalisation_element(ccnl: str) -> None:
-    """The 1.5% (29.56 and 29.57) is of the firms the agreements do cover."""
-    one_and_a_half = {_STAFF: Decimal("29.56"), _TRAVEL: Decimal("29.57")}
+    """The 1.5% (30.01 and 30.32) is of the firms the agreements do cover."""
+    one_and_a_half = {_STAFF: Decimal("30.01"), _TRAVEL: Decimal("30.32")}
 
     assert _more(ccnl, "no_agreement") == one_and_a_half[ccnl]
     assert _more(ccnl, "special_transport") == _DUE[ccnl]

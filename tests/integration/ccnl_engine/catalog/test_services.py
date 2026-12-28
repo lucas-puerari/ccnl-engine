@@ -6,7 +6,6 @@ from datetime import date
 
 import pytest
 
-from ccnl_engine.agreement.metadata.review.models import ReviewIndependence
 from ccnl_engine.catalog.models import ccnl_axes
 from ccnl_engine.catalog.services import (
     inspect_ruleset,
@@ -39,45 +38,24 @@ def test_every_listed_contract_can_be_inspected() -> None:
 
 
 def test_the_axes_keep_each_kind_of_evidence_apart() -> None:
-    """Metalmeccanico is source-checked and externally compared, not signed.
+    """Metalmeccanico has an external case; Chimica has a program case.
 
-    A reviewed CCNL without a verified case (Chimica) is source-checked only; no CCNL
-    of the bundle has a human sign-off, every review is an AI review.
+    Federcasa has neither kind of comparison.
     """
     repo = BundledKnowledgeRepository()
 
     assert inspect_ruleset(repo, _METALMECCANICO).axes == AssuranceAxes(
-        source_checked=True,
         externally_compared=True,
         program_compared=False,
-        human_signed_off=False,
     )
     chimica = inspect_ruleset(repo, "chimica-farmaceutica-federchimica")
     assert chimica.axes == AssuranceAxes(
-        source_checked=True,
         externally_compared=False,
-        program_compared=False,
-        human_signed_off=False,
+        program_compared=True,
     )
-    assert not any(
-        inspect_ruleset(repo, s.ccnl_id).axes.human_signed_off  # type: ignore[union-attr]
-        for s in list_contracts(repo)
-    )
-
-
-def test_a_human_review_independent_of_the_extraction_signs_off() -> None:
-    """Only ``independence`` ``human`` sets the sign-off, not the reviewer kind."""
-    ccnl = BundledKnowledgeRepository().load_ccnl(_METALMECCANICO)
-    last = ccnl.verification.reviews[-1]
-    signed = last.model_copy(update={"independence": ReviewIndependence.HUMAN})
-    verification = ccnl.verification.model_copy(
-        update={"reviews": (*ccnl.verification.reviews[:-1], signed)}
-    )
-
-    assert not ccnl_axes(ccnl).human_signed_off
-    assert ccnl_axes(
-        ccnl.model_copy(update={"verification": verification})
-    ).human_signed_off
+    housing = ccnl_axes(repo.load_ccnl("federcasa"))
+    assert not housing.externally_compared
+    assert not housing.program_compared
 
 
 def test_slug_and_cnel_code_name_the_same_ruleset() -> None:

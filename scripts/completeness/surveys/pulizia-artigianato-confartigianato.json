@@ -24,6 +24,12 @@
       "sha256": "3b9549505ed29bae42278201160fadfb7427d07ec4113228eeb09aefb33b212e",
       "version": "CCNL 18 settembre 2014 (altra copia firmata)",
       "signed_on": "2014-09-18"
+    },
+    {
+      "url": "https://www.informaimpresa.it/wp-content/uploads/2022/11/Verbale-integrativo-2.11.2022-Tabelle-retributive-5a5.pdf",
+      "sha256": "1a90e1da0e3e69fd8f1b99c149482c3bb1ed730911e1449a4aecfaadd7ca543e",
+      "version": "Verbale integrativo 2 novembre 2022 (tabelle retributive)",
+      "signed_on": "2022-11-02"
     }
   ],
   "institutes": [
@@ -36,6 +42,17 @@
       "quote": "Per i lavoratori nuovi assunti, i dimissionari e i licenziati, la maturazione delle 32 ore avverrà secondo i criteri di\nmaturazione previsti per le ferie (in dodicesimi). La frazione di mese pari o superiore a 15 giorni sarà considerata mese\nintero.",
       "requirement_ids": [
         "annual_leave_ex_festivity_32_hours"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "first_year_twelfths",
+      "clause": "Art. 24",
+      "text": 3,
+      "page": 13,
+      "quote": "La frazione di mese superiore a 15 giorni sarà considerata mese intero",
+      "requirement_ids": [
+        "annual_leave_first_year_twelfths"
       ]
     },
     {
@@ -73,6 +90,28 @@
     },
     {
       "id": "annual_leave",
+      "variant": "holidays_in_ferie",
+      "clause": "Art. 24",
+      "text": 3,
+      "page": 13,
+      "quote": "sarà prolungato tale periodo per il\nnumero delle suddette festività",
+      "requirement_ids": [
+        "annual_leave_holidays_in_ferie"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "left_at_the_end",
+      "clause": "Art. 24",
+      "text": 3,
+      "page": 13,
+      "quote": "avrà diritto al compenso per le ferie stesse",
+      "requirement_ids": [
+        "annual_leave_left_at_the_end"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "six_days",
       "clause": "Art. 24",
       "text": 3,
@@ -80,6 +119,94 @@
       "quote": "- pari a 26 giorni lavorativi nell'ipotesi di prestazione settimanale distribuita su sei giornate.",
       "requirement_ids": [
         "annual_leave_six_days"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "end_of_the_training",
+      "clause": "Art. 58 punto 6",
+      "text": 1,
+      "page": 19,
+      "quote": "La durata massima del contratto professionalizzante è fissata",
+      "requirement_ids": [
+        "apprenticeship_end_of_the_training"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "former_periods",
+      "clause": "Art. 58 punto 5",
+      "text": 1,
+      "page": 19,
+      "quote": "La retribuzione iniziale dell'apprendista che abbia già prestato altri periodi di tirocinio",
+      "requirement_ids": [
+        "apprenticeship_former_periods"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "months_with_the_former_firm",
+      "clause": "Art. 43 c. 13",
+      "text": 3,
+      "page": 24,
+      "quote": "il\nperiodo di apprendistato già svolto",
+      "requirement_ids": [
+        "apprenticeship_months_with_the_former_firm"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "net_pay_cap",
+      "clause": "Art. 58 punto 7",
+      "text": 1,
+      "page": 21,
+      "quote": "la stessa\nregola si applica al lavoratore ex apprendista",
+      "requirement_ids": [
+        "apprenticeship_net_pay_cap"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "probation_hours_worked",
+      "clause": "Art. 58 punto 4",
+      "text": 1,
+      "page": 18,
+      "quote": "saranno retribuite le ore di lavoro\neffettivamente prestate",
+      "requirement_ids": [
+        "apprenticeship_probation_hours_worked"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "same_rules_as_the_others",
+      "clause": "Art. 58 punti 13 e 14",
+      "text": 1,
+      "page": 24,
+      "quote": "agli apprendisti trova applicazione quanto previsto in materia dal presente C.C.N.L. per i\nlavoratori qualificati",
+      "requirement_ids": [
+        "apprenticeship_same_rules_as_the_others"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "suspension_moves_the_end",
+      "clause": "Art. 58 punto 12",
+      "text": 1,
+      "page": 24,
+      "quote": "è possibile prolungare la durata del periodo di apprendistato",
+      "requirement_ids": [
+        "apprenticeship_suspension_moves_the_end"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "advances_absorbed",
+      "clause": "Art. 35",
+      "text": 2,
+      "page": 6,
+      "quote": "AFAC",
+      "requirement_ids": [
+        "base_salary_advances_absorbed"
       ]
     },
     {
@@ -128,6 +255,50 @@
     },
     {
       "id": "base_salary",
+      "variant": "entry_level_nine_months",
+      "clause": "Art. 16",
+      "text": 3,
+      "page": 10,
+      "quote": "dopo i primi 9 mesi di servizio",
+      "requirement_ids": [
+        "base_salary_entry_level_nine_months"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "former_firm_better_terms",
+      "clause": "Art. 43 c. 16",
+      "text": 3,
+      "page": 25,
+      "quote": "garantirà al lavoratore il trattamento\neconomico e normativo precedentemente riconosciuto",
+      "requirement_ids": [
+        "base_salary_former_firm_better_terms"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "higher_duties",
+      "clause": "Art. 41",
+      "text": 3,
+      "page": 23,
+      "quote": "diritto per la durata\ndell'incarico al trattamento corrispondente all'attività svolta",
+      "requirement_ids": [
+        "base_salary_higher_duties"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "late_payment_interest",
+      "clause": "Art. 31",
+      "text": 3,
+      "page": 18,
+      "quote": "decorreranno di pieno diritto gli interessi",
+      "requirement_ids": [
+        "base_salary_late_payment_interest"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "part_time",
       "clause": "Art. 25 lett. h",
       "text": 1,
@@ -139,6 +310,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "probation_pay",
+      "clause": "Art. 15",
+      "text": 3,
+      "page": 8,
+      "quote": "al lavoratore sarà corrisposta la retribuzione fino a metà o\nalla fine del mese in corso",
+      "requirement_ids": [
+        "base_salary_probation_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "quadri_allowance",
       "clause": "Art. 16, normativa quadri, punto 6",
       "text": 0,
@@ -146,6 +328,28 @@
       "quote": "6. A decorrere dalla data di riconoscimento della qualifica di quadro da parte dell'azienda verrà corrisposta ai lavoratori interessati una indennità di funzione di importo pari a euro 25,82 mensili lorde da computarsi su tutti gli istituti contrattuali.",
       "requirement_ids": [
         "base_salary_quadri_allowance"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "regional_agreements",
+      "clause": "Art. 6",
+      "text": 3,
+      "page": 5,
+      "quote": "applicare anche\nil contratto collettivo di lavoro regionale",
+      "requirement_ids": [
+        "base_salary_regional_agreements"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "sent_home",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 11,
+      "quote": "diritto al trattamento retributivo che gli sarebbe spettato come se avesse lavorato",
+      "requirement_ids": [
+        "base_salary_sent_home"
       ]
     },
     {
@@ -183,6 +387,28 @@
     },
     {
       "id": "bilateral_funds",
+      "variant": "ebna_contribution",
+      "clause": "Art. 7",
+      "text": 3,
+      "page": 6,
+      "quote": "sarà frazionato in 12 quote mensili",
+      "requirement_ids": [
+        "bilateral_funds_ebna_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
+      "variant": "fsba_contribution",
+      "clause": "Art. 7",
+      "text": 3,
+      "page": 5,
+      "quote": "FSBA del 31 ottobre 2013 e 29 novembre 2013",
+      "requirement_ids": [
+        "bilateral_funds_fsba_contribution"
+      ]
+    },
+    {
+      "id": "bilateral_funds",
       "variant": "non_contributing_ear",
       "clause": "Art. 7 punto 4",
       "text": 3,
@@ -194,13 +420,46 @@
     },
     {
       "id": "board_lodging",
+      "variant": "canteen",
+      "clause": "Art. 42",
+      "text": 3,
+      "page": 23,
+      "quote": "servizi di\nmensa che possono essere fruiti dai propri dipendenti",
+      "requirement_ids": [
+        "board_lodging_canteen"
+      ]
+    },
+    {
+      "id": "board_lodging",
       "variant": "free_on_call",
       "clause": "Art. 53",
       "text": 3,
       "page": 30,
-      "quote": "AI personale cui per esigenze di servizio, la ditta chiede di restare a disposizione nei locali dell'azienda, la concessione dell'alloggio sarà gratuita.",
+      "quote": "la concessione\ndell'alloggio sarà gratuita",
       "requirement_ids": [
         "board_lodging_free_on_call"
+      ]
+    },
+    {
+      "id": "board_lodging",
+      "variant": "work_clothes",
+      "clause": "Art. 54",
+      "text": 3,
+      "page": 30,
+      "quote": "Le imprese forniranno ogni anno gratuitamente a tutto il personale operaio due tute",
+      "requirement_ids": [
+        "board_lodging_work_clothes"
+      ]
+    },
+    {
+      "id": "bonus_one_off",
+      "variant": "advances_deducted",
+      "clause": "Art. 35 Una Tantum",
+      "text": 2,
+      "page": 7,
+      "quote": "tali importi potranno essere detratti dalla stessa\n\"una tantum\" fino a concorrenza",
+      "requirement_ids": [
+        "bonus_one_off_advances_deducted"
       ]
     },
     {
@@ -226,12 +485,89 @@
       ]
     },
     {
+      "id": "child_sickness",
+      "variant": "unpaid_three_to_eight",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 16,
+      "quote": "nel limite di cinque giorni lavorativi",
+      "requirement_ids": [
+        "child_sickness_unpaid_three_to_eight"
+      ]
+    },
+    {
+      "id": "child_sickness",
+      "variant": "unpaid_under_three",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 28,
+      "quote": "ad assentarsi dal lavoro durante le malattie del bambino di età inferiore a tre anni",
+      "requirement_ids": [
+        "child_sickness_unpaid_under_three"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "damages_by_instalments",
+      "clause": "Art. 52",
+      "text": 3,
+      "page": 30,
+      "quote": "essere trattenuto ratealmente sulla retribuzione stessa",
+      "requirement_ids": [
+        "disciplinary_deduction_damages_by_instalments"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "fine_three_hours",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 25,
+      "quote": "multa non superiore a 3 ore di retribuzione base",
+      "requirement_ids": [
+        "disciplinary_deduction_fine_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_deduction",
+      "variant": "suspension_five_days",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 25,
+      "quote": "sospensione dal servizio e dalla retribuzione fino a 5 giorni",
+      "requirement_ids": [
+        "disciplinary_deduction_suspension_five_days"
+      ]
+    },
+    {
+      "id": "domestic_violence",
+      "variant": "by_the_hour",
+      "clause": "Art. 12 bis",
+      "text": 2,
+      "page": 3,
+      "quote": "su base oraria è consentita in misura pari alla metà dell'orario medio giornaliero",
+      "requirement_ids": [
+        "domestic_violence_by_the_hour"
+      ]
+    },
+    {
+      "id": "domestic_violence",
+      "variant": "statutory_90_days",
+      "clause": "Art. 12 bis",
+      "text": 2,
+      "page": 2,
+      "quote": "un'indennità corrispondente all'ultima retribuzione",
+      "requirement_ids": [
+        "domestic_violence_statutory_90_days"
+      ]
+    },
+    {
       "id": "hardship_allowance",
       "variant": "airport_territorial",
       "clause": "Art. 62",
       "text": 3,
       "page": 37,
-      "quote": "In sede territoriale le parti stipulanti potranno concordare per i lavoratori che svolgono la propria attività esclusivamente nell'ambito aeroportuale un'indennità giornaliera il cui importo assorbirà fino a concorrenza eventuali;",
+      "quote": "In sede territoriale le parti stipulanti potranno concordare",
       "requirement_ids": [
         "hardship_allowance_airport_territorial"
       ]
@@ -286,9 +622,31 @@
       "clause": "Art. 62",
       "text": 3,
       "page": 37,
-      "quote": "indennità di lire 315 per ogni ora di lavoro prestata in specifiche zone controllate (reattori nucleari in funzione -",
+      "quote": "indennità di lire 315 per ogni ora di lavoro prestata in specifiche zone controllate",
       "requirement_ids": [
         "hardship_allowance_radioactive_cleaning"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "raised_platform_regional",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 36,
+      "quote": "nella misura che verrà concordata tra le parti a livello regionale",
+      "requirement_ids": [
+        "hardship_allowance_raised_platform_regional"
+      ]
+    },
+    {
+      "id": "hardship_allowance",
+      "variant": "slag_removal",
+      "clause": "Art. 62",
+      "text": 3,
+      "page": 36,
+      "quote": "una indennità di lire 125 per ogni ora di lavoro",
+      "requirement_ids": [
+        "hardship_allowance_slag_removal"
       ]
     },
     {
@@ -300,6 +658,17 @@
       "quote": "indennità di lire 75 per ogni ora di lavoro, non cumulabile con altre analoghe indennità.",
       "requirement_ids": [
         "hardship_allowance_underground_work"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "not_enrolled_ear_25",
+      "clause": "Art. 18",
+      "text": 3,
+      "page": 11,
+      "quote": "pari a 25€ lordi mensili per 13 mensilità",
+      "requirement_ids": [
+        "health_fund_not_enrolled_ear_25"
       ]
     },
     {
@@ -325,6 +694,28 @@
       ]
     },
     {
+      "id": "maternity_leave",
+      "variant": "named_holidays",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 16,
+      "quote": "25 aprile",
+      "requirement_ids": [
+        "maternity_leave_named_holidays"
+      ]
+    },
+    {
+      "id": "military_service",
+      "variant": "recall",
+      "clause": "Art. 55",
+      "text": 3,
+      "page": 31,
+      "quote": "trattamento previsto dalle disposizioni in vigore all'atto del richiamo alle armi",
+      "requirement_ids": [
+        "military_service_recall"
+      ]
+    },
+    {
       "id": "night_work",
       "variant": "non_rotating_30",
       "clause": "Art. 22",
@@ -344,6 +735,28 @@
       "quote": "6) lavoro notturno, compreso in turni avvicendati: 20%;",
       "requirement_ids": [
         "night_work_rotating_20"
+      ]
+    },
+    {
+      "id": "nursing_break",
+      "variant": "two_hours",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 15,
+      "quote": "due periodi di riposo, anche cumulabili, durante la giornata",
+      "requirement_ids": [
+        "nursing_break_two_hours"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "bank_left_paid",
+      "clause": "Art. 28",
+      "text": 3,
+      "page": 18,
+      "quote": "liquidato allo stesso sulla base della paga oraria in atto a quella data",
+      "requirement_ids": [
+        "overtime_bank_left_paid"
       ]
     },
     {
@@ -418,9 +831,20 @@
       "clause": "Art. 56",
       "text": 3,
       "page": 31,
-      "quote": "Se l'evento luttuoso si verifica nel corso della prestazione, al lavoratore sarà concesso di assentarsi immediatamente dal posto di lavoro con diritto all'intera retribuzione giornaliera, in aggiunta a quanto previsto dal precedente comma.",
+      "quote": "sarà concesso di assentarsi immediatamente\ndal posto di lavoro",
       "requirement_ids": [
         "paid_leave_bereavement"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "birth_one_day",
+      "clause": "Art. 56",
+      "text": 3,
+      "page": 31,
+      "quote": "una\ngiornata di permesso retribuita",
+      "requirement_ids": [
+        "paid_leave_birth_one_day"
       ]
     },
     {
@@ -451,9 +875,31 @@
       "clause": "Art. 10",
       "text": 3,
       "page": 6,
-      "quote": "Vengono riconosciute a titolo di diritto di assemblea 10 ore annue di permessi retribuiti per ogni lavoratore\ndipendente da usufruirsi collettivamente.",
+      "quote": "10 ore annue di permessi retribuiti per ogni lavoratore",
       "requirement_ids": [
         "paid_leave_union_assembly_10_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "union_officers_5_hours",
+      "clause": "Art. 9",
+      "text": 3,
+      "page": 6,
+      "quote": "verranno concessi permessi nella misura di\n5 ore mensili",
+      "requirement_ids": [
+        "paid_leave_union_officers_5_hours"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "unpaid_short_permits",
+      "clause": "Art. 56",
+      "text": 3,
+      "page": 31,
+      "quote": "brevi permessi per giustificati motivi, con facoltà di\nnon corrispondere la relativa retribuzione",
+      "requirement_ids": [
+        "paid_leave_unpaid_short_permits"
       ]
     },
     {
@@ -469,6 +915,28 @@
     },
     {
       "id": "parental_leave",
+      "variant": "beyond_nine_months",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 15,
+      "quote": "reddito individuale dell'interessato sia inferiore a 2,5 volte",
+      "requirement_ids": [
+        "parental_leave_beyond_nine_months"
+      ]
+    },
+    {
+      "id": "parental_leave",
+      "variant": "by_the_hour",
+      "clause": "Art. 45",
+      "text": 1,
+      "page": 15,
+      "quote": "la fruizione è consentita in misura pari alla metà dell'orario medio giornaliero",
+      "requirement_ids": [
+        "parental_leave_by_the_hour"
+      ]
+    },
+    {
+      "id": "parental_leave",
       "variant": "inps_thirty_percent",
       "clause": "Art. 45",
       "text": 1,
@@ -476,6 +944,17 @@
       "quote": "L'indennità pari al 30% della retribuzione è dovuta, per il periodo massimo complessivo previsto dall'art. 34 D.Lgs. 151/2001, entro i dodici anni dall'ingresso del minore in famiglia.",
       "requirement_ids": [
         "parental_leave_inps_thirty_percent"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "change_of_hours_ratei",
+      "clause": "Art. 25",
+      "text": 1,
+      "page": 11,
+      "quote": "misura proporzionale all'effettiva durata della prestazione lavorativa nei due distinti periodi",
+      "requirement_ids": [
+        "part_time_change_of_hours_ratei"
       ]
     },
     {
@@ -498,6 +977,28 @@
       "quote": "In presenza di emergenze tecniche e/o produttive, il termine di preavviso può essere ridotto fino a\n2 giorni lavorativi, in tal caso la maggiorazione di cui sopra sarà elevata al 15% da calcolarsi sulla\nretribuzione oraria globale di fatto.",
       "requirement_ids": [
         "part_time_elastic_emergency_15"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "supplementary_consolidation",
+      "clause": "Art. 26",
+      "text": 3,
+      "page": 16,
+      "quote": "l'impresa trasformerà automaticamente in orario\nnormale di lavoro il 30% delle ore supplementari",
+      "requirement_ids": [
+        "part_time_supplementary_consolidation"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "vertical_extra_hours",
+      "clause": "Art. 25 lett. e",
+      "text": 1,
+      "page": 10,
+      "quote": "tali prestazioni sono retribuite sulla base di quanto previsto dall'art. 22",
+      "requirement_ids": [
+        "part_time_vertical_extra_hours"
       ]
     },
     {
@@ -546,6 +1047,17 @@
     },
     {
       "id": "seniority",
+      "variant": "promotion_revaluation",
+      "clause": "Art. 39",
+      "text": 3,
+      "page": 22,
+      "quote": "il valore degli scatti maturati sarà rivalutato",
+      "requirement_ids": [
+        "seniority_promotion_revaluation"
+      ]
+    },
+    {
+      "id": "seniority",
       "variant": "qualified",
       "clause": "Art. 39",
       "text": 0,
@@ -553,6 +1065,28 @@
       "quote": "Gli aumenti periodici decorreranno dal 1° giorno del mese immediatamente successivo a quello in cui si compie il\nbiennio di anzianità.",
       "requirement_ids": [
         "seniority_qualified"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "comporto_9_and_10_months",
+      "clause": "Art. 44",
+      "text": 3,
+      "page": 26,
+      "quote": "diritto alla conservazione del posto per 10 mesi nell'arco dei 24 mesi",
+      "requirement_ids": [
+        "sickness_comporto_9_and_10_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "missed_visits",
+      "clause": "Art. 44",
+      "text": 3,
+      "page": 25,
+      "quote": "per lo stesso periodo per il quale l'INPS non erogherà l'indennità",
+      "requirement_ids": [
+        "sickness_missed_visits"
       ]
     },
     {
@@ -567,6 +1101,39 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "unpaid_leave_four_months",
+      "clause": "Art. 44",
+      "text": 3,
+      "page": 26,
+      "quote": "periodo di aspettativa non retribuita e non superiore a 4 mesi",
+      "requirement_ids": [
+        "sickness_unpaid_leave_four_months"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "year_cap_180_days",
+      "clause": "Art. 44",
+      "text": 3,
+      "page": 26,
+      "quote": "per la durata massima di 180 giorni nell’anno solare",
+      "requirement_ids": [
+        "sickness_year_cap_180_days"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "fourth_november",
+      "clause": "Art. 23",
+      "text": 3,
+      "page": 13,
+      "quote": "Per la festività civile del 4 novembre la cui celebrazione è stata spostata alla prima domenica del mese",
+      "requirement_ids": [
+        "sunday_holiday_fourth_november"
+      ]
+    },
+    {
       "id": "sunday_holiday",
       "variant": "holiday_work_50",
       "clause": "Art. 22",
@@ -575,6 +1142,17 @@
       "quote": "5) lavoro compiuto nei giorni considerati festivi: 50%;",
       "requirement_ids": [
         "sunday_holiday_holiday_work_50"
+      ]
+    },
+    {
+      "id": "sunday_holiday",
+      "variant": "patron_saint",
+      "clause": "Art. 23",
+      "text": 3,
+      "page": 13,
+      "quote": "Festa del Patrono della località in cui il lavoratore presta la sua opera",
+      "requirement_ids": [
+        "sunday_holiday_patron_saint"
       ]
     },
     {
@@ -601,6 +1179,50 @@
     },
     {
       "id": "termination_notice",
+      "variant": "apprentice_end",
+      "clause": "Art. 58 punto 15",
+      "text": 1,
+      "page": 24,
+      "quote": "con preavviso decorrente dal termine del suddetto periodo",
+      "requirement_ids": [
+        "termination_notice_apprentice_end"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "closure_and_transfer",
+      "clause": "Art. 60",
+      "text": 3,
+      "page": 36,
+      "quote": "diritto all'indennità di preavviso e al t.f.r. come per il caso di licenziamento",
+      "requirement_ids": [
+        "termination_notice_closure_and_transfer"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "contract_change_exempt",
+      "clause": "Art. 43 c. 15",
+      "text": 3,
+      "page": 25,
+      "quote": "dover corrispondere l'indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_contract_change_exempt"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "death",
+      "clause": "Art. 61",
+      "text": 3,
+      "page": 36,
+      "quote": "le indennità indicate agli artt. 49, 50 e 51 devono corrispondersi agli aventi diritto",
+      "requirement_ids": [
+        "termination_notice_death"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "impiegati",
       "clause": "Art. 49",
       "text": 3,
@@ -619,6 +1241,28 @@
       "quote": "- 12 giorni in caso di anzianità di servizio presso l'impresa fino a 5 anni;",
       "requirement_ids": [
         "termination_notice_operai_feb_2026"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "protected_resignation",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 28,
+      "quote": "diritto al trattamento di fine rapporto e ad un'indennità pari a quella spettante in",
+      "requirement_ids": [
+        "termination_notice_protected_resignation"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "unjustified_absence_ten_days",
+      "clause": "Art. 47",
+      "text": 1,
+      "page": 25,
+      "quote": "una\nsomma pari all'indennità sostitutiva del preavviso dovuta per il licenziamento",
+      "requirement_ids": [
+        "termination_notice_unjustified_absence_ten_days"
       ]
     },
     {
@@ -644,14 +1288,58 @@
       ]
     },
     {
+      "id": "thirteenth_month",
+      "variant": "payment_day_20_december",
+      "clause": "Art. 38",
+      "text": 3,
+      "page": 22,
+      "quote": "L'impresa corrisponderà entro il 20 dicembre una tredicesima mensilità",
+      "requirement_ids": [
+        "thirteenth_month_payment_day_20_december"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "twelfths_and_fractions",
+      "clause": "Art. 38",
+      "text": 3,
+      "page": 22,
+      "quote": "Le frazioni di mese non superiori ai 15 giorni non saranno calcolate",
+      "requirement_ids": [
+        "thirteenth_month_twelfths_and_fractions"
+      ]
+    },
+    {
       "id": "travel_expenses",
       "variant": "actual_costs",
       "clause": "Art. 40",
       "text": 3,
       "page": 23,
-      "quote": "a) al rimborso delle spese effettive di viaggio corrispondenti ai normali mezzi di trasporto;",
+      "quote": "al rimborso delle spese effettive di viaggio",
       "requirement_ids": [
         "travel_expenses_actual_costs"
+      ]
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "site_travel",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 12,
+      "quote": "anche se rientranti fra quelli abituali - sono\nrimborsate dall'impresa",
+      "requirement_ids": [
+        "travel_expenses_site_travel"
+      ]
+    },
+    {
+      "id": "travel_expenses",
+      "variant": "witness",
+      "clause": "Art. 40",
+      "text": 3,
+      "page": 23,
+      "quote": "Lo stesso trattamento compete al lavoratore chiamato come teste",
+      "requirement_ids": [
+        "travel_expenses_witness"
       ]
     },
     {
@@ -700,6 +1388,17 @@
     },
     {
       "id": "working_time",
+      "variant": "moving_time",
+      "clause": "Art. 20",
+      "text": 3,
+      "page": 11,
+      "quote": "è computato nell'orario effettivo di lavoro come prestazione lavorativa e come tale retribuita",
+      "requirement_ids": [
+        "working_time_moving_time"
+      ]
+    },
+    {
+      "id": "working_time",
       "variant": "sixth_day_20_percent",
       "clause": "Art. 20",
       "text": 3,
@@ -707,6 +1406,17 @@
       "quote": "Nel caso di prestazione nel 62 giorno sarà corrisposta la retribuzione globale oraria per le ore lavorate, con la\nmaggiorazione del 20 per cento, calcolata sulla retribuzione tabellare.",
       "requirement_ids": [
         "working_time_sixth_day_20_percent"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "inail_over_the_pay",
+      "clause": "Art. 44",
+      "text": 3,
+      "page": 27,
+      "quote": "corrisponderà al lavoratore l'eccedenza",
+      "requirement_ids": [
+        "workplace_injury_inail_over_the_pay"
       ]
     },
     {
@@ -752,7 +1462,7 @@
       "text": 1,
       "page": 25,
       "quote": "Le mancanze del lavoratore possono essere punite, a seconda della gravità, con i seguenti",
-      "reason": "Procedural disciplinary sanctions, not ordinary payroll calculation."
+      "reason": "The steps of a sanction; its amounts are the rows of disciplinary_deduction and termination_notice."
     },
     {
       "institute": "edar_2014",
@@ -768,7 +1478,23 @@
       "text": 1,
       "page": 27,
       "quote": "pari a 15 euro per 26 mesi consecutivi a partire dall’1.11.2022.",
-      "reason": "26 months from November 2022 ends December 2024; not owed in 2026-27."
+      "reason": "26 months from November 2022 end in December 2024: not owed in 2026-27. In the data for the earlier months."
+    },
+    {
+      "institute": "fixed_term_limits",
+      "clause": "Art. 27",
+      "text": 1,
+      "page": 5,
+      "quote": "Le Parti stipulanti, riconoscono che i contratti di lavoro a tempo indeterminato sono",
+      "reason": "The length, the number and the reasons of the fixed terms: conditions of the contract, no pay. A fixed-term worker is paid as the others."
+    },
+    {
+      "institute": "former_contingency",
+      "clause": "Art. 33",
+      "text": 3,
+      "page": 19,
+      "quote": "Le parti convengono che i valori della ex indennità di contingenza sono",
+      "reason": "Part of the tabellare since 1 October 2014 (art. 35, 'Conglobamento')."
     },
     {
       "institute": "future_allowance_commission",
@@ -787,6 +1513,30 @@
       "reason": "Procurement tender cost, not individual payroll or minimum wage."
     },
     {
+      "institute": "quadri_liability",
+      "clause": "Art. 16",
+      "text": 0,
+      "page": 9,
+      "quote": "può\nessere garantita anche mediante la sottoscrizione di apposita polizza",
+      "reason": "An insurance the employer takes for the liability of a quadro, with no amount."
+    },
+    {
+      "institute": "regional_hours_schemes",
+      "clause": "Art. 29",
+      "text": 3,
+      "page": 18,
+      "quote": "potranno realizzare accordi di gestione dei\nregimi di orario",
+      "reason": "A power of the regional parties: no pay by itself."
+    },
+    {
+      "institute": "seasonal_work",
+      "clause": "Art. 27 bis",
+      "text": 3,
+      "page": 17,
+      "quote": "concordano che il ricorso al lavoro stagionale",
+      "reason": "The seasonal contracts out of the limits of art. 27: no pay."
+    },
+    {
       "institute": "trade_union_observatory",
       "clause": "Art. 4",
       "text": 0,
@@ -801,8 +1551,24 @@
       "page": 23,
       "quote": "Le Parti si danno reciprocamente atto che le ore relative alla formazione in sicurezza",
       "reason": "Stato-Regioni mandatory training, not a wage rule."
+    },
+    {
+      "institute": "violence_unpaid_90_days_2022",
+      "clause": "Art. 12 bis",
+      "text": 1,
+      "page": 4,
+      "quote": "esteso di ulteriori 90 giorni non retribuiti",
+      "reason": "Unpaid days of the 2022 text, which the article of 17 December 2025 replaces with three months at 70%."
+    },
+    {
+      "institute": "work_suspension_talks",
+      "clause": "Art. 48",
+      "text": 3,
+      "page": 29,
+      "quote": "potranno incontrarsi per un esame della situazione",
+      "reason": "Talks between the unions and the firm; the pay of a suspension is that of the FSBA."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "Not certified: 1988 interconfederal agreement incorporated by art. 5 potentially governs paid leave, 17 December 2021 interconfederal agreement received in 2022 renewal, and 27 January 2011 Artifond-to-Fon.Te. transfer agreement governing pension contribution have not been obtained as signed texts; bilateral FSBA accords 2015/2016/2022 and 21 September 2010 SAN.ARTI. constitutive agreement also cited for payroll-effect funds."
+  "perimeter_verified": true,
+  "perimeter_reason": "The signed CCNL of 18 September 2014, the renewals of 27 October 2022 and 17 December 2025 and the verbale of 2 November 2022 read page by page, every clause with a census row or a quoted exclusion. The texts they keep in force were read too, and none adds a pay rule beyond arts. 7, 18 and 32: the inter-confederal agreements of 21 July 1988 (art. 5), 21 September 2010 (SAN.ARTI.), 27 January 2011 (Fon.Te.), 30 November 2012, 31 October and 29 November 2013, 10 December 2015 and 18 January 2016 (FSBA), in the annexes 1, 9, 10 and 11 of the CCNL Area Meccanica printed by EBNA in 2026; those of 23 December 2010, 7 February 2018, 26 November 2020, 17 December 2021 and 2 September 2022, the EBNA resolutions of 12 May 2010 and 28 July 2022, the Atto di indirizzo of 30 June 2010 and the FSBA regulation of 2024. The resolution of 12 May 2010 and some annexes were read by OCR or on an academic archive, not on the signed scan. No supplement of 2026 was found."
 }

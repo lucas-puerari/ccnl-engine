@@ -1,0 +1,27 @@
+"""The standby a CCNL pays as a share of the normal hour."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict
+
+from ccnl_engine.agreement.validity.rules import TimeSeries
+
+__all__ = ["StandbyHourShares"]
+
+
+class StandbyHourShares(BaseModel):
+    """Shares of the normal hour an hour of standby is paid.
+
+    Informatica PMI (Unimatica) art. 98: "un compenso specifico pari al 7% se
+    feriale e al 10 % se festivo", "per ogni ora di reperibilità [...] da
+    calcolarsi sullo stipendio spettante".
+
+    Attributes:
+        workday: Share for an hour on a working day.
+        holiday: Share for an hour on a holiday.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    workday: TimeSeries
+    holiday: TimeSeries

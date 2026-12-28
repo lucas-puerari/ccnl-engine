@@ -28,6 +28,6 @@ def test_a_sickness_quota_beside_a_fixed_one_holds_in_a_partial_month() -> None:
 
 
 def test_without_a_sickness_quota_the_absence_rule_sets_it() -> None:
-    """Concia: the working days of the month for both."""
-    ccnl = load_ccnl("concia-unic")
-    assert _method(ccnl) is DailyDivisorMethod.BY_MONTH_HOURS
+    """Multiservizi: 1/22 for both."""
+    ccnl = load_ccnl("multiservizi-anip")
+    assert _method(ccnl) is DailyDivisorMethod.BY_22

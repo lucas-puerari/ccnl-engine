@@ -13,11 +13,11 @@ import pytest
 from ccnl_engine.absence.inputs import AbsenceEvent, SickLeaveEvent
 from ccnl_engine.absence.insured.extraordinary.inputs import ExtraordinaryLeaveEvent
 from ccnl_engine.absence.insured.hours.inputs import LeaveHours
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     MaternityVariablePay,
     PaternityLeaveEvent,
-    WorkInjuryEvent,
 )
 from ccnl_engine.absence.insured.parental.hourly.inputs import (
     HourlyParentalLeaveEvent,
@@ -26,10 +26,14 @@ from ccnl_engine.absence.insured.parental.inputs import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from ccnl_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from ccnl_engine.absence.insured.permit.inputs import (
+    DisabilityPermitEvent,
+    InsuredPermitKind,
+)
 from ccnl_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from ccnl_engine.absence.insured.rest.inputs import NursingRestEvent
 from ccnl_engine.absence.insured.violence.inputs import GenderViolenceLeaveEvent
+from ccnl_engine.absence.insured.weather.inputs import WeatherStopDay, WeatherStopEvent
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.balance.serializers import STATE_TYPES
@@ -38,6 +42,7 @@ from ccnl_engine.calendar.models import WorkCalendar
 from ccnl_engine.compensation.board.inputs import BoardLodgingEvent
 from ccnl_engine.compensation.board.price.inputs import BoardTakenEvent
 from ccnl_engine.compensation.hardship.inputs import HardshipWorkEvent
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.compensation.individual.inputs import IndividualElement
 from ccnl_engine.compensation.meal.inputs import MealIndennityEvent
 from ccnl_engine.compensation.polling_duty.inputs import PollingDutyEvent
@@ -57,8 +62,9 @@ from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme, DualHours
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.change.inputs import EmploymentChange
+from ccnl_engine.employment.duties.inputs import HigherDuties
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours, LevelHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     PublicEndOfService,
     WeeklyHours,
     WorkPattern,
@@ -79,6 +85,7 @@ from ccnl_engine.employment.sharing.inputs import SharedWeeklyHours
 from ccnl_engine.employment.spell.models import EmploymentSpell
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import WorkEvent
+from ccnl_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 from ccnl_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
@@ -88,6 +95,7 @@ from ccnl_engine.family.inputs import (
     DependentRelationship,
     FamilyComposition,
 )
+from ccnl_engine.fund.health.stated.inputs import FundRate, FundRateBase
 from ccnl_engine.interchange.request.serializers import (
     REQUEST_SCHEMA_VERSION,
     REQUEST_TYPES,
@@ -112,6 +120,7 @@ from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pension_fund.inputs import NoPensionFund, PensionFundEnrolment
 from ccnl_engine.period.facts.holiday import PaidHolidayDays
 from ccnl_engine.period.inputs import PeriodFacts, PeriodInput
+from ccnl_engine.personal_withholding.damage.inputs import DamageClaim, DamagedThing
 from ccnl_engine.personal_withholding.fine.inputs import DisciplinaryFineEvent
 from ccnl_engine.personal_withholding.inputs import (
     PersonalWithholding,
@@ -140,12 +149,14 @@ from ccnl_engine.termination.inputs import TerminationTFREvent
 from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
 from ccnl_engine.variable_pay.arrears.inputs import ArrearsEvent
 from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
+from ccnl_engine.variable_pay.crew.inputs import AbsentTeammateEvent
 from ccnl_engine.variable_pay.inputs import (
     BilateralFundEvent,
     BonusEvent,
     FringeEvent,
     WelfareEvent,
 )
+from ccnl_engine.variable_pay.piecework.inputs import PieceworkEvent
 from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from ccnl_engine.withholding.assistance.inputs import (
     Form730Kind,
@@ -155,6 +166,7 @@ from ccnl_engine.withholding.assistance.inputs import (
 from ccnl_engine.working_time.availability.inputs import (
     IntermittentAvailabilityEvent,
 )
+from ccnl_engine.working_time.call_back.inputs import CallBackEvent
 from ccnl_engine.working_time.inputs import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -165,6 +177,11 @@ from ccnl_engine.working_time.inputs import (
     ShiftWorkEvent,
 )
 from ccnl_engine.working_time.presence.inputs import PresenceWorkEvent
+from ccnl_engine.working_time.separate.inputs import (
+    SeparateWorkEvent,
+    SeparateWorkKind,
+    SeparateWorkTime,
+)
 from ccnl_engine.working_time.standby.inputs import StandbyEvent, StandbyKind
 from ccnl_engine.working_time.supplement.employer.inputs import (
     RateUnit,
@@ -208,8 +225,12 @@ _EVENTS: dict[type, WorkEvent] = {
             (_DAY,), (LeaveHours(_DAY + timedelta(days=1), Decimal(4)),)
         ),
         DisabilityPermitEvent((_DAY,), (LeaveHours(date(2026, 3, 3), Decimal("1.5")),)),
+        DisabilityPermitEvent((_DAY,), kind=InsuredPermitKind.MARRIAGE),
         ExtraordinaryLeaveEvent(_DAY, _DAY, Decimal("2000.00")),
         MilitaryRecallEvent(_DAY, _DAY, Decimal("1000.00"), 1),
+        WeatherStopEvent(
+            (WeatherStopDay(_DAY, Decimal(8), Decimal("2.5")),), Decimal(40)
+        ),
         NursingRestEvent((LeaveHours(_DAY, Decimal(2)),), date(2026, 1, 15)),
         BoardLodgingEvent(_DAY, 5),
         MealIndennityEvent(_DAY, 5),
@@ -220,12 +241,26 @@ _EVENTS: dict[type, WorkEvent] = {
             live_in_charged=True,
             live_in_value=Decimal("150.00"),
         ),
+        MonthlyRateiEvent(_DAY),
         DisciplinaryFineEvent(_DAY, Decimal("12.50"), unjustified_absence=True),
         HardshipWorkEvent(
             _DAY, Decimal(8), ("galleria_fronte",), {"galleria_fronte": Decimal("0.4")}
         ),
         TrainingHoursEvent(_DAY, Decimal(6)),
+        PieceworkEvent(
+            _DAY,
+            Decimal(20),
+            Decimal(1),
+            guarantee="settling",
+            average_profit=Decimal("0.5"),
+            already_paid=Decimal(3),
+        ),
+        AbsentTeammateEvent(_DAY, Decimal(90), 3),
         PollingDutyEvent((date(2026, 3, 8),), compensatory_rest=False),
+        CallBackEvent(_DAY, at_night=True),
+        SeparateWorkEvent(
+            _DAY, Decimal(1), SeparateWorkKind.DETACHED_OVERTIME, SeparateWorkTime.NIGHT
+        ),
         StudyPermitEvent(_DAY, StudyPermitKind.RIGHT_TO_STUDY, Decimal(6), Decimal(10)),
         HourlyParentalLeaveEvent(
             (LeaveHours(_DAY, Decimal(4)), LeaveHours(date(2026, 3, 11), Decimal(4))),
@@ -314,6 +349,10 @@ def _employment(contract: Contract) -> Employment:
         full_time_weekly_hours=WeeklyHours(Decimal(40)),
         full_time_week_days=5,
         rota=Rota.SIX_ONE_ONE,
+        higher_duties=(
+            HigherDuties("C4", date(2026, 3, 10), date(2026, 3, 20), True),
+            HigherDuties("C4", date(2026, 5, 4)),
+        ),
         work_pattern=WorkPattern(
             weekday_hours=(Decimal(6),) * 5 + (Decimal(0),) * 2,
             months=frozenset(range(1, 12)),
@@ -349,6 +388,14 @@ def _employment(contract: Contract) -> Employment:
                 Decimal("9000.00"),
                 Decimal("250.00"),
             ),
+            PersonalWithholding(
+                "damage_1",
+                PersonalWithholdingKind.EMPLOYER_ADVANCE,
+                date(2025, 12, 8),
+                date(2026, 1, 1),
+                Decimal("900.00"),
+                damage=DamageClaim(DamagedThing.LIGHT_VEHICLE, gross_fault=False),
+            ),
         ),
         tax_returns=(
             Form730Settlement(
@@ -372,6 +419,11 @@ def _employer() -> EmployerProfile:
         inps_sector=next(iter(TaxSector)),
         inail_rate=InailCoverage.NOT_APPLICABLE,
         options={"patron_permits": "permits"},
+        fund_rates={
+            "ascom_covelco": FundRate(
+                Decimal("0.012"), Decimal("0.001"), FundRateBase.MONTHLY_PAY
+            )
+        },
         second_level_elements=(
             SecondLevelElement(
                 "premio_presenza",
@@ -413,13 +465,16 @@ def _family() -> FamilyComposition:
 def _facts(events: tuple[WorkEvent, ...]) -> PeriodFacts:
     return PeriodFacts(
         contributable_hours=ContributableHours(Decimal(120)),
-        ordinary_hours_worked=None,
+        ordinary_hours_worked=ContributableHours(
+            Decimal(120), at_levels=(LevelHours("4", Decimal(40)),)
+        ),
         paid_holiday_days=PaidHolidayDays(1),
         events=events,
         regione="IT-45",
         comune_belfiore="F257",
         family_composition=_family(),
         commission=CommissionFacts(twelve_month_average=Decimal("800.00")),
+        home_work=HomeWorkFacts(Decimal("950.00"), measured_hours=Decimal(80)),
     )
 
 
@@ -533,6 +588,7 @@ def _public_employee() -> PeriodInput:
         service_lodging=ServiceLodging(
             heating=LodgingHeating.SUBSTITUTE, cadastral_income=Decimal(1)
         ),
+        assigned_tasks={"lifts": Decimal(2), "sums_collected": Decimal("12.50")},
     )
     return dataclasses.replace(request, employment=employment)
 

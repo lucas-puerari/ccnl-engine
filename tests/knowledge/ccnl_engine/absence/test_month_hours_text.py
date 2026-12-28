@@ -80,10 +80,15 @@ def _paid_and_deducted(
     ids=[*_IDS, "the week of 2 June"],
 )
 def test_gomma_plastica(absence: tuple[date, date, int], amount: str) -> None:
-    """Level F, 2,021.12: x 1/23, x 22/23, x 5/20 and x 4/22."""
+    """F: table p. 1 2,021.12 + Annex 1 p. 99 37 = 2,058.12.
+
+    Art. 20 c. 8 (p. 46): deductions use working hours of the month;
+    their own hourly base excludes the substitute, unlike monthly gross pay.
+    """
+    assert Decimal("2021.12") + Decimal("37.00") == Decimal("2058.12")
     assert _paid_and_deducted(
         "gomma-plastica-federazione-gomma-plastica", "F", absence
-    ) == (Decimal("2021.12"), Decimal(amount))
+    ) == (Decimal("2058.12"), Decimal(amount))
 
 
 @pytest.mark.census("lavanderie-industriali-assosistema")
@@ -157,14 +162,13 @@ def _hired_on_16_july(ccnl_id: str, level: str) -> Decimal:
 
 @pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_gomma_plastica_part_of_a_month() -> None:
-    """Art. 20 c. 7 b), "un periodo inferiore ad un mese": 2,021.12 x 12/23.
+    """Art. 20 c. 7 b) (p. 46): (2,021.12 + 37) x 12/23 = 1,073.80.
 
-    C. 10 keeps the 40-hour week of a schedule over several weeks, so the
-    weekdays of the month stay the measure.
+    Annex 1 p. 99 supplies the 37; c. 10 preserves the 40-hour week.
     """
     assert _hired_on_16_july(
         "gomma-plastica-federazione-gomma-plastica", "F"
-    ) == Decimal("1054.50")
+    ) == Decimal("1073.80")
 
 
 @pytest.mark.parametrize(
@@ -178,3 +182,32 @@ def test_gomma_plastica_part_of_a_month() -> None:
 def test_part_of_a_month(ccnl_id: str, level: str, amount: str) -> None:
     """12 of the 23 weekdays of 1,957.30, 1,843.95 and 1,853.17."""
     assert _hired_on_16_july(ccnl_id, level) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "february", "july"),
+    [
+        ("gomma-plastica-federazione-gomma-plastica", "F", "25.26", "21.97"),
+        ("lavanderie-industriali-assosistema", "B1", "23.84", "21.28"),
+        ("calzaturiero-assocalzaturifici", "3", "23.64", "20.56"),
+        ("tessile-smi", "3", "23.16", "20.14"),
+        ("concia-unic", "D1", "27.20", "23.65"),
+        ("pelli-cuoio-industria-assopellettieri", "4", "25.00", "21.74"),
+        ("tessile-pmi-uniontessile", "4", "24.53", "21.33"),
+    ],
+)
+def test_two_hours_late(ccnl_id: str, level: str, february: str, july: str) -> None:
+    """Two hours over 20 or 23 weekdays of 8 hours, 7.8 in Calzaturiero.
+
+    Gomma: 2,021.12 x 2 / 160 = 25.26 and x 2 / 184 = 21.97.  Calzaturiero,
+    "39 ore settimanali" (art. 29 A): 1,843.95 x 2 / 156 = 23.64 and
+    x 2 / 179.4 = 20.56.
+    """
+    for month, amount in ((2, february), (7, july)):
+        result = regular_period(
+            ccnl_id=ccnl_id,
+            level_code=level,
+            month=month,
+            events=(AbsenceEvent(date(2026, month, 2), Decimal(2)),),
+        )
+        assert result.unpaid_absence_deduction == Decimal(amount)

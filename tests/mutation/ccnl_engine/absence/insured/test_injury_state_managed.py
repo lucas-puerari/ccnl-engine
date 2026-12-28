@@ -1,7 +1,8 @@
 """A work injury of an employee of the State insured per conto dello Stato.
 
 INAIL pays no temporary indemnity to them: the employer pays the whole
-pay of the days of the inability, the waiting days included.
+pay of the days of the inability, the waiting days included. When insured,
+the INAIL daily base includes x 13 / 12 for the 13th month.
 """
 
 from __future__ import annotations
@@ -62,7 +63,7 @@ def test_the_employer_pays_the_whole_month_without_inail() -> None:
 
 
 def test_an_insured_worker_takes_the_inail_share() -> None:
-    """The same rules with INAIL: the indemnity takes a share of the 2,600."""
+    """27 days x 60% x (3,000 / 156 x 36 / 6) = 2,025.00; top-up 575.00."""
     _, _, indemnity, integration = _paid(insured=True)
 
-    assert (indemnity, integration) == (Decimal("1869.23"), Decimal("730.77"))
+    assert (indemnity, integration) == (Decimal("2025.00"), Decimal("575.00"))

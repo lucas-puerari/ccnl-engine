@@ -180,7 +180,7 @@ def _compute_amounts(
         return replace(untaxed, assistance=assistance), breakdown, no_tax, None
     pdr = pdr_split(inp, breakdown.employee, employee_rate)
     taxable = taxable_income(inp, breakdown.employee, employee_rate, pdr, pension)
-    irpef = withhold_irpef(inp, taxable)
+    irpef = withhold_irpef(inp, taxable, pdr.eligible)
     tax_comp = irpef.tax.computation
     surtax = run_surtax(inp, taxable.projected + inp.prior.taxable, irpef.tax.irpef_net)
     amounts = _PeriodAmounts(

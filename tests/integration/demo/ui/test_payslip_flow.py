@@ -1,8 +1,8 @@
-"""What the payslip part of the demo sends, driven as a visitor would.
+"""What the payslip part of the demo shows, driven as a visitor would.
 
-``payslip_flow.mjs`` runs ``demo/payslip.js`` in Node with a stand-in page,
-Python and network, and reports each scenario: only the case shown can be
-sent, once, and the confirmation names the case that left.
+``payslip_flow.mjs`` runs ``demo/payslip.js`` in Node with a stand-in page
+and Python, and reports each scenario: the comparison on the page is always
+that of the fields and the file on it.
 """
 
 from __future__ import annotations
@@ -40,79 +40,31 @@ def flow() -> dict[str, Any]:
     return report
 
 
-def test_a_field_changed_after_consent_withdraws_the_case(
-    flow: dict[str, Any],
-) -> None:
-    """Consent on case A, then a part-time share of 0: nothing leaves.
-
-    The engine refuses the share; the refused case is shown, to be sent
-    only after a new consent.
-    """
-    result = flow["invalid_after_consent"]
-    assert result["ready"]
-    assert '"part_time": "0"' in result["shown"]
-    assert {k: v for k, v in result.items() if k != "shown"} == {
-        "ready": True,
-        "consent": False,
-        "button_disabled": True,
-        "posts": 0,
-    }
+def test_a_change_clears_the_comparison(flow: dict[str, Any]) -> None:
+    """A field edited or a new file: the old comparison is no longer shown."""
+    assert flow["field_changed"] == {"before": True, "after": False}
+    assert flow["new_file"] == {"shown": False, "status": "payslip.scan"}
 
 
-def test_a_slow_send_confirms_the_case_it_sent(flow: dict[str, Any]) -> None:
-    """A double click sends once; another case compared meanwhile is not named."""
-    result = flow["slow_send"]
-    assert len(result["posts"]) == 1
-    assert result["sent_is_shown"]
-    assert result["status"] == "payslip.send.done:case-1"
+def test_the_example_payslip_is_compared_and_named(flow: dict[str, Any]) -> None:
+    """It is compared like any other, with a note that it is invented."""
+    assert flow["sample"] == {"shown": True, "note_shown": True}
 
 
-def test_a_new_file_withdraws_the_consent(flow: dict[str, Any]) -> None:
-    """The consent belongs to the case it was given to."""
-    assert flow["new_file"] == {"consent": False, "button_disabled": True, "posts": 0}
-
-
-def test_the_example_payslip_is_never_sent(flow: dict[str, Any]) -> None:
-    """It is compared like any other; no case is shown and none leaves."""
-    assert flow["sample"] == {
-        "compare_shown": True,
-        "note_shown": True,
-        "send_shown": False,
-        "button_disabled": True,
-        "case_shown": False,
-        "posts": 0,
-    }
-
-
-def test_another_language_keeps_the_corrections_and_the_consent(
-    flow: dict[str, Any],
-) -> None:
+def test_another_language_keeps_the_corrections(flow: dict[str, Any]) -> None:
     """Only the texts are redrawn."""
-    assert flow["language"] == {
-        "fields_kept": True,
-        "case_kept": True,
-        "consent": True,
-        "button_enabled": True,
-    }
-
-
-def test_the_download_is_the_case_on_the_page(flow: dict[str, Any]) -> None:
-    """The file saved is the text shown, not a case built again."""
-    assert flow["download"]
+    assert flow["language"] == {"fields_kept": True, "shown": True}
 
 
 @pytest.mark.parametrize("outcome", ["success", "error", "scan"])
 def test_a_reading_overtaken_by_a_later_file_changes_nothing(
     flow: dict[str, Any], outcome: str
 ) -> None:
-    """A finishes after B was read, compared and consented to: B stays."""
+    """A finishes after B was read and compared: B stays."""
     assert flow[f"late_{outcome}"] == {
         "fields_kept": True,
         "fields_of_b": True,
-        "case_kept": True,
-        "download_is_case": True,
-        "consent": True,
-        "button_enabled": True,
+        "shown": True,
         "status": "payslip.read",
     }
 
@@ -123,29 +75,7 @@ def test_the_levels_are_those_of_the_contract_read(flow: dict[str, Any]) -> None
 
 
 def test_each_outcome_of_a_comparison(flow: dict[str, Any]) -> None:
-    """Refused: shown and sendable; incomplete: shown, nothing to send; failed: none.
-
-    Every outcome withdraws the consent given to the case before; the
-    assumptions are listed whenever the run was attempted.
-    """
-    assert flow["outcome_refused"] == {
-        "consent": False,
-        "compare_shown": True,
-        "send_shown": True,
-        "case_shown": True,
-        "assumptions": True,
-    }
-    assert flow["outcome_incomplete"] == {
-        "consent": False,
-        "compare_shown": True,
-        "send_shown": False,
-        "case_shown": False,
-        "assumptions": False,
-    }
-    assert flow["outcome_failed"] == {
-        "consent": False,
-        "compare_shown": False,
-        "send_shown": False,
-        "case_shown": False,
-        "assumptions": False,
-    }
+    """The assumptions are listed whenever the run was attempted."""
+    assert flow["outcome_refused"] == {"shown": True, "assumptions": True}
+    assert flow["outcome_incomplete"] == {"shown": True, "assumptions": False}
+    assert flow["outcome_failed"] == {"shown": False, "assumptions": False}

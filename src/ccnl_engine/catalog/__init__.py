@@ -31,7 +31,6 @@ from ccnl_engine.provenance.ruleset.assurance.models import (
 from ccnl_engine.provenance.ruleset.models import (
     RulesetIdentity,
     RulesetReadiness,
-    VerificationStatus,
 )
 from ccnl_engine.provenance.source.models import SourceDocument
 from ccnl_engine.sector.raw.loaders import supported_tax_years
@@ -53,7 +52,6 @@ __all__ = [
     "RulesetReadiness",
     "SourceDocument",
     "ValidityWindow",
-    "VerificationStatus",
     "get_ccnl",
     "list_families",
     "municipalities",

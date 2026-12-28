@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from ccnl_engine.validators import require_date, require_decimal
+from ccnl_engine.validators import require_date, require_decimal, require_int
 
 if TYPE_CHECKING:
     from datetime import date
@@ -34,6 +34,10 @@ class FlexibilityWeekEvent:
             hours of the week (``FlexibilityPermits.by_programme``; Commercio
             FIMAA: 44 or 48); one of the limits of its bands, not below
             ``hours_worked``.  ``None`` when not stated.
+        programme_weeks: Weeks a year the programme may reach, for a CCNL
+            whose programmes of the same limit owe different permits
+            (Commercio arts. 140-142: 48 hours for 16 or for 24 weeks).
+            ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a field is not of its type or not above 0.
@@ -42,6 +46,7 @@ class FlexibilityWeekEvent:
     event_date: date
     hours_worked: Decimal
     programme_hours: Decimal | None = None
+    programme_weeks: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_date(
@@ -60,3 +65,10 @@ class FlexibilityWeekEvent:
                 feature=_FEATURE,
                 positive=True,
             )
+        require_int(
+            self.programme_weeks,
+            "FlexibilityWeekEvent.programme_weeks",
+            feature=_FEATURE,
+            minimum=1,
+            optional=True,
+        )

@@ -20,14 +20,14 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
 
-def _eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:
+def eligible(percentage: HourlyPercentage, allowance: Allowance) -> bool:
     """Return whether ``allowance`` enters the base of ``percentage``.
 
     Returns:
         ``True`` for a named allowance, or an individual, territorial or
-        company element the clause includes.
+        company element the clause includes and does not name as excluded.
     """
-    return (
+    return allowance.code not in percentage.excluded and (
         allowance.code in percentage.base_allowances
         or (percentage.include_individual and allowance.individual)
         or (percentage.include_territorial and allowance.territorial)
@@ -44,13 +44,16 @@ def percentage_base(chain: MonthlyPayChain, percentage: HourlyPercentage) -> Dec
     contractual allowance.
 
     Returns:
-        The base of ``percentage`` on the pay of ``chain``.
+        The base of ``percentage`` on the pay of ``chain``; the whole cash
+        pay for one of ``whole_pay``.
     """
+    if percentage.whole_pay:
+        return chain.base + chain.seniority + chain.absence_total
     return chain.base + sum(
         (
             value
             for allowance, value in chain.allowances
-            if _eligible(percentage, allowance)
+            if eligible(percentage, allowance)
         ),
         Decimal(0),
     )
@@ -87,8 +90,43 @@ def percentage_hourly_base(
         The monthly base over ``divisor`` plus the eligible hourly elements.
     """
     return percentage_base(chain, percentage) / divisor + hourly_elements(
-        chain, day, lambda allowance: _eligible(percentage, allowance)
+        chain, day, lambda allowance: eligible(percentage, allowance)
     )
+
+
+def hour_pay(
+    chain: MonthlyPayChain,
+    percentages: tuple[HourlyPercentage, ...],
+    divisor: Decimal,
+    day: date,
+    *,
+    in_tfr: bool = False,
+) -> Decimal:
+    """Return the pay of an hour of work, not rounded.
+
+    Args:
+        chain: Full-time pay chain of the worker.
+        percentages: The percentages of the CCNL due on his hours.
+        divisor: Hours the monthly pay is of.
+        day: Competence day.
+        in_tfr: Whether to count only what enters the TFR base.
+
+    Returns:
+        The cash elements over ``divisor``, those quoted by the hour and the
+        percentages.
+    """
+
+    def counted(allowance: Allowance) -> bool:
+        return not allowance.in_kind and (allowance.tfr_relevant or not in_tfr)
+
+    monthly = sum((v for a, v in chain.allowances if counted(a)), Decimal(0))
+    pay = (chain.base + chain.seniority + monthly) / divisor
+    pay += hourly_elements(chain, day, counted)
+    for percentage in percentages:
+        if percentage.tfr_relevant or not in_tfr:
+            base = percentage_hourly_base(chain, percentage, divisor, day)
+            pay += base * percentage.rate.value_at(day)
+    return pay
 
 
 def percentage_due(

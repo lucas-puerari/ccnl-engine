@@ -34,6 +34,12 @@ def _validate_certificate(episode: SicknessEpisode) -> None:
     Raises:
         InvalidInputError: When the date is invalid or precedes the episode end.
     """
+    if episode.same_episode_certified_on is not None:
+        require_date(
+            episode.same_episode_certified_on,
+            f"{_OWNER}.same_episode_certified_on",
+            feature=_FEATURE,
+        )
     if episode.certified_until is None:
         return
     require_date(episode.certified_until, f"{_OWNER}.certified_until", feature=_FEATURE)
@@ -64,6 +70,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
         non_blank=True,
         optional=True,
     )
+    require_bool(episode.thermal_cure, f"{_OWNER}.thermal_cure", feature=_FEATURE)
     if episode.inps_recognized is not None:
         require_bool(
             episode.inps_recognized,
@@ -78,12 +85,16 @@ def validate_episode(episode: SicknessEpisode) -> None:
         minimum=Decimal(0),
         optional=True,
     )
-    if episode.short_absence_exempt is not None:
-        require_bool(
-            episode.short_absence_exempt,
-            f"{_OWNER}.short_absence_exempt",
-            feature=_FEATURE,
-        )
+    require_decimal(
+        episode.wage_guarantee_net,
+        f"{_OWNER}.wage_guarantee_net",
+        feature=_FEATURE,
+        minimum=Decimal(0),
+        optional=True,
+    )
+    for name in ("short_absence_exempt", "during_notice", "in_wage_guarantee"):
+        if getattr(episode, name) is not None:
+            require_bool(getattr(episode, name), f"{_OWNER}.{name}", feature=_FEATURE)
     require_int(
         episode.daily_contributions,
         f"{_OWNER}.daily_contributions",
@@ -117,6 +128,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
                 msg, field=f"{_OWNER}.hospital_stays", feature=_FEATURE
             )
     _validate_convalescence(episode)
+    _validate_checks(episode)
     if episode.ended_on < episode.started_on:
         msg = (
             f"{_OWNER}.ended_on ({episode.ended_on}) must not precede "
@@ -140,6 +152,27 @@ def validate_episode(episode: SicknessEpisode) -> None:
         feature=_FEATURE,
         optional=True,
     )
+
+
+def _validate_checks(episode: SicknessEpisode) -> None:
+    """Validate the days of the medical checks of the episode.
+
+    Raises:
+        InvalidInputError: If a day is not a date of the episode, or an earlier
+            check is stated without the missed one or not before it.
+    """
+    missed, checked = episode.missed_check_on, episode.checked_until
+    for name, day in (("missed_check_on", missed), ("checked_until", checked)):
+        if day is None:
+            continue
+        field = f"{_OWNER}.{name}"
+        require_date(day, field, feature=_FEATURE)
+        if not episode.started_on <= day <= episode.ended_on:
+            msg = f"{field}: {day} must be a day of the episode"
+            raise InvalidInputError(msg, field=field, feature=_FEATURE)
+    if checked is not None and (missed is None or checked >= missed):
+        msg = f"{_OWNER}.checked_until needs a later missed_check_on"
+        raise InvalidInputError(msg, field=f"{_OWNER}.checked_until", feature=_FEATURE)
 
 
 def _validate_reference_wages(episode: SicknessEpisode) -> None:

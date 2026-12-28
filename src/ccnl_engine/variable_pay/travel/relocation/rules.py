@@ -49,7 +49,7 @@ def relocated(
     if share is not None:
         return _shared(event, terms, share)
     if rules is not None and rules.relocation_months and event.daily_amount is None:
-        return _months_paid(event, rules.relocation_months, terms.monthly("pay"))
+        return _months_paid(event, rules.relocation_months, terms)
     clause = None if rules is None else rules.relocation_days
     if clause is None or terms.hourly.level_code not in clause.levels:
         return event
@@ -88,21 +88,32 @@ def _shared(
 
 
 def _months_paid(
-    event: TravelAllowanceEvent, clause: RelocationMonths, monthly: Decimal
+    event: TravelAllowanceEvent, clause: RelocationMonths, terms: TravelTerms
 ) -> TravelAllowanceEvent:
     """Return the transfer as one day worth the months of pay of the clause.
 
     Returns:
         ``event`` with the amount of the months due with or without
-        dependants, reduced with a lodging given by the employer.
+        dependants, reduced with a lodging given by the employer, and of the
+        hours of each member of the family.
     """
-    family = event.dependants or event.dependent_children
+    monthly = terms.monthly("pay", clause.excluded)
+    if clause.superminimi:
+        monthly += terms.superminimi
+    family = event.dependants + event.dependent_children
     months = clause.family if family else clause.alone
     if event.meals_lodging != "none":
         months *= clause.lodged_share
+    if clause.member_hours is not None:
+        months += family * clause.member_hours / clause.divisor
     amount = money(months * monthly)
     return replace(
-        event, days=1, daily_amount=amount, dependants=0, dependent_children=0
+        event,
+        days=1,
+        daily_amount=amount,
+        dependants=0,
+        dependent_children=0,
+        tfr_base=event.tfr_base or clause.tfr_base,
     )
 
 
@@ -121,9 +132,9 @@ def _trip(
     if event.relocation or event.daily_amount is not None or terms is None:
         return event
     rules = terms.resolved(event.event_date)
-    if rules is None or rules.relocation_share is None:
+    if rules is None or not (rules.relocation_share or rules.relocation_months):
         return event
-    if rules.bands or rules.daily_share is not None:
+    if not rules.transfers_alone:
         return event
     msg = "the CCNL of the run pays a diaria of transfers alone: state daily_amount"
     raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)

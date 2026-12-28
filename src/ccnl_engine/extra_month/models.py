@@ -35,7 +35,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.models import AccrualComparison
 from ccnl_engine.extra_month.cumulated.rules import cumulated_rateos
-from ccnl_engine.extra_month.days import week_days
+from ccnl_engine.extra_month.days import twenty_sixths, week_days
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -59,7 +59,6 @@ __all__ = [
 
 _MONTHS_PER_WINDOW = 12
 _SHORTEST_MONTH_DAYS = 28
-_WORKING_DAYS = Decimal(26)
 _MONTH_DAYS_360 = Decimal(30)
 _YEAR_DAYS = Decimal(365)
 _TWENTY_SIXTHS = frozenset({
@@ -90,18 +89,17 @@ class MonthAccrualRule:
             day-based comparison only a month accruing every day (none for
             ``service_days_365``), the other days accruing as
             :meth:`day_units`.
-        working_days: The threshold counts the accruing days from Monday
-            to Saturday, not calendar days.
+        working_days: The threshold counts the days from Monday to Saturday.
+        unpaid_deducted: Each day absent takes a twenty-sixth off.
         source: Where the rule comes from, in words.
         rule: Identifier of the rule: ``<ruleset>:parameters.accrual_rule``
             for a CCNL rule, :data:`DEFAULT_ACCRUAL_RULE_ID` for the default.
-        provenance: Provenance of the rule, ``None`` when the caller built
-            it or it is the bare engine default.
+        provenance: Provenance; ``None`` from the caller or the bare default.
         valid_from: First day the rule applies; a month starting before it
             is counted with :attr:`previous`.  ``None`` for every month.
         previous: Rule of the months before :attr:`valid_from`.
-        fourteenth: Rule of the quattordicesima, when the CCNL counts it
-            apart (Recapito FISE artt. 40-41); ``None`` for this one.
+        fourteenth: Rule of the 14th, when apart (Recapito FISE artt. 40-41).
+        fourteenth_after_probation: An end in the probation pays none of it.
 
     Raises:
         ValueError: When a full 28-day month would not count or the
@@ -112,11 +110,13 @@ class MonthAccrualRule:
     source: str = _DEFAULT_SOURCE
     comparison: AccrualComparison = AccrualComparison.AT_LEAST
     working_days: bool = False
+    unpaid_deducted: bool = False
     rule: str = DEFAULT_ACCRUAL_RULE_ID
     provenance: RuleProvenance | None = None
     valid_from: date | None = None
     previous: MonthAccrualRule | None = None
     fourteenth: MonthAccrualRule | None = None
+    fourteenth_after_probation: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         if self.by_working_days:
@@ -254,8 +254,8 @@ class MonthAccrualRule:
         if not 0 < days < length or mode is AccrualComparison.WHOLE_MONTH:
             return Decimal(0)
         if mode in _TWENTY_SIXTHS:
-            worked = week_days(first, last, excluded)
-            return min(Decimal(worked) / _WORKING_DAYS, Decimal(1))
+            by_day = self.unpaid_deducted
+            return twenty_sixths(first, last, length, excluded, deducted=by_day)
         if mode is AccrualComparison.WEEKDAYS_SHARE:
             month = _month_start(first)
             whole = week_days(month, month.replace(day=length), frozenset(), 5)

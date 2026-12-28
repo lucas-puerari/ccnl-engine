@@ -13,6 +13,8 @@ from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.sickness.day.rules import SickDayKind
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.sickness.day.rules import SickDaySegment
 
@@ -66,11 +68,11 @@ class HourlyEmployerIntegration(BaseModel):
         waiting_days: Number of waiting days with an episode-length tier.
         waiting_tiers: Coefficients conditional on the complete episode length.
         day_bands: Employer coefficients for subsequent days.
-        absence_reduction_divisor: The treatment is reduced by one part in
-            this many for each hour of unjustified absence in the calendar
-            month before the illness (Edilizia ANCE Art. 26: "ridotto di
-            1/173 per ogni ora di assenza ingiustificata"); ``None`` when
-            the CCNL sets no reduction.
+        absence_reduction: Whether the treatment is reduced by one part in
+            the hourly divisor of the worker for each hour of unjustified
+            absence in the calendar month before the illness (Edilizia ANCE
+            Art. 26: "ridotto di 1/173 per ogni ora di assenza
+            ingiustificata", 1/208 for the operai discontinui).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -81,18 +83,18 @@ class HourlyEmployerIntegration(BaseModel):
     waiting_days: int = Field(ge=1)
     waiting_tiers: tuple[HourlyWaitingTier, ...] = ()
     day_bands: tuple[HourlySicknessBand, ...] = ()
-    absence_reduction_divisor: Decimal | None = Field(default=None, gt=0)
+    absence_reduction: bool = False
 
-    def reduction(self, hours: Decimal | None) -> Decimal:
+    def reduction(self, hours: Decimal | None, divisor: Decimal) -> Decimal:
         """Return the share of the treatment left after the absence reduction.
 
         Returns:
-            One less ``hours`` over the divisor, never below zero; one when
+            One less ``hours`` over ``divisor``, never below zero; one when
             the CCNL sets no reduction or no hour is stated.
         """
-        if self.absence_reduction_divisor is None or not hours:
+        if not self.absence_reduction or not hours:
             return Decimal(1)
-        return max(Decimal(0), 1 - hours / self.absence_reduction_divisor)
+        return max(Decimal(0), 1 - hours / divisor)
 
     def coefficient(self, index: int, length: int, inps_rate: Decimal) -> Decimal:
         """Return the direct employer multiplier for this episode day.
@@ -132,11 +134,13 @@ def hourly_employer_pay(
     holidays: frozenset[date],
     episode_length: int,
     absence_hours: Decimal | None = None,
+    kept: Callable[[int, date], Decimal] | None = None,
 ) -> Decimal:
     """Pay qualifying days of a segment using the independent hourly base.
 
     ``absence_hours`` are the hours of unjustified absence of the month
-    before the illness (:meth:`HourlyEmployerIntegration.reduction`).
+    before the illness (:meth:`HourlyEmployerIntegration.reduction`); ``kept``
+    gives the share of each day a missed medical check leaves, all when ``None``.
 
     Returns:
         The employer's direct cash payment, rounded once for this segment.
@@ -165,6 +169,7 @@ def hourly_employer_pay(
                 hourly
                 * daily_hours
                 * spec.coefficient(index, length, segment.inps_rate)
+                * (1 if kept is None else kept(index, day))
             )
         day += timedelta(days=1)
-    return money(total * spec.reduction(absence_hours))
+    return money(total * spec.reduction(absence_hours, divisor))

@@ -9,7 +9,7 @@ ore settimanali; c) 195, [...] di 45 ore settimanali."
 
 Two weekday overtime hours on 10 March 2026, level 4 (IV), normale
 retribuzione 1,781.68, 15% (art. 149): 2 x 1.15 x 1,781.68 / divisor,
-24.39 on 168, 22.52 on 182, 21.01 on 195.  A week of 38 hours has no
+24.39 on 168, 22.52 on 182, 21.01 on 195.  A week of 37 hours has no
 divisor of its own: the rate is not derived.
 """
 
@@ -88,9 +88,9 @@ def test_the_overtime_hour_is_divided_by_the_divisor_of_the_week(
 
 @pytest.mark.parametrize(("ccnl_id", "level"), _LEVELS)
 def test_a_week_without_a_divisor_is_not_derived(ccnl_id: str, level: str) -> None:
-    """38 hours: the CCNL sets no divisor, the caller states the rate."""
-    with pytest.raises(MissingRuleError, match="38 hours"):
-        _overtime(ccnl_id, level, 38)
+    """37 hours: the CCNL sets no divisor, the caller states the rate."""
+    with pytest.raises(MissingRuleError, match="37 hours"):
+        _overtime(ccnl_id, level, 37)
 
 
 @pytest.mark.census("impianti-sportivi-sport")

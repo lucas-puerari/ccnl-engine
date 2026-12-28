@@ -57,8 +57,10 @@ def _est(
     *,
     term: date = date(2026, 9, 30),
     opt_ins: frozenset[str] = frozenset({"fondo_est"}),
+    left: date | None = None,
 ) -> dict[str, Decimal]:
-    ended = term if month == term.month else None
+    end = left or term
+    ended = end if month == end.month else None
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -118,3 +120,10 @@ def test_a_fixed_term_without_the_request_has_no_fondo_est() -> None:
 def test_a_term_of_three_months_cannot_join() -> None:
     """C. 8: only an initial term over three months joins."""
     assert _est(7, term=date(2026, 8, 31)) == {}
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem")
+def test_the_fee_of_the_firm_is_not_repeated_on_the_worker() -> None:
+    """Hired on 1 June, left on 30 June: 6 x 12.00, without the 15.00 of c. 3."""
+    paid = _est(6, left=date(2026, 6, 30))
+    assert paid == {"er": Decimal("27.00"), "emp": Decimal("72.00")}

@@ -26,19 +26,21 @@ from tests.knowledge.ccnl_engine.turismo_cases import MAIN, SMALL, amount, run
 pytestmark = pytest.mark.census("turismo-federalberghi-alberghi-minori")
 
 _TEXT = {"provenance", "extraction", "description", "note", "quote", "transformation"}
+#: The pay table before the renewal, lower like the one after it.
+_TABLE = {"minimum_before", "minimum_before_source"}
 
 
 def _rules(value: Any) -> Any:  # noqa: ANN401 - any JSON value
-    """Return ``value`` without its sources and descriptions.
+    """Return ``value`` without its sources, descriptions and pay table.
 
     Returns:
-        The same JSON value, the keys of the sources left out.
+        The same JSON value, the keys of the sources and of the table left out.
     """
     if isinstance(value, dict):
         return {
             key: _rules(item)
             for key, item in value.items()
-            if key not in _TEXT and not key.endswith("_provenance")
+            if key not in _TEXT | _TABLE and not key.endswith("_provenance")
         }
     return [_rules(item) for item in value] if isinstance(value, list) else value
 

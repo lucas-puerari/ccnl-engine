@@ -37,11 +37,32 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "the indemnity the worker owes has a missing_fact "
         "withheld_from_worker blocker",
     ),
+    "NoticeIndemnityEvent.ownership_changed_on": absence_is_fact(
+        "no change of ownership of the firm before the end of the employment"
+    ),
     "NoticeIndemnityEvent.ended_by_employer": absence_is_fact(
         "the worker did not work the days left of the notice of a resignation"
     ),
+    "NoticeIndemnityEvent.hours_worked_last_year": requires_fact(
+        "termination_notice",
+        "event.hours_worked_last_year",
+        _REPORTED,
+        "a dismissed intermittent worker under a CCNL that measures his notice "
+        "on the hours of the last year (FISM): the notice indemnity has a "
+        "missing_fact hours_worked_last_year blocker",
+    ),
     "NoticeIndemnityEvent.maternity_leave_ended_on": absence_is_fact(
         "no maternity leave ended shortly before the dismissal"
+    ),
+    "NoticeIndemnityEvent.conventional_seniority_months": absence_is_fact(
+        "no conventional seniority: the worker documented no title"
+    ),
+    "TerminationTFREvent.official_rate": requires_fact(
+        "termination_tfr",
+        "event.official_rate",
+        _REPORTED,
+        "a TFR paid past the term of the CCNL is paid without the interest of "
+        "the delay, with a non-blocking official_rate notice",
     ),
     "EmploymentPeriod.just_cause": requires_fact(
         "termination_notice",
@@ -88,8 +109,8 @@ PERIOD_DEFAULTS: Mapping[str, FieldDefault] = {
         "employment.employment_period.recover_excess_ferie",
         _REPORTED,
         "ferie taken beyond the accrual under a CCNL that lets the employer "
-        "withhold them at the end (Autoscuole art. 22 c. 7): the run settles "
-        "no leave and has a missing_fact recover_excess_ferie blocker",
+        "withhold them at the end (Autoscuole art. 22 c. 7): the run leaves "
+        "the ferie out and has a missing_fact recover_excess_ferie blocker",
     ),
     "EmploymentPeriod.naspi_case": requires_fact(
         "naspi_dismissal",

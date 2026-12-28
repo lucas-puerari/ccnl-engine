@@ -14,12 +14,14 @@ The worker then owes nothing.
 
 from __future__ import annotations
 
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import EventEffect
 from ccnl_engine.termination.notice.inputs import employer_owes
+from ccnl_engine.termination.notice.posting.services import decided
 from ccnl_engine.termination.notice.selection import (
     _employer_period,
     _issue,
@@ -32,6 +34,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.termination.notice.inputs import NoticeIndemnityEvent
+    from ccnl_engine.termination.notice.posting.services import Inputs
     from ccnl_engine.termination.notice.rules import NoticePeriod
     from ccnl_engine.termination.notice.services import NoticeTerms
 
@@ -69,13 +72,24 @@ def early_end_period(
     """Return the notice of the resignation, whose days left the employer owes.
 
     Returns:
-        The notice and the word that stands for the service in the decision,
-        or the issue of a fact, a band or a clause the CCNL file lacks.
+        The notice and the word that stands for the service in the decision;
+        the nil decision of a CCNL that frees the employer; or the issue of a
+        fact, a band or a clause the CCNL file lacks.
     """
     missing = _unstated(terms, TerminationCause.RESIGNATION)
     if missing is not None:
         return missing
-    if not present(terms.rules).early_end_indemnity:
+    owed = _owed(terms)
+    if owed is False:
+        inputs: Inputs = {
+            "cause": TerminationCause.RESIGNATION.value,
+            "received_on": event.received_on.isoformat(),
+            "ended_by_employer": "true",
+        }
+        return EventEffect(
+            decisions=[decided(terms, "notice_not_owed", Decimal(0), inputs)]
+        )
+    if owed is None:
         return _issue(
             "notice_early_end_rule_missing",
             f"the CCNL file ({terms.rule}) does not say what an employer owes "
@@ -90,6 +104,19 @@ def early_end_period(
             "the indemnity is not computed",
         )
     return period, "resignation"
+
+
+def _owed(terms: NoticeTerms) -> bool | None:
+    """Return what the clause on the early end says for the category.
+
+    Returns:
+        ``None`` when the CCNL says nothing, or says it of other categories.
+    """
+    rules = present(terms.rules)
+    categories = rules.early_end_categories
+    if categories and terms.category not in categories:
+        return None
+    return rules.early_end_indemnity
 
 
 def owed_period(

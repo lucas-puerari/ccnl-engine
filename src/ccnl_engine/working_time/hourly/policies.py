@@ -44,61 +44,44 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
+from ccnl_engine.variable_pay.piecework.rules import piecework_in_premiums
 from ccnl_engine.working_time.hourly.base import HourlyBase
 from ccnl_engine.working_time.hourly.components import (
     base_record,
     components,
+    counts_individual,
     individual,
     level_method,
-    premium_divisor,
     rateo,
     week_mismatch,
+    with_hourly_rates,
 )
-from ccnl_engine.working_time.hourly.direct import direct_hourly_base
 from ccnl_engine.working_time.hourly.validators import reject_underived
 from ccnl_engine.working_time.supplement.models import (
     HourlyBaseMethod,
-    IndividualInBase,
 )
 
 if TYPE_CHECKING:
     from datetime import date
 
+    from ccnl_engine.absence.inputs import AbsenceEvent
     from ccnl_engine.absence.month.models import MonthDeduction
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
+    from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.working_time.category.models import CategoryPremiums
     from ccnl_engine.working_time.models import TimeSupplements
 
-__all__ = ["BASE_PATH", "HourlyBase", "HourlyTerms"]
+__all__ = ["BASE_PATH", "PIECEWORK", "HourlyBase", "HourlyTerms"]
 
 #: A rule read from a clause, by its words or by a declared reading of them.
 _SOURCED = frozenset({ProvenanceStatus.VERIFIED, ProvenanceStatus.DERIVED})
-#: Bases of a band whose clause names the paga base alone, with the contingenza at
-#: most (Turismo art. 126, Terme art. 24 X: the ordinary hours of a Sunday).
-_PAGA_BASE_ALONE = frozenset({
-    HourlyBaseMethod.MINIMO_TABELLARE,
-    HourlyBaseMethod.MINIMO_E_CONTINGENZA,
-})
+#: Element of a premium base that is the minimum profit of a pieceworker.
+PIECEWORK = "piecework_minimum"
 #: Path of the hourly base method in a CCNL file.
 BASE_PATH = "work_rules.time_supplements.hourly_base_method"
-
-
-def _counts_individual(
-    where: IndividualInBase, method: HourlyBaseMethod | None, supplement: bool
-) -> bool:
-    """Return whether a base holds the individual elements of the worker.
-
-    Returns:
-        ``False`` for a band on the paga base alone, whatever the CCNL rule.
-    """
-    if method in _PAGA_BASE_ALONE:
-        return False
-    return where is IndividualInBase.INCLUDED or (
-        where is IndividualInBase.HOUR_ONLY and not supplement
-    )
 
 
 @dataclass(frozen=True)
@@ -109,11 +92,17 @@ class HourlyTerms:
         ccnl: The CCNL of the run.
         chain: Full-time pay chain of the worker on the competence date.
         pay_chain: Pay chain of the run, at the worker's hours.
+        month_chain: The same of a whole month, however many days are employed.
         level_code: Level of the worker, selecting the bands of a level.
         roles: Roles of the worker; ``None`` when not stated.
         full_time_weekly_hours: Full-time week, when stated.
         tfs: Whether the worker is under the TFS, without a TFR.
         part_time, apprentice: Whether the employment is one.
+        day_share: Weekly hours of a part-timer over the full-time ones, else 1.
+        hours_changes: The same from each day the hours change on, if they do.
+        pattern: Hours of each weekday and months worked, when stated.
+        vertical: Whether they are of a vertical or mixed part time, whose day
+            is not one of the days of the full-time month.
         work_province: ISO 3166-2:IT province of work, when stated.
         ruleset, version: Ruleset identifier of the CCNL, and its version.
         by_category: The premiums of each category, when it is not known.
@@ -123,15 +112,21 @@ class HourlyTerms:
         deduction: What the absence being paid deducts, when the month of
             the run settles it (:mod:`~ccnl_engine.absence.month.services`).
         holiday_paid: Whether the month pays a holiday quota of its own.
+        absences: The unpaid absences of the run without the caller's rate.
     """
 
     ccnl: CCNL | None = None
     chain: MonthlyPayChain | None = None
     pay_chain: MonthlyPayChain | None = None
+    month_chain: MonthlyPayChain | None = None
     level_code: str | None = None
     roles: frozenset[str] | None = None
     full_time_weekly_hours: Decimal | None = None
     part_time: bool = False
+    vertical: bool = False
+    day_share: Decimal = Decimal(1)
+    hours_changes: tuple[tuple[date, Decimal], ...] = ()
+    pattern: WorkPattern | None = None
     apprentice: bool = False
     work_province: str | None = None
     ruleset: str = "ccnl"
@@ -143,6 +138,7 @@ class HourlyTerms:
     employed: tuple[date, date] | None = None
     deduction: MonthDeduction | None = None
     holiday_paid: bool = False
+    absences: tuple[AbsenceEvent, ...] = ()
 
     @property
     def supplements(self) -> TimeSupplements | None:
@@ -224,6 +220,7 @@ class HourlyTerms:
         feature: str,
         method: HourlyBaseMethod | None = None,
         *,
+        excluded: tuple[str, ...] | None = None,
         supplement: bool = False,
         overtime: bool = False,
     ) -> HourlyBase:
@@ -236,9 +233,12 @@ class HourlyTerms:
             method: Elements of a band with its own base; ``None`` for the
                 hourly base of the CCNL.  A band on the paga base, with or
                 without the contingenza, leaves the individual elements out.
+            excluded: Allowances a band leaves out of its own base; ``None``
+                for those of the CCNL.
             supplement: Whether the base is that of a maggiorazione, which a
                 CCNL of :attr:`IndividualInBase.HOUR_ONLY` computes without
-                the individual elements.
+                the individual elements and which holds the minimum profit
+                of a pieceworker.
             overtime: Whether the base is that of the overtime hour, which
                 holds the rateo of ``hourly_base_yearly_payments``.
 
@@ -246,27 +246,17 @@ class HourlyTerms:
             The hourly base; the event is rejected (``reject_underived``)
             when it cannot be derived on ``day``, or when the worker has
             individual elements and the CCNL rule on them is not verified.
-            A directly printed hourly floor is used only for dates and levels
-            explicitly present in the sub-sector's table.
         """
-        direct = direct_hourly_base(
-            self.supplements,
-            self.level_code,
-            self.chain,
-            day,
-            field,
-            feature,
-            method,
-            reject_underived,
-        )
-        if direct is not None:
-            return direct
         parts = self._parts(day)
         if isinstance(parts, str):
             reject_underived(field, feature, day, parts)
         _, chain, supplements, divisor = parts
         named = method or level_method(self.level, supplements.hourly_base_method)
-        parts_of_base = components(chain, named, supplements.hourly_base_excluded)
+        left_out = supplements.hourly_base_excluded if excluded is None else excluded
+        elements = supplements.hourly_base_elements
+        parts_of_base = with_hourly_rates(
+            components(chain, named, left_out), chain, elements.by_hour, day, divisor
+        )
         personal = individual(chain)
         state = "none"
         if personal:
@@ -279,22 +269,15 @@ class HourlyTerms:
                     f"the CCNL ({self.ruleset}) does not say whether the "
                     "individual elements of the worker enter the hourly base",
                 )
-            included = _counts_individual(rule.in_hourly_base, method, supplement)
+            included = counts_individual(rule.in_hourly_base, method, supplement)
             state = "included" if included else "not_included"
             parts_of_base += personal if included else ()
         if overtime:
-            parts_of_base += rateo(
-                parts_of_base, supplements.hourly_base_yearly_payments
-            )
+            parts_of_base += rateo(parts_of_base, supplements, part_time=self.part_time)
         monthly = sum((v for _, v in parts_of_base), Decimal(0))
-        base = HourlyBase(
-            monthly / divisor, monthly, divisor, named, parts_of_base, state
-        )
-        return base.over(premium_divisor(self.level, day)) if supplement else base
-
-    @property
-    def hour_only(self) -> bool:
-        """Whether the maggiorazione leaves the individual elements out."""
-        supplements = self.supplements
-        rule = None if supplements is None else supplements.individual_elements
-        return rule is not None and rule.in_hourly_base is IndividualInBase.HOUR_ONLY
+        rate = monthly / divisor
+        base = HourlyBase(rate, monthly, divisor, named, parts_of_base, state)
+        if not supplement:
+            return base
+        base = base.for_premium(elements.hour_only)
+        return base.plus(PIECEWORK, piecework_in_premiums(self, day))

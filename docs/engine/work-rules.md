@@ -1,5 +1,7 @@
 # Work rules (L3)
 
+Use `PeriodFacts.events` to price work beyond the monthly base. For example, overtime raises gross pay and an unpaid absence reduces it.
+
 Variable work data for a payroll run (overtime, absences, sick leave,
 supplements, benefits, bonuses) is passed as work events in
 `PeriodFacts.events`: on `PeriodInput.facts` for one run, or in
@@ -11,7 +13,8 @@ raises `period_gross`; an unpaid absence is reported in
 `period_net` and `period_employer_cost`. Each event appears as pay items in
 `result.pay_items`.
 
-Import event types from the `ccnl_engine` package, like every other public name.
+Import work event types from `ccnl_engine.events`. Import `PeriodFacts` and
+`PeriodInput` from `ccnl_engine`.
 
 ```python
 --8<-- "docs/examples/event/example.py"
@@ -21,41 +24,206 @@ Import event types from the `ccnl_engine` package, like every other public name.
 
 ## Event types
 
-All events are frozen dataclasses. Every event carries an `event_date`;
-amounts are `Decimal` values in EUR, validated on construction.
+Events are frozen dataclasses and use dates appropriate to their type. A
+one-day event usually has `event_date`; an episode or leave has a start and
+end date. Monetary amounts use `Decimal` and are validated on construction.
 
-| Event | Fields | Treatment |
-|---|---|---|
-| `OvertimeEvent` | `hours`, `hourly_rate` (default `None`: the CCNL hourly base), `multiplier` (default `None`: from the CCNL band), `kind` (`OvertimeKind`, default `WEEKDAY`) | Pay `hours × hourly_rate × multiplier`; INPS and IRPEF, TFR as [below](#overtime-and-premiums-in-the-tfr-base) |
-| `NightShiftEvent` | `supplement_amount` or `hours` | Night-work supplement; INPS and IRPEF, TFR as below |
-| `HolidayWorkEvent` | `supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`) | Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, TFR as below |
-| `ShiftWorkEvent` | `supplement_amount` or `hours` and `kind` (`ShiftKind`) | Shift allowance; INPS and IRPEF, TFR as below |
-| `AbsenceEvent` | `hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason`, `no_pay_due` | Unpaid absence deducted from pay; reduces the INPS and TFR base |
-| `SicknessEpisode` | `episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness` | Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness) |
-| `MaternityLeaveEvent` | `started_on`, `ended_on`, `maternity_base_pay`, `first_day_of_leave` | Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `PaternityLeaveEvent` | `days`, `paternity_base_pay` | Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `ParentalLeaveEvent` | `started_on`, `ended_on`, `child_born_on`, `taken` (`ParentalLeaveTaken`), `protection_ended_on`, `single_parent`, `parental_base_pay` | Parental leave of an employee for a child born to the couple; the engine derives the deduction and the INPS indemnity at 30% or 80% of each day; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `DisabilityPermitEvent` | `days`, `hours` (`LeaveHours`: `day`, `hours`) | Days and hours of permit to assist a person with a serious disability (L. 104/1992 art. 33 c. 3); the engine deducts them and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `BoardLodgingEvent` | `event_date`, `days` | Days of the month a live-in domestic worker does not take the board and lodging provided in kind (CCNL lavoro domestico artt. 17 c. 7, 18 c. 1, 24 c. 2, 27 c. 9, 29 c. 7): the engine pays their value in cash, the monthly value in kind over 30 times the days (Art. 36 c. 3, 6.66 a day in 2026); the TFR base is unchanged, as the value of the whole month is already in it |
-| `MealIndennityEvent` | `event_date`, `days` | Days of the month a domestic worker on 6 or more hours with continuous presence is owed a meal the employer does not give (CCNL lavoro domestico art. 14 c. 8): the engine pays its valore convenzionale, `CCNLParameters.meal_indennity_daily` (Tabella F 2026: 2.33), times the days |
-| `NursingRestEvent` | `hours` (`LeaveHours`: `day`, `hours`), `child_born_on` | Hours of daily rest in the first year of a child (D.Lgs. 151/2001 artt. 39-41); the engine deducts them at the CCNL hourly base and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `ExtraordinaryLeaveEvent` | `started_on`, `ended_on`, `last_fixed_pay` | Extraordinary leave to assist a person with a serious disability (D.Lgs. 151/2001 art. 42 c. 5); the engine deducts the days and pays the INPS indemnity it advances, up to the yearly maximum; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `WorkInjuryEvent` | `injury_on`, `ended_on`, `inail_extra_months_pay`, `inail_ferie_pay` | Temporary inability after a work injury; the engine derives the deduction, the waiting period, the INAIL indemnity (advanced or not) and the CCNL top-up; see [Maternity leave and work injury](work-rules-events.md#maternity-leave-and-work-injury) |
-| `SickLeaveEvent` | `amount`, `sick_days`, `waiting_period_days` | Sick pay the caller computed: an override of the engine, never payable; INPS and IRPEF, no TFR |
-| `FringeEvent` | `amount` | Fringe benefit (art. 51 c. 3 TUIR); exempt while the year total stays within the threshold, then the whole year total is taxable; see [Fringe benefits](work-rules-events.md#fringe-benefits) |
-| `WelfareEvent` | `amount` | Welfare benefit; exempt from INPS and IRPEF, no TFR |
-| `TravelAllowanceEvent` | `days`, `outside_municipality`, `meals_lodging` (required), `daily_amount` or `hours_away`, `tfr_base`, `abroad` | Daily travel allowance (indennità di trasferta), paid in cash; outside the comune exempt from IRPEF and INPS up to 46.48 a day (77.47 abroad), reduced by one third or two thirds when meals or lodging are reimbursed or provided (art. 51 c. 5 TUIR, art. 12 c. 2 L. 153/1969); within the comune income in full. Without `daily_amount` the CCNL `work_rules.travel_allowance` amount of the span of `hours_away` is paid (Logistica travelling staff, art. 62), or, for a CCNL that pays by meals and lodging (`quotas`, Federmeccanica art. 7), the whole trasferta for two meals and the overnight stay, otherwise each meal and the overnight stay at their quota, as the event states them (`meals`, `overnight`). The TFR base takes nothing, the whole, or the part above the exemption, as `tfr_base` or the CCNL says; a `trasfertista` (art. 51 c. 6) is rejected |
-| `StandbyEvent` | `kind` (`StandbyKind`: hours, worked day, rest day, holiday, week, week with holiday, week with holiday and rest day; night, residential day and residential month at a flat amount each, as Cooperative sociali and RSA AIOP art. 60 pay them), `quantity`, `calls` | Standby pay (reperibilità) at the CCNL `work_rules.standby_rules` rates of the worker's level band in force on the event date, plus the CCNL fee per call with an intervention; income for IRPEF and INPS; TFR as the CCNL rules say (Federmeccanica: excluded). A CCNL or a date without rates rejects the event (`MissingRuleError`) |
-| `BonusEvent` | `amount`, `kind`, `agreement_signed_on` | One-off bonus; `kind` selects ordinary IRPEF, the PdR regime or the renewal regime |
-| `BilateralFundEvent` | `employee_amount`, `employer_amount` | Bilateral or health fund contribution; see [Pay components](pay-components-funds.md#bilateral-funds-fondi-bilaterali) |
-| `ArrearsEvent` | `amount`, `separate_tax_rate` (optional), `reference_period` | Renewal arrears; see [Renewal arrears](work-rules-events.md#renewal-arrears) |
-| `TerminationTFREvent` | `amount`, `separate_tax_rate` (both optional) | TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination) |
-| `PresenceWorkEvent` | `hours`, `night_hours`, `level_code`, `rest_day_or_holiday` | Work asked for in a night of presence, at the hourly pay of its level (`work_rules.presence_work`), with one premium; income for IRPEF, INPS and TFR; see [Night care and relief carers](domestic-work.md#night-care-and-relief-carers) |
-| `TfrAdvanceEvent` | `amount` | TFR paid in advance by an employer that withholds no tax; see [TFR advance](pay-components.md#advance-during-the-employment) |
-| `LeaveTakenEvent` | `bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`), `quantity` (days of ferie, hours of a permit) | Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita) |
-| `StudyPermitEvent` | `kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before` | Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused |
-| `PollingDutyEvent` | `days`, `compensatory_rest` | Electoral duty on rest days, non-working days or holidays (L. 69/1992 art. 1): one daily quota of the monthly pay each, on top of it, or a compensatory rest that changes nothing |
+| Event | Guide |
+|---|---|
+| `OvertimeEvent` | [Input and treatment](#overtimeevent) |
+| `NightShiftEvent` | [Input and treatment](#nightshiftevent) |
+| `HolidayWorkEvent` | [Input and treatment](#holidayworkevent) |
+| `ShiftWorkEvent` | [Input and treatment](#shiftworkevent) |
+| `AbsenceEvent` | [Input and treatment](#absenceevent) |
+| `SicknessEpisode` | [Input and treatment](#sicknessepisode) |
+| `MaternityLeaveEvent` | [Input and treatment](#maternityleaveevent) |
+| `PaternityLeaveEvent` | [Input and treatment](#paternityleaveevent) |
+| `ParentalLeaveEvent` | [Input and treatment](#parentalleaveevent) |
+| `DisabilityPermitEvent` | [Input and treatment](#disabilitypermitevent) |
+| `BoardLodgingEvent` | [Input and treatment](#boardlodgingevent) |
+| `MealIndennityEvent` | [Input and treatment](#mealindennityevent) |
+| `NursingRestEvent` | [Input and treatment](#nursingrestevent) |
+| `ExtraordinaryLeaveEvent` | [Input and treatment](#extraordinaryleaveevent) |
+| `WorkInjuryEvent` | [Input and treatment](#workinjuryevent) |
+| `WeatherStopEvent` | [Input and treatment](#weatherstopevent) |
+| `SickLeaveEvent` | [Input and treatment](#sickleaveevent) |
+| `FringeEvent` | [Input and treatment](#fringeevent) |
+| `WelfareEvent` | [Input and treatment](#welfareevent) |
+| `TravelAllowanceEvent` | [Input and treatment](#travelallowanceevent) |
+| `StandbyEvent` | [Input and treatment](#standbyevent) |
+| `BonusEvent` | [Input and treatment](#bonusevent) |
+| `BilateralFundEvent` | [Input and treatment](#bilateralfundevent) |
+| `ArrearsEvent` | [Input and treatment](#arrearsevent) |
+| `TerminationTFREvent` | [Input and treatment](#terminationtfrevent) |
+| `PresenceWorkEvent` | [Input and treatment](#presenceworkevent) |
+| `TfrAdvanceEvent` | [Input and treatment](#tfradvanceevent) |
+| `LeaveTakenEvent` | [Input and treatment](#leavetakenevent) |
+| `StudyPermitEvent` | [Input and treatment](#studypermitevent) |
+| `PieceworkEvent` | [Input and treatment](#pieceworkevent) |
+| `AbsentTeammateEvent` | [Input and treatment](#absentteammateevent) |
+| `PollingDutyEvent` | [Input and treatment](#pollingdutyevent) |
 
+### Event input and treatment reference
+
+See [Event API](../api/events.md) for constructor fields and defaults.
+
+#### OvertimeEvent
+
+`hours`, `hourly_rate` (default `None`: the CCNL hourly base), `multiplier` (default `None`: from the CCNL band), `kind` (`OvertimeKind`, default `WEEKDAY`).
+
+Pay `hours × hourly_rate × multiplier`; INPS and IRPEF, TFR as [below](#overtime-and-premiums-in-the-tfr-base)
+
+#### NightShiftEvent
+
+`supplement_amount` or `hours`. Night-work supplement; INPS and IRPEF, TFR as below
+
+#### HolidayWorkEvent
+
+`supplement_amount` or `hours`, `kind` (`HolidayWorkKind`, default `HOLIDAY`).
+
+Public holiday, Sunday or weekly rest-day supplement; INPS and IRPEF, TFR as below
+
+#### ShiftWorkEvent
+
+`supplement_amount` or `hours` and `kind` (`ShiftKind`).
+
+Shift allowance; INPS and IRPEF, TFR as below
+
+#### AbsenceEvent
+
+`hours`, `hourly_rate` (default `None`: the CCNL quota), `working_days`, `end_date`, `suspends_accrual`, `reason`, `no_pay_due`. Unpaid absence deducted from pay; reduces the INPS and TFR base
+
+#### SicknessEpisode
+
+`episode_id`, `started_on`, `ended_on`, `relapse_of`, `prior_worked_days` (fixed-term), `hospital_stays`, `has_dependants`, `serious_illness`. Sickness episode; the engine derives the deduction, INPS indemnity, CCNL integration and carenza pay of the days in the run's month; see [Sickness](#sickness)
+
+#### MaternityLeaveEvent
+
+`started_on`, `ended_on`, `maternity_base_pay`, `first_day_of_leave`. Compulsory maternity leave; the engine derives the deduction, the INPS indemnity it advances and the CCNL top-up of the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave)
+
+#### PaternityLeaveEvent
+
+`days`, `paternity_base_pay`. Compulsory paternity leave (10 days, 20 for a multiple birth); the engine derives the deduction and the INPS indemnity it advances for the days in the run's month; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave)
+
+#### ParentalLeaveEvent
+
+`started_on`, `ended_on`, `child_born_on`, `taken` (`ParentalLeaveTaken`), `protection_ended_on`, `single_parent`, `parental_base_pay`. Parental leave of an employee for a child born to the couple; the engine derives the deduction and the INPS indemnity at 30% or 80% of each day; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave)
+
+#### DisabilityPermitEvent
+
+`days`, `hours` (`LeaveHours`: `day`, `hours`), `kind`, `permit_base_pay`. Days and hours of permit to assist a person with a serious disability (L. 104/1992 art. 33 c. 3); the engine deducts them and pays them back in full as the INPS indemnity it advances; `kind` states instead the ten medical hours of L. 106/2025 or a marriage leave; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave)
+
+#### BoardLodgingEvent
+
+`event_date`, `days`. Days of the month a live-in domestic worker does not take the board and lodging provided in kind (CCNL lavoro domestico artt. 17 c. 7, 18 c. 1, 24 c. 2, 27 c. 9, 29 c. 7): the engine pays their value in cash, the monthly value in kind over 30 times the days (Art. 36 c. 3, 6.66 a day in 2026); the TFR base is unchanged, as the value of the whole month is already in it
+
+#### MealIndennityEvent
+
+`event_date`, `days`. Days of the month a domestic worker on 6 or more hours with continuous presence is owed a meal the employer does not give (CCNL lavoro domestico art. 14 c. 8): the engine pays its valore convenzionale, `CCNLParameters.meal_indennity_daily` (Tabella F 2026: 2.33), times the days
+
+#### NursingRestEvent
+
+`hours` (`LeaveHours`: `day`, `hours`), `child_born_on`. Hours of daily rest in the first year of a child (D.Lgs. 151/2001 artt. 39-41); the engine deducts them at the CCNL hourly base and pays them back in full as the INPS indemnity it advances; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave)
+
+#### ExtraordinaryLeaveEvent
+
+`started_on`, `ended_on`, `last_fixed_pay`. Extraordinary leave to assist a person with a serious disability (D.Lgs. 151/2001 art. 42 c. 5); the engine deducts the days and pays the INPS indemnity it advances, up to the yearly maximum; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave)
+
+#### WorkInjuryEvent
+
+`injury_on`, `ended_on`, `inail_extra_months_pay`, `inail_ferie_pay`, `unjustified_absence_hours_before`, `disease_days_before` (occupational disease only), `contractual_wage_by_year`, `top_up_days_in_year`. Temporary inability after a work injury; the engine derives the deduction, the waiting period, the INAIL indemnity (advanced or not) and the CCNL top-up; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave)
+
+#### WeatherStopEvent
+
+`days` (`WeatherStopDay`: `day`, `hours`, `on_site`), `pending_hours`, `days_in_year`, `other_cause`, `daily_pay_before`. Hours of a month the weather stops a building site, or days of CISOA of a farm worker; the engine derives the wage guarantee of INPS the employer advances and, on a line of its own, the rest of the pay the employer owes for the hours on the site; the hours stay out of `ordinary_hours_worked`; see [Maternity leave and work injury](work-rules-events.md#maternity-and-paternity-leave) and [CISOA](work-rules-taxed-events.md#days-of-cisoa-of-a-farm-worker)
+
+#### SickLeaveEvent
+
+`amount`, `sick_days`, `waiting_period_days`. Sick pay the caller computed: an override of the engine, never payable; INPS and IRPEF, no TFR
+
+#### FringeEvent
+
+`amount`. Fringe benefit (art. 51 c. 3 TUIR); exempt while the year total stays within the threshold, then the whole year total is taxable; see [Fringe benefits](work-rules-taxed-events.md#fringe-benefits)
+
+#### WelfareEvent
+
+`amount`. Welfare benefit; exempt from INPS and IRPEF, no TFR
+
+#### TravelAllowanceEvent
+
+`days`, `outside_municipality`, `meals_lodging` (required), `daily_amount` or `hours_away`, `tfr_base`, `abroad`, `host_province`. Daily travel allowance (indennità di trasferta), paid in cash; outside the comune exempt from IRPEF and INPS up to 46.48 a day (77.47 abroad), reduced by one third or two thirds when meals or lodging are reimbursed or provided (art. 51 c. 5 TUIR, art. 12 c. 2 L. 153/1969); within the comune income in full.
+
+Without `daily_amount` the CCNL `work_rules.travel_allowance` amount of the span of `hours_away` is paid (Logistica travelling staff, art. 62), or, for a CCNL that pays by meals and lodging (`quotas`, Federmeccanica art. 7), the whole trasferta for two meals and the overnight stay, otherwise each meal and the overnight stay at their quota, as the event states them (`meals`, `overnight`).
+
+The TFR base takes nothing, the whole, or the part above the exemption, as `tfr_base` or the CCNL says; a `trasfertista` (art. 51 c. 6) is rejected.
+
+Federmeccanica art. 7: `harsh_site` raises each amount by 10% (high mountains, underground), `sick_days` and `sick_days_before` (those another event or run already paid) limit the days of illness away to ten, and `travel_hours`, the hours of travel outside the working hours of each day of the event (the days of travel are an event of their own), are paid 85% of the hourly pay each, taxed as wage; when not stated the allowance is paid (without one the event is refused) and a notice that does not block names the field (0 for none), but not for a quadro, level A1 or the role `personale_direttivo`, which has no such pay.
+
+Edilizia ANCE operai art. 21 A: on the days with the overnight stay `host_province` is the province of the works, whose higher indennità territoriale is paid for the ordinary hours of those days as ordinary pay
+
+#### StandbyEvent
+
+`kind` (`StandbyKind`: hours, worked day, rest day, holiday, week, week with holiday, week with holiday and rest day; night, residential day and residential month at a flat amount each, as Cooperative sociali and RSA AIOP art. 60 pay them), `quantity`, `calls`. Standby pay (reperibilità) at the CCNL `work_rules.standby_rules` rates of the worker's level band in force on the event date, plus the CCNL fee per call with an intervention; income for IRPEF and INPS; TFR as the CCNL rules say (Federmeccanica: excluded).
+
+A CCNL or a date without rates rejects the event (`MissingRuleError`)
+
+#### BonusEvent
+
+`amount`, `kind`, `agreement_signed_on`. One-off bonus; `kind` selects ordinary IRPEF, the PdR regime or the renewal regime
+
+#### BilateralFundEvent
+
+`employee_amount`, `employer_amount`, `in_cassa_edile_share`, `fund`, `employer_amount_taxable`. Bilateral or health fund contribution, the employer part in the IRPEF base when `employer_amount_taxable`; see [Pay components](pay-components-funds.md#bilateral-funds-fondi-bilaterali)
+
+#### ArrearsEvent
+
+`amount`, `separate_tax_rate` (optional), `reference_period`, `in_tfr_base`. Renewal arrears; see [Renewal arrears](work-rules-taxed-events.md#renewal-arrears)
+
+#### TerminationTFREvent
+
+`amount`, `separate_tax_rate` (both optional).
+
+TFR settlement at cessazione (art. 19 TUIR); see [TFR settlement](pay-components.md#settlement-at-the-termination)
+
+#### PresenceWorkEvent
+
+`hours`, `night_hours`, `level_code`, `rest_day_or_holiday`. Work asked for in a night of presence, at the hourly pay of its level (`work_rules.presence_work`), with one premium; income for IRPEF, INPS and TFR; see [Night care and relief carers](domestic-work.md#night-care-and-relief-carers)
+
+#### TfrAdvanceEvent
+
+`amount`, or none for the quota of the month.
+
+TFR paid in advance, taxed apart by an employer that withholds tax; see [TFR advance](work-rules-taxed-events.md#tfr-advance-during-the-employment)
+
+#### LeaveTakenEvent
+
+`bucket` (`LeaveBucket`: `ferie`, `rol`, `ex_festivita`, `banca_ore`), `quantity` (days of ferie, hours of a permit).
+
+Paid leave taken: no pay of its own (the monthly pay holds it), it consumes the balance of its bucket; see [Paid leave](#paid-leave-ferie-rol-and-ex-festivita)
+
+#### StudyPermitEvent
+
+`kind` (`StudyPermitKind`: `exam_preparation`, `right_to_study`), `hours`, `hours_taken_before`. Paid study permit: the monthly pay holds it; hours past the CCNL allowance, in proportion for a part-time worker when the CCNL says so, are refused
+
+#### PieceworkEvent
+
+`hours`, `profit`, `guarantee`, `average_profit`, `already_paid`. Piecework of a pay period: the profit (utile di cottimo) paid on top of the monthly pay, topped up to the minimum of the CCNL (`work_rules.piecework`), a share of the hourly minimo of the level for each hour (Federmeccanica art. 2: 0.87% to 0.98%; Chimica affini PMI art. 28: 5%, the contingenza of 1994 taken off the minimo by `base_deduction`); for the hours of a settling tariff or of the indirect works of a steel crew, to a share of an average profit.
+
+A long job is counted at its end: the event of the whole job takes off the advances stated in `already_paid`. The overtime, night, holiday and shift premiums of a worker with the role `cottimista` are measured on the hour raised by the minimum share (p. 121), with or without an event; a month with piecework and such premiums, the roles not stated, has a notice that does not block and names the role.
+
+Income for IRPEF, INPS and TFR (out of the TFR where `supplement_tfr.piecework` says so); a CCNL without the rule refuses it.
+
+Refused where the profit is an element of the hours (`work_rules.piecework.element`, Edilizia ANCE operai): state an `IndividualElement` of that code
+
+#### AbsentTeammateEvent
+
+`absent_pay`, `sharers`. Day of an absent member of the crew shared in equal parts among those who did the work (`work_rules.crew_cover`; Federmeccanica, steel plants, art. 9).
+
+Income for IRPEF, INPS and TFR; refused where the CCNL or the sub-sector has no such clause
+
+#### PollingDutyEvent
+
+`days`, `compensatory_rest`. Electoral duty on rest days, non-working days or holidays (L. 69/1992 art. 1): one daily quota of the monthly pay each, on top of it, or a compensatory rest that changes nothing
 ### Overtime multiplier
 
 D.Lgs. 66/2003 art. 5 c. 5 leaves the overtime supplement to the CCNL and
@@ -73,26 +241,29 @@ A caller-supplied multiplier, matching a band or not, is a
 `caller_supplied_rule` blocker: the result is not payable until the value is
 validated outside the engine.
 
-`kind` selects the band: `WEEKDAY` (straordinario diurno), `NIGHT`,
-`HOLIDAY`, `REST_DAY` or `NIGHT_HOLIDAY`, matched against the
-`applies_to_kinds` of the CCNL `work_rules.time_supplements.overtime_bands`.
-`REST_DAY` is overtime on the weekly rest day for the CCNLs that pay it apart
-from the public holidays (Logistica travelling staff, art. 13 c. 6: 30% on
-Saturday and Sunday, 65% on the festività); a CCNL without a `rest_day` band
-pays it with its `HOLIDAY` band. `HOLIDAY_COMPENSATORY_REST` and
-`NIGHT_HOLIDAY_COMPENSATORY_REST` are the overtime of a holiday for which the
-worker takes a compensatory rest (metalmeccanico: 35% in place of 55%). The rest
-must really be given: without it the overtime is `HOLIDAY` or `NIGHT_HOLIDAY`, at
-the full rate. A CCNL without such a band pays it as `HOLIDAY` or
-`NIGHT_HOLIDAY`. `REST_DAY` is daytime overtime: at night state
-`NIGHT_HOLIDAY` where the CCNL pays the rest day like a holiday, and `NIGHT`
-where its festive premium is for the holidays alone (Turismo art. 220: ten
-night hours of a level 4 on the rest day are 157.74, and 177.46 on a holiday).
-The band used is the
-first tier: the percentage band with code `OT_*` that has no hour threshold
-and no context condition. When the CCNL also has bands that start beyond an
-hour threshold, the hours of the event are split between them and paid at
-the weighted multiplier (`hour_tiers` in the decision):
+`kind` selects the band: `WEEKDAY` (straordinario diurno), `NIGHT`, `HOLIDAY`,
+`REST_DAY` or `NIGHT_HOLIDAY`, matched against the `applies_to_kinds` of the
+CCNL `work_rules.time_supplements.overtime_bands`. `REST_DAY` is overtime on the
+weekly rest day for the CCNLs that pay it apart from the public holidays
+(Logistica travelling staff, art. 13 c. 6: 30% on Saturday and Sunday, 65% on
+the festività); a CCNL without a `rest_day` band pays it with its `HOLIDAY`
+band. `HOLIDAY_COMPENSATORY_REST` and `NIGHT_HOLIDAY_COMPENSATORY_REST` are the
+overtime of a holiday for which the worker takes a compensatory rest
+(metalmeccanico: 35% in place of 55%). The rest must really be given: without it
+the overtime is `HOLIDAY` or `NIGHT_HOLIDAY`, at the full rate. A CCNL without
+such a band pays it as `HOLIDAY` or `NIGHT_HOLIDAY`. `REST_DAY` is daytime
+overtime: at night state `NIGHT_HOLIDAY` where the CCNL pays the rest day like a
+holiday, and `NIGHT` where its festive premium is for the holidays alone
+(Turismo art. 220: ten night hours of a level 4 on the rest day are 157.74, and
+177.46 on a holiday). `SUNDAY` and `NIGHT_SUNDAY` are the Sunday of a worker who
+rests on another day. Stated on the weekly rest day of the run
+(`Employment.weekly_rest_day`, Sunday unless stated), they are paid as sent, and
+where the CCNL pays the rest day otherwise the run adds the provisional issue
+`sunday_overtime_on_the_weekly_rest_day`, which names `REST_DAY`. The band used
+is the first tier: the percentage band with code `OT_*` that has no hour
+threshold and no context condition. When the CCNL also has bands that start
+beyond an hour threshold, the hours of the event are split between them and paid
+at the weighted multiplier (`hour_tiers` in the decision):
 
 - a weekly threshold (commercio: 15% up to 48 weekly hours, 20% beyond) from
   `weekly_hours_before`;
@@ -128,7 +299,15 @@ for the hours beyond the threshold (a multiplier equal to a higher tier raises
 no difference issue). A tier paid although its clause leaves out a case no
 event states (metalmeccanico: 50% past two Saturday hours, repair and
 maintenance excepted) carries the notice `overtime_tier_exception_not_checked`,
-which does not block the run. A CCNL whose bands for the kind all start beyond a
+which does not block the run. Overtime of a
+CCNL with a rate of its own for the workers on shifts (Telecomunicazioni: 40% at
+night and not 50%; Energia: the weekday overtime of the quadri) is paid as that
+of a worker not on shifts, with the notice `overtime_shift_status_unknown`,
+until `in_periodic_shift` is stated. Where the week of the third shift has an
+hour of its own (Area comunicazione: 36 hours at the same pay, the month over 156 and
+not 173), `third_shift_week` on the overtime, holiday or night event of a worker who
+rotates prices it on that hour; unstated, the hour is that of the other weeks, with the
+notice `third_shift_week_unknown`, which does not block. A CCNL whose bands for the kind all start beyond a
 threshold, or are not in force on the event date gives no multiplier. A
 kind with no percentage band but a band in EUR per hour (`indennita_per_hour`:
 the PA tables of fixed hourly amounts, e.g. the scuola ATA Tabella E1.7) is
@@ -161,7 +340,7 @@ the value from the CCNL, only from a rule whose source is verified:
 | Hourly base | monthly pay elements of `hourly_base_method` / `parameters.hourly_divisor` in force on the event date | `work_rules.time_supplements.hourly_base_method`, read only when `hourly_base_provenance` is `verified` |
 | Overtime hourly rate | the hourly base | decision `ccnl_hourly_rate_derived` |
 | Night, holiday, Sunday, rest-day, shift supplement | `rate × hours × hourly base` (the band's own `base` when it names one) | the `supplement_bands` band of the event's work, level and role; decision `ccnl_supplement_applied` |
-| Absence | `hours × hourly base` (`by_hourly`), `working_days × monthly / 26` (`by_26`; also 22 and 30); within the [pay of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month) | `work_rules.absence_rules`, only when `verified`; decision `ccnl_absence_quota_applied` |
+| Absence | `hours × hourly base` (`by_hourly`), `working_days × monthly / 26` (`by_26`; also 22 and 30), over the Mondays to Fridays of the month (`by_month_hours`; without `working_days`, `hours × monthly / hours of the full-time schedule in the month`), and `hours × hourly base` for an absence of hours, the hours of one date up to its daily quota (`hours`: `up_to_day`; `each_hour` where the clause prices the hours lost, Cooperative sociali art. 41, and for the `each_hour_reasons`, the strike of Funzioni centrali, Funzioni locali and Sanità); the `monthly` is that of the hourly base, or every monthly element but those `base_excluded` lists where the clause names another pay than the overtime (Alimentari, ANAV); a day of a horizontal part-timer divides the pay at the hours worked (D.Lgs. 81/2015 art. 7 c. 2), one of a vertical part time is refused; within the [pay of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month) | `work_rules.absence_rules`, a day only when `verified`, an hour also under a rule taken by analogy; decision `ccnl_absence_quota_applied` |
 | Absence of a whole month without pay | the pay of the month | `AbsenceEvent.no_pay_due`; decision `whole_month_without_pay` |
 
 `hourly_base_method` names the elements of the worker's full-time monthly
@@ -175,7 +354,7 @@ allowance paid in cash). The individual elements of the worker
 personam) enter the base as `time_supplements.individual_elements` says:
 in the hour and its maggiorazioni (`included`: chimica art. 15 punto 1,
 Federmeccanica art. 3, Confapi art. 38, Studi artt. 95 and 135, Turismo
-artt. 148 and 151), in neither (`excluded`: FIPE art. 157), or in the hour only
+artt. 148 and 151, FIPE artt. 157 and 160), in neither (`excluded`), or in the hour only
 (`hour_only`: Commercio and Terziario art. 149, the hour at the
 retribuzione di fatto, the maggiorazione on the normale retribuzione; the
 decision reports the restated `multiplier_on_hour`). A band whose own `base` is
@@ -186,6 +365,20 @@ worker with individual elements under a CCNL without a `verified` or `derived`
 rule has no derived rate. A CCNL that sets `hourly_divisor_weekly_hours` (Turismo, Pubblici
 Esercizi, Terziario: 40) derives nothing for an employment whose stated
 full-time week differs, whose divisor is not modelled.
+Where the staff of one level has several normal weeks (`usual_levels` of
+`week_divisors`: FISM, 32 hours for the teachers and 35 for the educators),
+an hour priced without `full_time_weekly_hours` takes the CCNL divisor and
+raises the notice `full_time_week_default`, which does not block.
+A clause that leaves the longer week to the firm, up to a limit, is a `role_week`
+(Chimica affini PMI art. 16, role `discontinuo`, up to 48 hours): with the role and
+`full_time_weekly_hours` stated, the minimo, the scatti and the divisor follow the
+hours, and the overtime has the `long_week_overtime_bands`. In a sub-sector of its
+`lower` clause the bands begin sooner for a shorter week (the tanneries: up to 45
+hours, the 10% from the 46th and not from the 49th).
+
+A role with its own overtime rates has them in `role_overtime_bands`: they take the
+place of the general bands of the same kinds. `weekly_count: overtime` counts the
+extra hours of the week alone.
 
 A supplement band (`SupplementBand`) pays one work (`night`, `holiday`,
 `holiday_compensatory_rest`, `sunday`, `rest_day`, `day_shift`,
@@ -199,11 +392,24 @@ settle it (`null`, chimica and metalmeccanici) makes the run `provisional`
 with issue `supplement_hours_not_posted`: those hours are ordinary pay the
 engine does not post.
 
+Overtime a CCNL pays apart to a role needs the roles too. Where the CCNL pays
+no hour to the role (Metalmeccanico artigianato, `funzioni_direttive` at level
+1; Commercio, Confesercenti and DMO, `preposto_direzione` at the first two
+levels, with the 30% alone on a Sunday), the overtime of a worker whose roles
+are not stated is paid as that of the others, with the notice
+`overtime_role_exclusion_unknown`, which does not block the run.
+
 A night or shift event dated on a Sunday is paid as an ordinary night. Where
 the CCNL counts the Sundays among the festive days and prints a row of their
 own for those hours (`sunday_apart` on the band), the run adds the
 provisional issue `sunday_night_paid_as_ordinary_night`, which names the
 kinds of `HolidayWorkEvent` to send instead.
+
+Where the night takes in the holiday, or the holiday the night, the CCNL has one
+rate for the hours, of kind `NIGHT_HOLIDAY` or `NIGHT_SUNDAY` (Federmeccanica art.
+7, "onnicomprensiva"; Chimica affini PMI art. 17, "la maggiore assorbe la
+minore"). State them in that event alone: a holiday event and a night event for
+the same hours are both paid, as the run does not know that they are the same.
 
 The 8 pilot CCNLs carry the data; each lists in its coverage note "HOURLY
 RATE AND SUPPLEMENTS" what is derived and what stays the caller's:
@@ -278,9 +484,18 @@ it continues for a relapse. The index sets:
 | Days | INPS (INPS page on the sickness indemnity) | Worker receives |
 |---|---|---|
 | 1-3 (carenza) | nothing | CCNL `carenza_integration_rate`, only past `carenza_min_days` of sickness when the CCNL sets it |
-| 4-20 | 50% | the higher of the CCNL tier rate and the INPS rate |
+| 4-20 | 50% | the CCNL tier rate of the pay, or the INPS indemnity when it is higher: a tier below INPS, such as a half pay, then has no top-up |
 | 21-180 | 66.66% | the same |
-| past the comporto | its band, within its 180 days a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
+| past the comporto | its band, within its 180 days of sickness a year | the INPS share alone, deducted like the other sick days, no CCNL top-up, `provisional` issue: the comporto ends the CCNL treatment and the protection of the job, not the INPS indemnity (art. 2110 c.c.) |
+
+A waiting day the CCNL does not pay whole takes nothing off on a day without work due:
+with a vertical part time by the week (`Employment.work_pattern`) only the agreed days
+are taken off, each at the quota of the CCNL. In FIPE, three days a week from Monday
+to Wednesday, ill from Thursday to Sunday: nothing off. The indemnified days, the
+quotas over 30 (domestic work: days of the calendar) and a worker without a stated
+pattern keep the days of the week. An illness that starts on a day off has the whole
+INPS rate (circular 182/1997 par. 1); circular 41/2006 par. 6-2 pays less an illness
+that starts in a pause and does not say whether a week has one: a declared reading.
 
 In a hospital stay (`SicknessEpisode.hospital_stays`) INPS pays a worker without
 dependants two fifths of the band until the day before the discharge (INPS circ.
@@ -290,6 +505,16 @@ reduction, unless its integration follows the indemnity
 (`integration_follows_indemnity`, Turismo art. 228 c. 4). A day hospital is a day
 of a stay for INPS (same circular), but a stay of a single day is read as its own
 discharge and is paid whole, for every CCNL: a known limit.
+
+When INPS denies the sickness (`inps_recognized=False`) it pays nothing. By default
+the employer still pays the CCNL target less the INPS rate; it pays nothing after the
+waiting period where the integration follows the indemnity, and the whole day on a
+holiday the clause pays for itself (`SicknessHoliday.when_denied`, Pubblici Esercizi
+art. 131 c. 4). A caller who does not state the denial gets the sickness as accepted.
+Where the employer adds a fixed share to INPS (`employer_share`, the beach
+establishments and the day hotels of Pubblici Esercizi) such a holiday pays the higher
+of the share and what the day exceeds the INPS indemnity by; with `inps_recognized` not
+stated the share is left out, so the holiday stops at the whole day and may be short.
 
 INPS pays the sickness and the maternity, paternity, parental and gender-violence
 leave of a seasonal worker itself, unless the CCNL has the employer advance them
@@ -309,10 +534,12 @@ days directly (c. 5), so their share is not on the payslip. The operai agricoli
 a tempo determinato (`inps_regime` `agricoltura`, operai agricoli e
 florovivaisti) are paid by INPS directly from the first indemnified day and
 the days of c. 1 do not apply: INPS pays them for the days of their
-registration in the elenchi, with 51 days of agricultural work the year
-before and in the year, which the request does not state
-(`sickness_agricultural_fixed_term_days`; INPS, Indennità di malattia). The days past
-the limit are unpaid sickness (`fixed_term_limit`, deducted). Without
+registration in the elenchi (`SicknessEpisode.agricultural_days`), 51 at
+least: those of the year before the illness, and for a sickness that goes on
+into the next year those of the year it started in (INPS circ. 157/1984,
+point 2.4). Every sick day counts, the unpaid ones too. A new year does not
+start the days of c. 1 or the 30 of c. 3 again for the same sickness (INPS
+circ. 160/1983). The days past the limit are unpaid sickness (`fixed_term_limit`, deducted). Without
 `prior_worked_days` the limit is not applied and the run has a provisional
 `sickness_fixed_term_prior_work_unknown` issue. The 30 days of c. 3 and
 the source are the `fixed_term` record of `sickness/indemnity/rates.json`,
@@ -331,8 +558,42 @@ for `pubblici_esercizi`, in the terziario tables), and every run adds it to
 the employer contributions as the `sick_pay_supplement_employer` component.
 A year whose table has no supplement for the regime is a data error.
 
-INPS pays at most 180 days a calendar year, counted over every recorded
-episode. INPS covers the worker by the rules of
+A sector table can set some workers apart: the owners of buildings pay for a
+porter less IVS and no sickness contribution, for a clerk no sickness
+contribution (INPS circ. 194/2014, Tabella 7.20). `meta.insured_groups` of the
+CCNL gives the group of each level, `inps.insured_groups` of the year what the
+group does not pay of the sector rates. INPS pays no sickness to a group
+without the contribution; an apprentice has the rates and the cover of the law.
+
+`sickness_rules.entitlement` says from when such a CCNL pays: after some months
+of service (`service_months`), and which first days of a short illness stay
+unpaid (`short_unpaid_days`).
+
+The beach establishments and the day hotels of Pubblici Esercizi are outside the
+regime: arts. 250 and 266 of the CCNL have INPS at 50% and two thirds, and circ. 71/1985
+ties the 80% and the 0.77% to the CCNL classing the business as a pubblico esercizio.
+Their `EmployerProfile.subsector` is `stabilimenti_balneari` or `alberghi_diurni`. A bar
+or restaurant attached to one is a pubblico esercizio (art. 1 c. 1, I g): run its staff
+with no `subsector`, and the 80% and the 0.77% apply. No INPS text was found that names
+the rate of CSC 7.05.03 or of the day hotels.
+
+INPS pays the days of at most 180 days of sickness in a calendar year. Every
+sick day of every recorded episode counts, the waiting period, Sundays and
+holidays included (INPS circ. 120/2004, annex 2); sick days the state does not
+record are not seen. A sickness that goes on into the next year is one
+episode for the waiting period and the rate, and has up to 180 days more
+(INPS circ. 9/1983 point 1 and 145/1993 point 6):
+
+- when the 180 days had not run out before 31 December, from 1 January;
+- when they had, from 1 January only while the job goes on with a pay, even
+  small, borne by the employer. If the comporto had ended, INPS pays nothing
+  and the run has the provisional issue `sickness_inps_new_year_suspended`;
+  if the job is within the comporto and the CCNL pays nothing, the share is
+  computed and the provisional issue `sickness_inps_new_year_unpaid` gives it
+  with the other reading, 0.00;
+- in the third year, only after work was resumed: a day between two episodes.
+
+INPS covers the worker by the rules of
 `knowledge/sickness/indemnity/rates.json`: operai of industry and the
 terziario and impiegati of the terziario (secondary source), operai of the
 building and artisan sectors, quadri of the terziario and apprentices
@@ -344,17 +605,19 @@ are paid at the CCNL rate only and a `provisional` issue
 not fix it. For most CCNLs the tier is the one of the month of sickness
 (30 days) the day falls in, so a month that crosses a tier threshold pays
 each day its own rate, and the comporto ends past `max_duration_days` of
-the episode and its relapses. A CCNL that counts several episodes sets a
-cumulation instead ([below](#sickness-counted-over-several-episodes)).
+the episode and its relapses. Past the days of an unbroken absence some keep the
+job for (`continuous_comporto_days`) the run says so and pays the same:
+`sickness_continuous_comporto_passed`. A CCNL that counts several episodes sets a
+cumulation instead ([Sickness: episodes](work-rules-sickness.md#sickness-counted-over-several-episodes)).
 
 The payable days of each class are counted with the CCNL daily quota of an
 unpaid absence (`work_rules.absence_rules.daily_divisor_method`), the same
 count as a hire or termination month, unless the sickness rules set their
 own (`work_rules.sickness_rules.daily_divisor_method`: the CCNL lavoro
-domestico pays sickness in thirtieths and absences in twenty-sixths), and
-never exceed one monthly pay,
-however many episodes the month holds: the episodes of a run are taken by
-first day, whatever their order in the facts, and the days past the pay
+domestico pays sickness in thirtieths and absences in twenty-sixths);
+[the weekly rest](work-rules-sickness.md#days-and-weekly-rest) says which days
+of the week count. The days never exceed one monthly pay, however many episodes
+the month holds: the episodes of a run are taken by first day, whatever their order in the facts, and the days past the pay
 left by the earlier ones are dropped. Their pay is rounded once on the days
 counted so far, not band by band, so the sick days of a month never deduct
 more than the monthly pay. The run deducts the daily pay of the sick days (`absence_deduction`) and pays
@@ -371,7 +634,8 @@ the illness records that part in the window of each extra month
 last one of the employment, withholds it in one line (`insurer_ratei_<run>`),
 out of the INPS and IRPEF bases, not of the TFR. An illness after the extra
 month is paid is withheld by its own run. A part not known is a notice,
-`insurer_ratei_unknown`, and nothing is withheld.
+`insurer_ratei_unknown`, and nothing is withheld. A maternity leave does the same
+with `extra_months_withheld`.
 
 The closing state records each episode up to its last processed day
 (`EmploymentAccrualState.sickness_episodes`); `OpeningBalances` takes the
@@ -383,104 +647,9 @@ records one `sickness` decision with the classified days in its inputs.
 | CCNL `work_rules.sickness_rules` | Nothing posted; `incomplete` issue `sickness_rule_missing` |
 | CCNL daily quota | Nothing posted; `incomplete` issue `sickness_daily_quota_missing` |
 
-#### INPS daily base
-
-INPS pays its share on the retribuzione media globale giornaliera (RMGG) of
-the month immediately before the illness (INPS circ. 134368 A.G.O. 14 of 28
-January 1981, point 11; circ. 55 of 4 April 2024, Allegato 1), on the days
-it pays (point 7.3): an operaio the weekdays, the Saturday of a short week
-included, not the Sundays and the national holidays; an impiegato, and a
-lavoratore dello spettacolo, every day but the holidays falling on a Sunday.
-The national holidays are those of L. 260/1949 as amended
-(`knowledge/calendar/holiday/national.json`: 4 October from 2026). `SicknessEpisode.inps_base`
-(`InpsSicknessBase`) states the pay of that month as the payroll history
-holds it: the *retribuzione teorica* of its UniEmens flow, the days worked
-or paid, the other recurring payments of the year and, for a month not
-worked in full, the pay of a whole month. The engine adds the monthly share
-of the additional months of the CCNL in force in that month, on the pay of
-a whole month:
-
-| Worker | RMGG |
-|---|---|
-| impiegato, quadro, dirigente (point 11.2) | (pay + share) / 30 |
-| impiegato of a month not worked in full (point 11.2 d-f) | pay / days worked or paid, Sundays and paid holidays included + share / 30 |
-| operaio (point 11.3) | pay / days worked or paid + share / 25 |
-| lavoratore dello spettacolo (INPS circ. 132/2021 par. 2.4; `SpettacoloSicknessBase`) | pay of the last 40 daily contributions, 13th and bonuses included / their number; at most 100 EUR for a fixed-term worker |
-
-The base is fixed for the episode: a pay change during it moves the CCNL
-deduction and the employer top-up, not the INPS share, and a relapse
-without a base of its own takes that of the episode it continues. The
-`sickness` decision records it as `inps_daily_base`.
-
-Without a base the engine can read (no `inps_base` in the relapse chain,
-an operaio without the days, an impiegato of a month not worked in full
-without the pay of a whole month, an unknown category, or a lavoratore
-dello spettacolo without the pay of the last daily contributions) the INPS
-share is computed on the CCNL daily quota meanwhile and the episode has the
-provisional issue `sickness_inps_base_unknown`, a `missing_fact` blocker
-on `inps_base`: the run is not payable until the fact is stated.
-
-One engine limitation stays open: for a CCNL without a cumulation, tiers
-and comporto count one relapse chain, not the CCNL window across episodes
-(`sickness_cumulation_window`).
-
-#### Sickness counted over several episodes
-
-`work_rules.sickness_rules.cumulation` holds the rules of a CCNL that
-counts the sickness of several episodes. Metalmeccanici Federmeccanica
-(Sez. Quarta Titolo VI Art. 2) is the first:
-
-| Seniority | Full pay | Then | Comporto breve |
-|---|---|---|---|
-| up to 3 years | first 122 days of the chain | 80% | 183 days |
-| 3 to 6 years | first 153 days | 80% | 274 days |
-| over 6 years | first 214 days | 80% | 365 days |
-
-- The chain sums the days of consecutive episodes; it restarts for an
-  episode that starts after at least 61 calendar days of work.
-- The comporto counts the sick days of the three years that end on the
-  day; a day past it is left out with an `incomplete` issue (the comporto
-  prolungato and the days added for a certified disability are not
-  modelled).
-- From the fourth short absence (at most 5 days) of a calendar year, the
-  first three days are paid 66%, from the fifth 50%, unless the CCNL
-  exempts the absence (`SicknessEpisode.short_absence_exempt`).
-- The band is the one of the seniority on the first day of the episode.
-
-A seniority band can count over its own window (`window_months`: Logistica
-Confetra art. 63, 24 months up to 5 years of seniority and 30 above) and pay
-the days past its full-pay days by steps (`steps`, by day of the count: the
-PA comparti pay 90% for 3 months and 50% for the next 6); a day in no step
-takes `reduced_integration_rate`.
-
-Without `reset_after_days` there is no chain: the full-pay days are counted
-over the same window as the comporto. The CCNL lavoro domestico (Art. 27
-cc. 4-7) pays the sickness within the comporto, 50% up to the third day
-and 100% from the fourth, for at most 8, 10 or 15 days "complessivi
-nell'anno" by seniority, and keeps the job 10, 45 or 180 days in the 365
-days from the event.
-
-A fact the engine does not know raises a `provisional` issue, a blocker,
-only when it could change a day the run pays:
-
-| Issue | When | Settled by |
-|---|---|---|
-| `sickness_history_unknown` | days before the recorded history could pass a threshold | `OpeningBalances.sickness_known_from` (the hire date when the imported episodes are complete), or `Employment.employment_period` |
-| `sickness_seniority_unknown` | the counts pass the days of the first band | `Employment.seniority` |
-| `sickness_short_absence_exemption_unknown` | a short absence could be reduced | `SicknessEpisode.short_absence_exempt` |
-| `sickness_fixed_term_prior_work_unknown` | a fixed-term episode without its days of work before it | `SicknessEpisode.prior_worked_days` |
-| `sickness_seniority_band_changes` | the band changes within the days paid | not modelled |
-| `sickness_hospital_stays_unknown` | a reduced day of a CCNL that pays long hospital stays in full (Federmeccanica: over 10 consecutive days, up to 61 days) | `SicknessEpisode.hospital_stays` |
-| `sickness_dependants_unknown` (a notice, it does not block) | INPS pays a day of a hospital stay | `SicknessEpisode.has_dependants` |
-| `inps_seasonal_payer_unknown` (a notice, it does not block) | a seasonal contract of a CCNL whose clause was not read, or a contract not stated of a CCNL that leaves the payment to INPS | `FixedTerm.peak_period`, or not modelled |
-| `sickness_hospital_stay_not_modelled` | a reduced day of a CCNL whose hospital rule is not in the bundle | not modelled |
-| `sickness_serious_illness_unknown` | a reduced day of a CCNL that treats a particularly serious illness apart (Logistica art. 63: 18 months in full, outside the comporto; Concia art. 60 B: comporto 2, 3, 4 months longer) | `SicknessEpisode.serious_illness` |
-| `sickness_fixed_term_proportion` | a fixed-term contract (periods scaled to its length) of a CCNL whose clause is not in the bundle | not modelled |
-| `sickness_contract_months_unknown` | a fixed-term contract of a CCNL that scales the days in direct proportion (Federmeccanica: up to 24 months, over 24), past the days of a contract of one month | `FixedTerm.planned_months` |
-
-An import without `sickness_known_from` lists the sickness of its tax year
-only, from 1 January; the engine's own chained state lists every sick day
-of the employment.
+The daily base of the INPS share, the months of a tier and the rules that
+count several episodes are in
+[Sickness: INPS base and episodes](work-rules-sickness.md).
 
 #### A month whose days differ from the divisor
 
@@ -489,17 +658,21 @@ its payable days differ from the divisor, so the run raises the
 `provisional` issue `sickness_month_quota_mismatch` when every payable day
 of a fully posted month is sick yet part of the pay is left (24/26 of a
 February by 26), or a payable day is worked yet the sick days deduct the
-whole pay (sick 1 to 30 of a 31-day month by 30).
+whole pay (sick 1 to 30 of a 31-day month by 30). The days of another suspension,
+or of an unpaid absence deducted at the CCNL quota, are not worked:
+[they take the rest of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
 
 `SickLeaveEvent` remains as an explicit override: an amount the caller
 computed. It records a caller-supplied `sickness` decision, so the result is
 never payable.
 
-### Paid leave: ferie, ROL and ex festività
+### Paid leave: ferie, ROL and ex festività {#paid-leave-ferie-rol-and-ex-festivita}
 
 A CCNL whose leave clauses were read states, in `work_rules.leave_rules`,
 each bucket with its provenance: `ferie_accrual` (the twelfths of the
-yearly days of `entitlement_tiers` and how a month fraction counts),
+yearly days of `entitlement_tiers`, how a month fraction counts and, with
+`first_month`, a leave year of its own: from September in FISM, its balances
+named by the year it ends in),
 `permits` (the yearly hours of `rol` and `ex_festivita` by employer size,
 a single `rol` pool with `includes_ex_festivita` when the CCNL pools them,
 a new-hire `ramp`, limited to the hires up to `hired_until` or to the
@@ -514,7 +687,14 @@ or `cumulated`: the fractions of the year summed). Under `twenty_sixths` a
 month fraction credits the share of a twelfth its working days served make,
 counted Monday to Saturday over 26 (Turismo art. 225). The days served are
 those of the employment in the month, less the days of the absences with
-`suspends_accrual`. The permit hours of a part-time worker are
+`suspends_accrual`. Where a CCNL leaves the absences without pay out of the
+permits, the bucket says how, whatever `suspends_accrual` states:
+`unpaid_days_unserved` takes every day without any pay out of the days served,
+or a twenty-sixth off the month under that rule (FIPE art. 114, Turismo art.
+111), `absences_by_day` takes their share of the
+working days off the twelfth (Terme art. 18). With `parental_leave_unserved` the
+days of a parental leave are absent too, by the same measure (Logistica art. 9,
+CED art. 119). The permit hours of a part-time worker are
 proportional to the weekly hours; a ramp applies the share in force on the
 last day of the month. What the request cannot tell is not guessed
 silently: a month fraction under a bucket whose rule the text leaves open
@@ -533,17 +713,30 @@ The run that closes the employment pays every residual as a
 `leave_settlement_item` (ordinary IRPEF, INPS and TFR base) and decides
 `termination_residual_leave`: final, or provisional when a balance is
 inexact; incomplete with nothing paid when the CCNL accrues no leave
-(`leave_accrual_not_modelled`), gives no basis
-(`termination_basis_not_sourced`, `permit_basis_not_sourced`), a bucket is
+(`leave_accrual_not_modelled`; final and nil when the ferie and the permits are
+paid with each hour of intermittent work: `leave_paid_with_hours`), gives no basis
+at all (`termination_basis_not_sourced`) or imported balances miss the leave
+(`missing_fact leave_balances`). Each bucket is settled on its own: one
 overdrawn (`leave_taken_beyond_accrual`: the recovery is not sourced) or
-imported balances miss the leave (`missing_fact leave_balances`).
+without a basis (`permit_basis_not_sourced`) stays out, with a blocker whose
+message names it and its days or hours, and the others are paid. Its excess is
+not set off against them: no clause read says so.
+
+The hours a worker banks (`OvertimeEvent.banked`) go to the account named by
+`leave_rules.banked_overtime`: a permit bucket, used and paid as its permits
+(Confapi, `rol`), or `banca_ore`, an account of its own whose hours left are
+paid with the December pay of their year (`year_end`, Autoscuole art. 16
+c. 14). A run takes the events of its own month alone: for overtime worked
+after the December pay was prepared, calculate December again from the same
+opening state. Hours of an earlier year left open in the opening balances are
+paid by the first run, with the notice `banked_overtime_paid_late`.
 
 A CCNL may let the employer withhold the ferie taken beyond the accrual
 (`leave_rules.termination.excess_recovery`, Autoscuole art. 22 c. 7). The
 employer states the choice in `EmploymentPeriod.recover_excess_ferie`: `True`
 withholds the days at the same day of pay, a negative item of the INPS, IRPEF
-and TFR base; `False` leaves them to the worker; not stated, the run settles no
-leave and has a `missing_fact recover_excess_ferie` blocker. A withholding above
+and TFR base; `False` leaves them to the worker; not stated, the ferie stay out
+of the settlement with a `missing_fact recover_excess_ferie` blocker. A withholding above
 the pay of the run raises `OutOfScopeError` (`negative_net`).
 
 | CCNL | Ferie | Permits | Residual at termination |
@@ -555,7 +748,7 @@ the pay of the run raises `OutOfScopeError` (`negative_net`).
 | FIPE, Ristorazione collettiva | 26 days, cumulated fractions not modelled | ex festività 32 h, ROL 72 h (0% / 50% / 100% for hires after 1 January 2018) | ferie: monthly pay / 26; permits: monthly pay / 172 |
 | Metalmeccanici (Federmeccanica, Confapi) | 20 / 21 / 25 days, fraction > 15 days | PAR pool of 104 h | divisor not stated |
 | Studi professionali | 22 days (five-day week), month rule not stated | ex festività 32 h; ROL 40 h of the five-day week (0% / 50% / 75% / 100% for hires within the 2024-2027 term), whole months | ferie: monthly pay / 26; ex festività by the day of 8 h at monthly pay / 26; ROL: monthly pay / 170 |
-| Chimica | 20 / 25 days, fraction > 15 days | ROL 68 h (giornalieri, 2x5, 2x6), ex festività 40 h | divisor not stated |
+| Chimica | 20 / 25 days, fraction > 15 days | ROL 68 h (giornalieri, 2x5, 2x6), paid by the month to a part-timer (`part_time_pay`), ex festività 40 h | divisor not stated |
 
 The balances are carried in the state and shown on the result
 (`PeriodResult.leave_balances`); see [Payroll state](payroll-state.md#leave-balances).

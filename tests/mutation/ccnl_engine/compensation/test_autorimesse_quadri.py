@@ -34,10 +34,13 @@ def test_function_allowance_in_month_extra_months_and_tfr(
     assert not allowance.absence_relevant
     assert not allowance.indemnity_relevant
     assert chain.tfr_excluded_total == Decimal("0.00")
-    assert "IND_FUNZIONE" not in dict(
-        components(chain, HourlyBaseMethod.MINIMO_E_ANZIANITA, ())
-    )
     assert ccnl.work_rules is not None
     supplements = ccnl.work_rules.time_supplements
     assert supplements is not None
-    assert supplements.hourly_base_method == HourlyBaseMethod.MINIMO_E_ANZIANITA
+    assert supplements.hourly_base_method == HourlyBaseMethod.GROSS_INCL_ALLOWANCES
+    assert [
+        code
+        for code, _ in components(
+            chain, supplements.hourly_base_method, supplements.hourly_base_excluded
+        )
+    ] == ["base_salary", "seniority", "CONTINGENZA", "EDR", "EAR"]

@@ -8,7 +8,7 @@ mature them every four years from 2018; the agenzie di viaggio every three
 (art. 407, p. 263), eight for the staff in service on 30 April 1990 (art.
 408).  Art. 394 (pp. 257-258): the agenzie pay festivo overtime 40% and
 night overtime 50%, art. 395 the ordinary festivo 40%; the other comparti
-30%, 60% and 20%.
+30% and 60%, plus the 20% of the ordinary festivo on a holiday.
 """
 
 from __future__ import annotations
@@ -121,20 +121,27 @@ def _rates(subsector: str | None) -> dict[str, Decimal]:
 
 
 @pytest.mark.parametrize(
-    ("subsector", "holiday", "night", "ordinary"),
+    ("subsector", "holiday", "night", "both", "rest", "ordinary"),
     [
-        (None, "0.30", "0.60", "0.20"),
-        ("pubblici_esercizi", "0.30", "0.60", "0.20"),
-        ("agenzie_viaggio", "0.40", "0.50", "0.40"),
+        (None, "0.50", "0.60", "0.80", "0.30", "0.20"),
+        ("pubblici_esercizi", "0.50", "0.60", "0.80", "0.30", "0.20"),
+        ("agenzie_viaggio", "0.40", "0.50", "0.50", "0.40", "0.40"),
     ],
 )
 def test_the_agenzie_bands_replace_the_general_ones(
-    subsector: str | None, holiday: str, night: str, ordinary: str
+    subsector: str | None,
+    holiday: str,
+    night: str,
+    both: str,
+    rest: str,
+    ordinary: str,
 ) -> None:
     """One rate a kind: the agenzie bands take the place of the general ones."""
     assert _rates(subsector) == {
         WorkKind.WEEKDAY: Decimal("0.30"),
         WorkKind.HOLIDAY: Decimal(holiday),
         WorkKind.NIGHT: Decimal(night),
+        WorkKind.NIGHT_HOLIDAY: Decimal(both),
+        WorkKind.REST_DAY: Decimal(rest),
         "ordinary_holiday": Decimal(ordinary),
     }

@@ -6,6 +6,7 @@ del preavviso di cui all'art. 193".
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -33,12 +34,18 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 from ccnl_engine.termination.notice.band.models import NoticeBand
+from ccnl_engine.termination.notice.period.rules import period_terms
 from ccnl_engine.termination.notice.service.rules import service_band
-from ccnl_engine.termination.notice.services import NoticeTerms, _period_terms
+from ccnl_engine.termination.notice.services import NoticeTerms
 from ccnl_engine.termination.notice.training.models import TrainingExtension
-from ccnl_engine.termination.notice.training.rules import extended, extension
+from ccnl_engine.termination.notice.training.rules import (
+    by_role,
+    extended,
+    extension,
+)
 
 _CED = "ced-assoced"
+_HIRED = date(2024, 1, 1)
 _R, _D = TerminationCause.RESIGNATION, TerminationCause.DISMISSAL
 
 
@@ -115,15 +122,42 @@ def test_an_extension_may_name_categories() -> None:
     every = TrainingExtension(levels=("3",), months=1)
 
     def found(level: str, category: WorkerCategory | None) -> TrainingExtension | None:
-        return extension(
-            (named, every), level, category, Decimal(8), 12, date(2026, 3, 2)
-        )
+        terms = replace(_terms(level, _HIRED, None), category=category)
+        return extension((named, every), terms, Decimal(8), 12, date(2026, 3, 2))
 
     assert found("2", WorkerCategory.IMPIEGATO) is named
     assert found("2", WorkerCategory.OPERAIO) is None
     assert found("2", None) is None
     assert found("3", None) is every
     assert found("4", WorkerCategory.IMPIEGATO) is None
+
+
+def test_an_extension_may_name_roles() -> None:
+    """Informatica PMI: a certified training adds more; the role is then asked."""
+    certified = TrainingExtension(levels=("3",), roles=("certified",), months=4)
+    every = TrainingExtension(levels=("3", "4"), months=2)
+    ced = _terms("3", _HIRED, None).rules
+    assert ced is not None
+    rules = ced.model_copy(update={"training_extensions": (certified, every)})
+
+    def found(roles: frozenset[str] | None) -> TrainingExtension | None:
+        terms = replace(_terms("3", _HIRED, None), roles=roles)
+        return extension((certified, every), terms, Decimal(8), 12, date(2026, 3, 2))
+
+    assert found(frozenset({"certified", "other"})) is certified
+    assert found(frozenset({"other"})) is every
+    assert found(None) is every
+    asked = [
+        by_role(rules, _terms(level, _HIRED, hours), cause)
+        for level, hours, cause in (
+            ("3", Decimal(1), _R),
+            ("3", Decimal(0), _R),
+            ("3", None, _R),
+            ("4", Decimal(1), _R),
+            ("3", Decimal(1), _D),
+        )
+    ]
+    assert asked == [True, False, False, False, False]
 
 
 def _issues(level: str, hours: Decimal | None) -> set[str]:
@@ -175,7 +209,7 @@ def test_negative_hours_are_refused() -> None:
 
 def test_without_a_period_the_terms_state_nothing() -> None:
     """No employment period: no end, cause, ground or training, no parent."""
-    terms = _period_terms(None)
+    terms = period_terms(None)
 
     assert terms.pop("protected_parent") is False
     assert set(terms.values()) == {None}

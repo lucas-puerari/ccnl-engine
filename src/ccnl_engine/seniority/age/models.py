@@ -4,6 +4,7 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["SeniorityAge"]
@@ -20,6 +21,9 @@ class SeniorityAge(BaseModel):
     Attributes:
         age: Years of age from which the service counts.
         hired_from: First hire date the rule applies to.
+        categories: Worker categories the clause is of; empty for all
+            (Comunicazione artigianato art. 67: the impiegati alone, "dal
+            compimento del 20° anno di età"; art. 58, of the operai, is silent).
         provenance: Source of the clause.
     """
 
@@ -27,4 +31,5 @@ class SeniorityAge(BaseModel):
 
     age: int = Field(ge=1)
     hired_from: date
+    categories: tuple[WorkerCategory, ...] = ()
     provenance: RuleProvenance | None = None

@@ -1,15 +1,13 @@
 """Handler of a sickness episode: deduction, INPS indemnity and CCNL top-up.
 
-The run that posts the monthly pay of a month pays the sick days of the
-episode in that month and in the employment.  Each day is classified by
-:func:`~ccnl_engine.sickness.day.rules.classify_days`; the payable
-days of each class are counted with the CCNL daily quota of an unpaid
-absence, so a hire, a termination, an absence and a sick day count the same
-days (:mod:`._sickness_pay`).  For each class the run deducts the daily pay
-and pays back:
+The run that posts the monthly pay of a month pays the sick days of the episode in
+that month and in the employment. Each day is classified by
+:func:`~ccnl_engine.sickness.day.rules.classify_days`; the payable days of each class
+are counted with the CCNL daily quota of an unpaid absence, so a hire, a termination,
+an absence and a sick day count the same days. For each class the run deducts the
+daily pay and pays back:
 
-- the INPS indemnity (``sickness_inps_item``), outside the contribution
-  base;
+- the INPS indemnity (``sickness_inps_item``), outside the contribution base;
 - the employer integration up to the CCNL target, and the waiting-period
   pay, as ``sickness_item``.
 
@@ -20,6 +18,7 @@ inside or outside INPS cover is paid as uncovered with a provisional issue.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -44,6 +43,7 @@ from ccnl_engine.pay_item.services import (
     _treatment_from_resolution,
 )
 from ccnl_engine.sickness.carenza_adjustment import carenza_adjustment
+from ccnl_engine.sickness.day.condition import in_probation
 from ccnl_engine.sickness.day.rules import SickDayKind
 from ccnl_engine.sickness.holiday.category.rules import holiday_category_issue
 from ccnl_engine.sickness.holiday.rules import legacy_section_issue
@@ -53,20 +53,19 @@ from ccnl_engine.sickness.issue.handlers import (
     episode_issues,
     episode_limitations,
 )
-from ccnl_engine.sickness.pay.handlers import (
-    EpisodePay,
-    episode_pay,
-)
+from ccnl_engine.sickness.notice.rules import episode_terms
+from ccnl_engine.sickness.owed.rules import kept_share
+from ccnl_engine.sickness.pay.guarantee.rules import within_wage_guarantee
+from ccnl_engine.sickness.pay.handlers import EpisodePay, episode_pay
 from ccnl_engine.sickness.short.rules import short_notice, with_short_deduction
 from ccnl_engine.sickness.variant.rules import section_issue
+from ccnl_engine.variable_pay.reflection.policies import suspension_tfr
 
 if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.sickness.models import SicknessEpisode
-    from ccnl_engine.sickness.term.rules import (
-        SicknessTerms,
-    )
+    from ccnl_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
     "CUMULATION_LIMITATION",
@@ -138,7 +137,8 @@ def _postings(
     )
     items: list[PayItem] = []
     intents: list[PostingIntent] = []
-    deltas = [_ZERO, _ZERO, _ZERO]
+    away = sum((pay.units_of(kind) for kind in SickDayKind), _ZERO)
+    deltas = [_ZERO, suspension_tfr(ctx.insured, away, pay.sick_days), _ZERO]
     for item_id, amount, resolution, units in lines:
         if amount == _ZERO:
             continue
@@ -205,26 +205,49 @@ def _span(episode: SicknessEpisode, terms: SicknessTerms) -> tuple[date, date]:
     return span
 
 
+def _post_percentages(
+    effect: EventEffect,
+    event: SicknessEpisode,
+    terms: SicknessTerms,
+    days: tuple[tuple[date, int], ...],
+    ctx: _EventHandlerCtx,
+) -> None:
+    """Add the percentages the CCNL owes on the sick ``days`` to the effect."""
+    rules = terms.rules
+    owed = None if rules is None else rules.ccnl.owed
+    kept = {day: kept_share(event, owed, index, day) for day, index in days}
+    length = terms.history.offset(event) + event.days
+    absence = None if ctx.insured is None else ctx.insured.absence
+    if absence is not None and rules is not None:
+        on_trial = frozenset(day for day, _ in days if in_probation(rules, day))
+        absence = replace(absence, on_trial=on_trial)
+    post_absence(effect, absence, "sickness", days, length, ctx, kept)
+
+
 def _handle_sickness_episode(
     event: SicknessEpisode, ctx: _EventHandlerCtx
 ) -> EventEffect:
     """Pay the sick days of ``event`` in the month of the run.
 
     Returns:
-        The items, entries, base deltas, decision and issues of the episode,
-        and the episode cut at its last day in the month, to record.
+        The items, entries, base deltas, decision and issues, and the episode
+        cut at its last day in the month, to record, but a cycle of thermal cures.
     """
-    terms = ctx.sickness
+    terms = episode_terms(ctx.sickness, event)
     span = _span(event, terms)
-    pay = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
+    paid = with_short_deduction(episode_pay(event, span, terms), event, span, terms)
+    pay = within_wage_guarantee(paid, event, terms)
     issues = episode_issues(event, pay, terms)
     notice = short_notice(terms.short_unstated, event)
     issues = issues if notice is None else (*issues, notice)
     rules = terms.rules
     if rules is not None and terms.holidays is not None:
-        employer = None if ctx.insured is None else ctx.insured.employer
         missing = legacy_section_issue(
-            rules.ccnl.holiday, terms.holidays, *span, employer, "sickness"
+            rules.ccnl.holiday,
+            terms.holidays,
+            *span,
+            None if ctx.insured is None else ctx.insured.employer,
+            "sickness",
         )
         if missing is not None:
             issues = (*issues, missing)
@@ -238,7 +261,7 @@ def _handle_sickness_episode(
     effect = EventEffect(
         decisions=[episode_decision(event, span, pay, terms, issues)],
         issues=list(issues),
-        sickness_episode=event.through(span[1]),
+        sickness_episode=None if event.thermal_cure else event.through(span[1]),
         limitations=episode_limitations(event, pay, terms),
     )
     if pay is None:
@@ -267,11 +290,10 @@ def _handle_sickness_episode(
     effect.sick_units = pay.units_of(SickDayKind.INDEMNIFIED) + pay.units_of(
         SickDayKind.CARENZA
     )
+    effect.counted_units = sum(pay.units, _ZERO)
     effect.sick_days = pay.sick_days
     effect.paid_sick_gap = pay.paid_gap
-    effect.insurer_ratei = pay.insurer_ratei
+    effect.insurer_ratei, effect.cover = pay.insurer_ratei, pay.cover
     effect.inps_delta, effect.tfr_delta, effect.irpef_delta = deltas
-    length = terms.history.offset(event) + event.days
-    absence = None if ctx.insured is None else ctx.insured.absence
-    post_absence(effect, absence, "sickness", _absence_days(pay), length, ctx)
+    _post_percentages(effect, event, terms, _absence_days(pay), ctx)
     return effect

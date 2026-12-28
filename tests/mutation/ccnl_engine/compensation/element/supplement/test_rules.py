@@ -109,6 +109,20 @@ def test_individual_elements_and_seniority_follow_their_flags(
     assert own == Decimal(expected)
 
 
+def test_a_supplement_leaves_a_part_of_the_base_out() -> None:
+    """10% of 1,000 + 40 less 240 is 80.00, and the base is still 1,040."""
+    own, supplement = percentage_supplement(
+        _caposquadra(
+            percentage_include_seniority=True, percentage_leaves_out=Decimal(240)
+        ),
+        Decimal(1000),
+        Decimal(40),
+        (),
+        (_DAY, Decimal(0)),
+    )
+    assert (own, supplement) == (Decimal(1040), Decimal("80.00"))
+
+
 def test_role_supplements_price_each_percentage_allowance_in_place() -> None:
     """The supplement replaces the zero amount at its own position."""
     contingenza = _allowance("CONTINGENZA", "512.87")

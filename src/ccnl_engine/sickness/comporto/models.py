@@ -8,11 +8,17 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from ccnl_engine.sickness.window.rules import months_after, window_start
+from ccnl_engine.sickness.integration.contract.models import ContractShareComporto
+from ccnl_engine.sickness.window.rules import (
+    day_after_months,
+    months_after,
+    window_start,
+)
 
 __all__ = [
     "ApprenticeWindow",
     "ComportoBand",
+    "ComportoCases",
     "ComportoExclusions",
     "ComportoWindow",
     "HospitalComportoRule",
@@ -38,6 +44,12 @@ class HospitalComportoRule(BaseModel):
             of the window (Chimica art. 31 B, renewal of 2025: "Nel caso di
             unico evento morboso continuativo [...] fino a un massimo di 40
             giorni complessivi").
+        pay_as_other_days: Whether the clause pays a day of a stay as any
+            other day of the count, so that a stay changes the pay past the
+            comporto alone (Unionchimica art. 45 B: the whole pay, 2/3 and a
+            half by the days of illness, then "qualora il periodo di
+            conservazione del posto [...] venisse superato per cause di
+            degenze ospedaliere [...] 50%").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -45,6 +57,7 @@ class HospitalComportoRule(BaseModel):
     more_than_days: int = Field(ge=0)
     max_days: int = Field(ge=1)
     per_event: bool = False
+    pay_as_other_days: bool = False
 
 
 class ComportoExclusions(BaseModel):
@@ -106,10 +119,11 @@ class ComportoBand(BaseModel):
             illness (ABI Art. 66 c. 4 or Studi Art. 120).
         oncological_comporto_days: Different oncological limit when the
             agreement distinguishes it from other serious diagnoses (ABI).
-        vertical_agreed_share: Share of the working days agreed in the
-            calendar year that is the comporto of a vertical or mixed part
-            time, in place of ``comporto_days`` (Commercio Art. 89: "la
-            metà delle giornate lavorative concordate"); ``None`` for none.
+        vertical_agreed_share: Share of the working days agreed in the 365
+            days that end on the sick day, the comporto of a vertical or
+            mixed part time in place of ``comporto_days`` (Commercio Art.
+            89: "la metà delle giornate lavorative concordate"); ``None``
+            for none.
         comporto_months: The comporto of one illness in calendar months, from
             its first day, in place of ``comporto_days`` (Commercio protocol
             2 art. 9: "fino ad un massimo di mesi 10"): the CCNL states no
@@ -140,7 +154,26 @@ class ComportoBand(BaseModel):
         """
         if self.comporto_days is not None:
             return self.comporto_days
-        return (months_after(first, self.comporto_months or 0) - first).days
+        return (day_after_months(first, self.comporto_months or 0) - first).days
+
+
+class ComportoCases(BaseModel):
+    """Cases a comporto leaves out whatever their length.
+
+    Logistica, cooperative section art. 63 A cc. 12-13 (p. 100): the diseases
+    of INPS circular 95/2016, the hospital stays, "certificati di
+    convalescenza post ospedaliera nella misura massima di 7 (sette) giorni"
+    and the illnesses of a certified disability
+    (``SicknessEpisode.excluded_comporto_days``).
+
+    Attributes:
+        convalescence_max_days: Days of each convalescence after a stay left
+            out, from its first one.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    convalescence_max_days: int = Field(ge=0)
 
 
 class ComportoWindow(ComportoBand):
@@ -166,9 +199,8 @@ class ComportoWindow(ComportoBand):
             121: "un periodo di 365 giorni partendo a ritroso dell'ultimo
             evento morboso"); ``None`` uses the months.
         serious_window_months: Months of the window of a serious illness,
-            when the CCNL counts it over its own (Legno-lapidei artigianato
-            art. 49, renewal 2022: "12 mesi in un periodo di 24 mesi
-            consecutivi" against 18); ``None`` uses ``window_months``.
+            when the CCNL counts it over its own (Legno-lapidei art. 49: "12
+            mesi in un periodo di 24" against 18); ``None`` uses the other.
         anchored: Whether the window opens on the first day of the first
             episode and the next one on the first sick day after it ends (ANAS
             art. 48 c. 2: "entro l'arco massimo di 48 mesi consecutivi. I
@@ -177,11 +209,16 @@ class ComportoWindow(ComportoBand):
             when an illness runs over it, its earlier days left in the arc
             before (maintainer decision of 2026-12-06, general criterion:
             worker-favourable reading; the texts are silent).
+        calendar_years: Whether the window is of whole calendar years, the last
+            that of the day (FISM art. 69: "nel periodo di 3 anni solari").
+        cases_left_out: Whole cases left out of the sum, if any.
         exclusions: Days left out of the sum up to a maximum each
             (Igiene ambientale art. 43 B cc. 3-4), if any.
         apprentice: The comporto of an apprentice
             (``SicknessWorker.apprentice``) over the same window, if the CCNL
             sets its own.
+        fixed_term_share: The comporto of a fixed-term contract at most, as a
+            part of its planned length, if the CCNL sets one.
     """
 
     comporto_days: int = Field(ge=1)
@@ -190,8 +227,11 @@ class ComportoWindow(ComportoBand):
     window_days: int | None = Field(default=None, ge=1)
     serious_window_months: int | None = Field(default=None, ge=1)
     anchored: bool = False
+    calendar_years: bool = False
+    cases_left_out: ComportoCases | None = None
     exclusions: ComportoExclusions | None = None
     apprentice: ApprenticeWindow | None = None
+    fixed_term_share: ContractShareComporto | None = None
 
     def first_day(self, day: date, spans: Sequence[tuple[date, date]] = ()) -> date:
         """Return the first day of the window that holds ``day``.
@@ -204,8 +244,8 @@ class ComportoWindow(ComportoBand):
         Returns:
             For an anchored window with ``spans``, the first sick day of the
             arc that holds ``day``; else ``window_days - 1`` days before
-            ``day`` when the window counts days, else the start of the
-            ``window_months`` ending on it.
+            ``day`` when the window counts days, or 1 January of its first
+            calendar year, else the start of the ``window_months`` ending on it.
         """
         known = sorted(span for span in spans if span[0] <= day)
         if self.anchored and known:
@@ -214,6 +254,8 @@ class ComportoWindow(ComportoBand):
                 later = (max(start, end) for start, last in known if last >= end)
                 first = min(later, default=day)
             return first
+        if self.calendar_years:
+            return date(day.year + 1 - self.window_months // 12, 1, 1)
         if self.window_days is not None:
             return day - timedelta(days=self.window_days - 1)
         return window_start(day, 0, self.window_months)

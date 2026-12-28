@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.contribution.additional_ivs.rules import AdditionalIvsPosition
-from ccnl_engine.fund.contractual.rules import ContractualRun
+from ccnl_engine.fund.contractual.models import ContractualRun
 from ccnl_engine.irpef.position.models import FiscalPosition
 from ccnl_engine.irpef.prior.rules import PriorTotals
 from ccnl_engine.irpef.rules import DAYS_IN_YEAR
@@ -18,6 +18,7 @@ from ccnl_engine.tax_credit.recovery.models import InstallmentRun
 if TYPE_CHECKING:
     from ccnl_engine.balance.cash.models import TaxCashState
     from ccnl_engine.contribution.exemption.social import SocialRelief
+    from ccnl_engine.contribution.occupational_fund.models import OccupationalFund
     from ccnl_engine.contribution.special_fund.models import SpecialPensionFund
     from ccnl_engine.contribution.tfr.services import TfrAccrual
     from ccnl_engine.decision.models import (
@@ -83,6 +84,8 @@ class _AmountsInput:
     distinti a fund owes in place of its contribution on those slots, and
     ``upcoming_substitute`` the renewal increment they pay under the 5%
     substitute tax, which stays out of the ordinary taxable.
+    ``substitute_pay`` is the pay of this run taxed at 5% or 15% (L. 199/2025
+    art. 1 cc. 7 and 10).
     ``eligible_work_days`` are the days of employment in the tax year the
     deductions are proportioned to: the union of the employments the tax
     cash state paid in it, the run's included.
@@ -97,6 +100,8 @@ class _AmountsInput:
     :attr:`additional_month` run.  ``event_apart_inps_base`` is the part
     of ``event_inps_base`` taxed apart (art. 17 TUIR): its employee
     contributions are no deduction of the ordinary taxable.
+    ``event_figurative_pay`` is the pay a public employee lost in a leave, in
+    the base of the credit and life insurance contributions.
     ``recovery_plan`` is the installment recovery opened in this tax year,
     if one is running, ``ulteriore_plan`` the ulteriore detrazione plan
     opened by a conguaglio of this tax year.  ``installment_run`` tells
@@ -160,6 +165,7 @@ class _AmountsInput:
     fpls_days: Decimal | None = None
     event_separate_base: Decimal = Decimal(0)
     event_apart_inps_base: Decimal = Decimal(0)
+    event_figurative_pay: Decimal = Decimal(0)
     recovery_plan: RecoveryPlan | None = None
     ulteriore_plan: RecoveryPlan | None = None
     installment_run: InstallmentRun = field(default_factory=InstallmentRun)
@@ -179,12 +185,15 @@ class _AmountsInput:
     tfr_excluded: Decimal = Decimal(0)
     public: PublicTerms = field(default_factory=PublicTerms)
     solidarity_fund: SolidarityFund | None = None
+    occupational_fund: OccupationalFund | None = None
+    occupational_pension_fraction: Decimal = Decimal(1)
     solidarity_fixed: Decimal = Decimal(0)
     sick_pay_regime: str | None = None
     mother_cap: Decimal | None = None
     social_relief: SocialRelief | None = None
     upcoming_elements: Decimal = Decimal(0)
     upcoming_substitute: Decimal = Decimal(0)
+    substitute_pay: Decimal = Decimal(0)
 
     @property
     def tfr_pay(self) -> Decimal:

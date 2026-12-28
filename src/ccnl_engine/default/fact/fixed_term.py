@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ccnl_engine.default.models import FactEnforcement, requires_fact
+from ccnl_engine.default.models import (
+    FactEnforcement,
+    absence_is_fact,
+    requires_fact,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -52,6 +56,11 @@ FIXED_TERM_DEFAULTS: Mapping[str, FieldDefault] = {
         "(Turismo art. 178 c. 9) is advanced by the employer, with an "
         "inps_seasonal_payer_unknown notice",
     ),
+    "FixedTerm.entry_pay": absence_is_fact("the pay of the level, no entry pay"),
+    "FixedTerm.paid_as_permanent": absence_is_fact(
+        "the pay the CCNL sets for its fixed-term workers"
+    ),
+    "FixedTerm.first_term_ends_on": absence_is_fact("the term was never extended"),
     "FixedTerm.planned_months": requires_fact(
         "sickness",
         "employment.contract_type.planned_months",

@@ -408,11 +408,13 @@
         "section": "p. 57"
       },
       "discriminant": "first_five_months_full_pay",
-      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
-      "calculation": "src/ccnl_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer integration maternity/paternity first five months."
+      "rule": "src/ccnl_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.insured_absence.maternity",
+      "calculation": "maternity",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[ceramica-industria-confindustria]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of the leave."
     },
     {
       "id": "night_work_shift_bands",

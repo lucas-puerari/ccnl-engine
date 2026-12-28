@@ -32,6 +32,7 @@ from ccnl_engine.compensation.board.live_in.rules import (
     CHARGE_UNSTATED,
     LOCAL_RULE_UNSTATED,
     LODGING_FRINGE,
+    free_board_value,
     live_in_value,
 )
 from ccnl_engine.compensation.board.price.handlers import BOARD_PRICE, LIVE_IN_TFR
@@ -43,8 +44,14 @@ from ccnl_engine.decision.models import (
     IssueCause,
 )
 from ccnl_engine.employment.fact.inputs import WeeklyHours
+from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.events import BoardTakenEvent, OvertimeEvent, OvertimeKind
+from ccnl_engine.events import (
+    BoardTakenEvent,
+    NoticeIndemnityEvent,
+    OvertimeEvent,
+    OvertimeKind,
+)
 from ccnl_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
@@ -54,6 +61,7 @@ from ccnl_engine.inputs import (
     SenioritySource,
 )
 from ccnl_engine.ledger.models import AccountKind
+from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.period.results import PeriodResult
 from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
@@ -381,3 +389,66 @@ def test_a_gap_period_holds_no_divisor() -> None:
     })
 
     assert shares.board_and_lodging.periods[0].value is None
+
+
+def _notice(*boards: BoardTakenEvent) -> Decimal:
+    """Return the notice indemnity of a dismissal of March.
+
+    Returns:
+        The month of a worker in force from 2026, 20 days of notice.
+    """
+    period = EmploymentPeriod(
+        _HIRED,
+        date(2026, 3, 31),
+        ended_by=TerminationCause.DISMISSAL,
+        just_cause=False,
+    )
+    act = NoticeIndemnityEvent(date(2026, 3, 31))
+    result = _run(
+        act, *boards, employment=replace(_EMPLOYMENT, employment_period=period)
+    )
+    (decision,) = (
+        d
+        for d in result.decisions
+        if d.capability == "termination_notice" and "unworked_days" in d.inputs
+    )
+    assert decision.amount is not None
+    return decision.amount
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("kind", "value"),
+    [("board_and_lodging", "891.875"), ("lodging", "356.75")],
+)
+def test_the_free_board_is_in_the_notice_indemnity(kind: str, value: str) -> None:
+    """Art. 2121 c. 3 c.c.: the value enters by the month, without 13th and 14th.
+
+    Level 4, 20 days: 1,783.75 x 14 / 12 x 20 / 30 = 1,387.36.  Board and
+    lodging add 891.88 x 20 / 30 = 594.59, the lodging 356.75 x 20 / 30.
+    """
+    plain = _notice()
+    free = _notice(BoardTakenEvent(_DAY, live_in=kind, live_in_charged=False))
+
+    assert plain == Decimal("1387.36")
+    monthly = (_PAY * 14 / 12 + money(Decimal(value))) * 20 / 30
+    assert free == money(monthly)
+
+
+@pytest.mark.parametrize("charged", [True, None])
+def test_only_a_free_board_is_in_the_notice(charged: bool | None) -> None:
+    """A board the worker pays is no pay; an unstated charge moves nothing."""
+    board = BoardTakenEvent(_DAY, live_in="lodging", live_in_charged=charged)
+    assert _notice(board) == _notice() > 0
+
+
+def test_the_value_of_the_free_boards() -> None:
+    """Counted meals and other events add nothing; two boards add up."""
+    terms = HourlyTerms()
+    lodging = BoardTakenEvent(
+        _DAY, live_in="lodging", live_in_charged=False, live_in_value=Decimal(150)
+    )
+    meals = BoardTakenEvent(_DAY, meals=2, meal_price=Decimal(5))
+
+    assert free_board_value((meals, "other"), terms) == 0
+    assert free_board_value((meals, lodging, lodging), terms) == 300

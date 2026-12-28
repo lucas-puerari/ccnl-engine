@@ -6,20 +6,20 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.event.facade import ParentalLeaveEvent
 from ccnl_engine.extra_month.days import absence_days
+from ccnl_engine.extra_month.monthly.rules import monthly_days
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from datetime import date
 
     from ccnl_engine.event.facade import WorkEvent
+    from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
     from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-    from ccnl_engine.extra_month.schedule.models import (
-        ExtraMonthKind,
-        ExtraMonthSchedule,
-    )
+    from ccnl_engine.extra_month.schedule.models import ExtraMonthSchedule
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["KindDays", "kind_non_accruing", "own_days"]
+__all__ = ["KindDays", "kind_non_accruing", "own_days", "with_recorded"]
 
 #: Days that accrue no rateo of one extra month only, by extra month.
 type KindDays = Mapping[ExtraMonthKind, frozenset[date]]
@@ -51,12 +51,29 @@ def kind_non_accruing(
     return dict.fromkeys(clause.kinds, days)
 
 
+def with_recorded(days: KindDays, windows: Iterable[ExtraMonthWindow]) -> KindDays:
+    """Return ``days`` with those the windows of the months before record.
+
+    Returns:
+        The days of each extra month, of the run and of the earlier ones: a
+        rule that sums the fractions of month needs them together.
+    """
+    merged = dict(days)
+    for window in windows:
+        before = merged.get(window.kind, frozenset())
+        merged[window.kind] = before | frozenset(window.kind_non_accruing_days)
+    return merged
+
+
 def own_days(ctx: RunContext, extra: ExtraMonthSchedule) -> frozenset[date]:
     """Return the days of the run that accrue no rateo of ``extra`` alone.
 
     Returns:
         :func:`kind_non_accruing` of the CCNL clause and the run's events,
-        for the extra month of ``extra``.
+        for the extra month of ``extra``, and the days of a month that pays its
+        own ratei.
     """
     clause = ctx.contract.ccnl.parameters.parental_leave_accrual
-    return kind_non_accruing(clause, ctx.request.events).get(extra.kind, frozenset())
+    events = ctx.request.events
+    own = kind_non_accruing(clause, events).get(extra.kind, frozenset())
+    return own | monthly_days(events)

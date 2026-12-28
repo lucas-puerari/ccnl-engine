@@ -42,11 +42,7 @@ def test_each_tranche_of_the_allegati(level: str, amounts: tuple[str, ...]) -> N
     assert salary.value_at(_TRANCHES[1]) == second
 
 
-def test_monthly_payment_gaps_are_declared() -> None:
-    """No open limitation is left: the premio di fedeltà and the Edilcassa are paid."""
-    assert [
-        note.limitation.variant
-        for note in _CCNL.coverage.notes
-        if note.limitation is not None
-    ] == ["contractual_fund_partial"]
-    assert {lim.status.value for lim in _CCNL.limitations} == {"resolved"}
+def test_no_payment_gap_is_left() -> None:
+    """Fondapi has its rule for the part months, the premio and the Edilcassa too."""
+    assert [note for note in _CCNL.coverage.notes if note.limitation] == []
+    assert list(_CCNL.limitations) == []

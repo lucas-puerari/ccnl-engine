@@ -108,7 +108,8 @@ class Apprentice:
         suspension_days: Length of each continuous sickness, injury or other
             qualifying suspension. An empty tuple explicitly states none;
             ``None`` means unknown. A CCNL with a threshold extends the end
-            by the whole length of each event above that threshold.
+            by the whole length of each event above that threshold; it may ask
+            that they reach a total (Acconciatura: 60 days).
         hours: Hours of the month by kind, for a first- or third-level
             apprentice; on an extra-month run, the hours of the period the
             ratei accrue over.  ``None`` when not stated.
@@ -144,6 +145,10 @@ class Apprentice:
             classifies the apprentice at, for a CCNL that leaves it to the
             contract within a limit (Gomma Plastica art. 2 c. 8: at most
             two); ``None`` when not stated.
+        valuation_passed: Whether the apprentice was found fit for the
+            higher level, for a CCNL whose first period ends earlier for who
+            is (Lavanderie industriali art. 45: 12 months in place of 20);
+            ``None`` when not stated: the whole first period, with a notice.
         months_as_of: Day whose month ``months_elapsed`` is counted at; each
             later competence month adds one
             (:func:`~ccnl_engine.employment.apprentice.rules.on_month`).
@@ -174,6 +179,7 @@ class Apprentice:
     objective_one_area: bool | None = None
     prior_rate: Decimal | None = None
     levels_below: int | None = None
+    valuation_passed: bool | None = None
     months_as_of: date | None = None
     hired_on_unemployment_benefit: bool | None = None
     type: Literal["apprentice"] = field(default="apprentice", init=False)
@@ -271,7 +277,11 @@ class Apprentice:
             maximum=Decimal(1),
             optional=True,
         )
-        for name in ("objective_one_area", "hired_on_unemployment_benefit"):
+        for name in (
+            "objective_one_area",
+            "hired_on_unemployment_benefit",
+            "valuation_passed",
+        ):
             if getattr(self, name) is not None:
                 require_bool(
                     getattr(self, name),

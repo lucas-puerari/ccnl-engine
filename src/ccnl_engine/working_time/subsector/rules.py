@@ -23,15 +23,19 @@ from ccnl_engine.compensation.ladder.rules import levels_for
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.working_time.overlap import rules as overlap
 from ccnl_engine.working_time.subsector.bands import band_applies, stated_subsector
+from ccnl_engine.working_time.subsector.own.rules import (
+    own_levels,
+    own_parameters,
+    own_work_rules,
+)
 from ccnl_engine.working_time.subsector.validators import check_subsector
 
 if TYPE_CHECKING:
-    from ccnl_engine.absence.models import AbsenceRules
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.working_time.models import OvertimeBand
-    from ccnl_engine.working_time.subsector.models import SubsectorRules
     from ccnl_engine.working_time.supplement.models import SupplementBand
 
 __all__ = ["subsectors_of", "with_subsector"]
@@ -41,16 +45,22 @@ def subsectors_of(ccnl: CCNL) -> frozenset[str]:
     """Return the sub-sectors the rules of ``ccnl`` name.
 
     Returns:
-        Every sub-sector code of the overtime and supplement bands, of the
-        week absorptions and yearly hours of the permits, of the travel
-        allowance, of the contractual funds and of the pay tables and
-        sub-sector levels, empty when none names one.
+        Every sub-sector code of the metadata, bands, role week, permits, travel
+        allowance, contractual funds, una tantum, pay tables and levels.
     """
     rules = ccnl.work_rules
     named = set() if rules is None else _work_subsectors(rules)
+    main = ccnl.meta.main_subsector
+    named.update(() if main is None else (main.code, *main.apart))
     named.update(getattr(ccnl.parameters.loyalty_premium, "subsectors", ()))
+    for una in ccnl.parameters.una_tantum:
+        named.update(una.subsectors, una.excluded_subsectors)
+        for installment in una.installments:
+            named.update(installment.subsector_amounts)
     for fund in ccnl.parameters.health_funds:
-        named.update(fund.subsectors, fund.excluded_subsectors)
+        named.update(
+            fund.subsectors, fund.excluded_subsectors, fund.reduced_pattern_subsectors
+        )
     tables = {
         code
         for level in ccnl.levels
@@ -63,9 +73,8 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
     """Return the sub-sectors the work rules name.
 
     Returns:
-        The codes of the time bands, of the permits, of the sub-sector
-        rules and of the travel allowance, its own and those it is
-        replaced for.
+        The codes of the time bands, role week, permits, sub-sector rules and
+        travel allowance, its own and those it is replaced for.
     """
     supplements = rules.time_supplements
     bands: tuple[OvertimeBand | SupplementBand, ...] = (
@@ -74,12 +83,15 @@ def _work_subsectors(rules: CCNLWorkRules) -> set[str]:
         else (*supplements.overtime_bands, *supplements.supplement_bands)
     )
     leave = rules.leave_rules
-    permits = () if leave is None else leave.permits
     named = {code for band in bands for code in band.subsectors}
-    named.update(
-        code for p in permits for a in p.week_absorption for code in a.subsectors
-    )
-    named.update(code for p in permits for h in p.annual_hours for code in h.subsectors)
+    week = None if supplements is None else supplements.role_week
+    lower = None if week is None else week.lower
+    named.update(() if lower is None else lower.subsectors)
+    for permit in () if leave is None else leave.permits:
+        named.update(c for hours in permit.week_absorption for c in hours.subsectors)
+        named.update(c for hours in permit.annual_hours for c in hours.subsectors)
+        for extra in permit.extra_hours:
+            named.update(extra.subsectors, extra.excluded_subsectors)
     named.update(rules.subsector_rules)
     travel = rules.travel_allowance
     named.update(() if travel is None else (*travel.subsectors, *travel.by_subsector))
@@ -106,12 +118,11 @@ def with_subsector(
 
     Returns:
         The CCNL, unchanged when no band names a sub-sector or a category,
-        and whether the sub-sector is not stated, the run then priced with
-        the first one the bands name; a CCNL with bands of no sub-sector
-        has a main sector, which a run stating none belongs to.
+        and whether the sub-sector is not stated, the run then priced with the
+        first one the bands name; a CCNL with bands of no sub-sector has a main
+        sector, which a run stating none belongs to.
 
-    A sub-sector the CCNL does not hold is refused (``validators.py``), and so
-    is a level of other sub-sectors.
+    A sub-sector the CCNL does not hold and a level of others are refused.
     """
     known = subsectors_of(ccnl)
     check_subsector(ccnl.meta, subsector, known)
@@ -131,13 +142,6 @@ def with_subsector(
     ):
         return ccnl, False
     stated, main = stated_subsector(bands, subsector)
-    sector_rule = rules.subsector_rules.get(stated or "")
-    hourly_update: dict[str, object] = {}
-    if sector_rule is not None and sector_rule.hourly_minimum_by_level:
-        hourly_update = {
-            "hourly_minimum_by_level": sector_rule.hourly_minimum_by_level,
-            "hourly_base_provenance": sector_rule.hourly_minimum_provenance,
-        }
     overtime = tuple(
         b for b in supplements.overtime_bands if band_applies(b, stated, category)
     )
@@ -146,7 +150,6 @@ def with_subsector(
     )
     supplements = supplements.model_copy(
         update={
-            **hourly_update,
             "overtime_bands": overlap.remaining(overtime, overlap.overtime_terms),
             "supplement_bands": overlap.remaining(ordinary, overlap.supplement_terms),
         }
@@ -192,25 +195,37 @@ def _with_levels(ccnl: CCNL, subsector: str | None) -> CCNL:
     A level of other sub-sectors is dropped; a level whose
     ``base_salary_by_subsector`` names the stated sub-sector is paid that
     table (Pubblici esercizi art. 162: the paga base of the aziende minori);
-    without a stated sub-sector the levels keep their own table.
+    without a stated sub-sector the levels keep their own table.  So do the
+    months of the entry step by category (Metalmeccanica artigianato, Restauro)
+    and the category a level fixes (Odontotecnica art. 91: operai of the first).
 
     Returns:
         The CCNL, unchanged when no level depends on the sub-sector.
     """
-    if not any(
-        level.subsectors or subsector in level.base_salary_by_subsector
-        for level in ccnl.levels
-    ):
-        return ccnl
     levels = tuple(
-        level.model_copy(
-            update={"base_salary": level.base_salary_by_subsector[subsector]}
-        )
-        if subsector is not None and subsector in level.base_salary_by_subsector
-        else level
+        level if subsector is None else _sector_level(level, subsector)
         for level in levels_for(ccnl.levels, subsector)
     )
+    if levels == ccnl.levels:
+        return ccnl
     return ccnl.model_copy(update={"levels": levels})
+
+
+def _sector_level(level: Level, subsector: str) -> Level:
+    """Return the level with the pay, step and category of the sub-sector.
+
+    Returns:
+        ``level`` itself when it holds none for ``subsector``.
+    """
+    changed: dict[str, object] = {}
+    if (table := level.base_salary_by_subsector.get(subsector)) is not None:
+        changed["base_salary"] = table
+    months = level.transition_category_months_by_subsector.get(subsector)
+    if months is not None:
+        changed["transition_category_months"] = months
+    if subsector in level.category_open_in:
+        changed["category"] = None
+    return level.model_copy(update=changed) if changed else level
 
 
 def _with_sector_rules(
@@ -239,43 +254,14 @@ def _with_sector_rules(
     changed: dict[str, object] = {}
     if own is not None:
         changed["seniority_increments"] = own
-    if rules is not None and category in rules.hourly_divisor_by_category:
-        changed["hourly_divisor"] = rules.hourly_divisor_by_category[category]
-    if rules is not None and rules.additional_months is not None:
-        changed["additional_months"] = rules.additional_months
+    if rules is not None:
+        changed.update(own_parameters(parameters, rules, category))
     update: dict[str, object] = {
         "apprenticeship": tracks,
         "parameters": parameters.model_copy(update=changed),
     }
     if work is not None and rules is not None:
-        absence = rules.absence_rules_by_category.get(category) if category else None
-        update["work_rules"] = _own_work_rules(work, rules, absence)
+        update["work_rules"] = own_work_rules(work, rules, category)
+        update["entry_pay"] = rules.entry_pay_beside(ccnl.entry_pay)
+        update["levels"] = own_levels(ccnl.levels, rules)
     return ccnl.model_copy(update=update)
-
-
-def _own_work_rules(
-    work: CCNLWorkRules, rules: SubsectorRules, absence: AbsenceRules | None
-) -> CCNLWorkRules:
-    """Return the work rules with those the sub-sector sets in their place.
-
-    Returns:
-        ``work`` with the sickness, Sunday-holiday, trasferta, time-supplement,
-        notice, standby and ``absence`` rules of ``rules`` that are set, and
-        the leave rules with the flexibility of the sub-sector.
-    """
-    leave = work.leave_rules
-    flex = rules.leave_flexibility
-    if flex is not None and leave is not None:
-        leave = leave.model_copy(update={"flexibility": flex})
-    own = {
-        "sickness_rules": rules.sickness_rules,
-        "sickness_rules_by_category": rules.sickness_rules_by_category or None,
-        "sunday_holidays": rules.sunday_holidays,
-        "travel_allowance": rules.travel_allowance,
-        "time_supplements": rules.time_supplements,
-        "notice": rules.notice,
-        "standby_rules": rules.standby_rules,
-        "absence_rules": absence,
-        "leave_rules": None if flex is None else leave,
-    }
-    return work.model_copy(update={k: v for k, v in own.items() if v is not None})

@@ -1,0 +1,119 @@
+"""Handler of the work done apart from the normal hours.
+
+The hours worked, or the minimum of the clause when they are fewer, are paid at
+the normal hourly base of the worker with the premium of the clause.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
+from ccnl_engine.ledger.models import AccountKind, PostingIntent
+from ccnl_engine.pay_item.models import OvertimeEarning
+from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.pay_item.services import (
+    _require_resolution,
+    _treatment_from_resolution,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.working_time.separate.inputs import SeparateWorkEvent
+    from ccnl_engine.working_time.separate.models import SeparateWorkRate
+
+__all__ = ["SEPARATE_WORK_PAID", "_handle_separate_work"]
+
+#: Reason of the decision on a piece of separate work.
+SEPARATE_WORK_PAID = "separate_work_paid"
+_KIND = "overtime_earning"
+_FEATURE = "overtime"
+_FIELD = "SeparateWorkEvent"
+_ZERO = Decimal(0)
+
+
+def _rate(event: SeparateWorkEvent, ctx: _EventHandlerCtx) -> SeparateWorkRate:
+    """Return the rate of the run's CCNL for the work.
+
+    Returns:
+        The rate of ``work_rules.separate_work`` for the kind and the time.
+
+    Raises:
+        MissingRuleError: When the CCNL sets none.
+    """
+    ccnl = ctx.hourly.ccnl
+    rules = None if ccnl is None or ccnl.work_rules is None else ccnl.work_rules
+    clause = None if rules is None else rules.separate_work
+    rate = None if clause is None else clause.rate_of(event.kind, event.time)
+    if rate is None:
+        msg = f"the CCNL of the run sets no pay for {event.kind} by {event.time}"
+        raise MissingRuleError(
+            msg,
+            as_of=event.event_date,
+            feature=_FEATURE,
+            ruleset=ctx.hourly.ruleset,
+            remediation="state the hours as an OvertimeEvent",
+        )
+    return rate
+
+
+def _handle_separate_work(
+    event: SeparateWorkEvent, ctx: _EventHandlerCtx
+) -> EventEffect:
+    """Pay a piece of work done apart from the normal hours.
+
+    Returns:
+        One earning with its ledger posting, the bases of an overtime and
+        the ``overtime`` decision.
+    """
+    clause = _rate(event, ctx)
+    base = ctx.hourly.base(event.event_date, f"{_FIELD}.event_date", _FEATURE)
+    with rule_scope(ruleset=ctx.hourly.ruleset, feature=_FEATURE):
+        rate = clause.rate.value_at(event.event_date)
+    hours = max(event.hours, clause.minimum_hours or _ZERO)
+    amount = money(hours * base.rate * (1 + rate))
+    item_id = f"{ctx.evt_id}_{event.kind}"
+    resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
+    treatment = _treatment_from_resolution(resolution)
+    item = OvertimeEarning(
+        item_id=item_id,
+        competence_period=ctx.cp,
+        payment_date=ctx.payment_date,
+        quantity=hours,
+        amount=amount,
+        source=f"{event.kind}: {hours} h at {money(base.rate)} and {rate:.0%}",
+    )
+    intent = PostingIntent(
+        entry_id=f"cash_{item_id}",
+        source_item_id=item_id,
+        pay_item_kind=_KIND,
+        account=AccountKind.CASH_EARNINGS,
+        amount=amount,
+        policy_decision_id=resolution.policy_id,
+    )
+    decision = CalculationDecision(
+        capability=_FEATURE,
+        status=CalculationStatus.FINAL,
+        reason_code=SEPARATE_WORK_PAID,
+        rule=ctx.hourly.rule_of("work_rules.separate_work"),
+        rule_version=ctx.hourly.version,
+        amount=amount,
+        inputs={
+            "hours_worked": event.hours,
+            "hours_paid": hours,
+            "hourly_base": base.rate,
+            "rate": rate,
+        },
+        source=clause.provenance.location,
+    )
+    return EventEffect(
+        items=[item],
+        intents=[intent],
+        inps_delta=amount if treatment.inps else _ZERO,
+        irpef_delta=amount if treatment.irpef else _ZERO,
+        tfr_delta=amount if treatment.tfr else _ZERO,
+        decisions=[decision],
+    )

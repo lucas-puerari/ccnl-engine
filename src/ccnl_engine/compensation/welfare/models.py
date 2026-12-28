@@ -22,6 +22,11 @@ class WelfareCredit(BaseModel):
         yearly: Value of the year, by date.
         fixed_term_months: Months of service in the year a fixed-term worker
             needs.
+        year_end: Whether it is of whoever is in service at the end of the
+            year, or leaves in its last four months (FISM art. 45: "in forza al
+            1° settembre di ciascun anno o successivamente assunti entro il 31
+            dicembre", by 24 December), in place of who is on 1 January.
+        part_time_proportional: Whether a part-time worker has it in proportion.
         provenance: The clause.
     """
 
@@ -29,4 +34,6 @@ class WelfareCredit(BaseModel):
 
     yearly: TimeSeries
     fixed_term_months: int = Field(ge=1)
+    year_end: bool = False
+    part_time_proportional: bool = False
     provenance: RuleProvenance

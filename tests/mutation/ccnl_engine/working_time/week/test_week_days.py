@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.models import LeaveEntitlementTier, LeaveRules
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.working_time.week.rules import with_week_days
@@ -207,3 +208,34 @@ def test_the_six_day_studi_week_accrues_66_hours_of_rol() -> None:
     assert rol.provenance is not None
     assert rol.provenance.location is not None
     assert "66 (sessantasei)" in (rol.provenance.location.quote or "")
+
+
+def test_the_week_reaches_the_leave_rules_of_a_category() -> None:
+    """Artigianato edile art. 62: the clerk's 20 days are 24 on six days."""
+    base = load_ccnl("edilizia-artigianato-cna")
+    six, five = with_week_days(base, 6).work_rules, with_week_days(base, 5).work_rules
+    assert six is not None
+    assert five is not None
+    clerk = six.leave_rules_by_category[WorkerCategory.IMPIEGATO]
+    assert clerk.default_annual_days == 24
+    assert clerk.termination is not None
+    assert clerk.termination.ferie_divisor == Decimal("25.95")
+    assert five.leave_rules_by_category[WorkerCategory.IMPIEGATO] == (
+        base.work_rules.leave_rules_by_category[WorkerCategory.IMPIEGATO]
+        if base.work_rules
+        else None
+    )
+
+
+def test_the_week_reaches_the_leave_rules_of_a_level() -> None:
+    """The rules of a level follow the week as the general ones do."""
+    base = load_ccnl("metalmeccanico-confapi")
+    assert base.work_rules is not None
+    assert base.work_rules.leave_rules is not None
+    work = base.work_rules.model_copy(
+        update={"leave_rules_by_level": {"X": base.work_rules.leave_rules}}
+    )
+    six = with_week_days(base.model_copy(update={"work_rules": work}), 6).work_rules
+    assert six is not None
+    assert six.leave_rules_by_level["X"] == six.leave_rules
+    assert six.leave_rules_by_level["X"].default_annual_days == 24

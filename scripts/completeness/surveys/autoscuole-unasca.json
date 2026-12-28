@@ -474,6 +474,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 23 D c. 1",
+      "text": 0,
+      "page": 25,
+      "quote": "corresponsione dell'intera retribuzione globale mensile per 3 mesi",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "tbc_exclusion",
       "clause": "Art. 23 A c. 8",
       "text": 0,
@@ -661,6 +672,17 @@
     },
     {
       "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Art. 23 D c. 1",
+      "text": 0,
+      "page": 25,
+      "quote": "Ai lavoratori non in prova, nell'ambito dell'arco temporale individuato",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "workplace_injury",
       "variant": "outside_office_uninsured",
       "clause": "Art. 23 B c. 7",
       "text": 0,
@@ -713,6 +735,17 @@
       "requirement_ids": [
         "annual_leave_recall_expenses"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "permits_month_in_part",
+      "clause": "Art. 12",
+      "requirement_ids": [
+        "annual_leave_permits_month_in_part"
+      ],
+      "text": 0,
+      "page": 20,
+      "quote": "Le frazioni di mese non superiori ai 15 giorni non saranno calcolate mentre"
     },
     {
       "id": "base_salary",

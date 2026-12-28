@@ -436,10 +436,12 @@
       },
       "discriminant": "development",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement development sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria development overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_development_and_printing"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_distribution_production",
@@ -451,10 +453,13 @@
       },
       "discriminant": "distribution_production",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement distribution_production sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria distribution_production overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_distribution_and_production[distribuzione]",
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_distribution_and_production[produzione]"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_dubbing",
@@ -466,10 +471,12 @@
       },
       "discriminant": "dubbing",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement dubbing sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria dubbing overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_dubbing"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_sixth_day_development",
@@ -481,10 +488,12 @@
       },
       "discriminant": "sixth_day_development",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_development sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_development overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[development]"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_sixth_day_distribution",
@@ -496,10 +505,12 @@
       },
       "discriminant": "sixth_day_distribution",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_distribution sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_distribution overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[distribution]"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_sixth_day_dubbing",
@@ -511,10 +522,12 @@
       },
       "discriminant": "sixth_day_dubbing",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_dubbing sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_dubbing overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[dubbing]"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_sixth_day_studios_impiegati",
@@ -526,10 +539,12 @@
       },
       "discriminant": "sixth_day_studios_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement sixth_day_studios_impiegati sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria sixth_day_studios_impiegati overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[studios-impiegato]"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_studios_impiegati",
@@ -541,10 +556,12 @@
       },
       "discriminant": "studios_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement studios_impiegati sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria studios_impiegati overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_studios[impiegato]"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "overtime_studios_operai",
@@ -556,10 +573,13 @@
       },
       "discriminant": "studios_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "src/ccnl_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic 25/50/65/75% overtime bands are read by period/decision/override/bundle/services.py but do not implement studios_operai sector/hour bands in the signed text. Add correct differentiated rates and an exact cinema-audiovisivi-industria studios_operai overtime test."
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_studios[operaio]",
+        "tests/knowledge/ccnl_engine/working_time/test_cinema_overtime_text.py::test_the_sixth_day[studios]"
+      ],
+      "remediation": "Sector agreements of the text of 23 July 2025, PDF pp. 51-54: the rates by sector, hour of the day and category."
     },
     {
       "id": "paid_break_continuous_shift",
@@ -1142,11 +1162,13 @@
         "section": "Art. 34"
       },
       "discriminant": "all",
-      "rule": "ccnl/cinema-audiovisivi-industria:workplace_injury",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay full wage through recovery net of INAIL; cap fixed-term at contract end."
+      "rule": "src/ccnl_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_cinema"
+      ],
+      "remediation": "Recheck art. 34 at the next renewal"
     }
   ]
 }

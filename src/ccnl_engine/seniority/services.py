@@ -176,7 +176,8 @@ class RunSeniority:
                     "state its completed duration, or zero when there was no "
                     "preceding apprenticeship"
                 ),
-                status=CalculationStatus.INCOMPLETE,
+                status=CalculationStatus.PROVISIONAL,
+                blocks=False,
                 source=self.source,
                 fact="apprenticeship_months",
             )
@@ -209,7 +210,7 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
     rules = ccnl.parameters.seniority_increments
     request = ctx.request
     months = seniority_months_at(
-        request.seniority, ctx.contract.tctx.competence, rules.mid_month_days
+        request.seniority, ctx.contract.tctx.pay, rules.mid_month_days
     )
     credited = credited_increment_months(months, rules, request)
     increments = not term_excluded(rules, request.contract_type) and increments_apply(
@@ -223,14 +224,13 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
         months=credited,
         increments=increments,
         gated=tuple(
-            a.code
-            for a in service_gated_allowances(level, request.roles or frozenset())
+            a.code for a in service_gated_allowances(level, request.held_roles)
         ),
         amount=ctx.chain.seniority,
         source=None if rules.provenance is None else rules.provenance.location,
         category_missing=ctx.regular_chain.seniority_by_category,
         category=ctx.worker_category,
-        frozen_missing=increments
+        frozen_missing=(increments or not rules.maximum_count)
         and frozen_unstated(rules, request, ctx.worker_category),
         apprenticeship_missing=(
             months is not None
@@ -256,7 +256,8 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
 
     A run without its required seniority is provisional, as the amount it
     shows may change once the fact is supplied; the decision carries no
-    amount and the issue names the fact.
+    amount and the issue names the fact.  An unstated apprenticeship leaves
+    the decision final on the service alone: a notice names it.
 
     Returns:
         A decision with one of the :data:`REASONS` and, unless the fact is
@@ -282,7 +283,7 @@ def seniority_decision(ctx: RunContext, run: RunSeniority) -> CalculationDecisio
         capability=CAPABILITY,
         status=(
             CalculationStatus.PROVISIONAL
-            if run.reason == REQUIRED_FACT_MISSING or run.apprenticeship_missing
+            if run.reason == REQUIRED_FACT_MISSING
             else CalculationStatus.FINAL
         ),
         reason_code=run.reason,

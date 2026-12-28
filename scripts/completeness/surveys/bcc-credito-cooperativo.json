@@ -682,6 +682,17 @@
     },
     {
       "id": "overtime",
+      "variant": "quadri_self_managed",
+      "clause": "Art. 98",
+      "text": 0,
+      "page": 113,
+      "quote": "con le caratteristiche di flessibilità temporale proprie di tale categoria e criteri di autogestione",
+      "requirement_ids": [
+        "overtime_quadri_self_managed"
+      ]
+    },
+    {
+      "id": "overtime",
       "variant": "quadri_significant_time",
       "clause": "Art. 98",
       "text": 0,

@@ -13,12 +13,13 @@ deduction each run's withholding applied (the withholding without the
 deduction less the withholding with it: before the conguaglio the share of
 the deduction the pay period took, see
 :mod:`~ccnl_engine.withholding.rules`), keeps on the conguaglio payslip
-what c. 7 allows (the whole excess up to 60 EUR, otherwise the first
-installment) and defers the other nine installments to the next runs as a
-recovery obligation (:mod:`.ulteriore_settlement`).  A part the withholding
-already took back before the conguaglio, e.g. on the run that paid the
-income removing the deduction, is not an excess found at the conguaglio and
-is not deferred.
+what c. 7 allows (the whole excess up to 60 EUR, otherwise what the somma
+esente of the run compensates and the first installment of the rest) and
+defers the other nine installments to the next runs as a recovery
+obligation (:mod:`.ulteriore_settlement`).  A part the withholding already
+took back before the conguaglio, e.g. on the run that paid the income
+removing the deduction, is not an excess found at the conguaglio and is not
+deferred.
 
 The installments still deferred in the tax year of the conguaglio are posted
 by the adjustment runs of that year, one per run: an adjustment run settles
@@ -98,6 +99,8 @@ def withhold_with_ulteriore(
     ulteriore_account: CreditAccount | None,
     run: InstallmentRun,
     running_plan: RecoveryPlan | None = None,
+    somma: Decimal = _ZERO,
+    limit: Decimal | None = None,
 ) -> tuple[Decimal, UlterioreSettlement | None]:
     """Return the IRPEF withheld on the run and the ulteriore settlement.
 
@@ -105,7 +108,8 @@ def withhold_with_ulteriore(
     pay period took (:attr:`PeriodTax.without_ulteriore` less
     :attr:`PeriodTax.withheld`).  On the last slot the withholding is
     computed again on the year without the deduction, and an excess above
-    60 EUR is deferred: the run withholds that much less.  With
+    60 EUR, net of the ``somma`` esente the run pays, is deferred: the run
+    withholds that much less, at most ``limit``.  With
     ``running_plan``, a plan opened by a conguaglio of the tax year, the
     run posts its next installment and keeps deferring the rest
     (:func:`post_running_plan`).
@@ -137,6 +141,8 @@ def withhold_with_ulteriore(
         ulteriore_account,
         last_slot=remaining == 1,
         defer=not run.final and running_plan is None,
+        somma=somma,
+        limit=limit,
     )
     if running_plan is not None:
         ulteriore = post_running_plan(ordinary_tax, ulteriore, running_plan, run)

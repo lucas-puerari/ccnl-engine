@@ -51,7 +51,7 @@ def _spec(**fields: object) -> ContractualFundContribution:
         "minimum_days_in_month": None,
         "whole_in_partial_month": False,
         "part_time_proportional": None,
-        "minimum_fixed_term_months": None,
+        "deferral": None,
         "permanent_only": False,
     }
     values.update(fields)

@@ -13,6 +13,8 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from ccnl_engine import (
     EmployerProfile,
     Employment,
@@ -40,6 +42,8 @@ from tests.knowledge.ccnl_engine.support import ENGINE
 if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
     from ccnl_engine.events import WorkEvent
+
+pytestmark = pytest.mark.census("edilizia-ance")
 
 _DAY = date(2026, 3, 10)
 _RAIL = frozenset({"armamento_ferroviario"})

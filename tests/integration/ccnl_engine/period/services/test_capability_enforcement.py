@@ -1,9 +1,9 @@
 """Capability report of a run against the 2026 registry.
 
 An ordinary month covers every capability that applies to it; the
-unsupported ones are not applicable or outside the input.  A run that
-closes the employment makes the unsupported residual-leave capability
-applicable, and a sickness episode executes a native capability.
+unsupported ones are not applicable or outside the input. A closing run
+settles rubber residual leave, but still needs TFR revaluation; a sickness
+episode executes a native capability.
 """
 
 from __future__ import annotations
@@ -46,6 +46,8 @@ from tests.integration.ccnl_engine.surtax.residence.builders import (
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 
 _CCNL = "chimica-farmaceutica-federchimica"
+#: A CCNL whose Art. 16 leave is settled at termination.
+_NO_BASIS = "gomma-plastica-federazione-gomma-plastica"
 _LEVEL = "E2"
 _YEAR = 2026
 _RESIDUAL_LEAVE = "termination_residual_leave"
@@ -127,27 +129,32 @@ class TestOrdinaryMonth:
 
 
 class TestClosingRun:
-    """A run that closes the employment needs residual leave settled."""
+    """A closing run settles leave but still needs TFR revaluation."""
 
     def test_termination_run_is_incomplete(self) -> None:
-        """The residual leave applies and has no basis: a gap and a blocker.
+        """Art. 16 (p. 41) pays accrued leave at exit: 20 days x 8 hours.
 
-        The revaluation of the TFR fund for the fraction of the year (art.
-        2120 c. 5 c.c.) is not computed either.
+        At level I the annual quota is 20 x 8 x 1,614.73 / 173;
+        only TFR fund revaluation (art. 2120 c. 5 c.c.) remains unresolved.
         """
         request = replace(
             _req(month=3),
+            ccnl_id=_NO_BASIS,
+            level_code="G",
             run=PayrollRun(run_kind=RunKind.TERMINATION, month=3, year=2026),
         )
         result = calculate_period(
             request, repo=bundled_repository(), resolver=bundled_policies()
         )
         assert _gap_kinds(request) == {
-            _RESIDUAL_LEAVE: CapabilityGapKind.UNRESOLVED,
             _TFR_REVALUATION: CapabilityGapKind.UNRESOLVED,
         }
+        assert (
+            result.capability_report.scope[_RESIDUAL_LEAVE]
+            is CapabilityScope.APPLICABLE
+        )
         assert result.assurance.coverage is CoverageStatus.INCOMPLETE
-        assert (BlockerCode.CALCULATION_ISSUE, _RESIDUAL_LEAVE) in {
+        assert (BlockerCode.CALCULATION_ISSUE, _RESIDUAL_LEAVE) not in {
             (b.code, b.feature) for b in result.blockers
         }
         assert not result.is_payable
@@ -157,9 +164,13 @@ class TestClosingRun:
         period = EmploymentPeriod(
             started_on=date(2020, 1, 1), ended_on=date(2026, 3, 15)
         )
-        request = replace(_req(month=3), employment_period=period)
+        request = replace(
+            _req(month=3),
+            ccnl_id=_NO_BASIS,
+            level_code="G",
+            employment_period=period,
+        )
         assert _gap_kinds(request) == {
-            _RESIDUAL_LEAVE: CapabilityGapKind.UNRESOLVED,
             _TFR_REVALUATION: CapabilityGapKind.UNRESOLVED,
         }
 

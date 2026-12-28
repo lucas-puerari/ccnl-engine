@@ -21,6 +21,16 @@ AdE circ. 26/E/2023 par. 2 on the identical measure of 2023 (sha256
 calcolata sulla retribuzione lorda [...] corrisposta per il lavoro straordinario
 prestato nei giorni festivi e/o per il lavoro notturno": the whole gross pay
 of those hours, the hour and its premium.
+
+Every Sunday is one of the "giorni festivi", the weekly rest day of the worker
+or not: L. 260/1949 art. 2 lists "tutte le domeniche" among them.  AdE circ.
+3/E of 24 June 2026 par. 2.1 (sha256
+429a94e21359676de0034c203989c6d23085360865bfff01de86247914854431) reads the
+same words of c. 10, the substitute tax c. 11 denies to tourism, that way: "ai
+sensi dell'articolo 2 della legge 27 maggio 1949, n. 260 [...] tutte le
+domeniche sono considerate giorni festivi".  No document of the Agenzia says it
+of c. 18 itself.  The reading not taken: the holidays the CCNL lists alone.  A
+rest day that is not a Sunday nor a holiday is not one of them.
 """
 
 from __future__ import annotations
@@ -68,9 +78,12 @@ _OVERTIME = frozenset({
     OvertimeKind.NIGHT,
     OvertimeKind.HOLIDAY,
     OvertimeKind.HOLIDAY_COMPENSATORY_REST,
+    OvertimeKind.SUNDAY,
     OvertimeKind.NIGHT_HOLIDAY,
     OvertimeKind.NIGHT_HOLIDAY_COMPENSATORY_REST,
+    OvertimeKind.NIGHT_SUNDAY,
 })
+_SUNDAY = 6
 
 type WorkEventOfSupplement = (
     NightShiftEvent | HolidayWorkEvent | ShiftWorkEvent | OvertimeEvent
@@ -93,6 +106,12 @@ class SpecialSupplement:
     base: Decimal | None = None
 
 
+def _festive_overtime(event: OvertimeEvent) -> bool:
+    return event.kind in _OVERTIME or (
+        event.kind is OvertimeKind.REST_DAY and event.event_date.weekday() == _SUNDAY
+    )
+
+
 def _qualifies(event: object) -> bool:
     if isinstance(event, NightShiftEvent):
         return True
@@ -100,7 +119,7 @@ def _qualifies(event: object) -> bool:
         return event.kind in _NIGHT_HOLIDAY
     if isinstance(event, ShiftWorkEvent):
         return event.kind is ShiftKind.NIGHT
-    return isinstance(event, OvertimeEvent) and event.kind in _OVERTIME
+    return isinstance(event, OvertimeEvent) and _festive_overtime(event)
 
 
 def _base(
@@ -142,7 +161,7 @@ def special_supplement(
         ``None`` when the worker did not ask for it, the employer is not a
         withholding agent, the employment is public, the activity is not
         one of c. 18, the work falls outside 1 January - 30 September 2026
-        or is neither night work nor holiday overtime; otherwise the
+        or is neither night work nor overtime of a holiday or a Sunday; otherwise the
         amount, or why it cannot be computed.
     """
     if not (

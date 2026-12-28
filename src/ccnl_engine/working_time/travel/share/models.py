@@ -101,7 +101,9 @@ class TravelDailyShare(BaseModel):
         base: ``"minimum"`` for the minimo of the level, ``"pay"`` for the
             retribuzione di fatto (minimo, seniority and cash allowances),
             ``"normal"`` for the minimo and seniority (Vigilanza art. 100:
-            "quota giornaliera della normale retribuzione mensile").
+            "quota giornaliera della normale retribuzione mensile"),
+            ``"hourly"`` for the hour of the premiums of the CCNL, on its own
+            divisor (Edilizia ANCE art. 21: the elements of art. 24 n. 3).
         divisor: Divisor of the monthly pay that gives the daily one.
         no_overnight_discount: Share the diaria drops by on a day without
             an overnight stay away (Commercio: a third; Farmacie municipalizzate
@@ -167,7 +169,7 @@ class TravelDailyShare(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     rate: Decimal = Field(gt=Decimal(0), le=Decimal(5))
-    base: Literal["minimum", "pay", "normal"]
+    base: Literal["minimum", "pay", "normal", "hourly"]
     divisor: Decimal = Field(default=Decimal(26), gt=Decimal(0))
     no_overnight_discount: Decimal = Field(
         default=Decimal(0), ge=Decimal(0), le=Decimal(1)
@@ -205,6 +207,9 @@ class TravelDailyShare(BaseModel):
             raise ValueError(msg)
         if (self.day_trip_hour_rate is None) != (self.day_trip_hour_divisor is None):
             msg = "the hourly share of a day trip needs its rate and its divisor"
+            raise ValueError(msg)
+        if self.base == "hourly" and {self.divisor, self.day_trip_hour_divisor} != {1}:
+            msg = "a share of the hour of the premiums has no divisor of its own"
             raise ValueError(msg)
         if self.overnight_pays_none and self.day_trip_hour_rate is None:
             msg = "a diaria of the day trips only needs their hourly share"

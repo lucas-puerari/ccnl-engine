@@ -46,6 +46,8 @@ class RegimeOutcome:
         ordinary_amount: Part of the pay item left to ordinary IRPEF.
         cap_used: Part of the annual cap this pay item consumed; zero for an
             uncapped regime.
+        renewal_taxed: Renewal increment taxed at the substitute rate: the
+            eligible amount of the uncapped regime.
         decision: The eligibility decision taken.
         issue: Provisional issue when the eligibility is unknown.
     """
@@ -53,6 +55,7 @@ class RegimeOutcome:
     intents: tuple[PostingIntent, ...]
     ordinary_amount: Decimal
     cap_used: Decimal
+    renewal_taxed: Decimal
     decision: CalculationDecision
     issue: CalculationIssue | None
 
@@ -136,12 +139,16 @@ def apply_preferential_regime(
     cap_available = None
     if account is not None and regime.annual_cap is not None:
         cap_available = account.available(regime.annual_cap)
+    room, taxable_left = ctx.substitute_room, None
+    if room is not None:
+        taxable_left = room.renewal if account is None else room.work_time
     assessment = assess_regime(
         regime,
         regime_facts(coverage.event, ctx),
         gross,
         ctx.context.year,
         cap_available,
+        taxable_left,
     )
     tax = money(assessment.eligible_amount * regime.flat_tax_rate)
     intents: tuple[PostingIntent, ...] = ()
@@ -161,6 +168,7 @@ def apply_preferential_regime(
         intents=intents,
         ordinary_amount=assessment.ordinary_amount,
         cap_used=_ZERO if account is None else assessment.eligible_amount,
+        renewal_taxed=assessment.eligible_amount if account is None else _ZERO,
         decision=assessment.decision(tax),
         issue=assessment.issue(),
     )

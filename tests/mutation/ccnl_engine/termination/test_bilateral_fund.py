@@ -34,9 +34,14 @@ _EVENT = BilateralFundEvent(
 )
 
 
-def _inps_base(
+def _bases(
     share: Decimal | None = None, event: BilateralFundEvent = _EVENT
-) -> Decimal:
+) -> tuple[Decimal, Decimal]:
+    """Return the INPS and the IRPEF base the event moves.
+
+    Returns:
+        Both, after a check of the two amounts posted.
+    """
     period = CompetencePeriod(year=2026, month=3)
     dates = EffectiveDateContext.from_period(2026, 3, _PAYMENT)
     context = PolicyContext(year=2026, as_of=date(2026, 3, 1))
@@ -49,7 +54,20 @@ def _inps_base(
     else:
         totals, items, _ = _process_events((event,), *args, cassa_edile_share=share)
     assert sorted(i.amount for i in items) == [Decimal("10.00"), Decimal("30.33")]
-    return totals.inps_base
+    return totals.inps_base, totals.irpef_base
+
+
+def _inps_base(
+    share: Decimal | None = None, event: BilateralFundEvent = _EVENT
+) -> Decimal:
+    return _bases(share, event)[0]
+
+
+def test_the_employer_part_is_income_when_the_event_says_so() -> None:
+    """The Cassa extra legem of the farms: 30.33 more to tax, no INPS base."""
+    assert _bases() == (Decimal(0), Decimal(0))
+    taxed = replace(_EVENT, employer_amount_taxable=True)
+    assert _bases(event=taxed) == (Decimal(0), Decimal("30.33"))
 
 
 def test_no_share_puts_nothing_in_the_base() -> None:

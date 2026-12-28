@@ -1,0 +1,48 @@
+"""The notice on a week not stated, for a band in working days."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from ccnl_engine.termination.notice.selection import NOTICE
+
+if TYPE_CHECKING:
+    from ccnl_engine.termination.notice.band.models import NoticeBand
+    from ccnl_engine.termination.notice.services import NoticeTerms
+
+__all__ = ["week_issues"]
+
+
+def week_issues(band: NoticeBand, terms: NoticeTerms) -> tuple[CalculationIssue, ...]:
+    """Return the week issue of a band in working days on an unstated week.
+
+    Returns:
+        :func:`_week_assumed` when it applies, else nothing.
+    """
+    return (_week_assumed(),) if band.working_days and terms.week_days is None else ()
+
+
+def _week_assumed() -> CalculationIssue:
+    """Return the notice that a six-day week was assumed for working days.
+
+    Returns:
+        A provisional issue whose message names
+        ``Employment.full_time_week_days``: the amount stands, and a five-day
+        week would pay the working days over 22, not 26.
+    """
+    return CalculationIssue(
+        code="notice_week_days_assumed",
+        message=(
+            "the notice is in working days and the week is not stated "
+            "(Employment.full_time_week_days): a six-day week is assumed; a "
+            "five-day week pays the working days over 22, not 26"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        capability=NOTICE,
+        cause=IssueCause.CONDITION,
+    )

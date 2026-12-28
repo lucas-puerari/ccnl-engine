@@ -8,6 +8,7 @@ via the ``"type"`` discriminator.
 """
 
 from collections.abc import Sequence
+from datetime import date
 from decimal import Decimal
 from typing import Annotated, Literal, Self
 
@@ -105,24 +106,35 @@ def _validate_destination_levels(levels: Sequence[str]) -> None:
         raise ValueError(msg)
 
 
+def _validate_extension(
+    over_days: int | None, total_days: int | None, training_months: int | None
+) -> None:
+    if over_days is not None and training_months is None:
+        msg = "a suspension extension requires training_months"
+        raise ValueError(msg)
+    if total_days is not None and over_days is None:
+        msg = "suspension_extension_total_days needs suspension_extension_over_days"
+        raise ValueError(msg)
+
+
 class ApprenticeshipPercentage(BaseModel):
     """Percentage-based apprenticeship track.
 
-    ``reference_level`` is the level whose pay the percentages apply to when
-    it is not the destination level itself (e.g. CCNL Edilizia Artigianato
-    pays every group as a percentage of level 2 or 3).  ``objective_one``
-    marks the track of the apprentices working in an Objective 1 area
-    (``Apprentice.objective_one_area``): a CCNL with such a track pays its
-    other tracks outside those areas.  ``named_only`` marks a track paid only
-    when ``Apprentice.track`` names it, kept in every sub-sector when it
-    names none (Tessile-moda artigianato art. 68 p. 6: "Per gli impiegati
-    amministrativi di tutti i settori la durata massima è a fissata in 3
-    anni"); the other tracks are chosen without it.  ``whole_elements``
-    lists the allowances the percentage does not reduce whatever their
-    ``apprenticeship_pct_relevant`` (Edilizia art. 92: the provincial mensa
-    and trasporto, outside the retribuzione the percentages apply to).
-    ``maximum_months`` records the contractual maximum, not a payroll
-    termination date. ``description`` states conditions for named tracks.
+    ``reference_level`` is the level whose pay the percentages apply to when it is not
+    the destination level itself (Edilizia Artigianato: level 2 or 3); a period of
+    100%, after the training, pays the destination level. ``objective_one`` marks the
+    track of the apprentices working in an Objective 1 area
+    (``Apprentice.objective_one_area``): a CCNL with such a track pays its other
+    tracks outside those areas. ``named_only`` marks a track paid only when
+    ``Apprentice.track`` names it, kept in every sub-sector when it names none
+    (Tessile-moda artigianato art. 68 p. 6). ``signed_before`` dates such a track of
+    the older contracts (Edilizia PMI art. 94 S). ``whole_elements`` lists the
+    allowances the percentage does not reduce whatever their
+    ``apprenticeship_pct_relevant`` (Edilizia art. 92: provincial mensa and trasporto).
+    ``maximum_months`` is the contractual maximum, not a payroll termination date.
+    ``categories`` limits the track to those, if any. ``training_months`` and
+    ``suspension_extension_over_days`` date the qualified pay as in
+    :class:`ApprenticeshipUnderClassification` (Studi professionali arts. 28 and 30).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -132,17 +144,27 @@ class ApprenticeshipPercentage(BaseModel):
     destination_levels: tuple[str, ...]
     periods: tuple[ApprenticeshipPeriod, ...]
     reference_level: str | None = None
+    categories: tuple[WorkerCategory, ...] = ()
     subsectors: tuple[str, ...] = ()
     objective_one: bool = False
     named_only: bool = False
+    signed_before: date | None = None
     whole_elements: tuple[str, ...] = ()
     maximum_months: int | None = Field(default=None, ge=1)
+    training_months: int | None = Field(default=None, ge=1)
+    suspension_extension_over_days: int | None = Field(default=None, ge=0)
+    suspension_extension_total_days: int | None = Field(default=None, ge=1)
     description: str | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         _validate_destination_levels(self.destination_levels)
+        _validate_extension(
+            self.suspension_extension_over_days,
+            self.suspension_extension_total_days,
+            self.training_months,
+        )
         _validate_period_sequence(self.periods)
         return self
 
@@ -174,6 +196,8 @@ class ApprenticeshipUnderClassification(BaseModel):
     level; unlike ``term_months`` it closes the training phase. When
     ``suspension_extension_over_days`` is stated, each continuous suspension
     longer than that many days extends the training by its full length.
+    ``suspension_extension_total_days`` is the least those suspensions reach
+    together (Acconciatura art. 25 point 6-bis: 60 days, in periods of 10).
     An unknown extension at completion must not pay another apprentice month.
 
     ``level_groups`` puts the levels in groups (Chimica categories A-F):
@@ -183,9 +207,25 @@ class ApprenticeshipUnderClassification(BaseModel):
     Chimica, stesura of 22/9/2012 art. 3 A, "Minimo contrattuale senza
     I.P.O." of the category, the IPO of the position left out; empty pays
     the base salary.  ``midpoint_month_second`` pays the month that holds
-    the midpoint of an odd programme by halves as the second half, the
-    better paid (Chimica "due periodi di uguale durata": maintainer decision
-    of 2026-12-07, worker-favourable reading); else the first.
+    the midpoint of an odd programme by halves as the second half (Chimica:
+    decision of 2026-12-07, worker-favourable reading), and with
+    ``term_months`` the month a period starts within as that period.
+
+    ``valuation_months`` is the month of the first period from which a
+    positive valuation brings the second one (Lavanderie industriali art.
+    45, renewal of 19 May 2026: "l'idoneità a passare al modulo superiore al
+    termine di 12 mesi", a first period of 20): the apprentice states it in
+    ``Apprentice.valuation_passed``.
+
+    ``qualified_sickness`` gives the apprentice who names the track the
+    sickness pay of the qualified (Commercio, revisione legale, art. 5).
+
+    ``ladder`` lists the levels lowest first, when ``Level.order`` is not theirs
+    (Chimica, Lubrificanti e GPL: the F above the G).
+
+    ``excluded_elements`` lists the codes of the allowances of the level an
+    apprentice is not paid (Chimica art. 3 A 7: "per gli stessi non è
+    previsto l'EDR"); the worker who completes the training is.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -197,25 +237,29 @@ class ApprenticeshipUnderClassification(BaseModel):
     subsectors: tuple[str, ...] = ()
     stated_by_contract: bool = False
     skipped_levels: dict[WorkerCategory, tuple[str, ...]] = Field(default_factory=dict)
+    ladder: tuple[str, ...] = ()
     categories: tuple[WorkerCategory, ...] = ()
     seasonal: bool = False
     term_months: int | None = Field(default=None, ge=1)
     training_months: int | None = Field(default=None, ge=1)
     suspension_extension_over_days: int | None = Field(default=None, ge=0)
+    suspension_extension_total_days: int | None = Field(default=None, ge=1)
     minimum_by_group: dict[str, TimeSeries] = Field(default_factory=dict)
     level_groups: dict[str, str] = Field(default_factory=dict)
     midpoint_month_second: bool = False
+    valuation_months: int | None = Field(default=None, ge=1)
+    qualified_sickness: bool = False
+    excluded_elements: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _check(self) -> Self:
         _validate_destination_levels(self.destination_levels)
-        if (
-            self.suspension_extension_over_days is not None
-            and self.training_months is None
-        ):
-            msg = "a suspension extension requires training_months"
-            raise ValueError(msg)
+        _validate_extension(
+            self.suspension_extension_over_days,
+            self.suspension_extension_total_days,
+            self.training_months,
+        )
         _validate_groups(self)
         halves = [p.half for p in self.periods]
         if any(h is not None for h in halves):
@@ -224,7 +268,16 @@ class ApprenticeshipUnderClassification(BaseModel):
                 raise ValueError(msg)
             return self
         _validate_period_sequence(self.periods)
+        _validate_valuation(self)
         return self
+
+
+def _validate_valuation(track: ApprenticeshipUnderClassification) -> None:
+    until = track.periods[0].months_until
+    month = track.valuation_months
+    if month is not None and (until is None or month >= until):
+        msg = "valuation_months must fall in the first of two or more periods"
+        raise ValueError(msg)
 
 
 def _validate_groups(track: ApprenticeshipUnderClassification) -> None:

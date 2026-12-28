@@ -19,11 +19,11 @@ from ccnl_engine.pay_item.services import (
     _make_entry,
     _require_resolution,
 )
+from ccnl_engine.personal_withholding.damage.services import post_with_damages
 from ccnl_engine.personal_withholding.fine.services import withhold_fine
 from ccnl_engine.personal_withholding.net.services import withhold_in_turn
 from ccnl_engine.personal_withholding.services import (
     PersonalWithholdingPostings,
-    post_personal_withholdings,
 )
 from ccnl_engine.personal_withholding.union.services import post_union_dues
 from ccnl_engine.tax_credit.recovery.services import (
@@ -69,9 +69,8 @@ class RunCredits:
 class RunPostings:
     """Base pay items and ledger of the run after the withholding cap.
 
-    ``amounts`` are the amounts after the cap; ``entries`` hold every ledger
-    entry of the run, the base ones first, then the deferred IRPEF of an
-    earlier year and the personal withholdings last.
+    ``amounts`` are those after the cap; ``entries`` hold every ledger entry, the
+    base ones first, then the deferred IRPEF and the personal withholdings.
     """
 
     amounts: _PeriodAmounts
@@ -88,13 +87,11 @@ class RunPostings:
 def _no_credits(ctx: RunContext) -> RunCredits:
     """Return the credits of an employer that is not a withholding agent.
 
-    Such an employer never recognizes a credit or withholds a tax, so an
-    opening state carrying a recovery, surtax to withhold, a withholding
-    shortfall, deferred or not, or tax withheld cannot come from its
-    payslips.
+    Such an employer recognizes no credit and withholds no tax, so an opening
+    state with one of them to recover or to withhold cannot come from its payslips.
 
     Returns:
-        No somma esente and no carried recovery.
+        Neither a somma esente nor a carried recovery.
 
     Raises:
         InvalidInputError: When the opening state carries a recovery,
@@ -118,8 +115,12 @@ def _no_credits(ctx: RunContext) -> RunCredits:
     return RunCredits(SommaEsenteOutcome(), CarriedRecoveries())
 
 
-def run_credits(ctx: RunContext, tax_computation: TaxComputation) -> RunCredits:
+def run_credits(
+    ctx: RunContext, tax_computation: TaxComputation, deduction: Decimal | None
+) -> RunCredits:
     """Settle the somma esente and post the recoveries carried into the year.
+
+    ``deduction`` is the balance of the ulteriore detrazione the run settles.
 
     Returns:
         The somma esente outcome and the carried recoveries of the run;
@@ -149,6 +150,7 @@ def run_credits(ctx: RunContext, tax_computation: TaxComputation) -> RunCredits:
             conguaglio=ctx.conguaglio,
             settled=ctx.opening.cash.conguaglio is not None,
         ).somma_esente,
+        deduction or Decimal(0),
     )
     carried = post_carried_recoveries(
         ctx.opening.cash.obligations,
@@ -267,7 +269,7 @@ def post_run(
     all_entries += deferred.entries
     form730 = settle_form730(ctx, run_net(all_entries))
     all_entries += form730.entries
-    personal = post_personal_withholdings(ctx, all_entries)
+    personal = post_with_damages(ctx, all_entries)
     taken_items, taken_entries, taken_issues = withhold_in_turn(
         ctx,
         all_entries + personal.entries,

@@ -6,8 +6,9 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual
 from ccnl_engine.leave.balance.models import LeaveAccount, LeaveBalance
-from ccnl_engine.leave.models import FerieAccrual, LeaveRules
+from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.leave.settlement.rounding import rounded_ferie
 from ccnl_engine.leave.types import LeaveBucket
 

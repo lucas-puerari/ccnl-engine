@@ -6,9 +6,11 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.proration.rules import SUNDAY
 from ccnl_engine.sickness.models import SicknessHistory
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.absence.models import DailyDivisorMethod
@@ -18,7 +20,9 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.sickness.base.models import RegimeDailyBase
+    from ccnl_engine.sickness.cure.models import ThermalCure
     from ccnl_engine.sickness.day.models import SickPayRules
+    from ccnl_engine.sickness.notice.models import NoticeSickness
     from ccnl_engine.sickness.short.models import ShortSicknessDeductions
 
 __all__ = ["DailyQuota", "SicknessTerms"]
@@ -33,11 +37,18 @@ class DailyQuota:
         divisor: Days (``by_26``, ``by_30``, ``by_month_hours``) or hours
             (``by_hourly``) of one monthly pay.
         daily_hours: Hours of one payable day, ``by_hourly`` only.
+        rest_day: ``date.weekday()`` of the weekly rest of the worker, the
+            day of the week without a quota.
+        days_off: Weekdays a vertical part time does not work, on which a
+            waiting day takes nothing off
+            (:func:`~ccnl_engine.sickness.term.pattern.rules.with_days_off`).
     """
 
     method: DailyDivisorMethod
     divisor: Decimal
     daily_hours: Decimal | None = None
+    rest_day: int = SUNDAY
+    days_off: frozenset[int] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -98,8 +109,12 @@ class SicknessTerms:
             pay share of an agreed diaria, which no sick day is paid
             (Commercio, operatori di vendita arts. 11 and 12).  It enters
             neither the deduction nor the INPS indemnity.
+        piecework: Average piecework profit of each day away, on the same terms.
         category_holidays: Holidays some categories are paid in full, when
             the one of the worker is not known.
+        thermal_cure: The clause on the thermal cures, if the CCNL has one.
+        notice_sickness: The clause on an illness of the notice, if any.
+        notice_due: Whether the employment ends by an act that opens a notice.
     """
 
     employed: tuple[date, date] | None = None
@@ -127,4 +142,8 @@ class SicknessTerms:
     section_unstated: bool = False
     reference_wages: dict[int, Decimal] = field(default_factory=dict)
     agreed_share: Decimal = Decimal(0)
+    piecework: Mapping[date, Decimal] = field(default_factory=dict)
     category_holidays: frozenset[date] = frozenset()
+    thermal_cure: ThermalCure | None = None
+    notice_sickness: NoticeSickness | None = None
+    notice_due: bool = False

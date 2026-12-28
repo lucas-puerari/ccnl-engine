@@ -49,8 +49,15 @@ class ArrearsEvent:
             the employment (art. 17 c. 1 lett. a TUIR: Federturismo
             Allegato 9, the ratei of the premio di anzianità): taxed
             separately at :attr:`separate_tax_rate`, the rate of the TFR
-            (art. 19 c. 2), whatever year it refers to, and in the INPS and
-            TFR bases.
+            (art. 19 c. 2), whatever year it refers to, and in the INPS
+            base.
+        in_tfr_base: Whether the sum enters the TFR base of the run, as the
+            pay it settles did or would have (art. 2120 c. 2 c.c.: every sum
+            "corrisposte in dipendenza del rapporto di lavoro, a titolo non
+            occasionale", unless the CCNL says otherwise).  ``False`` for
+            the arrears of an item the CCNL leaves out of it (overtime, a
+            travel allowance, an una tantum); state two events for a sum of
+            both.
     """
 
     event_date: date
@@ -59,6 +66,7 @@ class ArrearsEvent:
     reference_period: PeriodId | None = None
     unused_deductions: Decimal | None = None
     on_termination: bool = False
+    in_tfr_base: bool = True
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "ArrearsEvent", "arrears")
@@ -87,3 +95,4 @@ class ArrearsEvent:
         require_bool(
             self.on_termination, "ArrearsEvent.on_termination", feature="arrears"
         )
+        require_bool(self.in_tfr_base, "ArrearsEvent.in_tfr_base", feature="arrears")

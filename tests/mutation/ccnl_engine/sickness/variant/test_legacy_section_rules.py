@@ -124,7 +124,7 @@ def test_an_unstated_section_pays_the_section_in_force() -> None:
 
 
 @pytest.mark.parametrize(
-    ("legacy", "top_up"), [(False, None), (True, Decimal("72.06")), (None, None)]
+    ("legacy", "top_up"), [(False, None), (True, Decimal("24.02")), (None, None)]
 )
 def test_past_twelve_months_section_two_pays_the_holiday_alone(
     legacy: bool | None, top_up: Decimal | None
@@ -132,8 +132,10 @@ def test_past_twelve_months_section_two_pays_the_holiday_alone(
     """May 2026, days 377-384 since 20 April 2025: art. 77 pays nothing more.
 
     Only the holiday of art. 71 c. 5 on 1 May remains for section two:
-    seven days at 1/26 are 504.40, one 72.06; an unstated section withholds it
-    and is reported for the sickness rules and for the pay of a day.
+    INPS pays 66.66% of the seven days, its 180 of 2026 starting anew: 336.24
+    of 504.40, and 48.04 of the 72.06 of the holiday, which leave 24.02.  An
+    unstated section withholds it and is reported for the sickness rules and
+    for the pay of a day.
     """
     result = _run(5, date(2025, 4, 20), date(2026, 5, 8), legacy)
     items = {

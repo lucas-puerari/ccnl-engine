@@ -226,3 +226,35 @@ def test_a_leave_account_before_schema_27_does_not_know_its_insurer_ferie() -> N
     leave = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]
     assert leave == {**before, "insurer_ferie": None}
     assert "insurer_ferie" not in before
+
+
+def test_a_leave_balance_before_schema_29_does_not_know_its_hours() -> None:
+    """Every balance of schema 28 is worth the pay in force, as before."""
+    tree = json.loads(_stored(28))["state"]
+    leave = tree["fields"]["accrual"]["fields"]["leave"]["fields"]
+    leave["balances"] = {"$tuple": [{"fields": {"year": 2026}}]}
+
+    migrated: Any = STATE_MIGRATIONS[28](tree)
+    balances = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]["balances"]
+    assert balances == {"$tuple": [{"fields": {"year": 2026, "hours_twelfths": None}}]}
+    assert "hours_twelfths" not in leave["balances"]["$tuple"][0]["fields"]
+
+
+def test_a_state_before_schema_30_holds_no_premium_of_the_banked_hours() -> None:
+    """Balances and episodes of schema 29 gain the three fields, all unstated."""
+    tree = json.loads(_stored(29))["state"]
+    accrual = tree["fields"]["accrual"]["fields"]
+    accrual["leave"]["fields"]["balances"] = {"$tuple": [{"fields": {"year": 2026}}]}
+
+    migrated: Any = STATE_MIGRATIONS[29](tree)
+    after = migrated["fields"]["accrual"]["fields"]
+    (balance,) = after["leave"]["fields"]["balances"]["$tuple"]
+    (episode,) = after["sickness_episodes"]["$tuple"]
+    unstated: dict[str, Any] = {
+        "premium_twelfths": None,
+        "premium_lots": {"$tuple": []},
+    }
+    assert balance == {"fields": {"year": 2026, **unstated}}
+    assert episode["fields"]["same_episode_certified_on"] is None
+    (before,) = accrual["sickness_episodes"]["$tuple"]
+    assert "same_episode_certified_on" not in before["fields"]

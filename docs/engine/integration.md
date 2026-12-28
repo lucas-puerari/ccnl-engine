@@ -1,5 +1,7 @@
 # Integrating the engine
 
+Use these checks to integrate payroll calls and persist their inputs and state. For example, store `stored_closing_state(result)` to open the next run.
+
 How to run ccnl-engine inside a service: one engine per process, what it
 reads and caches, how it rounds, what to persist, how to upgrade, and which
 personal data a persisted state can hold.
@@ -36,21 +38,23 @@ report on a capability it decided. Ask the caller for an `assumed` fact
 when it may apply rather than deducing it. The JSON shape of a request is
 checked apart, by `validate_request_json`.
 
-The registry of input defaults still honours ten facts by their default
-alone (`pending`). Each is surfaced as `assumed` when its capability is
-decided:
+The following defaults can leave relevant facts assumed. Ask for them
+when the listed conditions apply:
 
 | Field | What the default assumes | Ask when |
 |---|---|---|
 | `Employment.employment_period` | a full month and full ratei | the employment starts or ends in the year |
 | `Employment.weekly_hours` | full time | part time, unless the days of `WorkPattern` state it |
 | `Employment.qualifying_shifts`, `Employment.weekly_shifts` | no rotation of 15 or more shifts | a CCNL grants PAR hours by rotation (Federmeccanica art. 5) |
+| `Employment.legacy_pay_element` | the hire date decides | the recognised seniority alone reaches back to a day by which the CCNL left an element to who was in service (Chimica affini PMI art. 22, before 6 February 1987) |
 | `SeniorityFact.birth_date` | an adult hire | a CCNL counts increments from an age |
 | `EmploymentPeriod.uninterrupted_service_started_on` | service uninterrupted since the hire | a conventional seniority or a break |
 | `SeniorityFact.career_months` | the service months | a career-gated allowance or loyalty award |
 | `EmployerProfile.patron_saint_day` | no local holiday | sickness or leave across the patron saint's day, and a CCNL that pays it on a Sunday (the run then gives a notice) |
+| `PeriodFacts.holidays_as_permit` | each holiday on a Sunday paid, and each former festivity the CCNL pays to who works on it (Portieri art. 79) | the worker takes one as a paid permit or has a rest day in its place, where the CCNL gives the choice (Cooperative sociali, 4 November; FISM; Formazione professionale; Portieri, the four former festivities) |
 | `EmployerProfile.flexibility_programme_month` | calendar-year permits | a programme of flexibility |
 | `FixedTerm.peak_period` | not a peak-period contract | a fixed term under a CCNL that spares them (Pubblici esercizi art. 114 c. 5) |
+| `FixedTerm.first_term_ends_on` | a term never extended | a term was extended and the fund of the CCNL reads the length first agreed (FISM, health fund) |
 
 ## Adding the facts of a payslip
 
@@ -85,11 +89,8 @@ only for a payslip outside a plan.
 ## Cost of a run
 
 The first calculation of a process loads the CCNL and the tax year it
-needs; later ones read the caches. On a laptop (Apple silicon, CPython
-3.12) a regular month of Commercio level 4 took about 80 ms cold and
-1.4 ms warm. Measure on your own hardware: the figures are an order of
-magnitude, not a promise. To keep the first run of a batch off the
-critical path, compute one run per CCNL and tax year you serve at start-up;
+needs; later ones read the caches. Measure cold and warm runs on your own
+hardware. To keep the first run of a batch off the critical path, compute one run per CCNL and tax year you serve at start-up;
 that also surfaces a damaged bundle (`DataIntegrityError`) at deploy time,
 not during payroll.
 
@@ -116,17 +117,14 @@ For each payslip keep:
 - `engine_version`, `bundle_version` and, from `result.rulesets`, the id,
   version and source hash of each ruleset the run read.
 
-Balances imported from another provider are stored the same way, with
-`stored_imported_state(engine.import_opening_balances(...))`: their
-producer is the import, with no `bundle_version`. Reading a stored state
-(`stored_state_from_json`) and writing it again keeps its producer; a
-later engine never stamps its own versions on it. A stored state of an
-earlier schema is migrated when read, and the migration is recorded in
-`StoredState.migrations` with the version of the engine that applied it. A
-stored request is not migrated: `ccnl_engine.inputs.request_from_json`
-accepts only the current request schema (`REQUEST_SCHEMA_VERSION`) and
-raises `InvalidInputError` on any other. A result is never read back;
-recompute it from its request.
+To persist imported balances, pass `engine.import_opening_balances(...)` to
+`stored_imported_state(...)`. Imported states record the import as producer
+and have no bundle version. `stored_state_from_json` preserves the producer
+when you read and write a state. It records any schema migration in
+`StoredState.migrations`, with the engine version that applied it.
+Stored requests are different: `request_from_json` accepts only
+`REQUEST_SCHEMA_VERSION` and raises `InvalidInputError` otherwise.
+Recompute results from their requests instead of deserializing them.
 
 ## Upgrades
 

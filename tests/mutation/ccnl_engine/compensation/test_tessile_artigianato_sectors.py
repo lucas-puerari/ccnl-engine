@@ -184,8 +184,8 @@ def test_the_chimica_quadri_allowance_absorbs_half_of_the_superminimo() -> None:
 
 
 def test_the_occhialeria_quadro_on_level_6_takes_the_art_119_allowance() -> None:
-    """20.66 to the role, nothing to the impiegato of the same level."""
-    quadro = _run("6", "occhialeria", roles=frozenset({"quadro_occhialeria"}))
+    """20.66 to the quadro, nothing to the impiegato of the same level."""
+    quadro = _run("6", "occhialeria", roles=frozenset({"quadro"}))
     impiegato = _run("6", "occhialeria")
 
     assert _sum(quadro, "allowance_IND_FUNZIONE_QUADRI_OCCHIALERIA") == Decimal("20.66")

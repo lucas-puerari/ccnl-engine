@@ -263,6 +263,7 @@ def _seniority_amount(
                 seniority_rules, level_code, worker_category
             ),
             cadence=seniority_rules.cadence_months,
+            raised=seniority_rules.raised_maximum,
         )
     return money(series.value_at(as_of) * count)
 

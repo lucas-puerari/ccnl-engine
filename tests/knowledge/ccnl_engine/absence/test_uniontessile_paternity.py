@@ -2,12 +2,13 @@
 
 Art. 58 of the 2025 renewal (PDF p. 7): the ten working days of the
 compulsory paternity leave "è incrementato, a far data dal 1° marzo 2025 di
-una giornata retribuita a carico azienda".  Operaio level 1, December base
-1,800.00, leave from Monday 12 January 2026:
+una giornata retribuita a carico azienda".  Operaio level 1, 1,558.00 a month,
+December base 1,800.00, a day withheld at 1/26 (59.92, no clause on the leaves
+of the insurers), leave from Monday 12 January 2026:
 
-- ten days: INPS 562.61 on the ten days withheld (708.18);
+- ten days: INPS 562.61 on the ten days withheld (599.23);
 - eleven days: the same INPS advance, and the eleventh day (Monday 26
-  January) withheld at its quota, 70.82, and paid back by the employer;
+  January) withheld at its quota, 59.92, and paid back by the employer;
 - a multiple birth, 21 days from 2 January: INPS pays twenty days, the
   employer the twenty-first.
 """
@@ -96,26 +97,26 @@ def _lines(
         (
             _working_days(date(2026, 1, 12), 10),
             False,
-            {"abs": Decimal("708.18"), "inps": Decimal("562.61")},
+            {"abs": Decimal("599.23"), "inps": Decimal("562.61")},
         ),
         (
             _working_days(date(2026, 1, 12), 11),
             False,
             {
-                "abs": Decimal("708.18"),
+                "abs": Decimal("599.23"),
                 "inps": Decimal("562.61"),
-                "ownabs": Decimal("70.82"),
-                "own": Decimal("70.82"),
+                "ownabs": Decimal("59.92"),
+                "own": Decimal("59.92"),
             },
         ),
         (
             _working_days(date(2026, 1, 2), 21),
             True,
             {
-                "abs": Decimal("1416.36"),
+                "abs": Decimal("1198.46"),
                 "inps": Decimal("1125.22"),
-                "ownabs": Decimal("70.82"),
-                "own": Decimal("70.82"),
+                "ownabs": Decimal("59.92"),
+                "own": Decimal("59.92"),
             },
         ),
     ],

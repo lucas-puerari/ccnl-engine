@@ -67,6 +67,9 @@ def sick_pay_rates_from(raw: dict[str, Any], filename: str) -> InpsSickPayRates:
             carenza_days=raw["carenza_days"],
             bands=raw["bands"],
             annual_max_days=raw["annual_max_days"],
+            annual_max_provenance=_provenance_of({
+                "provenance": raw.get("annual_max_provenance")
+            }),
             coverage=raw["coverage"],
             ruleset=_as_ruleset(raw),
             bands_provenance=_provenance_of({

@@ -6,18 +6,28 @@ the retribuzione in atto on 30 June (art. 221) even when a deferred payment
 leaves it to the July termination, after a promotion of 1 July.  The
 windows open at the promotion take the pay of the run.  Each extra month of a
 worker paid by commission holds the average of its own window (arts. 224 and
-225: the current year, the twelve months before).
+225: the current year, the twelve months before), and the tredicesima of a CCNL that
+says so the average shift premiums of its year.
 """
 
 from __future__ import annotations
 
 from dataclasses import replace
+from itertools import starmap
 from typing import TYPE_CHECKING
 
 from ccnl_engine.period.context.request.chain import base_chain
+from ccnl_engine.seniority.promotion.rules import before_promotion
 from ccnl_engine.variable_pay.commission.rules import (
+    extra_month_chain,
     extra_month_commission,
     with_commission,
+)
+from ccnl_engine.variable_pay.shift_average.rules import extra_month_average
+from ccnl_engine.variable_pay.shift_premium.rules import (
+    thirteenth_presence_average,
+    thirteenth_shift_average,
+    with_shift_average,
 )
 
 if TYPE_CHECKING:
@@ -35,17 +45,35 @@ def window_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
         chain of the level before the promotion for a window that ended
         before it, :attr:`RunContext.ratei_chain` otherwise; empty when no
         window ended before a promotion and no extra month holds average
-        commissions, so every one takes the ratei chain.
+        commissions or shift premiums, so every one takes the ratei chain.
     """
     chains = _level_chains(ctx)
+    ccnl, request = ctx.contract.ccnl, ctx.request
     paid = [
-        extra_month_commission(ctx.contract.ccnl, ctx.request, s.kind.value)
-        for s in ctx.settlements
+        extra_month_commission(ccnl, request, s.kind.value) for s in ctx.settlements
     ]
-    if not any(paid):
+    whole = chains or (ctx.ratei_chain,) * len(paid)
+    held = tuple(
+        with_commission(
+            with_shift_average(
+                extra_month_average(chain, ccnl, request, s.kind.value, s.fraction),
+                thirteenth_shift_average(ccnl, request, s.kind.value),
+                ccnl,
+            ),
+            thirteenth_presence_average(ccnl, request, s.kind.value),
+            code="thirteenth_presence_average",
+            description="annual average of GPG night and risk allowances",
+            tfr=False,
+        )
+        for chain, s in zip(whole, ctx.settlements, strict=True)
+    )
+    floored = tuple(
+        extra_month_chain(chain, ccnl, request, settlement.kind.value)
+        for chain, settlement in zip(held, ctx.settlements, strict=True)
+    )
+    if not any(paid) and floored == whole:
         return chains
-    chains = chains or (ctx.ratei_chain,) * len(paid)
-    return tuple(map(with_commission, chains, paid))
+    return tuple(starmap(with_commission, zip(floored, paid, strict=True)))
 
 
 def _level_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
@@ -65,7 +93,7 @@ def _level_chains(ctx: RunContext) -> tuple[MonthlyPayChain, ...]:
     before = replace(
         ctx.request,
         level_code=promotion.from_level,
-        seniority=replace(seniority, promotion=None),
+        seniority=before_promotion(seniority),
     )
     level = ctx.contract.ccnl.level_by_code(promotion.from_level)
     old, _ = base_chain(before, replace(ctx.contract, level=level), ctx.worker_category)

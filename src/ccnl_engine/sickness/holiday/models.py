@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = ["SicknessHoliday"]
@@ -34,6 +36,14 @@ class SicknessHoliday(BaseModel):
             raggiungere il cento per cento della retribuzione giornaliera").
         requires_legacy_section: Apply only to employers covered by a
             carried-forward section of the CCNL.
+        when_denied: What the day pays when INPS denies the sickness.  ``whole``:
+            the whole target, as a day of pay the employer owes on its own
+            (Pubblici esercizi art. 131 c. 4: "dovrà essere corrisposta una
+            giornata di retribuzione contrattuale"); ``None``: as the other
+            days of the denied sickness.
+        categories: Categories the clause covers in an injury, every one when
+            empty (Terme art. 30 III: "la retribuzione normale che l'operaio
+            avrebbe percepito").  The sickness rules go by category themselves.
         provenance: The clause.
     """
 
@@ -45,4 +55,16 @@ class SicknessHoliday(BaseModel):
     includes_patron_saint: bool = False
     includes_fourth_november: bool = False
     requires_legacy_section: bool = False
+    when_denied: Literal["whole"] | None = None
+    categories: tuple[WorkerCategory, ...] = ()
     provenance: RuleProvenance
+
+    def covers(self, category: WorkerCategory | None) -> bool | None:
+        """Return whether the clause covers a worker of ``category``.
+
+        Returns:
+            ``None`` when it goes by a category that is not known.
+        """
+        if not self.categories:
+            return True
+        return None if category is None else category in self.categories

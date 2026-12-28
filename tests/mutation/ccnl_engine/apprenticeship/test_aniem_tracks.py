@@ -13,7 +13,7 @@ from decimal import Decimal
 from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
 from ccnl_engine.apprenticeship.selection import select_track
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.inputs import Apprentice
+from ccnl_engine.inputs import Apprentice, WorkerCategory
 
 _CCNL = load_ccnl("edilizia-pmi-confapi-aniem")
 _LEVEL = _CCNL.level_by_code("2")
@@ -30,9 +30,11 @@ def _rate(track: ApprenticeshipPercentage, months: int) -> Decimal:
 
 def test_level_2_takes_the_fourth_group_by_default() -> None:
     """Month 40 of the 36-month track is past the end: 100%."""
-    track = select_track(_CCNL, _LEVEL, Apprentice(months_elapsed=40))
+    track = select_track(
+        _CCNL, _LEVEL, Apprentice(months_elapsed=40), WorkerCategory.OPERAIO
+    )
 
-    assert track.name == "gruppo_4"
+    assert track.name == "gruppo_4_operai"
     assert isinstance(track, ApprenticeshipPercentage)
     assert _rate(track, 40) == Decimal("1.00")
 
@@ -40,7 +42,10 @@ def test_level_2_takes_the_fourth_group_by_default() -> None:
 def test_the_third_group_is_paid_when_named() -> None:
     """Month 40 is the seventh semester of 48 months: 91%."""
     track = select_track(
-        _CCNL, _LEVEL, Apprentice(months_elapsed=40, track="gruppo_3_operai")
+        _CCNL,
+        _LEVEL,
+        Apprentice(months_elapsed=40, track="gruppo_3_operai"),
+        WorkerCategory.OPERAIO,
     )
 
     assert isinstance(track, ApprenticeshipPercentage)

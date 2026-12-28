@@ -39,14 +39,17 @@ _DAY = date(2026, 3, 9)
             ),
             "overtime_earning",
             "6.25",
-            "92.83",
+            "93.29",
         ),
     ],
 )
 def test_the_day_off_takes_its_board_out_of_the_tfr(
     event: AbsenceEvent | OvertimeEvent, kind: str, amount: str, tfr: str
 ) -> None:
-    """(1253.19 - 40.52 - 7.68) / 13.5 = 89.26; other work leaves the board in."""
+    """(1253.19 - 40.52 - 7.68) / 13.5 = 89.26; other work leaves the board in.
+
+    The overtime is in the base (art. 41 c. 1): (1253.19 + 6.25) / 13.5 = 93.29.
+    """
     result = domestic_month(
         "lavoro-domestico-convivente",
         "BS",

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.change.stretch.models import MonthChains
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.models import Allowance
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -44,28 +45,33 @@ def _ctx(
     period: EmploymentPeriod | None = None,
 ) -> RunContext:
     request = SimpleNamespace(
+        held_roles=roles or frozenset(),
         roles=roles,
         hourly_pay_elements=Decimal("1.50"),
         weekly_hours=None,
         full_time_weekly_hours=None,
         level_code="9",
         agreed_diaria_average=None,
+        shift_premium_average=None,
         employment_period=period,
+        employer=SimpleNamespace(subsector=None),
     )
     contract = SimpleNamespace(
         ccnl=_CCNL,
         tctx=SimpleNamespace(competence=competence, payment=date(2026, 1, 27)),
+    )
+    chain = MonthlyPayChain(
+        base=Decimal("2000.00"),
+        seniority=Decimal("60.00"),
+        allowances=((_PAID, Decimal("40.00")), (_EDR, Decimal("22.86"))),
     )
     return cast(
         "RunContext",
         SimpleNamespace(
             contract=contract,
             request=request,
-            regular_chain=MonthlyPayChain(
-                base=Decimal("2000.00"),
-                seniority=Decimal("60.00"),
-                allowances=((_PAID, Decimal("40.00")), (_EDR, Decimal("22.86"))),
-            ),
+            regular_chain=chain,
+            month_chains=MonthChains(chain, chain),
             cp=CompetencePeriod(year=competence.year, month=competence.month),
             run_id="run-x",
             resolver=_RESOLVER,

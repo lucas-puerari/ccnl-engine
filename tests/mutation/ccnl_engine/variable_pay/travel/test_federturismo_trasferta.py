@@ -6,14 +6,15 @@ per cento di un ventiseiesimo della retribuzione mensile per ogni giornata
 intera di assenza; per le assenze inferiori alle ventiquattro ore, ma
 superiori alle sei ore, spetterà il dieci per cento"; habitual travel "in
 ogni caso pari al dieci per cento"; abroad "venti per cento".  No other
-comparto sets an allowance.  Level C1, March 2026 (tranche of 1 June 2025):
-1,771.21 a month, no seniority, no allowance.
+comparto sets an allowance.  Level C1, March 2026 (tranche of the travel firms
+of 1 September 2025): 1,755.32 a month, no seniority, no allowance.
 
-- whole day: 1,771.21 x 15% / 26 = 265.6815 / 26 = 10.2185 -> 10.22;
-- 8 hours away: 1,771.21 x 10% / 26 = 177.121 / 26 = 6.8123 -> 6.81;
+- whole day: 1,755.32 x 15% / 26 = 263.298 / 26 = 10.1268 -> 10.13;
+- 8 hours away: 1,755.32 x 10% / 26 = 175.532 / 26 = 6.7512 -> 6.75;
 - 6 hours away: none;
-- abroad: 1,771.21 x 20% / 26 = 354.242 / 26 = 13.6247 -> 13.62;
-- habitual travel, whole, partial or abroad: 10% -> 6.81.
+- abroad: 1,755.32 x 20% / 26 = 351.064 / 26 = 13.5025 -> 13.50;
+- habitual travel, whole, partial or abroad: 10% -> 6.75;
+- a small agency, 1,740.86 (art. 203): 1,740.86 x 15% / 26 = 10.0434 -> 10.04.
 """
 
 from __future__ import annotations
@@ -76,13 +77,13 @@ def _daily(
 @pytest.mark.parametrize(
     ("hours", "abroad", "habitual", "daily"),
     [
-        ("24", False, False, "10.22"),
-        ("8", False, False, "6.81"),
+        ("24", False, False, "10.13"),
+        ("8", False, False, "6.75"),
         ("6", False, False, "0"),
-        ("24", True, False, "13.62"),
-        ("24", False, True, "6.81"),
-        ("8", False, True, "6.81"),
-        ("24", True, True, "6.81"),
+        ("24", True, False, "13.50"),
+        ("24", False, True, "6.75"),
+        ("8", False, True, "6.75"),
+        ("24", True, True, "6.75"),
     ],
     ids=[
         "whole-day",
@@ -99,6 +100,11 @@ def test_the_imprese_di_viaggi_pay_a_share_of_the_daily_pay(
 ) -> None:
     """15% of a 26th a whole day, 10% past six hours, 20% abroad, 10% habitual."""
     assert _daily(_VIAGGI, hours, abroad=abroad, habitual=habitual) == Decimal(daily)
+
+
+def test_a_small_agency_pays_it_on_its_own_table() -> None:
+    """The lower table of art. 203, the same share."""
+    assert _daily("agenzie_viaggio_minori") == Decimal("10.04")
 
 
 def test_another_comparto_pays_no_allowance() -> None:

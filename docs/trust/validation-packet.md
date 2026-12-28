@@ -17,19 +17,24 @@ one. Packets live in
 | `outputs` | per output: `output`, `value`, `perimeter`, `tolerance`, `rounding`, `result`, `explanation` | One entry per compared total |
 | `review` | `reviewer`, `date`, `owner`, `review_by` | Who checked the comparison, who answers for it, when it is looked at again |
 | `versions` | `engine`, `bundle`, `provider` | What the comparison ran on |
+| `limits` (optional) | per limit: `limit`, `text_evidence` | What the artifact does not prove, and the text that stands for it: the [validation matrix](validation-matrix.md) lists them |
 
 `scenario` is one of `ordinary_month`, `partial_month`, `variable`,
 `extra_month`, `annual_conguaglio`, `termination` and `employer_cost`.
 
 The inputs also state the facts a payable case needs beyond the payslip:
 `family_composition` (`none`), `employment_sector`, `contractual_funds`,
-`provincial_pay_element`, `tfr_fund` (fund, revaluations and advances at
-31 December of the year before), the seniority, and optional `inail_rate`
+`provincial_pay_element`, `territorial_elements` (the monthly amount of each
+element of the local agreement the employer states, by its code), `tfr_fund` (fund, revaluations and advances at
+31 December of the year before), the seniority, the `contributable_hours` of
+a domestic worker (the paid hours of the month INPS is due on), and optional `inail_rate`
 (a non-negative decimal string in per mille from the employer's INAIL position,
 or `"not_applicable"` only when no premium is owed), and `opening`
 (`zero_balances_at_january`: the tax year opens with imported balances that
 carry nothing from the year before, and the months before the run are
-computed on the same facts). A packet then blocks only on what the engine
+computed on the same facts) and `leave_carried` (`none`: no leave left from the
+year before; when it is not stated, the leave left at a termination is not
+paid). A packet then blocks only on what the engine
 does not compute yet and on the INAIL position where its source does not
 supply one. The 42 synthetic pilot packets have no source for an employer's
 INAIL rate or exemption, so none states `inail_rate`: all 42 remain
@@ -66,13 +71,13 @@ The independence follows from `artifact.kind`: a `provider_output` and an
 `official_worked_example` stand for a provider output, a `hand_oracle` for a
 hand oracle, and an `engine_provisional` packet (an input packet the engine
 has computed while it waits for a provider) covers nothing. The readiness
-gate reads those triples, so a packet is the way an output of a `production`
+gate reads those triples, so a packet is the way an output of a verified
 CCNL leaves the `provider output` list of
 `scripts/provenance/readiness/baseline.json`.
 
-## The packets of the production CCNLs
+## The packets of the verified CCNLs
 
-Every `production` CCNL has a packet for each scenario: the three pilots
+Every verified CCNL has a packet for each scenario: the three pilots
 (`commercio-confcommercio` level 4, `metalmeccanico-federmeccanica` C3,
 `edilizia-ance-impiegati` level 4) and
 `pubblici-esercizi-fipe-angem-ristorazione-collettiva` level 4,
@@ -80,14 +85,15 @@ Every `production` CCNL has a packet for each scenario: the three pilots
 42 input packets of an impiegato hired on 1
 January 2025, resident in IT-25 / A005, ready to hand to a payroll
 provider. The `employer_cost` packets enrol the worker in the pension fund
-of the CCNL with 60 employees and compare the employer side only. The
+of the CCNL with 60 employees (one for domestic work, whose employer is a
+household) and compare the employer side only. The
 `variable` packets of `edilizia-ance-impiegati` and of the ristorazione
 collettiva state the hourly rate of their overtime, since the bundle has no
 verified hourly base for those CCNLs. A test keeps the packets on the
-`production` tier: a CCNL promoted to it gets its packets in the same
+verified CCNLs: one promoted from `draft` gets its packets in the same
 change.
 
-Until a provider computes them they are `engine_provisional` (37 of the 42 today): valid, with
+Until a provider computes them they are `engine_provisional`: valid, with
 `result` `pending`, covering nothing, and pinned to what the engine computes
 today by `tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py`.
 After a change of the engine that is meant, rewrite their values with the
@@ -98,6 +104,53 @@ reason they move; each rewritten packet records it with the day in its
 uv run python -m tests.knowledge.ccnl_engine.period.validation_packet.runner \
     --reason "why the values move"
 ```
+
+A total counts only if the program worked it out. Typed pay, own rates: INPS, tax,
+net and TFR computed by the program with its own rates on a typed pay count, for the
+calculation of that total. The base salary, the gross and the employer cost made of
+typed amounts do not: they stay `pending`. The `provenance` says what was typed.
+
+A scenario may have a second packet when one run cannot prove every total.
+`autoscuole-unasca_ordinary_month` compares the tax, the net and the TFR on
+equal pay, which was typed into the program, so its pay and its INPS stay
+`pending`. `autoscuole-unasca_ordinary_month_own_table` runs the same worker
+on the pay table and the INPS row of the program, with nothing typed: it
+explains the base salary, the gross, the INPS totals, the TFR and the employer cost.
+`aziende-termali-federterme` has the same two packets, at level 3 and at level 1.
+Its CCNL has no pension fund (art. 76 II), so its `employer_cost` packet has none.
+`pubblici-esercizi-fipe-angem` has them at level 5 and at level 4, both on the
+INPS row of the program: at level 5 only the renewal and the two fund elements
+were typed, so the base salary, the gross and the employer cost stay `pending` there.
+`logistica-trasporto-confetra` has them at level 3S and at level 3, its
+travelling staff both at C3: the EDR of 2021 and the EAR were typed in the
+first, so its gross and its employer cost stay `pending`, while the second has the
+base salary of the program equal and the two elements as the difference in gross.
+`pubblici-esercizi-fipe-angem-ristorazione-collettiva` has two, March and October
+2026 at level 4, computed on the pay table of the sibling CCNL with nothing typed:
+the signed table gives the collective catering the same amounts in those months.
+`turismo-federalberghi` has them both at level 5. In the first the pay was typed
+whole: typed pay, own rates, so it counts for INPS, tax, net and TFR. The second runs
+on the program's table of October 2015 with nothing typed.
+`commercio-confcommercio` has them both at level 4: in the first the two elements of an
+employer outside the funds were typed, 16.00 and 5.35; in the second nothing was typed.
+`terziario-confesercenti` has them at level IV, on typed pay, and at level VI, on the
+pay table the program has for Commercio Confcommercio, with nothing typed. The one of
+`dmo-federdistribuzione`, level III, runs on that same table. The program has no table
+of its own for these two CCNLs; the amounts of Commercio are the same at those levels
+and dates, which was checked row by row. Two rows are not: level II (1701.07 against
+1701.04 from November 2025) and the allowance of the quadri (260.77 against 260.76).
+Such a packet proves the amounts and the rules of INPS, tax and TFR, not the clauses
+proper to the CCNL: its `limits` list where the two texts part.
+
+`istituzioni-servizi-socio-assistenziali-anaste` has only the first kind, at level 4:
+the program has no table of this CCNL, so the pay was typed and the base salary, the
+gross and the employer cost stay `pending`, a gap the readiness baseline declares.
+
+The three ordinary months of domestic work run on the pay table and the INPS
+rows of the program: no amount was typed. The INPS band was, and the hours of
+the two cases of 30 hours a week, so those packets confirm the amounts an
+hour, not the band nor the hours. The provider gives no employer cost: its
+four components are added up by us.
 
 When a provider output arrives, the packet takes its `artifact` (kind,
 `sha256`), `provenance`, `versions.provider`, the values of the provider and

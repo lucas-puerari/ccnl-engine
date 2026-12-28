@@ -15,6 +15,7 @@ from calendar import monthrange
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
+from ccnl_engine.apprenticeship.cohort.validators import require_cohort
 from ccnl_engine.apprenticeship.models import ApprenticeshipUnderClassification
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.inputs import Apprentice, Permanent
@@ -22,6 +23,7 @@ from ccnl_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.employment.inputs import FixedTerm
     from ccnl_engine.period.context.services import RunContext
@@ -72,13 +74,20 @@ def training_end(
         when no single track covers the level.
 
     Raises:
-        MissingRequiredFactError: When the end or start needed to date it is unknown.
+        MissingRequiredFactError: When the end or start needed to date it is
+            unknown, or the contract is older than the tracks and names none.
     """
+    require_cohort(ccnl, level, apprentice, hired_on)
     tracks = [
         t
         for t in ccnl.apprenticeship
-        if isinstance(t, ApprenticeshipUnderClassification)
-        and (t.training_months is not None or apprentice.training_ends_on is not None)
+        if (
+            t.training_months is not None
+            or (
+                isinstance(t, ApprenticeshipUnderClassification)
+                and apprentice.training_ends_on is not None
+            )
+        )
         and level.code in t.destination_levels
         and (apprentice.track is None or apprentice.track == t.name)
     ]
@@ -114,14 +123,24 @@ def training_end(
             ),
         )
     end = _add_months(hired_on, track.training_months) - timedelta(days=1)
-    return end + timedelta(
-        days=sum(
-            days
-            for days in apprentice.suspension_days or ()
-            if track.suspension_extension_over_days is not None
-            and days > track.suspension_extension_over_days
-        )
-    )
+    return end + timedelta(days=_extension(track, apprentice.suspension_days or ()))
+
+
+def _extension(
+    track: ApprenticeshipPercentage | ApprenticeshipUnderClassification,
+    suspensions: tuple[int, ...],
+) -> int:
+    """Return the days the suspensions add to the training.
+
+    Returns:
+        The whole length of each one over the days of the track, when they reach
+        together its total; zero without the rule.
+    """
+    over = track.suspension_extension_over_days
+    if over is None:
+        return 0
+    counted = sum(days for days in suspensions if days > over)
+    return counted if counted >= (track.suspension_extension_total_days or 0) else 0
 
 
 def completed_contract(

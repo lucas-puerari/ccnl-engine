@@ -46,6 +46,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.compensation.models import Level
+    from ccnl_engine.employment.inputs import Employment
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
@@ -110,8 +111,10 @@ def run_absences(events: Iterable[object]) -> frozenset[date]:
     return frozenset(day for event in events for day in _days(event))
 
 
-def daily_hours(request: PeriodCalculationRequest, ccnl: CCNL, level: Level) -> Decimal:
-    """Return the hours of a working day of the worker.
+def daily_hours(
+    worker: PeriodCalculationRequest | Employment, ccnl: CCNL, level: Level, on: date
+) -> Decimal:
+    """Return the hours of a working day of the worker on a day.
 
     Returns:
         The stated weekly hours, else the full-time ones, else those of the
@@ -119,15 +122,14 @@ def daily_hours(request: PeriodCalculationRequest, ccnl: CCNL, level: Level) -> 
         stated days of the week, else five (Portieri art. 62 c. 1: five or
         six; five counts fewer absent days).
     """
-    stated = request.weekly_hours or request.full_time_weekly_hours
+    stated = worker.weekly_hours or worker.full_time_weekly_hours
     if stated is not None:
         weekly = stated.value
     else:
         divisor = level.hourly_divisor or ccnl.parameters.hourly_divisor
-        period = request.period_id
-        monthly = divisor.value_at(date(period.year, period.month, 1))
+        monthly = divisor.value_at(on)
         weekly = (monthly / _WEEKS_PER_MONTH).quantize(Decimal(1), ROUND_HALF_UP)
-    return weekly / (request.full_time_week_days or _WEEK_DAYS)
+    return weekly / (worker.full_time_week_days or _WEEK_DAYS)
 
 
 def _merged(*parts: Hours) -> Hours:
@@ -154,11 +156,11 @@ def known_absences(
     """
     if level.transition_service_months is None:
         return Absences()
-    accrual = request.opening_state.accrual
+    accrual, month = request.opening_state.accrual, request.period_id
     return Absences(
         days=frozenset(accrual.entry_absence_days) | run_absences(request.events),
         hours=_merged(accrual.entry_absence_hours, _hours(request.events)),
-        daily_hours=daily_hours(request, ccnl, level),
+        daily_hours=daily_hours(request, ccnl, level, date(month.year, month.month, 1)),
     )
 
 

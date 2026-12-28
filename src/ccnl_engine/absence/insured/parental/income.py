@@ -18,10 +18,19 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-__all__ = ["INCOME_UNKNOWN", "income_check"]
+    from ccnl_engine.absence.insured.parental.inputs import ParentalLeaveEvent
+
+__all__ = [
+    "INCOME_UNKNOWN",
+    "PROLONGATION_UNSTATED",
+    "further_days_check",
+    "income_check",
+]
 
 #: Issue of a further month whose parent's income is not stated.
 INCOME_UNKNOWN = "parental_income_unknown"
+#: Notice of unpaid further days that could be the prolongation of art. 33.
+PROLONGATION_UNSTATED = "parental_prolongation_unstated"
 
 
 def income_check(
@@ -46,7 +55,8 @@ def income_check(
         message=(
             "the parental leave runs past the indemnified months: state the "
             "parent's individual_income of the year (art. 34 c. 3 D.Lgs. "
-            "151/2001: 30% below 2.5 times the trattamento minimo)"
+            "151/2001: 30% below 2.5 times the trattamento minimo), or prolonged "
+            "when it is the prolongation of art. 33"
         ),
         status=CalculationStatus.INCOMPLETE,
         capability=capability,
@@ -54,3 +64,40 @@ def income_check(
         cause=IssueCause.FACT,
     )
     return issue, False
+
+
+def further_days_check(
+    event: ParentalLeaveEvent,
+    rates: Mapping[date, Decimal | None],
+    days: Iterable[date],
+    capability: str,
+) -> tuple[list[CalculationIssue], bool]:
+    """Tell what the days past the indemnified months need.
+
+    Returns:
+        The issue of :func:`income_check`, or a notice that does not block
+        when a day of ``days`` is paid nothing and the event does not say
+        whether it is the prolongation for a child with a serious
+        disability (art. 34 c. 2 D.Lgs. 151/2001: 30% at any income); and
+        whether the year's minimum is missing.
+    """
+    days = tuple(days)
+    issue, unpublished = income_check(rates, days, event.individual_income, capability)
+    if issue is not None:
+        return [issue], unpublished
+    if event.prolonged is not None or all(rates[day] for day in days):
+        return [], unpublished
+    notice = CalculationIssue(
+        code=PROLONGATION_UNSTATED,
+        message=(
+            "the parental leave runs past the indemnified months and its days "
+            "are paid nothing; INPS pays them 30% at any income when they are "
+            "the prolongation for a child with a serious disability (artt. 33 "
+            "and 34 c. 2 D.Lgs. 151/2001): state ParentalLeaveEvent.prolonged"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        capability=capability,
+        fact="prolonged",
+        blocks=False,
+    )
+    return [notice], unpublished

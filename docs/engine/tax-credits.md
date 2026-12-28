@@ -1,5 +1,7 @@
 # Tax credit decisions
 
+Use these decisions to inspect credits on a payslip. For example, a trattamento integrativo recovery records its remaining installments.
+
 The ulteriore detrazione (Art. 1 c. 6 L. 207/2024) and the trattamento
 integrativo (Art. 1 D.L. 3/2020) each record one `CalculationDecision` per
 run in `result.decisions`, with capability `ulteriore_detrazione_lavoro` or
@@ -29,11 +31,57 @@ records a decision with capability `trattamento_integrativo_recovery`
 `last_installment_posted`, `installment_posted_adjustment_run` or
 `settled_at_termination`), amount the negative amount of the run.
 
-On the year-end conguaglio the engine compares the annual credit with what
+On the conguaglio, at the end of the year or of the employment and on an
+adjustment run after it, the engine compares the annual credit with what
 the year paid, net of the installments already recovered. A plan opened on
 a mid-year projection runs on only while its residual equals the excess
 still paid; otherwise it ends and the conguaglio settles the balance: it
 pays the credit still due, or opens a new recovery of the excess.
+
+## Pay under a substitute tax
+
+Substitute-taxed pay does not count toward ordinary-income thresholds or
+deductions (TUIR art. 3 c. 3 lett. a). For the trattamento integrativo test
+below 15,000 EUR, include that pay when comparing gross tax with the work
+deduction. The table shows which tests include it. The Agenzia delle Entrate wants it there "per
+evitare penalizzazioni": without it a worker would lose 1,200 EUR a year
+because a raise is taxed at 5%.
+
+| Test | Renewal increments 5% | Night, holiday, shift 15% | Premio di risultato | Source |
+|---|---|---|---|---|
+| Trattamento integrativo, gross tax above the work deduction (up to 15,000) | in, on both sides | in, on both sides | in, on both sides | circ. 2/E/2026 pp. 7 and 12; circ. 29/E/2020 par. 1; circ. 28/E/2016 par. 1.5; circolare di liquidazione 730/2026 par. 8.2.3.3 |
+| Trattamento integrativo, thresholds of 15,000 and 28,000 | out | out | out | TUIR art. 3; circ. 28/E/2016 par. 1.5; circolare 730/2026 par. 8.2.3.2 |
+| Trattamento integrativo above 15,000, deductions less gross tax | out | out | out | circolare 730/2026 par. 8.2.6.2 ("Rigo 16", the ordinary tax) |
+| Somma esente, threshold of 20,000 | out | out | out | TUIR art. 3; circolare 730/2026 par. 8.3.2 and 19.33 |
+| Ulteriore detrazione, 20,000, 32,000 and 40,000 | out | out | out | the same; circ. 2/E/2026 p. 7 |
+| Art. 12 and 13 TUIR deductions | out | out | out | circ. 2/E/2026 p. 7; circ. 28/E/2016 par. 1.5 |
+| Regional and municipal surtax | out | out | out | L. 199/2025 art. 1 cc. 7 and 10; D.Lgs. 446/1997 art. 50 c. 2; D.Lgs. 360/1998 art. 1 c. 4 |
+
+Income other than employment, which the worker states, counts in the thresholds
+and stays out of both sides of the gross tax test (circolare 730/2026 par.
+8.2.3.3).
+
+The circolare di liquidazione rules on the income of 2025, when the premio di
+risultato was the only one of the three; the circulars of 2026 give the other
+two the same treatment.
+
+The trattamento integrativo speciale of the tourism sector (L. 199/2025 art. 1
+c. 18) is no substitute tax: it "non concorre alla formazione del reddito", and
+no test counts it.
+
+The run records what it compared: `substitute_income`, `tested_irpef_gross` and
+`tested_work_deduction` beside `irpef_gross` and `work_deduction`. The state
+keeps the pay already taxed apart in `cash.earnings.renewal_taxed`,
+`cash.work_time_regime.used` and `cash.fringe.pdr`; a state imported from
+another provider states the first as `OpeningBalances.renewal_taxed`.
+
+One point is written nowhere: whether the percentage of the somma esente (7.1%,
+5.3% or 4.8%) applies to the pay under a substitute tax too. L. 207/2024 art. 1
+c. 4 says "reddito di lavoro dipendente del contribuente". The engine leaves
+that pay out. The nearest text is on another case: for the impatriati, circ.
+4/E/2025 par. 1.2 applies the percentage "alla sola quota imponibile". Counted,
+the pay would raise the somma esente by its percentage: 90.72 EUR a year on
+1,890 EUR of increments at 4.8%.
 
 ## Ulteriore detrazione recognized and recovered
 
@@ -55,22 +103,33 @@ more, and what was recognized is found not due at the conguaglio. On the
 last withholding slot:
 
 - the account settles on the annual due;
-- an excess up to 60 EUR stays in the conguaglio IRPEF;
+- an excess is set against the somma esente the run pays, and a somma esente
+  not due against the deduction the run gives (AdE circ. 4/E/2025 par. 1.2, pp.
+  17-18: "effettuando la compensazione tra le somme a debito e quelle a
+  credito"). Both amounts are on the payslip whole; only the rest can be put
+  off;
+- a rest up to 60 EUR stays in the conguaglio IRPEF. The 60 EUR are of the two
+  credits together ("anche complessivamente considerato", p. 17): 40 EUR of one
+  and 50 EUR of the other, both not due, go in installments;
 - above 60 EUR the conguaglio IRPEF keeps the first of ten equal
-  installments and the other nine are deferred: they open a recovery
+  installments of the rest and the other nine are deferred: they open a recovery
   obligation of kind `ulteriore_detrazione_lavoro`, posted by the
   adjustment runs of the year and from the first run of the next tax year
   as a credit recovery line
   (`ulteriore_detrazione_lavoro_recovery_{N}_{run_id}`, account
   `CREDIT_RECOVERIES`), like the other c. 7 recoveries. The line is
   uncoded: it recovers IRPEF of year N after its conguaglio, and no
-  codice tributo for it is verified.
+  codice tributo for it is verified;
+- the nine installments are at most the net IRPEF of the year, surtaxes apart.
+  No source has the case: the engine reads that an agent gives back no more IRPEF
+  than it withheld. A year of long illness whose tax is nil defers nothing.
 
 The run records a decision with capability
 `ulteriore_detrazione_lavoro_recovery` (`overpayment_recovered`,
 `overpayment_recovery_opened` or `overpayment_recovered_at_termination`,
 amount the negative excess, `inputs["deferred"]`
-the part left to the installments), and the invariant
+the part left to the installments and `inputs["compensated"]` the part set
+against the somma esente), and the invariant
 `irpef_annual_reconciliation` counts the deferred installments with the
 IRPEF withheld.
 
@@ -84,9 +143,12 @@ Metalmeccanico C3 at 33 of 40 hours in 2026 is projected at about 20,950 EUR
 of taxable income, so the twelve months recognize 1,000 EUR times their
 days over 365 (84.93 for 31 days, 82.19 for 30, 76.71 for February),
 999.98 EUR before the conguaglio. 144 absence hours on the tredicesima
-bring the final income to 19,639.09 EUR: the deduction is not due, 100.00
-EUR are recovered on the conguaglio and nine installments (899.98 EUR) are
-deferred to 2027.
+bring the final income to 19,829.55 EUR: the deduction is not due and a somma
+esente of 951.82 EUR (4.8%) is. The conguaglio pays the 951.82 and recovers the
+999.98: the difference, 48.16 EUR, is under 60 and nothing is deferred. The same
+worker full time with a bonus of 20,000 EUR ends at 44,113.10: no somma esente
+is due, 100.00 EUR are recovered on the conguaglio and nine installments
+(899.98 EUR) are deferred to 2027.
 
 When the employment ends in the tax year no payslip follows the
 conguaglio at the cessation: the whole excess stays in its IRPEF
@@ -108,20 +170,4 @@ what is still deferred after the installment (decision reason
 plan closes and the balance settles the year
 (`recovery_absorbed_by_conguaglio`).
 
-The other decisions a run can record are `worker_category` (the category
-used and its origin: `declared` on the employment or `fixed_by_level`),
-`seniority` (on every run: `not_applicable_by_contract`, `zero_confirmed`,
-`increments_applied`, or `required_fact_missing` when the level needs the
-recognised seniority and none is given, see
-[Pay components](pay-components.md)), `apprenticeship_scaling` (`percentage_applied`
-with the percentage and the scaled and unscaled components, only for a
-percentage apprenticeship track), `family_deductions` (`deductions_applied`,
-`no_deduction_due`, `required_fact_missing` when the reddito complessivo or
-a condition of a dependant is unknown, or
-`estimated_income_at_conguaglio`, only with a family composition, see
-[Family deductions](fiscal-adjustments.md#family-deductions-art-12-tuir)), `bonus_pdr`
-(`substitute_tax_applied` or `annual_limit_reached`, only for a bonus routed
-to the PdR substitute tax), `fringe_benefit` (`within_threshold`,
-`above_threshold` or `above_threshold_retroactive`, one per `FringeEvent`,
-see [Fringe benefits](work-rules-events.md#fringe-benefits)) and the substitute tax
-regimes described in [Substitute tax regimes](substitute-tax-regimes.md).
+For other decisions, see [Reading a decision](trace-a-line.md#reading-a-decision).

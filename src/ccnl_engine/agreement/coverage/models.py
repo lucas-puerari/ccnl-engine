@@ -20,7 +20,9 @@ from ccnl_engine.agreement.coverage.basis import CapabilityBasis
 from ccnl_engine.agreement.types import NoteKind
 from ccnl_engine.compensation.board.live_in.models import LiveInBoardShares
 from ccnl_engine.compensation.board.price.models import BoardPrices
+from ccnl_engine.compensation.duties.models import HigherDutiesPay
 from ccnl_engine.compensation.legacy_holiday.models import LegacyHolidayPayment
+from ccnl_engine.compensation.part_time.models import PartTimePay
 from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
@@ -32,6 +34,10 @@ from ccnl_engine.limitation.models import (
     MonetaryImpact,
     NoteLimitation,
 )
+from ccnl_engine.personal_withholding.damage.models import (
+    DamageCharge,
+    DamageInstalments,
+)
 from ccnl_engine.personal_withholding.fine.absence.models import (
     AbsenceFineCap,
 )
@@ -39,16 +45,24 @@ from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.personal_withholding.union.models import UnionDues
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.severance.advance.models import TfrAdvanceRule
+from ccnl_engine.severance.settlement.interest.models import LateTfrInterest
+from ccnl_engine.sickness.cure.models import ThermalCure
 from ccnl_engine.sickness.integration.models import SicknessRules
+from ccnl_engine.sickness.notice.models import NoticeSickness
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
     CommissionGuarantee,
     CommissionLevels,
     CommissionPay,
 )
+from ccnl_engine.variable_pay.crew.models import CrewCover
+from ccnl_engine.variable_pay.piecework.models import PieceworkRules
+from ccnl_engine.variable_pay.shift_average.models import ShiftAverage
 from ccnl_engine.working_time.availability.models import IntermittentAvailability
+from ccnl_engine.working_time.call_back.models import CallBack
 from ccnl_engine.working_time.models import TimeSupplements
 from ccnl_engine.working_time.presence.models import PresenceWork
+from ccnl_engine.working_time.separate.models import SeparateWork
 from ccnl_engine.working_time.standby.models import StandbyRules
 from ccnl_engine.working_time.subsector.models import SubsectorRules
 from ccnl_engine.working_time.tfr.models import SupplementTfrRule
@@ -144,10 +158,14 @@ class CCNLWorkRules(BaseModel):
     ``apprentice_sickness_rules`` hold the sickness rules of the workers a
     CCNL treats apart (Tabacco art. 34: the impiegati; Commercio, operatori
     di vendita art. 12: levels OV1 and OV2; Alimentari art. 21: the
-    apprentices), in place of ``sickness_rules``; ``injury_rules_by_level`` and
+    apprentices), in place of ``sickness_rules``; ``injury_rules_by_category``
+    the injury rules of a category (Metalmeccanica artigianato art. 65: the
+    impiegati); ``injury_rules_by_level`` and
     ``leave_rules_by_level`` the injury and leave rules of a level (the same
     protocol, arts. 12 and 6); ``leave_rules_by_category`` the leave rules of
-    a category (Pelli art. 94: the impiegati's fifth week).
+    a category (Pelli art. 94: the impiegati's fifth week);
+    ``absence_rules_by_category`` the absence of a category (Comunicazione
+    artigianato art. 60: the operai, paid by the hour).
     ``legacy_section_sickness_rules`` replace ``sickness_rules`` for an
     employer of the legacy section (``EmployerProfile.legacy_section_applicable``;
     Logistica art. 77 c. 8: six months of the net pay and six at half), as
@@ -163,22 +181,40 @@ class CCNLWorkRules(BaseModel):
     of the pay the board of a live-in worker is valued at (Commercio art.
     233); ``fine_caps`` the caps of the disciplinary fines of some levels,
     ``absence_fine_cap`` that of the fine for an unjustified absence by its days;
+    ``damage_charge`` what the worker is charged for a damage;
+    ``thermal_cure`` the sick pay of a cycle of thermal cures,
+    ``notice_sickness`` that of an illness of the notice;
+    ``monthly_extra_months`` the clause on the 13th and 14th paid by the month;
     ``union_dues`` the share of the base salary withheld on a signed
     delegation; ``hire_cohorts`` the rules the workers hired by a day keep
     (Commercio, agenzie di scommesse protocol arts. 5, 6 and 9);
     ``paid_training`` the training outside the shift paid out of the working
-    time; ``probation_exit`` the pay past the last day of an employment ended in
+    time; ``call_back`` the hours a sudden call after the working time adds;
+    ``separate_work`` the premiums of the work apart from the normal hours;
+    ``probation_exit`` the pay past the last day of an employment ended in
     probation; ``fixed_term_probation`` the longest probation of a fixed term;
     ``study_permits`` the hours of the paid study permits (Commercio
     arts. 169, 174 and 95); ``tfr_advance`` the advance on the TFR a worker
-    may ask for (Lavoro domestico art. 41 c. 2);
-    ``presence_work`` the work asked for in a night of presence (art. 11 c. 2).
+    may ask for (Lavoro domestico art. 41 c. 2); ``monthly_tfr`` the clause that
+    pays the TFR of a seasonal fixed term with the month (OTD, Allegato 14);
+    ``presence_work`` the work asked for in a night of presence (art. 11 c. 2);
+    ``piecework`` the profit guaranteed to a worker paid by piecework;
+    ``crew_cover`` the pay of an absent member shared by the crew;
+    ``regular_shift_premiums`` the clause that puts the average premiums of the
+    regular shifts in the normal pay (Unimatica arts. 114 and 115);
+    ``shift_premiums_on_leave`` the caller-stated average paid on ferie and ROL;
+    ``shift_averages`` that of the days not worked, by sub-sector (Chimica art. 10);
+    ``higher_duties`` the difference owed for the duties of a higher level;
+    ``part_time_pay`` what a part time is paid besides its hours (Chimica art. 3 D).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     time_supplements: TimeSupplements | None = None
     absence_rules: AbsenceRules | None = None
+    absence_rules_by_category: Mapping[WorkerCategory, AbsenceRules] = Field(
+        default_factory=dict
+    )
     leave_rules: LeaveRules | None = None
     leave_rules_by_category: Mapping[WorkerCategory, LeaveRules] = Field(
         default_factory=dict
@@ -189,8 +225,14 @@ class CCNLWorkRules(BaseModel):
         default_factory=dict
     )
     sickness_rules_by_level: Mapping[str, SicknessRules] = Field(default_factory=dict)
+    injury_rules_by_category: Mapping[WorkerCategory, InjuryRules] = Field(
+        default_factory=dict
+    )
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     apprentice_sickness_rules: SicknessRules | None = None
+    apprentice_sickness_rules_by_category: Mapping[WorkerCategory, SicknessRules] = (
+        Field(default_factory=dict)
+    )
     legacy_section_sickness_rules: SicknessRules | None = None
     legacy_section_absence_rules: AbsenceRules | None = None
     subsector_rules: dict[str, SubsectorRules] = Field(default_factory=dict)
@@ -200,6 +242,7 @@ class CCNLWorkRules(BaseModel):
     supplement_tfr: SupplementTfrRule | None = None
     travel_allowance: CcnlTravelAllowance | None = None
     notice: NoticeRules | None = None
+    late_tfr_interest: LateTfrInterest | None = None
     sunday_holidays: SundayHolidayPay | None = None
     parental_hourly: ParentalHourlyClause | None = None
     legacy_holiday_payment: LegacyHolidayPayment | None = None
@@ -212,13 +255,29 @@ class CCNLWorkRules(BaseModel):
     live_in_board: LiveInBoardShares | None = None
     fine_caps: tuple[FineCap, ...] = ()
     absence_fine_cap: AbsenceFineCap | None = None
+    damage_charge: DamageCharge | None = None
+    damage_instalments: DamageInstalments | None = None
+    thermal_cure: ThermalCure | None = None
+    notice_sickness: NoticeSickness | None = None
+    monthly_extra_months: RuleProvenance | None = None
     union_dues: UnionDues | None = None
     paid_training: PaidTraining | None = None
+    call_back: CallBack | None = None
+    separate_work: SeparateWork | None = None
     study_permits: StudyPermits | None = None
     probation_exit: ProbationExitPay | None = None
+    part_time_pay: PartTimePay | None = None
     fixed_term_probation: FixedTermProbation | None = None
     tfr_advance: TfrAdvanceRule | None = None
+    monthly_tfr: RuleProvenance | None = None
     presence_work: PresenceWork | None = None
+    piecework: PieceworkRules | None = None
+    crew_cover: CrewCover | None = None
+    regular_shift_premiums: RuleProvenance | None = None
+    thirteenth_presence_allowances: RuleProvenance | None = None
+    shift_premiums_on_leave: RuleProvenance | None = None
+    higher_duties: HigherDutiesPay | None = None
+    shift_averages: tuple[ShiftAverage, ...] = ()
 
 
 class CCNLCoverage(BaseModel):
@@ -228,7 +287,7 @@ class CCNLCoverage(BaseModel):
     the capability registry of the fiscal year and from the ``missing``
     notes, which lower the capability they name to partial for this CCNL
     (``ccnl_engine.capability.support.services``).  For human-review
-    confidence and traceability use :class:`CCNLVerification`.
+    who checked the values, use :class:`CCNLVerification`.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

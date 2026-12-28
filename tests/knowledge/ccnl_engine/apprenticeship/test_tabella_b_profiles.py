@@ -13,9 +13,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine.apprenticeship.completion import completed_contract
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.errors import OutOfScopeError
 
 if TYPE_CHECKING:
@@ -37,6 +38,10 @@ def _base(slug: str, level: str, months: int, track: str | None) -> Decimal:
     return chain.base
 
 
+def _month_start(hired: date, elapsed: int) -> date:
+    return date(hired.year + elapsed // 12, elapsed % 12 + 1, 1)
+
+
 def _minimum(slug: str, level: str) -> Decimal | None:
     return load_ccnl(slug).level_by_code(level).base_salary.value_at(_DAY)
 
@@ -48,10 +53,8 @@ def _minimum(slug: str, level: str) -> Decimal | None:
         ("II", "tabella_b_48_mesi", 23, "IV"),
         ("II", "tabella_b_48_mesi", 24, "III"),
         ("III", "tabella_b_48_mesi", 47, "IV"),
-        ("III", "tabella_b_48_mesi", 48, "III"),
         ("IV", "tabella_b_42_mesi", 20, "VI"),
         ("IV", "tabella_b_42_mesi", 21, "V"),
-        ("IV", "tabella_b_42_mesi", 42, "IV"),
     ],
 )
 def test_the_long_profile_halves_its_own_duration(
@@ -59,6 +62,29 @@ def test_the_long_profile_halves_its_own_duration(
 ) -> None:
     """Two levels below for half the track, one below for the other half."""
     assert _base(slug, level, months, track) == _minimum(slug, paid_at)
+
+
+@pytest.mark.parametrize(
+    ("level", "track", "months"),
+    [("III", "tabella_b_48_mesi", 48), ("IV", "tabella_b_42_mesi", 42)],
+)
+def test_the_end_of_the_long_profile(level: str, track: str, months: int) -> None:
+    """DMO pays the level of destination once the training is over."""
+    ccnl = load_ccnl("dmo-federdistribuzione")
+    hired = date(2022, 1, 1)
+    over, last = (
+        completed_contract(
+            ccnl,
+            ccnl.level_by_code(level),
+            Apprentice(elapsed, track=track, suspension_days=()),
+            _month_start(hired, elapsed),
+            hired,
+        )
+        for elapsed in (months, months - 1)
+    )
+
+    assert isinstance(over, Permanent)
+    assert isinstance(last, Apprentice)
 
 
 @pytest.mark.parametrize("slug", ["dmo-federdistribuzione", "terziario-confesercenti"])

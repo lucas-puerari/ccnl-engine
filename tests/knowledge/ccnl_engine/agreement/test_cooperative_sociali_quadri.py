@@ -19,7 +19,9 @@ from ccnl_engine import (
     PayrollRun,
     PeriodInput,
 )
-from ccnl_engine.inputs import Permanent
+from ccnl_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.ccnl_engine.termination.builders import tfr_quota
 
 _ENGINE = PayrollEngine.bundled()
 
@@ -65,3 +67,48 @@ def test_a_quadro_with_a_role_takes_both_allowances(
 def test_a_quadro_without_a_role_takes_the_function_allowance_only() -> None:
     """The role allowances are paid only for a stated role."""
     assert list(_allowances("E2Q", frozenset()).values()) == [Decimal("77.47")]
+
+
+@pytest.mark.census("cooperative-sociali")
+@pytest.mark.parametrize(
+    ("run", "share"),
+    [
+        (PayrollRun.thirteenth(2026, 12), "77.47"),
+        (PayrollRun.fourteenth(2026, 6), "38.74"),
+    ],
+    ids=["thirteenth", "fourteenth"],
+)
+def test_the_function_allowance_is_in_the_extra_months_and_in_the_tfr(
+    run: PayrollRun, share: str
+) -> None:
+    """Art. 47 (p. 87): "per tutte le mensilità [...] ai fini del calcolo del TFR".
+
+    The quota of the TFR grows by the share over 13.5, less 0.50% of it.
+    """
+    alone, quadro = (
+        _ENGINE.calculate_period(
+            PeriodInput(
+                run=run,
+                payment_date=date(2026, run.month, 27),
+                employment=Employment(
+                    ccnl_id="cooperative-sociali",
+                    level_code="E2",
+                    category=category,
+                    contract_type=Permanent(),
+                    employment_period=EmploymentPeriod(date(2023, 9, 1), None),
+                    roles=frozenset(),
+                ),
+                employer=EmployerProfile(headcount=Headcount(30)),
+                opening_state=fresh_tax_year(2026),
+            )
+        )
+        for category in (WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO)
+    )
+    paid = Decimal(share)
+
+    assert quadro.period_gross - alone.period_gross == paid
+    assert abs(
+        tfr_quota(quadro)
+        - tfr_quota(alone)
+        - paid * (1 / Decimal("13.5") - Decimal("0.005"))
+    ) <= Decimal("0.01")

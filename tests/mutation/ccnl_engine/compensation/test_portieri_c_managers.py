@@ -43,8 +43,8 @@ def _run(
 ) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
-            run=PayrollRun.regular(year=2026, month=3),
-            payment_date=date(2026, 3, 27),
+            run=PayrollRun.regular(year=2026, month=4),
+            payment_date=date(2026, 4, 27),
             employment=Employment(
                 ccnl_id=_CCNL,
                 level_code=level,
@@ -91,7 +91,7 @@ def test_post_2004_seniority_step(code: str, step: str) -> None:
 
 @pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_c1_pays_the_function_allowance() -> None:
-    """March 2026 C1: 2236.10 stipendio and 155.00 indennità di funzione."""
+    """April 2026 C1: 2236.10 stipendio and 155.00 indennità di funzione."""
     result = _run("C1")
     assert _amount(result, "base_salary_earning") == Decimal("2236.10")
     assert _amount(result, "fixed_allowance_earning") == Decimal("155.00")
@@ -124,13 +124,13 @@ def test_absorbable_superminimo_absorbs_the_function_allowance() -> None:
 @pytest.mark.parametrize("code", ["C1", "C2"])
 def test_overtime_is_not_due(code: str) -> None:
     """Art. 62 c. 2: no overtime band prices the hours of C1 and C2."""
-    event = OvertimeEvent(event_date=date(2026, 3, 10), hours=Decimal(2))
+    event = OvertimeEvent(event_date=date(2026, 4, 10), hours=Decimal(2))
     with pytest.raises(MissingRuleError, match="no first-tier percentage overtime"):
         _run(code, PeriodFacts(events=(event,)))
 
 
 def test_c3_keeps_its_overtime() -> None:
     """The band restriction leaves the other profiles priced."""
-    event = OvertimeEvent(event_date=date(2026, 3, 10), hours=Decimal(2))
+    event = OvertimeEvent(event_date=date(2026, 4, 10), hours=Decimal(2))
     result = _run("C3", PeriodFacts(events=(event,)))
     assert _amount(result, "overtime_earning") > 0

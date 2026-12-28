@@ -16,11 +16,17 @@ earliest first, each day once.
 Autoscuole art. 23 A c. 8: "si sommano tutti i periodi di assenza per
 malattia, ad esclusione di quelli per T.B.C.": the stated days alone, no
 serious illness.
+
+Comparto Sanità art. 41 c. 1: the days of the therapies and of their stays
+"sono esclusi dal computo [...] In tali giornate il dipendente ha diritto
+all'intero trattamento economico": each such day is paid in full too, past
+the months of full pay and past the comporto (``therapy_in_full``).
 """
 
 from __future__ import annotations
 
 from datetime import date, timedelta
+from itertools import islice
 from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -28,11 +34,11 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable, Iterator
 
     from ccnl_engine.sickness.models import SicknessEpisode
 
-__all__ = ["CountExclusions", "excluded_days"]
+__all__ = ["CountExclusions", "excluded_days", "therapy_in_full"]
 
 
 class CountExclusions(BaseModel):
@@ -40,9 +46,14 @@ class CountExclusions(BaseModel):
 
     Attributes:
         therapy_days: Whether the stated days (therapies, T.B.C.) are left out.
+        therapy_in_full: Whether each of them is paid in full, whatever the
+            count of the other days has reached.
         serious_after_days: Days an episode of a serious illness must last
             for its days to be left out ("superiori ad un mese": 30);
             ``None`` leaves none out.
+        any_illness: Whether the long episodes need not be of a serious
+            illness (Unimatica-Confapi art. 70: "i periodi di assenza
+            continuativa superiori ad un mese" alone).
         serious_max_days: Days of such episodes left out at most over the
             window ("entro il limite complessivo di 90 giorni").
         provenance: The clause.
@@ -51,16 +62,34 @@ class CountExclusions(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     therapy_days: bool = False
+    therapy_in_full: bool = False
     serious_after_days: int | None = Field(default=None, ge=1)
+    any_illness: bool = False
     serious_max_days: int = Field(default=0, ge=0)
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_serious(self) -> Self:
+        if self.therapy_in_full and not self.therapy_days:
+            msg = "therapy_in_full needs therapy_days"
+            raise ValueError(msg)
         if (self.serious_after_days is None) != (self.serious_max_days == 0):
             msg = "serious_after_days and serious_max_days go together"
             raise ValueError(msg)
         return self
+
+
+def therapy_in_full(
+    other: CountExclusions | None, episode: SicknessEpisode, day: date
+) -> bool:
+    """Whether ``day`` is a therapy day the CCNL pays in full.
+
+    Returns:
+        ``True`` for a stated day of ``episode`` under ``therapy_in_full``.
+    """
+    if other is None or not other.therapy_in_full:
+        return False
+    return day in (episode.excluded_comporto_days or ())
 
 
 def excluded_days(
@@ -70,20 +99,21 @@ def excluded_days(
     *,
     hospital: bool,
     other: CountExclusions | None,
+    days: Callable[[date, date], int] | None = None,
 ) -> int:
     """Return the sick days from ``first`` to ``last`` the counts leave out.
 
     Returns:
         The days of the hospital stays when ``hospital``, of the therapy
         days and of the long serious episodes up to their maximum under
-        ``other``, each day once.
+        ``other``, each day once; of them, those ``days`` counts when given.
     """
     ordered = sorted(episodes, key=lambda e: e.started_on)
     left: set[date] = set()
     if hospital:
         left.update(_stay_days(ordered, first, last))
     if other is None:
-        return len(left)
+        return _counted(left, days)
     if other.therapy_days:
         left.update(
             d
@@ -91,9 +121,15 @@ def excluded_days(
             for d in episode.excluded_comporto_days or ()
             if first <= d <= last
         )
-    serious = [d for d in _serious_days(ordered, first, last, other) if d not in left]
-    left.update(serious[: other.serious_max_days])
-    return len(left)
+    # Only the days up to the maximum are read: a long illness counts its
+    # window again for every day of every month.
+    serious = (d for d in _serious_days(ordered, first, last, other) if d not in left)
+    left.update(list(islice(serious, other.serious_max_days)))
+    return _counted(left, days)
+
+
+def _counted(left: set[date], days: Callable[[date, date], int] | None) -> int:
+    return len(left) if days is None else sum(days(d, d) for d in left)
 
 
 def _stay_days(episodes: list[SicknessEpisode], first: date, last: date) -> list[date]:
@@ -107,18 +143,18 @@ def _stay_days(episodes: list[SicknessEpisode], first: date, last: date) -> list
 
 def _serious_days(
     episodes: list[SicknessEpisode], first: date, last: date, other: CountExclusions
-) -> list[date]:
+) -> Iterator[date]:
     after = other.serious_after_days
     if after is None:
-        return []
-    return [
+        return iter(())
+    return (
         d
         for episode in episodes
-        if episode.serious_illness
+        if (other.any_illness or episode.serious_illness)
         and (episode.ended_on - episode.started_on).days + 1 > after
         for d in _days(max(episode.started_on, first), min(episode.ended_on, last))
-    ]
+    )
 
 
-def _days(start: date, end: date) -> list[date]:
-    return [start + timedelta(days=i) for i in range((end - start).days + 1)]
+def _days(start: date, end: date) -> Iterator[date]:
+    return (start + timedelta(days=i) for i in range((end - start).days + 1))

@@ -1,0 +1,176 @@
+"""Banked overtime hours: credited to their account, those left paid.
+
+The hours accrue in the year of the overtime to the bucket the CCNL names
+(:class:`~ccnl_engine.leave.bank.models.OvertimeBank`).  Those of an own
+account are paid with the December pay of their year, or the month of a later
+year the CCNL names.  A run takes the events of its own month alone, so hours
+worked after the last pay was prepared are stated by calculating that month again
+from the same opening state.  Hours past that month in the opening balances are
+paid by the first run: none is lost.
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from ccnl_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.leave.accrual.ferie.rules import leave_year
+from ccnl_engine.leave.balance.models import LeaveAccount
+from ccnl_engine.leave.settlement.models import PERMIT_DEADLINE
+from ccnl_engine.leave.settlement.services import settle_leave
+from ccnl_engine.working_time.inputs import OvertimeEvent
+from ccnl_engine.working_time.overtime.policies import resolve_overtime_rate
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from ccnl_engine.leave.bank.models import OvertimeBank
+    from ccnl_engine.leave.models import LeaveRules
+    from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
+    from ccnl_engine.leave.types import LeaveBucket
+    from ccnl_engine.run.types import PeriodId
+    from ccnl_engine.working_time.overtime.models import CCNLOvertimeBands
+
+__all__ = ["BANKED_OVERTIME_LATE", "accrue_banked", "bank_payout", "bank_premiums"]
+
+_ZERO = Decimal(0)
+_ONE = Decimal(1)
+_TWELVE = Decimal(12)
+
+#: Notice of a run that pays hours their month of payment left open.
+BANKED_OVERTIME_LATE = CalculationIssue(
+    code="banked_overtime_paid_late",
+    message=(
+        "banked overtime was still open after the month the CCNL pays it with (the "
+        "December of its year when it names no other); it is paid now, with the "
+        "tax and the contributions of this run. To pay it on time, calculate that "
+        "month again with the hours and use its closing state"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    capability=PERMIT_DEADLINE,
+    cause=IssueCause.CONDITION,
+    blocks=False,
+)
+
+
+def accrue_banked(
+    account: LeaveAccount,
+    rules: LeaveRules,
+    events: Iterable[object],
+    bands: CCNLOvertimeBands | None = None,
+) -> LeaveAccount:
+    """Return ``account`` with the banked overtime hours of ``events`` credited.
+
+    Returns:
+        The account with the hours of each banked overtime event accrued on
+        the bucket of ``rules.banked_overtime`` in the year of the event;
+        unchanged when the rules name none.
+
+    Raises:
+        InvalidInputError: When the contract does not bank this kind of hour.
+    """
+    bank = rules.banked_overtime
+    if bank is None:
+        return account
+    for event in events:
+        if isinstance(event, OvertimeEvent) and event.banked:
+            if bank.kind_premiums and event.kind not in bank.kind_premiums:
+                msg = f"the bank has no overtime tier for {event.kind.value}"
+                raise InvalidInputError(
+                    msg, field="OvertimeEvent.kind", feature="leave"
+                )
+            credit = bank.hours_credited.get(event.kind, _ONE)
+            if bank.tier_bonus is not None and bands is not None:
+                rate = resolve_overtime_rate(event, bands)
+                credit = rate.multiplier * (_ONE + bank.tier_bonus)
+            account = account.credited(
+                bank.bucket,
+                leave_year(rules, event.event_date),
+                event.hours * _TWELVE * credit,
+                exact=True,
+                premium=bank.kind_premiums.get(event.kind),
+            )
+    return account
+
+
+def bank_premiums(
+    account: LeaveAccount, bank: OvertimeBank | None
+) -> dict[LeaveBucket, Decimal]:
+    """Return the weighted premium of unspent bank hours, by their own tiers.
+
+    Returns:
+        No override without tier rules or unspent hours; otherwise the
+        weighted bonus of the residual hours plus the late-settlement extra.
+
+    Raises:
+        InvalidInputError: When the imported balance lacks its overtime tier.
+    """
+    if bank is None or not bank.kind_premiums:
+        return {}
+    due = [
+        b
+        for b in account.unsettled()
+        if b.bucket is bank.bucket and b.residual_twelfths > _ZERO
+    ]
+    total = sum((b.residual_twelfths for b in due), _ZERO)
+    if not total:
+        return {}
+    if any(b.premium_twelfths is None for b in due):
+        msg = "banked hours need their overtime tier in the opening balance"
+        raise InvalidInputError(
+            msg, field="LeaveBalance.premium_twelfths", feature="leave"
+        )
+    bonus = sum((b.premium_twelfths or _ZERO for b in due), _ZERO)
+    return {bank.bucket: bonus / total + bank.unused_extra}
+
+
+def bank_payout(
+    account: LeaveAccount, terms: SettlementTerms, period: PeriodId
+) -> LeaveSettlement | None:
+    """Pay the banked hours left at the month the CCNL pays them with.
+
+    Returns:
+        The payment, by the run of that month, of the hours it is of and, by
+        any run, of those it left open, with a notice; ``None`` without an own
+        account or without hours left.
+    """
+    rules = terms.leave.rules
+    bank = None if rules is None else rules.banked_overtime
+    deadline = None if bank is None else bank.deadline
+    if bank is None or deadline is None:
+        return None
+    on_time = period.month == deadline.carry_until_month
+    last = period.year - deadline.carry_years
+    if period.month < deadline.carry_until_month:
+        last -= 1
+    due = tuple(
+        b
+        for b in account.unsettled()
+        if b.bucket is bank.bucket and b.year <= last and b.residual_twelfths
+    )
+    if not due:
+        return None
+    payable = LeaveAccount(due, account.known)
+    settlement = settle_leave(
+        payable,
+        replace(
+            terms,
+            deadline=deadline,
+            premiums={**terms.premiums, **bank_premiums(payable, bank)},
+        ),
+    )
+    late = settlement.items and (not on_time or any(b.year < last for b in due))
+    return replace(
+        settlement,
+        account=account.with_balances(*settlement.account.balances),
+        issues=(*settlement.issues, BANKED_OVERTIME_LATE)
+        if late
+        else settlement.issues,
+    )

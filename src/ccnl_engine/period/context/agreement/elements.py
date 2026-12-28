@@ -2,9 +2,10 @@
 
 Provincial and second-level elements the employer replaces, the elements of
 an employer option the choice excludes, the provincial
-table of the work province, the worker's individual elements, the
-employer's second-level elements and rates and the commission pay, applied
-in this order at the competence date.
+table of the work province, the worker's individual elements, the element of
+a fund the employer omits, the employer's second-level elements and rates, the
+tasks entrusted to the worker and the commission pay, applied in this order at
+the competence date.
 """
 
 from __future__ import annotations
@@ -12,17 +13,22 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.accrual_rule.rules import with_fixed_term_accrual
 from ccnl_engine.compensation.elastic_allowance.rules import with_elastic_allowance
 from ccnl_engine.compensation.individual.rules import with_individual_elements
 from ccnl_engine.compensation.option_element.rules import with_option_elements
+from ccnl_engine.compensation.part_time.rules import with_part_time_pay
 from ccnl_engine.compensation.provincial_element.services import (
     without_replaced_elements,
 )
 from ccnl_engine.compensation.rest_extension.rules import with_rest_extension
 from ccnl_engine.compensation.second_level.rules import with_second_level_elements
+from ccnl_engine.compensation.task.rules import with_assigned_tasks
+from ccnl_engine.fund.health.alternative.pay.rules import with_fund_elements
 from ccnl_engine.period.context.agreement.commission import with_commission_pay
 from ccnl_engine.territorial.absence import daily_hours, deducted_days
 from ccnl_engine.territorial.rules import with_territorial_elements
+from ccnl_engine.variable_pay.piecework.average.rules import check_piecework_average
 from ccnl_engine.working_time.supplement.employer.rules import with_second_level_rates
 
 if TYPE_CHECKING:
@@ -71,20 +77,24 @@ def with_pay_elements(
 ) -> PayElements:
     """Return ``ccnl`` with the pay elements of the run's employer and worker.
 
-    A fixed term extended by the rest of its overtime counts its ratei by
-    the clause of the extension (:func:`with_rest_extension`); an allowance
+    A fixed term counts its ratei by the clause the CCNL has for it
+    (:func:`with_fixed_term_accrual`), one extended by the rest of its
+    overtime by the clause of the extension (:func:`with_rest_extension`); an allowance
     agreed in place of the clause premiums is paid and takes them out
-    (:func:`with_elastic_allowance`).
+    (:func:`with_elastic_allowance`), as are the clauses on the pay of a part time
+    (:func:`with_part_time_pay`).
 
     Returns:
         The CCNL, with the facts its elements leave open.
     """
     employer = request.employer
     level_code = request.level_code
+    ccnl = with_fixed_term_accrual(ccnl, request.contract_type)
     ccnl = with_rest_extension(
         ccnl, request.contract_type, request.employment_period, employer.options
     )
     ccnl = with_elastic_allowance(ccnl, request.elastic_clause_allowance)
+    ccnl = with_part_time_pay(ccnl, request, competence)
     ccnl, provincial_unknown = without_replaced_elements(
         ccnl,
         level_code,
@@ -120,9 +130,12 @@ def with_pay_elements(
         request.individual_elements,
         competence,
     )
+    ccnl = with_fund_elements(ccnl, request, competence, category)
     ccnl = with_second_level_elements(
         ccnl, level_code, employer.second_level_elements, competence
     )
+    check_piecework_average(ccnl, request)
+    ccnl = with_assigned_tasks(ccnl, request, competence)
     ccnl = with_commission_pay(ccnl, request, competence)
     ccnl = with_second_level_rates(
         ccnl, level_code, employer.second_level_rates, competence

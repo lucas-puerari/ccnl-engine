@@ -3,14 +3,25 @@
 from __future__ import annotations
 
 from datetime import date
+from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.extra_month.schedule.rules import extra_payment_date
+from ccnl_engine.compensation.payment_day.models import AccrualYear
+from ccnl_engine.errors import InvalidInputError
+from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
+from ccnl_engine.extra_month.schedule.rules import (
+    check_accrual_month,
+    extra_payment_date,
+)
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _FEDERMECCANICA = load_ccnl("metalmeccanico-federmeccanica")
+_ALIMENTARI = load_ccnl("alimentari-pmi-unionalimentari")
 
 
 @pytest.mark.parametrize(
@@ -43,3 +54,45 @@ def test_without_a_clause_the_day_of_the_month(
     assert (
         extra_payment_date(_FEDERMECCANICA, "thirteenth", 2026, month, day) == expected
     )
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "kind", "month"),
+    [
+        (_COMMERCIO, ExtraMonthKind.FOURTEENTH, 6),
+        (_COMMERCIO, ExtraMonthKind.THIRTEENTH, 7),
+        (_ALIMENTARI, ExtraMonthKind.FOURTEENTH, 7),
+    ],
+    ids=["last-month", "thirteenth", "no-clause"],
+)
+def test_the_runs_the_clause_allows(
+    ccnl: CCNL, kind: ExtraMonthKind, month: int
+) -> None:
+    """The last month of the clause, the 13th, a CCNL that names no period."""
+    check_accrual_month(ccnl, kind, 2026, month, field="run")
+
+
+@pytest.mark.parametrize("month", [5, 7])
+def test_a_run_of_another_month_names_the_right_one(month: int) -> None:
+    """Commercio art. 221: the twelve months before 1 July."""
+    with pytest.raises(InvalidInputError) as refused:
+        check_accrual_month(
+            _COMMERCIO, ExtraMonthKind.FOURTEENTH, 2027, month, field="run"
+        )
+
+    error = refused.value
+    assert (error.field, error.feature) == ("run", "extra_month")
+    assert str(error).startswith(
+        "the CCNL commercio-confcommercio accrues the quattordicesima over the "
+        f"twelve months that end in month 6, not {month}: its run is "
+        "PayrollRun.fourteenth(2027, 6), whatever the day it is paid on."
+    )
+
+
+@pytest.mark.parametrize(("first", "last"), [(7, 6), (1, 12), (12, 11), (2, 1)])
+def test_the_last_month_of_the_twelve(first: int, last: int) -> None:
+    """The month before the first."""
+    clause = _COMMERCIO.parameters.fourteenth_accrual
+    assert clause is not None
+    year = AccrualYear(first_month=first, provenance=clause.provenance)
+    assert year.last_month == last

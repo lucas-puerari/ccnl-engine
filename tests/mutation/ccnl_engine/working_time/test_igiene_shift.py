@@ -67,7 +67,7 @@ def test_the_regime_must_be_stated() -> None:
         _run(event, ccnl=_CCNL)
 
 
-def _band(divisor: int | None, *, per_shift: bool = True) -> SupplementBand:
+def _band(divisor: int | None, **paid: bool) -> SupplementBand:
     return SupplementBand.model_validate({
         "code": "T",
         "description": "turn",
@@ -77,17 +77,19 @@ def _band(divisor: int | None, *, per_shift: bool = True) -> SupplementBand:
                 {"valid_from": "2025-01-01", "valid_until": None, "value": "0.0365"}
             ]
         },
-        "per_shift": per_shift,
+        "per_shift": True,
         "shift_divisor": divisor,
         "hours_paid_apart": False,
         "provenance": {"status": "missing"},
+        **paid,
     })
 
 
-def test_a_divisor_needs_a_band_paid_per_turn() -> None:
-    """The divisor shares a monthly base over the turns."""
-    with pytest.raises(ValidationError, match="shift_divisor"):
-        _band(22, per_shift=False)
+def test_a_fixed_amount_has_no_divisor() -> None:
+    """The divisor shares a monthly base: over the turns or over the hours."""
+    assert _band(156, per_shift=False).shift_divisor == 156
+    with pytest.raises(ValidationError, match="divisor for a fixed amount"):
+        _band(22, per_shift=False, fixed_per_hour=True)
 
 
 def test_a_share_without_the_base_salary_is_not_derived() -> None:

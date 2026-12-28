@@ -65,8 +65,8 @@ def _outside(
 
 
 def test_the_bundle_holds_135_ccnls() -> None:
-    """Exactly 136 CCNL data files are bundled."""
-    assert len(_ALL_CCNL) == 136
+    """Exactly 137 CCNL data files are bundled."""
+    assert len(_ALL_CCNL) == 137
 
 
 def test_every_ruleset_identity_names_its_ccnl() -> None:

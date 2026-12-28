@@ -1,4 +1,4 @@
-"""The level a hire on the entry pay of its CCNL is paid at."""
+"""The level, and the minimo, a hire on the entry pay of its CCNL is paid."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.compensation.ladder.rules import level_below
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.inputs import SeniorityFact, SenioritySource
+from ccnl_engine.working_time.week.proportion.rules import scaled
 
 if TYPE_CHECKING:
     from datetime import date
@@ -20,32 +21,43 @@ _FIELD = "Permanent.entry_pay"
 
 
 def entry_level(
-    ccnl: CCNL, level: Level, chosen: bool, hired_on: date | None, as_of: date
+    ccnl: CCNL,
+    level: Level,
+    chosen: bool,
+    hired_on: date | None,
+    as_of: date,
+    clause: str | None = None,
 ) -> Level:
     """Return the level the month of a permanent hire is paid at.
 
     A hire on the entry pay is paid the levels below of the period the
     months from the hire reach, never below the lowest level; past the last
-    period, at the level.
+    period, at the level.  A period with a percentage pays that share of the
+    minimo, the other elements whole.  ``clause`` names one of two clauses.
 
     Returns:
         ``level`` itself without the entry pay or past its periods, else
-        the lower level of the period.
+        the lower level of the period, its minimo at the percentage of the
+        period.
 
     Raises:
         InvalidInputError: When the entry pay is chosen on a CCNL without
-            one, at a level it excludes, or without the hire date.
+            one or without the one named, at a level it excludes, without the
+            hire date, or for a hire of the days the clause was suspended.
     """
     if not chosen:
         return level
-    rule = ccnl.entry_pay
+    rule = None if ccnl.entry_pay is None else ccnl.entry_pay.named(clause)
     problem = None
     if rule is None:
-        problem = f"{ccnl.meta.ccnl_id} has no entry pay"
+        named = "" if clause is None else f" clause {clause!r}"
+        problem = f"{ccnl.meta.ccnl_id} has no entry pay{named}"
     elif level.code in rule.excluded_levels:
         problem = f"the entry pay of {ccnl.meta.ccnl_id} excludes level {level.code}"
     elif hired_on is None:
         problem = "the entry pay needs Employment.employment_period"
+    elif rule.suspended_on(hired_on):
+        problem = f"the entry pay of {ccnl.meta.ccnl_id} was suspended on {hired_on}"
     if problem is not None or rule is None or hired_on is None:
         raise InvalidInputError(str(problem), field=_FIELD, feature="base_salary")
     since = SeniorityFact.since(hired_on, SenioritySource.EMPLOYER_RECORDS)
@@ -61,4 +73,8 @@ def entry_level(
     )
     if period is None:
         return level
-    return level_below(ccnl.levels, level, period.levels_below, clamp=True)
+    paid = level_below(ccnl.levels, level, period.levels_below, clamp=True)
+    if period.percentage is None:
+        return paid
+    share = scaled(paid.base_salary, period.percentage)
+    return paid.model_copy(update={"base_salary": share})

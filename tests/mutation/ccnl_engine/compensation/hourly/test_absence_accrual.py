@@ -113,7 +113,7 @@ def test_cna_sickness_accrues_the_cassa_on_the_sick_days() -> None:
         (_CNA, "13.35", "49.91", "38.31"),
         (_ANCPL, "13.49", "50.43", "38.71"),
     ],
-    ids=["cna", "ancpl"],
+    ids=[_CNA, _ANCPL],
 )
 def test_short_illness_pays_the_riposi_of_its_carenza(
     ccnl: str, riposi: str, cassa: str, accrual: str
@@ -139,8 +139,8 @@ def test_cna_injury_bands_and_no_deduction() -> None:
     51.08.  Days 4-11, six working days, 48 hours, 539.53: 7.4% = 39.93,
     net 30.75.  Riposi: the injury day 89.92 x 4.95% = 4.45, days 1-3
     269.77 x 2.97% = 8.01.  The hours not worked are not paid, so the days
-    deduct nothing from the pay.  The TFR base takes the 118.93 of the
-    injury percentages beside the 1,672.30 of the hours worked.
+    deduct nothing from the pay.  The TFR base takes, beside the 1,665.13 of the
+    hours worked, the 80 hours away at the 13.8761 they would have been paid.
     """
     result = _march(_CNA, WorkInjuryEvent(_MONDAY, date(2026, 3, 20)))
     items = _items(result)
@@ -153,14 +153,15 @@ def test_cna_injury_bands_and_no_deduction() -> None:
     assert items["riposi_annui_injury1"] == Decimal("8.01")
     assert "abs" not in items
     (tfr,) = [d for d in result.decisions if d.capability == "tfr"]
-    assert tfr.inputs["base"] == Decimal("1791.23")
+    assert tfr.inputs["base"] == Decimal("2775.22")
 
 
 def test_ancpl_injury_riposi_from_the_injury_day() -> None:
-    """Art. 67: 4.95% on the injury day and the 3 carenza days, 363.44."""
+    """Art. 67: 90.86 at 4.95% and the 3 carenza days, 272.58, at 2.97%."""
     items = _items(_march(_ANCPL, WorkInjuryEvent(_MONDAY, date(2026, 3, 20))))
 
-    assert items["riposi_annui_injury0"] == Decimal("17.99")
+    assert items["riposi_annui_injury0"] == Decimal("4.50")
+    assert items["riposi_annui_injury1"] == Decimal("8.10")
     assert items["cassa_edile_injury0"] == Decimal("67.24")
     assert items["cassa_edile_injury1"] == Decimal("40.34")
     assert items["cassa_edile_injury1_accrual"] == Decimal("31.07")

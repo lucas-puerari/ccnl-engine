@@ -10,6 +10,7 @@ weekly hours and OT_DIURNO_EXTRA 0.20 beyond.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -108,6 +109,7 @@ def _run(
             ccnl_id=slug,
             level_code=level,
             category=WorkerCategory.IMPIEGATO if slug == _METAL else None,
+            roles=frozenset() if slug == _METAL else None,
             seniority=new_hire(),
             tfr_treasury_fund=False,
             pension_fund=NoPensionFund(),
@@ -153,7 +155,7 @@ def test_no_multiplier_takes_the_ccnl_band() -> None:
     assert (
         result.capability_report.rule_sources["overtime"] is ProvenanceStatus.VERIFIED
     )
-    assert not _codes(result)
+    assert _codes(result) == ["overtime_shift_status_unknown"]
 
 
 def test_weekday_hours_split_at_the_daily_tier() -> None:
@@ -191,6 +193,17 @@ def test_explicit_multiplier_different_from_the_band_prevails() -> None:
 _NO_BANDS = DegradedRepository(without_overtime_bands)
 
 
+def test_supplementary_night_falls_back_without_its_own_band() -> None:
+    """Autoscuole has only supplementary bands; night uses the same first tier."""
+    bands = CCNLOvertimeBands.of(load_ccnl("autoscuole-unasca"), 2026)
+    day = OvertimeEvent(date(2026, 3, 10), Decimal(1), kind=OvertimeKind.SUPPLEMENTARY)
+    night = replace(day, kind=OvertimeKind.SUPPLEMENTARY_NIGHT)
+    plain = resolve_overtime_rate(day, bands)
+    fallback = resolve_overtime_rate(night, bands)
+    assert fallback.multiplier == plain.multiplier
+    assert fallback.band == plain.band
+
+
 def test_no_band_and_no_multiplier_is_rejected() -> None:
     """A CCNL with no overtime band gives no multiplier: fail closed."""
     with pytest.raises(MissingRuleError, match="leaves the rate to the CCNL"):
@@ -220,20 +233,14 @@ def test_explicit_multiplier_matching_a_higher_tier_raises_no_issue() -> None:
     assert CALLER_MULTIPLIER_DIFFERS not in _codes(result)
 
 
-@pytest.mark.parametrize(
-    ("slug", "kind"),
-    [
-        # Only bands beyond 40 weekly hours: no first tier.
-        ("impianti-sportivi-sport", OvertimeKind.WEEKDAY),
-    ],
-)
-def test_bands_that_give_no_multiplier_fail_closed(
-    slug: str, kind: OvertimeKind
-) -> None:
-    """Thresholded or ordinary-work bands give no multiplier."""
-    bands = CCNLOvertimeBands.of(load_ccnl(slug), 2026)
+def test_bands_that_give_no_multiplier_fail_closed() -> None:
+    """A tier past 48 weekly hours alone gives no multiplier."""
+    bands = CCNLOvertimeBands.of(load_ccnl("impianti-sportivi-sport"), 2026)
+    tiers = tuple(b for b in bands.bands if b.hour_threshold_per_week is not None)
     with pytest.raises(MissingRuleError, match="no first-tier percentage"):
-        resolve_overtime_rate(_overtime(kind=kind), bands)
+        resolve_overtime_rate(
+            _overtime(kind=OvertimeKind.WEEKDAY), replace(bands, bands=tiers)
+        )
 
 
 def test_band_not_in_force_on_the_event_date_fails_closed() -> None:

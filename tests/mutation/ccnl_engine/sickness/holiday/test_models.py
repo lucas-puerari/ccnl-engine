@@ -15,6 +15,8 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import cast
 
+import pytest
+
 from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.inputs import WorkerCategory
@@ -57,6 +59,7 @@ def _may(slug: str, level: str) -> dict[str, Decimal]:
     }
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_the_holiday_of_studi_reaches_one_hundred_percent() -> None:
     """1 May at 100% instead of 75%: 114.85 + 16.41."""
     assert _may("studi-professionali-confprofessioni", "3") == {

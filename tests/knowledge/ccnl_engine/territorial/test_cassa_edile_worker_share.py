@@ -8,12 +8,12 @@ withheld from a pay already in the base, enters it at 15% only, as the
 Cassa Edile di Vicenza example deducts it ("2.598,58 - 7,89 + 19,84").
 
 Level 2 operaio of Edilizia ANCE, Torino, March 2026, 176 hours: gross
-2,300.96.  Cassa sums in the 15%: Cassa Edile 34.70 of the employer and
-7.05 of the worker, formazione e sicurezza 18.55, prepensionamenti 3.71,
-APE 51.95, 115.96 in all, 17.394 at 15%; the fondo qualificazione 3.71 is
-out of the Torino Cassa's 15%.  The base is 2,300.96 - 7.05 + 17.39 =
-2,311.30, 2,311 to the euro; it was 2,318 with the worker's 7.05 in full.
-Without a Cassa share every sum stays out and the worker's 7.05 in: 2,301.
+2,302.78.  Cassa sums in the 15%: Cassa Edile 34.72 of the employer and
+7.06 of the worker, formazione e sicurezza 18.57, prepensionamenti 3.71,
+APE 51.99, 116.05 in all, 17.4075 at 15%; the fondo qualificazione 3.71 is
+out of the Torino Cassa's 15%.  The base is 2,302.78 - 7.06 + 17.41 =
+2,313.13, 2,313 to the euro; it was 2,320 with the worker's 7.06 in full.
+Without a Cassa share every sum stays out and the worker's 7.06 in: 2,303.
 """
 
 from __future__ import annotations
@@ -120,7 +120,7 @@ def _ivs_base(result: PeriodResult) -> Decimal:
 def test_the_worker_share_leaves_the_base_and_comes_back_at_15(
     with_share: PeriodResult,
 ) -> None:
-    """2,300.96 - 7.05 + 15% of 115.96: 2,311."""
+    """2,302.78 - 7.06 + 15% of 116.05: 2,313."""
     employer = sum(
         (_item(with_share, f"{code}_{_RUN}_er") for code in _EMPLOYER_FUNDS), _D(0)
     )
@@ -131,19 +131,19 @@ def test_the_worker_share_leaves_the_base_and_comes_back_at_15(
     )
 
     assert (with_share.period_gross, worker, employer) == (
-        _D("2300.96"),
-        _D("7.05"),
-        _D("108.91"),
+        _D("2302.78"),
+        _D("7.06"),
+        _D("108.99"),
     )
-    assert _ivs_base(with_share) == expected == _D("2311.00")
+    assert _ivs_base(with_share) == expected == _D("2313.00")
 
 
 def test_without_a_share_the_worker_share_stays_in_full(
     without_share: PeriodResult,
 ) -> None:
-    """No Cassa share: the gross, the worker's 7.05 in it, 2,301."""
-    assert _ivs_base(without_share) == _D("2301.00")
-    assert _item(without_share, _WORKER) == _D("7.05")
+    """No Cassa share: the gross, the worker's 7.06 in it, 2,303."""
+    assert _ivs_base(without_share) == _D("2303.00")
+    assert _item(without_share, _WORKER) == _D("7.06")
 
 
 @pytest.mark.parametrize(
@@ -165,9 +165,9 @@ def test_the_employer_shares_do_not_move(
 def test_the_employer_share_still_enters_at_15(
     with_share: PeriodResult, without_share: PeriodResult
 ) -> None:
-    """The base moves by 15% of the employer's 108.91 less 85% of the 7.05.
+    """The base moves by 15% of the employer's 108.99 less 85% of the 7.06.
 
-    16.3365 - 5.9925 = 10.344, 10 to the euro on the 2,301 without a
+    16.3485 - 6.0010 = 10.3475, 10 to the euro on the 2,303 without a
     share: the employer's 15% is what it was before the worker's share
     left the base.
     """
@@ -177,5 +177,5 @@ def test_the_employer_share_still_enters_at_15(
     worker = _item(with_share, _WORKER)
     delta = employer * _D("0.15") - worker * _D("0.85")
 
-    assert delta.quantize(_CENT, ROUND_HALF_UP) == _D("10.34")
+    assert delta.quantize(_CENT, ROUND_HALF_UP) == _D("10.35")
     assert _ivs_base(with_share) - _ivs_base(without_share) == _D(10)

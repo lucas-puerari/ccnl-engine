@@ -106,10 +106,10 @@ def test_the_episode_keeps_its_day_count_across_the_year() -> None:
         "2027-01-02..2027-01-05:indemnified:index=13:units=3:inps=0.50:worker=0.75;"
         "2027-01-06..2027-01-06:indemnified:index=17:units=1:inps=0.50:worker=1;"
         "2027-01-07..2027-01-09:indemnified:index=18:units=3:inps=0.50:worker=0.75;"
-        "2027-01-10..2027-01-31:indemnified:index=21:units=18:inps=0.6666:worker=1"
+        "2027-01-10..2027-01-31:indemnified:index=21:units=18:inps=0.6666:worker=1.0000"
     )
     assert february["segments"] == (
-        "2027-02-01..2027-02-15:indemnified:index=43:units=13:inps=0.6666:worker=1"
+        "2027-02-01..2027-02-15:indemnified:index=43:units=13:inps=0.6666:worker=1.0000"
     )
     assert (january["carenza_pay"], february["carenza_pay"]) == (Decimal(0),) * 2
 

@@ -1,11 +1,10 @@
 """Paid leave rules of a CCNL: ferie, ROL and ex festività, and their payout.
 
 The ferie days of a year (:class:`LeaveRules`) are read by every CCNL file.
-A CCNL whose text was read for the accrual also states how the days accrue
-month by month (:class:`FerieAccrual`), the hours of each permit bucket
-(:class:`PermitRules`) and the basis of the indemnity for the leave left
-at the end of the employment (:class:`LeaveTermination`); a CCNL without
-them accrues nothing and pays no residual leave (fail closed).
+A CCNL read for the accrual also states how the days accrue by month
+(:class:`.FerieAccrual`), the hours of each permit bucket (:class:`PermitRules`)
+and the basis of the indemnity at the end
+(:class:`~ccnl_engine.leave.settlement.basis.models.LeaveTermination`).
 """
 
 from __future__ import annotations
@@ -17,37 +16,38 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.employment.rota.inputs import Rota  # noqa: TC001
+from ccnl_engine.leave.accrual.ferie.models import FerieAccrual  # noqa: TC001
+from ccnl_engine.leave.bank.models import OvertimeBank  # noqa: TC001
 from ccnl_engine.leave.deadline.models import PermitDeadline  # noqa: TC001
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
+from ccnl_engine.leave.hours.models import PeriodHours  # noqa: TC001
 from ccnl_engine.leave.permit.models import PermitRules  # noqa: TC001
-from ccnl_engine.leave.types import LeaveBucket, MonthCredit
+from ccnl_engine.leave.settlement.basis.models import LeaveTermination  # noqa: TC001
+from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = [
-    "FerieAccrual",
     "LeaveEntitlementTier",
     "LeaveRules",
-    "LeaveTermination",
     "RotaLeave",
     "WeekDaysLeave",
     "WeekDaysPermit",
 ]
 
 _ZERO = Decimal(0)
-_ONE = Decimal(1)
 
 
 class LeaveEntitlementTier(BaseModel):
     """One seniority-gated leave entitlement tier.
 
     When ``service_months_min`` months of service have elapsed, the worker
-    is entitled to ``annual_days`` paid leave days per year. Tiers are
-    evaluated in descending order of ``service_months_min``; the first
-    matching tier wins. Use :class:`LeaveRules.default_annual_days` as
-    the fallback when no tier matches or seniority is unknown.
+    is entitled to ``annual_days`` paid leave days per year; the highest tier
+    reached wins, else :attr:`LeaveRules.default_annual_days`.
     ``valid_from`` and ``valid_until`` (exclusive) bound the dates a tier is
     in force (Funzioni Centrali: the 26 days of the first three years end
     on 31 December 2026); ``None`` leaves that side open.
+    A ``role`` keeps a tier for its holders, before the others (Metalmeccanica,
+    first-level annex art. 7: "30 giorni lavorativi fino a 16 anni compiuti").
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -56,6 +56,7 @@ class LeaveEntitlementTier(BaseModel):
     annual_days: Decimal = Field(gt=Decimal(0))
     valid_from: date | None = None
     valid_until: date | None = None
+    role: str | None = None
 
     def in_force(self, day: date) -> bool:
         """Return whether the tier applies on ``day``.
@@ -65,58 +66,6 @@ class LeaveEntitlementTier(BaseModel):
         """
         after = self.valid_from is None or self.valid_from <= day
         return after and (self.valid_until is None or day < self.valid_until)
-
-
-class FerieAccrual(BaseModel):
-    """How the ferie days of the year accrue month by month.
-
-    Attributes:
-        month_credit: Which months accrue a twelfth of the days; ``None``
-            when the text does not say how a month fraction counts: a month
-            served in part accrues nothing and the accrual is not exact.
-        settlement_step: Days the ferie accrued round up to when the
-            employment ends: half a day in Logistica (art. 24 c. 3), a
-            hundredth in Autoscuole (art. 22 c. 5: "al secondo decimale
-            superiore nel caso di pagamento per cessazione di rapporto");
-            ``None`` does not round them.
-        provenance: Source of the twelfths and of the month rule.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    month_credit: MonthCredit | None = None
-    settlement_step: Decimal | None = Field(default=None, gt=_ZERO)
-    provenance: RuleProvenance | None = None
-
-
-class LeaveTermination(BaseModel):
-    """Basis of the indemnity for the leave left at the end of the employment.
-
-    Attributes:
-        ferie_divisor: Divisor of the monthly pay that gives the indemnity
-            of one day of ferie (Commercio Art. 159: twenty-six); ``None``
-            when the text read gives none: the ferie left are not paid.
-        permits_hourly: Whether the hours of the permit buckets left are
-            paid at the hourly quota of the monthly pay (the monthly pay
-            over the hourly divisor of the CCNL).  ``False`` when the text
-            read gives no basis for them: they are not paid.
-        ferie_in_tfr: Whether the indemnity of the ferie enters the TFR base
-            by the CCNL (Commercio art. 253 leaves out the "indennità
-            sostitutiva di ferie", not that of the permits); ``None``
-            follows the policy of the pay item.
-        provenance: Source of the basis.
-        excess_recovery: The clause that lets the employer withhold the ferie
-            taken beyond the accrual at the end (Autoscuole art. 22 c. 7:
-            "avrà diritto di trattenere"); ``None`` when the text has none.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
-    permits_hourly: bool
-    ferie_in_tfr: bool | None = None
-    provenance: RuleProvenance | None = None
-    excess_recovery: RuleProvenance | None = None
 
 
 class WeekDaysPermit(BaseModel):
@@ -178,28 +127,19 @@ class RotaLeave(BaseModel):
 class LeaveRules(BaseModel):
     """Layer 3 rules for paid leave (ferie and permessi).
 
-    ``default_annual_days`` is the contractual entitlement when no
-    seniority-gated tier matches or when seniority is unknown.
-    ``entitlement_tiers`` (optional) list tiers in any order; the engine
-    selects the one with the highest ``service_months_min`` that the
-    worker has satisfied.  ``week_days_annual_days`` replace
-    ``default_annual_days`` for the working days of the full-time week
-    (``Employment.full_time_week_days``), and their tiers the CCNL's.
-    ``ferie_accrual``, ``permits`` and
-    ``termination`` are stated for a CCNL whose accrual was read; a CCNL
-    without them accrues no leave.  ``permit_deadline`` pays the permits
-    of a year not taken by its deadline.  ``rota_annual_days`` replace
-    ``default_annual_days`` for the rota of a guard (``Employment.rota``).
-    ``flexibility`` sets the permits a flexible week earns.
-    ``banked_overtime`` is the permit bucket the banked overtime hours
-    (``OvertimeEvent.banked``) accrue to in the year they are worked, used
-    and paid at the deadline as its permits (Unionmeccanica-Confapi art. 29:
-    "I riposi accantonati dovranno essere fruiti [...] alle condizioni già
-    previste per l'utilizzo dei permessi annui retribuiti di cui all'art. 22.
-    Al termine del periodo, le eventuali ore ancora accantonate sono liquidate
-    con la retribuzione in atto"); ``None`` keeps them out of the account.
-
-    ``provenance`` links this rule to its CCNL article.
+    ``default_annual_days`` is the entitlement when no seniority tier matches or
+    the seniority is unknown.  ``entitlement_tiers`` list tiers in any order: the
+    one with the highest ``service_months_min`` the worker has satisfied counts.
+    ``week_days_annual_days`` replace ``default_annual_days`` for the working
+    days of the full-time week (``Employment.full_time_week_days``), and their
+    tiers the CCNL's.  ``ferie_accrual``, ``permits`` and ``termination`` are
+    stated for a CCNL whose accrual was read; one without them accrues no leave.
+    ``permit_deadline`` pays the permits of a year not taken by its deadline.
+    ``rota_annual_days`` replace ``default_annual_days`` for the rota of a guard
+    (``Employment.rota``).  ``flexibility`` sets the permits a flexible week
+    earns.  ``banked_overtime`` is the account of the hours of
+    ``OvertimeEvent.banked``.  ``period_hours`` pays the days at the hours of
+    the months they matured in.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -214,7 +154,8 @@ class LeaveRules(BaseModel):
     permit_deadline: PermitDeadline | None = None
     rota_annual_days: tuple[RotaLeave, ...] = ()
     flexibility: FlexibilityPermits | None = None
-    banked_overtime: LeaveBucket | None = None
+    banked_overtime: OvertimeBank | None = None
+    period_hours: PeriodHours | None = None
 
     @model_validator(mode="after")
     def _distinct_buckets(self) -> Self:
@@ -229,11 +170,16 @@ class LeaveRules(BaseModel):
             )
             raise ValueError(msg)
         deadline = self.permit_deadline
-        if deadline is not None and not set(deadline.buckets) <= set(buckets):
-            msg = f"permit_deadline names buckets without permits: {deadline.buckets}"
+        if deadline is not None and not deadline.every_bucket <= set(buckets):
+            msg = f"permit_deadline: no permits of {sorted(deadline.every_bucket)}"
             raise ValueError(msg)
-        if self.banked_overtime is not None and self.banked_overtime not in buckets:
-            msg = f"banked_overtime has no permits: {self.banked_overtime}"
+        bank = self.banked_overtime
+        if bank is not None and bank.year_end is None and bank.bucket not in buckets:
+            msg = f"banked_overtime has no permits: {bank.bucket}"
+            raise ValueError(msg)
+        accrual = self.ferie_accrual
+        if self.period_hours and accrual is not None and accrual.first_month != 1:
+            msg = "period_hours reads the calendar year, not another leave year"
             raise ValueError(msg)
         if self.rota_annual_days and self.entitlement_tiers:
             msg = "rota_annual_days exclude seniority entitlement_tiers"
@@ -242,26 +188,43 @@ class LeaveRules(BaseModel):
 
     @property
     def buckets(self) -> frozenset[LeaveBucket]:
-        """Buckets the CCNL accrues: ferie with an accrual, and the permits."""
+        """Buckets the CCNL accrues: ferie, permits, flexibility, overtime bank."""
         ferie = {LeaveBucket.FERIE} if self.ferie_accrual is not None else set()
         flex = {LeaveBucket.FLESSIBILITA} if self.flexibility is not None else set()
-        return frozenset(ferie | flex | {p.bucket for p in self.permits})
+        bank = set() if self.banked_overtime is None else {self.banked_overtime.bucket}
+        return frozenset(ferie | flex | bank | {p.bucket for p in self.permits})
 
-    def annual_days(self, service_months: int | None, day: date) -> Decimal:
+    def annual_days(
+        self,
+        service_months: int | None,
+        day: date,
+        roles: frozenset[str] | None = None,
+    ) -> Decimal:
         """Return the leave days of a year for a worker on ``day``.
 
         Returns:
-            The days of the tier in force on ``day`` with the highest
+            The days of the tier of a role among ``roles``, else those of
+            the tier in force on ``day`` with the highest
             ``service_months_min`` the worker reached, else
             ``default_annual_days``.
         """
+        current = [t for t in self.entitlement_tiers if t.in_force(day)]
+        held = [
+            t
+            for t in current
+            if roles
+            and t.role in roles
+            and t.service_months_min <= (service_months or 0)
+        ]
+        if held:
+            latest = {
+                t.role: t for t in sorted(held, key=lambda t: t.service_months_min)
+            }
+            return max(t.annual_days for t in latest.values())
         if service_months is None:
             return self.default_annual_days
-        tiers = [
-            t
-            for t in self.entitlement_tiers
-            if t.in_force(day) and t.service_months_min <= service_months
-        ]
+        general = [t for t in current if t.role is None]
+        tiers = [t for t in general if t.service_months_min <= service_months]
         if not tiers:
             return self.default_annual_days
         return max(tiers, key=lambda t: t.service_months_min).annual_days
@@ -273,15 +236,32 @@ class LeaveRules(BaseModel):
             ``True`` when two tiers in force, or a tier and the default,
             grant different days.
         """
-        days = {t.annual_days for t in self.entitlement_tiers if t.in_force(day)}
+        tiers = [t for t in self.entitlement_tiers if t.role is None]
+        days = {t.annual_days for t in tiers if t.in_force(day)}
         return len(days | {self.default_annual_days}) > 1
 
     def settlement_in_tfr(self, bucket: LeaveBucket, *, policy: bool) -> bool:
         """Return whether the indemnity for what is left of ``bucket`` is in the TFR.
 
         Returns:
-            The rule of :attr:`termination` for the ferie when the CCNL states
-            one, else ``policy``, the treatment of the pay item.
+            The CCNL rule, else ``policy``, the treatment of the pay item.
         """
-        rule = None if self.termination is None else self.termination.ferie_in_tfr
-        return policy if rule is None or bucket is not LeaveBucket.FERIE else rule
+        rule, end = None, self.termination
+        if end is not None:
+            permit = bucket is not LeaveBucket.FERIE
+            rule = end.permits_in_tfr if permit else end.ferie_in_tfr
+        bank = self.banked_overtime
+        if bank is not None and bucket is bank.bucket:
+            rule = bank.in_tfr
+        return policy if rule is None else rule
+
+    def for_roles(self, roles: frozenset[str] | None) -> LeaveRules:
+        """Return the rules with the basis of the indemnity of ``roles``.
+
+        Returns:
+            Itself when no role held has a divisor of its own.
+        """
+        basis = None if self.termination is None else self.termination.of_roles(roles)
+        if basis is self.termination:
+            return self
+        return self.model_copy(update={"termination": basis})

@@ -56,7 +56,7 @@
     },
     {
       "output": "gross",
-      "value": "2283.73",
+      "value": "3817.54",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -64,7 +64,7 @@
     },
     {
       "output": "employee_contributions",
-      "value": "222.84",
+      "value": "372.51",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -72,7 +72,7 @@
     },
     {
       "output": "employer_contributions",
-      "value": "689.29",
+      "value": "1151.25",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -80,7 +80,7 @@
     },
     {
       "output": "tax",
-      "value": "313.31",
+      "value": "759.68",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -88,7 +88,7 @@
     },
     {
       "output": "net",
-      "value": "1931.51",
+      "value": "2949.89",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -96,7 +96,7 @@
     },
     {
       "output": "tfr",
-      "value": "157.75",
+      "value": "263.69",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -104,7 +104,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "3145.76",
+      "value": "5247.63",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -113,9 +113,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-6",
-    "date": "2026-12-23",
+    "date": "2026-12-25",
     "owner": "maintainer",
-    "review_by": "2027-06-23"
+    "review_by": "2027-06-25",
+    "rewritten_because": "The element of an omitted fund is pay of the month, by the words of its clause (art. 46), and the quattordicesima is paid with the last pay of who leaves on 30 June (art. 19 c. 2)."
   },
   "versions": {
     "engine": "0.6.0",

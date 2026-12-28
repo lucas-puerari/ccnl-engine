@@ -1,4 +1,8 @@
-"""The holiday target on a work injury nets amounts already paid that day."""
+"""The holiday target on a work injury nets amounts already paid that day.
+
+The pay has no extra month, so the INAIL daily pay is 3,000 / 200 x 40 / 6 = 100;
+the twelfths of the extra months are in ``inail/earnings/test_rules.py``.
+"""
 
 from dataclasses import replace
 from datetime import date
@@ -6,9 +10,10 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.absence.insured.injury_integration import part_integration
 from ccnl_engine.absence.insured.injury_pay import injury_pay
 from ccnl_engine.absence.insured.loaders import load_insured_absence_rates
-from ccnl_engine.absence.insured.models import InjuryIntegrationBand
+from ccnl_engine.absence.insured.models import InjuryIntegrationBand, InjuryRules
 from ccnl_engine.absence.insured.rules import InsuredPay, MonthPay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.calendar.holiday.loaders import load_national_holidays
@@ -21,7 +26,7 @@ from ccnl_engine.sickness.term.rules import DailyQuota
 _PAY = MonthPay(
     chain=MonthlyPayChain(base=Decimal(3000), seniority=Decimal(0), allowances=()),
     quota=DailyQuota(DailyDivisorMethod.BY_30, Decimal(30)),
-    extra_months=1,
+    extra_months=0,
     employee_rate=Decimal("0.0919"),
 )
 
@@ -96,6 +101,7 @@ def test_holiday_only_clause_nets_waiting_pay_and_inail(name: str) -> None:
     )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 def test_studi_ordinary_integration_is_netted_on_each_holiday() -> None:
     """The employer integration is 155.00 after holiday extras.
 
@@ -160,29 +166,24 @@ def test_confcommercio_march_injury_patron_requires_employer_date() -> None:
 
 
 def test_confapi_january_injury_month_tops_up_epiphany() -> None:
-    """Jan 1-7: Jan 1 waiting pays 60 and Jan 2-7 INAIL pays 6*60=360.
+    """Jan 1-7: Jan 1 waiting pays 100 (art. 54) and INAIL 6*60=360.
 
-    Daily global pay is 3000/30=100. Before art. 32, employer holiday
-    integration was 0; now Jan 1 and Jan 6 each add 100-60=40, so the
-    month slice pays 60+360+80=500 rather than 420.
+    Daily global pay is 3000/30=100.  Epiphany is topped up to the gross 100
+    (art. 32), 40, and the other five days to the net, as Jan 7 alone.
     """
-    paid = _paid(
-        "metalmeccanico-confapi",
-        date(2026, 1, 1),
-        date(2026, 1, 7),
-        date(2025, 12, 29),
-    )
-    assert (paid.carenza, paid.indemnity, paid.integration) == (
-        Decimal(60),
-        Decimal(360),
-        Decimal(80),
-    )
+    injured, last = date(2025, 12, 29), date(2026, 1, 7)
+    paid = _paid("metalmeccanico-confapi", date(2026, 1, 1), last, injured)
+    plain = _paid("metalmeccanico-confapi", last, last, injured).integration
+
+    assert (paid.carenza, paid.indemnity) == (Decimal(100), Decimal(360))
+    assert 0 < plain < 40
+    assert abs(paid.integration - 5 * plain - 40) < Decimal("0.05")
 
 
 def test_confapi_stated_patron_injury_top_up() -> None:
-    """March 19, 2026: 60 INAIL + 40 employer = 100 instead of 60.
+    """March 19, 2026: 60 INAIL + 40 employer = 100, the gross of the day.
 
-    Without a stated patron day the same injury pays only 60.
+    Without a stated patron day the same day is topped up to the net alone.
     """
     day = date(2026, 3, 19)
     absent = _paid("metalmeccanico-confapi", day, day, date(2026, 3, 15))
@@ -193,27 +194,22 @@ def test_confapi_stated_patron_injury_top_up() -> None:
         date(2026, 3, 15),
         EmployerProfile(headcount=Headcount(50), patron_saint_day="03-19"),
     )
-    assert (absent.indemnity, absent.integration) == (Decimal(60), Decimal(0))
-    assert (stated.indemnity, stated.integration) == (Decimal(60), Decimal(40))
+    assert absent.indemnity == stated.indemnity == Decimal(60)
+    assert 0 < absent.integration < stated.integration == Decimal(40)
 
 
 def test_confapi_april_injury_month_excludes_liberation_day() -> None:
     """Apr 24-26, 2028: INAIL pays 3*60=180 of 3*100 daily pay.
 
-    Before and after art. 32, April 25 (letter a) adds zero: the slice
-    pays 180, not the 220 due if the holiday were incorrectly included.
+    April 25 (letter a) is not a covered holiday: the three days are topped
+    up to the net alike, and none to the gross.
     """
-    paid = _paid(
-        "metalmeccanico-confapi",
-        date(2028, 4, 24),
-        date(2028, 4, 26),
-        date(2028, 4, 20),
-    )
-    assert (paid.carenza, paid.indemnity, paid.integration) == (
-        Decimal(0),
-        Decimal(180),
-        Decimal(0),
-    )
+    first, last, injured = date(2028, 4, 24), date(2028, 4, 26), date(2028, 4, 20)
+    paid = _paid("metalmeccanico-confapi", first, last, injured)
+    plain = _paid("metalmeccanico-confapi", last, last, injured).integration
+
+    assert (paid.carenza, paid.indemnity) == (Decimal(0), Decimal(180))
+    assert abs(paid.integration - 3 * plain) < Decimal("0.05")
     work = load_ccnl("metalmeccanico-confapi").work_rules
     assert work is not None
     assert work.insured_absence is not None
@@ -396,7 +392,7 @@ def test_ordinary_injury_month_crosses_waiting_and_integration_bands(
     assert injury.integration_bands[0].day_from == 4
     assert injury.integration_bands[0].rate == target
     if name != "ced-assoced":
-        assert [(b.day_from, b.rate) for b in injury.integration_bands] == [
+        assert [(b.day_from, b.rate) for b in injury.integration_bands[:2]] == [
             (4, Decimal("0.90")),
             (20, Decimal(1)),
         ]
@@ -469,3 +465,121 @@ def test_federmeccanica_covers_the_fourth_of_october() -> None:
     paid = _paid("metalmeccanico-federmeccanica", day, day, date(2027, 9, 28))
 
     assert (paid.indemnity, paid.integration) == (Decimal(60), Decimal(40))
+
+
+def _whole_day_rules(*, net_basis: bool = False, bands: bool = False) -> InjuryRules:
+    contract = load_ccnl("pubblici-esercizi-fipe-angem")
+    assert contract.work_rules is not None
+    assert contract.work_rules.insured_absence is not None
+    rules = contract.work_rules.insured_absence.injury
+    assert rules is not None
+    band = InjuryIntegrationBand(day_from=4, rate=Decimal(1))
+    end = InjuryIntegrationBand(day_from=7, rate=Decimal(0))
+    return rules.for_worker(apprentice=False).model_copy(
+        update={
+            "net_basis": net_basis,
+            "integration_rate": None if bands else Decimal(1),
+            "integration_bands": (band, end) if bands else (),
+        }
+    )
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "injury_on", "rules", "holidays", "integration"),
+    [
+        # Sunday 6 to Tuesday 8 December 2026, holiday the 8th: 7 December is
+        # 100 against 120 of INAIL, nothing; the 8th is 100 - 60 = 40.
+        ((12, 6), (12, 8), (12, 2), {}, {(12, 8)}, "40.00"),
+        # The same days with no holiday: 200 - 180.
+        ((12, 6), (12, 8), (12, 2), {}, set(), "20.00"),
+        # No Sunday: 3 x (100 - 60), the holiday apart or not.
+        ((12, 7), (12, 9), (12, 3), {}, {(12, 8)}, "120.00"),
+        ((12, 7), (12, 9), (12, 3), {}, set(), "120.00"),
+        # The holiday first: Saturday 5 is 40, 7 December against two shares 0.
+        ((12, 5), (12, 7), (12, 1), {}, {(12, 5)}, "40.00"),
+        # Two holidays, the two days after the Sunday, 40 each.
+        ((12, 6), (12, 8), (12, 2), {}, {(12, 7), (12, 8)}, "80.00"),
+        # A holiday outside the span is not counted.
+        ((12, 6), (12, 7), (12, 2), {}, {(12, 5), (12, 8)}, "0.00"),
+        # Net pay: 60 / 0.9081 = 66.07, 33.93 net and 6.07 of the gross day.
+        ((12, 6), (12, 8), (12, 2), {"net_basis": True}, {(12, 8)}, "40.00"),
+        # The top-up ends on the 6th day: the 8th is the holiday clause alone.
+        ((12, 6), (12, 8), (12, 2), {"bands": True}, {(12, 8)}, "40.00"),
+    ],
+    ids=[
+        "sunday",
+        "no-holiday",
+        "weekdays",
+        "weekdays-no-holiday",
+        "first",
+        "two",
+        "outside",
+        "net",
+        "ended",
+    ],
+)
+def test_the_inail_pay_of_a_sunday_is_not_set_against_a_holiday(
+    first: tuple[int, int],
+    last: tuple[int, int],
+    injury_on: tuple[int, int],
+    rules: dict[str, bool],
+    holidays: set[tuple[int, int]],
+    integration: str,
+) -> None:
+    """2,600 a month over 26, Monday to Saturday: 100 a day.
+
+    INAIL pays 2,600 / 26 x 6 / 6 x 60% = 60 on every calendar day.
+    """
+    pay = replace(
+        _PAY,
+        chain=MonthlyPayChain(base=Decimal(2600), seniority=Decimal(0), allowances=()),
+        quota=DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+    )
+    rates = load_insured_absence_rates().injury
+    paid = injury_pay(
+        date(2026, *first),
+        date(2026, *last),
+        date(2026, *injury_on),
+        pay,
+        Decimal(26),
+        Decimal(rates.weekly_days),
+        rates,
+        _whole_day_rules(**rules),
+        frozenset(date(2026, *d) for d in holidays),
+    )
+    assert paid.integration == Decimal(integration)
+
+
+@pytest.mark.parametrize(
+    ("last", "holidays", "days"),
+    [
+        # 7 December is below the 120 of INAIL: the holiday alone.
+        (8, {8}, {8}),
+        # The 7th to the 9th less the holiday: 200 against 180.
+        (9, {8}, {6, 7, 8, 9}),
+        (8, set(), {6, 7, 8}),
+        (7, set(), set()),
+    ],
+    ids=["holiday-alone", "both", "no-holiday", "none"],
+)
+def test_the_days_topped_up_hold_a_holiday_only_when_it_is(
+    last: int, holidays: set[int], days: set[int]
+) -> None:
+    """The INAIL ratei of the other days are not the employer's to withhold."""
+    share = Decimal(60)
+    pay = replace(
+        _PAY,
+        chain=MonthlyPayChain(base=Decimal(2600), seniority=Decimal(0), allowances=()),
+        quota=DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+    )
+    span = date(2026, 12, 6), date(2026, 12, last)
+    _, reached = part_integration(
+        _whole_day_rules(),
+        pay,
+        date(2026, 12, 2),
+        span,
+        pay.owed(*span),
+        {date(2026, 12, d): share for d in range(6, last + 1)},
+        frozenset(date(2026, 12, d) for d in holidays),
+    )
+    assert reached == {date(2026, 12, d) for d in days}

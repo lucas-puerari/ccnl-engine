@@ -1,4 +1,4 @@
-"""The reference cases of each CCNL and the evidence a production CCNL needs."""
+"""The reference cases of each CCNL and the evidence a verified CCNL needs."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from pathlib import Path
 
 from scripts.provenance.reference_case.check import (
     CaseEvidence,
+    cleared_errors,
     generated_kind_errors,
     index,
-    production_errors,
     verified_count_errors,
 )
 from scripts.provenance.rules import KNOWLEDGE_DIR
@@ -94,33 +94,31 @@ _VERIFIED: dict[str, object] = _CASE | {
 }
 
 
-def test_a_production_ccnl_needs_a_valid_and_a_verified_case(tmp_path: Path) -> None:
-    """A source-linked case is evidence, not an independent output.
-
-    No CCNL is exempt: the list of production CCNLs promoted before the
-    rule is gone, and a reviewed CCNL needs no case.
-    """
-    knowledge = _knowledge(tmp_path / "k", x="production", y="production", z="reviewed")
+def test_a_verified_ccnl_needs_a_valid_and_a_verified_case(tmp_path: Path) -> None:
+    """A source-linked case cannot clear a verified CCNL on its own."""
+    knowledge = _knowledge(
+        tmp_path / "k", x="ai_verified", y="human_verified", z="draft"
+    )
     folder = _cases(tmp_path, a=_CASE, b=_VERIFIED | {"inputs": {"ccnl_id": "z"}})
 
-    assert production_errors(knowledge, folder) == [
-        "agreement/x.json: production without a verified reference case",
-        "agreement/y.json: production without a valid reference case",
-        "agreement/y.json: production without a verified reference case",
+    assert cleared_errors(knowledge, folder) == [
+        "agreement/x.json: ai_verified without a verified reference case",
+        "agreement/y.json: human_verified without a valid reference case",
+        "agreement/y.json: human_verified without a verified reference case",
     ]
 
 
-def test_a_verified_case_clears_a_production_ccnl(tmp_path: Path) -> None:
-    """A production CCNL with a verified case has what it needs."""
-    knowledge = _knowledge(tmp_path / "k", x="production")
+def test_a_verified_case_clears_an_ai_verified_ccnl(tmp_path: Path) -> None:
+    """An AI-checked CCNL with an independent case has what it needs."""
+    knowledge = _knowledge(tmp_path / "k", x="ai_verified")
     folder = _cases(tmp_path, a=_VERIFIED)
 
-    assert production_errors(knowledge, folder) == []
+    assert cleared_errors(knowledge, folder) == []
 
 
 def test_verified_cases_counts_the_verified_reference_cases(tmp_path: Path) -> None:
     """The field the engine reports as externally compared must hold."""
-    knowledge = _knowledge(tmp_path / "k", x="reviewed", y="reviewed")
+    knowledge = _knowledge(tmp_path / "k", x="draft", y="draft")
     folder = _cases(tmp_path, a=_VERIFIED, b=_CASE | {"inputs": {"ccnl_id": "y"}})
     for ccnl_id, count in (("x", 0), ("y", 1)):
         path = knowledge / "agreement" / f"{ccnl_id}.json"
@@ -135,14 +133,14 @@ def test_verified_cases_counts_the_verified_reference_cases(tmp_path: Path) -> N
     ]
 
 
-def test_a_generated_payslip_clears_a_production_ccnl_and_is_counted_apart(
+def test_a_generated_payslip_clears_a_verified_ccnl_and_is_counted_apart(
     tmp_path: Path,
 ) -> None:
     """It is evidence where there is no payslip, never counted as one."""
-    knowledge = _knowledge(tmp_path / "k", x="production")
+    knowledge = _knowledge(tmp_path / "k", x="ai_verified")
     folder = _cases(tmp_path, a=generated_case(tmp_path))
 
-    assert production_errors(knowledge, folder) == []
+    assert cleared_errors(knowledge, folder) == []
     assert verified_count_errors(knowledge, folder) == [
         (
             "agreement/x.json: verification.generated_cases is 0, "
@@ -175,9 +173,9 @@ def test_the_bundle_counts_its_verified_cases() -> None:
     assert verified_count_errors(KNOWLEDGE_DIR) == []
 
 
-def test_the_bundle_binds_each_production_ccnl_to_a_case() -> None:
-    """Every production CCNL of the bundle has a valid reference case."""
-    assert production_errors(KNOWLEDGE_DIR) == []
+def test_the_bundle_binds_each_verified_ccnl_to_a_case() -> None:
+    """Every verified CCNL of the bundle has a valid reference case."""
+    assert cleared_errors(KNOWLEDGE_DIR) == []
 
 
 def test_the_index_is_printed_from_the_command_line() -> None:
@@ -191,7 +189,7 @@ def test_the_index_is_printed_from_the_command_line() -> None:
     printed = json.loads(out)
 
     entry = printed["metalmeccanico-federmeccanica"]
-    assert entry["readiness"] == "reviewed"
+    assert entry["readiness"] == "ai_verified"
     assert {
         "file": "metalmeccanico-federmeccanica_c3_2026_observed.json",
         "verification": "verified",

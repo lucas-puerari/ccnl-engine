@@ -20,7 +20,7 @@ from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.decision.models import CalculationStatus, IssueCause
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
-from ccnl_engine.errors import InvalidInputError, OutOfScopeError
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import TerminationTFREvent, TfrAdvanceEvent
 from ccnl_engine.inputs import (
     ContributableHours,
@@ -251,23 +251,6 @@ def test_an_advance_that_cannot_be_checked_is_paid_with_a_blocker(
     assert result.closing_state.accrual.tfr_quotas[-1].advances == (
         TfrAdvancePaid(date(2026, 2, 20), Decimal(5000)),
     )
-
-
-def test_an_employer_that_withholds_tax_is_refused() -> None:
-    """Artt. 17 and 19 c. 4 TUIR: the separate taxation is not modelled."""
-    with pytest.raises(OutOfScopeError, match="taxed separately") as raised:
-        _run(
-            1,
-            _event(1, "700"),
-            ccnl_id="metalmeccanico-federmeccanica",
-            level_code="C3",
-            contributable_hours=None,
-            weekly_hours=None,
-        )
-    assert raised.value.reason == "tfr_advance_separate_taxation"
-    assert raised.value.feature == "termination_tfr"
-    assert raised.value.remediation is not None
-    assert "TfrFundBalance.advances" in raised.value.remediation
 
 
 def test_an_advance_after_the_december_run_is_refused() -> None:

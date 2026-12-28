@@ -40,7 +40,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
 
-__all__ = ["extended", "with_rest_extension"]
+__all__ = ["extended", "rests_past_term", "with_rest_extension"]
 
 
 def extended(contract: object, period: EmploymentPeriod | None) -> bool:
@@ -54,6 +54,22 @@ def extended(contract: object, period: EmploymentPeriod | None) -> bool:
         return False
     ended = None if period is None else period.ended_on
     return ended is not None and ended > contract.term_ends_on
+
+
+def rests_past_term(ccnl: CCNL, contract: object, options: Mapping[str, str]) -> bool:
+    """Return whether the CCNL extends the contract by the rest of the overtime.
+
+    Returns:
+        ``True`` when the time supplements carry the clause of the extension
+        and the contract is a seasonal one of a seasonal business.
+    """
+    rules = ccnl.work_rules
+    supplements = None if rules is None else rules.time_supplements
+    return (
+        supplements is not None
+        and supplements.rest_extension_26ths is not None
+        and seasonal_worker(ccnl, contract, options)
+    )
 
 
 def with_rest_extension(

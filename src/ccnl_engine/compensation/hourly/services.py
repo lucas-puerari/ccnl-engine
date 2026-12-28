@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.compensation.fixed_term.rules import overtime_hours
+from ccnl_engine.compensation.hourly.absorption.rules import absorbed_hours
 from ccnl_engine.compensation.hourly.base import (
     overtime_worked_hours,
     percentage_base,
@@ -77,9 +78,10 @@ class PercentageAmount:
         percentage: The clause of the CCNL.
         base: Base salary and named allowances paid on the hours.
         rate: Rate in force on the competence date.
-        amount: Gross earning, ``base`` x ``rate`` to the cent.
+        amount: Gross earning, ``base`` x ``rate`` to the cent, less ``absorbed``.
         net_rate: Rate accrued with the Cassa Edile, ``None`` for cash.
         accrual: Amount withheld from the pay for the Cassa Edile.
+        absorbed: Pay of the rests the shifts of a shorter week absorb.
     """
 
     percentage: HourlyPercentage
@@ -88,6 +90,20 @@ class PercentageAmount:
     amount: Decimal
     net_rate: Decimal | None = None
     accrual: Decimal = _ZERO
+    absorbed: Decimal = _ZERO
+
+
+def _absorbed(ctx: RunContext, percentage: HourlyPercentage, paid: Decimal) -> Decimal:
+    """Return the pay of the annual rests the shifts of the run absorb.
+
+    Returns:
+        The absorbed hours at the hour of the base; 0 without hours paid.
+    """
+    request = ctx.request
+    hours = absorbed_hours(percentage.absorbed, request.events, request.roles)
+    if not hours or not paid:
+        return _ZERO
+    return money(percentage_base(ctx.chain, percentage) / paid * hours)
 
 
 def run_percentages(ctx: RunContext) -> tuple[PercentageAmount, ...]:
@@ -121,17 +137,26 @@ def run_percentages(ctx: RunContext) -> tuple[PercentageAmount, ...]:
             if percentage.worked_hours_only:
                 full = ctx.full_time_chain
                 rate_of_hour = percentage_hourly_base(full, percentage, divisor, day)
-                base = money(rate_of_hour * worked)
+                paid_at_levels = sum(
+                    (
+                        percentage_hourly_base(x.chain, percentage, x.divisor, day)
+                        * x.hours
+                        for x in hourly.levels
+                    ),
+                    _ZERO,
+                )
+                own = worked - hourly.level_hours
+                base = money(rate_of_hour * own + paid_at_levels)
             else:
                 base = money(percentage_base(chain, percentage) * scale)
             rate = percentage.rate.value_at(day)
             series = percentage.net_rate
             net = None if series is None else series.value_at(day)
             accrual = _ZERO if net is None else money(base * net)
+            absorbed = min(_absorbed(ctx, percentage, paid_hours), money(base * rate))
+            amount = money(base * rate) - absorbed
             amounts.append(
-                PercentageAmount(
-                    percentage, base, rate, money(base * rate), net, accrual
-                )
+                PercentageAmount(percentage, base, rate, amount, net, accrual, absorbed)
             )
     return tuple(amounts)
 
@@ -188,6 +213,8 @@ def percentage_decisions(ctx: RunContext) -> tuple[CalculationDecision, ...]:
         }
         if amount.net_rate is not None:
             inputs |= {"net_rate": amount.net_rate, "accrual": amount.accrual}
+        if amount.absorbed:
+            inputs["absorbed"] = amount.absorbed
         decisions.append(
             CalculationDecision(
                 capability="base_salary",

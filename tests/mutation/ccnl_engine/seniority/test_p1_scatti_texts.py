@@ -30,6 +30,7 @@ def test_abi_cadence_and_maxima() -> None:
     assert dict(si.maximum_count_by_level) == {"QD3": 7, "QD4": 7}
 
 
+@pytest.mark.census("operai-agricoli-florovivaisti")
 def test_operai_agricoli_scatti_are_biennial() -> None:
     """Art. 54: 'per ciascun biennio di anzianità'."""
     si = load_ccnl("operai-agricoli-florovivaisti").parameters.seniority_increments

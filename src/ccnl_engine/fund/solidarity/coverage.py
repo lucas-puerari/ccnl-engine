@@ -56,10 +56,10 @@ def outside_cigo(ccnl: CCNL, activity: EmployerActivity | None) -> CCNL:
     alternative (the FSBA of the artigianato).
 
     Returns:
-        ``ccnl`` unchanged unless ``activity`` is one of
-        ``meta.cigo_activities``; else a copy with no ``solidarity_fund``.
+        ``ccnl`` unchanged when ``activity`` is ``None``, the employer being out
+        of the CIGO; else a copy with no ``solidarity_fund``.
     """
-    if activity not in ccnl.meta.cigo_activities:
+    if activity is None:
         return ccnl
     params = ccnl.parameters.model_copy(update={"solidarity_fund": None})
     return ccnl.model_copy(update={"parameters": params})

@@ -21,10 +21,6 @@ def _seasonal(track: ApprenticeshipTrack) -> bool:
     return bool(getattr(track, "seasonal", False))
 
 
-def _categories(track: ApprenticeshipTrack) -> tuple[WorkerCategory, ...]:
-    return tuple(getattr(track, "categories", ()))
-
-
 def of_contract(
     ccnl: CCNL,
     candidates: list[ApprenticeshipTrack],
@@ -49,8 +45,8 @@ def of_contract(
     if any(_seasonal(t) for t in ccnl.apprenticeship):
         candidates = [t for t in candidates if _seasonal(t) is employment.fixed_term]
     if category is not None:
-        return [t for t in candidates if category in (_categories(t) or (category,))]
-    if len(candidates) > 1 and any(_categories(t) for t in candidates):
+        return [t for t in candidates if category in (t.categories or (category,))]
+    if len(candidates) > 1 and any(t.categories for t in candidates):
         msg = (
             f"the apprenticeship tracks of '{ccnl.meta.ccnl_id}' differ by worker "
             "category: state the category of the worker"

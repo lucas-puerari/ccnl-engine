@@ -21,7 +21,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_low_categories_take_the_table_of_the_aziende_minori",
         "tests/knowledge/ccnl_engine/working_time/test_fipe_seaside_day_hotels_text.py::test_the_supplements_of_the_special_parts[seaside-low-category]"
       ],
-      "remediation": "Recheck the linked tests against arts. 162 and 249 (PDF pp. 118 and 167) of the CCNL of 8 February 2018 when the text changes; the employer states the sub-sector stabilimenti_balneari_terza_quarta_categoria, whose table is the one of the aziende minori: update both together at the next renewal"
+      "remediation": "Recheck the linked tests against arts. 162 and 249 (PDF pp. 118 and 167) of the CCNL of 8 February 2018 when the text changes; the employer states the sub-sector stabilimenti_balneari_terza_quarta_categoria for the bar and restaurant staff alone (art. 249) and stabilimenti_balneari for the others; its table is the one of the aziende minori: update both together at the next renewal"
     },
     {
       "id": "base_salary_catering_transfer_guarantee",
@@ -973,7 +973,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_list_of_the_clause_covers_no_other_holiday[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[easter-monday-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 131 cc. 1 and 4 (2018 text, p. 102); the list is closed: 4 October (L. 151/2025) is not covered when the text changes"
     },
@@ -1009,7 +1010,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]",
-        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[pubblici-esercizi-fipe-angem]"
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_the_fourth_of_november_in_a_work_injury_is_a_whole_day[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_in_absence_text.py::test_a_holiday_in_a_denied_sickness_is_a_whole_day[fourth-of-november-pubblici-esercizi-fipe-angem]"
       ],
       "remediation": "Recheck the linked tests against art. 133 c. 5 (2018 text, p. 104) when the text changes"
     },
@@ -1116,6 +1118,25 @@
         "tests/knowledge/ccnl_engine/absence/test_fipe_injury_text.py::test_the_injury_of_arts_191_and_193"
       ],
       "remediation": "Recheck the linked test against arts. 191 and 193 when the text changes; the full pay of the day of the injury is the row injury_employer_full_wage"
+    },
+    {
+      "id": "injury_waiting_days_vertical",
+      "institute": "injury",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 191"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-monday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-tuesday]",
+        "tests/knowledge/ccnl_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[pubblici-esercizi-fipe-angem-wednesday]"
+      ],
+      "remediation": "Recheck a waiting day off of a vertical part time: neither taken off nor paid. The two other readings are in the note of the injury rules; from the fourth day a day off is still taken off."
     },
     {
       "id": "leave_election_officers",
@@ -1291,6 +1312,30 @@
         "tests/mutation/ccnl_engine/leave/test_fipe_balneari_seasonal.py::test_the_ramp_of_the_generalita_and_of_the_balneari[hired_on2-None-72]"
       ],
       "remediation": "Recheck the linked tests against the article when the text changes"
+    },
+    {
+      "id": "leave_unpaid_absence",
+      "institute": "leave",
+      "variant": "unpaid_absence",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 114 comma 14"
+      },
+      "discriminant": "unpaid_absence",
+      "rule": "work_rules.leave_rules.permits",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_a_month_without_pay_leaves_no_hours_to_pay[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_left_add_up_in_the_year[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[half-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[hour-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[month-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[parental-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[strike-pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/leave/test_fipe_unpaid_permits_text.py::test_the_days_without_pay_leave_the_month[week-pubblici-esercizi-fipe-angem]"
+      ],
+      "remediation": "The renewal of 5 June 2024 (p. 15) keeps the maternity, the paternity and the parental leave in. Recheck the linked tests against art. 114 cc. 13-14 (2018 text, PDF p. 95) when the text changes"
     },
     {
       "id": "maternity_2018_topup",
@@ -1865,6 +1910,9 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[alberghi_diurni]",
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[alberghi_diurni]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-alberghi_diurni]",
         "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[alberghi_diurni]",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[alberghi_diurni]"
       ],
@@ -1883,6 +1931,9 @@
       "calculation": "src/ccnl_engine: sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_a_sick_day_is_half_from_inps_and_the_share[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/sickness/test_fipe_subsector_inps_text.py::test_the_employer_pays_no_additional_contribution[stabilimenti_balneari]",
+        "tests/knowledge/ccnl_engine/absence/test_fipe_holiday_subsector_text.py::test_the_fourth_of_november_in_a_sickness[denied-stabilimenti_balneari]",
         "tests/knowledge/ccnl_engine/sickness/test_fipe_sickness_text.py::test_the_sections_of_arts_250_and_266[stabilimenti_balneari]",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_makes_up_no_inps_shortfall",
         "tests/mutation/ccnl_engine/sickness/test_fipe_balneari_recognition.py::test_the_share_needs_the_recognition[stabilimenti_balneari]"
@@ -1940,6 +1991,27 @@
         "tests/knowledge/ccnl_engine/sickness/test_fipe_seasonal_payer_text.py::test_inps_pays_the_sickness_of_a_seasonal_worker[pubblici-esercizi-fipe-angem-seasonal]"
       ],
       "remediation": "Recheck the linked tests against art. 190 c. 3 a) (2018 text, p. 134) and D.L. 663/1979 art. 1 c. 6 when the text changes"
+    },
+    {
+      "id": "sickness_waiting_days_vertical",
+      "institute": "sickness",
+      "variant": "waiting_days_vertical",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 190"
+      },
+      "discriminant": "Employment.work_pattern",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-monday-wednesday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-thursday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-thursday-sunday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-wednesday-friday]",
+        "tests/knowledge/ccnl_engine/sickness/test_waiting_days_vertical_text.py::test_the_waiting_days_of_an_agreed_week[pubblici-esercizi-fipe-angem-whole-week]"
+      ],
+      "remediation": "Recheck the days off of a vertical part time in the waiting days: not taken off. The reading and the open point on the two INPS circulars are in the note of the sickness rules."
     },
     {
       "id": "sunday_work_rest_elsewhere",
@@ -2216,6 +2288,25 @@
         "tests/knowledge/ccnl_engine/absence/test_fipe_parental_indemnity_text.py::test_the_parental_month_keeps_the_whole_thirteenth"
       ],
       "remediation": "Recheck parameters.parental_leave_accrual against arts. 183 c. 4 and 184 c. 6 (tredicesima from the signature, quattordicesima from 1 December 2027) at the next renewal"
+    },
+    {
+      "id": "thirteenth_month_unpaid_periods",
+      "institute": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "source": {
+        "document_id": "fipe-ccnl-2018-02-08",
+        "section": "Articolo 183 comma 3; Articolo 184 comma 5"
+      },
+      "discriminant": "unpaid_periods",
+      "rule": "parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_a_month_with_fewer_than_fifteen_days_paid_is_lost[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_fifteen_days_left_in_two_months[pubblici-esercizi-fipe-angem]",
+        "tests/knowledge/ccnl_engine/extra_month/test_calendar_unpaid_periods_text.py::test_the_end_adds_up_the_days_of_two_months"
+      ],
+      "remediation": "The quattordicesima follows the same clause. Every day absent whole without pay counts, a strike too: our reading, in the note of the rule. Recheck the linked tests against the clause when the text changes"
     },
     {
       "id": "training_fund_quadrifor",

@@ -18,7 +18,19 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "unknown hours: the pay of a worker a CCNL pays by the hour "
         "(hourly_pay) and the Prevedi contractual contribution of an operaio "
         "of the building CCNLs are left out, with a missing_fact "
-        "ordinary_hours_worked blocker; other CCNLs do not read it",
+        "ordinary_hours_worked blocker; a CCNL that counts the month from the "
+        "calendar (hourly_pay.month) pays those hours, with a notice; other "
+        "CCNLs do not read it",
+    ),
+    "PeriodFacts.earlier_ordinary_hours": requires_fact(
+        "pension_fund_contribution",
+        "facts.earlier_ordinary_hours",
+        _PERIOD_REPORTED,
+        "unknown hours of the earlier months of an operaio of the building "
+        "CCNLs hired from 1 October 2025: the Prevedi contribution of the first "
+        "four months, or the sum paid in its place at the end of an employment "
+        "of up to three, is left out with a missing_fact earlier_ordinary_hours "
+        "blocker; no other run reads them",
     ),
     "ContributableHours.services": requires_fact(
         "base_salary",
@@ -29,9 +41,29 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "missing_fact ordinary_hours_worked blocker in a month with hours; "
         "other workers do not read it",
     ),
+    "ContributableHours.at_levels": absence_is_fact(
+        "every hour of the month was worked at the level of the employment"
+    ),
     "PeriodFacts.commission": absence_is_fact(
         "no sign that the worker is paid by commission; a month with "
         "commissions or an operatore di vendita is checked field by field"
+    ),
+    "PeriodFacts.thirteenth_shift_months": requires_fact(
+        "base_salary",
+        "facts.thirteenth_shift_months",
+        _PERIOD_REPORTED,
+        "unknown months on shifts: a tredicesima, or its twelfths at the end, with an "
+        "average shift premium in it (Chimica art. 10) takes every matured month, with "
+        "a provisional thirteenth_shift_months notice; no other run reads them",
+    ),
+    "PeriodFacts.fourteenth_shift_months": requires_fact(
+        "base_salary",
+        "facts.fourteenth_shift_months",
+        _PERIOD_REPORTED,
+        "unknown months on shifts: a quattordicesima, or its twelfths at the end, with "
+        "a monthly shift indemnity in it (Lubrificanti e GPL artt. 9/10) takes "
+        "every matured month, with a provisional fourteenth_shift_months notice; no "
+        "other run reads them",
     ),
     "CommissionFacts.fixed_part": requires_fact(
         "base_salary",
@@ -107,6 +139,35 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "none of them, with a provisional agreed_diaria_days notice that does "
         "not block; a level without an agreed diaria rejects days",
     ),
+    "PeriodFacts.shift_premium_average": requires_fact(
+        "base_salary",
+        "facts.shift_premium_average",
+        _PERIOD_REPORTED,
+        "unknown average monthly premium of the regular shifts: a CCNL whose "
+        "normal pay holds it (Unimatica arts. 114 and 115) pays none in the "
+        "tredicesima, its ratei, the sickness, injury, maternity, notice, "
+        "holidays on a Sunday and residual leave, with a missing_fact "
+        "shift_premium_average blocker for a worker whose shifts are known not to "
+        "be occasional; zero is none; a CCNL without the clause rejects an average",
+    ),
+    "PeriodFacts.thirteenth_presence_average": requires_fact(
+        "base_salary",
+        "facts.thirteenth_presence_average",
+        _PERIOD_REPORTED,
+        "unknown monthly average of actual GPG night and risk allowances: a "
+        "thirteenth or its termination twelfths pays none with a missing_fact "
+        "thirteenth_presence_average blocker; zero states none; administrative "
+        "staff do not qualify; state Employment.roles when unknown",
+    ),
+    "PeriodFacts.piecework_hourly_average": requires_fact(
+        "piecework",
+        "facts.piecework_hourly_average",
+        _PERIOD_REPORTED,
+        "unknown average profit of a worker paid by piecework: a month with a "
+        "sickness, an injury or a protected leave pays none of it, with a "
+        "provisional piecework_hourly_average notice that does not block; zero "
+        "states none; a CCNL without piecework rejects an average",
+    ),
     "PeriodFacts.service_percentage_pay": requires_fact(
         "base_salary",
         "facts.service_percentage_pay",
@@ -115,6 +176,24 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "by it (Pubblici esercizi, role percentualista) is left out, with a "
         "missing_fact service_percentage_pay blocker; zero is a month without "
         "percentage; for any other worker a stated amount is rejected",
+    ),
+    "PeriodFacts.home_work": requires_fact(
+        "base_salary",
+        "facts.home_work",
+        _PERIOD_REPORTED,
+        "unknown pay by the piecework tariffs: the pay of the month of a home "
+        "worker (Comunicazione art. 54, role lavorante_a_domicilio) is left out, "
+        "with a missing_fact home_work blocker; a tariff_pay of zero is a month "
+        "without work; for any other worker a stated pay is rejected",
+    ),
+    "HomeWorkFacts.measured_hours": requires_fact(
+        "base_salary",
+        "facts.home_work.measured_hours",
+        _PERIOD_REPORTED,
+        "unknown hours of the measured times: a CCNL with a minimum gain over "
+        "the inside worker (Comunicazione art. 54 point 6 a) pays the tariffs "
+        "without comparing them, with a missing_fact measured_hours blocker; a "
+        "CCNL without one does not read them",
     ),
     "PeriodFacts.hourly_pay_elements": requires_fact(
         "leave",
@@ -168,6 +247,9 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "unknown work-site presence days: only a worker qualifying for a "
         "site-based daily allowance has a missing_fact site_presence_days "
         "blocker; zero states no days at the site",
+    ),
+    "PeriodFacts.holidays_as_permit": absence_is_fact(
+        "no holiday taken as a permit: each is paid"
     ),
     "PeriodFacts.events": absence_is_fact("no work event in the period"),
     "PeriodFacts.meal_benefit_days": requires_fact(

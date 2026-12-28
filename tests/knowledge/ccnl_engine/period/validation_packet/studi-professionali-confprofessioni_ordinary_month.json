@@ -1,0 +1,182 @@
+{
+  "_description": "studi-professionali-confprofessioni level 3, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/studi-professionali-confprofessioni/3-2026-03-own-inps-row",
+    "kind": "provider_output",
+    "sha256": "a3ce169398a516f3ac0a2f1b3151c5891a057f3fe219a14f53fd0e8a17cf8cd2"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 118 (Studi professionali, CNEL H442), level 3, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-24",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us: the minimo 1706.37 is its row of 1 October 2025 (element 5), and INPS is its row 1171, 'Terziario con più di 15 dipendenti' (worker 9.41%, employer 29.41%, dated 2019), chosen by content and not changed. The two rate rows entered by us for earlier packets were deleted from the copy of the database before the run. Its divisors, 26 and 170, and its 14 payments a year are its own. The hours of the calendar, 8 a day on five days, are facts of the case. Its rows of levels 2 and 3S are 0.06 and 0.10 above the signed minimi, the differences of the printed totals of art. 140: those levels were left out.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "studi-professionali-confprofessioni",
+    "level_code": "3",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "cadiprof",
+      "ebipro"
+    ],
+    "provincial_pay_element": false,
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "1706.37",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "The minimo of the program is the same 1706.37: a row of its own pay table (contract detail 118, level 3, element 5, valid from 1 October 2025), read in its database and not entered by us. The payslip prints one daily line for the whole monthly pay, 65.62962 x 26, so the minimo is not a line of its own there; it is the only element of the month."
+    },
+    {
+      "output": "gross",
+      "value": "1706.37",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 1706.37, from its own table: one daily line, 65.62962 x 26."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "162.47",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 160.53 = 1706 x 9.41% on its own row, engine 162.47 = 1706 x 9.52333%. The program has the FIS of 2019, 0.65%; a studio pays the fund of the professional activities instead, 1% above fifteen employees, 'di cui due terzi a carico del datore di lavoro e un terzo a carico del lavoratore' (D.I. 21 May 2024 art. 6 c. 1 lett. c): 0.33333% to the worker in place of 0.22%, 1.93, 1.94 after rounding."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "507.77",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 501.73 = 1706 x 29.41% on its own row, engine 507.77. Of the 6.04, 4.04 is 0.23667%. The program has the FIS of 2019, 0.65%; a studio pays the fund of the professional activities instead, 1% above fifteen employees, 'di cui due terzi a carico del datore di lavoro e un terzo a carico del lavoratore' (D.I. 21 May 2024 art. 6 c. 1 lett. c): 0.66667% to the employer in place of 0.43%. The other 2.00 is the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991, converted by L. 166/1991) on the 20.00 a month the employer pays to CADIPROF (art. 13 of the CCNL), which the program does not know. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "86.91",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 58.96 against 86.91 (77.16 of IRPEF + 9.75 of substitute tax). Two causes make the 27.95. (1) -0.65, the INPS of the fund above: on the taxable 1543.90 of the engine in place of 1545.84 the program would withhold 58.31, 355.10 less 211.86 of work deduction and 84.93 of the further deduction of L. 207/2024. (2) 28.60, the 5% of L. 199/2025 art. 1 c. 7 on the 195.00 of the renewal of 16 February 2024 (1706.37 - 1511.37), due with 30,000 of employment income in 2025. The program computes no substitute tax by itself: it leaves the 195.00 in the IRPEF base and in the presumed income, 21,614.60, above the 20,000 where the further deduction (art. 1 c. 6 L. 207/2024) takes the place of the somma esente. Out of both, the year is 1348.90 x 14 = 18,884.60, the further deduction is not due and the work deduction is 2744.43: 310.25 - 233.09 = 77.16, and 5% of 195.00 is 9.75."
+    },
+    {
+      "output": "net",
+      "value": "1519.74",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1486.88 = 1706.37 - 160.53 - 58.96, engine 1519.74 = 1706.37 - 162.47 - 86.91 - 2.00 + 64.75. The 32.86 is 64.75 more of somma esente (art. 1 c. 4 L. 207/2024, 1348.90 x 4.8%), due as the presumed income without the 195.00 taxed at 5% is below 20,000, less 1.94 of INPS, 27.95 of tax and 2.00, the worker's share of EBIPRO (art. 13 of the CCNL), which the program does not know."
+    },
+    {
+      "output": "tfr",
+      "value": "117.87",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "1706.37 / 13.5 - 0.5% x 1706 = 117.868 before rounding on both sides (art. 2120 c.c., INPS adjustment of art. 3 L. 297/1982)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "2359.01",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 2325.97 = gross 1706.37 + INPS 501.73 + TFR 117.87: the sum is ours, as the program stores no employer cost, and it computes neither the bilateral funds nor INAIL. Engine 2359.01 = 1706.37 + 507.77 + 117.87 + 27.00 of CADIPROF and EBIPRO (art. 13). The 33.04 is 6.04 of INPS and the 27.00 of the funds."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-24",
+    "owner": "maintainer",
+    "review_by": "2027-06-24"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "1706.37",
+      "gross": "1706.37",
+      "employee_contributions": "160.53",
+      "employer_contributions": "501.73",
+      "tax": "58.96",
+      "net": "1486.88",
+      "tfr": "117.87",
+      "employer_cost": "2325.97"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no bilateral fund, no INAIL and no employer cost total in the provider: the cost is the sum of its components"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-24",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary, gross and TFR equal from its own table; INPS differs by the fund of the professional activities in place of the FIS of 2019 and by the solidarity contribution on CADIPROF; tax and net by those rates, by the 5% on the renewal of 2024 with the somma esente it opens, and by the 2.00 of EBIPRO, each to the cent",
+    "artifact_sha256": "a3ce169398a516f3ac0a2f1b3151c5891a057f3fe219a14f53fd0e8a17cf8cd2",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  }
+}

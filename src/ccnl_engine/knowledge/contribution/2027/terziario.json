@@ -199,7 +199,7 @@
         "page": "1-2"
       },
       "transformation": "Employer = 23.81 IVS + 1.31 + 0.30 NASpI + 0.20 Fondo Garanzia TFR + 0.68 CUAF + 0.24 maternita + 2.44 malattia = 28.98, plus the employer FIS share (0.33333 up to 5 employees, 0.53333 above) and, above 15 employees, the employer CIGS share 0.60: 29.31333 up to 5, 29.51333 from 6 to 15, 30.11333 above 15. Employee = 9.19 IVS plus the FIS share (0.16667 up to 5, 0.26667 above) and, above 15 employees, the CIGS share 0.30: 9.35667, 9.45667, 9.75667. Bands: FIS 0.50% up to five employees and 0.80% above (D.Lgs. 148/2015 art. 29 c. 8), one third to the worker (art. 33 c. 1); CIGS 0.90% for employers with on average more than fifteen employees not covered by a bilateral fund, 0.30% to the worker (art. 20 c. 3-bis, art. 23 c. 1-bis). The terziario has no CIGO (art. 10) nor a bilateral fund, so it pays the FIS (art. 29 c. 2-bis) at every size and the CIGS above 15.",
-      "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Quote checked on 2026-10-10 against the PDF at the url of the record; D.Lgs. 148/2015 artt. 20, 23, 29 and 33 checked on Normattiva (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148) the same day. The table is the INPS rate table of a non-CIGO employer with the commerce malattia rate; the observed payslip p04 (up to five employees, 9.19% IVS plus a separate 0.10% fund line) matches the reduced FIS of art. 29 c. 8-bis, p06 (9.49%) charges no worker FIS share and does not match. Verified on 2026-10-13 by claude-opus-5-5. No 2026 rate table of the terziario was found, from INPS or an association (URLs tried in the review notes of the PR). Every component is read in the allegato of circ. 117/2022, still in force: the owner accepted on 2026-10-13 this allegato as the source of the terziario rates, as the industria reconstruction of 2026-10-10. The allegato names no sector: its malattia 2.44% and maternità 0.24% are the rates of the commercio. FIS (D.Lgs. 148/2015 art. 29 c. 8) and CIGS (art. 23 c. 1-bis) checked on Normattiva, text in force on 2026-10-13; no change for 2026 found. The dirigenti, outside the FIS and the CIGS, are not modelled by these tiers. The FIS shares keep the thirds of art. 33 c. 1 to five decimals of a percentage point, as payroll software prints them: observed payslips p09 (2026), p10 and p15 of tests/knowledge/ccnl_engine/period/observed_payslip charge the worker 'FIS ... 0,26667' (2.71 on 1,016; 4.53 on 1,698; 6.37 on 2,387). Until 2026-10-14 the shares were rounded to 0.17 / 0.27 and 0.33 / 0.53. Re-verified on 2026-10-14 by an AI review (claude-opus-5-5) against art. 33 c. 1 D.Lgs. 148/2015 on Normattiva."
+      "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Quote checked on 2026-10-10 against the PDF at the url of the record; D.Lgs. 148/2015 artt. 20, 23, 29 and 33 checked on Normattiva (https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-09-14;148) the same day. The table is the INPS rate table of a non-CIGO employer with the commerce malattia rate; the observed payslip p04 (up to five employees, 9.19% IVS plus a separate 0.10% fund line) matches the reduced FIS of art. 29 c. 8-bis, p06 (9.49%) charges no worker FIS share and does not match. Verified on 2026-10-13 by claude-opus-5-5. No 2026 rate table of the terziario was found, from INPS or an association (URLs tried in the review notes of the PR). Every component is read in the allegato of circ. 117/2022, still in force: the owner accepted on 2026-10-13 this allegato as the source of the terziario rates, as the industria reconstruction of 2026-10-10. The allegato names no sector: the circular concerns the civilian staff of the NATO bases and of the bases used by the United States in Italy, and its malattia 2.44% and maternità 0.24% are the rates of the commercio. The use of its malattia 2.44% and CUAF 0.68% for the terziario rests on that acceptance and, read on 23 December 2026, on an INPS table of the sector: circ. 155/2011, allegato 2, p. 31 (https://servizi2.inps.it/CircolariZIP/Circolare%20numero%20155%20del%2014-12-2011_Allegato%20n%202.pdf, sha256 f67f46faae86a4d5898b1bb58549e0fabd88c9a781eaa71bbe970f7318a6be27), 'TERZIARIO (attività varie) CSC 7.07.08', rates in force from 1 January 2012, operai and impiegati: Fondo pensioni 33,00, disoccupazione 1,31 and 0,30, garanzia TFR 0,20, CUAF 0,68 ('2,48 - 1,80 = 0,68%'), malattia 2,44, maternità 0,24, total 38,17, of which 9,19 of the worker: the 28.98 of the employer. That table is of 2012: no later one of the sector was found in a short search, and the allegato of 2022 prints the same rates. FIS (D.Lgs. 148/2015 art. 29 c. 8) and CIGS (art. 23 c. 1-bis) checked on Normattiva, text in force on 2026-10-13; no change for 2026 found. The dirigenti, outside the FIS and the CIGS, are not modelled by these tiers. The FIS shares keep the thirds of art. 33 c. 1 to five decimals of a percentage point, as payroll software prints them: observed payslips p09 (2026), p10 and p15 of tests/knowledge/ccnl_engine/period/observed_payslip charge the worker 'FIS ... 0,26667' (2.71 on 1,016; 4.53 on 1,698; 6.37 on 2,387). Until 2026-10-14 the shares were rounded to 0.17 / 0.27 and 0.33 / 0.53. Re-verified on 2026-10-14 by an AI review (claude-opus-5-5) against art. 33 c. 1 D.Lgs. 148/2015 on Normattiva."
     },
     "fis_reduction": {
       "max_employees": 5,
@@ -256,6 +256,54 @@
           "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Verified on 2026-10-13 by claude-opus-5-5 on the INPS page; no later change found. CCNL Pubblici Esercizi 2018 art. 190 c. 3 states the same 80% INPS regime."
         }
       }
+    },
+    "insured_groups": {
+      "fabbricati_portieri": {
+        "employee_ivs_cut": "0.0035",
+        "employer_ivs_cut": "0.0035",
+        "employer_sickness_cut": "0.0244",
+        "provenance": {
+          "status": "assumed",
+          "location": {
+            "source_document": {
+              "document_id": "inps-circolare-194-2014-allegato-1",
+              "title": "INPS Circolare n. 194 del 30 dicembre 2014, Allegato n. 1, Aliquote contributive in vigore dal 1 gennaio 2014",
+              "kind": "inps_circolare",
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+              "published_on": "2014-12-30",
+              "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+            },
+            "page": "133",
+            "section": "Tabella 7.20: Condomini, proprietari di fabbricato e servizi di culto, CSC 7.06.01 e 7.06.02",
+            "quote": "Portieri: Fondo Pensioni 32,30 [...] Indennità economica di MALATTIA - [...] TOTALE (lav. tempo INDETERMINATO) 35,03 [...] TOTALE a carico LAVORATORE 8,84"
+          },
+          "transformation": "Against the operai e pulitori of the same table (33.00, 9.19 of it the worker's, malattia 2.44, total 38.17), who pay the sector rates: worker 9.19 - 8.84 = 0.35; employer IVS (33.00 - 9.19) - (32.30 - 8.84) = 23.81 - 23.46 = 0.35; malattia 2.44. Employer before the FIS: 35.03 - 8.84 = 26.19 = 28.98 - 0.35 - 2.44.",
+          "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Part by part, against the sector rates of 2026: NASpI 1.31 and 0.30, CUAF 0.68, maternita 0.24, Fondo di garanzia TFR 0.20 and the 1.40 of a fixed term are the same in Tabella 7.20 and in the table of the sector rates, and are read there. Proved after 2014: the CSC 7.06.01 pays the FIS, INPS circ. 76/2022 p. 22 (https://www.fiscoetasse.com/files/17306/circolare-76-del-30-06-2022.pdf, sha256 f181597163ae73a9918929b40186c69dffb92da5aebfe9653c41b5c1828bb952) lists '7.06.01 – 7.06.02' among the 'C.S.C. contraddistinti dal C.A. “0J” e rientranti nell’ambito di applicazione del FIS', from one employee (art. 29 c. 2-bis D.Lgs. 148/2015); condominiums and owners of buildings are in that CSC, INPS manual of classification 2021 p. 285 (sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678): 'Per i condomini e i proprietari di fabbricato deve essere aperta una posizione contributiva con CSC 70601'; the cleaners are still declared apart, UniEmens allegato tecnico 4.29 of 28 February 2025 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_Allegato_Tecnico.pdf, sha256 02042da0c8a7ccad9c91ff0b866eed1e3e5317afe50f746b2fd9177e2a9511fb, p. 100), Qualifica1 4: 'Pulitore alle dipendenze di proprietari di fabbricati (dal 1/1/2010)'. Carried over from 2014, no later INPS table of the CSC found on 2026-12-25: the IVS of 32.30, 8.84 of it the worker's. The law behind it still stands: L. 335/1995 art. 3 c. 24 turned the ex GESCAL contribution, 0.35 of the worker and 0.35 of the employer, into IVS only for who owed it (L. 67/1988 art. 22), and INPS circ. 9 of 15 January 1996 names who does not: 'Nei confronti di categorie escluse totalmente dal contributo Gescal, la norma in questione non determina alcuna variazione delle aliquote contributive dovute al F.P.L.D. Si citano, a titolo esemplificativo [...] Portieri (art. 43 L. 28.2.49, n. 43 - art. 26 DPR 22.6.49 n. 340 - Gestione INA-CASE)' (https://servizi2.inps.it/servizi/Bussola/VisualizzaDoc.aspx?sVirtualURL=/Circolari/Circolare+numero+9+del+15-1-1996.htm, sha256 7ab6246c3606249a4f2be4078561e182ae9ca50455642f09b15f1f55ad788c74). No later law or circular that ends the exclusion was found on 2026-12-26. PagheOpen 02.80.34, an independent payroll program, holds the same for the condominiums: employer 26.19 and worker 8.84 for its porters, 26.54 and 9.19 for the impiegati, 28.98 and 9.19 for the operai. Reading not taken: the sector rates, 9.19 and 26.54, which would cost the worker and the employer 4.76 a month each on 1,359.32 of an A3. It is the 32% of L. 335/1995 plus the 0.30 of L. 296/2006 art. 1 c. 769, the sum INPS still states for the industrial farms for 2026 (circ. 43/2026 par. 3: '32,30%, di cui l’8,84% a carico del lavoratore'). No sickness contribution: the INPS page on the indemnity, updated on 21 September 2026, says 'Non spetta a (elenco non esaustivo): [...] portieri' (https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.indennit--di-malattia-e-visite-mediche-di-controllo.html)."
+        }
+      },
+      "fabbricati_impiegati": {
+        "employee_ivs_cut": "0",
+        "employer_ivs_cut": "0",
+        "employer_sickness_cut": "0.0244",
+        "provenance": {
+          "status": "assumed",
+          "location": {
+            "source_document": {
+              "document_id": "inps-circolare-194-2014-allegato-1",
+              "title": "INPS Circolare n. 194 del 30 dicembre 2014, Allegato n. 1, Aliquote contributive in vigore dal 1 gennaio 2014",
+              "kind": "inps_circolare",
+              "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
+              "published_on": "2014-12-30",
+              "sha256": "f89b56c2036cb85a4a4b8e8cc9df92aec7696f069543088f3f600e0b81722184"
+            },
+            "page": "133",
+            "section": "Tabella 7.20: Condomini, proprietari di fabbricato e servizi di culto, CSC 7.06.01 e 7.06.02",
+            "quote": "Impiegati: Fondo Pensioni 33,00 [...] Indennità economica di MALATTIA - [...] TOTALE (lav. tempo INDETERMINATO) 35,73 [...] TOTALE a carico LAVORATORE 9,19"
+          },
+          "transformation": "Against the operai e pulitori of the same table (malattia 2.44, total 38.17), who pay the sector rates: malattia 2.44. Employer before the FIS: 35.73 - 9.19 = 26.54 = 28.98 - 2.44.",
+          "note": "Provisional 2027: carried over from the 2026 ruleset until the 2027 sources are published; assumed, not derived. 2026 record: Part by part, against the sector rates of 2026: NASpI 1.31 and 0.30, CUAF 0.68, maternita 0.24, Fondo di garanzia TFR 0.20 and the 1.40 of a fixed term are the same in Tabella 7.20 and in the table of the sector rates, and are read there. Proved after 2014: the CSC 7.06.01 pays the FIS, INPS circ. 76/2022 p. 22 (https://www.fiscoetasse.com/files/17306/circolare-76-del-30-06-2022.pdf, sha256 f181597163ae73a9918929b40186c69dffb92da5aebfe9653c41b5c1828bb952) lists '7.06.01 – 7.06.02' among the 'C.S.C. contraddistinti dal C.A. “0J” e rientranti nell’ambito di applicazione del FIS', from one employee (art. 29 c. 2-bis D.Lgs. 148/2015); condominiums and owners of buildings are in that CSC, INPS manual of classification 2021 p. 285 (sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678): 'Per i condomini e i proprietari di fabbricato deve essere aperta una posizione contributiva con CSC 70601'; the cleaners are still declared apart, UniEmens allegato tecnico 4.29 of 28 February 2025 (https://www.inps.it/content/dam/inps-site/pdf/prestazioni-e-servizi/uniemens-aziende-private/UniemensInd_Allegato_Tecnico.pdf, sha256 02042da0c8a7ccad9c91ff0b866eed1e3e5317afe50f746b2fd9177e2a9511fb, p. 100), Qualifica1 4: 'Pulitore alle dipendenze di proprietari di fabbricati (dal 1/1/2010)'. Carried over from 2014, no later INPS table of the CSC found on 2026-12-25: no sickness contribution for the office staff. The CCNL signed on 30 October 2025 confirms it, art. 108 c. 1: the employer pays the sickness of profiles A, C and D 'in quanto sprovvisti della relativa copertura previdenziale legale'."
+        }
+      }
     }
   },
   "apprentice": {
@@ -309,8 +357,7 @@
     "effective_until": "2027-12-31",
     "published_at": "2026-10-14",
     "source": "unavailable",
-    "verification_status": "unverified",
-    "source_hash": "2a59e13eda238e7679b0bf26a5211a642482afd2c818ce24b7ff26b54ae5e82d",
+    "source_hash": "c897dcd749e343d15b56cc33d025a07344ff9dfd97716da31eeb77b1c1f93e46",
     "source_type": "estimated",
     "provisional": true
   }

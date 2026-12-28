@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.leave.types import LeaveBucket  # noqa: TC001
 from ccnl_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
@@ -30,6 +32,10 @@ class PermitDeadline(BaseModel):
             dell'anno successivo; qualora ciò non avvenga decadranno e
             saranno pagati"); ``EmployerProfile.permit_carryover`` is then
             not read.
+        carry_by_agreement: Whether the permits are carried only when the
+            parties agree on it (Portieri art. 84 c. 6: "decadranno e saranno
+            pagati [...]. Con l'accordo delle parti, è ammesso il cumulo"):
+            with no choice stated they are paid at the end of the year.
         permits_hourly: Whether the hours left at the deadline are paid at
             the hourly quota of the monthly pay whatever the basis of the
             termination (Federmeccanica: "liquidate con la retribuzione in
@@ -41,7 +47,16 @@ class PermitDeadline(BaseModel):
             ``carry_until_month`` ends the carry (Federmeccanica Sez. IV Tit.
             III art. 5: "un ulteriore periodo di 24 mesi", 2); 0 pays them
             with the pay of that month of their own year (Logistica art. 9).
+        apart: The deadline of other buckets, in another month (Pulizia
+            artigianato art. 21: the 16 hours "in tutto o in parte
+            inutilizzati saranno direttamente retribuiti" within their year,
+            while the hours of art. 23 last to 30 September of the next).
         provenance: Source of the clause.
+
+    Raises:
+        ValueError: When :attr:`apart` shares a month or a bucket, or leaves
+            the employer a choice; when :attr:`carry_fixed` and
+            :attr:`carry_by_agreement` are both set.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -52,4 +67,36 @@ class PermitDeadline(BaseModel):
     hourly_elements: bool = False
     buckets: tuple[LeaveBucket, ...] = Field(min_length=1)
     carry_fixed: bool = False
+    carry_by_agreement: bool = False
+    apart: PermitDeadline | None = None
     provenance: RuleProvenance | None = None
+
+    @model_validator(mode="after")
+    def _apart_is_of_others(self) -> Self:
+        other = self.apart
+        if other is not None and (
+            other.carry_until_month == self.carry_until_month
+            or set(other.buckets) & set(self.buckets)
+            or not (self.carry_fixed and other.carry_fixed)
+        ):
+            msg = "a deadline apart is fixed, of another month and of other buckets"
+            raise ValueError(msg)
+        if self.carry_fixed and self.carry_by_agreement:
+            msg = "a deadline the CCNL fixes leaves nothing to the parties"
+            raise ValueError(msg)
+        return self
+
+    @property
+    def every_bucket(self) -> frozenset[LeaveBucket]:
+        """The buckets of this deadline and of the one apart."""
+        others = () if self.apart is None else self.apart.buckets
+        return frozenset((*self.buckets, *others))
+
+    def of_month(self, month: int) -> PermitDeadline:
+        """Return the deadline that falls in ``month``.
+
+        Returns:
+            :attr:`apart` in its own month, else this one.
+        """
+        other = self.apart
+        return other if other and other.carry_until_month == month else self

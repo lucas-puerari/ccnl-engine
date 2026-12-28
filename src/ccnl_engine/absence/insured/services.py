@@ -6,23 +6,44 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.absence.insured.clause.rules import (
+    injury_by_category,
+    injury_sundays,
+    of_section,
+)
+from ccnl_engine.absence.insured.insurer.services import injury_rates
+from ccnl_engine.absence.insured.models import InjuryRates
+from ccnl_engine.absence.insured.public.rules import public_payer
+from ccnl_engine.absence.insured.qualified.services import qualified_pay
+from ccnl_engine.absence.insured.reference.services import february_pay, minimum_moved
 from ccnl_engine.absence.insured.rules import MonthPay
-from ccnl_engine.compensation.hourly.absence.rules import absence_terms
-from ccnl_engine.employment.full_time.rules import part_time_ratio
+from ccnl_engine.absence.insured.term.rules import hourly_percentages
+from ccnl_engine.absence.insured.weather.services import weather_terms
+from ccnl_engine.compensation.hourly.absence.rules import absence_terms, contract_week
+from ccnl_engine.employment.full_time.rules import is_vertical, part_time_ratio
 from ccnl_engine.employment.inputs import Apprentice, Permanent
 from ccnl_engine.sickness.seasonal.rules import paid_by_inps, payer_notice
 from ccnl_engine.sickness.services import sickness_terms
+from ccnl_engine.variable_pay.reflection.services import (
+    run_pay_share,
+    run_shift_average,
+    suspension_share,
+)
+from ccnl_engine.variable_pay.tfr.rules import piecework_in_tfr
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from datetime import date
 
     from ccnl_engine.absence.insured.models import (
         InsuredAbsenceRates,
         InsuredAbsenceRules,
     )
-    from ccnl_engine.absence.insured.parental.hourly.models import (
-        ParentalHourlyClause,
-    )
+    from ccnl_engine.absence.insured.parental.hourly.models import ParentalHourlyClause
+    from ccnl_engine.absence.insured.public.rules import PublicPayer
+    from ccnl_engine.absence.insured.weather.services import WeatherTerms
+    from ccnl_engine.agreement.coverage.models import CCNLWorkRules
+    from ccnl_engine.agreement.types import TaxSector
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.hourly.absence.rules import AbsenceTerms
@@ -36,7 +57,7 @@ if TYPE_CHECKING:
 
 __all__ = ["InsuredTerms", "insured_terms"]
 
-#: Full-time weekly hours of an employment that states none.
+#: Full-time weekly hours when neither the employment nor the CCNL states them.
 _DEFAULT_WEEKLY_HOURS = Decimal(40)
 _MONTHS = 12
 
@@ -52,7 +73,8 @@ class InsuredTerms:
         rates: The statutory indemnities.
         rules: The CCNL treatment, ``None`` when the CCNL states none.
         hourly_divisor: CCNL monthly hours, for the INAIL daily base.
-        weekly_hours: Full-time weekly hours, for the INAIL daily base.
+        weekly_hours: Full-time weekly hours, for the INAIL daily base: those
+            stated, else those of the CCNL divisor.
         permanent: Whether the contract is permanent.
         apprentice: Whether the contract is an apprenticeship.
         period: The employment, with its hire and its probation, when stated.
@@ -63,11 +85,12 @@ class InsuredTerms:
         injury_source: Location of the CCNL injury clause, if recorded.
         category: Category of the worker, which selects the maternity base.
         monthly_payments: Monthly payments a year of the CCNL, by date.
-        vertical: Whether the employment is a vertical or mixed part time
-            (``Employment.work_pattern``).
+        vertical: Whether it is a vertical or mixed part time (``work_pattern``).
         hourly_clause: The CCNL rule on the parental leave by the hour,
             ``None`` when the bundle does not record one.
         part_time: Part-time ratio of the worker, ``None`` full time.
+        week: Hours by weekday of a worker paid the hours of the calendar, which
+            leave out every absence: none deducts anything; else ``None``.
         paid_by_the_hour: Whether the run pays the worker by the hour
             worked: the absent hours are not among them, so the days
             deduct nothing from the pay.
@@ -77,8 +100,20 @@ class InsuredTerms:
             paid by the hour earn; ``None`` when none applies.
         hourly_chain: Full-time pay chain of a month, before the hours.
         contract_hours: Contracted weekly hours the worker states.
+        week_days: Working days of the full-time week, ``None`` when not stated.
         seasonal_direct: Whether INPS pays a seasonal worker directly, the
             top-up of the CCNL staying with the employer; ``None`` unknown.
+        sunday_holidays: Holidays on a Sunday the injury clause pays to a
+            worker who rests on another day (:func:`injury_sundays`).
+        weather: What a weather stop is paid with, ``None`` without the clause.
+        injury_by_category: Whether the CCNL pays an injury by category.
+        sector: INPS sector the run reads for the employer.
+        shift_average: Monthly average shift premium in the injury and maternity.
+        public: A public administration, which pays the leaves itself.
+        percentages: Sum of the CCNL percentages on the hours, if any.
+        february_pay: Contractual pay of 1 February, if known (:mod:`.reference`).
+        minimum_moved: Whether the month before had another minimo.
+        qualified: Pay an apprentice's injury is measured on (:mod:`.qualified`).
     """
 
     employed: tuple[date, date] | None
@@ -101,11 +136,29 @@ class InsuredTerms:
     hourly_clause: ParentalHourlyClause | None = None
     part_time: Decimal | None = None
     paid_by_the_hour: bool = False
+    week: Mapping[int, Decimal] | None = None
     absence: AbsenceTerms | None = None
     seniority: SeniorityFact | None = None
     hourly_chain: MonthlyPayChain | None = None
     contract_hours: Decimal | None = None
+    week_days: int | None = None
     seasonal_direct: bool | None = False
+    sunday_holidays: frozenset[date] = frozenset()
+    weather: WeatherTerms | None = None
+    injury_by_category: bool = False
+    sector: TaxSector | None = None
+    shift_average: Decimal = Decimal(0)
+    public: PublicPayer | None = None
+    qualified: MonthPay | None = None
+    percentages: Decimal | None = None
+    february_pay: Decimal | None = None
+    minimum_moved: bool = False
+
+    @property
+    def injury_rates(self) -> InjuryRates:
+        """Use the agreement's insurer bands, else the unchanged INAIL law."""
+        clause = None if self.rules is None else self.rules.injury
+        return injury_rates(self.rates.injury, clause)
 
     @property
     def inps_advanced(self) -> bool:
@@ -139,22 +192,28 @@ class InsuredTerms:
         return self.rules is not None and self.rules.inps_pays_directly is not None
 
 
-def _of_section(
-    rules: InsuredAbsenceRules | None, employer: EmployerProfile
-) -> InsuredAbsenceRules | None:
-    """Return ``rules`` with the injury rules of the employer's section.
+def _normal_week(ctx: RunContext, work: CCNLWorkRules | None) -> Decimal:
+    """Return the weekly hours the INAIL daily base takes.
+
+    The divisor of the CCNL is of its own week (Calzaturiero: 169 for 39
+    hours): a week of 40 hours over it would raise the indemnity.
 
     Returns:
-        ``rules`` with ``legacy_section_injury`` in place of ``injury`` for an
-        employer of the legacy section, when the CCNL sets them apart.
+        The full-time week stated, else that of the CCNL divisor, else the
+        normal week of the CCNL (Logistica art. 9: 39 hours), else 40.
     """
-    if (
-        rules is None
-        or rules.legacy_section_injury is None
-        or not employer.legacy_section_applicable
-    ):
-        return rules
-    return rules.model_copy(update={"injury": rules.legacy_section_injury})
+    stated = ctx.request.full_time_weekly_hours
+    if stated is not None:
+        return Decimal(stated.value)
+    supplements = None if work is None else work.time_supplements
+    if supplements is None:
+        return _DEFAULT_WEEKLY_HOURS
+    week = supplements.hourly_divisor_weekly_hours
+    if week is None and supplements.normal_week is not None:
+        week = supplements.normal_week.hours_at(
+            ctx.request.level_code, ctx.contract.tctx.competence
+        )
+    return _DEFAULT_WEEKLY_HOURS if week is None else week
 
 
 def insured_terms(ctx: RunContext) -> InsuredTerms:
@@ -169,7 +228,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
     ccnl = ctx.contract.ccnl
     competence = ctx.contract.tctx.competence
     work = ccnl.work_rules
-    rules = _of_section(
+    rules = of_section(
         None if work is None else work.insured_absence, ctx.request.employer
     )
     pay = None
@@ -178,11 +237,13 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         pay = MonthPay(
             chain=sick.chain,
             quota=sick.quota,
-            extra_months=int(months) - _MONTHS,
+            extra_months=months - _MONTHS,
             employee_rate=sick.employee_rate,
-            agreed_share=sick.agreed_share,
+            agreed_share=run_pay_share(ctx),
+            tfr_share=suspension_share(ctx),
+            piecework=sick.piecework,
+            piecework_in_tfr=piecework_in_tfr(ccnl),
         )
-    stated = ctx.request.full_time_weekly_hours
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     record = None
     if rules is not None:
@@ -194,7 +255,7 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
         rates=ctx.repo.load_insured_absence_rates(),
         rules=rules,
         hourly_divisor=ccnl.parameters.hourly_divisor.value_at(competence),
-        weekly_hours=_DEFAULT_WEEKLY_HOURS if stated is None else stated.value,
+        weekly_hours=_normal_week(ctx, work),
         permanent=isinstance(ctx.request.contract_type, Permanent),
         seasonal_direct=paid_by_inps(
             ctx.request.contract_type,
@@ -215,14 +276,24 @@ def insured_terms(ctx: RunContext) -> InsuredTerms:
             else rules.injury.provenance.location
         ),
         category=sick.category,
+        injury_by_category=injury_by_category(work),
+        sector=ccnl.meta.tax_sector,
+        public=public_payer(ctx),
         monthly_payments=sick.monthly_payments,
-        vertical=ctx.request.work_pattern is not None,
+        vertical=is_vertical(ctx.request.work_pattern, ctx.request.full_time_week_days),
         employer=ctx.request.employer,
         paid_by_the_hour=sick.paid_by_the_hour,
+        week=None if ctx.proration.hourly is None else ctx.proration.hourly.of_week,
         absence=absence_terms(ctx),
         seniority=ctx.request.seniority,
         hourly_chain=ctx.full_time_chain,
-        contract_hours=(
-            None if ctx.request.weekly_hours is None else ctx.request.weekly_hours.value
-        ),
+        week_days=ctx.request.full_time_week_days,
+        contract_hours=contract_week(ctx),
+        sunday_holidays=injury_sundays(ctx, rules),
+        shift_average=run_shift_average(ctx),
+        weather=weather_terms(ctx),
+        qualified=qualified_pay(ctx, pay),
+        percentages=hourly_percentages(ccnl, competence),
+        february_pay=february_pay(ctx),
+        minimum_moved=minimum_moved(ctx),
     )

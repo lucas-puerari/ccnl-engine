@@ -80,7 +80,7 @@ def _periods(data: Json) -> list[Json]:
 
 def _agreement(file: str, data: Json, today: date, horizon: date) -> list[Finding]:
     verification = data.get("verification") or {}
-    readiness = verification.get("readiness", "exploratory")
+    readiness = verification.get("readiness", "draft")
     findings: list[Finding] = []
     due = _date(verification.get("review_due"))
     if due is not None and due <= horizon:

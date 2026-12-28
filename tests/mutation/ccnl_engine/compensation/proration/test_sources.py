@@ -19,8 +19,10 @@ from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.proration.results import RULE_MISSING
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.employment.category.models import WorkerCategory
-from ccnl_engine.employment.fact.inputs import ContributableHours
-from ccnl_engine.employment.period.inputs import EmploymentPeriod
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
+from ccnl_engine.employment.inputs import Apprentice, Permanent
+from ccnl_engine.employment.period.inputs import EmploymentPeriod, TerminationCause
+from ccnl_engine.employment.rest_day.inputs import Weekday
 from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.event.facade import AbsenceEvent
 from ccnl_engine.run.models import RunKind
@@ -32,7 +34,7 @@ if TYPE_CHECKING:
 _AUTOSCUOLE = load_ccnl("autoscuole-unasca")
 _EDILIZIA = load_ccnl("edilizia-ance")
 _FIPE = load_ccnl("pubblici-esercizi-fipe-angem")
-_SANITA = load_ccnl("dirigenza-sanitaria-area-sanita-aran")
+_LAPIDEI = load_ccnl("lapidei-industria")
 _SINCE_2010 = EmploymentPeriod(date(2010, 1, 1))
 _CHAIN = MonthlyPayChain(
     base=Decimal("1509.81"), seniority=Decimal("0.00"), allowances=()
@@ -55,9 +57,11 @@ def _prorate(
         "employment_period": period,
         "period_id": SimpleNamespace(year=month[0], month=month[1]),
         "work_pattern": None,
+        "weekly_rest_day": Weekday.SUNDAY,
         "roles": None,
         "level_code": "4",
         "service_percentage_pay": None,
+        "home_work": None,
         "ordinary_hours_worked": None,
         "weekly_hours": None,
         "full_time_weekly_hours": None,
@@ -121,16 +125,16 @@ def test_an_exit_in_the_second_half_pays_the_whole_month() -> None:
 
 
 def _hour_divided() -> CCNL:
-    """Return the Sanità, paid by the hour divisor, with the clause of Autoscuole.
+    """Return the Lapidei, paid by the hour divisor, with the clause of Autoscuole.
 
     Returns:
         The agreement with a probation exit.
     """
     assert _AUTOSCUOLE.work_rules is not None
-    assert _SANITA.work_rules is not None
+    assert _LAPIDEI.work_rules is not None
     clause = _AUTOSCUOLE.work_rules.probation_exit
-    rules = _SANITA.work_rules.model_copy(update={"probation_exit": clause})
-    return _SANITA.model_copy(update={"work_rules": rules})
+    rules = _LAPIDEI.work_rules.model_copy(update={"probation_exit": clause})
+    return _LAPIDEI.model_copy(update={"work_rules": rules})
 
 
 def test_the_hour_divisor_keeps_the_source_and_the_exit() -> None:
@@ -153,11 +157,11 @@ def test_the_hour_divisor_keeps_the_source_and_the_exit() -> None:
 
 
 def test_the_hour_divisor_is_that_of_the_first_day_employed() -> None:
-    """The series starts on 19 December 2019; the hire is of the 10th."""
-    period = EmploymentPeriod(date(2019, 12, 10))
-    proration = _prorate(_SANITA, period, (2019, 12))
+    """The series starts on 31 December 2022; the hire is of the 10th."""
+    period = EmploymentPeriod(date(2022, 12, 10))
+    proration = _prorate(_LAPIDEI, period, (2022, 12))
     assert proration.rules[-1] == (
-        "ccnl/dirigenza-sanitaria-area-sanita-aran:hourly_divisor",
+        "ccnl/lapidei-industria:hourly_divisor",
         None,
     )
 
@@ -214,6 +218,7 @@ def test_the_rules_take_the_name_of_the_ruleset(rename: Any, name: str) -> None:
         (2026, 6),
         roles=frozenset({"percentualista"}),
         service_percentage_pay=Decimal(1000),
+        home_work=None,
     )
     assert _names(percentage)[0] == (
         f"{name.format('pubblici-esercizi-fipe-angem')}:service_percentage"
@@ -283,3 +288,27 @@ def test_a_rate_by_role_cites_its_period_and_the_minimum() -> None:
         Decimal(4),
         period.value,
     )
+
+
+@pytest.mark.parametrize(
+    ("contract", "until"),
+    [(Permanent(), date(2026, 3, 15)), (Apprentice(months_elapsed=1), None)],
+    ids=["permanent", "apprentice"],
+)
+def test_a_clause_that_leaves_the_apprentices_out(
+    contract: Permanent | Apprentice, until: date | None
+) -> None:
+    """Pulizia artigianato art. 58 point 4: the hours worked, up to 10 March."""
+    period = EmploymentPeriod(
+        date(2026, 2, 2),
+        date(2026, 3, 10),
+        TerminationCause.DISMISSAL,
+        probation_until=date(2026, 3, 31),
+    )
+    ccnl = load_ccnl("pulizia-artigianato-confartigianato")
+
+    proration = _prorate(
+        ccnl, period, (2026, 3), level_code="2", contract_type=contract
+    )
+
+    assert proration.paid_until == until

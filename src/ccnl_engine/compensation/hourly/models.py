@@ -9,6 +9,7 @@ Cassa Edile net of the withholdings, Allegato D).
 
 from __future__ import annotations
 
+from collections.abc import Set as AbstractSet
 from decimal import Decimal
 from enum import StrEnum
 from typing import Self
@@ -18,15 +19,20 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.hourly.absence.models import AbsencePercentage
+from ccnl_engine.compensation.hourly.absorption.models import ShiftAbsorption
+from ccnl_engine.compensation.hourly.month.models import MonthHours
+from ccnl_engine.compensation.hourly.rate.models import (
+    HourlyRate,
+    PrintedHour,
+    SubsectorRise,
+)
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
     "HourlyPay",
     "HourlyPercentage",
-    "HourlyRate",
     "PercentageSettlement",
-    "SubsectorRise",
 ]
 
 _ZERO = Decimal(0)
@@ -55,17 +61,19 @@ class HourlyPercentage(BaseModel):
         code: Code of the percentage, unique in the CCNL.
         description: Name of the percentage.
         rate: Share of the base it pays.
-        base_allowances: Codes of the fixed allowances that join the base
-            salary in its base, as the run pays them by the hour.
-        include_individual: Whether individual ordinary-pay elements (including
-            superminimum) join the named allowances in the percentage base.
-        include_territorial: Whether the elements of a territorial agreement
-            join the base: the salario contrattuale of the contratto
-            provinciale (operai agricoli OTD, art. 50).
+        base_allowances: Fixed allowances that join the base salary in its base.
+        include_individual: Whether the individual elements (a superminimo) join.
+        include_territorial: Whether the elements of a territorial agreement join
+            the base (operai agricoli OTD, art. 50: the contratto provinciale).
         include_company: Whether the elements of a company agreement join
             the base: the salario integrativo of a contratto aziendale or
             consortile (Cooperative agricole OTD, art. 60: "Sul salario
             integrativo si applica il terzo elemento").
+        excluded: Codes of stated elements that never join the base (Edilizia
+            art. 12: the EVR "non avrà incidenza sui singoli istituti").
+        whole_pay: Whether its base is the whole cash pay of the hours, the
+            seniority and every cash allowance included (Studi art. 58: the
+            ratei of the pay itself); the other base fields are then unused.
         settlement: Who it is paid to.
         net_rate: Share of the base withheld from the pay and accrued with
             the Cassa Edile; set for ``cassa_edile`` alone.
@@ -75,21 +83,19 @@ class HourlyPercentage(BaseModel):
             fixed-term worker needs to be paid it
             (``FixedTerm.qualifying_years``; operai agricoli art. 54-bis);
             ``None`` pays it to every worker of the rule.
-        role: Role code (``Employment.roles``) a worker must hold to be
-            paid it (Edilizia Art. 21 B: the operaio "addetto ai lavori di
-            armamento ferroviario"); ``None`` pays every worker of the rule.
-        worked_hours_only: Whether it is paid on the hours actually worked,
-            the overtime hours included and the paid holidays left out
-            (Art. 21 B: "per ogni ora di effettivo lavoro").
+        role: Role code (``Employment.roles``) a worker must hold to be paid it
+            (Edilizia Art. 21 B: armamento ferroviario); ``None`` for all.
+        worked_hours_only: Whether it is paid on the hours worked, the overtime
+            in and the holidays out (Art. 21 B: "di effettivo lavoro").
         absence: Its rates on the normal hours of the sick and injury
             days (:mod:`~ccnl_engine.compensation.hourly.absence.models`);
             ``None`` when it is paid on the hours worked alone.
+        absorbed: Hours of it the shifts of a shorter week take off, if any.
         provenance: Source of the clause.
 
     Raises:
-        ValueError: When a rate is outside [0, 1], ``net_rate`` (or that
-            of an absence band) is set against the settlement or exceeds
-            ``rate``.
+        ValueError: When a rate is outside [0, 1], or ``net_rate`` (or an absence
+            band's) is set against the settlement or exceeds ``rate``.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -101,6 +107,8 @@ class HourlyPercentage(BaseModel):
     include_individual: bool = False
     include_territorial: bool = False
     include_company: bool = False
+    excluded: tuple[str, ...] = ()
+    whole_pay: bool = False
     settlement: PercentageSettlement
     net_rate: TimeSeries | None = None
     tfr_relevant: bool = True
@@ -108,6 +116,7 @@ class HourlyPercentage(BaseModel):
     role: str | None = None
     worked_hours_only: bool = False
     absence: AbsencePercentage | None = None
+    absorbed: ShiftAbsorption | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -138,41 +147,6 @@ class HourlyPercentage(BaseModel):
         return self
 
 
-class HourlyRate(BaseModel):
-    """All-inclusive hourly rate for a caller-selected role and level.
-
-    The rate is used only when the caller states ``role`` in the worker's
-    roles. The rate series carries the validity and source of each amount.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    role: str
-    level: str
-    rate: TimeSeries
-
-
-class SubsectorRise(BaseModel):
-    """A rise of the selected hourly rates in some sub-sectors.
-
-    Pubblici esercizi art. 164 c. 4: "Il personale extra assunto negli
-    stabilimenti balneari [...] ha diritto alla retribuzione maggiorata del
-    20 per cento".
-
-    Attributes:
-        subsectors: Codes of the sub-sectors (``EmployerProfile.subsector``).
-        rate: Share of the hourly rate added to it, the elements the caller
-            states on top included.
-        provenance: Source of the clause.
-    """
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    subsectors: tuple[str, ...] = Field(min_length=1)
-    rate: Decimal = Field(gt=_ZERO, le=_ONE)
-    provenance: RuleProvenance
-
-
 class HourlyPay(BaseModel):
     """Worker categories the CCNL pays by the hour.
 
@@ -184,22 +158,31 @@ class HourlyPay(BaseModel):
 
     Attributes:
         categories: Worker categories paid by the hour without a stated role.
+        levels: Levels paid by the hour whatever the category (Portieri arts.
+            122 and 124 c. 3: the profiles B, D2 and D4).
+        month: How the hours of a month are counted when the run does not state
+            them (:class:`~.month.models.MonthHours`); ``None`` asks for them.
+        every_worker: Whether the pay is by the hour whatever the category:
+            the CCNL of an intermittent worker
+            (:mod:`~ccnl_engine.compensation.intermittent.rules`).
         rates: Hourly rates selected by caller-stated role and level. These
             take precedence over category-based monthly pay divided by hours.
         subsector_rise: Rise of ``rates`` in some sub-sectors, if any.
         percentages: Percentages of the hourly elements on the same hours.
-        holiday_hours: Hours paid per caller-stated eligible holiday, separately
-            from hours actually worked.  ``None`` when no rule is encoded.
-        holiday_hours_by_level: Hours of a holiday for the levels that differ
-            (Edilizia ANCE art. 17: "Per gli addetti ai lavori discontinui o di
-            semplice attesa o custodia [...] è pari a 9,6 ore").
-        holiday_provenance: Source of the holiday treatment.
+        holiday_hours: Hours paid per holiday the caller states, apart from
+            those worked.  ``None`` when no rule is encoded.
+        holiday_hours_by_level: Those of a level (Edilizia ANCE art. 17: 9.6).
+        holiday_hours_by_week: Those of a full-time week that differs (Edilizia
+            artigianato art. 20: ten hours on the 48 of the discontinui).
+        weekly_hours_by_level: Normal week of the levels that differ, where the
+            worker states none (the same art. 6: 48 hours; 9.6 a day of five).
+        holiday_provenance: Source of the holiday treatment and those weeks.
         minimum_service_hours: Hours a service paid by a selected rate is
             paid at least, each service apart (Turismo art. 155 c. 3: "rapportato
             ad un servizio minimo di quattro ore"); ``None`` without a minimum.
         minimum_service_provenance: Source of the minimum.
         supplementary_factor: Weight of a supplementary hour of a part-time
-            worker (``OvertimeKind.SUPPLEMENTARY``) in the bases of the
+            worker (``OvertimeKind.SUPPLEMENTARY``, by night too) in the bases of the
             percentages and of the TFR, its hour and premium (Edilizia ANCE
             Art. 78: 1.20, "che avrà incidenza su tutti gli istituti");
             ``None`` when its compensation enters neither.
@@ -207,6 +190,12 @@ class HourlyPay(BaseModel):
         hardship: Percentages of the hours worked in conditions of hardship
             the caller states (``HardshipWorkEvent``; Edilizia Art. 20);
             ``None`` without them.
+        higher_duties: Clause that pays the hours worked on the duties of a
+            higher level at the pay of that level (Edilizia ANCE Art. 3), as
+            ``ContributableHours.at_levels`` states them; ``None`` when the
+            data hold none.
+        printed_hour: Elements whose hour the CCNL prints in cents, ``None``
+            to pay the hours on the monthly amounts, rounded once.
         provenance: Source of the clause.
 
     Raises:
@@ -216,17 +205,24 @@ class HourlyPay(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     categories: tuple[WorkerCategory, ...] = ()
+    levels: tuple[str, ...] = ()
+    month: MonthHours | None = None
+    every_worker: bool = False
     rates: tuple[HourlyRate, ...] = ()
     subsector_rise: SubsectorRise | None = None
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)
     holiday_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
+    holiday_hours_by_week: dict[Decimal, Decimal] = Field(default_factory=dict)
+    weekly_hours_by_level: dict[str, Decimal] = Field(default_factory=dict)
     holiday_provenance: RuleProvenance | None = None
     minimum_service_hours: Decimal | None = Field(default=None, gt=0)
     minimum_service_provenance: RuleProvenance | None = None
     supplementary_factor: Decimal | None = Field(default=None, gt=1)
     supplementary_provenance: RuleProvenance | None = None
     hardship: HardshipAllowances | None = None
+    higher_duties: RuleProvenance | None = None
+    printed_hour: PrintedHour | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
@@ -234,10 +230,10 @@ class HourlyPay(BaseModel):
         if (self.holiday_hours is None) != (self.holiday_provenance is None):
             msg = "holiday hours require their own provenance"
             raise ValueError(msg)
-        if self.holiday_hours_by_level and (
-            self.holiday_hours is None or min(self.holiday_hours_by_level.values()) <= 0
-        ):
-            msg = "holiday hours by level need positive hours and holiday_hours"
+        by_level, by_week = self.holiday_hours_by_level, self.holiday_hours_by_week
+        own = (*by_level.values(), *by_week.values())
+        if own and (self.holiday_hours is None or min(own) <= 0):
+            msg = "holiday hours apart need positive hours and holiday_hours"
             raise ValueError(msg)
         if (self.minimum_service_hours is None) != (
             self.minimum_service_provenance is None
@@ -247,8 +243,8 @@ class HourlyPay(BaseModel):
         if self.subsector_rise is not None and not self.rates:
             msg = "a sub-sector rise needs rates to raise"
             raise ValueError(msg)
-        if not self.categories and not self.rates:
-            msg = "hourly_pay needs categories or rates"
+        if not (self.categories or self.levels or self.every_worker or self.rates):
+            msg = "hourly_pay needs categories, levels, every_worker or rates"
             raise ValueError(msg)
         keys = [(r.role, r.level) for r in self.rates]
         if len(set(keys)) != len(keys):
@@ -260,12 +256,45 @@ class HourlyPay(BaseModel):
             raise ValueError(msg)
         return self
 
-    def holiday_hours_of(self, level_code: str | None) -> Decimal | None:
-        """Return the hours of a holiday for ``level_code``.
+    def pays_by_hour(self, category: WorkerCategory | None, level: str) -> bool:
+        """Return whether a worker is paid by the hour without a selected rate.
 
         Returns:
-            The level's own hours, else ``holiday_hours``.
+            True for a category or a level of the clause, or for every worker.
         """
-        if level_code is not None and level_code in self.holiday_hours_by_level:
-            return self.holiday_hours_by_level[level_code]
-        return self.holiday_hours
+        return self.every_worker or category in self.categories or level in self.levels
+
+    def check_names(
+        self, levels: AbstractSet[str], allowances: AbstractSet[str]
+    ) -> None:
+        """Check that the CCNL has the levels and the allowances named here.
+
+        Raises:
+            ValueError: When one is not among ``levels`` or ``allowances``.
+        """
+        unknown = sorted(set(self.levels) - levels)
+        if unknown:
+            msg = f"hourly_pay names unknown levels {unknown}"
+            raise ValueError(msg)
+        named = [
+            (f"percentage {p.code!r}", p.base_allowances) for p in self.percentages
+        ]
+        if self.printed_hour is not None:
+            named.append(("printed_hour", self.printed_hour.allowances))
+        for name, codes in named:
+            unknown = sorted(set(codes) - allowances)
+            if unknown:
+                msg = f"hourly_pay {name} names unknown allowances {unknown}"
+                raise ValueError(msg)
+
+    def holiday_hours_of(
+        self, level: str | None, week: Decimal | None = None
+    ) -> Decimal | None:
+        """Return the hours of a holiday for a level and a full-time week.
+
+        Returns:
+            The level's own hours, else those of the week, else ``holiday_hours``.
+        """
+        if level is not None and level in self.holiday_hours_by_level:
+            return self.holiday_hours_by_level[level]
+        return self.holiday_hours_by_week.get(week or _ZERO, self.holiday_hours)

@@ -703,11 +703,16 @@
         "section": "Art. 23 c. 10"
       },
       "discriminant": "night_and_holiday",
-      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements",
+      "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle OT_NOTTURNO 40% vs 50% text; OT_FESTIVO 50%; fix night, confirm exclusions and non-cumulation; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[rest-day]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_supplementary_and_weekday",
@@ -720,9 +725,15 @@
       "discriminant": "supplementary_and_weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/consorzi-agrari-assocap.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle OT_DIURNO 20% differs from text 25%; correct band and distinguish supplementary 39–40 from overtime above 40; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-2-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-2]",
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[level-Q]",
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_consorzi_agrari_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_abolished_holidays",

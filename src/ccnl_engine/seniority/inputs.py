@@ -10,12 +10,12 @@ from enum import StrEnum
 from ccnl_engine.employment.fact.inputs import FEATURE
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.earned import EarnedIncrements
+from ccnl_engine.seniority.promotion.inputs import SeniorityPromotion
 from ccnl_engine.validators import (
     parse_enum,
     require_date,
     require_instance,
     require_int,
-    require_str,
 )
 
 __all__ = [
@@ -41,43 +41,6 @@ class SenioritySource(StrEnum):
     EMPLOYER_RECORDS = "employer_records"
     PAYSLIP = "payslip"
     EMPLOYMENT_CONTRACT = "employment_contract"
-
-
-@dataclass(frozen=True, slots=True)
-class SeniorityPromotion:
-    """The last change of level of the worker, for the increments it reprices.
-
-    Some CCNLs reprice the increments matured before a promotion at the
-    amounts of the new level only when the next increment matures
-    (Turismo art. 158 c. 6: "gli importi relativi agli scatti precedenti
-    saranno ricalcolati in base al nuovo valore al momento di maturazione
-    del nuovo scatto"); until then they keep the amount of the level they
-    were matured at.  A :class:`~ccnl_engine.CompetenceYearPlan` derives it
-    from an :class:`~ccnl_engine.inputs.EmploymentChange` of level; state it
-    for a promotion before the plan or for a single run.
-
-    Attributes:
-        effective_on: First day of the new level.
-        from_level: Level code before the change.
-
-    Raises:
-        InvalidInputError: When ``effective_on`` is not a date or
-            ``from_level`` is blank.
-    """
-
-    effective_on: date
-    from_level: str
-
-    def __post_init__(self) -> None:  # noqa: D105
-        require_date(
-            self.effective_on, "SeniorityPromotion.effective_on", feature=FEATURE
-        )
-        require_str(
-            self.from_level,
-            "SeniorityPromotion.from_level",
-            feature=FEATURE,
-            non_blank=True,
-        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -121,14 +84,18 @@ class SeniorityFact:
             followed by continued employment, separate from ``months``.
             Zero confirms no preceding apprenticeship; ``None`` leaves the
             duration unknown when a CCNL requires a fractional credit.
+        operaio_months: Completed months of ``months`` served as an operaio
+            before the passage to impiegato, read by a CCNL whose ferie count
+            them in part (Chimica PMI art. 9); 0 for none, for a passage
+            straight to quadro too.
 
     Raises:
         InvalidInputError: When ``months`` is not a non-negative int,
             ``as_of`` is not a date, ``source`` names no source,
             ``earned`` is not :class:`EarnedIncrements`, ``promotion``
             is not :class:`SeniorityPromotion`, ``birth_date`` is not a
-            date, ``career_months`` or ``apprenticeship_months`` is not a
-            non-negative int.
+            date, ``career_months``, ``apprenticeship_months`` or
+            ``operaio_months`` is not a non-negative int.
     """
 
     months: int
@@ -139,6 +106,7 @@ class SeniorityFact:
     birth_date: date | None = None
     career_months: int | None = None
     apprenticeship_months: int | None = None
+    operaio_months: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_int(self.months, "SeniorityFact.months", feature=FEATURE, minimum=0)
@@ -157,20 +125,14 @@ class SeniorityFact:
         require_date(
             self.birth_date, "SeniorityFact.birth_date", feature=FEATURE, optional=True
         )
-        require_int(
-            self.career_months,
-            "SeniorityFact.career_months",
-            feature=FEATURE,
-            minimum=0,
-            optional=True,
-        )
-        require_int(
-            self.apprenticeship_months,
-            "SeniorityFact.apprenticeship_months",
-            feature=FEATURE,
-            minimum=0,
-            optional=True,
-        )
+        for name in ("career_months", "apprenticeship_months", "operaio_months"):
+            require_int(
+                getattr(self, name),
+                f"SeniorityFact.{name}",
+                feature=FEATURE,
+                minimum=0,
+                optional=True,
+            )
         require_instance(
             self.promotion,
             SeniorityPromotion,

@@ -10,6 +10,7 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.validators import (
     require_bool,
     require_choice,
+    require_code,
     require_date,
     require_decimal,
 )
@@ -39,7 +40,7 @@ __all__ = [
 
 @dataclass(frozen=True)
 class BonusEvent:
-    """One-off bonus: INPS + IRPEF (ordinary or substitute) + TFR excluded.
+    """One-off bonus: INPS and IRPEF (ordinary or substitute), out of the TFR.
 
     Attributes:
         event_date: Date the bonus is attributed to.
@@ -57,6 +58,11 @@ class BonusEvent:
             of the regime (1 January 2024 to 31 December 2026); ``None``
             means not known: ordinary IRPEF and a provisional result.  Only
             allowed with ``kind="contract_renewal"``.
+        tfr_relevant: Whether the agreement the bonus comes from puts it in
+            the TFR base; ``None`` takes the CCNL, which can put in a
+            productivity bonus (Logistica art. 37 c. 2) with a notice, and
+            without a clause leaves it out.  Only allowed with
+            ``"bonus"`` and ``"productivity_bonus"``.
 
     The prior-year income and the written waiver the regimes check are
     declared once in
@@ -69,6 +75,7 @@ class BonusEvent:
         "bonus"
     )
     agreement_signed_on: date | None = None
+    tfr_relevant: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "BonusEvent", "bonus")
@@ -86,6 +93,17 @@ class BonusEvent:
             )
             raise InvalidInputError(
                 msg, field="BonusEvent.agreement_signed_on", feature="bonus"
+            )
+        if self.tfr_relevant is None:
+            return
+        require_bool(self.tfr_relevant, "BonusEvent.tfr_relevant", feature="bonus")
+        if self.kind not in _BONUS_KINDS[:2]:
+            msg = (
+                "BonusEvent.tfr_relevant applies only to the kinds 'bonus' and "
+                f"'productivity_bonus'; got kind={self.kind!r}"
+            )
+            raise InvalidInputError(
+                msg, field="BonusEvent.tfr_relevant", feature="bonus"
             )
 
 
@@ -147,12 +165,22 @@ class BilateralFundEvent:
         employer_amount: EmployerProfile-side contribution in EUR.  Must be >= 0.
         in_cassa_edile_share: Whether the Cassa Edile share of the CCNL
             applies to the amounts; false keeps them out of the INPS base.
+        fund: Code of the fund the amounts are of.  One the run pays by itself
+            (a fund of the CCNL or of the provincial table, ``"sanedil"``,
+            ``"quota_nazionale"``, ``"ape"``) is then left to the event;
+            ``None`` when not stated.
+        employer_amount_taxable: Whether the employer portion is income of the
+            worker for IRPEF, as that of a provincial Cassa extra legem is
+            (operai agricoli, Allegato 7: "concorre a formare il reddito del
+            lavoratore").
     """
 
     event_date: date
     employee_amount: Decimal
     employer_amount: Decimal
     in_cassa_edile_share: bool = True
+    fund: str | None = None
+    employer_amount_taxable: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "bilateral_fund"
@@ -164,8 +192,8 @@ class BilateralFundEvent:
                 feature=feature,
                 minimum=_ZERO,
             )
-        require_bool(
-            self.in_cassa_edile_share,
-            "BilateralFundEvent.in_cassa_edile_share",
-            feature=feature,
-        )
+        for name in ("in_cassa_edile_share", "employer_amount_taxable"):
+            path = f"BilateralFundEvent.{name}"
+            require_bool(getattr(self, name), path, feature=feature)
+        if self.fund is not None:
+            require_code(self.fund, "BilateralFundEvent.fund", feature=feature)

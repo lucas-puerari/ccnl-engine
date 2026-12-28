@@ -15,7 +15,7 @@ import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
-from ccnl_engine.fund.health.rules import excluded
+from ccnl_engine.fund.health.coverage.rules import excluded
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
@@ -68,4 +68,5 @@ def test_the_months_of_the_year_decide(
     As for every ``minimum_fixed_term_months``, the last day of work ends
     the months (``falls_short``).
     """
-    assert excluded(_FASA, _ctx(started, ended, competence)) is left_out
+    ctx = _ctx(started, ended, competence)
+    assert excluded(_FASA, ctx.request, competence) is left_out

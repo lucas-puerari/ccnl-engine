@@ -29,7 +29,7 @@ posted amount.
 | TFR divisor, additional IVS deduction | `sector/<year>/<sector>.json`: `tfr`, `tfr.additional_ivs` | Per block |
 | Fixed-term addizionale NASpI | `sector/<year>/<sector>.json`: `fixed_term_additional_rate`, `fixed_term_renewal_increment`, `fixed_term_exempt_categories` | One sibling `fixed_term_additional_rate_provenance` for the three |
 | INPS rates, 1% additional IVS | `contribution/<year>/<sector>.json`: `inps`, `inps.employee_additional`, `apprentice`, `domestic_contributions` | Per block |
-| Regional and municipal surtax | `surtax/regional/<year>.json`, `comunale-<year>.json` | Per table (file-level `provenance`); an entry may override it |
+| Regional and municipal surtax | `surtax/regional/<year>.json`, `surtax/municipal/<year>.json` | Per table (file-level `provenance`); an entry may override it |
 | Art. 12 family deductions | `family/<year>.json`: `spouse`, `children`, `other_dependents` | Per block |
 | Fringe-benefit thresholds, PdR limits | `variable_pay/2026.json`: `fringe_benefit`, `pdr` | Per block |
 | Substitute-tax regimes | `variable_pay/2026.json`: `rinnovo`, `notte_festivi_turni` | Their `source` location with `source_status` |
@@ -179,9 +179,9 @@ when they drift.
 
 | Status | CCNL rules | Fiscal blocks | Total |
 |---|---:|---:|---:|
-| `verified` | 8 370 | 387 | 8 757 |
-| `derived` | 2 785 | 52 | 2 837 |
-| `assumed` | 0 | 146 | 146 |
+| `verified` | 10 089 | 484 | 10 573 |
+| `derived` | 2 579 | 56 | 2 635 |
+| `assumed` | 0 | 149 | 149 |
 | `missing` | 0 | 0 | 0 |
 
 <!-- /trust:provenance-table -->

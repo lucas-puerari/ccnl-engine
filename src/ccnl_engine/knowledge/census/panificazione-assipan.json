@@ -273,11 +273,17 @@
         "section": "Art. 36"
       },
       "discriminant": "cumulative_cap_55_percent",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 36",
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for overtime_cumulative_cap_55_percent using Art. 36 (PDF p. 55)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_panificazione_assipan_overtime_text.py::test_overtime_by_kind_of_day[sunday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_daily_over_eight",
@@ -1034,11 +1040,13 @@
         "section": "Art. 44-45"
       },
       "discriminant": "inail_advance",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 44-45",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for workplace_injury_inail_advance using Art. 44-45 (PDF p. 57)."
+      "rule": "src/ccnl_engine/knowledge/agreement/panificazione-assipan.json#coverage.notes",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_top_up_text.py::test_assipan"
+      ],
+      "remediation": "Recheck arts. 44 and 45 at the next renewal"
     }
   ]
 }

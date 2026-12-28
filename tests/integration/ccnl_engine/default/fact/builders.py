@@ -19,11 +19,13 @@ from ccnl_engine import (
 from ccnl_engine.employment.period.inputs import DismissalGround, TerminationCause
 from ccnl_engine.events import (
     BoardTakenEvent,
+    DisabilityPermitEvent,
     DisciplinaryFineEvent,
     ExtraordinaryLeaveEvent,
     GenderViolenceLeaveEvent,
     HourlyParentalLeaveEvent,
     InpsSicknessBase,
+    InsuredPermitKind,
     LeaveHours,
     LeaveTakenEvent,
     MaternityLeaveEvent,
@@ -35,6 +37,11 @@ from ccnl_engine.events import (
     PaternityLeaveEvent,
     PollingDutyEvent,
     SicknessEpisode,
+    StandbyEvent,
+    StandbyKind,
+    TerminationTFREvent,
+    WeatherStopDay,
+    WeatherStopEvent,
 )
 from ccnl_engine.inputs import (
     CommissionFacts,
@@ -817,6 +824,23 @@ def _violence(base: InpsSicknessBase | None) -> PeriodInput:
     return replace(run, employment=employment, facts=PeriodFacts(events=(leave,)))
 
 
+def _medical_permit(base: InpsSicknessBase | None) -> PeriodInput:
+    """Return four hours of medical permit in March of an impiegata.
+
+    Returns:
+        The March run; the indemnity needs the pay of the month before.
+    """
+    permit = DisabilityPermitEvent(
+        (),
+        (LeaveHours(date(2026, 3, 3), Decimal(4)),),
+        kind=InsuredPermitKind.MEDICAL,
+        permit_base_pay=base,
+    )
+    run = _march(PeriodState.zero())
+    employment = replace(_EMPLOYMENT, category=WorkerCategory.IMPIEGATO)
+    return replace(run, employment=employment, facts=PeriodFacts(events=(permit,)))
+
+
 def _recall(military_pay: Decimal | None) -> PeriodInput:
     """Return March, the third month of a Commercio operaio's recall.
 
@@ -828,6 +852,27 @@ def _recall(military_pay: Decimal | None) -> PeriodInput:
     run = _march(PeriodState.zero())
     employment = replace(_EMPLOYMENT, ccnl_id="commercio-confcommercio", level_code="4")
     return replace(run, employment=employment, facts=PeriodFacts(events=(recall,)))
+
+
+def _weather_stop(on_site: Decimal | None) -> PeriodInput:
+    """Return a day of rain in March of an operaio of a building site.
+
+    Returns:
+        The March run; the rest of the pay the employer owes for the day
+        needs the hours on the site.
+    """
+    stop = WeatherStopEvent((WeatherStopDay(date(2026, 3, 3), Decimal(8), on_site),))
+    run = _march(PeriodState.zero())
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="edilizia-ance",
+        level_code="3",
+        category=WorkerCategory.OPERAIO,
+    )
+    facts = PeriodFacts(
+        events=(stop,), ordinary_hours_worked=ContributableHours(Decimal(168))
+    )
+    return replace(run, employment=employment, facts=facts)
 
 
 _FEBRUARY_PAY = InpsSicknessBase(Decimal("2158.26"), Decimal(0))
@@ -940,6 +985,36 @@ def _notice(
     return replace(run, employment=employment, facts=PeriodFacts(events=(act,)))
 
 
+def _late_tfr(rate: str | None) -> PeriodInput:
+    """Return the March run of a Commercio level 4 paying the TFR in June.
+
+    Returns:
+        The run, with the official rate of the interest given.
+    """
+    run = _march(PeriodState.zero())
+    period = EmploymentPeriod(date(2025, 1, 1), date(2026, 3, 31))
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="commercio-confcommercio",
+        level_code="4",
+        category=None,
+        roles=frozenset(),
+        employment_period=period,
+    )
+    paid = TerminationTFREvent(
+        date(2026, 3, 31),
+        amount=Decimal(1500),
+        separate_tax_rate=Decimal("0.23"),
+        official_rate=None if rate is None else Decimal(rate),
+    )
+    return replace(
+        run,
+        payment_date=date(2026, 6, 14),
+        employment=employment,
+        facts=PeriodFacts(events=(paid,)),
+    )
+
+
 def _live_in(charged: bool | None) -> PeriodInput:
     """Return the March run of a Commercio level 4 lodged by the employer.
 
@@ -1026,6 +1101,23 @@ def _by_commission(
     return run
 
 
+def _called(travel_hours: Decimal | None) -> PeriodInput:
+    """Return the June run of a worker called on a day of standby.
+
+    Returns:
+        The run, the hours of travel of the call given.
+    """
+    day = StandbyEvent(
+        date(2026, 6, 9), StandbyKind.WORKED_DAY, Decimal(1), 1, travel_hours
+    )
+    return replace(
+        _march(PeriodState.zero()),
+        run=PayrollRun.regular(2026, 6),
+        payment_date=date(2026, 6, 26),
+        facts=PeriodFacts(events=(day,)),
+    )
+
+
 def _fined(absence: bool | None) -> PeriodInput:
     """Return the March run of an operatore fined 20.00.
 
@@ -1069,6 +1161,105 @@ def _diaria_days(days: Decimal | None) -> PeriodInput:
     """
     facts = PeriodFacts(agreed_diaria_average=Decimal(1000), agreed_diaria_days=days)
     return _operatore(facts)
+
+
+def _shift_months(months: int | None) -> PeriodInput:
+    """Return the tredicesima of a Chimica D1 on the 3x7.
+
+    Returns:
+        The December run, the months on shifts given.
+    """
+    run = _operatore(PeriodFacts())
+    return replace(
+        run,
+        facts=PeriodFacts(thirteenth_shift_months=months),
+        run=PayrollRun.thirteenth(2026, 12),
+        payment_date=date(2026, 12, 18),
+        employment=replace(
+            run.employment,
+            ccnl_id="chimica-farmaceutica-federchimica",
+            level_code="D1",
+            roles=frozenset({"turno_3x7"}),
+        ),
+    )
+
+
+def _june_shift_months(months: int | None) -> PeriodInput:
+    """Return the quattordicesima of a D of the Lubrificanti on the 3x7.
+
+    Returns:
+        The June run, the months on shifts given.
+    """
+    run = _shift_months(None)
+    return replace(
+        run,
+        run=PayrollRun.fourteenth(2026, 6),
+        payment_date=date(2026, 6, 30),
+        facts=PeriodFacts(fourteenth_shift_months=months),
+        employment=replace(run.employment, level_code="D"),
+        employer=replace(run.employer, subsector="lubrificanti"),
+    )
+
+
+def _piecework_average(average: Decimal | None) -> PeriodInput:
+    """Return the March run of a pieceworker of Federmeccanica, two days ill.
+
+    Returns:
+        The run, the average hourly profit given.
+    """
+    employment = replace(
+        _EMPLOYMENT,
+        ccnl_id="metalmeccanico-federmeccanica",
+        level_code="C3",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"cottimista"}),
+    )
+    illness = SicknessEpisode("E1", date(2026, 3, 9), date(2026, 3, 10))
+    return replace(
+        _march(PeriodState.zero()),
+        employment=employment,
+        facts=PeriodFacts(events=(illness,), piecework_hourly_average=average),
+    )
+
+
+def _shift_average(average: Decimal | None) -> PeriodInput:
+    """Return the tredicesima of an Unimatica level 5 on ten shifts a week.
+
+    Returns:
+        The December run, the average of the shift premiums given.
+    """
+    return replace(
+        _march(PeriodState.zero()),
+        run=PayrollRun.thirteenth(2026, 12),
+        payment_date=date(2026, 12, 18),
+        employment=replace(
+            _EMPLOYMENT,
+            ccnl_id="informatica-pmi-unimatica",
+            level_code="5",
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset(),
+            weekly_shifts=10,
+        ),
+        facts=PeriodFacts(shift_premium_average=average),
+    )
+
+
+def _presence_average(average: Decimal | None) -> PeriodInput:
+    """Return the tredicesima of an ASSIV guard on night road patrols.
+
+    Returns:
+        The December run, the average of the daily allowances given.
+    """
+    run = _shift_average(None)
+    guard = replace(
+        run.employment,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        roles=frozenset({"gpg_night_road"}),
+        weekly_shifts=None,
+    )
+    facts = PeriodFacts(thirteenth_presence_average=average)
+    return replace(run, employment=guard, facts=facts)
 
 
 def _polling_duty(rest: bool | None) -> PeriodInput:
@@ -1340,6 +1531,13 @@ def sickness_cases[C](
                 "maternity_base_pay",
             ),
         ),
+        "DisabilityPermitEvent.permit_base_pay": (
+            case(
+                _medical_permit(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
+                _medical_permit(None),
+                "permit_base_pay",
+            ),
+        ),
         "PaternityLeaveEvent.paternity_base_pay": (
             case(
                 _paternity(InpsSicknessBase(Decimal("2158.26"), Decimal(0))),
@@ -1356,6 +1554,9 @@ def sickness_cases[C](
         ),
         "MilitaryRecallEvent.military_pay": (
             case(_recall(Decimal(1000)), _recall(None), "military_pay"),
+        ),
+        "WeatherStopDay.on_site": (
+            case(_weather_stop(Decimal(0)), _weather_stop(None), "on_site"),
         ),
         "ParentalLeaveEvent.parental_base_pay": (
             case(
@@ -1413,12 +1614,18 @@ def sickness_cases[C](
                 "ended_by",
             ),
         ),
+        "TerminationTFREvent.official_rate": (
+            case(_late_tfr("0.02"), _late_tfr(None)),
+        ),
         "NoticeIndemnityEvent.withheld_from_worker": (
             case(
                 _notice(TerminationCause.RESIGNATION, False, True),
                 _notice(TerminationCause.RESIGNATION, False, None),
                 "withheld_from_worker",
             ),
+        ),
+        "StandbyEvent.travel_hours": (
+            case(_called(Decimal(1)), _called(None), "travel_hours"),
         ),
         "DisciplinaryFineEvent.unjustified_absence": (
             case(_fined(True), _fined(None)),
@@ -1464,8 +1671,31 @@ def sickness_cases[C](
         "PeriodFacts.agreed_diaria_average": (
             case(_diaria_ferie(Decimal(1000)), _diaria_ferie(None)),
         ),
+        "PeriodFacts.piecework_hourly_average": (
+            case(_piecework_average(Decimal("1.50")), _piecework_average(None)),
+        ),
         "PeriodFacts.agreed_diaria_days": (
             case(_diaria_days(Decimal(2)), _diaria_days(None)),
+        ),
+        "PeriodFacts.shift_premium_average": (
+            case(
+                _shift_average(Decimal("191.36")),
+                _shift_average(None),
+                "shift_premium_average",
+            ),
+        ),
+        "PeriodFacts.thirteenth_presence_average": (
+            case(
+                _presence_average(Decimal("56.10")),
+                _presence_average(None),
+                "thirteenth_presence_average",
+            ),
+        ),
+        "PeriodFacts.thirteenth_shift_months": (
+            case(_shift_months(6), _shift_months(None)),
+        ),
+        "PeriodFacts.fourteenth_shift_months": (
+            case(_june_shift_months(6), _june_shift_months(None)),
         ),
         "BoardTakenEvent.live_in_charged": tuple(
             case(_live_in(charged), _live_in(None), "live_in_charged")

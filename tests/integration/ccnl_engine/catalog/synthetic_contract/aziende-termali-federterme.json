@@ -49,7 +49,7 @@
     },
     {
       "level_code": "4",
-      "track_name": "L4-L4S-terme-24m",
+      "track_name": "L4-terme-24m",
       "months_elapsed": 6,
       "expected_levels_below": 2
     },
@@ -57,7 +57,7 @@
       "level_code": "3",
       "track_name": "L3-terme-36m",
       "months_elapsed": 20,
-      "expected_levels_below": 1
+      "expected_levels_below": 2
     }
   ]
 }

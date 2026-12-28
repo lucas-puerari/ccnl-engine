@@ -1,0 +1,24 @@
+CODICE DITTA   POS. INPS         MESE DI RETRIBUZIONE
+0042           2900000000        FEBBRAIO 2026
+DITTA ESEMPIO SRL
+COD.DIP.   COGNOME E NOME        CODICE FISCALE
+0007       BIANCHI LUCIA         BNCLCU85M41F205Z
+ASSUNZIONE     CONTRATTO DI LAVORO      DESCRIZIONE QUALIFICA   LIVELLO   % PART TIME
+1/03/2024      TERZIARIO CONFCOMMERCIO  IMPIEGATA               4               75,00
+GG. RETRIBUITI   GG. LAVORATI   ORE LAVORATE   RETRIBUZIONE ORARIA
+26               19             102,00             10,61756
+VOCE   DESCRIZIONE                   QUANTITA    BASE       TRATTENUTE   COMPETENZE
+0001   Retribuzione ordinaria         22,000    60,80923                   1.337,81
+0200   Ferie godute                   32,000
+0410   Carenza malattia                2,000    60,80923                     121,62
+0520   Trattenuta varia                                         38,09-
+GIORNO  1  2  3  4  5  6  7  8  9  10  11  12  13  14  15  16  17  18  19  20  21  22  23
+Ferie  8,00  8,00  8,00  8,00  32,00
+IMPONIBILE CONTRIBUTIVO    TOTALE CONTRIBUTI
+               1.459,43              138,31
+IMPONIBILE FISCALE    IRPEF LORDA    IMPOSTA SOSTITUTIVA 10%
+          1.321,12         303,86
+IRPEF NETTA
+          82,40
+TOTALE COMPETENZE    TOTALE TRATTENUTE    ARR. ATTUALE    NETTO IN BUSTA
+         1.459,43               220,71            0,28          1.239,00

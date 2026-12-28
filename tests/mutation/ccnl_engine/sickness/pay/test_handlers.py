@@ -164,6 +164,44 @@ def test_the_employer_advances_the_inps_share_unless_inps_pays_it() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("ccnl_rate", "inps_base", "top_up"),
+    [
+        (None, "40.00", "13.33"),
+        ("0.5", "40.00", "0"),
+        ("0", "40.00", "0"),
+        ("0.5", "30.00", "10.01"),
+    ],
+    ids=["the-inps-rate", "half-below-inps", "nothing", "half-above-inps"],
+)
+def test_a_half_pay_is_set_against_the_indemnity(
+    ccnl_rate: str | None, inps_base: str, top_up: str
+) -> None:
+    """Seven days, 300.00 of pay of the working ones, INPS at 66.66%.
+
+    On 40.00 a day INPS pays 186.65: above the half pay, 150.00, and 13.33
+    under 66.66% of the pay, 199.98, which the CCNL does not owe.  On 30.00 a
+    day it pays 139.99 and the half pay adds 10.01.
+    """
+    segment = replace(
+        _segment(4, 10, SickDayKind.INDEMNIFIED),
+        inps_rate=Decimal("0.6666"),
+        worker_rate=Decimal("0.6666"),
+        ccnl_rate=None if ccnl_rate is None else Decimal(ccnl_rate),
+    )
+    rules = (_rules(net_basis=False), SicknessTerms())
+
+    _, integration, _ = _segment_pay(
+        segment,
+        Decimal("300.00"),
+        rules,
+        excluded=False,
+        inps_base=Decimal(inps_base),
+    )
+
+    assert integration == Decimal(top_up)
+
+
 def test_the_carenza_is_paid_by_the_employer_alone() -> None:
     """No INPS share is advanced on the waiting days, whatever their rate."""
     assert _paid(SickDayKind.CARENZA) == (Decimal(0), Decimal(0), Decimal("300.00"))

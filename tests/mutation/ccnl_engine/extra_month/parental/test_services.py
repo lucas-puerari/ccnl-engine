@@ -22,8 +22,9 @@ from ccnl_engine.events import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
+from ccnl_engine.extra_month.balance.models import ExtraMonthWindow
 from ccnl_engine.extra_month.parental.models import ParentalLeaveAccrual
-from ccnl_engine.extra_month.parental.services import kind_non_accruing
+from ccnl_engine.extra_month.parental.services import kind_non_accruing, with_recorded
 from ccnl_engine.extra_month.schedule.models import ExtraMonthKind
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus, RuleProvenance
 
@@ -100,3 +101,34 @@ def test_a_clause_names_at_least_one_extra_month() -> None:
         ParentalLeaveAccrual(
             kinds=(), accrues_from=date(2027, 12, 1), provenance=_PROVENANCE
         )
+
+
+def test_the_days_of_the_earlier_months_are_added() -> None:
+    """Each extra month keeps its own, those of two windows and of the run."""
+    first, second, third = (date(2026, m, 2) for m in (3, 4, 5))
+    fourteenth, thirteenth = ExtraMonthKind.FOURTEENTH, ExtraMonthKind.THIRTEENTH
+    windows = (
+        _window(thirteenth, 2026, ()),
+        _window(fourteenth, 2026, (first,)),
+        _window(fourteenth, 2027, (second,)),
+    )
+    own = {fourteenth: frozenset({third})}
+
+    assert with_recorded(own, windows) == {
+        thirteenth: frozenset(),
+        fourteenth: frozenset({first, second, third}),
+    }
+    assert with_recorded({}, windows[1:2]) == {fourteenth: frozenset({first})}
+    assert with_recorded(own, ()) == own
+
+
+def _window(
+    kind: ExtraMonthKind, year: int, days: tuple[date, ...]
+) -> ExtraMonthWindow:
+    return ExtraMonthWindow(
+        kind=kind,
+        payment_year=year,
+        through=date(2026, 4, 30),
+        matured=Decimal(4),
+        kind_non_accruing_days=days,
+    )

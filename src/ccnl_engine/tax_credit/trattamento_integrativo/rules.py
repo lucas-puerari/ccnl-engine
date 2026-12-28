@@ -91,8 +91,9 @@ def _period_amount(
     """Return the signed amount of the run and the plan to carry forward.
 
     A plan in force takes its next installment, or its residual on the
-    final run.  On the year-end conguaglio (the last slot of an ordinary
-    run) the plan holds only while its residual is the excess still paid:
+    final run.  On the conguaglio (the last slot, that of the end of the
+    employment and an adjustment run after it included) the plan holds only
+    while its residual is the excess still paid:
     the credit that "in sede di conguaglio [...] si riveli non spettante"
     is what D.L. 3/2020 art. 1 c. 3 recovers, so a plan opened on a
     mid-year projection that no longer matches ends, and the run settles
@@ -103,9 +104,8 @@ def _period_amount(
         The amount, negative for a recovery, with the plan and reason.
     """
     tratt_due = annual_tratt - opening_tratt_ytd
-    conguaglio = remaining == 1 and not run.final and not run.adjustment
     if existing_plan is not None and (
-        not conguaglio or existing_plan.residual == -tratt_due
+        remaining != 1 or existing_plan.residual == -tratt_due
     ):
         posted = existing_plan.post(run)
         return _Period(-posted.amount, posted.remaining, posted.reason)
@@ -190,14 +190,16 @@ def resolve_trattamento(
     if rules.trattamento_integrativo is None:
         return _ZERO, None, None, ()
     relevant_deductions = annual.work_deduction + annual.family_deductions
+    tested = annual.tested
     outcome = irpef_credits.trattamento_integrativo_outcome(
         taxable,
         annual.gross,
-        annual.work_deduction,
+        tested.work_deduction,
         relevant_deductions,
         rules.trattamento_integrativo,
         eligible_work_days=eligible_work_days,
         constants=rules.work_deduction,
+        tested_gross=tested.gross,
     )
     annual_tratt = outcome.amount
     period = _period_amount(
@@ -223,6 +225,9 @@ def resolve_trattamento(
             "taxable_income": taxable,
             "irpef_gross": annual.gross,
             "work_deduction": annual.work_deduction,
+            "substitute_income": tested.substitute_income,
+            "tested_irpef_gross": tested.gross,
+            "tested_work_deduction": tested.work_deduction,
             "family_deductions": annual.family_deductions,
             "relevant_deductions": relevant_deductions,
             "eligible_work_days": str(eligible_work_days),

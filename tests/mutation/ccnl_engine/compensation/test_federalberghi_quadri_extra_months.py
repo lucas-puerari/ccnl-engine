@@ -76,7 +76,7 @@ def _allowance(
 
 @pytest.mark.parametrize("ccnl_id", _CCNLS)
 @pytest.mark.parametrize(
-    "run", [PayrollRun.thirteenth(2026, 12), PayrollRun.fourteenth(2026, 7)]
+    "run", [PayrollRun.thirteenth(2026, 12), PayrollRun.fourteenth(2026, 6)]
 )
 def test_twelve_month_element_leaves_the_extra_month_whole(
     ccnl_id: str, run: PayrollRun

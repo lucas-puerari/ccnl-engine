@@ -727,8 +727,9 @@ def test_a_rate_of_the_monthly_pay_leaves_the_ratei_out() -> None:
         Decimal(0),
     )
     of_base = rule.model_copy(update={"of_monthly_pay": False})
+    day = date(2026, 3, 2)
     assert (
-        rule.due(Decimal("0.3"), Decimal(110), pay),
-        rule.due(Decimal("0.8"), Decimal(110), pay),
-        of_base.due(Decimal("0.3"), Decimal(110), pay),
+        rule.due(day, Decimal("0.3"), Decimal(110), pay),
+        rule.due(day, Decimal("0.8"), Decimal(110), pay),
+        of_base.due(day, Decimal("0.3"), Decimal(110), pay),
     ) == (Decimal(7), Decimal(0), Decimal(11))

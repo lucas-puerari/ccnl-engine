@@ -13,9 +13,9 @@
       "discriminant": "extra_after_five_years_bundle_conflict",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Resolve unsupported bundle 22 days after five years against signed 2022 agreement before certification."
+      "remediation": "Art. 41, 2014 CCNL PDF p. 37: \"Il lavoratore ha diritto per ogni anno di servizio a un periodo di ferie di 160 ore retribuito pari a 4 settimane.\" This is a fixed four-week entitlement; there is no five-year 22-day tier in this article."
     },
     {
       "id": "annual_leave_standard_160_hours",
@@ -28,9 +28,47 @@
       "discriminant": "standard_160_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle adds 22 days after five years absent from read 2014 Art.41; verify later signed 2022 text and test 160 hours and accrual."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py::test_ferie_160_hours_at_hire_and_after_five_years"
+      ],
+      "remediation": "Art. 41 excludes listed holidays falling during leave from the 160 hours and extends the leave period accordingly; the test only checks annual entitlement."
+    },
+    {
+      "id": "annual_leave_termination_accrual",
+      "institute": "annual_leave",
+      "variant": "termination_accrual",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 41"
+      },
+      "discriminant": "termination_accrual",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[16-125.65]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[17-0]"
+      ],
+      "remediation": "Art. 41 also requires proportional leave on dismissal; the settlement test exercises resignation and the January 15-day boundary only."
+    },
+    {
+      "id": "apprenticeship_suspension_end_2018",
+      "institute": "apprenticeship",
+      "variant": "suspension_end_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(7) PDF pp. 5-6"
+      },
+      "discriminant": "suspension_end_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_suspension_end_text.py::test_sixty_qualifying_days_extend_training_not_salary_steps"
+      ],
+      "remediation": "2018 renewal Art. 56(7) PDF p. 6: \"Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.\" Episodes of 16 + 44 days extend training from 28 February to 29 April; episodes of 15 + 45 do not. The 2018 clause supersedes the older 2014 p. 55 condition. Full monthly pay after sixty elapsed months is EUR 1,639.71 at wood D, with zero difference to qualified pay."
     },
     {
       "id": "base_salary_apprentice_stone_impiegati",
@@ -43,9 +81,11 @@
       "discriminant": "apprentice_stone_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test three-year impiegato percentages and rate transitions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_impiegati_semesters"
+      ],
+      "remediation": "The stone office test samples group 3 at month 30; compare the 2018 apprenticeship pay table's group 1 and 2 percentages at later semesters."
     },
     {
       "id": "base_salary_apprentice_stone_operai",
@@ -58,9 +98,11 @@
       "discriminant": "apprentice_stone_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify stone apprentices by group and semester against 2026 salary table."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_operai_semesters"
+      ],
+      "remediation": "The stone manual test samples group 2 at entry only; the 2018 pay table also sets 95% for its final two semesters."
     },
     {
       "id": "base_salary_apprentice_wood_impiegati",
@@ -73,9 +115,11 @@
       "discriminant": "apprentice_wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collected mutation test verifies explicit track selection, not amount of monthly payroll: add numeric scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_impiegati_semesters"
+      ],
+      "remediation": "The wood office test covers group 3 at month 30; the 2018 table also gives group 1 a final-year rate of 80%."
     },
     {
       "id": "base_salary_apprentice_wood_operai",
@@ -88,9 +132,11 @@
       "discriminant": "apprentice_wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test all ten semesters in three groups, employer PMI shortened duration."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_operai_semesters"
+      ],
+      "remediation": "The wood manual test samples group 2 at months 0 and 12; the 2018 table also gives group 3 five distinct semester rates."
     },
     {
       "id": "base_salary_discontinuous_50_hours",
@@ -101,11 +147,13 @@
         "section": "Art. 38"
       },
       "discriminant": "discontinuous_50_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.role_week",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 50h continuous-discontinuous occupation pay multiplier 217.5/174."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_discontinuous_text.py::test_wood_discontinuous_50_hour_pay_and_stone_isolation"
+      ],
+      "remediation": "2014 CCNL art. 38 PDF p. 36: \"Per ottenere la retribuzione minima mensile per il lavoratore che effettui 50 ore settimanali, si procede come segue: la retribuzione base (minimo tabellare più indennità di contingenza) prevista per la corrispondente categoria degli operai di produzione, si divide per 174 e il quoziente ottenuto si moltiplica per 217,5.\" The wood role alone receives 1.25 times the 40-hour salary for a 50-hour full-time normal week; no stone override carries the wood role rule."
     },
     {
       "id": "base_salary_higher_duties",
@@ -118,9 +166,11 @@
       "discriminant": "higher_duties",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support temporary higher-duty dates and applicable higher grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days"
+      ],
+      "remediation": "Art. 26 assigns the higher category for continuous mixed duties but preserves existing pay during temporary lower duties; neither case is tested."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -167,9 +217,11 @@
       "discriminant": "stone_other_levels_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[1..7].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test remaining lapidei grades including fourth tranche."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_other_levels_2026"
+      ],
+      "remediation": "At the next renewal compare Art. 44's stone artisan level 5 October 2026 minimum of EUR 1762.71, beyond the two tested tranche dates."
     },
     {
       "id": "base_salary_stone_pmi_2026",
@@ -182,9 +234,11 @@
       "discriminant": "stone_pmi_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add PMI lapidei table (level 5 EUR 1729.71 Jan 2026 and 1775.71 October) and employer discriminant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_pmi_2026"
+      ],
+      "remediation": "At the next renewal compare Art. 44's stone PMI level 5 October 2026 minimum of EUR 1775.71; the test uses only January and October 2026."
     },
     {
       "id": "base_salary_wood_d_january_2026",
@@ -214,9 +268,11 @@
       "discriminant": "wood_october_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test the October tranche for every wood grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_october_2026"
+      ],
+      "remediation": "At the next renewal compare Art. 44's wood artisan D minimum of EUR 1674.71 from 1 October 2026; no later tranche is tested."
     },
     {
       "id": "base_salary_wood_other_levels_2026",
@@ -229,9 +285,11 @@
       "discriminant": "wood_other_levels_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare all eight wood grades at both 2026 tranches in executable payroll tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_other_levels_2026"
+      ],
+      "remediation": "The wood artisan test checks 1 January 2026; Art. 44 also raises level D from EUR 1639.71 to EUR 1674.71 on 1 October."
     },
     {
       "id": "base_salary_wood_pmi_2026",
@@ -244,9 +302,11 @@
       "discriminant": "wood_pmi_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add PMI employer type and separate PMI wood salary tables (D EUR 1650.71 before October; 1686.71 thereafter)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_pmi_2026"
+      ],
+      "remediation": "At the next renewal compare Art. 44's wood PMI D October 2026 minimum of EUR 1686.71; its January figure is EUR 1650.71."
     },
     {
       "id": "bereavement_leave_stone",
@@ -259,9 +319,9 @@
       "discriminant": "stone",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "bereavement_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid three-day leave for bereavement or grave illness."
+      "remediation": "Art. 66 (stone), 2014 CCNL PDF pp. 64-65: \"al lavoratore sarà concesso un permesso retribuito di tre giorni lavorativi all'anno in caso di decesso o di documentata grave infermità del coniuge o di un parente entro il secondo,grado o del convivente\". A monthly-paid worker retains the ordinary monthly salary during this paid leave; there is no separate amount, premium or accrual to calculate. The request to take leave belongs to absence scheduling, not a payroll adjustment."
     },
     {
       "id": "bilateral_alternative_apprentice",
@@ -272,11 +332,13 @@
         "section": "Art. 17 comma 4"
       },
       "discriminant": "apprentice",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "bilateral_alternative",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate bilateral EAR by apprentice percentage."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_apprentice_bilateral_alternative"
+      ],
+      "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
     },
     {
       "id": "bilateral_alternative_full_time",
@@ -287,11 +349,13 @@
         "section": "Art. 17 comma 4"
       },
       "discriminant": "full_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "bilateral_alternative",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add EAR EUR 25 monthly for 13 months if no bilateral contributions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_full_time_bilateral_alternative"
+      ],
+      "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
     },
     {
       "id": "bilateral_alternative_part_time",
@@ -302,11 +366,13 @@
         "section": "Art. 17 comma 4"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "bilateral_alternative",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate EUR 25 bilateral alternative for part-time hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_part_time_bilateral_alternative"
+      ],
+      "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
     },
     {
       "id": "bilateral_funds_employer",
@@ -317,11 +383,11 @@
         "section": "Art. 17"
       },
       "discriminant": "employer",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.solidarity_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.solidarity_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model EBNA employer contributions EUR 10.42 monthly or part-time <=20h half-rate, check later FSBA amendments."
+      "remediation": "Art. __ Diritto alle prestazioni della bilateralità, 2022 renewal PDF p. 2: \"L'Accordo Interconfederale del 17 dicembre 2021 sottoscritto da Confartigianato Imprese, CNA, Casartigiani, Claai insieme a CGIL, CISL e UIL sì intende integralmente recepito all’interno del CCNL e pertanto ne costituisce parte integrante con decorrenza dal 1° maggio 2022.\" The 2022 clause itself specifies no new amount. The signed 2014 art. 17 (PDF p. 17) DOES give the then-applicable amounts: EUR 125 a year in 12 instalments of EUR 10.42 for contributing employers, or EUR 25 gross in each of 13 months as an additional wage element for a non-contributing employer (excluded from TFR). Those 2014 figures must not be confused with the later incorporated but unsupplied 2021 bilateral agreement. Employer contributions are not employee gross pay; the alternative employee-payment rows remain open for the later amount."
     },
     {
       "id": "board_lodging_travel_expenses",
@@ -334,9 +400,9 @@
       "discriminant": "travel_expenses",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add reimbursable meal and accommodation expenses on overnight trip."
+      "remediation": "Arts. 48 and 48 bis, 2014 CCNL PDF pp. 46-47: \"rimborso delle spese di vitto e alloggio, nei limiti della normalità\" and \"rimborso delle spese di viaggio, vitto e alloggio, in base a nota documentata\": reimbursement of actual documented costs, not a fixed national wage amount; the travel indemnities are separate rows."
     },
     {
       "id": "cash_allowance_stone_impiegati",
@@ -347,11 +413,13 @@
         "section": "Art. 101"
       },
       "discriminant": "stone_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].fixed_allowances[maneggio_denaro]",
       "calculation": "cash_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement stone cash handling 6% for responsible impiegati."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[5-lapidei-105.76]"
+      ],
+      "remediation": "Art. 101 requires cash handling to be the clerk's prevalent duty with liability for errors; the role-tag test does not establish either fact."
     },
     {
       "id": "cash_allowance_wood_impiegati",
@@ -362,11 +430,201 @@
         "section": "Art. 83"
       },
       "discriminant": "wood_impiegati",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].fixed_allowances[maneggio_denaro]",
       "calculation": "cash_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement cash handling 6% of contractual salary and contingency."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[D-legno-100.48]"
+      ],
+      "remediation": "Art. 83 conditions the 6% allowance on prevalent collections and payments with financial error liability, not merely a cash-role flag."
+    },
+    {
+      "id": "death_notice_heirs",
+      "institute": "death_notice",
+      "variant": "heirs_both_sectors",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 81 PDF p. 68"
+      },
+      "discriminant": "heirs_both_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice.bands",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[legno-D-1791.84]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[lapidei-5-1875.75]"
+      ],
+      "remediation": "Art. 81 refers both notice indemnity and TFR on death to civil-code rules; the heirs test asserts notice indemnity only."
+    },
+    {
+      "id": "digital_training_paid_2022",
+      "institute": "digital_training",
+      "variant": "paid_2022",
+      "source": {
+        "document_id": "cnel-151126-legno-lapidei-2022",
+        "section": "Art. 61 PDF p. 6"
+      },
+      "discriminant": "paid_2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#coverage.notes",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_digital_training_text.py::test_paid_digital_training_keeps_month_whole"
+      ],
+      "remediation": "Art. 61, 2022 renewal PDF p. 6: \"A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l'orario di lavoro.\" Paid hours remain in monthly gross; 2026 illustration only, 2022 minimum unavailable."
+    },
+    {
+      "id": "disciplinary_fine_lapidei_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "lapidei_three_hours",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 97"
+      },
+      "discriminant": "lapidei_three_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[lapidei-5-29.63]"
+      ],
+      "remediation": "Art. 97 also caps suspension at three days; the stone fine test covers only a EUR 50 proposed fine against the three-hour cap."
+    },
+    {
+      "id": "disciplinary_fine_legno_three_hours",
+      "institute": "disciplinary_fine",
+      "variant": "legno_three_hours",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 89"
+      },
+      "discriminant": "legno_three_hours",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.fine_caps",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[legno-D-28.27]"
+      ],
+      "remediation": "Art. 89 limits a manual worker's fine to three base-pay hourly shares; no test checks a proposed fine below that cap."
+    },
+    {
+      "id": "disciplinary_suspension_stone_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "stone_three_days",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 97, PDF p. 73"
+      },
+      "discriminant": "caller supplies authorised disciplinary unpaid days within contractual maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[lapidei-5-operaio-3-198.31]"
+      ],
+      "remediation": "Art. 97 allows at most three days of suspension; the test supplies exactly three and does not check rejection of a fourth day."
+    },
+    {
+      "id": "disciplinary_suspension_wood_impiegato_five_days",
+      "institute": "disciplinary_suspension",
+      "variant": "wood_impiegato_five_days",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 85, PDF p. 68"
+      },
+      "discriminant": "caller supplies authorised disciplinary unpaid days within contractual maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-impiegato-5-315.33]"
+      ],
+      "remediation": "Art. 85 sets a five-day ceiling for office suspension; the test does not exercise a proposed sixth day."
+    },
+    {
+      "id": "disciplinary_suspension_wood_operaio_three_days",
+      "institute": "disciplinary_suspension",
+      "variant": "wood_operaio_three_days",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 89, PDF p. 70"
+      },
+      "discriminant": "caller supplies authorised disciplinary unpaid days within contractual maximum",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-operaio-3-189.20]"
+      ],
+      "remediation": "Art. 89 sets a three-day manual suspension limit; no test exercises a suspension shorter than the cap."
+    },
+    {
+      "id": "entry_pay_lapidei_art22_trainee",
+      "institute": "entry_pay",
+      "variant": "lapidei_art22_trainee",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 59 PDF p. 62"
+      },
+      "discriminant": "lapidei_art22_trainee",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.entry_pay",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_trainee_text.py::test_six_month_trainee_minimum[lapidei-5]"
+      ],
+      "remediation": "2014 art. 59 PDF p. 62: \"I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.\" Only caller-confirmed art. 22 hires receive the 10% reduction for six months; lapidei level 5 only."
+    },
+    {
+      "id": "entry_pay_lapidei_reinsertion_2018",
+      "institute": "entry_pay",
+      "variant": "lapidei_reinsertion_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "New reinsertion article PDF p. 20"
+      },
+      "discriminant": "lapidei_reinsertion_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.entry_pay.alternative",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_reinsertion_text.py::test_reinsertion_sector_ladder[lapidei]"
+      ],
+      "remediation": "2018 renewal PDF p. 20: \"Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\" Caller attests the reinsertion contract; only the lapidei ladder is used."
+    },
+    {
+      "id": "entry_pay_legno_art22_trainee",
+      "institute": "entry_pay",
+      "variant": "legno_art22_trainee",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 59 PDF p. 62"
+      },
+      "discriminant": "legno_art22_trainee",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.entry_pay",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_trainee_text.py::test_six_month_trainee_minimum[legno-D]"
+      ],
+      "remediation": "2014 art. 59 PDF p. 62: \"I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.\" Only caller-confirmed art. 22 hires receive the 10% reduction for six months; legno level D only."
+    },
+    {
+      "id": "entry_pay_legno_reinsertion_2018",
+      "institute": "entry_pay",
+      "variant": "legno_reinsertion_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "New reinsertion article PDF p. 20"
+      },
+      "discriminant": "legno_reinsertion_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.entry_pay.alternative",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_reinsertion_text.py::test_reinsertion_sector_ladder[legno]"
+      ],
+      "remediation": "2018 renewal PDF p. 20: \"Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\" Caller attests the reinsertion contract; only the legno ladder is used."
     },
     {
       "id": "flexibility_stone_88_hours",
@@ -379,9 +637,11 @@
       "discriminant": "stone_88_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "flexibility",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement stone flexibility 10% to 88 hours per year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_flexible_week"
+      ],
+      "remediation": "Art. 30 bis caps flexible hours at 88 yearly and 48 weekly, with compensatory rest normally within six months; the test checks one 10% hour."
     },
     {
       "id": "flexibility_wood_61_to_96_hours",
@@ -392,11 +652,13 @@
         "section": "Art. 30"
       },
       "discriminant": "wood_61_to_96_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "flexibility",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement wood flexibility 10% first 60 and 15% for 61-96 hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_flex_2018_text.py::test_wood_flexibility_tiers"
+      ],
+      "remediation": "2018 renewal art. 30 PDF p. 11, Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%. The cumulative flexible programme hours are provided on the event; annual 104 hour limit is caller-checked."
     },
     {
       "id": "hardship_allowance_stone_region",
@@ -409,9 +671,9 @@
       "discriminant": "stone_region",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "hardship_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Provide territorial rate parameter where regional agreement grants hardship pay."
+      "remediation": "Art. 94, 2014 CCNL PDF p. 72: 'potrà essere corrisposto per tutto il tempo della prestazione nelle condizioni predette un compenso la cui misura verrà determinata con accordi a livello regionale.' This national contract specifies neither an unconditional entitlement nor a rate. A separate regional agreement, not supplied here, determines the amount; a caller must provide any locally agreed payment."
     },
     {
       "id": "hazardous_work_wood",
@@ -422,11 +684,14 @@
         "section": "Art. 80"
       },
       "discriminant": "wood",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.hardship",
       "calculation": "hazardous_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 10% for hours actually worked in hazardous jobs."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_hazardous_text.py::test_wood_pays_only_stated_hazardous_hours",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_hazardous_text.py::test_stone_does_not_inherit_wood_hazardous_pay"
+      ],
+      "remediation": "Art. 80 permits offsetting an existing allowance for the same hazard and restricts outdoor height exposure to at least 4.50 metres."
     },
     {
       "id": "health_fund_sanarti_employer",
@@ -439,9 +704,9 @@
       "discriminant": "sanarti_employer",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
       "calculation": "health_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add SAN.ARTI EUR 10.42 employer contribution twelve times, eligibility by contract duration."
+      "remediation": "Art. 18, 2014 CCNL PDF p. 18: \"Con pari decorrenza è attivato un contributo a carico dell'azienda pari a 10,42 euro mensili per 12 mensilità.\" This is an employer-to-fund payment, not a worker's gross wage. The separate EAR for non-enrolment is still open."
     },
     {
       "id": "health_fund_sanarti_nonmember",
@@ -452,11 +717,32 @@
         "section": "Art. 18"
       },
       "discriminant": "sanarti_nonmember",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
       "calculation": "health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add alternative EUR 25 x 13 to non-enrolled workers without double counting bilateral alternative."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_non_enrolled_sanarti_employee_receives_25_euros",
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_sanarti_alternative_on_thirteenth",
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_sanarti_fixed_term_requires_twelve_months_in_original_contract"
+      ],
+      "remediation": "Art. 18 is silent on TFR for the EUR 25 EAR; the rule excludes it by analogy with Art. 17, while inclusion adds EUR 325 yearly to the TFR base."
+    },
+    {
+      "id": "health_fund_sanarti_unstated",
+      "institute": "health_fund",
+      "variant": "sanarti_unstated",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "sanarti_unstated",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.health_funds",
+      "calculation": "health_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_unspecified_sanarti_enrolment_is_incomplete_not_free"
+      ],
+      "remediation": "The caller must distinguish SAN.ARTI. enrollment from nonenrollment: Art. 18 charges EUR 10.42 for 12 pays or EUR 25 for 13 pays."
     },
     {
       "id": "holiday_pay_abolished_november_fourth",
@@ -467,11 +753,48 @@
         "section": "Art. 36"
       },
       "discriminant": "abolished_november_fourth",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sunday_holidays",
       "calculation": "holiday_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay former 4 November holiday as Sunday-coincident holiday when applicable."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
+      ],
+      "remediation": "Art. 36 also grants 32 hours of replacement permits for four abolished holidays; the Sunday-quota test does not check their accrual."
+    },
+    {
+      "id": "holiday_work_stone_ordinary",
+      "institute": "holiday_work",
+      "variant": "stone_ordinary",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "stone_ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[5-118.53]"
+      ],
+      "remediation": "Art. 29 bis makes the largest of overlapping night, festive and overtime premiums absorb the others; the test has only ordinary festive hours."
+    },
+    {
+      "id": "holiday_work_wood_ordinary",
+      "institute": "holiday_work",
+      "variant": "wood_ordinary",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 29"
+      },
+      "discriminant": "wood_ordinary",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[D-105.55]"
+      ],
+      "remediation": "Art. 29 sets 60% for festive night overtime, not cumulative ordinary holiday and night premiums; the test checks only 40% holiday work."
     },
     {
       "id": "marriage_leave_all",
@@ -484,9 +807,9 @@
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "marriage_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 15 calendar days, 80 paid hours net of INPS."
+      "remediation": "Art. 50, 2014 CCNL PDF p. 50: \"un congedo matrimoniale di 15 giorni consecutivi di calendario remunerati con la retribuzione di fatto (pari ad 80 ore) comprensiva di quanto corrisposto dall'INPS\": paid leave of a monthly-paid worker, with the INPS share included rather than added; the monthly wage and accruals continue without a separate additional wage item. Eligibility is expressly limited to a worker NOT in probation (\"non in prova\"); caller must not attribute the contractual 80 paid hours during probation. No contractual marriage-leave payment is due in probation; wages for time actually worked are unaffected."
     },
     {
       "id": "maternity_supplement_100_net",
@@ -497,11 +820,30 @@
         "section": "Art. 51"
       },
       "discriminant": "supplement_100_net",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.parental_hourly",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer maternity top-up to 100% net over five months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_maternity_top_up_six_texts.py::test_the_top_up_lasts_five_months[legno-lapidei-artigianato-confartigianato]"
+      ],
+      "remediation": "100% for five months of the calendar from the first day of the leave."
+    },
+    {
+      "id": "military_recall_suspended_job",
+      "institute": "military_recall",
+      "variant": "suspended_job",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 74"
+      },
+      "discriminant": "suspended_job",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_recall_text.py::test_wood_recall_to_arms_keeps_statutory_indemnity"
+      ],
+      "remediation": "Art. 74 preserves the job if the recalled worker returns within 30 days; the five-day recall test does not exercise that return deadline."
     },
     {
       "id": "night_work_stone_nonshift",
@@ -514,9 +856,11 @@
       "discriminant": "stone_nonshift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add lapidei-specific non-shift night rate of 50%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[5-39.51]"
+      ],
+      "remediation": "Art. 29 bis defines night as 22:00 to 06:00; the eight-hour nonshift test does not check a shift crossing either boundary."
     },
     {
       "id": "night_work_stone_shift",
@@ -529,9 +873,11 @@
       "discriminant": "stone_shift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Distinguish lapidei night shift at 18% from ordinary night work at 50%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[5-14.22]"
+      ],
+      "remediation": "Art. 29 bis pays 18% for rotating nights and 50% otherwise; the shift test does not check mixed night and festive hours."
     },
     {
       "id": "night_work_wood_regular",
@@ -544,9 +890,11 @@
       "discriminant": "wood_regular",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify wood 35% night work separately from night-shift 25%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[D-26.39]"
+      ],
+      "remediation": "Art. 29 sets 35% for ordinary night work and 50% for night overtime; the test does not cross the overtime threshold."
     },
     {
       "id": "night_work_wood_shift",
@@ -559,9 +907,45 @@
       "discriminant": "wood_shift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test wood shift night premium of 25%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[D-18.85]"
+      ],
+      "remediation": "Art. 29 pays rotating-night hours at 25%; the test does not exercise a partly daytime rotating shift."
+    },
+    {
+      "id": "ordinary_sunday_lapidei_alternative_rest",
+      "institute": "ordinary_sunday",
+      "variant": "lapidei_alternative_rest",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 29 bis"
+      },
+      "discriminant": "lapidei_alternative_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[5]"
+      ],
+      "remediation": "Art. 29 bis distinguishes an ordinary Sunday with weekly rest elsewhere from festive work with compensatory rest at 12%; keep those facts distinct."
+    },
+    {
+      "id": "ordinary_sunday_legno_alternative_rest",
+      "institute": "ordinary_sunday",
+      "variant": "legno_alternative_rest",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 29"
+      },
+      "discriminant": "legno_alternative_rest",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[D]"
+      ],
+      "remediation": "Art. 29 excludes Sunday work from festive pay if weekly rest is on another day; the caller must identify the actual weekly rest day."
     },
     {
       "id": "overtime_stone_sixth_day",
@@ -574,9 +958,29 @@
       "discriminant": "stone_sixth_day",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement first two sixth-day hours at 28%, following at 50%, with stone discriminant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_sixth_day_overtime"
+      ],
+      "remediation": "Art. 29 bis pays the first two sixth-day overtime hours at 28% and later ones at 50%; the four-hour test does not check the 2-hour boundary alone."
+    },
+    {
+      "id": "overtime_wood_41_to_44",
+      "institute": "overtime",
+      "variant": "wood_41_to_44",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 27"
+      },
+      "discriminant": "wood_41_to_44",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_first_four_extra_weekday_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
+      ],
+      "remediation": "Art. 27 sets 25% through weekly hour 44; the test starts at 40 and does not exercise an event spanning the 44-hour boundary."
     },
     {
       "id": "overtime_wood_weekday",
@@ -589,9 +993,14 @@
       "discriminant": "wood_weekday",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add exact payroll calculation test for 28% wood overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_weekday_overtime",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_first_four_extra_weekday_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_after_forty_four_weekday_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
+      ],
+      "remediation": "Art. 29 caps exceptional overtime at 250 hours yearly and requires recovery of one third in unpaid eight-hour rest blocks; tests check pay only."
     },
     {
       "id": "paid_break_wood_shift",
@@ -604,9 +1013,9 @@
       "discriminant": "wood_shift",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "paid_break",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid 30-minute meal break for uninterrupted 8h shifts."
+      "remediation": "Art. 40, 2014 CCNL PDF p. 37: \"Ai lavoratori che effettuano l'orario continuo di 8 ore giornaliere è concesso un riposo retribuito di mezz'ora per consumare il pasto.\" Paid time within the ordinary monthly wage; there is no separate amount to add to a monthly-paid worker's payroll."
     },
     {
       "id": "paid_break_wood_shortened",
@@ -619,9 +1028,9 @@
       "discriminant": "wood_shortened",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "paid_break",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Support exceptional mutually agreed 15-minute paid break."
+      "remediation": "Art. 31, 2014 CCNL PDF p. 33: \"tale pausa potrà essere ridotta eccezionalmente, di comune accordo, a 15 minuti retribuiti.\" This is paid time within the ordinary monthly wage, not an additional wage item."
     },
     {
       "id": "paid_leave_abolished_holidays",
@@ -632,11 +1041,13 @@
         "section": "Art. 36"
       },
       "discriminant": "abolished_holidays",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue four eight-hour former-holiday leave blocks and pay unused balance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
+      ],
+      "remediation": "Art. 36 grants replacement permits in twelfths on hiring and leaving; the test pays a full prior-year balance but does not check a partial year."
     },
     {
       "id": "paid_leave_stone_rol_16_hours",
@@ -647,11 +1058,31 @@
         "section": "Art. 27 bis"
       },
       "discriminant": "stone_rol_16_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue 16 hours annually for stone workers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[lapidei-5]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
+      ],
+      "remediation": "Art. 27 bis credits a twelfth only when the month's service exceeds 15 days; the stone test checks a full-year rate, not day 15 versus 16."
+    },
+    {
+      "id": "paid_leave_termination_rol",
+      "institute": "paid_leave",
+      "variant": "termination_rol",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 37"
+      },
+      "discriminant": "termination_rol",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.termination",
+      "calculation": "paid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid"
+      ],
+      "remediation": "Art. 37 allows unused wood permits to be paid by 31 January or managed through the individual hours bank; the test checks resignation cash only."
     },
     {
       "id": "paid_leave_wood_rol_16_hours",
@@ -662,11 +1093,31 @@
         "section": "Art. 37"
       },
       "discriminant": "wood_rol_16_hours",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permits",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue wood 16 hours ROL annually with twelfths and settlement in January."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
+      ],
+      "remediation": "Art. 37 permits unused wood hours to enter the individual hours bank instead of January payment; the test covers payment only."
+    },
+    {
+      "id": "paid_leave_wood_rol_january_settlement",
+      "institute": "paid_leave",
+      "variant": "wood_rol_january_settlement",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Arts. 34 and 37 PDF pp. 35-36"
+      },
+      "discriminant": "wood_rol_january_settlement",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_wood_rol_january_settlement_default"
+      ],
+      "remediation": "2014 Art. 37 PDF p. 36: \"nel caso essi non siano del tutto o in parie utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo oppure gestiti secondo quanto previsto dall'art 34\". January settlement by default, EUR 153.80 for 16h at wood D with three steps. Worker choice of the bank is not computed unless the caller moves the hours."
     },
     {
       "id": "part_time_elastic_eight_percent",
@@ -679,9 +1130,12 @@
       "discriminant": "elastic_eight_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 8% elastic-time premium."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_relocated_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_relocated_hours"
+      ],
+      "remediation": "Art. 53(b) requires written consent and five working days' notice before relocating hours; the eight-hour premium tests do not supply those facts."
     },
     {
       "id": "part_time_proportional_all_institutes",
@@ -694,9 +1148,11 @@
       "discriminant": "proportional_all_institutes",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Test prorating of all contractual paid entitlements for horizontal, vertical and mixed schedules."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_part_time_text.py::test_wood_part_time_base_salary_is_proportional"
+      ],
+      "remediation": "Art. 53(a), 2014 CCNL PDF p. 51: \"Il trattamento economico e tutti gli istituti contrattuali sono proporzionati all'orario concordato\"; a 20/40 weekly-hours run is verified for wood D base pay."
     },
     {
       "id": "part_time_supplementary_ten_percent",
@@ -709,9 +1165,12 @@
       "discriminant": "supplementary_ten_percent",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part-time supplement 10% up to 25% of annual ordinary hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_supplementary_hours",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_supplementary_hours"
+      ],
+      "remediation": "The rule reads Art. 53(c)'s annual 25% ceiling as 520 full-time hours; an alternative uses a 20-hour part-timer's 260 hours."
     },
     {
       "id": "piecework_homeworkers",
@@ -722,11 +1181,14 @@
         "section": "Art. 56 comma 5"
       },
       "discriminant": "homeworkers",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.home_work",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add homeworker 22% substitution for leave, holidays and thirteenth; 2% expenses and 7.4% TFR."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_work_text.py::test_wood_home_worker_receives_indirect_pay_and_expenses",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_work_text.py::test_stone_cannot_receive_wood_home_worker_clause"
+      ],
+      "remediation": "Art. 56(5) also specifies a 7.4% monthly TFR accrual on home-work earnings; the test checks allowances and a TFR item but not later revaluation."
     },
     {
       "id": "piecework_wood_minimum_five_percent",
@@ -737,11 +1199,165 @@
         "section": "Art. 46"
       },
       "discriminant": "wood_minimum_five_percent",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_piecework_text.py::test_wood_piecework_floor_not_stone"
+      ],
+      "remediation": "Art. 46 PDF p. 45: Le tariffe di cottimo devono essere fissate dall'impresa in modo di garantire all'operaio di normale capacità ed operosità il conseguimento di un utile di cottimo non inferiore al 5% del minimo di paga tabellare. Only letter levels participate; numeric stone levels are excluded."
+    },
+    {
+      "id": "prior_service_2018",
+      "institute": "prior_service",
+      "variant": "year_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(5) PDF p. 5"
+      },
+      "discriminant": "2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_prior_service_text.py::test_documented_prior_service_starts_in_credited_semester"
+      ],
+      "remediation": "2018 renewal Art. 56(5) PDF p. 5: \"Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.\" Apprentice.months_elapsed includes documented service at another employer in the same duties with a gap of at most twelve months; the caller attests eligibility. Wood D with 12 credited months pays 75% of EUR 1,639.71 = EUR 1,229.78, EUR 81.98 more than 70%."
+    },
+    {
+      "id": "probation_exit_lapidei_no_notice",
+      "institute": "probation_exit",
+      "variant": "lapidei_no_notice",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 25 bis"
+      },
+      "discriminant": "lapidei_no_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[lapidei-5]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[lapidei-5]"
+      ],
+      "remediation": "Art. 25 bis suspends stone probation during illness or injury up to the job-retention limit; the immediate-exit tests do not exercise suspension."
+    },
+    {
+      "id": "probation_exit_legno_impiegato_later",
+      "institute": "probation_exit",
+      "variant": "wood_impiegato_later",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 25 PDF p. 30"
+      },
+      "discriminant": "wood_impiegato_later",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.legno.probation_exit",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_probation_settlement_text.py::test_wood_impiegato_probation_end"
+      ],
+      "remediation": "2014 art. 25 PDF p. 30: \"In tutti gli altri casi l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso, a seconda che il licenziamento o le dimissioni avvengano entro la prima o entro la seconda quindicina del mese stesso.\" After two months A/AS, after one month B/C; not for stone."
+    },
+    {
+      "id": "probation_exit_legno_no_notice",
+      "institute": "probation_exit",
+      "variant": "legno_no_notice",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 25"
+      },
+      "discriminant": "legno_no_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[legno-D]",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[legno-D]"
+      ],
+      "remediation": "Art. 25 requires written probation for wood office workers and bars renewal; the exit tests supply an end date without testing those conditions."
+    },
+    {
+      "id": "reinsertion_sickness_70_days_2018",
+      "institute": "reinsertion_sickness",
+      "variant": "year_70_days_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "New reinsertion article PDF p. 20"
+      },
+      "discriminant": "70_days_2018",
+      "rule": "not_applicable",
+      "calculation": "sickness",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Add piecework floor 5% above contractual minimum."
+      "remediation": "NOTICE: New reinsertion article, 2018 renewal PDF p. 20: \"E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).\" The engine cannot select a comporto from the reinsertion contract type; enforce 70 cumulative days and equal-category sick pay outside payroll (coverage.notes). Ordinary 365 days instead of 70 is 295 days too long. At wood D January 2026 a full additional month at the contractual minimum is EUR 1,639.71 before INPS offsets."
+    },
+    {
+      "id": "relocation_stone_permanent",
+      "institute": "relocation",
+      "variant": "stone_permanent",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 48 bis"
+      },
+      "discriminant": "stone_permanent",
+      "rule": "not_applicable: only temporary missions are governed",
+      "calculation": "relocation",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 48 bis, signed 2014 CCNL PDF p. 46: \"I lavoratori che per ragioni di lavoro siano inviati fuori dei limiti del comune in cui ha sede l'impresa avranno diritto al rimborso delle spese di viaggio, vitto e alloggio\". This is the temporary travel clause, not an employer-directed permanent change of workplace; the signed agreement states no national relocation payment for this sector. The 2024 violence-leave transfer is a separate protected right, not a general relocation allowance."
+    },
+    {
+      "id": "relocation_wood_permanent",
+      "institute": "relocation",
+      "variant": "wood_permanent",
+      "source": {
+        "document_id": "cnel-83-legno-lapidei-2014",
+        "section": "Art. 48"
+      },
+      "discriminant": "wood_permanent",
+      "rule": "not_applicable: only temporary missions are governed",
+      "calculation": "relocation",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 48, signed 2014 CCNL PDF p. 46: \"AI lavoratore comandato a prestare la sua opera fuori dal luogo ove normalmente svolge la sua attività compete:\". This is the temporary travel clause, not an employer-directed permanent change of workplace; the signed agreement states no national relocation payment for this sector. The 2024 violence-leave transfer is a separate protected right, not a general relocation allowance."
+    },
+    {
+      "id": "renewal_2024_pre_tranche_minima",
+      "institute": "renewal_minimum",
+      "variant": "year_2024_pre_tranche",
+      "source": {
+        "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+        "section": "Nuovo Art. 44, pre-renewal tabular minima PDF pp. 2, 5, 7, 10"
+      },
+      "discriminant": "sector and level before the first tranche",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.renewals",
+      "calculation": "renewal_minimum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[D-legno-1494.71-1549.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[5-lapidei-1573.71-1628.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[D-legno_pmi-1505.71-1560.71]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[5-lapidei_pmi-1584.71-1639.71]"
+      ],
+      "remediation": "Art. 44's printed prior column ends on 29 February 2024; the first EUR 55 level D or 5 increase starts 1 March 2024."
+    },
+    {
+      "id": "resignation_just_cause_notice",
+      "institute": "termination_notice",
+      "variant": "resignation_just_cause",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 86 PDF p. 69"
+      },
+      "discriminant": "resignation_just_cause",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_just_cause_resignation_receives_notice_indemnity"
+      ],
+      "remediation": "The caller must state just cause separately from resignation; the test uses wood D only and does not exercise the stone notice bands."
     },
     {
       "id": "seniority_apprentice_from_2025",
@@ -752,11 +1368,14 @@
         "section": "Art. 55, comma 21"
       },
       "discriminant": "apprentice_from_2025",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.apprentice_amount",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support biennial apprentice EUR 8 scatto from Jan 2025 for existing apprentices."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[D-legno-gruppo_2_legno]",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[5-lapidei-gruppo_2_lapidei]"
+      ],
+      "remediation": "The 2024 renewal grants EUR 8 per apprentice step from 1 January 2025, including ongoing contracts; the test checks only a 26-month first step."
     },
     {
       "id": "seniority_stone_level_five_post_2025",
@@ -786,9 +1405,11 @@
       "discriminant": "stone_maxed_2024",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add stone 2024 maxed-out cohort EUR 5 adjustment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_maxed_steps_text.py::test_stone_maxed_five_steps_adds_once"
+      ],
+      "remediation": "2024 signed renewal Art. 45 bis, PDF p. 5: \"Ai lavoratori che hanno raggiunto il numero massimo di scatti previsti alla data del 31 dicembre 2024 verrà risconosciuto esclusivamente un aumento di 5 euro sull’ultimo scatto maturato.\" The caller checks that five steps were reached by 31 December 2024 and states the EUR 5 as IndividualElement(\"scatto_maxed_2024\", Decimal(5), absorbable=False). It is not automatically generated by the seniority field; omitting the input underpays EUR 5 per month. Existing pre-2025 steps are priced at maturity."
     },
     {
       "id": "seniority_stone_other_post_2025",
@@ -801,9 +1422,11 @@
       "discriminant": "stone_other_post_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify other six stone rates and pre-2025 transition."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[5-lapidei-28.25]"
+      ],
+      "remediation": "Art. 45 bis raises newly matured stone level 5 steps to EUR 12.75 from January 2025; the test samples only retained older steps."
     },
     {
       "id": "seniority_wood_maxed_2024",
@@ -816,9 +1439,11 @@
       "discriminant": "wood_maxed_2024",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 2024 maxed-out cohort special increment EUR 5 and historical scatti."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_maxed_steps_text.py::test_wood_maxed_five_steps_adds_once"
+      ],
+      "remediation": "2024 signed renewal Art. 45, PDF p. 4: \"Ai lavoratori che hanno raggiunto il numero massimo di scatti previsti alla data del 31 dicembre 2024 verrà risconosciuto esclusivamente un aumento di 5 euro sull'ultimo scatto maturato.\" The caller checks that five steps were reached by 31 December 2024 and states the EUR 5 as IndividualElement(\"scatto_maxed_2024\", Decimal(5), absorbable=False). It is not automatically generated by the seniority field; omitting the input underpays EUR 5 per month. Existing pre-2025 steps are priced at maturity."
     },
     {
       "id": "seniority_wood_other_post_2025",
@@ -831,9 +1456,11 @@
       "discriminant": "wood_other_post_2025",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.amount_by_level",
       "calculation": "seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Wood 3-decimal rates differ from rounded bundle (AS 20.494 versus 20.49, D 14.296 versus 14.30); preserve contract precision and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[D-legno-32.89]"
+      ],
+      "remediation": "Art. 45 raises a newly matured wood D step to EUR 14.296 from January 2025; the test covers only earlier step cohorts."
     },
     {
       "id": "sickness_apprentice_stone",
@@ -844,11 +1471,14 @@
         "section": "Art. 55, comma 13"
       },
       "discriminant": "apprentice_stone",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.apprentice_sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Cap stone apprentice sickness at 180 days; nine-month comporto in 18."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[operaio-lapidei-18]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[impiegato-lapidei-18]"
+      ],
+      "remediation": "Art. 55(13) retains a stone apprentice's job for nine months within 18 after recurrent sickness; the test uses a single 200-day episode."
     },
     {
       "id": "sickness_apprentice_wood",
@@ -859,11 +1489,14 @@
         "section": "Art. 55, comma 13"
       },
       "discriminant": "apprentice_wood",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.apprentice_sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Cap apprentice sickness integration at 180 days; wood comporto nine months in 12."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[operaio-legno-12]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[impiegato-legno-12]"
+      ],
+      "remediation": "Art. 55(13) retains a wood apprentice's job for nine months within 12 after relapse; the test does not check multiple episodes."
     },
     {
       "id": "sickness_serious_illness",
@@ -871,14 +1504,19 @@
       "variant": "serious_illness",
       "source": {
         "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
-        "section": "Art. 49, comporto grave infermità"
+        "section": "Art. 49, 2014 p. 50; 2022 renewal p. 7"
       },
       "discriminant": "serious_illness",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules.serious_day_bands",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules.serious_therapy_provenance",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement extended 12-month job preservation and do not substitute the unsupported 50% late-sickness band."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_therapy_late_pay_and_2014_other_grave_comporto[legno-0.34]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_therapy_late_pay_and_2014_other_grave_comporto[lapidei-0.45]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_certified_therapy_includes_apprentices[legno]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_certified_therapy_includes_apprentices[lapidei]"
+      ],
+      "remediation": "The 2022 Art. 49 therapy rate requires certified grave oncological disease needing life-saving therapy; the tests use preclassified episode flags."
     },
     {
       "id": "sickness_stone_impiegati",
@@ -891,9 +1529,11 @@
       "discriminant": "stone_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add lapidei impiegato special 45% late sick allowance and exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[lapidei-0.45]"
+      ],
+      "remediation": "Art. 49 pays stone clerks full gross for six months and 45% of net for at most 90 later days; the test checks the day 180 to 181 switch only."
     },
     {
       "id": "sickness_stone_operai",
@@ -906,9 +1546,11 @@
       "discriminant": "stone_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collected test only checks returned category rate; must test >6 day carenza and net basis to mark implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[lapidei-6-7-0.45]"
+      ],
+      "remediation": "Art. 49 pays stone manual workers the first three days only if illness exceeds six days; the test does not check a second illness in the 24-month window."
     },
     {
       "id": "sickness_wood_impiegati",
@@ -921,9 +1563,11 @@
       "discriminant": "wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test full gross pay first six months and 34% net through day 270."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[legno-0.34]"
+      ],
+      "remediation": "Art. 49 sets wood office pay to 34% net after day 180 for at most 90 days; the test does not exercise day 271."
     },
     {
       "id": "sickness_wood_operai",
@@ -936,9 +1580,11 @@
       "discriminant": "wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test conditional carenza >7 days, net integration to day 180 and 34% through day 270."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[legno-7-8-0.34]"
+      ],
+      "remediation": "Art. 49 pays wood manual waiting days only when illness exceeds seven days; the test does not check multiple spells in 18 months."
     },
     {
       "id": "study_leave_courses",
@@ -951,9 +1597,9 @@
       "discriminant": "courses",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
       "calculation": "study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement study leave pool and 150h per three years; 200h compulsory school."
+      "remediation": "Art. 58, 2014 CCNL PDF p. 62: \"Il lavoratore potrà richiedere permessi retribuiti per un massimo di 150 (centocinquanta) ore di un triennio\" and \"Per i lavoratori che frequentino i corsi per la scuola d' obbligo il monte ore pro-capite previsto è di 200.\" Paid leave for a monthly-paid worker preserves the monthly wage; the employer controls eligibility and the pool, with no separate payroll amount."
     },
     {
       "id": "study_leave_exam_days",
@@ -966,9 +1612,9 @@
       "discriminant": "exam_days",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "study_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid days for exams separate from course-hour pool."
+      "remediation": "Art. 57, 2014 CCNL PDF pp. 61-62: \"I lavoratori studenti, compresi quelli universitari, che devono sostenere prova di esame, hanno diritto a fruire di permessi giornalieri retribuiti.\" A paid absence of a monthly-paid worker, without a separate amount beyond continuing monthly pay."
     },
     {
       "id": "sunday_holiday_coincident_sunday",
@@ -981,9 +1627,12 @@
       "discriminant": "coincident_sunday",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute extra daily pay for holiday falling on Sunday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
+      ],
+      "remediation": "Art. 35 also adds a day's pay when the local patron holiday falls on Sunday, except when it meets a compensatory rest day."
     },
     {
       "id": "sunday_holiday_stone_worked",
@@ -996,9 +1645,12 @@
       "discriminant": "stone_worked",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement lapidei holiday 50%, holiday with compensatory rest 12%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[5-118.53]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_festive_work_with_compensatory_rest"
+      ],
+      "remediation": "Art. 29 bis gives 12% for festive work with compensatory rest rather than 50% ordinary festive pay; the caller must identify that rest."
     },
     {
       "id": "sunday_holiday_wood_worked",
@@ -1011,9 +1663,11 @@
       "discriminant": "wood_worked",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test 40% holiday and 50% holiday overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[D-105.55]"
+      ],
+      "remediation": "Art. 29 does not treat an ordinary Sunday shift as festive when weekly rest falls elsewhere; the test only works the actual rest Sunday."
     },
     {
       "id": "supplementary_pension_employer_employee",
@@ -1024,11 +1678,48 @@
         "section": "Art. 77"
       },
       "discriminant": "employer_employee",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute Fon.Te. 1% employer and 1% employee contributions on table pay, plus TFR choice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[D-legno-16.75-1.68]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[5-lapidei-17.63-1.76]"
+      ],
+      "remediation": "Art. 77 calculates each 1% Fon.Te. share on tabular pay, not gross earnings; the test does not cover a worker contribution above 1%."
+    },
+    {
+      "id": "supplementary_pension_without_enrolment",
+      "institute": "supplementary_pension",
+      "variant": "without_enrolment",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 77"
+      },
+      "discriminant": "without_enrolment",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.employer_funds",
+      "calculation": "supplementary_pension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_without_worker_enrolment_does_not_withhold_contributions"
+      ],
+      "remediation": "The caller must state Fon.Te. enrollment before withholding either 1% share or transferring TFR; the test has no worker election."
+    },
+    {
+      "id": "suspension_progression_2018",
+      "institute": "suspension_progression",
+      "variant": "year_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 56(7) PDF p. 6"
+      },
+      "discriminant": "2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_prior_service_text.py::test_suspension_months_remain_useful_for_pay_progression"
+      ],
+      "remediation": "2018 renewal Art. 56(7) PDF p. 6: \"| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.\" Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario."
     },
     {
       "id": "termination_notice_stone_all",
@@ -1041,9 +1732,11 @@
       "discriminant": "stone_all",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Validate revised stone levels 1-7 notice and use exact output scenario; collected mutation test not sufficient for all categories."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_seventh_level_notice_is_working_days"
+      ],
+      "remediation": "The 2024 Art. 99 makes level 7 notice 15 working days; the test models three five-day weeks and does not cover a holiday within notice."
     },
     {
       "id": "termination_notice_wood_impiegati",
@@ -1056,9 +1749,11 @@
       "discriminant": "wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 2014 impiegato seniority bands and any 2022 overrides."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_office_notice_starts_on_half_month"
+      ],
+      "remediation": "Art. 86 starts wood office notice at midmonth or month-end; the test starts after 10 March but does not exercise a notice at month-end."
     },
     {
       "id": "termination_notice_wood_operai",
@@ -1071,9 +1766,11 @@
       "discriminant": "wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "2024 revised notice table OCR imperfect; verify all levels by manual inspection and test exact notice bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_manual_notice_can_start_any_day"
+      ],
+      "remediation": "The 2024 Art. 91 grants wood F 15 days instead of level D's one month; the any-day start test covers D only."
     },
     {
       "id": "termination_tfr_stone_legacy",
@@ -1086,9 +1783,9 @@
       "discriminant": "stone_legacy",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Support legacy pre-1990 TFR terms or record evidence of exclusion of historic cohorts."
+      "remediation": "2014 signed CCNL art. 100 PDF p. 74: \"Per l'anzianità precedentemente al 31 dicembre 1989 valgono, in ogni caso, Je norme contrattuali\". This reserves pre-1990 already accrued entitlements under other applicable agreements; it specifies no rate for work performed today. A 2026 hire's accrual is statutory 1/13.5 as exercised by tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_stone_legacy_rule_does_not_change_2026_accrual. Any historical balance must be supplied by the caller, not reconstructed from this text."
     },
     {
       "id": "termination_tfr_wood_impiegati",
@@ -1101,9 +1798,11 @@
       "discriminant": "wood_impiegati",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify TFR base and accrual for impiegati with exact payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_wood_tfr_includes_the_earned_thirteenth_at_full_rate[office]"
+      ],
+      "remediation": "Art. 87 counts 15 or more days of a year fraction as a full month for TFR; the test uses a full three-month employment period."
     },
     {
       "id": "termination_tfr_wood_operai",
@@ -1116,9 +1815,11 @@
       "discriminant": "wood_operai",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement historic TFR cohort entitlements and test post-1990 30/30 rate."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_wood_manual_post_1990_full_thirtieths"
+      ],
+      "remediation": "2014 signed CCNL art. 92 PDF p. 72: '- 30/30 della retribuzione giobale di fatto.' For service earned from 1 January 1990 the full annual continuous pay divided by 13.5 applies. Older accrued balances are not recalculated; caller must state historical entitlement as an individual balance."
     },
     {
       "id": "thirteenth_month_all",
@@ -1146,11 +1847,13 @@
         "section": "Art. 34 bis"
       },
       "discriminant": "stone_individual",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.leave_rules.banked_overtime",
       "calculation": "time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement optional stone hours bank, 4% extra leave and 12-month cash settlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_bank_text.py::test_stone_individual_bank"
+      ],
+      "remediation": "2014 signed CCNL Art. 34 bis PDF p. 35: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore permesso retribuito pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. December settlement is a declared reading, earlier than the 12-month individual deadline; monthly rate depends on the hours actually converted."
     },
     {
       "id": "time_bank_wood_individual",
@@ -1161,11 +1864,13 @@
         "section": "Arts. 33-34"
       },
       "discriminant": "wood_individual",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.banked_overtime",
       "calculation": "time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement optional overtime bank with 4% added paid rest and 12-month settlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_bank_text.py::test_wood_individual_bank"
+      ],
+      "remediation": "2014 signed CCNL Art. 33 PDF p. 34: \"Il lavoratore che accetta questa modalità di recupero delle ore supplementari e straordinarie ha diritto al riconoscimento di un'ulteriore quantità di ore di permesso retribuite pari al 4% delle ore accumulate come previsto dal comma precedente.\" The worker opts in by a signed agreement, stated by OvertimeEvent.banked. December settlement is a declared reading, earlier than the 12-month individual deadline; monthly rate depends on the hours actually converted."
     },
     {
       "id": "tools_allowance_wood_personal_tools",
@@ -1178,9 +1883,9 @@
       "discriminant": "wood_personal_tools",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "tools_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Allow territorial amount for personally supplied tools."
+      "remediation": "Art. 79, 2014 CCNL PDF p. 67: \"una indennità di consumo ferri la cui misura verrà stabilita dalle Organizzazioni territoriali.\" The national agreement provides no amount; this is a locally negotiated reimbursement for personal tools, not a computable national wage rate."
     },
     {
       "id": "travel_allowance_stone_overnight",
@@ -1193,9 +1898,11 @@
       "discriminant": "stone_overnight",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle routes lapidei trip and test checks 24h threshold and TFR exclusion, but not actual 20% daily rate; add numerical test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_overnight_daily_allowance"
+      ],
+      "remediation": "Art. 48 bis pays 20% daily only when a mission exceeds 24 hours; test 25 hours but not exactly 24, and keep expense refunds separate."
     },
     {
       "id": "travel_allowance_wood_day",
@@ -1208,9 +1915,11 @@
       "discriminant": "wood_day",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare travel hour and day supplement, verify wood exclusions for installation workers."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_day_trip_worked_hours"
+      ],
+      "remediation": "Art. 48(A) excludes external-installation firms from the 15% worked-hour allowance; the eight-hour day-trip test does not state that exception."
     },
     {
       "id": "travel_allowance_wood_overnight",
@@ -1223,9 +1932,82 @@
       "discriminant": "wood_overnight",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test overnight 20% daily, >month 15%, expense reimbursement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_overnight_daily_allowance"
+      ],
+      "remediation": "Art. 48(B) reduces the overnight daily allowance from 20% to 15% after a month away; the test checks only the initial daily amount."
+    },
+    {
+      "id": "una_tantum_2018",
+      "institute": "una_tantum",
+      "variant": "year_2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 44"
+      },
+      "discriminant": "2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_one_off_wood_and_stone",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
+      ],
+      "remediation": "2018 renewal Art. 44 PDF pp. 26-27: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal. 2018 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; no one-off-specific prior-payment input exists."
+    },
+    {
+      "id": "una_tantum_2022",
+      "institute": "una_tantum",
+      "variant": "year_2022",
+      "source": {
+        "document_id": "cnel-151126-legno-lapidei-2022",
+        "section": "Art. 44"
+      },
+      "discriminant": "2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2022_one_off_wood_and_stone",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2018_and_2022_one_off_on_exit"
+      ],
+      "remediation": "2022 renewal Art. 44 PDF pp. 7-8: \"Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.\" EUR 75 paid twice, with 70% for apprentices; worked fractions counted favourably as full months. The remaining EUR 75 is advanced at resignation or dismissal. 2022 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; no one-off-specific prior-payment input exists."
+    },
+    {
+      "id": "una_tantum_2024",
+      "institute": "una_tantum",
+      "variant": "year_2024",
+      "source": {
+        "document_id": "legno-lapidei-artigiani-rinnovo-2024",
+        "section": "Nuovo art. 44, PDF p. 7"
+      },
+      "discriminant": "2024",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.una_tantum",
+      "calculation": "una_tantum",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_wood_and_stone"
+      ],
+      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 130.00 at a full level; no one-off-specific prior-payment input exists."
+    },
+    {
+      "id": "union_dues_delegated_2022",
+      "institute": "union_dues",
+      "variant": "delegated_2022",
+      "source": {
+        "document_id": "cnel-151126-legno-lapidei-2022",
+        "section": "Art. 12 PDF p. 6"
+      },
+      "discriminant": "delegated_2022",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_union_dues_text.py::test_signed_delegation_withholds_the_stated_january_amount",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_union_dues_text.py::test_unknown_delegation_amount_blocks_withholding"
+      ],
+      "remediation": "2022 renewal Art. 12 PDF p. 6: \"La delega dovrà specificare le generalità del lavoratore, l’indicazione dell’organizzazione sindacale cui l’azienda dovrà versare il contributo nonché la misura dello stesso che è commisurato all’1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno.\" The caller supplies EUR 16.40 for wood D in January 2026 (1% of EUR 1,639.71). Withhold only when a delegation exists; ask for an unstated amount."
     },
     {
       "id": "union_leave_assembly_10_hours",
@@ -1238,9 +2020,9 @@
       "discriminant": "assembly_10_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 10 hours paid assembly time per year."
+      "remediation": "Art. 10, 2014 CCNL PDF p. 14: \"dieci ore annue di permessi retribuiti per ogni lavoratore dipendente, da usufruirsi collettivamente.\" Paid assembly time leaves a monthly-paid worker's monthly wage unchanged and creates no separate payroll amount."
     },
     {
       "id": "union_leave_union_officers",
@@ -1253,9 +2035,114 @@
       "discriminant": "union_officers",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Accrue paid union-officer leave with minimum 16h."
+      "remediation": "Art. 11, 2014 CCNL PDF p. 14: \"verranno concessi permessi retribuiti nella misura di 4 ore per dipendente con un minimo di 16 ore annue.\" Employer-managed paid union leave, without an additional wage item for a monthly-paid worker."
+    },
+    {
+      "id": "unpaid_absence_day",
+      "institute": "unpaid_absence",
+      "variant": "day",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 72"
+      },
+      "discriminant": "day",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_day_uses_worker_favourable_daily_divisor"
+      ],
+      "remediation": "The rule reads Art. 72 as monthly pay divided by 26 for a day; eight hourly deductions under Art. 42 would instead cost EUR 75.39, not EUR 63.07."
+    },
+    {
+      "id": "unpaid_absence_hour",
+      "institute": "unpaid_absence",
+      "variant": "hour",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 42; Art. 72"
+      },
+      "discriminant": "hour",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.absence_rules.hours",
+      "calculation": "unpaid_absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_hour_uses_174_hourly_divisor"
+      ],
+      "remediation": "Art. 42 fixes an hourly divisor of 174; the one-hour test does not cover a partial hour or a day reported as eight separate hours."
+    },
+    {
+      "id": "unpaid_leave_education_both_sectors",
+      "institute": "unpaid_leave",
+      "variant": "education_both_sectors",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 60 PDF pp. 62-63"
+      },
+      "discriminant": "education_both_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[lapidei-5]"
+      ],
+      "remediation": "Art. 60 limits training leave to 11 months over working life and requires five sector years plus two with the firm; the full-month test checks neither."
+    },
+    {
+      "id": "unpaid_leave_family_rehabilitation",
+      "institute": "unpaid_leave",
+      "variant": "family_rehabilitation_both_sectors",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 62 PDF p. 64; Arts. 68 and 69 bis PDF p. 65"
+      },
+      "discriminant": "family_rehabilitation_both_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[lapidei-5]"
+      ],
+      "remediation": "Art. 62 limits family rehabilitation leave to three months once per affected relative, with public-service attestations; the test uses one month."
+    },
+    {
+      "id": "unpaid_leave_rehabilitation",
+      "institute": "unpaid_leave",
+      "variant": "rehabilitation_both_sectors",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 62 PDF p. 64; Art. 69 bis PDF p. 65"
+      },
+      "discriminant": "rehabilitation_both_sectors",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules.ferie_accrual",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[lapidei-5]"
+      ],
+      "remediation": "Art. 62 grants job retention for treatment up to three years to permanent employees with public-service documentation; the test only suspends March accrual."
+    },
+    {
+      "id": "unpaid_leave_stone_personal_family",
+      "institute": "unpaid_leave",
+      "variant": "stone_personal_family",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Arts. 67 and 69 bis, PDF p. 65"
+      },
+      "discriminant": "documented and approved stone personal or family leave, caller states unpaid dates and accrual suspension",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.leave_rules.ferie_accrual",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_stone_personal_family_leave_excludes_ferie_and_tfr"
+      ],
+      "remediation": "Art. 67 requires written request and documented grave personal or family need; the full-month absence test does not state those conditions."
     },
     {
       "id": "violence_leave_additional_two_months",
@@ -1266,11 +2153,14 @@
         "section": "Nuovo articolo, congedi donne vittime di violenza"
       },
       "discriminant": "additional_two_months",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.gender_violence",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 2 extra months at 30% table pay excluding indirect/deferred pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[10]",
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[11]"
+      ],
+      "remediation": "The new 2024 article requires a certified protection path and excludes the 30% added-month indemnity from indirect and deferred benefits; tests check pay only."
     },
     {
       "id": "worker_category_stone_entry_seven",
@@ -1283,9 +2173,9 @@
       "discriminant": "stone_entry_seven",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[7].description",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement level 7 to 6 progression at 12 months."
+      "remediation": "Art. 24 bis, 2014 CCNL PDF p. 29: \"trascorsi 12 mesi di addestramento accederanno al 6° livello.\" This is placement in a grade after training, recorded in the worker's level by the employer; the payroll engine prices the level supplied, rather than deciding whether training has been completed."
     },
     {
       "id": "worker_category_wood_entry_f",
@@ -1298,9 +2188,9 @@
       "discriminant": "wood_entry_f",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[F].description",
       "calculation": "worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement automatic F to E progression after 12 months and 6-month language-course exception."
+      "remediation": "Art. 24, 2018 accord PDF p. 19: \"assunzione, decorsi i quali saranno automaticamente inquadrati nella categoria E.\" The six-month exception depends on a deposited language-course certificate; this is an employer-recorded level placement, not a payment separate from the chosen level's salary."
     },
     {
       "id": "working_hours_stone_standard",
@@ -1313,9 +2203,11 @@
       "discriminant": "stone_standard",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test 40-hour lapidei weekly schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[5-859.36]"
+      ],
+      "remediation": "Art. 27 bis normally distributes 40 hours over five days and needs a regional or territorial agreement for multiperiod scheduling; the test checks 20-hour pay."
     },
     {
       "id": "working_hours_wood_standard",
@@ -1328,9 +2220,11 @@
       "discriminant": "wood_standard",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
       "calculation": "working_hours",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify scheduled weekly hours and 5-day week against tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[D-819.86]"
+      ],
+      "remediation": "Art. 27 pays an 8% Saturday premium for up to four ordinary hours when a wood firm spreads its 40 hours over six days; the test checks half-time only."
     },
     {
       "id": "workplace_injury_wood_and_stone",
@@ -1341,11 +2235,43 @@
         "section": "Art. 49"
       },
       "discriminant": "wood_and_stone",
-      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules",
-      "calculation": "workplace_injury",
-      "state": "absent",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "src/ccnl_engine: workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_injury_full_pay_text.py::test_legno_and_lapidei"
+      ],
+      "remediation": "Recheck art. 49 at the next renewal"
+    },
+    {
+      "id": "y2014_union_renewal_fee",
+      "institute": "union_renewal_fee",
+      "variant": "y2014",
+      "source": {
+        "document_id": "cnel-ccnl-legno-lapidei-artigiani-2014",
+        "section": "Art. 13 PDF p. 14"
+      },
+      "discriminant": "y2014",
+      "rule": "not_applicable",
+      "calculation": "personal_withholding",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement INAIL-offset integration to 100% net from first day until clinical recovery."
+      "remediation": "Art. 13, 2014 PDF p. 14: \"le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2014\". A historical one-time June 2014 fee, subject to union membership and individual opt-out, is no longer due in the current payroll period; it must not be deducted from later pay."
+    },
+    {
+      "id": "y2018_union_renewal_fee",
+      "institute": "union_renewal_fee",
+      "variant": "y2018",
+      "source": {
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 13 PDF p. 25"
+      },
+      "discriminant": "y2018",
+      "rule": "not_applicable",
+      "calculation": "personal_withholding",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 13, 2018 PDF p. 25: \"le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018\". A historical one-time June 2018 fee, subject to union membership and individual opt-out, is no longer due in the current payroll period; it must not be deducted from later pay."
     }
   ]
 }

@@ -40,7 +40,8 @@ def seasonal_rate_issue(ctx: RunContext) -> CalculationIssue | None:
     rule = ccnl.parameters.seasonal_supplement
     if (
         rule is None
-        or rule.bands
+        or request.employer.subsector in rule.excluded_subsectors
+        or rule.bands_of(request.employer.subsector)
         or request.employer.seasonal_rate is not None
         or not seasonal_engagement(ccnl, request)
     ):

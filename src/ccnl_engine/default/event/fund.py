@@ -20,4 +20,13 @@ FUND_DEFAULTS: Mapping[str, FieldDefault] = {
         "di adesione contrattuale and a line the Cassa leaves out of its list "
         "are stated apart"
     ),
+    "BilateralFundEvent.employer_amount_taxable": absence_is_fact(
+        "a contribution of the employer that is no income of the worker; that of a "
+        "provincial Cassa extra legem of the operai agricoli is (Allegato 7)"
+    ),
+    "BilateralFundEvent.fund": absence_is_fact(
+        "a contribution of a fund the run does not pay; when the run pays funds "
+        "too, a notice names them, and a quota di adesione contrattuale without "
+        "its code is refused where the run withholds one"
+    ),
 }

@@ -6,6 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.inputs import Apprentice
+from ccnl_engine.employment.plan.rules import plan_months
 
 if TYPE_CHECKING:
     from ccnl_engine.period.requests import PeriodCalculationRequest
@@ -22,13 +23,17 @@ def credited_increment_months(
     The fractional credit is kept exact until compared to a whole-month
     threshold: floor(service + apprenticeship * share) gives the same
     threshold result without prescribing how the CCNL rounds the credit.
-    Other benefits still use the uncredited service months.
+    Other benefits still use the uncredited service months.  The months a
+    hire of a plan counts none for (``counted_after``) are taken off first.
 
     Returns:
         Months applicable to increments: the service months alone when the
         duration is unknown (a lower bound, reported as provisional), and
         ``None`` only without the ordinary seniority fact.
     """
+    late = plan_months(rules.counted_after, request.roles)
+    if months is not None and late is not None:
+        months = max(months - late, 0)
     if (
         months is None
         or rules.apprenticeship_credit_share is None

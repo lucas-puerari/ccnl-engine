@@ -94,13 +94,15 @@ def test_the_bands_of_each_work_kind() -> None:
 
 
 def test_the_daily_quota_and_the_sickness_chain() -> None:
-    """1/26 a day; 180 days in full, 50% to the 360th, over 18 months."""
+    """8/174 an absent day, 1/26 a sick one; 180 days in full, 50% to the 360th."""
     work = load_ccnl(_LAPIDEI).work_rules
     assert work is not None
     assert work.absence_rules is not None
-    assert work.absence_rules.daily_divisor_method == "by_26"
+    assert work.absence_rules.daily_divisor_method == "by_hourly"
+    assert work.absence_rules.daily_hours == 8
     sickness = work.sickness_rules
     assert sickness is not None
+    assert sickness.daily_divisor_method == "by_26"
     assert sickness.cumulation is not None
     (band,) = sickness.cumulation.bands
     assert (band.full_pay_days, band.comporto_days, band.pay_window_months) == (

@@ -14,9 +14,7 @@ from ccnl_engine.balance.obligation.models import (
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
 )
-from ccnl_engine.compensation.fixed_term.rules import overtime_tfr
 from ccnl_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
-from ccnl_engine.compensation.hourly.supplementary.rules import supplementary_tfr
 from ccnl_engine.compensation.meal.services import meal_benefit
 from ccnl_engine.compensation.meal.site.rules import site_meal_exempt
 from ccnl_engine.compensation.polling_duty.rules import polling_duty_terms
@@ -24,6 +22,7 @@ from ccnl_engine.contribution.additional_ivs.services import additional_ivs_posi
 from ccnl_engine.contribution.domestic.services import _domestic_hourly_rate
 from ccnl_engine.contribution.enam.services import enam_stipendio
 from ccnl_engine.contribution.fpls.services import fpls_days
+from ccnl_engine.contribution.occupational_fund.services import occupational_terms
 from ccnl_engine.contribution.special_fund.services import uplift_excluded
 from ccnl_engine.employment.spell.models import spell_days, unpaid_days_between
 from ccnl_engine.event.allocation.services import _process_events
@@ -45,10 +44,12 @@ from ccnl_engine.period.step.input.terms import (
     event_hourly_terms,
     presence_terms,
     standby_terms,
+    stretch_terms,
     travel_terms,
 )
 from ccnl_engine.regime.requirement.rules import worker_facts_of
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.severance.extra.rules import extra_tfr_quota
 from ccnl_engine.severance.provision.services import tfr_treasury_fund
 from ccnl_engine.sickness.services import sickness_terms
 from ccnl_engine.termination.notice.services import notice_terms
@@ -79,8 +80,7 @@ def variable_events(
     Returns:
         The event totals, and the items and entries of the events.
     """
-    request, opening = ctx.request, ctx.opening
-    var_pay = ctx.var_pay_rules
+    request, opening, var_pay = ctx.request, ctx.opening, ctx.var_pay_rules
     return _process_events(
         (*request.events, *meal_benefit(ctx)),
         ctx.cp,
@@ -117,32 +117,30 @@ def variable_events(
         notice=notice_terms(ctx),
         polling_duty=polling_duty_terms(ctx),
         cassa_edile_share=event_cassa_share(ctx),
+        substitute_room=ctx.substitute_room,
+        stretched=stretch_terms(ctx),
     )
 
 
 def _children_within_limit(ctx: RunContext) -> bool | None:
     """Return whether a child of the family is within the limit of art. 12 c. 2.
 
-    Only a fringe benefit reads it: a run without one does not load the
-    art. 12 rules for it.
+    Only a run with a fringe benefit loads the art. 12 rules.
 
     Returns:
-        ``None`` without a fringe benefit in the run, without a family
-        composition, or with a child whose own income is unknown and none
-        within the limit; ``False`` without a child.
+        ``None`` without a fringe benefit or a family composition, or with a
+        child of unknown income and none within the limit; ``False`` without one.
     """
-    request = ctx.request
-    family = request.family_composition
-    if family is None or not any(isinstance(e, FringeEvent) for e in request.events):
+    family, events = ctx.request.family_composition, ctx.request.events
+    if family is None or not any(isinstance(e, FringeEvent) for e in events):
         return None
     children = [
         d for d in family.dependents if d.relationship is DependentRelationship.CHILD
     ]
     if not children:
         return False
-    year = ctx.fiscal_year
-    rules = ctx.repo.load_family_deduction_rules(year)
-    return children_within_income_limit(children, rules.children, year)
+    rules = ctx.repo.load_family_deduction_rules(ctx.fiscal_year)
+    return children_within_income_limit(children, rules.children, ctx.fiscal_year)
 
 
 def _public_terms(ctx: RunContext) -> PublicTerms:
@@ -221,14 +219,18 @@ def amounts_input(
     return _AmountsInput(
         upcoming_elements=upcoming_elements,
         upcoming_substitute=upcoming_substitute,
+        substitute_pay=totals.renewal_taxed + totals.work_time_cap_used,
         monthly_gross=ctx.monthly_gross,
         in_kind=ctx.chain.in_kind_total,
-        tfr_excluded=inclusive_tfr_excluded(ctx.chain, ctx.proration),
+        tfr_excluded=inclusive_tfr_excluded(
+            ctx.chain, ctx.proration, ctx.regular_chain
+        ),
         event_inps_base=totals.inps_base - exempt,
         event_tfr_base=totals.tfr_base,
         event_irpef_base=totals.irpef_base - exempt,
         event_separate_base=totals.separate_irpef_base,
         event_apart_inps_base=totals.apart_inps_base,
+        event_figurative_pay=totals.figurative_pay,
         event_substitute_base=totals.substitute_base,
         opening=ctx.opening.cash,
         ytd_inps_base=ctx.ytd_inps_base,
@@ -254,10 +256,7 @@ def amounts_input(
         domestic_hourly_rate=_domestic_rate(ctx),
         eligible_work_days=spell_days(intake.spells),
         fixed_term_in_year=any(s.fixed_term for s in ctx.employment_spells),
-        extra_tfr_quota=overtime_tfr(
-            contract.ccnl, contract.level, request.events, contract.tctx.competence
-        )
-        + supplementary_tfr(ctx),
+        extra_tfr_quota=extra_tfr_quota(ctx),
         period_days=_period_days(ctx),
         fpls_days=fpls_days(ctx),
         recovery_plan=trattamento,
@@ -277,6 +276,8 @@ def amounts_input(
         tfr_treasury_fund=tfr_treasury_fund(ctx),
         public=_public_terms(ctx),
         assistance=assistance_terms(contract.ccnl, contract.tctx.competence),
+        occupational_fund=contract.ccnl.parameters.occupational_fund,
+        occupational_pension_fraction=occupational_terms(ctx),
         solidarity_fund=covered_fund(ctx),
         solidarity_fixed=permanent_amount(ctx),
         sick_pay_regime=_sick_pay_regime(ctx),
@@ -313,9 +314,8 @@ def _contributable_hours(request: PeriodCalculationRequest) -> Decimal | None:
 def _period_days(ctx: RunContext) -> int:
     """Return the days of the pay period the deductions are proportioned to.
 
-    Art. 23 c. 2 lett. a) DPR 600/1973 applies the art. 12 and 13 TUIR
-    deductions "rapportate al periodo stesso": the days of the month of a
-    regular run the employment covers and pays, as the year counts them.
+    Art. 23 c. 2 lett. a) DPR 600/1973: deductions "rapportate al periodo
+    stesso", counting employed paid calendar days of the regular run.
 
     Returns:
         Zero for a run that is not a regular month: it takes no deduction.

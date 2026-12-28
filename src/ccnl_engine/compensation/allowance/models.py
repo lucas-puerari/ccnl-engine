@@ -7,6 +7,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 #: Elements of a service lodging an allowance can stand for.
@@ -27,41 +28,34 @@ IN_KIND: frozenset[str] = frozenset({"housing", "energy", "heating"})
 class Allowance(BaseModel):
     """A named fixed monthly allowance attached to a CCNL level.
 
-    ``role`` restricts the allowance to workers holding that role (``None``
-    means every worker at the level); ``also_roles`` to those holding every
-    one of them too, ``excluded_roles`` to those holding none of them (Area
-    Sanità art. 14: the posizione of an incarico, 65% when the rapporto is
-    not exclusive). ``months_per_year`` overrides the
-    contract-wide ``additional_months`` for this allowance only, and
-    ``role_months_per_year`` for a worker holding one of its roles (the IAR
-    of the Alimentaristi V.P. stays out of the fourteenth).  Both are at least
-    12: the regular run pays an allowance every month, so a yearly amount is
-    stored as its twelfth (Contoterzismo art. 20 bis: "potrà essere liquidata
-    mese per mese").  The
-    relevance flags exclude the allowance from the TFR base (with the
-    end-of-service base of a public employee and the fund bases on it) or the
-    apprenticeship-percentage base.  ``contribution_relevant`` false is
-    rejected: the engine does not take an allowance out of the INPS base.
-    ``apprenticeship_pct_relevant=False`` means the allowance is paid at full
-    value even for percentage-based apprentices (e.g. the EDR, which Italian
-    CCNL commonly leave out of the elements the apprenticeship percentage
-    applies to).  The default ``True`` reduces the allowance by the
-    percentage together with the base salary; a CCNL that lists the reduced
-    elements exempts every allowance it does not list.
+    ``role`` restricts the allowance to workers holding that role (``None`` means every
+    worker at the level); ``also_roles`` to those holding every one of them too,
+    ``excluded_roles`` to those holding none of them (Area Sanità art. 14: the posizione
+    of an incarico, 65% when the rapporto is not exclusive). ``months_per_year``
+    overrides the contract-wide ``additional_months`` for this allowance only, and
+    ``role_months_per_year`` for a worker holding one of its roles (the IAR of the
+    Alimentaristi V.P. stays out of the fourteenth). Both are at least 12: the regular
+    run pays an allowance every month, so a yearly amount is stored as its twelfth
+    (Contoterzismo art. 20 bis: "potrà essere liquidata mese per mese"). The relevance
+    flags exclude the allowance from the TFR base (with the end-of-service base of a
+    public employee and the fund bases on it) or the apprenticeship-percentage base.
+    ``contribution_relevant`` false is rejected: the engine does not take an allowance
+    out of the INPS base. ``apprenticeship_pct_relevant=False`` means the allowance is
+    paid at full value even for percentage-based apprentices (e.g. the EDR, which
+    Italian CCNL commonly leave out of the elements the apprenticeship percentage
+    applies to). The default ``True`` reduces the allowance by the percentage together
+    with the base salary; a CCNL that lists the reduced elements exempts every allowance
+    it does not list.
 
-    ``percentage_rate`` calculates a role supplement on the worker's own
-    base pay plus ``percentage_base_allowances``, up to twice it (Edilizia
-    ANCE Art. 20 C: 180% in compressed-air caissons beyond 22 metres). By
-    default individual elements are included;
-    ``percentage_include_individual=False`` excludes them when the clause
-    enumerates only the contractual elements.
-    ``percentage_include_seniority=True`` includes accrued seniority increases
-    when the clause uses the worker's monthly remuneration as its base.
-    ``floor_level`` identifies
-    the comparison level for a separate ordinary-remuneration integration,
-    without changing contractual base salary or the supplement percentage.
-    The integration is not the special supplement listed in Art. 24(4)
-    for the Art. 17-18 percentage bases.
+    ``percentage_rate`` calculates a role supplement on the worker's own base pay plus
+    ``percentage_base_allowances``, up to twice it (Edilizia ANCE Art. 20 C: 180% in
+    compressed-air caissons beyond 22 metres). By default individual elements are
+    included; ``percentage_include_individual=False`` excludes them when the clause
+    enumerates only the contractual elements. ``percentage_include_seniority=True``
+    includes accrued seniority increases when the clause uses the worker's monthly
+    remuneration as its base. ``percentage_leaves_out`` is the monthly amount taken off
+    that base (Confapi art. 7 XI a: the minimo "al netto dell'ex indennità di
+    contingenza"). ``floor_level`` is the level a separate integration compares to.
 
     ``absorbed_by_absorbable_only`` restricts that reduction to the absorbable
     elements: an assegno ad personam non assorbibile keeps it whole (Lavoro
@@ -101,14 +95,17 @@ class Allowance(BaseModel):
     ``level_service`` gates on completed months since
     ``Employment.level_started_on``; an unknown date never qualifies.
 
+    ``uncommon_role`` marks a role few workers of the level hold: without the
+    roles a run leaves it out with a notice, and is not blocked for the others.
+
     ``permanent_only`` leaves the allowance out of a fixed-term contract
     (Servizi postali art. 34 c. 3: "ai lavoratori a tempo indeterminato").
     ``part_time_proportionable=False`` marks allowances paid at their full
     contractual value whatever the part-time fraction (fixed welfare
     contributions, presence-based indennità the CCNL do not reduce).
     ``hourly`` is a per-paid-hour rate for a role allowance; its monthly
-    component is zero and the rate is paid on stated hours in a pay-posting
-    run, rather than divided by a contractual monthly divisor.
+    component is zero and the rate is paid on the stated hours of the month,
+    ``month_hours_cap`` of them at most (EVR of the edili, art. 38: 173).
 
     ``replaced_by`` names what replaces a national element paid only in its
     absence: ``provincial_element`` (Commercio Art. 215, terzo elemento),
@@ -153,9 +150,9 @@ class Allowance(BaseModel):
     "ivi incluse le indennità di vitto e alloggio"), the hourly base of the
     time supplements, the daily quota of a holiday on a Sunday, the notice
     indemnity and the ferie left at the end of the employment.
-    ``tfr_relevant_from`` dates the TFR relevance (Federalimentare art. 73).
-    ``extra_months_in_tfr``: with ``tfr_relevant`` false, its part of the extra
-    months is in the TFR (Terme art. 43 II lists them whole).
+    ``tfr_relevant_from`` dates the TFR relevance (Federalimentare art. 73);
+    ``tfr_excluded_categories`` denies it (EDR of the building crafts' operai).
+    ``extra_months_in_tfr``: ``tfr_relevant`` false, but not in the extra months.
     ``below_weekly_hours`` pays the allowance only to a worker whose stated
     ``Employment.weekly_hours`` is below it (Portieri art. 122 c. 2: B5 under
     8 weekly hours); a worker without stated hours works full time.
@@ -167,13 +164,16 @@ class Allowance(BaseModel):
     description: str
     monthly: TimeSeries
     hourly: TimeSeries | None = None
+    month_hours_cap: int | None = Field(None, ge=1)
     role: str | None = None
     also_roles: tuple[str, ...] = ()
     excluded_roles: tuple[str, ...] = ()
+    uncommon_role: bool = False
     percentage_rate: Decimal | None = Field(default=None, ge=0, le=2)
     percentage_base_allowances: tuple[str, ...] = ()
     percentage_include_individual: bool = True
     percentage_include_seniority: bool = False
+    percentage_leaves_out: Decimal | None = Field(default=None, gt=0)
     floor_level: str | None = None
     months_per_year: int | None = Field(default=None, ge=12)
     role_months_per_year: dict[str, Annotated[int, Field(ge=12)]] = Field(
@@ -181,6 +181,7 @@ class Allowance(BaseModel):
     )
     tfr_relevant: bool = True
     tfr_relevant_from: date | None = None
+    tfr_excluded_categories: tuple[WorkerCategory, ...] = ()
     extra_months_in_tfr: bool = False
     contribution_relevant: bool = True
     apprenticeship_pct_relevant: bool = True
@@ -223,17 +224,16 @@ class Allowance(BaseModel):
             msg = f"allowance {self.code}: a narrowed absorption needs absorption"
             raise ValueError(msg)
         if self.percentage_rate is None and (
-            self.percentage_base_allowances or self.floor_level is not None
+            self.percentage_base_allowances
+            or self.floor_level is not None
+            or self.percentage_leaves_out is not None
         ):
             msg = f"allowance {self.code}: percentage base needs a rate"
             raise ValueError(msg)
         if self.hourly is not None and any(
             period.value != 0 for period in self.monthly.periods
         ):
-            msg = (
-                f"allowance {self.code}: hourly rate requires "
-                "a zero monthly placeholder"
-            )
+            msg = f"allowance {self.code}: hourly rate requires a zero monthly amount"
             raise ValueError(msg)
         if self.paid_when_unstated and self.replaced_by is None:
             msg = f"allowance {self.code}: paid_when_unstated needs replaced_by"

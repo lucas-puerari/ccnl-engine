@@ -23,6 +23,8 @@ gross, net and employer cost according to its treatment; see
 ::: ccnl_engine.events.HolidayWorkKind
 
 ::: ccnl_engine.events.HourlyParentalLeaveEvent
+::: ccnl_engine.events.InsuredPermitKind
+
 ::: ccnl_engine.events.LeaveBucket
 
 ::: ccnl_engine.events.LeaveTakenEvent
@@ -30,6 +32,8 @@ gross, net and employer cost according to its treatment; see
 ::: ccnl_engine.events.MaternityLeaveEvent
 
 ::: ccnl_engine.events.MaternityVariablePay
+
+::: ccnl_engine.events.MonthlyRateiEvent
 
 ::: ccnl_engine.events.NoticeIndemnityEvent
 
@@ -44,6 +48,18 @@ gross, net and employer cost according to its treatment; see
 ::: ccnl_engine.events.HardshipWorkEvent
 
 ::: ccnl_engine.events.TrainingHoursEvent
+
+::: ccnl_engine.events.CallBackEvent
+
+::: ccnl_engine.events.SeparateWorkEvent
+
+::: ccnl_engine.events.SeparateWorkKind
+
+::: ccnl_engine.events.SeparateWorkTime
+
+::: ccnl_engine.events.PieceworkEvent
+
+::: ccnl_engine.events.AbsentTeammateEvent
 
 ::: ccnl_engine.events.PollingDutyEvent
 
@@ -109,6 +125,10 @@ disability, or certified life-saving therapy related to either condition.
 ::: ccnl_engine.events.TfrAdvanceEvent
 
 ::: ccnl_engine.events.TravelAllowanceEvent
+
+::: ccnl_engine.events.WeatherStopDay
+
+::: ccnl_engine.events.WeatherStopEvent
 
 ::: ccnl_engine.events.WelfareEvent
 

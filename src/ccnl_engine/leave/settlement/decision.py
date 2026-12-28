@@ -10,6 +10,7 @@ from ccnl_engine.leave.settlement.models import (
     TERMINATION_RESIDUAL_LEAVE,
     SettlementTerms,
 )
+from ccnl_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -38,7 +39,10 @@ def settlement_decision(
         if basis is None
         else basis.provenance
     )
-    field = "termination" if deadline is None else "permit_deadline"
+    field = "termination"
+    if deadline is not None:
+        own = LeaveBucket.BANCA_ORE in deadline.buckets
+        field = "banked_overtime" if own else "permit_deadline"
     return CalculationDecision(
         capability=TERMINATION_RESIDUAL_LEAVE if deadline is None else PERMIT_DEADLINE,
         status=status,

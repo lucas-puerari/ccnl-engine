@@ -12,8 +12,8 @@ January 2026, hired that month:
 - docente secondaria, 2105.59 (CCNL 2025-2027 Tabella A2: 25,267.04 / 12)
   plus the RPD of 0-14 years, 205.10 (Tabella A3): 2310.69, 23.1069 ->
   23.11 each, solidarity 2.31069 -> 2.31;
-- sanita, professionisti, 2076.58: 20.7658 -> 20.77 each, solidarity
-  2.0766 -> 2.08.
+- sanita, professionisti, 2076.58, the advance 20.77 and the base assignment
+  76.92: 2174.27, 21.7427 -> 21.74 each, solidarity 2.17427 -> 2.17.
 """
 
 from __future__ import annotations
@@ -66,7 +66,7 @@ def _entry(result: PeriodResult, account: str) -> Decimal:
             "23.11",
             "2.31",
         ),
-        ("sanita-aran", "PROFESSIONISTI", "PERSEO_SIRIO", "20.77", "2.08"),
+        ("sanita-aran", "PROFESSIONISTI", "PERSEO_SIRIO", "21.74", "2.17"),
     ],
     ids=["espero", "perseo_sirio"],
 )

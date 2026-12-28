@@ -528,7 +528,11 @@
       "calculation": "src/ccnl_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_unpaid_owes_the_element"
+        "tests/knowledge/ccnl_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_unpaid_owes_the_element",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[agenzie-viaggio-fiavet-fondo_est-130.21]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[agenzie-viaggio-fiavet-fondo_est-16.00-8.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[agenzie-viaggio-fiavet-fondo_est-16.00-16.00]",
+        "tests/knowledge/ccnl_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[agenzie-viaggio-fiavet-fondo_est-4.00-12.00]"
       ],
       "remediation": "Recheck arts. 139 and 161 at the next renewal."
     },

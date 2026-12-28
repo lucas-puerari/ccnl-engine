@@ -25,16 +25,19 @@ class MonthDeduction:
             quotas the part of it they divide.
         in_kind: Monthly value of the benefits in kind (board and lodging)
             that ``amount`` leaves unpaid: no cash, but part of the TFR base.
-        days_left: Payable days of the month no absence covers.
-        notice: Notice on the days stated, on one absence of the run.
+        days_left: Payable days of the month no absence covers, a part of a day
+            when the hours are deducted.
+        notice: Notice on the days or hours stated, on one absence of the run.
         outside_tfr: Part of ``amount`` the TFR base never had, set for a
             month without pay: the deduction does not take it off that base.
+        rest: Whether other suspensions of the month deduct the rest of it.
     """
 
     amount: Decimal | None
     whole_month: bool
     month_pay: Decimal
-    days_left: int
+    days_left: Decimal | int
     in_kind: Decimal = Decimal(0)
     notice: CalculationIssue | None = None
     outside_tfr: Decimal = Decimal(0)
+    rest: bool = False

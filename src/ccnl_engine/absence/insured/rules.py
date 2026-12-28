@@ -14,11 +14,10 @@ base; the TFR base keeps them, art. 2120 c. 3 c.c.).  What is paid back:
   ninetieth day and 75% after it (D.P.R. 1124/1965 artt. 68, 73, 116-117),
   and the CCNL top-up.
 
-A top-up on the net pay grosses the insurer share, free of contributions,
-up by the worker's INPS rate before the employer tops it up, as a sick day
-on a net basis is.  The pay of the month before is the monthly pay of the
-run; a CCNL whose maternity top-up counts some variable pay adds the
-monthly amounts of those kinds the leave states (``MaternityVariablePay``).
+A top-up on the net pay grosses the insurer share, free of contributions, up by
+the worker's INPS rate before the employer tops it up.  The pay of the month before
+is the monthly pay of the run; a CCNL whose maternity top-up counts some variable pay
+adds the monthly amounts of those kinds the leave states (``MaternityVariablePay``).
 The pay share of an agreed diaria (:attr:`MonthPay.agreed_share`) enters what
 the employer tops up to, not the indemnity.
 """
@@ -26,19 +25,24 @@ the employer tops up to, not the indemnity.
 from __future__ import annotations
 
 import calendar
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.insured.maternity_base import maternity_daily_base
+from ccnl_engine.absence.insured.maternity_base import (
+    maternity_daily_base,
+    maternity_offset,
+)
 from ccnl_engine.absence.insured.maternity_holiday import holiday_top_up
-from ccnl_engine.absence.insured.maternity_variable import variable_target
+from ccnl_engine.absence.insured.maternity_variable import top_up, variable_target
 from ccnl_engine.compensation.proration.rules import payable_days
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.sickness.base.normal.rules import counted_share
+from ccnl_engine.variable_pay.piecework.average.policies import profit_between
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ccnl_engine.absence.insured.inputs import MaternityVariablePay
     from ccnl_engine.absence.insured.models import (
         MaternityRates,
@@ -52,7 +56,6 @@ __all__ = [
     "InsuredPay",
     "MonthPay",
     "maternity_daily_base",
-    "maternity_offset",
     "maternity_pay",
 ]
 
@@ -68,19 +71,32 @@ class MonthPay:
     Attributes:
         chain: Pay chain of a fully employed month.
         quota: Daily quota of the CCNL the days are deducted with.
-        extra_months: Months paid beyond the twelve (13th, 14th).
+        extra_months: Pays beyond the twelve; half for a half quattordicesima.
         employee_rate: The worker's INPS rate, for a net top-up.
         agreed_share: Monthly pay of the CCNL treatment beyond ``chain``: the
             pay share of an agreed diaria, which no day of the absence is paid
             (Commercio, operatori di vendita art. 11).  Neither the deduction
             nor the insurer's base holds it.
+        piecework: Average piecework profit of each day away, out of the deduction
+            and of the insurer's base; ``piecework_in_tfr``, whether of the TFR's.
+        tfr_share: ``agreed_share`` with the commissions and the shift average of the
+            TFR alone: what a suspension of art. 2120 c. 3 c.c. adds to its base.
+        room: The most a leave the employer does not pay deducts, the other
+            absences of the month considered; ``None`` without a limit.
+        takes_rest: Whether that leave deducts all of ``room``: no day of the
+            month is paid.
     """
 
     chain: MonthlyPayChain
     quota: DailyQuota
-    extra_months: int
+    extra_months: int | Decimal
     employee_rate: Decimal
     agreed_share: Decimal = _ZERO
+    tfr_share: Decimal = _ZERO
+    piecework: Mapping[date, Decimal] = field(default_factory=dict)
+    piecework_in_tfr: bool = True
+    room: Decimal | None = None
+    takes_rest: bool = False
 
     @property
     def monthly(self) -> Decimal:
@@ -88,36 +104,69 @@ class MonthPay:
         chain = self.chain
         return chain.base + chain.seniority + chain.absence_total
 
-    def deducted(self, first: date, last: date) -> tuple[Decimal, Decimal]:
+    @property
+    def tfr_piecework(self) -> Mapping[date, Decimal]:
+        """The average piecework of each day the TFR base holds."""
+        return self.piecework if self.piecework_in_tfr else {}
+
+    @property
+    def outside_tfr(self) -> Decimal:
+        """Share of :attr:`monthly` the TFR base never had (Termali: the EDR)."""
+        never = (
+            v
+            for a, v in self.chain.allowances
+            if a.absence_relevant and not (a.in_kind or a.tfr_relevant)
+        )
+        out = sum(never, _ZERO)
+        return out / self.monthly if out else _ZERO
+
+    def deducted(
+        self, first: date, last: date, off: frozenset[date] = frozenset()
+    ) -> tuple[Decimal, Decimal]:
         """Return the payable units of ``first``-``last`` and their pay.
 
-        A whole calendar month is the divisor: the monthly pay is deducted
-        in full whatever the working days of the month.
+        A whole calendar month is the divisor, whatever its working days; the
+        units of the days ``off`` among them are then left out.
 
         Returns:
             ``(units, pay)``: the CCNL payable days (hours for an hourly
-            quota), never more than the divisor, and the quota of the chain
-            for them, rounded once.
+            quota), within the divisor, and their pay, rounded once.
         """
         if last < first:
             return _ZERO, _ZERO
-        divisor = self.quota.divisor
-        per_day = self.quota.daily_hours or _ONE
-        days = Decimal(payable_days(self.quota.method, first, last))
+        quota, divisor = self.quota, self.quota.divisor
+        per_day = quota.daily_hours or _ONE
+        days = Decimal(payable_days(quota.method, first, last, quota.rest_day))
+        free = sum(payable_days(quota.method, d, d, quota.rest_day) for d in off)
         month_end = calendar.monthrange(last.year, last.month)[1]
         whole = first.day == 1 and last.day == month_end and first.month == last.month
-        units = divisor if whole else min(days * per_day, divisor)
+        units = (divisor if whole else min(days * per_day, divisor)) - free * per_day
         part = self.chain.prorated(units, divisor)
         return units, part.base + part.seniority + part.absence_total
 
-    def owed(self, first: date, last: date) -> Decimal:
+    def taken(self, first: date, last: date) -> tuple[Decimal, Decimal]:
+        """Return the units of ``first``-``last`` and what a leave deducts.
+
+        Returns:
+            The units and pay :meth:`deducted`, the pay within :attr:`room`.
+        """
+        units, pay = self.deducted(first, last)
+        if self.room is None:
+            return units, pay
+        return units, self.room if self.takes_rest else min(pay, self.room)
+
+    def owed(
+        self, first: date, last: date, off: frozenset[date] = frozenset()
+    ) -> Decimal:
         """Return the pay the CCNL treatment of ``first``-``last`` is of.
 
         Returns:
-            The pay :meth:`deducted` with the agreed share of its units.
+            The pay :meth:`deducted` with the agreed share of its units and the
+            average piecework of its days.
         """
-        units, pay = self.deducted(first, last)
-        return pay + self.agreed_share * units / self.quota.divisor
+        units, pay = self.deducted(first, last, off)
+        profit = profit_between(self.piecework, first, last, off)
+        return pay + self.agreed_share * units / self.quota.divisor + profit
 
     def grossed(self, insurer: Decimal, *, net_basis: bool) -> Decimal:
         """Return the insurer share as the gross pay it stands for.
@@ -143,6 +192,10 @@ class InsuredPay:
         integration: Employer top-up of the insurer share.
         carenza: Employer pay of the waiting period (injury only).
         carenza_units: Payable units of the waiting period.
+        topped_up: Days of the insurer in the bands with a top-up (injury
+            only).
+        advanced_part: Part of ``indemnity`` the CCNL has advanced, if it names one.
+        insurer_ratei: Part of ``indemnity`` withheld with the extra months.
     """
 
     units: Decimal
@@ -152,49 +205,13 @@ class InsuredPay:
     integration: Decimal = _ZERO
     carenza: Decimal = _ZERO
     carenza_units: Decimal = _ZERO
+    topped_up: frozenset[date] = frozenset()
+    advanced_part: Decimal | None = None
+    insurer_ratei: Decimal = _ZERO
 
 
 def _days(first: date, last: date) -> int:
     return max((last - first).days + 1, 0)
-
-
-def maternity_offset(
-    insurer: Decimal,
-    rules: MaternityRules,
-    pay: MonthPay,
-    base_pay: InpsSicknessBase | None,
-    rmgg: Decimal | None,
-) -> Decimal:
-    """Return the INPS share of a leave as set against the top-up.
-
-    Without a stated base the run's daily base holds the ratei of the extra
-    months beside a thirtieth of the monthly pay: they are not counted.
-
-    Returns:
-        The share the CCNL counts, grossed up on a net basis.
-    """
-    counted = _ONE
-    if rules.normal_pay_indemnity:
-        counted = counted_share(pay.chain, base_pay, rmgg)
-        if rmgg is None:
-            counted = counted * _MONTHS / (_MONTHS + pay.extra_months)
-    return pay.grossed(insurer * counted, net_basis=rules.net_basis)
-
-
-def _top_up(gap: Decimal, covered: int, days: int) -> Decimal:
-    """Return the part of the month's ``gap`` the ``covered`` days take.
-
-    Args:
-        gap: What the month lacks to the CCNL target.
-        covered: Days of the month the top-up covers.
-        days: Days of the leave in the month.
-
-    Returns:
-        The amount to the cent, zero without covered days or without a gap.
-    """
-    if not covered:
-        return _ZERO
-    return money(max(gap, _ZERO) * Decimal(covered) / Decimal(days))
 
 
 def maternity_pay(
@@ -208,6 +225,7 @@ def maternity_pay(
     holidays: frozenset[date] = frozenset(),
     variable_pay: tuple[MaternityVariablePay, ...] = (),
     base_pay: InpsSicknessBase | None = None,
+    withheld: Decimal = _ZERO,
 ) -> InsuredPay:
     """Return the deduction, the INPS indemnity and the top-up of the month.
 
@@ -223,6 +241,7 @@ def maternity_pay(
         holidays: National holidays of the leave month.
         variable_pay: Normally earned monthly variable amounts by kind.
         base_pay: The stated pay of the month before ``rmgg`` is of.
+        withheld: Share of the indemnity the extra months withhold.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -242,9 +261,9 @@ def maternity_pay(
     offset = (
         _ZERO
         if rules is None
-        else maternity_offset(indemnity, rules, pay, base_pay, rmgg)
+        else maternity_offset(indemnity, rules, pay, base_pay, rmgg, withheld)
     )
-    covered = 0
+    covered = topped = 0
     end = leave_started_on - timedelta(days=1)
     first_end = None if rules is None else rules.integration_end(leave_started_on)
     if (
@@ -253,15 +272,13 @@ def maternity_pay(
         and first_end is not None
     ):
         end = first_end
-        covered = _days(first, min(last, end))
-        integration = _top_up(rules.integration_rate * owed - offset, covered, days)
-        if (
-            rules.next_integration_rate is not None
-            and rules.next_integration_days is not None
-        ):
-            next_end = end + timedelta(days=rules.next_integration_days)
+        covered = topped = _days(first, min(last, end))
+        integration = top_up(rules.integration_rate * owed - offset, covered, days)
+        if rules.next_integration_rate is not None:
+            next_end = rules.next_integration_end(end)
             next_days = _days(max(first, end + timedelta(days=1)), min(last, next_end))
-            integration += _top_up(
+            topped += next_days
+            integration += top_up(
                 rules.next_integration_rate * owed - offset, next_days, days
             )
     if rules is not None and rules.holiday is not None and days:
@@ -277,4 +294,7 @@ def maternity_pay(
             end,
             sundays=rules.holiday.includes_sundays,
         )
-    return InsuredPay(units, deduction, indemnity, days, integration)
+    ratei = money(indemnity * withheld * topped / days) if topped else _ZERO
+    return InsuredPay(
+        units, deduction, indemnity, days, integration, insurer_ratei=ratei
+    )

@@ -17,7 +17,8 @@ def load_insured_absence_rates() -> InsuredAbsenceRates:
     """Load the maternity and work-injury indemnities of the bundle.
 
     The file is not year- or sector-specific: the measures change only by
-    primary legislation (D.Lgs. 151/2001, D.P.R. 1124/1965).
+    primary legislation (D.Lgs. 151/2001, D.P.R. 1124/1965), but for the
+    monthly maximum of the wage guarantee, a dated series.
 
     Returns:
         The validated rates with the identity of the file.
@@ -30,8 +31,11 @@ def load_insured_absence_rates() -> InsuredAbsenceRates:
         "military_recall": raw["military_recall"],
         "parental": raw["parental"],
         "disability_permit": raw["disability_permit"],
+        "medical_permit": raw["medical_permit"],
+        "marriage_leave": raw["marriage_leave"],
         "nursing_rest": raw["nursing_rest"],
         "extraordinary_leave": raw["extraordinary_leave"],
         "injury": raw["injury"],
+        "wage_guarantee": raw["wage_guarantee"],
         "ruleset": _as_ruleset(raw),
     })

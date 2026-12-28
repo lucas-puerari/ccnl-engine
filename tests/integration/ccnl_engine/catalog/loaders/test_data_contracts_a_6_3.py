@@ -165,11 +165,11 @@ class TestLoadInformaticaPmiUnimatica:
         val = ccnl.parameters.hourly_divisor.value_at(date(2026, 1, 1))
         assert val == Decimal(169)
 
-    def test_informatica_pmi_unimatica_no_fixed_allowances(self) -> None:
-        """All 11 levels have no fixed allowances (conglobated model)."""
+    def test_informatica_pmi_unimatica_only_the_cash_allowance(self) -> None:
+        """All 11 levels have the allowance of the cash handlers alone."""
         ccnl = load_ccnl("informatica-pmi-unimatica")
         for lv in ccnl.levels:
-            assert lv.fixed_allowances == (), lv.code
+            assert [a.code for a in lv.fixed_allowances] == ["MANEGGIO_DENARO"], lv.code
 
     def test_informatica_pmi_unimatica_tax_sector(self) -> None:
         """Contract declares INDUSTRIA tax sector (Confapi)."""
@@ -302,7 +302,7 @@ class TestLoadAssicurazioniAnia:
         assert val == Decimal(160)
 
     def test_assicurazioni_ania_fixed_allowances(self) -> None:
-        """L4 profilo_j, L6 quadro_6, L7 the funzionari tables; others empty."""
+        """L4 profilo_j, L6 quadro, L7 the funzionari tables; others empty."""
         ccnl = load_ccnl("assicurazioni-ania")
         for lv in ccnl.levels:
             if lv.code == "L4":
@@ -312,7 +312,7 @@ class TestLoadAssicurazioniAnia:
             elif lv.code == "L6":
                 assert len(lv.fixed_allowances) == 1
                 assert lv.fixed_allowances[0].code == "IND_QUADRO_6"
-                assert lv.fixed_allowances[0].role == "quadro_6"
+                assert lv.fixed_allowances[0].role == "quadro"
             elif lv.code == "L7":
                 assert len(lv.fixed_allowances) == 33
                 assert {a.role for a in lv.fixed_allowances} == {

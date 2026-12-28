@@ -94,6 +94,13 @@ APPRENTICE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown hire: in the twelve months after the training the run keeps "
         "the apprentice rates and raises a missing-fact issue",
     ),
+    "Apprentice.valuation_passed": requires_fact(
+        "base_salary",
+        "employment.contract_type.valuation_passed",
+        FactEnforcement.REPORTED,
+        "unknown valuation: a track whose first period ends earlier for who is "
+        "found fit pays the whole period, with a notice of the other amount",
+    ),
     "Apprentice.advancement_held": absence_is_fact(
         "the school objectives were met and the rate advances; objectives not "
         "met are a fact the caller states, and only a sourced dual track "

@@ -37,14 +37,14 @@ _ABSENCE = None if _WORK is None else _WORK.insured_absence
 
 @pytest.mark.census("commercio-confcommercio")
 def test_the_maternity_top_up_of_art_201() -> None:
-    """100% of the net pay for the 150 days of the compulsory leave."""
+    """100% of the net pay for the five months of the compulsory leave."""
     assert _ABSENCE is not None
     maternity = _ABSENCE.maternity
 
     assert maternity is not None
     assert maternity.integration_rate == Decimal(1)
     assert maternity.net_basis is True
-    assert maternity.integration_days == 150
+    assert maternity.integration_months == 5
 
 
 @pytest.mark.census("commercio-confcommercio")
@@ -83,3 +83,29 @@ def test_the_sunday_quota_of_art_157_is_paid_apart() -> None:
     result = commercio_run(leave, month=11, category=WorkerCategory.IMPIEGATO)
 
     assert amounts(result, "sunday_holiday") == [Decimal("142.92")]
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("end", "top_up"),
+    [(date(2026, 6, 10), "15.44"), (date(2026, 6, 20), "15.45")],
+    ids=["birth_on_the_day", "ten_days_late"],
+)
+def test_the_top_up_lasts_five_calendar_months(end: date, top_up: str) -> None:
+    """A leave from 10 January is topped up to 9 June, the 151st day.
+
+    To 10 June the pay lost is 631.03 for ten days, 63.103 a day.  INPS pays
+    56.7156, which stands for 56.7156 / (1 - 0.0975667) = 62.8474 of gross:
+    0.2557 a day is missing.  Eight days, 2.05, and 13.39 of 2 June.
+    The day of the birth and the ones after it are not topped up, since the
+    event does not tell a late birth from an extension of the leave.
+    """
+    leave = MaternityLeaveEvent(date(2026, 1, 10), end)
+    result = commercio_run(
+        leave,
+        month=6,
+        category=WorkerCategory.IMPIEGATO,
+    )
+    employer = [i.amount for i in result.pay_items if i.item_id.endswith("_intg")]
+
+    assert employer == [Decimal(top_up)]

@@ -7,11 +7,13 @@ act of 10 March 2026, to 30 March; out on 26 March leaves four.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.period.inputs import TerminationCause
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import EventEffect
@@ -123,10 +125,50 @@ def test_what_leaves_the_indemnity_out(
 
 def test_a_ccnl_that_does_not_say_owes_no_guess() -> None:
     """The clause is of the CCNL: its silence is an issue, never an amount."""
-    silent = _rules().model_copy(update={"early_end_indemnity": False})
+    silent = _rules().model_copy(update={"early_end_indemnity": None})
     effect = early_end_period(_EARLY, _commercio(rules=silent))
 
     assert isinstance(effect, EventEffect)
     (issue,) = effect.issues
     assert (issue.code, issue.fact) == ("notice_early_end_rule_missing", None)
     assert "does not say what an employer owes" in issue.message
+
+
+def test_a_ccnl_that_frees_the_employer_owes_nothing() -> None:
+    """FISM art. 88, 'senza obbligo di corresponsione': a nil decision."""
+    freed = _rules().model_copy(update={"early_end_indemnity": False})
+    effect = early_end_period(_EARLY, _commercio(rules=freed))
+
+    assert isinstance(effect, EventEffect)
+    (nil,) = effect.decisions
+    assert (nil.reason_code, nil.amount) == ("notice_not_owed", Decimal(0))
+    assert nil.inputs == {
+        "cause": "resignation",
+        "received_on": "2026-03-10",
+        "ended_by_employer": "true",
+    }
+    assert effect.issues == []
+
+
+@pytest.mark.parametrize(
+    ("category", "codes"),
+    [
+        (WorkerCategory.IMPIEGATO, []),
+        (WorkerCategory.OPERAIO, ["notice_early_end_rule_missing"]),
+        (None, ["notice_early_end_rule_missing"]),
+    ],
+)
+def test_a_clause_of_some_categories(
+    category: WorkerCategory | None, codes: list[str]
+) -> None:
+    """Area meccanica artigianato art. 67: the impiegati alone; the others unsaid."""
+    freed = _rules().model_copy(
+        update={
+            "early_end_indemnity": False,
+            "early_end_categories": (WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO),
+        }
+    )
+    effect = early_end_period(_EARLY, _commercio(rules=freed, category=category))
+
+    assert isinstance(effect, EventEffect)
+    assert [i.code for i in effect.issues] == codes

@@ -74,6 +74,17 @@ def _base_salary(result: PeriodResult) -> Decimal:
     return item.amount
 
 
+def _monthly_pay(result: PeriodResult) -> Decimal:
+    return sum(
+        (
+            i.amount
+            for i in result.pay_items
+            if i.item_id.startswith(("base_salary_", "allowance_ANTICIPAZIONE"))
+        ),
+        Decimal(0),
+    )
+
+
 def _codes(result: PeriodResult) -> set[str]:
     return {issue.code for issue in result.issues}
 
@@ -94,7 +105,7 @@ def test_day_31_worked_by_30_is_left_unpaid_and_blocks() -> None:
     """Sick 1 to 30 March by 30: the whole month deducted, an issue raised."""
     episode = SicknessEpisode("M", date(2026, 3, 1), date(2026, 3, 30))
     march = _run(3, _DIRIGENTE, episode)
-    assert march.unpaid_absence_deduction == _base_salary(march)
+    assert march.unpaid_absence_deduction == _monthly_pay(march)
     assert _MISMATCH in _codes(march)
 
 
@@ -108,7 +119,7 @@ def test_a_partial_month_by_30_leaves_day_31_unpaid_and_blocks() -> None:
     hired = replace(_DIRIGENTE, employment_period=EmploymentPeriod(date(2026, 3, 16)))
     episode = SicknessEpisode("M", date(2026, 3, 16), date(2026, 3, 30))
     march = _run(3, hired, episode)
-    assert march.unpaid_absence_deduction == _base_salary(march)
+    assert march.unpaid_absence_deduction == _monthly_pay(march)
     assert _MISMATCH in _codes(march)
 
 

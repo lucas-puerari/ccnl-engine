@@ -33,6 +33,8 @@ from ccnl_engine.run.types import PeriodId
 if TYPE_CHECKING:
     from ccnl_engine.period.results import PeriodResult
 
+pytestmark = pytest.mark.census("edilizia-pmi-confapi-aniem")
+
 
 def _run(*, disciplinary: bool) -> PeriodResult:
     return calculate_period(

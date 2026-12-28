@@ -429,6 +429,28 @@
       ]
     },
     {
+      "id": "fixed_term",
+      "variant": "seasonal",
+      "clause": "Articolo 95",
+      "text": 0,
+      "page": 87,
+      "quote": "Articolo 95 - Maggiorazione contratti a termine in aziende di stagione\n\n(1) Ferme restando le condizioni di miglior favore in atto per effetto de",
+      "requirement_ids": [
+        "fixed_term_seasonal"
+      ]
+    },
+    {
+      "id": "fixed_term",
+      "variant": "seasonal_caution_withholding",
+      "clause": "Articolo 97",
+      "text": 0,
+      "page": 88,
+      "quote": "una trattenuta sulla retribuzione",
+      "requirement_ids": [
+        "fixed_term_seasonal_caution_withholding"
+      ]
+    },
+    {
       "id": "fourteenth_month",
       "variant": "excludes_seniority",
       "clause": "Articolo 184",
@@ -614,6 +636,17 @@
       "requirement_ids": [
         "paid_leave_proration"
       ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 114 comma 14",
+      "requirement_ids": [
+        "paid_leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 95,
+      "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla"
     },
     {
       "id": "parental_leave",
@@ -837,6 +870,17 @@
     },
     {
       "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 190 comma 3 lettera b",
+      "text": 0,
+      "page": 134,
+      "quote": "(periodo di carenza) qualora la durata della malattia superi i cinque giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "job_preservation",
       "clause": "Articolo 194",
       "text": 0,
@@ -1010,6 +1054,17 @@
       "requirement_ids": [
         "thirteenth_month_normal"
       ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Articolo 183 comma 3; Articolo 184 comma 5",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 128,
+      "quote": "saranno detratti i ratei relativi ai"
     },
     {
       "id": "training_fund",
@@ -1218,6 +1273,17 @@
       "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
       "requirement_ids": [
         "workplace_injury_waiting_period"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 191 comma 3",
+      "text": 0,
+      "page": 134,
+      "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
+      "requirement_ids": [
+        "workplace_injury_waiting_days_vertical"
       ]
     },
     {

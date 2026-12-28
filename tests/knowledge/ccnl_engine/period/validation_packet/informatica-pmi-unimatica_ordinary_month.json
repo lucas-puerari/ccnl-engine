@@ -1,0 +1,208 @@
+{
+  "_description": "informatica-pmi-unimatica level 3, 2026: Ordinary month, full time, compared with an independent payroll program on synthetic data.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/informatica-pmi-unimatica/3-2026-03-own-table",
+    "kind": "provider_output",
+    "sha256": "dfc0b24a976683a8ed1d63212e578b511a47aecff257d1664db26280575ef967"
+  },
+  "provenance": {
+    "source": "March 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, contract detail 145 ('Settori grafici editoriali', CNEL G029), level 3, after January and February with the same facts; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables.",
+    "obtained_on": "2026-12-25",
+    "independence": "Independent software with its own pay table, INPS row, IRPEF and TFR, not derived from ccnl-engine. No amount of pay and no rate was entered by us: the minimo 1761.59, the contingenza 530.40 and the EDR 10.33 are its rows of 1 January 2026 (elements 5, 25 and 7), and INPS is its row 1007, 'Aziende con piu di 15 e fino a 50 dipendenti' of the group 'Industria in genere', office staff (worker 9.49%, employer 29.06%, dated 2019), chosen by content and not changed. Its divisors, 26 and 170, and its 13 payments a year are its own. The hours of the calendar, 8 a day on five days, are facts of the case. How the program obtained its table is not known: it may come from the same signed table as ours.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "informatica-pmi-unimatica",
+    "level_code": "3",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2025-01-01",
+    "weekly_hours": 40,
+    "full_time_weekly_hours": 40,
+    "regione": "IT-25",
+    "comune_belfiore": "A005",
+    "prior_year_employment_income": "30000.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 14,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "flexible_benefits",
+      "enfea_salute",
+      "bilateralita_confapi"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "2000.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january"
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "2302.32",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "The pay of level 3 is the same 2302.32 on both sides. The program has it in three rows of its own pay table of 1 January 2026 (contract detail 145, level 3): minimo 1761.59 (element 5), contingenza 530.40 (element 25) and EDR 10.33 (element 7), read in its database and not entered by us. The bundle holds the sum of the same three as one amount. The payslip has one daily line for the whole monthly pay, 88.55077 x 26."
+    },
+    {
+      "output": "gross",
+      "value": "2302.32",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "PagheOpen 2302.32, from its own table, one daily line of 88.55077 x 26. The worker of the case has no seniority amount and the month no other earning."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "218.46",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "2302 x 9.49% = 218.46 on both sides, the program on its own row."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "669.96",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 668.96 = 2302 x 29.06% on its own row, engine 669.96: the same 668.96 plus 1.00, the 10% INPS solidarity contribution (art. 9-bis D.L. 103/1991, converted by L. 166/1991) on the 10.00 a month the employer pays to Enfea Salute, a fund the program does not know. Neither side has INAIL."
+    },
+    {
+      "output": "tax",
+      "value": "180.63",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 219.55 (479.29 of gross tax on 2083.86, less 174.81 of work deduction and 84.93 of further deduction of L. 207/2024), engine 180.63 (173.71 of IRPEF and 6.92 of substitute tax). One cause: the 138.46 of the renewal of 2025 inside the minimo (69.23 from January 2025 and 69.23 from January 2026) pay the 5% (L. 199/2025 art. 1 c. 7; 30,000 of employment income in 2025) and leave the income of the IRPEF. The taxable pay falls to 1945.40 and its gross tax to 447.44, 31.85 less. The income of the year falls by 1799.98 (13 payments), to 25,290.20, and the work deduction of the month rises to 188.80, 13.99 more; the further deduction is equal. The 5% adds 6.92: 31.85 + 13.99 - 6.92 = 38.92. The program computes no substitute tax by itself."
+    },
+    {
+      "output": "net",
+      "value": "1903.23",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 1864.31 = 2302.32 - 218.46 - 219.55, engine 1903.23 = 2302.32 - 218.46 - 180.63. The 38.92 is the tax alone, for the 5% on the 138.46 of the renewal of 2025."
+    },
+    {
+      "output": "tfr",
+      "value": "159.03",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "match",
+      "explanation": "2302.32 / 13.5 - 0.5% x 2302 = 159.03 on both sides (art. 2120 c.c., INPS adjustment of art. 3 L. 297/1982)."
+    },
+    {
+      "output": "employer_cost",
+      "value": "3147.31",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Provider total by components 3130.31 = gross 2302.32 + INPS 668.96 + TFR 159.03: the sum is ours, not a figure of the program, which stores no employer cost, and it computes neither the contractual funds nor INAIL. Engine 3147.31 = 2302.32 + 669.96 + 159.03 + 10.00 of Enfea Salute + 6.00 of the Confapi bilateral bodies. The 17.00 is the 16.00 of the two funds and the 1.00 of the solidarity contribution. The flex benefits, 300.00 a year, are charged in February and are in neither March."
+    }
+  ],
+  "review": {
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-25",
+    "owner": "maintainer",
+    "review_by": "2027-06-25"
+  },
+  "versions": {
+    "engine": "0.6.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "base_salary": "2302.32",
+      "gross": "2302.32",
+      "employee_contributions": "218.46",
+      "employer_contributions": "668.96",
+      "tax": "219.55",
+      "net": "1864.31",
+      "tfr": "159.03",
+      "employer_cost": "3130.31"
+    },
+    "pending": [],
+    "progressivi": {
+      "opening": "zero_balances_at_january",
+      "jan_feb": "January and February computed in PagheOpen with the same inputs",
+      "march": "compared run"
+    },
+    "excluded_items": [
+      "no contractual fund, no INAIL and no employer cost total in the provider: the cost is the sum of its components"
+    ],
+    "perimeter": {
+      "base_salary": "Paga base (minimo tabellare) of the month, before any other element",
+      "gross": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "employee_contributions": "INPS contributions withheld from the worker in the run",
+      "employer_contributions": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tax": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "net": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tfr": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "employer_cost": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run"
+    },
+    "tolerances": {
+      "base_salary": "0.01",
+      "gross": "0.01",
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01",
+      "employer_cost": "0.01"
+    },
+    "date": "2026-12-25",
+    "reason": "Same synthetic inputs computed by an independent payroll program",
+    "closure_evidence": "Base salary, gross, INPS of the worker and TFR equal from its own table; employer INPS differs by the solidarity contribution on Enfea Salute; tax and net by the 5% on the 138.46 of the renewal of 2025; the cost by the two funds and that contribution, each to the cent",
+    "artifact_sha256": "dfc0b24a976683a8ed1d63212e578b511a47aecff257d1664db26280575ef967",
+    "provider_version": "PagheOpen 02.80.34, tables of 2026-10-15"
+  },
+  "limits": [
+    {
+      "limit": "levels other than 3, not run: the table of the program holds the same pay as ours for the eleven levels, read and not computed",
+      "text_evidence": "minimi by level: agreement of 14 April 2025 in the renewal of 8 April 2025 (CNEL 216350), p. 12; contingenza and EDR: printed edition of 9 March 2021, annex 24"
+    },
+    {
+      "limit": "the hourly pay: the program divides by 170 for the office staff and 173 for the workers, the engine by 169, so no hour of its own is comparable",
+      "text_evidence": "169 hours: CCNL of 9 July 2018 (CNEL 90438), art. 64, p. 78"
+    },
+    {
+      "limit": "events, absences and shifts, not run in the program: overtime, night and holiday work, sickness, injury, maternity, leaves, part time, apprentices, seniority, the thirteenth and the end of the employment rest on the text and on amounts worked out by hand",
+      "text_evidence": "overtime, night and shifts: renewal of 9 March 2021 (CNEL 133946), art. 36, pp. 11-12; part time art. 27, pp. 25-26, sickness and injury pp. 75-77, ferie art. 69, pp. 80-81, thirteenth art. 72, p. 81, notice art. 74, pp. 81-83 of the CCNL of 9 July 2018 (CNEL 90438); seniority and maternity: CCNL of 12 April 2006, arts. 36 and 43"
+    },
+    {
+      "limit": "flex benefits, 300.00 a year charged in February: the program has none, and the month compared is March",
+      "text_evidence": "art. 10 bis of the renewal of 8 April 2025 (CNEL 216350), p. 5"
+    },
+    {
+      "limit": "INAIL premium: neither side computes it",
+      "text_evidence": "none: the rate is a fact of the employer's INAIL position, and the engine asks for it"
+    },
+    {
+      "limit": "employer cost as a total of the program: the 3,130.31 is our sum of its gross, INPS and TFR",
+      "text_evidence": "what the sum leaves out: Enfea Salute, art. 7 of the printed edition of 9 March 2021, p. 23; the bilateral bodies, agreement of 2 July 2013, points 3 and 5"
+    }
+  ]
+}

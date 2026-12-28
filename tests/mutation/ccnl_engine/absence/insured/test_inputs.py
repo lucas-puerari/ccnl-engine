@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from ccnl_engine.absence.insured.inputs import (
     MaternityLeaveEvent,
     PaternityLeaveEvent,
-    WorkInjuryEvent,
 )
 from ccnl_engine.errors import InvalidInputError
 
@@ -74,3 +75,53 @@ def test_an_event_ending_before_it_starts_is_rejected(
         build()  # type: ignore[operator]
 
     assert info.value.field == field
+
+
+@pytest.mark.parametrize("days", [-1, "3", 1.5], ids=["negative", "text", "float"])
+def test_the_days_of_a_disease_before_are_counted(days: object) -> None:
+    """A whole number from zero, or nothing for an injury."""
+    first, last = _MARCH
+    with pytest.raises(InvalidInputError) as info:
+        WorkInjuryEvent(first, last, disease_days_before=days)  # type: ignore[arg-type]
+    assert info.value.field == "WorkInjuryEvent.disease_days_before"
+    assert WorkInjuryEvent(first, last).disease_days_before is None
+    assert WorkInjuryEvent(first, last, disease_days_before=0).disease_days_before == 0
+
+
+@pytest.mark.parametrize("days", [-1, "3", 1.5], ids=["negative", "text", "float"])
+def test_the_days_topped_up_in_the_year_are_counted(days: object) -> None:
+    """A whole number from zero; not stated by default."""
+    first, last = _MARCH
+    with pytest.raises(InvalidInputError) as info:
+        WorkInjuryEvent(first, last, top_up_days_in_year=days)  # type: ignore[arg-type]
+    assert info.value.field == "WorkInjuryEvent.top_up_days_in_year"
+    assert info.value.feature == "workplace_injury"
+    assert WorkInjuryEvent(first, last).top_up_days_in_year is None
+    assert WorkInjuryEvent(first, last, top_up_days_in_year=0).top_up_days_in_year == 0
+
+
+@pytest.mark.parametrize(
+    "wages",
+    [
+        {},
+        [2026],
+        {"2026": Decimal(50)},
+        {2026: 50},
+        {2026: Decimal(0)},
+        {0: Decimal(1)},
+    ],
+    ids=["none", "a-list", "text-year", "no-decimal", "no-wage", "year-zero"],
+)
+def test_the_wages_of_the_years_are_amounts(wages: object) -> None:
+    """A year mapped to a wage above zero."""
+    first, last = _MARCH
+    with pytest.raises(
+        InvalidInputError, match=r"WorkInjuryEvent\.contractual_wage_by_year"
+    ) as info:
+        WorkInjuryEvent(first, last, contractual_wage_by_year=wages)  # type: ignore[arg-type]
+    assert info.value.field is not None
+    assert info.value.field.startswith("WorkInjuryEvent.contractual_wage_by_year")
+    assert info.value.feature == "workplace_injury"
+    stated = {2026: Decimal("52.59")}
+    event = WorkInjuryEvent(first, last, contractual_wage_by_year=stated)
+    assert event.contractual_wage_by_year == stated

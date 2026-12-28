@@ -19,6 +19,7 @@ from ccnl_engine.events import (
     MaternityLeaveEvent,
     OvertimeEvent,
     OvertimeKind,
+    PaternityLeaveEvent,
     SicknessEpisode,
     WorkInjuryEvent,
 )
@@ -54,6 +55,7 @@ _PERMIT = LeaveTakenEvent(_DAY, LeaveBucket.ROL, Decimal(8))
 _WEEK = SicknessEpisode("E1", date(2026, 2, 27), date(2026, 3, 4))
 _INJURY = WorkInjuryEvent(date(2026, 3, 4), date(2026, 3, 9))
 _VIOLENCE = GenderViolenceLeaveEvent(days=(_DAY, date(2026, 3, 10)))
+_TWO = (_DAY, date(2026, 3, 10))
 _MONTHS = MaternityLeaveEvent(date(2026, 2, 1), date(2026, 6, 30))
 
 
@@ -149,6 +151,7 @@ def test_a_regular_run_holds_no_whole_average() -> None:
         ("4", (_PERMIT, _MONTHS), "37.14", "817.14"),
         ("4", (_WEEK, _INJURY), "0", "210"),
         ("4", (_VIOLENCE,), "0", "60"),
+        ("4", (PaternityLeaveEvent(_TWO),), "0", "60"),
         ("4", (AbsenceEvent(date(2026, 3, 2), Decimal(40)),), "0", "0"),
     ],
     ids=[
@@ -158,6 +161,7 @@ def test_a_regular_run_holds_no_whole_average() -> None:
         "both",
         "injury",
         "violence",
+        "paternity",
         "unpaid",
     ],
 )
@@ -177,6 +181,19 @@ def test_the_commissions_of_the_days_off(
 
     assert leave_commission(_COMMERCIO, request, _MARCH) == Decimal(off)
     assert paid_absence_commission(_COMMERCIO, request, _MARCH) == Decimal(absence)
+
+
+def test_the_days_left_out_do_not_count() -> None:
+    """Seven days of 30, one of them paid without commissions."""
+    facts = CommissionFacts(twelve_month_average=Decimal(780))
+    request = _request(
+        "4", facts, (SicknessEpisode("E", date(2026, 3, 2), date(2026, 3, 9)),)
+    )
+    request.weekly_hours = request.full_time_weekly_hours = None  # type: ignore[misc]
+    left_out = frozenset({date(2026, 3, 9), date(2026, 3, 30)})
+
+    assert paid_absence_commission(_COMMERCIO, request, _MARCH) == Decimal(210)
+    assert paid_absence_commission(_COMMERCIO, request, _MARCH, left_out) == 180
 
 
 def test_a_worker_without_commissions_holds_none() -> None:

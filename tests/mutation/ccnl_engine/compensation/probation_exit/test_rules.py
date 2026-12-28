@@ -27,6 +27,23 @@ assert _CLAUSE is not None
 _HIRED = date(2026, 1, 12)
 
 
+@pytest.mark.parametrize("ended", [date(2026, 3, 10), date(2026, 3, 20)])
+@pytest.mark.parametrize(
+    "cause", [TerminationCause.RESIGNATION, TerminationCause.DISMISSAL]
+)
+def test_whole_month_clause(ended: date, cause: TerminationCause) -> None:
+    """Art. 9 agricultural staff: either half of March ends on 31 March."""
+    work = load_ccnl("impiegati-tecnici-agricoli").work_rules
+    assert work is not None
+    assert work.probation_exit is not None
+    clause = work.probation_exit
+    period = EmploymentPeriod(_HIRED, ended, cause, probation_until=date(2026, 6, 30))
+    assert owed_clause(clause, period, ended, "6", WorkerCategory.IMPIEGATO) is clause
+    assert paid_until(clause, period, ended, WorkerCategory.IMPIEGATO) == date(
+        2026, 3, 31
+    )
+
+
 @pytest.mark.parametrize(
     ("ended", "until", "paid"),
     [
@@ -167,3 +184,36 @@ def test_every_fact_stated_pays_without_a_notice() -> None:
     assert probation_unknown(_NARROW, after, late, None) is None
     last = EmploymentPeriod(_HIRED, _APRIL, _FIRED, probation_until=_APRIL)
     assert probation_unknown(_NARROW, last, _APRIL, None) is not None
+
+
+_GROUPS = _NARROW.model_copy(update={"roles": ("speciale",)})
+_HOLDS, _NOT = frozenset({"speciale", "altro"}), frozenset({"altro"})
+
+
+@pytest.mark.parametrize(
+    ("category", "roles", "owed", "missing"),
+    [
+        (_MANUAL, _HOLDS, True, None),
+        (None, _HOLDS, True, None),
+        (_OFFICE, None, True, None),
+        (_MANUAL, _NOT, False, None),
+        (_MANUAL, None, True, "roles"),
+        (None, None, True, "category"),
+        (None, _NOT, True, "category"),
+    ],
+)
+def test_a_role_beside_the_categories(
+    category: WorkerCategory | None,
+    roles: frozenset[str] | None,
+    owed: bool,
+    missing: str | None,
+) -> None:
+    """Chimica art. 2: the Gruppi 1 and 2, and the qualifiche speciali of the 3."""
+    ended = date(2026, 3, 12)
+    period = EmploymentPeriod(_HIRED, ended, probation_until=_APRIL, ended_by=_FIRED)
+    found = owed_clause(_GROUPS, period, ended, "3S", category, roles)
+    assert (found is _GROUPS) is owed
+    issue = probation_unknown(found, period, ended, category, roles)
+    assert (None if issue is None else issue.fact) == missing
+    paid = paid_until(found, period, ended, category, roles)
+    assert paid == (date(2026, 3, 15) if owed and missing is None else None)

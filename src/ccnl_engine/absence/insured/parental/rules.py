@@ -5,7 +5,9 @@ transferable to the other paid at 30% (a sole parent nine), the couple
 three further months at 30%; of the months not transferable, those of the
 couple the leave's cohort gives are paid at 80% while the child is under
 six.  The months after are paid only under the income condition of c. 3,
-which the engine does not model: their days are paid nothing.
+(:meth:`~ccnl_engine.absence.insured.parental.models.ParentalRates.beyond_rate`).
+The prolongation for a child with a serious disability (art. 33) is paid 30%
+"per tutto il periodo" (c. 2): it consumes no counter.
 
 The days of the leave consume the counters in order.  INPS counts the
 calendar months of a span as months and the days of shorter spans thirty
@@ -196,6 +198,10 @@ def allocate(event: ParentalLeaveEvent, rates: ParentalRates) -> ParentalDays:
         raise InvalidInputError(
             msg, field="ParentalLeaveEvent.ended_on", feature="parental_leave"
         )
+    if event.prolonged:
+        length = (event.ended_on - event.started_on).days + 1
+        span = (event.started_on + _DAY * i for i in range(length))
+        return ParentalDays(dict.fromkeys(span, rates.indemnity_rate))
     counters = _Counters(event, rates)
     result = ParentalDays()
     for block, whole in _blocks(event.started_on, event.ended_on):

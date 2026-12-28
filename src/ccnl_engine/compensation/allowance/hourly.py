@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.errors import MissingRequiredFactError
 from ccnl_engine.pay_item.rounding.policies import money
@@ -30,7 +31,19 @@ def pay_hourly_allowances(
     return replace(
         chain,
         allowances=tuple(
-            (a, money(a.hourly.value_at(as_of) * hours) if a.hourly else value)
+            (a, money(a.hourly.value_at(as_of) * _counted(a, hours)))
+            if a.hourly
+            else (a, value)
             for a, value in chain.allowances
         ),
     )
+
+
+def _counted(allowance: Allowance, hours: Decimal) -> Decimal:
+    """Return the hours of the month the clause of ``allowance`` pays.
+
+    Returns:
+        ``hours``, or its ``month_hours_cap`` when they are more.
+    """
+    cap = allowance.month_hours_cap
+    return hours if cap is None else min(hours, Decimal(cap))

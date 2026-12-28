@@ -5,7 +5,8 @@ worked alone (:mod:`~ccnl_engine.compensation.hourly.services`); a sick or
 injury day is not among them.  The clauses with an ``absence`` rule earn,
 on each such day, the hours of a normal day at the rate of the band the
 day falls in: the sickness handler passes the sick days within the
-comporto, the injury handler the days of the inability.
+comporto, the injury handler the days of the inability, the maternity
+handler those of the leave.
 """
 
 from __future__ import annotations
@@ -16,13 +17,14 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
 from ccnl_engine.compensation.hourly.base import (
+    hour_pay,
     percentage_due,
     percentage_hourly_base,
 )
 from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Mapping
     from datetime import date
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
@@ -39,11 +41,13 @@ __all__ = [
     "AbsenceTerms",
     "absence_amounts",
     "absence_terms",
+    "contract_week",
     "span_days",
 ]
 
 _ZERO = Decimal(0)
-Kind = Literal["sickness", "injury"]
+_ONE = Decimal(1)
+Kind = Literal["sickness", "injury", "maternity"]
 
 
 @dataclass(frozen=True)
@@ -92,6 +96,9 @@ class AbsenceTerms:
         worked: Whether the run pays any hour worked: a pay period with
             none is one the conventional net of the Cassa Edile does not
             apply to (Allegato on the withholdings, point 4).
+        on_trial: Sick days in a probation the CCNL pays after: only a band
+            owed ``in_probation`` holds them.
+        tfr_hour: What an hour of work adds to the TFR base, every percentage in.
     """
 
     percentages: tuple[tuple[HourlyPercentage, AbsencePercentage], ...]
@@ -104,6 +111,8 @@ class AbsenceTerms:
     rule_version: str
     day: date
     worked: bool = True
+    on_trial: frozenset[date] = frozenset()
+    tfr_hour: Decimal = _ZERO
 
     def daily_hours(self, clause: AbsencePercentage) -> Decimal:
         """Return the hours of a normal working day under ``clause``.
@@ -125,6 +134,22 @@ class AbsenceTerms:
         return day.weekday() < days and day not in self.holidays.between(day, day)
 
 
+def contract_week(ctx: RunContext) -> Decimal | None:
+    """Return the weekly hours an absence of the worker of ``ctx`` is valued on.
+
+    Returns:
+        The hours he states, else those of his level where the CCNL sets them
+        apart (:attr:`HourlyPay.weekly_hours_by_level`); ``None`` for the
+        normal week of the clause.
+    """
+    if ctx.request.weekly_hours is not None:
+        return ctx.request.weekly_hours.value
+    pay = ctx.contract.ccnl.parameters.hourly_pay
+    if pay is None:
+        return None
+    return pay.weekly_hours_by_level.get(ctx.request.level_code)
+
+
 def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     """Return the terms the absence days of the run are valued with.
 
@@ -138,27 +163,29 @@ def absence_terms(ctx: RunContext) -> AbsenceTerms | None:
     if spec is None or hourly is None:
         return None
     day = ctx.contract.tctx.competence
-    percentages = tuple(
-        (p, p.absence)
+    request = ctx.request
+    due = tuple(
+        p
         for p in spec.percentages
-        if p.absence is not None
-        and percentage_due(p, ctx.request.contract_type, day, ctx.request.roles)
+        if percentage_due(p, request.contract_type, day, request.roles)
     )
+    percentages = tuple((p, p.absence) for p in due if p.absence is not None)
     if not percentages:
         return None
-    weekly = ctx.request.weekly_hours
-    ruleset = ccnl.ruleset
+    ruleset, chain = ccnl.ruleset, ctx.full_time_chain
+    divisor = ccnl.parameters.hourly_divisor.value_at(day)
     return AbsenceTerms(
         percentages=percentages,
-        chain=ctx.full_time_chain,
-        divisor=ccnl.parameters.hourly_divisor.value_at(day),
-        weekly_hours=None if weekly is None else weekly.value,
-        week_days=ctx.request.full_time_week_days,
+        chain=chain,
+        divisor=divisor,
+        weekly_hours=contract_week(ctx),
+        week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
         rule=f"ccnl/{ccnl.meta.ccnl_id}" if ruleset is None else ruleset.id,
         rule_version=str(day.year) if ruleset is None else ruleset.version,
         day=day,
         worked=bool(hourly.hours),
+        tfr_hour=hour_pay(chain, due, divisor, day, in_tfr=True),
     )
 
 
@@ -177,17 +204,21 @@ def _counts(
     bands: tuple[AbsenceBand, ...],
     days: tuple[tuple[date, int], ...],
     length: int | None,
-) -> list[int]:
+    kept: Mapping[date, Decimal],
+) -> list[Decimal]:
     """Return the normal working days each band holds.
 
     Returns:
-        One count per band, in their order.
+        One count per band, in their order, a day counting for its share of
+        ``kept`` and whole without one.
     """
-    counts = [0] * len(bands)
+    counts = [_ZERO] * len(bands)
     for day, index in days:
         found = _band(bands, index, length)
-        if found is not None and terms.working(clause, day):
-            counts[found] += 1
+        if found is None or not terms.working(clause, day):
+            continue
+        if bands[found].in_probation or day not in terms.on_trial:
+            counts[found] += kept.get(day, _ONE)
     return counts
 
 
@@ -196,15 +227,18 @@ def absence_amounts(
     kind: Kind,
     days: Iterable[tuple[date, int]],
     length: int | None,
+    kept: Mapping[date, Decimal] | None = None,
 ) -> tuple[AbsenceAmount, ...]:
     """Return the percentages earned on the absence ``days`` of one event.
 
     Args:
         terms: The terms of the run, ``None`` when no percentage applies.
-        kind: Whether the days are sick or injury days.
+        kind: Whether the days are of a sickness, an injury or a maternity.
         days: Each day with its index in the absence.
         length: Days of the illness, its relapses counted; ``None``
-            for an injury, which no band limits by length.
+            for another absence, which no band limits by length.
+        kept: Share of a day a missed medical check leaves; a day out of it
+            is whole.
 
     Returns:
         One amount per clause and band holding a normal working day, in
@@ -215,11 +249,12 @@ def absence_amounts(
     listed = tuple(days)
     amounts: list[AbsenceAmount] = []
     for percentage, clause in terms.percentages:
-        bands = clause.sickness if kind == "sickness" else clause.injury
+        bands: tuple[AbsenceBand, ...] = getattr(clause, kind)
         hourly = percentage_hourly_base(
             terms.chain, percentage, terms.divisor, terms.day
         )
-        for position, count in enumerate(_counts(terms, clause, bands, listed, length)):
+        counts = _counts(terms, clause, bands, listed, length, kept or {})
+        for position, count in enumerate(counts):
             if count == 0:
                 continue
             band = bands[position]

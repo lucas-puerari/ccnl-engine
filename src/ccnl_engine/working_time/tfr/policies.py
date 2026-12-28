@@ -1,7 +1,8 @@
-"""The TFR value of the band of a supplement the caller prices."""
+"""The band of a supplement the caller prices, and the terms the TFR counts."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.working_time.hourly.validators import Unstated
@@ -10,21 +11,36 @@ from ccnl_engine.working_time.supplement.policies import work_of
 
 if TYPE_CHECKING:
     from ccnl_engine.working_time.hourly.policies import HourlyTerms
+    from ccnl_engine.working_time.supplement.models import SupplementBand
     from ccnl_engine.working_time.supplement.policies import SupplementEvent
-    from ccnl_engine.working_time.tfr.models import SupplementTfr
 
-__all__ = ["stated_band_tfr"]
+__all__ = ["in_tfr_terms", "stated_band"]
 
 
-def stated_band_tfr(event: SupplementEvent, terms: HourlyTerms) -> SupplementTfr | None:
-    """Return what the band of an event paid at the caller's amount says of the TFR.
+def in_tfr_terms(terms: HourlyTerms) -> HourlyTerms:
+    """Return ``terms`` without the individual elements the TFR leaves out.
 
     Returns:
-        ``SupplementBand.tfr`` of the band of the work; ``None`` when no band
-        can be chosen or it says nothing.
+        The same terms when the worker has none.
+    """
+    if terms.chain is None:
+        return terms
+    pay = terms.chain.allowances
+    kept = tuple((a, v) for a, v in pay if a.tfr_relevant or not a.individual)
+    if len(kept) == len(pay):
+        return terms
+    return replace(terms, chain=replace(terms.chain, allowances=kept))
+
+
+def stated_band(event: SupplementEvent, terms: HourlyTerms) -> SupplementBand | None:
+    """Return the band of the work of an event paid at the caller's amount.
+
+    Returns:
+        The band, whose treatment (TFR, tax) the stated amount follows;
+        ``None`` when no band can be chosen.
     """
     work = work_of(event)
     if work is None:
         return None
     found = band_for(terms, work, event.event_date, getattr(event, "service", None))
-    return None if isinstance(found, str | Unstated) else found[0].tfr
+    return None if isinstance(found, str | Unstated) else found[0]

@@ -31,42 +31,59 @@ def _check_programme(
     """Refuse a programme the CCNL does not have, or below the week.
 
     Raises:
-        InvalidInputError: When the CCNL sets no permit by programme, the
-            limit is not one of its programmes, or the week is over it.
+        InvalidInputError: When the CCNL sets no permit by programme, no
+            programme has the hours and the weeks stated, or the week is over
+            its limit.
     """
-    stated = event.programme_hours
-    if stated is None:
+    hours, weeks = event.programme_hours, event.programme_weeks
+    if hours is None and weeks is None:
         return
-    limits = (
-        [b.up_to_hours for b in flex.bands]
-        if flex is not None and flex.by_programme
-        else []
+    worked = event.hours_worked
+    bands = flex.bands if flex is not None and flex.by_programme else ()
+    known = [b for b in bands if b.of_programme(Decimal(0), hours, weeks)]
+    if any(b.of_programme(worked, hours, weeks) for b in known):
+        return
+    field, stated = (
+        ("programme_weeks", str(weeks))
+        if hours is None
+        else ("programme_hours", str(hours))
     )
-    if stated in limits and event.hours_worked <= stated:
-        return
+    limits = ", ".join(
+        f"{b.up_to_hours} hours"
+        + ("" if b.programme_weeks is None else f" for {b.programme_weeks} weeks")
+        for b in bands
+    )
     reason = (
         "the CCNL sets no permit by the programme of flexibility"
-        if not limits
-        else f"the programmes of the CCNL reach {', '.join(map(str, limits))} hours"
-        if stated not in limits
-        else f"the week has {event.hours_worked} hours, over its programme"
+        if not bands
+        else f"the week has {worked} hours, over its programme"
+        if known
+        else f"the programmes of the CCNL reach {limits}"
     )
-    msg = f"FlexibilityWeekEvent.programme_hours {stated}: {reason}"
-    raise InvalidInputError(
-        msg, field="FlexibilityWeekEvent.programme_hours", feature=_LEAVE
-    )
+    msg = f"FlexibilityWeekEvent.{field} {stated}: {reason}"
+    raise InvalidInputError(msg, field=f"FlexibilityWeekEvent.{field}", feature=_LEAVE)
 
 
 def _programme_notice(
     event: FlexibilityWeekEvent, flex: FlexibilityPermits
 ) -> CalculationIssue:
+    hours, weeks = event.programme_hours, event.programme_weeks
+    found = flex.candidates(event.hours_worked, hours, weeks)
+    asked = [
+        f"FlexibilityWeekEvent.{name}"
+        for name, open_ in (
+            ("programme_hours", len({b.up_to_hours for b in found}) > 1),
+            ("programme_weeks", len({b.programme_weeks for b in found}) > 1),
+        )
+        if open_
+    ]
     return CalculationIssue(
         code=PROGRAMME_UNSTATED,
         capability=_LEAVE,
         message=(
-            f"the week of {event.event_date} is credited the permit of a programme "
-            f"up to {flex.bands[0].up_to_hours} hours; a programme of a higher limit "
-            "owes more: state FlexibilityWeekEvent.programme_hours"
+            f"the week of {event.event_date} is credited {found[0].minutes} minutes "
+            "of permit, the least of the programmes of flexibility it can be of; "
+            f"another owes {max(b.minutes for b in found)}: state {' and '.join(asked)}"
         ),
         status=CalculationStatus.PROVISIONAL,
         cause=IssueCause.CONDITION,
@@ -88,6 +105,7 @@ def _handle_flexibility_week(
     rules = None if terms is None else terms.rules
     flex = None if rules is None else rules.flexibility
     _check_programme(event, flex)
+    stated = event.hours_worked, event.programme_hours, event.programme_weeks
     decision = CalculationDecision(
         capability="leave",
         status=CalculationStatus.INCOMPLETE
@@ -102,17 +120,14 @@ def _handle_flexibility_week(
         rule_version="unknown" if terms is None else terms.version,
         inputs={
             "hours_worked": event.hours_worked,
-            "permit_hours": Decimal(0)
-            if flex is None
-            else flex.hours_for(event.hours_worked, event.programme_hours),
+            "permit_hours": Decimal(0) if flex is None else flex.hours_for(*stated),
         },
         source=None if flex is None else flex.provenance.location,
         amount=Decimal(0),
     )
-    unstated = (
-        flex is not None
-        and event.programme_hours is None
-        and flex.needs_programme(event.hours_worked)
+    issues = (
+        [_programme_notice(event, flex)]
+        if flex is not None and flex.needs_programme(*stated)
+        else []
     )
-    issues = [_programme_notice(event, flex)] if flex is not None and unstated else []
     return EventEffect(decisions=[decision], issues=issues)

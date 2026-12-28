@@ -1,4 +1,11 @@
-"""The notice of an una tantum paid whole to a worker hired in its vacancy.
+"""The issues of an una tantum: its table, the months lost, a hire in its vacancy.
+
+A clause that reduces the una tantum for the months lost
+(:attr:`~.models.UnaTantum.period_reductions`) pays none until the caller
+states them, and the run names the missing fact.  So does one with a table
+for each sub-sector until the employer states its own.  One kept for some ends
+of the employment only (:attr:`~.models.UnaTantum.exit_causes`) pays the
+installments still to come once the caller states how the employment ended.
 
 A clause that names no period and no reduction
 (:attr:`~.models.UnaTantum.whole_in_service`) does not state who is owed the
@@ -11,7 +18,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.una_tantum.decisions import CAPABILITY
-from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
+from ccnl_engine.compensation.una_tantum.policies import exit_cause_missing
+from ccnl_engine.compensation.una_tantum.rules import (
+    owed_months,
+    reductions_missing,
+    subsector_missing,
+    una_tantum_events,
+)
 from ccnl_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
@@ -21,7 +34,102 @@ from ccnl_engine.decision.models import (
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
 
-__all__ = ["una_tantum_hire_issue"]
+__all__ = ["una_tantum_hire_issue", "una_tantum_issues"]
+
+
+def una_tantum_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
+    """Return the issues of the una tantum the run meets.
+
+    Returns:
+        That of the sub-sector, that of the months lost, that of the hire and
+        that of the exit, ``None`` for each not raised.
+    """
+    return (
+        _subsector_issue(ctx),
+        _reductions_issue(ctx),
+        una_tantum_hire_issue(ctx),
+        _exit_issue(ctx),
+    )
+
+
+def _exit_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing cause of an exit an una tantum depends on.
+
+    Returns:
+        A ``missing_fact`` issue, ``None`` when it is stated or not needed.
+    """
+    request = ctx.request
+    codes = [
+        una.code
+        for una in ctx.contract.ccnl.parameters.una_tantum
+        if una.covers_subsector(request.employer.subsector)
+        and exit_cause_missing(request, una, ctx.run_kind)
+        and owed_months(request, una)
+    ]
+    if not codes:
+        return None
+    return CalculationIssue(
+        code="una_tantum_exit_cause_unknown",
+        capability=CAPABILITY,
+        message=(
+            f"the installments still to come of the una tantum {', '.join(codes)} "
+            "are due at the end of the employment for some ends only and that of "
+            "the worker is not stated: the run pays none of them; state "
+            "EmploymentPeriod.ended_by"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="ended_by",
+    )
+
+
+def _subsector_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing sub-sector of an una tantum the worker is owed.
+
+    Returns:
+        A ``missing_fact`` issue, ``None`` when it is stated or not needed.
+    """
+    _, met = una_tantum_events(ctx.request, ctx.contract.ccnl, ctx.run_kind)
+    if not subsector_missing(ctx.request, met):
+        return None
+    codes = ", ".join(una.code for una in met)
+    tables = sorted({
+        code for una in met for i in una.installments for code in i.subsector_amounts
+    })
+    return CalculationIssue(
+        code="una_tantum_subsector_unknown",
+        capability=CAPABILITY,
+        message=(
+            f"the una tantum {codes} has a table for each sub-sector and that "
+            "of the employer is not stated: the run pays none of it; state "
+            f"EmployerProfile.subsector, one of {', '.join(tables)}"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="subsector",
+    )
+
+
+def _reductions_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Return the missing months lost of an una tantum the worker is owed.
+
+    Returns:
+        A ``missing_fact`` issue, ``None`` when they are stated or not needed.
+    """
+    _, met = una_tantum_events(ctx.request, ctx.contract.ccnl, ctx.run_kind)
+    if not reductions_missing(ctx.request, met):
+        return None
+    codes = ", ".join(una.code for una in met)
+    return CalculationIssue(
+        code="una_tantum_reduced_months_unknown",
+        capability=CAPABILITY,
+        message=(
+            f"the una tantum {codes} is reduced for the months of the covered "
+            "period lost to absences, reduced hours and part time, which are "
+            "not stated: the run pays none of it; state "
+            "Employment.una_tantum_reduced_months, zero for none"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact="una_tantum_reduced_months",
+    )
 
 
 def una_tantum_hire_issue(ctx: RunContext) -> CalculationIssue | None:

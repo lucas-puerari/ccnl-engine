@@ -2,34 +2,33 @@
 
 from __future__ import annotations
 
-from itertools import product
+from itertools import chain, product
 from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.coverage.models import CCNLCoverage, CCNLWorkRules
 from ccnl_engine.agreement.coverage.rules import assert_series_coverage
-from ccnl_engine.agreement.metadata.models import (
-    CCNLMeta,
-    CCNLVerification,
-)
+from ccnl_engine.agreement.metadata.models import CCNLMeta, CCNLVerification
 from ccnl_engine.agreement.validators import (
     _assert_level_provenance,
     _assert_unique,
     _check_category_level_codes,
     _check_flat_level_codes,
+    _check_passages,
     _check_salary_ordering_at_date,
     _check_tier_level_codes,
     _collect_transition_dates,
 )
 from ccnl_engine.apprenticeship.dual.models import DualTrack
-from ccnl_engine.apprenticeship.ladder import category_ladders
+from ccnl_engine.apprenticeship.ladder import category_ladders, ladder_level
 from ccnl_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipTrack,
     ApprenticeshipUnderClassification,
 )
 from ccnl_engine.compensation.entry.models import EntryPay
+from ccnl_engine.compensation.entry.term.models import FixedTermEntryPay
 from ccnl_engine.compensation.ladder.rules import level_below, levels_for, pay_ladders
 from ccnl_engine.compensation.models import CCNLParameters, Level
 from ccnl_engine.limitation.models import ModelLimitation
@@ -54,11 +53,12 @@ class CCNL(BaseModel):
             (D.Lgs. 81/2015 artt. 43 and 45); empty when not modelled.
         coverage: Notes on what the data file models; capability coverage
             derives from the capability registry and these notes.
-        verification: Human-review confidence and traceability metadata.
+        verification: Who checked the values, and the review log.
         work_rules: Work-rules data (overtime, leave, sickness, absence). ``None``
             when no work rules are modelled for this CCNL.
         entry_pay: The entry pay a permanent hire may take
             (``Permanent.entry_pay``), ``None`` when the CCNL has none.
+        fixed_term_entry_pay: The same of a fixed term (``FixedTerm.entry_pay``).
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -80,12 +80,14 @@ class CCNL(BaseModel):
     verification: CCNLVerification = Field(default_factory=CCNLVerification)
     work_rules: CCNLWorkRules | None = None
     entry_pay: EntryPay | None = None
+    fixed_term_entry_pay: FixedTermEntryPay | None = None
 
     @model_validator(mode="after")
     def _validate_cross_fields(self) -> Self:
         self._assert_unique_orders()
         self._assert_unique_codes()
         self._assert_level_transitions()
+        _check_passages(list(self.levels))
         self._assert_seniority_level_codes()
         self._assert_salary_order_non_decreasing()
         self._assert_apprenticeship_tracks()
@@ -154,20 +156,20 @@ class CCNL(BaseModel):
         """Reject dangling or backwards entry-level transitions.
 
         Raises:
-            ValueError: If a transition is incomplete or targets a level
-                that is not above its source.
+            ValueError: If one has no target or its target is not above it.
         """
         levels = {level.code: level for level in self.levels}
         for level in self.levels:
             target = levels.get(level.transition_to) if level.transition_to else None
             if level.transition_to is None:
-                if (
-                    level.transition_by is not None
-                    or level.transition_after_months is not None
-                    or level.transition_hire_bands
-                    or level.transition_apprentice_months is not None
-                    or level.transition_service_months is not None
-                ):
+                if any((
+                    level.transition_by,
+                    level.transition_after_months,
+                    level.transition_hire_bands,
+                    level.transition_apprentice_months,
+                    level.transition_service_months,
+                    level.transition_category_months,
+                )):
                     msg = f"level {level.code} has a transition without a target"
                     raise ValueError(msg)
             elif target is None or target.order <= level.order:
@@ -199,7 +201,9 @@ class CCNL(BaseModel):
         if len(names) != len(set(names)):
             msg = f"apprenticeship track names must be unique, got: {names}"
             raise ValueError(msg)
-        for track in self.apprenticeship:
+        cohorts = () if self.work_rules is None else self.work_rules.hire_cohorts
+        kept = (track for cohort in cohorts for track in cohort.apprenticeship)
+        for track in chain(self.apprenticeship, kept):
             self._assert_single_track(track)
 
     def _assert_single_track(self, track: ApprenticeshipTrack) -> None:
@@ -236,7 +240,12 @@ class CCNL(BaseModel):
             ladders = category_ladders(track, levels_for(self.levels, subsector), dest)
             for ladder, period in product(ladders, track.periods):
                 try:
-                    level_below(ladder, dest, period.levels_below)
+                    if track.ladder:
+                        self.level_by_code(
+                            ladder_level(track, dest.code, period.levels_below)
+                        )
+                    else:
+                        level_below(ladder, dest, period.levels_below)
                 except ValueError as exc:
                     msg = f"apprenticeship track {track.name!r}: {exc}"
                     raise ValueError(msg) from None
@@ -265,16 +274,11 @@ class CCNL(BaseModel):
                     raise ValueError(msg)
 
     def _assert_hourly_allowances(self) -> None:
-        hourly = self.parameters.hourly_pay
-        known = {a.code for lv in self.levels for a in lv.fixed_allowances}
-        for percentage in () if hourly is None else hourly.percentages:
-            unknown = sorted(set(percentage.base_allowances) - known)
-            if unknown:
-                msg = (
-                    f"hourly_pay percentage {percentage.code!r} names unknown "
-                    f"allowances {unknown}"
-                )
-                raise ValueError(msg)
+        if self.parameters.hourly_pay is not None:
+            self.parameters.hourly_pay.check_names(
+                {lv.code for lv in self.levels},
+                {a.code for lv in self.levels for a in lv.fixed_allowances},
+            )
 
     def _assert_provenance_complete(self) -> None:
         """Verify that every rule in a schema-0.5 file carries provenance.

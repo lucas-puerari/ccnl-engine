@@ -4,7 +4,7 @@
 cinque mesi" up to three years of service, four and six up to six, five and
 seven over; the injury is counted apart from the sickness ("non sono
 cumulabili").  The months are of 30 days: 90 days in full and 150 at half
-up to three years.
+up to three years. The INAIL daily pay holds the twelfth of the 13th.
 """
 
 from __future__ import annotations
@@ -114,7 +114,9 @@ _HIRED = date(2025, 1, 1)
 _ITEMS = ("abs", "inail", "intg", "crnz")
 
 
-def _lines(month: int, hired: date) -> dict[str, Decimal]:
+def _lines(
+    month: int, hired: date, last: date = date(2026, 12, 31)
+) -> dict[str, Decimal]:
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, month),
@@ -131,9 +133,7 @@ def _lines(month: int, hired: date) -> dict[str, Decimal]:
             employer=EmployerProfile(
                 headcount=Headcount(20), second_level_premium=True
             ),
-            facts=PeriodFacts(
-                events=(WorkInjuryEvent(date(2026, 1, 9), date(2026, 12, 31)),)
-            ),
+            facts=PeriodFacts(events=(WorkInjuryEvent(date(2026, 1, 9), last),)),
         )
     )
     return {
@@ -158,9 +158,12 @@ def test_the_top_up_ends_after_the_half_pay() -> None:
 
 
 def test_seven_years_of_service_keep_the_full_pay_longer() -> None:
-    """Over six years: 150 days in full, so May (days 113-143) is topped up.
+    """Over six years: 150 days in full, so 1 to 8 May (days 112-119) is topped up.
 
-    With one year of service May is past day 90, at half: INAIL alone.
+    Six days of 107.90 are 647.39; INAIL, 2,360.26 / 175 x 40 / 6 x 13 / 12 =
+    97.4076 a day, at 75% for eight days is 584.45, for 645.73 on the net basis:
+    1.66.  With one year of service May is past day 90, at half: INAIL alone.
     """
-    assert _lines(5, date(2019, 1, 1))["intg"] > 0
-    assert "intg" not in _lines(5, _HIRED)
+    end = date(2026, 5, 8)
+    assert _lines(5, date(2019, 1, 1), end)["intg"] == Decimal("1.66")
+    assert "intg" not in _lines(5, _HIRED, end)

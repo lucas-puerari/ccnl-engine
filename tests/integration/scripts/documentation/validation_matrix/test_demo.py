@@ -10,7 +10,7 @@ from scripts.provenance.reference_case.check import AXES
 
 
 def test_a_provider_scenario_lists_its_totals_by_outcome() -> None:
-    """Federmeccanica C3, March: six totals verified, the employer side not."""
+    """Federmeccanica C3: March leaves the employer side to the termination."""
     found = comparisons(matrix())["ccnl"]["metalmeccanico-federmeccanica"]
     (march,) = [s for s in found["scenarios"] if s["scenario"] == "ordinary_month"]
 
@@ -25,7 +25,9 @@ def test_a_provider_scenario_lists_its_totals_by_outcome() -> None:
         "tfr",
     }
     assert march["not_compared"] == ["employer_contributions", "employer_cost"]
-    assert "employer_cost" in found["uncovered"]
+    (end,) = [s for s in found["scenarios"] if s["scenario"] == "termination"]
+    assert {"employer_contributions", "employer_cost"} <= set(end["explained"])
+    assert found["uncovered"] == []
     assert set(found["covered"]) | set(found["uncovered"]) == set(AXES)
 
 
@@ -63,9 +65,9 @@ def test_a_ccnl_without_independent_evidence_is_left_out() -> None:
 
     assert view["totals"] == list(AXES)
     assert "concia-unic" not in view["ccnl"]
-    ance = view["ccnl"]["edilizia-ance"]
-    assert ance["scenarios"] == []
-    assert ance["covered"]
+    table_only = view["ccnl"]["funzioni-locali-aran"]
+    assert table_only["scenarios"] == []
+    assert table_only["covered"]
 
 
 def test_the_committed_file_is_the_rendered_one() -> None:

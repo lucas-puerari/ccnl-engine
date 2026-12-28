@@ -51,6 +51,11 @@ class TestMiscCoverageGaps:
         assert record is not None
         assert record.status is ProvenanceStatus.DERIVED
         assert record.location is not None
+        year = rates.annual_max_provenance
+        assert year is not None
+        assert year.location is not None
+        document = year.location.source_document
+        assert document.document_id == "inps-circolare-145-1993"
         regime = rates.for_regime("pubblici_esercizi")
         assert regime.band_rate(4) == regime.band_rate(180) == Decimal("0.80")
         assert regime.bands_provenance is not None

@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
-from ccnl_engine.working_time.supplement.models import HourlyBaseMethod
+from ccnl_engine.working_time.supplement.models import (
+    HourlyBaseMethod,
+    IndividualInBase,
+)
 
 if TYPE_CHECKING:
     from datetime import date
@@ -15,6 +19,7 @@ if TYPE_CHECKING:
     from ccnl_engine.compensation.element.types import MonthlyPayChain
     from ccnl_engine.compensation.models import Level
     from ccnl_engine.provenance.source.rule.models import RuleProvenance
+    from ccnl_engine.working_time.hourly.base import HourlyBase
     from ccnl_engine.working_time.models import TimeSupplements
 
 #: Code of the seniority increments in ``TimeSupplements.hourly_base_excluded``.
@@ -24,6 +29,27 @@ _WITH_CONTINGENZA = frozenset({
     HourlyBaseMethod.MINIMO_E_CONTINGENZA,
     HourlyBaseMethod.MINIMO_ANZIANITA_E_CONTINGENZA,
 })
+#: Bases of a band whose clause names the paga base alone, with the contingenza at
+#: most (Turismo art. 126, Terme art. 24 X: the ordinary hours of a Sunday).
+_PAGA_BASE_ALONE = frozenset({
+    HourlyBaseMethod.MINIMO_TABELLARE,
+    HourlyBaseMethod.MINIMO_E_CONTINGENZA,
+})
+
+
+def counts_individual(
+    where: IndividualInBase, method: HourlyBaseMethod | None, supplement: bool
+) -> bool:
+    """Return whether a base holds the individual elements of the worker.
+
+    Returns:
+        ``False`` for a band on the paga base alone, whatever the CCNL rule.
+    """
+    if method in _PAGA_BASE_ALONE:
+        return False
+    return where is IndividualInBase.INCLUDED or (
+        where is IndividualInBase.HOUR_ONLY and not supplement
+    )
 
 
 def base_record(
@@ -93,19 +119,6 @@ def week_mismatch(
     )
 
 
-def premium_divisor(level: Level | None, day: date) -> Decimal | None:
-    """Return the divisor of the maggiorazioni of ``level`` on ``day``.
-
-    Returns:
-        ``Level.premium_hourly_divisor`` in force on ``day``; ``None`` when
-        the maggiorazioni take the divisor of the hour.
-    """
-    if level is None or level.premium_hourly_divisor is None:
-        return None
-    period = level.premium_hourly_divisor.period_at(day)
-    return None if period is None else period.value
-
-
 def components(
     chain: MonthlyPayChain, method: HourlyBaseMethod, excluded: tuple[str, ...]
 ) -> tuple[tuple[str, Decimal], ...]:
@@ -147,6 +160,49 @@ def components(
     return tuple(found)
 
 
+def with_hourly_rates(
+    parts: tuple[tuple[str, Decimal], ...],
+    chain: MonthlyPayChain,
+    codes: tuple[str, ...],
+    day: date,
+    divisor: Decimal,
+) -> tuple[tuple[str, Decimal], ...]:
+    """Return ``parts`` with the hourly rate of the allowances of ``codes``.
+
+    An allowance paid by the hour has no monthly amount: it counts its rate on
+    ``day`` over the hours of ``divisor``, so the base gains the rate itself.
+
+    Returns:
+        The elements, unchanged for a code that is not among them.
+    """
+    rates = {
+        a.code: a.hourly.value_at(day) * divisor
+        for a, _ in chain.allowances
+        if a.code in codes and a.hourly is not None
+    }
+    return tuple((code, v + rates.get(code, Decimal(0))) for code, v in parts)
+
+
+def holds_hour_only(supplements: TimeSupplements | None, base: HourlyBase) -> bool:
+    """Tell whether the maggiorazione leaves elements of ``base`` out.
+
+    Returns:
+        ``True`` with individual elements the clause pays in the hour only, or
+        with an element of ``hourly_base_elements.hour_only``.
+    """
+    if supplements is None:
+        return False
+    rule = supplements.individual_elements
+    if (
+        base.individual == "included"
+        and rule is not None
+        and rule.in_hourly_base is IndividualInBase.HOUR_ONLY
+    ):
+        return True
+    named = supplements.hourly_base_elements.hour_only
+    return any(code in named for code, _ in base.components)
+
+
 def individual(chain: MonthlyPayChain) -> tuple[tuple[str, Decimal], ...]:
     """Return the individual elements of the worker in ``chain``.
 
@@ -154,6 +210,17 @@ def individual(chain: MonthlyPayChain) -> tuple[tuple[str, Decimal], ...]:
         Each element and its full-time monthly amount.
     """
     return tuple((a.code, v) for a, v in chain.allowances if a.individual)
+
+
+def superminimi(chain: MonthlyPayChain) -> Decimal:
+    """Return the individual elements of ``chain`` paid in the extra months.
+
+    Returns:
+        Their full-time monthly sum; an element of the twelve months alone,
+        as the indemnity for the own vehicle, is not one.
+    """
+    kept = (v for a, v in chain.allowances if a.individual and not a.months_per_year)
+    return sum(kept, Decimal(0))
 
 
 def in_kind(chain: MonthlyPayChain | None) -> dict[str, Decimal]:
@@ -179,16 +246,39 @@ def cash_pay(chain: MonthlyPayChain) -> Decimal:
     return sum((v for _, v in parts), Decimal(0))
 
 
+def on_shift(
+    base: HourlyBase, supplements: TimeSupplements | None, *, in_shift: bool
+) -> HourlyBase:
+    """Return ``base`` over the divisor of the workers on shifts.
+
+    Returns:
+        The same monthly pay over ``HourlyVariants.shift_divisor``; the base
+        unchanged off shifts or without such a divisor.
+    """
+    variants = None if supplements is None else supplements.hourly_variants
+    divisor = None if variants is None else variants.shift_divisor
+    if divisor is None or not in_shift:
+        return base
+    return replace(base, rate=base.monthly / divisor, divisor=divisor)
+
+
 def rateo(
-    parts: tuple[tuple[str, Decimal], ...], payments: int | None
+    parts: tuple[tuple[str, Decimal], ...],
+    supplements: TimeSupplements,
+    *,
+    part_time: bool,
 ) -> tuple[tuple[str, Decimal], ...]:
     """Return the rateo of the further monthly payments the base includes.
 
     Returns:
         ``("rateo", monthly * (payments - 12) / 12)``; nothing without
-        ``payments``.
+        ``hourly_base_yearly_payments``, or for a part-time worker whose hour
+        the CCNL keeps on the monthly pay.
     """
-    if payments is None:
+    payments = supplements.hourly_base_yearly_payments
+    variants = supplements.hourly_variants
+    monthly_only = part_time and variants is not None and variants.part_time_monthly
+    if payments is None or monthly_only:
         return ()
     monthly = sum((v for _, v in parts), Decimal(0))
     return (("rateo", monthly * (payments - 12) / 12),)

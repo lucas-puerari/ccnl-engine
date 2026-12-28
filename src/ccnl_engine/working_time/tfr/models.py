@@ -39,6 +39,17 @@ class SupplementTfrRule(BaseModel):
         premiums: The premiums on normal hours (night, shift, Sunday and
             holiday work) with the hours paid apart with them, and the
             part-time and multi-week hours within the normal week.
+        second_level_bonus: The productivity bonus of a second-level
+            agreement that does not say (Logistica art. 37 c. 2: in "salvo che
+            l'esclusione dal T.F.R. sia prevista dagli accordi di secondo
+            livello"); ``None`` keeps the policy of the pay item.
+        piecework: The piecework profit, that of the days away included
+            (Chimica affini PMI art. 63: a closed list without it); ``None``
+            keeps the policy of the pay item, in the base.
+        individual: The elements agreed with the worker
+            (``Employment.individual_elements``), out of the base when
+            ``EXCLUDED`` (the same, annex 12 of 2006: the list of the tanneries has
+            no increase of merit); ``None`` leaves what each element says.
         provenance: Source of the rule.
     """
 
@@ -46,4 +57,7 @@ class SupplementTfrRule(BaseModel):
 
     overtime: SupplementTfr
     premiums: SupplementTfr
+    second_level_bonus: SupplementTfr | None = None
+    piecework: SupplementTfr | None = None
+    individual: SupplementTfr | None = None
     provenance: RuleProvenance

@@ -53,10 +53,12 @@ def run(
     employment: dict[str, Any] | None = None,
     employer: dict[str, Any] | None = None,
     opening: PeriodState | None = None,
+    facts: dict[str, Any] | None = None,
 ) -> PeriodResult:
     """Calculate an actual level-four, full-time 2026 payroll run.
 
-    ``employment`` and ``employer`` replace or add facts of the two.
+    ``employment`` and ``employer`` replace or add facts of the two, ``facts``
+    those of the month.
 
     Returns:
         The payroll result for the specified period and events.
@@ -86,7 +88,7 @@ def run(
                 "headcount": Headcount(20),
                 **(employer or {}),
             }),
-            facts=PeriodFacts(events=events),
+            facts=PeriodFacts(events=events, **(facts or {})),
             opening_state=opening or PeriodState.zero(),
         )
     )

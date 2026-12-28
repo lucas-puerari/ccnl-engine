@@ -314,14 +314,15 @@ class TestAtTheConguaglio:
 
 
 class TestRunningRecovery:
-    """A plan of the current year posts its installment on every later run."""
+    """A plan posts its installment while its residual is the excess still paid."""
 
     _PLAN = RecoveryPlan.create(SOMMA_ESENTE_RECOVERY, Decimal(150), 10)
 
     def test_posts_the_next_installment(self) -> None:
         """The plan, not the projection, sets the amount."""
         plan = self._PLAN.advance()
-        outcome = _resolve(Decimal(500), _opening(plan=plan), closed=_SLOTS)
+        opening = _opening(recognized=Decimal(650), recovered=Decimal(15), plan=plan)
+        outcome = _resolve(Decimal(500), opening, closed=_SLOTS)
 
         assert outcome.amount == Decimal("-15.00")
         assert outcome.reason == "installment_posted"
@@ -331,11 +332,43 @@ class TestRunningRecovery:
     def test_last_installment_closes_the_plan(self) -> None:
         """After the last installment no plan is left."""
         plan = replace(self._PLAN, installments_posted=9)
-        outcome = _resolve(Decimal(500), _opening(plan=plan), closed=_SLOTS)
+        opening = _opening(recognized=Decimal(650), recovered=Decimal(135), plan=plan)
+        outcome = _resolve(Decimal(500), opening, closed=_SLOTS)
 
         assert outcome.amount == Decimal("-15.00")
         assert outcome.reason == "last_installment_posted"
         assert outcome.plan is None
+
+    @pytest.mark.parametrize(
+        ("annual", "amount", "left"),
+        [
+            pytest.param("650", "15.00", None, id="due-again"),
+            pytest.param("600", "-35.00", None, id="35-in-excess"),
+            pytest.param("400", "-23.50", "211.50", id="235-in-excess"),
+        ],
+    )
+    def test_a_new_annual_due_settles_the_year_again(
+        self, annual: str, amount: str, left: str | None
+    ) -> None:
+        """650 paid and 15 recovered: 635 against the new annual due."""
+        opening = _opening(
+            recognized=Decimal(650),
+            recovered=Decimal(15),
+            plan=self._PLAN.advance(),
+        )
+        outcome = _resolve(Decimal(annual), opening, closed=_SLOTS)
+
+        assert outcome.amount == Decimal(amount)
+        residual = None if outcome.plan is None else outcome.plan.residual
+        assert residual == (None if left is None else Decimal(left))
+
+    def test_a_run_before_the_conguaglio_keeps_the_plan(self) -> None:
+        """The projection does not close it."""
+        plan = self._PLAN.advance()
+        outcome = _resolve(Decimal(900), _opening(plan=plan), closed=0)
+
+        assert outcome.amount == Decimal("-15.00")
+        assert outcome.plan == plan.advance()
 
 
 class TestNotInForce:
@@ -378,7 +411,7 @@ class TestLastRunOfTheEmployment:
         plan = RecoveryPlan.create(SOMMA_ESENTE_RECOVERY, Decimal(150), 10).advance()
         outcome = _resolve_on(
             InstallmentRun(adjustment=True),
-            _opening(recognized=Decimal(650), plan=plan),
+            _opening(recognized=Decimal(650), recovered=Decimal(15), plan=plan),
             closed=_SLOTS,
         )
 
@@ -413,6 +446,45 @@ def _resolve_on(
 #   somma_esente = 834.11520 annual (computed but unposted)
 #   expected CREDITS ≥ 1 EUR (any positive credit would satisfy the gate)
 # ---------------------------------------------------------------------------
+
+
+def test_the_decision_states_what_the_conguaglio_was_settled_on() -> None:
+    """600 paid and 100 due: 250 of the 500 are set against the deduction."""
+    outcome = resolve_somma_esente(
+        _tax(Decimal(100), Decimal(40)),
+        _RULES,
+        _opening(recognized=Decimal(600)),
+        _position(11),
+        _YEAR,
+        _POSTING,
+        _EMPLOYMENT_ONLY,
+        deduction=Decimal(250),
+    )
+
+    (decision,) = outcome.decisions
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.reason_code == outcome.reason
+    assert decision.rule == "l207-2024-art1-c4-c7"
+    assert _RULES.ruleset is not None
+    assert decision.rule_version == _RULES.ruleset.version
+    assert decision.amount == outcome.amount
+    assert decision.inputs == {
+        "annual_due": Decimal(100),
+        "period_share": Decimal(40),
+        "net_paid_before": Decimal(600),
+        "remaining_slots": "1",
+        "recovery_in_progress": "false",
+        "compensated": Decimal(250),
+    }
+
+
+def test_a_run_with_no_component_pays_nothing() -> None:
+    """Without the annual component and nothing paid the run decides zero."""
+    outcome = _resolve(None, _opening(), closed=3)
+
+    assert outcome.amount == _ZERO
+    assert outcome.decisions[0].inputs["annual_due"] == _ZERO
+    assert outcome.decisions[0].inputs["period_share"] == _ZERO
 
 
 def test_somma_esente_posted_to_credits() -> None:

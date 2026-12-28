@@ -79,7 +79,7 @@
     },
     {
       "output": "tax",
-      "value": "88.03",
+      "value": "53.82",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -87,7 +87,7 @@
     },
     {
       "output": "net",
-      "value": "1373.37",
+      "value": "1401.82",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -112,10 +112,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-12-16",
+    "date": "2026-12-24",
     "owner": "maintainer",
-    "review_by": "2027-06-16",
-    "rewritten_because": "first engine values of the cooperative-sociali packets, on its promotion to production"
+    "review_by": "2027-06-24",
+    "rewritten_because": "the 5% tax on the increase of the renewal of 26 January 2024 (L. 199/2025 art. 1 c. 7), which the data did not hold"
   },
   "versions": {
     "engine": "0.6.0",

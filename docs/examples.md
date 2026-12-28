@@ -1,6 +1,6 @@
 # Examples
 
-Runnable scripts covering every major feature of the engine.
+Runnable scripts for common integration scenarios.
 Each file in `docs/examples/` is executed in CI via `tests/integration/ccnl_engine/api/test_docs_examples.py`:
 if an API change breaks an example, the build fails.
 
@@ -27,9 +27,7 @@ levels and their validity dates:
 
 ### Compare an example payslip
 
-Download the [serialized request](examples/compare-case/request.json) and
-[illustrative provider values](examples/compare-case/provider.json) into
-`docs/examples/compare-case/`, then run `python docs/examples/period/example.py`.
+From the repository root, run `python docs/examples/period/example.py`. The checked-in files [request.json](examples/compare-case/request.json) and [provider.json](examples/compare-case/provider.json) contain the illustrative case.
 These values are illustrative, derived from engine output plus labelled deltas, and do
 not provide independent evidence. The request uses an illustrative INAIL
 rate of 12 per mille, not the rate of any real employer. The period example
@@ -58,7 +56,7 @@ computation and the pay items.
 
 ### Fixed-term (tempo determinato)
 
-`FixedTerm(renewals=..., naspi_exclusion=...)` adds the NASpI surcharge to the employer's INPS contribution: 1.4%, plus 0.5% per renewal, unless an exclusion of L. 92/2012 art. 2 c. 29 applies; gross and net are unchanged. Left unknown, either fact blocks the run.
+See [Employment types](domain/employment-types.md#fixed-term-tempo-determinato) for the surcharge and its exclusions.
 
 ```python
 --8<-- "docs/examples/fixed_term/example.py"
@@ -108,7 +106,7 @@ Pass the `closing_state` of one run as the `opening_state` of the next, so progr
 
 ### Company calendar (calendar override)
 
-A company agreement that pays an extra month at another time, or grants more than the CCNL, as a `CalendarOverride` with its reason. The monthly elements of a company or territorial agreement are an input instead: `EmployerProfile.second_level_elements` (see [Second level](engine/second-level.md)).
+The day an extra month is paid, as `payment_dates`, and a company agreement that grants more than the CCNL, as a `CalendarOverride` with its reason. The monthly elements of a company or territorial agreement are an input instead: `EmployerProfile.second_level_elements` (see [Second level](engine/second-level.md)).
 
 ```python
 --8<-- "docs/examples/calendar/example.py"

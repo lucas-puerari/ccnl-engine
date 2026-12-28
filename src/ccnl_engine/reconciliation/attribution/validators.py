@@ -79,7 +79,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "overtime_earning": frozenset({"overtime"}),
     "night_holiday_shift_earning": _WORK_TIME,
     "bonus_earning": frozenset({"bonus"}),
-    "commission_earning": frozenset({"bonus"}),
+    "commission_earning": frozenset({"absent_teammate", "bonus", "piecework"}),
     "productivity_bonus_earning": frozenset({"bonus"}),
     "contract_renewal_earning": frozenset({"bonus"}),
     "contract_renewal_arrears": frozenset({"contract_renewal_arrears"}),
@@ -90,6 +90,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
         "paternity_leave",
         "gender_violence_leave",
         "military_recall",
+        "weather_stop",
         "parental_leave",
         "disability_permits",
         "nursing_rests",
@@ -97,11 +98,15 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     }),
     "work_injury_item": frozenset({"workplace_injury"}),
     "absence_integration_item": frozenset({
+        "disability_permits",
+        "extraordinary_leave",
         "maternity_leave",
         "parental_leave",
         "paternity_leave",
         "gender_violence_leave",
         "military_recall",
+        "weather_stop",
+        "nursing_rests",
         "workplace_injury",
     }),
     "absence_deduction": frozenset({
@@ -115,6 +120,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
         "disability_permits",
         "nursing_rests",
         "extraordinary_leave",
+        "weather_stop",
         "workplace_injury",
     }),
     "fringe_benefit_item": frozenset({"fringe_benefit"}),
@@ -125,6 +131,7 @@ KIND_CAPABILITIES: dict[str, frozenset[str]] = {
     "leave_settlement_item": frozenset({"termination_residual_leave", "leave"}),
     "notice_indemnity_item": frozenset({"termination_notice"}),
     "fixed_term_indemnity_item": frozenset({"termination_notice"}),
+    "ownership_change_indemnity_item": frozenset({"termination_notice"}),
 }
 
 #: Capabilities that post to every other account.

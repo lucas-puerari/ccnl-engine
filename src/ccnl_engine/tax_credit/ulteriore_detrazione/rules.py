@@ -3,7 +3,14 @@
 The run recognizes the part of the deduction its withholding applied; at
 the conguaglio an amount found not due is recovered in full up to 60 EUR
 and otherwise in ten equal installments, the first one on the conguaglio
-payslip (L. 207/2024 art. 1 c. 7).  On the last run of the employment
+payslip (L. 207/2024 art. 1 c. 7), both measured after the somma esente the run
+pays (:mod:`~ccnl_engine.tax_credit.recovery.rules`).
+
+What is put off is at most the net IRPEF of the year.  No source has the case: it
+is the engine's reading that an agent cannot give back more IRPEF than it
+withheld.  A deduction the year has no tax for gave nothing beyond that refund.
+The surtaxes are apart: the deduction does not lower them, and they are neither in
+the limit nor in the refund.  On the last run of the employment
 nothing is deferred (AdE circ. 4/E/2025 par. 1.2).
 """
 
@@ -22,19 +29,20 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.pay_item.rounding.policies import money
-from ccnl_engine.tax_credit.recovery.models import RecoveryPlan
+from ccnl_engine.tax_credit.recovery.rules import SINGLE_RECOVERY_LIMIT, open_plan
 from ccnl_engine.tax_credit.ulteriore_detrazione.plan.rules import AT_TERMINATION
 
 if TYPE_CHECKING:
     from ccnl_engine.sector.models import YearRules
     from ccnl_engine.tax_credit.account.models import CreditAccount
-    from ccnl_engine.tax_credit.recovery.models import PostedInstallment
+    from ccnl_engine.tax_credit.recovery.models import (
+        PostedInstallment,
+        RecoveryPlan,
+    )
 
 __all__ = ["UlterioreSettlement", "settle_ulteriore"]
 
 _ZERO = Decimal(0)
-#: L. 207/2024 art. 1 c. 7: up to 60 EUR the excess is recovered in full.
-_SINGLE_RECOVERY_LIMIT = Decimal(60)
 _RECOVERY_CAPABILITY = f"{ULTERIORE_RECOVERY}_recovery"
 
 
@@ -53,6 +61,7 @@ class UlterioreSettlement:
         installment: What the run posted of a plan opened by an earlier
             conguaglio of the tax year, ``None`` without one.
         residual_before: Residual of that plan before the run.
+        compensated: Part of an excess set against the somma esente the run pays.
     """
 
     amount: Decimal
@@ -62,6 +71,18 @@ class UlterioreSettlement:
     plan: RecoveryPlan | None = None
     installment: PostedInstallment | None = None
     residual_before: Decimal = _ZERO
+    compensated: Decimal = _ZERO
+
+    @property
+    def balance(self) -> Decimal:
+        """What the run settles of the deduction, for the somma esente to count.
+
+        Positive when the worker has it now, less what of it closes a plan
+        still running; negative when it is recovered.
+        """
+        absorbed = self.installment is not None and self.plan is None
+        used = self.residual_before if absorbed and self.amount > _ZERO else _ZERO
+        return max(self.amount - used, min(self.amount, _ZERO))
 
     def decisions(self, rules: YearRules) -> tuple[CalculationDecision, ...]:
         """Return the decisions of the recoveries of the run, if any.
@@ -85,7 +106,11 @@ class UlterioreSettlement:
                     reason_code=self.reason,
                     rule=rule,
                     rule_version=version,
-                    inputs={"annual_due": self.due, "deferred": self.deferred},
+                    inputs={
+                        "annual_due": self.due,
+                        "deferred": self.deferred,
+                        "compensated": self.compensated,
+                    },
                     amount=self.amount,
                 )
             )
@@ -108,24 +133,23 @@ class UlterioreSettlement:
 
 
 def _recover(
-    excess: Decimal, *, defer: bool
+    excess: Decimal, somma: Decimal, limit: Decimal | None, *, defer: bool
 ) -> tuple[str, Decimal, RecoveryPlan | None]:
     """Split an excess found at the conguaglio (L. 207/2024 art. 1 c. 7).
 
     Returns:
-        ``(reason, deferred, plan)``: nothing deferred up to 60 EUR or,
-        above it, when no later payslip exists (``defer`` false); otherwise ten equal
+        ``(reason, deferred, plan)``: nothing deferred when the rule of
+        :func:`~ccnl_engine.tax_credit.recovery.rules.open_plan` opens no plan or
+        no later payslip exists (``defer`` false); otherwise ten equal
         installments, the first one kept on the conguaglio payslip and the
         other nine deferred.
     """
-    if excess <= _SINGLE_RECOVERY_LIMIT:
-        return "overpayment_recovered", _ZERO, None
-    if not defer:
+    if not defer and excess > SINGLE_RECOVERY_LIMIT:
         return AT_TERMINATION, _ZERO, None
-    plan = RecoveryPlan.create(
-        ULTERIORE_RECOVERY, excess, RECOVERY_RULES[ULTERIORE_RECOVERY].installments
-    )
-    deferred = excess - plan.next_installment
+    plan = open_plan(ULTERIORE_RECOVERY, excess, somma, limit=limit)
+    if plan is None or not defer:
+        return "overpayment_recovered", _ZERO, None
+    deferred = plan.original_amount - plan.next_installment
     return "overpayment_recovery_opened", deferred, plan.advance()
 
 
@@ -137,6 +161,8 @@ def settle_ulteriore(
     *,
     last_slot: bool,
     defer: bool = True,
+    somma: Decimal = _ZERO,
+    limit: Decimal | None = None,
 ) -> UlterioreSettlement:
     """Return what the run recognizes or recovers of the deduction.
 
@@ -159,10 +185,13 @@ def settle_ulteriore(
             cessation keeps the whole excess, and what the pay cannot cover
             is left to the worker (art. 23 c. 3 DPR 600/1973; art. 33 c. 4
             D.Lgs. 33/2025 from 2027).
+        somma: Balance of the somma esente the conguaglio settles: positive
+            when it pays it, negative when it recovers it.
+        limit: Net IRPEF of the year, the most the run may put off.
 
     Returns:
         The signed change of the account; on the last slot an excess above
-        60 EUR opens ten installments, nine of them deferred, when
+        60 EUR, net of ``somma``, opens ten installments, nine of them deferred, when
         ``defer`` holds.
     """
     amount = max(withholding_without - withholding, -account.net)
@@ -174,5 +203,12 @@ def settle_ulteriore(
             else ("recovered_by_withholding" if amount else "not_recognized")
         )
         return UlterioreSettlement(amount, due, reason)
-    reason, deferred, plan = _recover(-amount, defer=defer)
-    return UlterioreSettlement(amount, due, reason, deferred, plan)
+    reason, deferred, plan = _recover(-amount, somma, limit, defer=defer)
+    return UlterioreSettlement(
+        amount,
+        due,
+        reason,
+        deferred,
+        plan,
+        compensated=min(-amount, max(somma, _ZERO)),
+    )

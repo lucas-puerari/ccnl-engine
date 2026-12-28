@@ -17,6 +17,12 @@ _INCOME = (
     "individual_income blocker"
 )
 
+_PROLONGED = (
+    "a leave of art. 32 D.Lgs. 151/2001; when the income condition leaves days "
+    "unpaid, the parental_prolongation_unstated notice names the prolongation of "
+    "art. 33"
+)
+
 _AGREEMENT = (
     "unknown company or territorial agreement on the leave by the hour: the run "
     "applies the criterion of art. 32 c. 1-ter D.Lgs. 151/2001, with a "
@@ -38,17 +44,45 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "workplace_injury",
         "event.inail_extra_months_pay",
         FactEnforcement.REPORTED,
-        "unknown 13th and extra months in the INAIL base: the indemnity is of "
-        "the monthly pay alone; a CCNL that withholds their part withholds "
-        "nothing, with a missing_fact inail_extra_months_pay notice",
+        "no amount of the claim stated: the INAIL base holds a twelfth of the "
+        "daily pay for each extra month of the CCNL",
+    ),
+    "WorkInjuryEvent.unjustified_absence_hours_before": absence_is_fact(
+        "no unjustified absence in the month before; its hours, which cut the "
+        "integration where the CCNL says so (Edilizia ANCE operai art. 27), are "
+        "a fact the event records"
+    ),
+    "WorkInjuryEvent.disease_days_before": requires_fact(
+        "workplace_injury",
+        "event.disease_days_before",
+        FactEnforcement.REPORTED,
+        "an injury, paid to the recovery; past the days a CCNL keeps the job of an "
+        "occupational disease (Edilizia Artigianato art. 28) the run has an "
+        "occupational_disease_unstated notice",
+    ),
+    "WorkInjuryEvent.contractual_wage_by_year": requires_fact(
+        "workplace_injury",
+        "event.contractual_wage_by_year",
+        FactEnforcement.REPORTED,
+        "the tables of the CCNL and the provincial element of 1 February, where the "
+        "top-up is of that wage (florovivaisti art. 62); with none in force on that "
+        "day a missing_fact contractual_wage_by_year blocker",
+    ),
+    "WorkInjuryEvent.top_up_days_in_year": requires_fact(
+        "workplace_injury",
+        "event.top_up_days_in_year",
+        FactEnforcement.REPORTED,
+        "no earlier injury of the year topped up; a fixed-term worker who could pass "
+        "the days of the year (florovivaisti art. 62: 45) has a missing_fact "
+        "top_up_days_in_year blocker",
     ),
     "WorkInjuryEvent.inail_ferie_pay": requires_fact(
         "workplace_injury",
         "event.inail_ferie_pay",
         FactEnforcement.REPORTED,
         "unknown ferie in the INAIL base: the indemnity is of the monthly pay "
-        "alone; a CCNL that withholds their part withholds nothing, with a "
-        "missing_fact inail_ferie_pay notice",
+        "alone; a CCNL that withholds their part, or leaves it to the worker, "
+        "has a missing_fact inail_ferie_pay notice",
     ),
     "MaternityLeaveEvent.variable_pay": absence_is_fact(
         "no variable pay in the CCNL top-up: the fixed monthly pay"
@@ -64,6 +98,9 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     "HourlyParentalLeaveEvent.entered_family_on": absence_is_fact(_ENTRY),
     "ParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME
+    ),
+    "ParentalLeaveEvent.prolonged": requires_fact(
+        "parental_leave", "event.prolonged", FactEnforcement.REPORTED, _PROLONGED
     ),
     "HourlyParentalLeaveEvent.individual_income": requires_fact(
         "parental_leave", "event.individual_income", FactEnforcement.REPORTED, _INCOME

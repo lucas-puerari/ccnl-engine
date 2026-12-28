@@ -122,6 +122,7 @@ def test_incomplete_coverage_is_not_payable() -> None:
             level_code="C3",
             category=WorkerCategory.IMPIEGATO,
             employment_period=period,
+            roles=frozenset(),
             seniority=new_hire(),
             tfr_fund=TfrFundBalance(2025, Decimal("8000.00")),
             tfr_treasury_fund=False,

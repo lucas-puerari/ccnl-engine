@@ -1,1 +1,1 @@
-"""The missing average of an agreed diaria."""
+"""The missing averages of a worker paid by commission."""

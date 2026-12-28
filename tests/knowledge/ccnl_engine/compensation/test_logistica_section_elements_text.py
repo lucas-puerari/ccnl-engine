@@ -15,7 +15,9 @@ Testo unico of 25 September 2025 (PDF 99d743d09249):
 The runs are of June 2026, whose 2 June is a Tuesday: no holiday on a day off
 adds to the pay.  At 3rd Super the minimo is 1970.37, the EPA 30.00, the EDR
 of 2021 10.00 and an increment 24.79, and at C3 1971.61, 50.00, 10.00 and
-24.79.  1.5% of 1970.37 is 29.56 and of 1971.61 is 29.57.
+24.79.  1.5% of 1970.37 + 30.00 is 30.01 and of 1971.61 + 50.00 is 30.32: the text
+does not settle whether the 'minimo conglobato' holds the EPA, and the reading
+better for the worker is taken.  The minimo alone gives 29.56 and 29.57.
 """
 
 from __future__ import annotations
@@ -196,8 +198,8 @@ def test_section_two_keeps_five_increments(ccnl: str) -> None:
 @pytest.mark.census("logistica-trasporto-confetra-viaggiante")
 @_BOTH
 def test_no_territorial_agreement_owes_the_equalisation_element(ccnl: str) -> None:
-    """1.5% of the minimo alone, 29.56 and 29.57, in June and in the 13th."""
-    due = Decimal("29.56") if ccnl == _STAFF else Decimal("29.57")
+    """1.5% of the minimo and the EPA, 30.01 and 30.32, in June and in the 13th."""
+    due = Decimal("30.01") if ccnl == _STAFF else Decimal("30.32")
 
     for run in (_JUNE, _THIRTEENTH):
         owed = _run(ccnl, _NEW, run=run, option="no_agreement")
@@ -207,7 +209,7 @@ def test_no_territorial_agreement_owes_the_equalisation_element(ccnl: str) -> No
 @_BOTH
 def test_the_equalisation_element_leaves_the_increments_out(ccnl: str) -> None:
     """In service since 2005, five increments and the EDR: the same amount."""
-    due = Decimal("29.56") if ccnl == _STAFF else Decimal("29.57")
+    due = Decimal("30.01") if ccnl == _STAFF else Decimal("30.32")
     owed = _run(ccnl, _IN_2011, option="no_agreement")
 
     assert _gross(owed) - _gross(_run(ccnl, _IN_2011)) == due
@@ -229,9 +231,9 @@ def test_an_unstated_agreement_pays_none_with_a_notice(ccnl: str) -> None:
 
 
 def test_an_apprentice_is_paid_the_element_whole() -> None:
-    """Art. 57 c. 8 reduces 'il minimo contrattuale' alone, as for the EPA: 29.56."""
+    """Art. 57 c. 8 reduces 'il minimo contrattuale' alone, as for the EPA: 30.01."""
     apprentice = Apprentice(months_elapsed=5, track="standard")
     owed = _run(_STAFF, _NEW, option="no_agreement", contract=apprentice)
     other = _run(_STAFF, _NEW, contract=apprentice)
 
-    assert _gross(owed) - _gross(other) == Decimal("29.56")
+    assert _gross(owed) - _gross(other) == Decimal("30.01")

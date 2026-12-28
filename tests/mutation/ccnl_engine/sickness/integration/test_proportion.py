@@ -63,3 +63,12 @@ def test_no_comporto_prolungato_stays_none() -> None:
     own = _cumulation().model_copy(update={"prolonged": None}).in_proportion(6)
     assert own.prolonged is None
     assert own.bands[0].full_pay_days == 31
+
+
+def test_a_clause_without_a_scale_is_paid_whole() -> None:
+    """Logistica art. 55 c. 15: settled, and the periods stay as they are."""
+    cumulation = _cumulation("logistica-trasporto-confetra")
+    assert cumulation.scales_term
+    assert cumulation.in_proportion(6) is cumulation
+    bare = cumulation.model_copy(update={"fixed_term_whole": None})
+    assert not bare.scales_term

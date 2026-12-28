@@ -66,6 +66,8 @@ INPUT_KEYS: Final = frozenset({
     "year",
     "month",
     "headcount",
+    "subsector",
+    "agricultural_zone",
     "inail_rate",
     "contract_type",
     "category",
@@ -75,8 +77,10 @@ INPUT_KEYS: Final = frozenset({
     "weekly_hours",
     "full_time_weekly_hours",
     "ordinary_hours_worked",
+    "contributable_hours",
     "regione",
     "comune_belfiore",
+    "work_province",
     "prior_year_employment_income",
     "tfr_treasury_fund",
     "public_end_of_service",
@@ -90,8 +94,11 @@ INPUT_KEYS: Final = frozenset({
     "employment_sector",
     "contractual_funds",
     "provincial_pay_element",
+    "second_level_premium",
+    "territorial_elements",
     "tfr_fund",
     "opening",
+    "leave_carried",
 })
 #: Events a record may state, each a line the payslip prints.  A sick pay
 #: override (``SickLeaveEvent``) and a TFR payout (``TerminationTFREvent``)
@@ -112,6 +119,7 @@ EVENT_TYPES: Final = frozenset({
     "TravelAllowanceEvent",
 })
 _REQUIRED_INPUTS: Final = ("ccnl_id", "level_code", "year", "month", "headcount")
+_ZONES: Final = ("ordinary", "disadvantaged", "mountain")
 _CONTRACT_TYPES: Final = ("permanent", "fixed_term")
 _RUN_KINDS: Final = ("regular", "thirteenth", "fourteenth")
 #: Fields of a pension fund enrolment a record states.
@@ -146,6 +154,8 @@ def _inputs_errors(inputs: object) -> Iterator[str]:
     yield from (f"missing input {k!r}" for k in _REQUIRED_INPUTS if k not in inputs)
     if inputs.get("contract_type") not in _CONTRACT_TYPES:
         yield f"'contract_type' must be one of {list(_CONTRACT_TYPES)}"
+    if inputs.get("agricultural_zone", "ordinary") not in _ZONES:
+        yield f"'agricultural_zone' must be one of {list(_ZONES)}"
     yield from _typed_inputs_errors(inputs)
 
 
@@ -166,10 +176,7 @@ def _typed_inputs_errors(inputs: Mapping[str, object]) -> Iterator[str]:
             "'inail_rate' must be a non-negative decimal per mille "
             "string or 'not_applicable'"
         )
-    if "ordinary_hours_worked" in inputs and not _non_negative_decimal(
-        inputs["ordinary_hours_worked"]
-    ):
-        yield "'ordinary_hours_worked' must be a non-negative decimal string"
+    yield from _hours_errors(inputs)
     yield from _events_errors(inputs.get("events", []))
     fund = inputs.get("pension_fund", "none")
     if fund != "none" and not (
@@ -178,6 +185,17 @@ def _typed_inputs_errors(inputs: Mapping[str, object]) -> Iterator[str]:
     ):
         yield "'pension_fund' is \"none\" or states " + ", ".join(sorted(_FUND_FIELDS))
     yield from _payable_facts_errors(inputs)
+
+
+def _hours_errors(inputs: Mapping[str, object]) -> Iterator[str]:
+    """Check the hours of the month a record states.
+
+    Yields:
+        One reason per count of hours the runner cannot read.
+    """
+    for key in ("ordinary_hours_worked", "contributable_hours"):
+        if key in inputs and not _non_negative_decimal(inputs[key]):
+            yield f"{key!r} must be a non-negative decimal string"
 
 
 def _valid_inail_rate(rate: object) -> bool:
@@ -221,8 +239,15 @@ def _payable_facts_errors(inputs: Mapping[str, object]) -> Iterator[str]:
     funds = inputs.get("contractual_funds", [])
     if not (isinstance(funds, list) and all(isinstance(f, str) for f in funds)):
         yield "'contractual_funds' must be a list of fund codes"
-    if not isinstance(inputs.get("provincial_pay_element", False), bool):
-        yield "'provincial_pay_element' must be true or false"
+    for flag in ("provincial_pay_element", "second_level_premium"):
+        if not isinstance(inputs.get(flag, False), bool):
+            yield f"{flag!r} must be true or false"
+    elements = inputs.get("territorial_elements", {})
+    if not isinstance(elements, dict) or not all(
+        _non_negative_decimal(amount) and Decimal(amount)
+        for amount in elements.values()
+    ):
+        yield "'territorial_elements' states a positive monthly amount for each code"
     fund = inputs.get("tfr_fund")
     if fund is not None and not (
         isinstance(fund, dict) and set(fund) == _TFR_FUND_FIELDS
@@ -230,6 +255,8 @@ def _payable_facts_errors(inputs: Mapping[str, object]) -> Iterator[str]:
         yield "'tfr_fund' states " + ", ".join(sorted(_TFR_FUND_FIELDS))
     if inputs.get("opening", "zero_balances_at_january") != "zero_balances_at_january":
         yield "'opening' is \"zero_balances_at_january\""
+    if inputs.get("leave_carried", "none") != "none":
+        yield "'leave_carried' is \"none\": no leave of the year before is stated"
 
 
 def _events_errors(events: object) -> Iterator[str]:

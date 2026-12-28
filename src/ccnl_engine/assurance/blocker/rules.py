@@ -39,20 +39,20 @@ _REMEDIATION: dict[BlockerCode, str] = {
         "{feature} is computed under the open limitation {detail}: check the "
         "amount outside the engine or resolve the limitation"
     ),
-    BlockerCode.RULESET_NOT_PRODUCTION: (
-        "{detail} is not cleared as production (or no ruleset of the run tracks "
-        "readiness): promote it under the readiness criteria, or calculate in "
+    BlockerCode.RULESET_NOT_VERIFIED: (
+        "{detail} is a draft, its values were not checked (or no ruleset of the "
+        "run tracks readiness): use a verified contract, or calculate in "
         "simulation mode"
     ),
 }
 
 
-#: Remediation of a ``production`` ruleset whose review was due before the
-#: payment date: the blocker keeps the code and detail of any ruleset short
-#: of production, only the reason differs.
+#: Remediation of a verified ruleset whose review was due before the
+#: payment date: the blocker keeps the code and detail of any draft,
+#: only the reason differs.
 REVIEW_OVERDUE = (
     "{detail} was due for review on {review_due}, before the payment date "
-    "{payment_date}, so it no longer counts as production: review it and move "
+    "{payment_date}, so it no longer counts as verified: review it and move "
     "verification.review_due forward, install a bundle that does, or "
     "calculate in simulation mode"
 )

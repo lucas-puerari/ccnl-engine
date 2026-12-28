@@ -16,11 +16,17 @@ the worker (art. 23 c. 1-bis), absent from the artigianato tables.
 from __future__ import annotations
 
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.types import TaxSector
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.regime.models import EmployerActivity
 from ccnl_engine.sector.models import YearRules
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+
+__all__ = ["cigo_activity", "with_activity_cigo"]
 
 _CIGS_EMPLOYER = Decimal("0.006")
 _CIGS_EMPLOYEE = Decimal("0.003")
@@ -32,10 +38,25 @@ _OPERAI_CIGO = {
 }
 
 
+def cigo_activity(
+    ccnl: CCNL, stated: EmployerActivity | None
+) -> EmployerActivity | None:
+    """Return the activity that puts an employer of ``ccnl`` under the CIGO.
+
+    Returns:
+        ``stated``, else the one the CCNL takes for its employers
+        (``meta.cigo_activity_default``); ``None`` when it is not one of
+        ``meta.cigo_activities``.
+    """
+    meta = ccnl.meta
+    activity = meta.cigo_activity_default if stated is None else stated
+    return activity if activity in meta.cigo_activities else None
+
+
 def with_activity_cigo(
     rules: YearRules,
     sector: TaxSector,
-    activity: EmployerActivity,
+    activity: EmployerActivity | None,
     headcount: int,
 ) -> YearRules:
     """Replace the sector's CIGO with the rate for the employer's activity.

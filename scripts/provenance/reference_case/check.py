@@ -1,4 +1,4 @@
-"""Rules of the reference cases and the evidence each ``production`` CCNL needs.
+"""Rules of the reference cases and the evidence each verified CCNL needs.
 
 A reference case in ``tests/knowledge/ccnl_engine/period/reference_case/``
 pins amounts of one run of the engine to a source.  It declares how far its
@@ -25,10 +25,10 @@ Every case names the complete outputs it validates in ``axes``
 expected value.  A component or a rate never stands for a total: fixed
 allowances do not validate the gross, an INPS rate does not validate the
 amount of the contributions.  :func:`index` maps each
-CCNL to its cases, and :func:`production_errors` binds the readiness tier
+CCNL to its cases, and :func:`cleared_errors` binds the readiness tier
 to its evidence in the gate, not by convention:
 
-- a ``production`` CCNL needs at least one valid case;
+- a verified CCNL (``ai_verified`` or ``human_verified``) needs at least one valid case;
 - it needs a ``verified`` one too: no CCNL is exempt, so no promotion goes
   without an independent output;
 - ``verification.verified_cases`` of every CCNL equals its ``verified``
@@ -58,6 +58,7 @@ from scripts.provenance.reference_case.generated import (
     is_generated,
     packet_of,
 )
+from scripts.provenance.rules import CLEARED
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterator, Mapping
@@ -73,11 +74,11 @@ __all__ = [
     "SOURCE_KINDS",
     "STATUSES",
     "CaseEvidence",
+    "cleared_errors",
     "count_by_status",
     "generated_kind_errors",
     "index",
     "load_case",
-    "production_errors",
     "verification_errors",
     "verified_count_errors",
 ]
@@ -151,6 +152,7 @@ CASE_KEYS: Final = frozenset({
     "period_gross",
     "fixed_allowances",
     "hourly_percentages",
+    "tfr_accrual",
 })
 _SHA256: Final = re.compile(r"^[0-9a-f]{64}$")
 _AMOUNT: Final = re.compile(r"^\d+(\.\d+)?$")
@@ -394,16 +396,16 @@ def generated_kind_errors(
     ]
 
 
-def _evidence_errors(cases: tuple[CaseEvidence, ...]) -> Iterator[str]:
-    """Yield what the evidence of one ``production`` CCNL lacks.
+def _evidence_errors(tier: str, cases: tuple[CaseEvidence, ...]) -> Iterator[str]:
+    """Yield what the evidence of one verified CCNL lacks.
 
     Yields:
         One reason per failed rule.
     """
     if not cases:
-        yield "production without a valid reference case"
+        yield f"{tier} without a valid reference case"
     if not any(case.verification == "verified" for case in cases):
-        yield "production without a verified reference case"
+        yield f"{tier} without a verified reference case"
 
 
 def verified_count_errors(
@@ -441,10 +443,10 @@ def verified_count_errors(
     return errors
 
 
-def production_errors(knowledge_dir: Path, cases_dir: Path = CASES_DIR) -> list[str]:
-    """Return the evidence the ``production`` CCNLs lack.
+def cleared_errors(knowledge_dir: Path, cases_dir: Path = CASES_DIR) -> list[str]:
+    """Return the evidence the verified CCNLs lack.
 
-    A ``production`` CCNL needs a valid reference case and a ``verified``
+    A verified CCNL needs a valid reference case and a ``verified``
     one, checked against an output the engine did not produce.  No CCNL is
     exempt.
 
@@ -454,13 +456,13 @@ def production_errors(knowledge_dir: Path, cases_dir: Path = CASES_DIR) -> list[
 
     Returns:
         ``"agreement/<id>.json: ..."`` messages; empty when each
-        ``production`` CCNL has the cases it needs.
+        verified CCNL has the cases it needs.
     """
     cases = index(cases_dir)
     tiers = readiness_by_ccnl(knowledge_dir)
     return [
         f"agreement/{ccnl_id}.json: {reason}"
         for ccnl_id, tier in sorted(tiers.items())
-        if tier == "production"
-        for reason in _evidence_errors(cases.get(ccnl_id, ()))
+        if tier in CLEARED
+        for reason in _evidence_errors(tier, cases.get(ccnl_id, ()))
     ]

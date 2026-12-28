@@ -64,3 +64,18 @@ def test_the_days_of_the_higher_level_are_paid_at_it() -> None:
         "allowance_CONTINGENZA": Decimal("513.95"),
         "allowance_EDR": Decimal("10.32"),
     }
+
+
+@pytest.mark.census("aziende-termali-federterme")
+def test_the_bagnino_passes_to_level_5_after_fifteen_months() -> None:
+    """Note 1 of level 5 (p. 29): 15 months of the mansione at level 6.
+
+    Begun on 10 December 2024, they end on 9 March 2026: 16 of the 22 working
+    days at level 5, 825.28 x 6 / 22 + 940.47 x 16 / 22 = 225.08 + 683.98, the
+    contingenza 139.33 + 373.32.  The caller states the day of the passage.
+    """
+    assert _elements((1, "6"), (10, "5")) == {
+        "base_salary": Decimal("909.06"),
+        "allowance_CONTINGENZA": Decimal("512.65"),
+        "allowance_EDR": Decimal("10.32"),
+    }

@@ -79,8 +79,8 @@ def test_short_week_overtime_is_paid(
     assert _overtime_pay(event) == expected
 
 
-def test_only_the_weekday_bands_have_a_weekly_threshold() -> None:
-    """Art. 83 ties the 15% and 20% alone to the weekly hours."""
+def test_only_the_second_tier_has_a_weekly_threshold() -> None:
+    """Art. 83: 15% on the overtime, 20% past the 48th hour of the week."""
     rules = load_ccnl("impianti-sportivi-sport").work_rules
     assert rules is not None
     assert rules.time_supplements is not None
@@ -89,11 +89,11 @@ def test_only_the_weekday_bands_have_a_weekly_threshold() -> None:
         for band in rules.time_supplements.overtime_bands
     }
     assert thresholds == {
-        "OT_DIURNO": 40,
+        "OT_DIURNO": None,
         "OT_DIURNO_OLTRE_48": 48,
         "OT_FESTIVO": None,
         "OT_NOTTURNO": None,
-        "OT_NOTTURNO_TURNO": 40,
+        "OT_NOTTURNO_TURNO": None,
         "OT_NOTTURNO_TURNO_OLTRE_48": 48,
     }
 

@@ -14,6 +14,7 @@ from scripts.architecture.check import (
     NAMES,
     SOURCE,
     check_imports,
+    check_markers,
     check_names,
     check_sizes,
     load_baseline,
@@ -309,3 +310,27 @@ def test_update_names_records_a_rename_and_refuses_a_new_name(tmp_path: Path) ->
 def test_the_name_baseline_matches_the_tree() -> None:
     """The listed modules are exactly those of the tree not named by a role."""
     assert load_names(NAMES) == misnamed(SOURCE)
+
+
+@pytest.mark.parametrize("folder", ["docs", "scripts", "src", "tests"])
+@pytest.mark.parametrize("marker", ["<" * 7 + " HEAD", ">" * 7 + " main"])
+def test_a_conflict_marker_fails(tmp_path: Path, folder: str, marker: str) -> None:
+    """A marker at the start of a line of any file, with its line."""
+    page = tmp_path / folder / "deep" / "page.md"
+    page.parent.mkdir(parents=True)
+    page.write_text(f"title\n\n{marker}\ntext\n", encoding="utf-8")
+
+    assert check_markers(tmp_path) == [
+        f"{folder}/deep/page.md:3: a merge conflict is not resolved"
+    ]
+
+
+def test_a_table_rule_is_no_conflict(tmp_path: Path) -> None:
+    """A rule of equal signs, a marker inside a line and a compiled file pass."""
+    folder = tmp_path / "src"
+    folder.mkdir()
+    marker = "<" * 7 + " HEAD"
+    (folder / "table.md").write_text(f"{'=' * 7}\n {marker}\n", encoding="utf-8")
+    (folder / "old.pyc").write_text(marker, encoding="utf-8")
+
+    assert check_markers(tmp_path) == []

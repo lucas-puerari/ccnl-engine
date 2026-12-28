@@ -3,39 +3,42 @@
 D.Lgs. 66/2003 art. 10 c. 2 forbids paying the four weeks of ferie in place
 of the time off "salvo il caso di risoluzione del rapporto di lavoro": the
 run that closes the employment pays every residual of the account, at the
-basis of the CCNL (:class:`~ccnl_engine.leave.models.LeaveTermination`),
+basis of the CCNL
+(:class:`~ccnl_engine.leave.settlement.basis.models.LeaveTermination`),
 as a ``leave_settlement_item`` (ordinary IRPEF, INPS and TFR base, policy
 ``it/leave/settlement``) and settles the balances: a later run pays nothing.
 
+Each bucket is settled on its own.  One taken beyond its accrual, or left
+without a basis in the CCNL, stays out with a blocker that names it, and the
+others are paid.  The excess of a bucket is not set off against what is left
+of another: the clauses read hold no such set-off.
+
 The ``termination_residual_leave`` decision of a closing run is final on
-exact balances, provisional on an estimate, and incomplete, with nothing paid,
-when the CCNL accrues no leave or gives no indemnity basis, the
-imported balances miss the previous provider's leave, or a bucket was taken
-beyond its accrual.  Where the CCNL lets the employer withhold the ferie
-taken in excess (``LeaveTermination.excess_recovery``), the caller states the
-choice (``EmploymentPeriod.recover_excess_ferie``): withheld, a negative item
-at the same day of pay; not withheld, nothing; not stated, incomplete.
+exact balances, provisional on an estimate, incomplete with a bucket left out.
+Nothing is paid when the CCNL accrues no leave or gives no indemnity basis, or
+the imported balances miss the previous provider's leave.  Where the CCNL lets
+the employer withhold the ferie taken in excess
+(``LeaveTermination.excess_recovery``), the caller states the choice
+(``EmploymentPeriod.recover_excess_ferie``): withheld, a negative item at the
+same day of pay; not withheld, nothing; not stated, the ferie stay out.
 """
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
+from ccnl_engine.compensation.element.indemnity import in_tfr
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.leave.settlement.decision import settlement_decision as _decision
-from ccnl_engine.leave.settlement.models import (
-    PERMIT_DEADLINE,
-    TERMINATION_RESIDUAL_LEAVE,
-    LeaveSettlement,
-    SettlementTerms,
-)
-from ccnl_engine.leave.settlement.rules import (
-    EXCESS_NOT_STATED,
-    basis_of,
-    excess_reason,
-    quota_of,
-    unvalued,
+from ccnl_engine.leave.settlement.models import LeaveSettlement, SettlementTerms
+from ccnl_engine.leave.settlement.rules import basis_of, faults_of, quota_of
+from ccnl_engine.leave.settlement.unsettled.rules import (
+    HOURLY_ELEMENTS_UNKNOWN,
+    LEAVE_HISTORY_UNKNOWN,
+    bucket_issues,
+    whole_issues,
 )
 from ccnl_engine.ledger.models import AccountKind, LedgerEntry
 from ccnl_engine.pay_item.facade import LeaveSettlementItem, PayItem
@@ -47,8 +50,6 @@ from ccnl_engine.pay_item.services import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
-
     from ccnl_engine.leave.balance.models import LeaveAccount
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.types import LeaveBucket
@@ -59,43 +60,6 @@ _KIND = "leave_settlement_item"
 _ZERO = Decimal(0)
 _TWELVE = Decimal(12)
 _ONE = Decimal(1)
-
-
-#: Issue of a closing run whose imported balances miss the leave.
-LEAVE_HISTORY_UNKNOWN = CalculationIssue(
-    code="leave_history_unknown",
-    message=(
-        "the opening balances were imported without the leave balances of the "
-        "previous provider: the residual leave of the employment is not known "
-        "and is not paid; state OpeningBalances.leave_balances"
-    ),
-    status=CalculationStatus.INCOMPLETE,
-    fact="leave_balances",
-    capability=TERMINATION_RESIDUAL_LEAVE,
-)
-
-
-HOURLY_ELEMENTS_UNKNOWN = CalculationIssue(
-    code="missing_fact",
-    message="state hourly_pay_elements (zero if none) to value the expiring permits",
-    status=CalculationStatus.INCOMPLETE,
-    fact="hourly_pay_elements",
-    capability=PERMIT_DEADLINE,
-)
-
-
-#: Issue of ferie taken in excess the employer may, but need not, withhold.
-EXCESS_RECOVERY_UNKNOWN = CalculationIssue(
-    code="missing_fact",
-    message=(
-        "the ferie taken exceed those accrued and the CCNL lets the employer "
-        "withhold the days in excess at the end of the employment: state "
-        "EmploymentPeriod.recover_excess_ferie; nothing is settled"
-    ),
-    status=CalculationStatus.INCOMPLETE,
-    fact="recover_excess_ferie",
-    capability=TERMINATION_RESIDUAL_LEAVE,
-)
 
 
 def _residuals(account: LeaveAccount) -> dict[LeaveBucket, Decimal]:
@@ -118,21 +82,17 @@ def _blocking_reason(
     residuals: dict[LeaveBucket, Decimal],
     terms: SettlementTerms,
 ) -> str | None:
-    """Return why the residual cannot be paid, ``None`` when it can.
+    """Return why no bucket can be settled, ``None`` when some may.
 
     Returns:
         The reason code of an incomplete decision.
     """
     if rules is None or not rules.buckets:
         return "leave_accrual_not_modelled"
-    basis = basis_of(rules, terms)
-    if basis is None:
+    if basis_of(rules, terms) is None:
         return "termination_basis_not_sourced"
     if not account.known:
         return LEAVE_HISTORY_UNKNOWN.code
-    excess = excess_reason(basis, residuals, terms)
-    if excess is not None:
-        return excess
     if (
         terms.deadline is not None
         and terms.deadline.hourly_elements
@@ -140,22 +100,7 @@ def _blocking_reason(
         and any(value > _ZERO for value in residuals.values())
     ):
         return HOURLY_ELEMENTS_UNKNOWN.code
-    return unvalued(basis, rules, residuals, terms)
-
-
-def _issues(reason: str | None) -> tuple[CalculationIssue, ...]:
-    """Return the missing-fact issue, if one caused the blocked settlement.
-
-    Returns:
-        The known issue for the reason, or no issue for other reasons.
-    """
-    if reason == LEAVE_HISTORY_UNKNOWN.code:
-        return (LEAVE_HISTORY_UNKNOWN,)
-    if reason == HOURLY_ELEMENTS_UNKNOWN.code:
-        return (HOURLY_ELEMENTS_UNKNOWN,)
-    if reason == EXCESS_NOT_STATED:
-        return (EXCESS_RECOVERY_UNKNOWN,)
-    return ()
+    return None
 
 
 def _posting(
@@ -174,6 +119,7 @@ def _posting(
     """
     divisor, pay = quota_of(bucket, rules, terms)
     premium = _ONE + terms.premiums.get(bucket, _ZERO)
+    premium *= terms.hours_shares.get(bucket, _ONE)
     amount = money(twelfths * pay * premium / (_TWELVE * divisor))
     item_id = f"leave_{bucket}_{terms.tag}"
     when = "termination" if terms.deadline is None else "the deadline"
@@ -199,20 +145,42 @@ def _posting(
     return item, entry, divisor
 
 
-def _reason(
-    residuals: Iterable[Decimal], *, exact: bool, paid: bool, recovered: bool | None
-) -> str:
-    """Return the reason of a settlement that ran.
+def _found(
+    account: LeaveAccount,
+    sound: dict[LeaveBucket, Decimal],
+    terms: SettlementTerms,
+    faults: dict[LeaveBucket, str],
+) -> tuple[CalculationStatus, str]:
+    """Return the status and the reason of a settlement that ran.
 
     Returns:
-        ``residual_leave_estimated`` when inexact, ``excess_leave_recovered``
-        or ``excess_leave_waived`` with ferie in excess, else paid or nothing.
+        Incomplete for the first of the ``faults``; provisional
+        (``residual_leave_estimated``) when inexact; else final:
+        ``excess_leave_recovered`` or ``excess_leave_waived`` with ferie in
+        excess, ``residual_leave_paid`` or ``no_residual_leave``.
     """
-    if not exact:
-        return "residual_leave_estimated"
-    if any(value < _ZERO for value in residuals):
-        return "excess_leave_recovered" if recovered else "excess_leave_waived"
-    return "residual_leave_paid" if paid else "no_residual_leave"
+    if faults:
+        return CalculationStatus.INCOMPLETE, next(iter(faults.values()))
+    if not all(b.exact for b in account.unsettled()):
+        return CalculationStatus.PROVISIONAL, "residual_leave_estimated"
+    if any(value < _ZERO for value in sound.values()):
+        waived = not terms.recover_excess
+        reason = "excess_leave_waived" if waived else "excess_leave_recovered"
+        return CalculationStatus.FINAL, reason
+    paid = any(value > _ZERO for value in sound.values())
+    return CalculationStatus.FINAL, (
+        "residual_leave_paid" if paid else "no_residual_leave"
+    )
+
+
+def _settled_but(account: LeaveAccount, faults: dict[LeaveBucket, str]) -> LeaveAccount:
+    """Return the account settled, the buckets of the ``faults`` left open.
+
+    Returns:
+        A new account.
+    """
+    paid = tuple(b for b in account.balances if b.bucket not in faults)
+    return account.with_balances(*replace(account, balances=paid).settled().balances)
 
 
 def _settled(
@@ -230,17 +198,33 @@ def _settled(
     }
 
 
+def _paid_with_hours(
+    terms: SettlementTerms, residuals: dict[LeaveBucket, Decimal]
+) -> bool:
+    """Return whether each hour of work paid the leave and none is left.
+
+    Returns:
+        True for a pay by the hour that holds the leave, with no residual.
+    """
+    return terms.leave.with_hours and not any(residuals.values())
+
+
 def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
     Returns:
-        The items, entries and bases with the account settled, or nothing paid.
+        The items, entries and bases with the account settled, but the buckets
+        that cannot be, each with its blocker; nothing paid without a rule.
     """
     rules = terms.leave.rules
     residuals = _residuals(account)
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
+    if _paid_with_hours(terms, residuals):
+        code = "leave_paid_with_hours"
+        nil = _decision(terms, CalculationStatus.FINAL, code, inputs, _ZERO)
+        return LeaveSettlement(account=account, decision=nil)
     reason = _blocking_reason(rules, account, residuals, terms)
     if reason is not None or rules is None:
         return LeaveSettlement(
@@ -248,44 +232,40 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
             decision=_decision(
                 terms, CalculationStatus.INCOMPLETE, str(reason), inputs, None
             ),
-            issues=_issues(reason),
+            issues=whole_issues(str(reason)),
         )
+    faults = faults_of(rules, residuals, terms)
+    sound = {b: value for b, value in residuals.items() if b not in faults}
     resolution = _require_resolution(terms.resolver, _KIND, terms.context)
     treatment = _treatment_from_resolution(resolution)
     items: list[PayItem] = []
     entries: list[LedgerEntry] = []
     tfr_base = _ZERO
-    for bucket, twelfths in _settled(residuals, terms).items():
+    for bucket, twelfths in _settled(sound, terms).items():
         item, entry, divisor = _posting(
             bucket, twelfths, rules, terms, resolution.policy_id
         )
         inputs[f"{bucket}_divisor"] = divisor
+        if bucket in terms.hours_shares:
+            inputs[f"{bucket}_hours_share"] = terms.hours_shares[bucket]
         items.append(item)
         entries.append(entry)
         if rules.settlement_in_tfr(bucket, policy=treatment.tfr):
-            tfr_base += item.amount
+            tfr_base += in_tfr(item.amount, terms.monthly_pay, terms.outside_tfr)
     total = sum((i.amount for i in items), _ZERO)
     inputs["monthly_pay"] = terms.monthly_pay
     if terms.deadline is not None and terms.deadline.hourly_elements:
         inputs["hourly_pay_elements"] = terms.hourly_pay_elements or _ZERO
-    exact = all(b.exact for b in account.unsettled())
+    status, reason = _found(account, sound, terms, faults)
+    amount = None if faults and not items else total
+    decision = _decision(terms, status, reason, inputs, amount)
     return LeaveSettlement(
-        account=account.settled(),
-        decision=_decision(
-            terms,
-            CalculationStatus.FINAL if exact else CalculationStatus.PROVISIONAL,
-            _reason(
-                residuals.values(),
-                exact=exact,
-                paid=bool(items),
-                recovered=terms.recover_excess,
-            ),
-            inputs,
-            total,
-        ),
+        account=_settled_but(account, faults),
+        decision=decision,
         items=tuple(items),
         entries=tuple(entries),
         inps_base=total if treatment.inps else _ZERO,
         tfr_base=tfr_base,
         irpef_base=total if treatment.irpef else _ZERO,
+        issues=bucket_issues(faults, residuals, decision.capability),
     )

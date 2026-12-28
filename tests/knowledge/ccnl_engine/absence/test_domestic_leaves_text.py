@@ -9,12 +9,14 @@ convivente; a day of leave is a thirtieth.
 
 from __future__ import annotations
 
+from calendar import monthrange
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
+from ccnl_engine import PayrollRun
 from ccnl_engine.events import (
     GenderViolenceLeaveEvent,
     MaternityLeaveEvent,
@@ -123,6 +125,49 @@ def test_a_month_of_maternity_is_paid_by_inps(
     assert decision.amount == _ZERO
     assert "maternity_base_pay_unknown" not in {i.code for i in result.issues}
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize(
+    ("ccnl_id", "level", "whole"),
+    [
+        (_LIVE_IN, "CS", "1393.64"),
+        (_REDUCED, "BS", "937.19"),
+        (_HOURLY, "BS", "1291.33"),
+    ],
+)
+def test_five_months_of_maternity_leave_the_tredicesima_whole(
+    ccnl_id: str, level: str, whole: str
+) -> None:
+    """Art. 39 c. 3: it accrues in maternity, and no part is taken off.
+
+    On leave from March to July 2026: 1193.84 + 199.80 = 1393.64, 737.39 +
+    199.80 = 937.19 and 7.45 x 40 x 52 / 12 = 1291.33, as without the leave.
+    By the other reading INPS pays part of the five ratei: the 580.68 of the
+    first would be 134.28.
+    """
+    state = None
+    for month in range(1, 13):
+        away = 3 <= month <= 7
+        last = date(2026, month, monthrange(2026, month)[1])
+        state = domestic_month(
+            ccnl_id,
+            level,
+            month,
+            *([MaternityLeaveEvent(date(2026, month, 1), last)] if away else []),
+            roles=frozenset(),
+            paid_hours=_ZERO if away else None,
+            opening=state,
+        ).closing_state
+    extra = domestic_month(
+        ccnl_id,
+        level,
+        12,
+        roles=frozenset(),
+        opening=state,
+        run=PayrollRun.thirteenth(2026, 12),
+    )
+
+    assert extra.period_gross == Decimal(whole)
 
 
 @pytest.mark.parametrize(

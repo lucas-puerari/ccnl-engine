@@ -13,7 +13,8 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.absence.insured.rules import MonthPay, maternity_offset
+from ccnl_engine.absence.insured.maternity_base import maternity_offset
+from ccnl_engine.absence.insured.rules import MonthPay
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.catalog.loaders import load_ccnl

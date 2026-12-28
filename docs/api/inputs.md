@@ -44,9 +44,15 @@ state types.
 
 ::: ccnl_engine.inputs.Rota
 
+::: ccnl_engine.inputs.HigherDuties
+
 ::: ccnl_engine.inputs.CommissionFacts
 
+::: ccnl_engine.inputs.HomeWorkFacts
+
 ::: ccnl_engine.inputs.ContributableHours
+
+::: ccnl_engine.inputs.LevelHours
 
 ::: ccnl_engine.inputs.PaidHolidayDays
 
@@ -57,6 +63,10 @@ state types.
 ::: ccnl_engine.inputs.SecondLevelRate
 
 ::: ccnl_engine.inputs.RateUnit
+
+::: ccnl_engine.inputs.FundRate
+
+::: ccnl_engine.inputs.FundRateBase
 
 ::: ccnl_engine.inputs.SeniorityFact
 
@@ -135,6 +145,10 @@ assignments](../engine/payroll-state-next-year.md#garnishments-and-salary-assign
 
 ::: ccnl_engine.inputs.PersonalWithholdingKind
 
+::: ccnl_engine.inputs.DamageClaim
+
+::: ccnl_engine.inputs.DamagedThing
+
 ## Calendar and engine mode
 
 ::: ccnl_engine.inputs.WorkCalendar
@@ -202,6 +216,22 @@ keys (`{"$map": [[3, ...], ["2026-12-thirteenth", ...]]}`). The envelope
 carries `schema_version`, bumped when a field changes; unlike a persisted
 state, a request carries no engine or bundle version and reads across
 releases.
+
+The [checked-in request fixture](../examples/compare-case/request.json) shows the JSON format. This round trip builds a period request:
+
+```python
+from datetime import date
+from ccnl_engine import EmployerProfile, Employment, Headcount, PayrollRun, PeriodInput
+from ccnl_engine.inputs import Permanent, request_from_json, request_to_json
+
+request = PeriodInput(
+    run=PayrollRun.regular(year=2026, month=6),
+    payment_date=date(2026, 6, 28),
+    employment=Employment(ccnl_id="metalmeccanico-federmeccanica", level_code="C3", contract_type=Permanent()),
+    employer=EmployerProfile(headcount=Headcount(50)),
+)
+assert request_from_json(request_to_json(request), PeriodInput) == request
+```
 
 ::: ccnl_engine.inputs.request_to_json
 

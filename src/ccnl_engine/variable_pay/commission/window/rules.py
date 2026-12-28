@@ -16,6 +16,7 @@ from ccnl_engine.variable_pay.inputs import BonusEvent
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
     from ccnl_engine.period.requests import PeriodCalculationRequest
+    from ccnl_engine.variable_pay.commission.models import CommissionLevels
 
 __all__ = [
     "Window",
@@ -24,6 +25,8 @@ __all__ = [
     "field_of",
     "month_commissions",
     "reads_average_only",
+    "role_leave_average",
+    "suspension_average",
     "window_amount",
 ]
 
@@ -41,6 +44,10 @@ class Window(StrEnum):
     NOTICE = "notice_average"
     OVERTIME = "half_year_average"
     OTHER = _AVERAGE
+
+
+#: What the yearly average with a floor pays: the extra months and the ferie.
+_FLOOR_WINDOWS = frozenset({Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE})
 
 
 def reads_average_only(ccnl: CCNL, level_code: str) -> bool:
@@ -88,20 +95,60 @@ def commission_worker(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
     )
 
 
-def _by_role(ccnl: CCNL, request: PeriodCalculationRequest, window: Window) -> bool:
-    """Return whether ``commission_levels`` gives the window to the worker.
+def _levels(ccnl: CCNL, request: PeriodCalculationRequest) -> CommissionLevels | None:
+    """Return the clause on the levels paid by commission the worker is of.
 
     Returns:
-        ``True`` for an extra month the CCNL names, at a level and in a role
-        paid by commission.
+        ``None`` at another level or without the role the clause names.
     """
     rules = ccnl.work_rules
     levels = None if rules is None else rules.commission_levels
     if levels is None or request.level_code not in levels.levels:
-        return False
+        return None
     if levels.role is not None and levels.role not in (request.roles or frozenset()):
-        return False
-    return window.name.lower() in levels.runs
+        return None
+    return levels
+
+
+def _by_role(ccnl: CCNL, request: PeriodCalculationRequest, window: Window) -> bool:
+    """Return whether ``commission_levels`` gives the window to the worker.
+
+    Returns:
+        ``True`` for an extra month or the ferie the CCNL names, at a level
+        and in a role paid by commission.
+    """
+    levels = _levels(ccnl, request)
+    return levels is not None and window.name.lower() in levels.runs
+
+
+def suspension_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal | None:
+    """Return the commissions the TFR of a suspension of art. 2110 c.c. holds.
+
+    Art. 2120 c. 3 c.c. takes the pay of the normal work, whatever the CCNL pays
+    in the absence (Alimentaristi cooperative art. 57: "provvigioni [...] di
+    carattere non occasionale per VV.PP.", "anche nei casi delle assenze dal lavoro
+    previste dal 3° comma dell'art. 2120 C.C.").
+
+    Returns:
+        The stated monthly average, ``None`` when it is not stated, zero for a
+        worker not paid by commission.
+    """
+    if not commission_worker(ccnl, request) and _levels(ccnl, request) is None:
+        return _ZERO
+    facts = request.commission
+    return None if facts is None else facts.twelve_month_average
+
+
+def _has_annual_floor(ccnl: CCNL, request: PeriodCalculationRequest) -> bool:
+    """Whether the yearly average of the worker has the floor of its level.
+
+    Returns:
+        True for a role the guarantee of the CCNL names.
+    """
+    rules = ccnl.work_rules
+    guarantee = None if rules is None else rules.commission_guarantee
+    role = None if guarantee is None else guarantee.annual_floor_role
+    return role is not None and role in (request.roles or frozenset())
 
 
 def field_of(
@@ -113,6 +160,8 @@ def field_of(
         The name of a field of ``CommissionFacts``, ``None`` when the
         institute holds no commissions.
     """
+    if window in _FLOOR_WINDOWS and _has_annual_floor(ccnl, request):
+        return "year_average"
     if commission_worker(ccnl, request):
         own = window not in {Window.FOURTEENTH, Window.OTHER}
         return (
@@ -140,6 +189,17 @@ def window_amount(
     return value
 
 
+def role_leave_average(ccnl: CCNL, request: PeriodCalculationRequest) -> Decimal:
+    """Return the monthly average the ferie of a role of ``commission_levels`` hold.
+
+    Returns:
+        The stated average, zero when not stated or for any other worker.
+    """
+    if commission_worker(ccnl, request):
+        return _ZERO
+    return window_amount(ccnl, request, Window.LEAVE) or _ZERO
+
+
 def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
     """Refuse the stated averages that no clause of the CCNL reads.
 
@@ -157,8 +217,10 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
         if reads_average_only(ccnl, level):
             read = {_AVERAGE}
     else:
-        extra = (Window.THIRTEENTH, Window.FOURTEENTH)
+        extra = (Window.THIRTEENTH, Window.FOURTEENTH, Window.LEAVE)
         read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
+    if _has_annual_floor(ccnl, request):
+        read.add("year_average")
     for field in fields(facts):
         if field.name in read or field.name == "fixed_part":
             continue

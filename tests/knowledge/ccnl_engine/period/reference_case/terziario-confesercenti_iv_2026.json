@@ -9,7 +9,7 @@
   ],
   "_description": "CCNL Terziario Confesercenti, level IV, October 2026 regular run, permanent, full time.",
   "_notes": [
-    "November 2025 tranche in force: totale mensile 1781.68 = paga base 1257.46 + contingenza/EDR 524.22 (the file stores the total as base_salary).",
+    "November 2025 tranche in force: totale mensile 1781.68 = paga base 1257.46 + contingenza/EDR 524.22.",
     "The November 2026 tranche (1816.68) is not in effect in October.",
     "A provincial terzo elemento is in force (provincial_pay_element true): the terzo elemento nazionale of 2.07 (Art. 215) is not due.",
     "4 October 2026, a holiday of art. 157, falls on a Sunday: one quota more of 1/26, 1781.68 / 26 = 68.53, read among the fixed items of the month."
@@ -30,8 +30,8 @@
     "provincial_pay_element": true
   },
   "expected": {
-    "base_salary": "1781.68",
-    "fixed_allowances": "68.53",
+    "base_salary": "1257.46",
+    "fixed_allowances": "592.75",
     "period_gross": "1850.21"
   }
 }

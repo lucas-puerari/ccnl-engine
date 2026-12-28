@@ -53,12 +53,14 @@ def test_the_dossier_gathers_every_section() -> None:
     assert dossier["identity"]["commit"] == _head()
     assert len(dossier["identity"]["uv_lock_sha256"]) == 64
     assert dossier["mutation"]["perimeter"] == list(source_paths())
-    coverage = dossier["evidence"]["candidate_coverage"]
+    coverage = dossier["evidence"]["verified_coverage"]
     assert coverage["metalmeccanico-federmeccanica"]["base_salary"] == (
         "provider output"
     )
-    assert coverage["metalmeccanico-federmeccanica"]["employer_cost"] == ("hand oracle")
-    assert dossier["sign_off"]["human_signed_off"] == []
+    assert coverage["metalmeccanico-federmeccanica"]["employer_cost"] == (
+        "provider output"
+    )
+    assert dossier["sign_off"]["human_verified"] == []
     assert dossier["gold_cases"]["verified_reference_cases"]
     assert "generated_payslip_cases" in dossier["gold_cases"]
     page = render(dossier)

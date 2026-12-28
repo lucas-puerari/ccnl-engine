@@ -55,7 +55,7 @@
     },
     {
       "output": "gross",
-      "value": "948.47",
+      "value": "948.46",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -87,7 +87,7 @@
     },
     {
       "output": "net",
-      "value": "964.09",
+      "value": "964.08",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -103,7 +103,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "1299.47",
+      "value": "1299.46",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -112,9 +112,10 @@
   ],
   "review": {
     "reviewer": "claude-opus-5-5",
-    "date": "2026-10-24",
+    "date": "2026-12-25",
     "owner": "maintainer",
-    "review_by": "2027-04-24"
+    "review_by": "2027-06-25",
+    "rewritten_because": "the element of an omitted fund is pay of the month, by the words of its clause"
   },
   "versions": {
     "engine": "0.6.0",

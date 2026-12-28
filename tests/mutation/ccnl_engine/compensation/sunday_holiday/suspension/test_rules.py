@@ -76,6 +76,21 @@ def test_a_suspension_takes_the_listed_holidays(
     assert owed_days(clause, _FOUND, events) == owed
 
 
+@pytest.mark.parametrize("reason", ["unjustified_absence", "imputable_to_worker"])
+def test_a_clause_may_name_other_absences(reason: str) -> None:
+    """Commercio art. 157 names three; a clause of the suspension alone does not."""
+    alone = _clause("11-01")
+    named = alone.model_copy(update={"unpaid_reasons": (_SUSPENDED, reason)})
+    events = (_absence(reason),)
+
+    assert owed_days(named, _FOUND, events) == [_FOURTH]
+    assert owed_days(named, _FOUND, (_absence(_SUSPENDED),)) == [_FOURTH]
+    assert owed_days(alone, _FOUND, events) == _FOUND
+    issue = suspension_issue(named, _FOUND, (_absence(None),), "cap")
+    assert issue is not None
+    assert f"of reason 'disciplinary_suspension' or '{reason}'; state" in issue.message
+
+
 def test_an_absence_without_a_reason_has_a_notice() -> None:
     """The holiday stays paid and the notice asks for the reason."""
     issue = suspension_issue(_clause("11-01"), _FOUND, (_absence(None),), "cap")
@@ -92,8 +107,8 @@ def test_an_absence_without_a_reason_has_a_notice() -> None:
     )
     assert issue.message == (
         "the holiday of 2026-11-01 falls in an absence without a reason and is "
-        "paid: the CCNL owes no holiday pay in a disciplinary suspension; state "
-        "AbsenceEvent.reason 'disciplinary_suspension' if it is one"
+        "paid: the CCNL owes no holiday pay in an absence of reason "
+        "'disciplinary_suspension'; state AbsenceEvent.reason if it is one"
     )
     both = suspension_issue(_clause("11-01", "11-04"), _FOUND, (_absence(None),), "cap")
     assert both is not None

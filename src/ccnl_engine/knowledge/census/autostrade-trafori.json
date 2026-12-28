@@ -446,11 +446,38 @@
         "section": "Una tantum 26 giugno 2026"
       },
       "discriminant": "july_2026",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement July 2026 section 1 level amounts, 60/70% part-time, monthly pro-rata and qualifying absences; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.una_tantum",
+      "calculation": "src/ccnl_engine/compensation/una_tantum/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[D-472.97]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C1-638.51]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C-700.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[C+-733.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B1-799.32]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B1+-832.43]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B-875.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[B+-908.11]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A1-993.24]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[A-1111.49]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_in_july_2026[AQ-1111.49]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[2]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[3]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[4]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_the_table_of_the_section[5]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_and_a_hire_of_another_section",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[10-420.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.4-420.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[18.5-490.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_pays_a_part_time_60_or_70_percent[36-490.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_counts_the_months_of_service",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_a_permanent_worker_in_force_on_the_signature",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_taxes_the_half_of_2025_apart",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_enters_the_inps_base_and_not_the_tfr",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_for_the_section_in_july_2026_alone",
+        "tests/knowledge/ccnl_engine/compensation/test_vacancy_una_tantum_text.py::test_autostrade_asks_nothing_when_nothing_can_be_owed"
+      ],
+      "remediation": "The five tables of pp. 49-50 by EmployerProfile.subsector; the section not stated, none is paid and the run asks for it. The other pay is that of sezione 1."
     },
     {
       "id": "mountain_allowance_altitude_bands",
@@ -538,9 +565,16 @@
       "discriminant": "four_bands",
       "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare 30/50/65/85 percent against overtime bands and collect four CCNL-specific tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[night-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[night]",
+        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[rest-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_autostrade_overtime_text.py::test_overtime_by_kind_of_day[weekday]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "overtime_shift_divisor_170",
@@ -551,11 +585,15 @@
         "section": "Art. 35 c. 1"
       },
       "discriminant": "shift_divisor_170",
-      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#parameters.hourly_divisor",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Hourly-divisor engine reads bundle value 167 for all employees; Art. 35 requires 170 for shift workers. Add shift-specific 170 and extra-month shares in overtime base, and collect exact autostrade-trafori shift/non-shift overtime tests (loader test_i192_hourly_divisor only checks 167)."
+      "rule": "src/ccnl_engine/knowledge/agreement/autostrade-trafori.json#work_rules.time_supplements.hourly_variants",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[off-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[on-shifts]",
+        "tests/knowledge/ccnl_engine/working_time/test_hour_of_shifts_and_holidays_text.py::test_the_overtime_hour_of_autostrade[part-time]"
+      ],
+      "remediation": "Recheck at the next renewal."
     },
     {
       "id": "paid_leave_childcare_grandparent_2027",
@@ -736,6 +774,22 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement Section 1 Astri elective worker 1%/2%, employer step increases in 2027, TFR choice; collect test."
+    },
+    {
+      "id": "sections_two_to_five_paid_as_section_one",
+      "institute": "base_salary",
+      "variant": "all",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "SECTIONS 2 TO 5: only the una tantum of July 2026 follows the sezione speciale of the employer. The minimi, the seniority increments, the overtime, holiday and night percentages, the ferie, the extra months and the ASTRI fund of this file are those of sezione 1. At level C sezione 2 the minimo and the contingenza are 1,448.92 (renewal of 26 June 2026, p. 23), while the engine pays 2,593.63 of gross in July 2026 before the una tantum. Tables: renewal pp. 23-24 and 47-48; clauses: stesura of 5 July 2024 pp. 178-197.",
+      "calculation": "ccnl/autostrade-trafori:coverage.notes",
+      "state": "absent",
+      "remediation": "Model the minimi and the clauses of sections 2 to 5, by EmployerProfile.subsector.",
+      "origin": "seeded",
+      "links": {
+        "limitations": [
+          "autostrade-trafori/sections_two_to_five_paid_as_section_one"
+        ]
+      }
     },
     {
       "id": "seniority_part_time_service_60_70",

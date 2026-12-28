@@ -2,11 +2,11 @@
 
 The CCNL Pubblici esercizi FIPE and its ristorazione collettiva variant
 apply the same clauses of the general part: the blocks below are identical,
-sources included, but for the review that read them, which each file has of
-its own.  A change to one variant only is a drift, unless the clause itself
-differs for the variant: then the block leaves this list with the reason.
-The other institutes (the permits, the notice bands, the time supplements)
-differ by design.
+sources included, but for the extraction (who read them, when and in which
+review), which each file has of its own.  A change to one variant only is a
+drift, unless the clause itself differs for the variant: then the block leaves
+this list with the reason.  The other institutes (the permits, the supplement
+bands, the hourly pay of the extra staff) differ by design.
 """
 
 from __future__ import annotations
@@ -30,25 +30,37 @@ _SHARED = (
     "leave_rules.permit_deadline",
     "insured_absence.gender_violence",
     "insured_absence.injury",
+    "insured_absence.maternity",
+    "insured_absence.parental_none",
     "insured_absence.seasonal_advanced",
     "notice.early_end_indemnity",
     "notice.start_deferred_on_dismissal",
+    "notice.apprentice_end_days",
+    "notice.bands",
+    "board_prices",
+    "paid_training",
+    "union_dues",
+    "time_supplements.elastic_allowance",
+    "time_supplements.overtime_bank_provenance",
+    "time_supplements.rest_extension_26ths",
 )
 
 
-def _without_reviews(value: Any) -> Any:  # noqa: ANN401 - any JSON value
-    """Return ``value`` without the ids of the reviews.
+def _without_extraction(value: Any) -> Any:  # noqa: ANN401 - any JSON value
+    """Return ``value`` without who read it, when and in which review.
 
     Returns:
-        The same JSON value, ``review_id`` left out at every depth.
+        The same JSON value, ``extraction`` left out at every depth.
     """
     if isinstance(value, dict):
-        return {k: _without_reviews(v) for k, v in value.items() if k != "review_id"}
-    return [_without_reviews(v) for v in value] if isinstance(value, list) else value
+        return {
+            k: _without_extraction(v) for k, v in value.items() if k != "extraction"
+        }
+    return [_without_extraction(v) for v in value] if isinstance(value, list) else value
 
 
 def _block(slug: str, path: str) -> Any:  # noqa: ANN401 - any JSON value
-    """Return the block of ``work_rules`` at ``path``, its review ids left out.
+    """Return the block of ``work_rules`` at ``path``, its extractions left out.
 
     Returns:
         The JSON value; a missing block raises.
@@ -57,7 +69,7 @@ def _block(slug: str, path: str) -> Any:  # noqa: ANN401 - any JSON value
     value: Any = json.loads(text.read_text(encoding="utf-8"))["work_rules"]
     for key in path.split("."):
         value = value[key]
-    return _without_reviews(value)
+    return _without_extraction(value)
 
 
 @pytest.mark.parametrize("block", _SHARED)

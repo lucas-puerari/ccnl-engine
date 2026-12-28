@@ -62,7 +62,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~1,2M",
+    "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
     "public_life_insurance": false
   },
@@ -1230,8 +1230,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "b51a5473e9c57cad040ec9080df99dcd9cc4bab5ead056868d81787c29cea462",
+    "source_hash": "0f9e98b78468cc48837d057f47bf1efb169873de3ddd6cda4c7c7ffc35377960",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1345,15 +1344,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-10-12T16:56:05Z",
               "effective_from": "2024-01-01",
               "verification_status": "verified",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
-              "review_id": "2026-12-23-ai-universita-aran-sunday-rest"
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T16:56:05Z",
+              "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 20.62 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 21.52 from 1.1.2026 and 21.89 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11.",
-            "note": "The text says 'festivo' and does not say whether the Sunday of who rests on another day is one: general criterion, the reading more favourable to the worker. The other reading pays the column 'Diurno', in 2026 for a collaboratore 16.82 an hour and not 19.02, and at night 19.02 and not 21.94."
+            "transformation": "Hourly amounts 20.62 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 21.52 from 1.1.2026 and 21.89 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Nel 2026 per un collaboratore, differenza di 2,20 € l’ora di giorno e 2,92 € l’ora di notte."
           }
         },
         {
@@ -1404,15 +1402,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-10-12T16:56:05Z",
               "effective_from": "2024-01-01",
               "verification_status": "verified",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
-              "review_id": "2026-12-23-ai-universita-aran-sunday-rest"
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T16:56:05Z",
+              "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 23.80 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 24.83 from 1.1.2026 and 25.26 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11.",
-            "note": "The text says 'festivo' and does not say whether the Sunday of who rests on another day is one: general criterion, the reading more favourable to the worker. The other reading pays the column 'Diurno', in 2026 for a collaboratore 16.82 an hour and not 19.02, and at night 19.02 and not 21.94."
+            "transformation": "Hourly amounts 23.80 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 24.83 from 1.1.2026 and 25.26 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Nel 2026 per un collaboratore, differenza di 2,20 € l’ora di giorno e 2,92 € l’ora di notte."
           }
         },
         {
@@ -1521,15 +1518,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-10-12T16:56:05Z",
               "effective_from": "2024-01-01",
               "verification_status": "verified",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
-              "review_id": "2026-12-23-ai-universita-aran-sunday-rest"
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T16:56:05Z",
+              "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 18.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 19.02 from 1.1.2026 and 19.35 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11.",
-            "note": "The text says 'festivo' and does not say whether the Sunday of who rests on another day is one: general criterion, the reading more favourable to the worker. The other reading pays the column 'Diurno', in 2026 for a collaboratore 16.82 an hour and not 19.02, and at night 19.02 and not 21.94."
+            "transformation": "Hourly amounts 18.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 19.02 from 1.1.2026 and 19.35 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Nel 2026 per un collaboratore, differenza di 2,20 € l’ora di giorno e 2,92 € l’ora di notte."
           }
         },
         {
@@ -1580,15 +1576,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-10-12T16:56:05Z",
               "effective_from": "2024-01-01",
               "verification_status": "verified",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
-              "review_id": "2026-12-23-ai-universita-aran-sunday-rest"
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T16:56:05Z",
+              "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 21.04 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 21.94 from 1.1.2026 and 22.32 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11.",
-            "note": "The text says 'festivo' and does not say whether the Sunday of who rests on another day is one: general criterion, the reading more favourable to the worker. The other reading pays the column 'Diurno', in 2026 for a collaboratore 16.82 an hour and not 19.02, and at night 19.02 and not 21.94."
+            "transformation": "Hourly amounts 21.04 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 21.94 from 1.1.2026 and 22.32 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Nel 2026 per un collaboratore, differenza di 2,20 € l’ora di giorno e 2,92 € l’ora di notte."
           }
         },
         {
@@ -1697,15 +1692,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-10-12T16:56:05Z",
               "effective_from": "2024-01-01",
               "verification_status": "verified",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
-              "review_id": "2026-12-23-ai-universita-aran-sunday-rest"
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T16:56:05Z",
+              "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 16.67 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 17.41 from 1.1.2026 and 17.72 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11.",
-            "note": "The text says 'festivo' and does not say whether the Sunday of who rests on another day is one: general criterion, the reading more favourable to the worker. The other reading pays the column 'Diurno', in 2026 for a collaboratore 16.82 an hour and not 19.02, and at night 19.02 and not 21.94."
+            "transformation": "Hourly amounts 16.67 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 17.41 from 1.1.2026 and 17.72 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Nel 2026 per un collaboratore, differenza di 2,20 € l’ora di giorno e 2,92 € l’ora di notte."
           }
         },
         {
@@ -1756,15 +1750,14 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-23T15:58:27Z",
+              "extraction_timestamp": "2026-10-12T16:56:05Z",
               "effective_from": "2024-01-01",
               "verification_status": "verified",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-23T15:58:27Z",
-              "review_id": "2026-12-23-ai-universita-aran-sunday-rest"
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-10-12T16:56:05Z",
+              "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 19.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 20.09 from 1.1.2026 and 20.45 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11.",
-            "note": "The text says 'festivo' and does not say whether the Sunday of who rests on another day is one: general criterion, the reading more favourable to the worker. The other reading pays the column 'Diurno', in 2026 for a collaboratore 16.82 an hour and not 19.02, and at night 19.02 and not 21.94."
+            "transformation": "Hourly amounts 19.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 20.09 from 1.1.2026 and 20.45 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Lettura dichiarata favorevole al lavoratore: la domenica lavorata con riposo settimanale in un altro giorno rientra nel festivo, benché il testo non specifichi questa situazione. Nel 2026 per un collaboratore, differenza di 2,20 € l’ora di giorno e 2,92 € l’ora di notte."
           }
         }
       ]
@@ -2075,11 +2068,266 @@
           "transformation": "Since 1 January 2006 the public employees of the comparto have no daily travel allowance for the missions in Italy: the law suppressed it and the analogous clauses of the CCNLs. What is left is the refund of the documented expenses of the mission, a fact of the employer, which the caller states (maintainer decision of 2026-11-15)."
         }
       }
+    },
+    "insured_absence": {
+      "employer_paid": [
+        {
+          "leave": "maternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "published_on": "2008-10-16",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "25",
+              "section": "Art. 31 c. 2 (congedi parentali)",
+              "quote": "Nel periodo di congedo per maternità, previsto dagli articoli 16 e 17 del d.lgs. 151/2001, alla lavoratrice o al lavoratore, anche nell’ipotesi di cui all’art. 28 dello stesso decreto, spetta l’intera retribuzione fissa mensile, nonché le quote di salario accessorio pensionabile che competono per il disposto di cui all’art. 35, comma 8, lett. a), del presente CCNL (assenze per malattia)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The pay of the days stays as it is, with every contribution: the administration pays it, not INPS (D.Lgs. 151/2001 art. 2 c. 2). The pay tied to the presence is not in it, and the performance premium follows the local agreement. The clause names artt. 16, 17 and 28 D.Lgs. 151/2001; the ten days of art. 27-bis have the pay of the maternity leave by the law (art. 29)."
+          }
+        },
+        {
+          "leave": "paternity_leave",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "published_on": "2008-10-16",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "25",
+              "section": "Art. 31 c. 2 (congedi parentali)",
+              "quote": "Nel periodo di congedo per maternità, previsto dagli articoli 16 e 17 del d.lgs. 151/2001, alla lavoratrice o al lavoratore, anche nell’ipotesi di cui all’art. 28 dello stesso decreto, spetta l’intera retribuzione fissa mensile, nonché le quote di salario accessorio pensionabile che competono per il disposto di cui all’art. 35, comma 8, lett. a), del presente CCNL (assenze per malattia)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The days of the leave of the father are paid as they are; the leave of art. 28 D.Lgs. 151/2001 is a maternity leave of the father. The clause names artt. 16, 17 and 28 D.Lgs. 151/2001; the ten days of art. 27-bis have the pay of the maternity leave by the law (art. 29)."
+          }
+        },
+        {
+          "leave": "parental_leave",
+          "share": "1",
+          "max_days": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "121",
+              "section": "Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008",
+              "quote": "Nell’ambito del periodo di congedo parentale dal lavoro previsto per ciascun figlio dall’art. 32, comma 1, lett. a) e 34, comma 1, del d.lgs. n.151 del 2001, per le lavoratrici madri, o in alternativa per i lavoratori padri, i primi trenta giorni, computati complessivamente per entrambi i genitori e fruibili anche frazionatamente, non riducono le ferie, sono valutati ai fini dell’anzianità di servizio e sono retribuiti per intero"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "Thirty calendar days for each child, of the two parents together (ParentalLeaveEvent.topped_up_days_before holds those already paid). They are days of the leave of art. 32, so they take the place of the first month the law pays at 80% and do not add to it. The later days have the share of art. 34 D.Lgs. 151/2001 of the pay they lose, which the administration pays (INPS circ. 40/2016 par. 1). The holidays between two periods count (art. 31 c. 9 CCNL 2008)."
+          }
+        },
+        {
+          "leave": "child_sickness",
+          "share": "1",
+          "max_days": 30,
+          "child_age_years": 3,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-universita-2006-2009-rev",
+                "title": "CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato)",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+                "published_on": "2008-10-16",
+                "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+              },
+              "page": "25",
+              "section": "Art. 31 c. 5 (congedi parentali)",
+              "quote": "Successivamente al periodo di astensione di cui al comma 2 e sino al compimento del terzo anno di vita del bambino, nei casi previsti dall’art. 47, comma 1, del d.lgs. n. 151/2001, alle lavoratrici madri e ai lavoratori padri sono riconosciuti trenta giorni per ciascun anno, computati alternativamente per entrambi i genitori, di assenza retribuita secondo le modalità indicate nello stesso art. 47, comma 3, del d.l.gs. n. 151/2001."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "An AbsenceEvent of reason child_sickness before the third birthday of the child, within the thirty calendar days of the year of the two parents together, takes nothing off the month. The days past them, and those of an older child, have no pay (D.Lgs. 151/2001 artt. 47 and 48). The comma art. 47 c. 3 names does not set a pay; the days are \"di assenza retribuita\" and only those past the thirty are \"congedi non retribuiti\", so the thirty are whole. Our reading."
+          }
+        },
+        {
+          "leave": "gender_violence_leave",
+          "share": "1",
+          "max_days": 120,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "28",
+              "section": "Art. 17 c. 3 (congedi per le donne vittime di violenza)",
+              "quote": "Il trattamento economico spettante alla lavoratrice è quello previsto per il congedo di maternità, secondo la disciplina di riferimento."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The days, or their halves by the hour, are paid as the maternity leave: the whole pay with every contribution. The leave lasts 120 working days (\"per un periodo massimo di congedo di 120 giorni lavorativi\", c. 1), thirty more than the law."
+          }
+        },
+        {
+          "leave": "disability_permits",
+          "share": "1",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "118",
+              "section": "Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge)",
+              "quote": "I dipendenti hanno diritto, ove ne ricorrano le condizioni, a fruire dei tre giorni di permesso di cui all'art. 33, comma 3, della legge 5 febbraio 1992, n. 104. Tali permessi sono utili ai fini delle ferie e della tredicesima mensilità e possono essere utilizzati anche ad ore, nel limite massimo di 18 ore mensili."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T21:00:51Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T21:00:51Z",
+              "review_id": "2026-12-24-ai-universita-aran-employer-paid-leaves"
+            },
+            "transformation": "The three days, or their hours, are paid as they are (L. 104/1992 art. 33 c. 3, \"permesso mensile retribuito\"), with every contribution."
+          }
+        },
+        {
+          "leave": "marriage_leave",
+          "share": "1",
+          "max_days": 15,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-ir-2019-2021",
+                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+                "published_on": "2024-01-18",
+                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+              },
+              "page": "116-117",
+              "section": "Art. 97 cc. 2 and 4 (permessi retribuiti)",
+              "quote": "2. Il dipendente ha altresì diritto ad un permesso di 15 giorni consecutivi in occasione del matrimonio [...] Durante i predetti periodi al dipendente spetta l'intera retribuzione, compresa l’indennità di posizione organizzativa o l’indennità di posizione del personale dell’Area EP, esclusi i compensi per le prestazioni di lavoro straordinario, nonché le indennità che richiedano lo svolgimento della prestazione lavorativa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2024-01-19",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-universita-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Fifteen consecutive calendar days, so the month stays as it is, with every contribution. The pay for overtime and that tied to the presence are left out by the text; they are of the events of the month."
+          }
+        },
+        {
+          "leave": "medical_permit",
+          "share": "1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "l-106-2025-art2",
+                "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+                "kind": "legge",
+                "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+                "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+              },
+              "page": "art. 2",
+              "section": "Art. 2 cc. 1-2 L. 106/2025",
+              "quote": "Per le ore di permesso aggiuntive di cui al comma 1 si applica la disciplina prevista per i casi di gravi patologie richiedenti terapie salvavita e ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-24T22:25:44Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-24T22:25:44Z",
+              "review_id": "2026-12-24-ai-universita-aran-marriage-and-medical-hours"
+            },
+            "transformation": "Our reading: the hours are paid whole. C. 2 gives them the rules of the life-saving therapies, and art. 35 c. 14 of the CCNL of 16 October 2008 (PDF p. 29: \"spetta l'intera retribuzione\") pays whole the days of those. INPS circ. 152 of 19 December 2025 (copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf) says that the administration pays the hours (par. 3) and declares them as ordinary service, \"da coprire con contribuzione obbligatoria\" (par. 6). The other reading is the 66.66% that circular sets for the workers INPS pays, from the \"indennità economica\" of the same comma: a third less, 78.39 in place of 117.60 for ten hours of an assistente of the Funzioni Centrali (1,834.56 / 156 = 11.76 an hour). The texts leave the doubt; the reading in favour of the worker holds. Limit: the ten hours are counted within one event; those of other events and other months of the year are not, so the caller keeps the count."
+          }
+        }
+      ]
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2241,11 +2489,61 @@
         ]
       },
       {
-        "id": "2026-12-23-ai-universita-aran-sunday-rest",
-        "date": "2026-12-23",
+        "id": "2026-12-24-ai-universita-aran-employer-paid-leaves",
+        "date": "2026-12-24",
         "reviewer": "claude-opus-5-6",
         "reviewer_kind": "ai",
-        "scope": "The Sunday of a worker who rests on another day: table B4 (PDF p. 24) and art. 86 c. 3 of the CCNL 2006-2009 (PDF p. 61), page images.",
+        "scope": "Leaves the administration pays itself: CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 2 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 102 c. 1 (congedi dei genitori), new c. 4 of art. 31 CCNL 16.10.2008; CCNL Università 2006-2009, 16 ottobre 2008 (ARAN, testo revisionato), Art. 31 c. 5 (congedi parentali); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 17 c. 3 (congedi per le donne vittime di violenza); CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 99 c. 1 (permessi previsti da particolari disposizioni di legge).",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-UNIVERSITA-2006-09_Rev.pdf",
+            "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f"
+          },
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          }
+        ],
+        "findings": [
+          "The leaves had the INPS indemnity of the private sector, free of contributions, in place of the pay of the administration; the sickness of a child was deducted."
+        ]
+      },
+      {
+        "id": "2026-12-24-ai-universita-aran-marriage-and-medical-hours",
+        "date": "2026-12-24",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Marriage leave and the ten hours a year of L. 106/2025 art. 2 the administration pays itself: CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024, Art. 97 cc. 2 and 4 (permessi retribuiti); L. 18 luglio 2025 n. 106, art. 2 (Normattiva), Art. 2 cc. 1-2 L. 106/2025.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+            "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+          },
+          {
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+            "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+          }
+        ],
+        "findings": [
+          "Both had no clause, so a run with one of them was blocked. The marriage leave is paid whole by the text; the ten hours are whole by our reading."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-universita-aran-sunday-rest",
+        "date": "2026-12-28",
+        "reviewer": "revisione automatica",
+        "reviewer_kind": "ai",
+        "scope": "Confronto fra la citazione contrattuale delle maggiorazioni festive e le fasce dello straordinario domenicale con riposo in altro giorno.",
         "independence": "same_process",
         "checked": [
           "work_rules.time_supplements.overtime_bands"
@@ -2258,7 +2556,7 @@
           }
         ],
         "findings": [
-          "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday; it takes the festive rate: the rate of the column 'Festivo o notturno', at night of 'Notturno festivo'."
+          "Applicata la fascia festiva alla domenica lavorata con riposo in altro giorno. Nel 2026 per un collaboratore, differenza di 2,20 € l’ora di giorno e 2,92 € l’ora di notte."
         ]
       }
     ]

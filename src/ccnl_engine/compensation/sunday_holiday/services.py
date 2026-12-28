@@ -23,8 +23,14 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.element.indemnity import in_tfr, outside_tfr
 from ccnl_engine.compensation.hourly.base import holidays_by_the_hour
 from ccnl_engine.compensation.sunday_holiday.ccnl_days import clause_days
+from ccnl_engine.compensation.sunday_holiday.former.services import (
+    former_holidays_by_the_hour,
+)
+from ccnl_engine.compensation.sunday_holiday.further.rules import further_days
+from ccnl_engine.compensation.sunday_holiday.permit.rules import permit_days
 from ccnl_engine.compensation.sunday_holiday.posting import (
     CAPABILITY,
     SundayHoliday,
@@ -34,18 +40,17 @@ from ccnl_engine.compensation.sunday_holiday.posting import (
 from ccnl_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
-    divisor,
+    day_divisor,
     hours_divisor,
     monthly_pay,
     sundays,
     unsourced,
-    whole_year,
 )
-from ccnl_engine.compensation.sunday_holiday.supplements import month_supplements
 from ccnl_engine.compensation.sunday_holiday.suspension.rules import owed_days
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.run.models import RunKind
-from ccnl_engine.variable_pay.reflection.services import run_commission
+from ccnl_engine.variable_pay.reflection.services import run_holiday_pay
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -65,8 +70,27 @@ _ZERO = Decimal(0)
 _MONTHS = 12
 
 
+#: Item and payslip line of a holiday on a Sunday or the weekly rest.
+_ON_SUNDAY = ("sunday_holiday", "Festività cadente di domenica")
+#: Those of a day paid once more for the service or the sickness on it.
+_FURTHER = ("further_holiday", "Festività retribuita in più")
 #: Runs that pay an extra month: the holiday quota is not part of them.
 _EXTRA_MONTHS = frozenset({RunKind.THIRTEENTH, RunKind.FOURTEENTH})
+
+
+def _whole_year(ctx: RunContext) -> bool:
+    """Return whether the employment covers the whole year of the run.
+
+    Returns:
+        True without an employment period, or with one from 1 January to
+        31 December or beyond.
+    """
+    period = ctx.request.employment_period
+    year = ctx.request.period_id.year
+    return period is None or (
+        period.started_on <= dt.date(year, 1, 1)
+        and (period.ended_on is None or period.ended_on >= dt.date(year, 12, 31))
+    )
 
 
 def _section(clause: SundayHolidayPay | None, law: str) -> str:
@@ -83,43 +107,30 @@ def _paid(
     days: list[dt.date],
     by: Decimal,
     half: list[dt.date],
-    found: list[tuple[str, dt.date]],
+    named: tuple[str, str] = _ON_SUNDAY,
 ) -> SundayHoliday:
     """Return the earning, entry and decision of ``days`` at the daily quota.
 
     Returns:
         The quota of the monthly pay of a full month over ``by``, once a day,
-        the pay of a day of ``found`` without its own codes
-        (:attr:`SundayHolidayPay.day_excluded`), with the night and shift
-        supplements of the month on a day of ``global_pay_days``; of the
-        clause's share of a
-        twelfth of the annual pay when it sets one.
+        at the pay in force on it (:class:`MonthChains`); of the clause's
+        share of a twelfth of the annual pay when it sets one.
     """
     excluded = frozenset() if clause is None else clause.excluded
-    own = {} if clause is None else clause.own_exclusions(found, days)
-    commission = run_commission(ctx)
-    monthly = monthly_pay(ctx.regular_chain, excluded) + commission
+    variable = run_holiday_pay(ctx)
+    monthly = monthly_pay(ctx.regular_chain, excluded) + variable
     inputs: dict[str, Decimal | str] = {
         "days": ",".join(d.isoformat() for d in days),
         **({"half_days": ",".join(d.isoformat() for d in half)} if half else {}),
         "divisor": by,
         "monthly": monthly,
     }
-    pays = {
-        d: monthly_pay(ctx.regular_chain, codes) + commission
-        for d, codes in own.items()
-    }
-    global_days = (
-        set()
-        if clause is None
-        else {d for c, d in found if c in clause.global_pay_days}
-    )
-    if global_days & set(days):
-        supplements = month_supplements(ctx)
-        inputs["supplements"] = supplements
-        pays |= {d: pays.get(d, monthly) + supplements for d in global_days & set(days)}
+    chains = ctx.month_chains
+    dated = [*days, *half] if chains.stretches else ()
+    pays = {d: monthly_pay(chains.on(d), excluded) + variable for d in dated}
     inputs |= {f"monthly_{d.isoformat()}": pays[d] for d in sorted(pays)}
-    paid = sum((pays.get(d, monthly) for d in days), monthly * len(half) / 2)
+    halves = sum((pays.get(d, monthly) for d in half), Decimal(0))
+    paid = sum((pays.get(d, monthly) for d in days), halves / 2)
     share = None if clause is None else clause.annual_share
     if share is not None:
         payments = ctx.contract.ccnl.parameters.additional_months.value_at(
@@ -129,17 +140,31 @@ def _paid(
         inputs |= {"yearly_payments": payments, "annual_share": share}
     amount = money(paid / by)
     source = _section(clause, "L. 260/1949 art. 5")
-    return posted(
+    found = posted(
         ctx,
         (
-            "sunday_holiday",
+            named[0],
             Decimal(len(days)) + Decimal(len(half)) / 2,
             amount,
-            f"Festività cadente di domenica: {source}",
+            f"{named[1]}: {source}",
         ),
         "ccnl_clause" if clause is not None else "statutory",
         inputs,
     )
+    return _less_outside(ctx, found, monthly)
+
+
+def _less_outside(
+    ctx: RunContext, found: SundayHoliday, monthly: Decimal
+) -> SundayHoliday:
+    """Return the quota with its part on the elements the TFR leaves out.
+
+    Returns:
+        ``found``, measured on ``monthly``, with ``outside_tfr`` set.
+    """
+    shifts = shift_average_outside_tfr(ctx.contract.ccnl, ctx.request)
+    left = in_tfr(found.amount, monthly, outside_tfr(ctx.regular_chain) + shifts)
+    return replace(found, outside_tfr=found.amount - left)
 
 
 def _ex_november_fourth(
@@ -155,9 +180,7 @@ def _ex_november_fourth(
     ex = None if clause is None else clause.ex_november_fourth
     if clause is None or ex is None or ctx.request.period_id.month != ex.month:
         return SundayHoliday()
-    monthly = monthly_pay(
-        ctx.regular_chain, clause.day_excluded.get("11-04", clause.excluded)
-    )
+    monthly = monthly_pay(ctx.regular_chain, clause.excluded)
     amount = money(monthly * ex.hours / ex.hourly_divisor)
     location = ex.provenance.location
     section = None if location is None else location.section
@@ -172,9 +195,40 @@ def _ex_november_fourth(
         "ex_november_fourth",
         {"monthly": monthly, "hours": ex.hours, "hourly_divisor": ex.hourly_divisor},
     )
-    if whole_year(ctx):
+    found = _less_outside(ctx, found, monthly)
+    if _whole_year(ctx):
         return found
     return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
+
+
+def _permits(ctx: RunContext, days: list[tuple[str, dt.date]]) -> SundayHoliday:
+    """Return the record of the holidays taken as a permit, which pay nothing.
+
+    Returns:
+        A nil decision listing ``days``; nothing without any.
+    """
+    if not days:
+        return SundayHoliday()
+    listed = ",".join(f"{code}:{day.isoformat()}" for code, day in days)
+    return SundayHoliday(
+        decisions=(decision(ctx, "taken_as_permit", {"days": listed}, _ZERO),)
+    )
+
+
+def _once_more(
+    ctx: RunContext,
+    clause: SundayHolidayPay | None,
+    days: list[tuple[str, dt.date]],
+    by: Decimal | None,
+) -> SundayHoliday:
+    """Return the pay of the days the clause pays beside the month.
+
+    Returns:
+        One daily quota for each of ``days``; nothing without any.
+    """
+    if not days or by is None:
+        return SundayHoliday()
+    return _paid(ctx, clause, [day for _, day in days], by, [], _FURTHER)
 
 
 def no_quota(ctx: RunContext) -> bool:
@@ -195,26 +249,34 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         "in aggiunta alla retribuzione mensile", with the payslip of the
         month, once), without such a holiday, when the CCNL pays none of
         them in the month, or for a worker whose holidays are paid as hours
-        (``holidays_by_the_hour``); the limitation of a holiday the CCNL
-        clause is not sourced for (and of a CCNL without a daily divisor the engine
-        applies), with a nil decision when nothing is paid; the
+        (``holidays_by_the_hour``), but its former holidays; the limitation of a
+        holiday the CCNL clause is not sourced for (and of a CCNL without a daily
+        divisor the engine applies), with a nil decision when nothing is paid; the
         earning, entry and decision of the paid holidays at the CCNL daily
         quota; with the pay of 4 November of a CCNL that carries it in a
-        month of its own.
+        month of its own and of the days the clause pays once more; a nil
+        decision of the holidays the worker takes as a permit.
     """
     if no_quota(ctx):
-        return SundayHoliday()
-    rules = ctx.contract.ccnl.work_rules
+        return former_holidays_by_the_hour(ctx)
     clause = clause_of(ctx)
-    ex = _ex_november_fourth(ctx, clause)
-    found = owed_days(clause, sundays(ctx), ctx.request.events)
+    further = further_days(ctx, clause)
+    owed = owed_days(clause, sundays(ctx), ctx.request.events) + further
+    permits = permit_days(clause, owed, ctx.request.holidays_as_permit)
+    kept = [holiday for holiday in owed if holiday not in permits]
+    found = [holiday for holiday in kept if holiday not in further]
     days = [
         d
         for code, d in found
         if code in (STATUTORY if clause is None else clause.holidays_on(d))
-    ] + clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
+    ]
+    # One quota for a day that is also a holiday already paid: 29 June in Rome.
+    of_ccnl = clause_days(ctx, clause, () if clause is None else clause.ccnl_days)
+    days += [d for d in of_ccnl if d not in days]
     half = clause_days(ctx, clause, () if clause is None else clause.half_days)
-    by = divisor(rules, clause)
+    by = day_divisor(ctx, clause)
+    ex = _ex_november_fourth(ctx, clause).plus(_permits(ctx, permits))
+    ex = ex.plus(_once_more(ctx, clause, [d for d in further if d in kept], by))
     if clause is not None and (clause.hours or clause.week_hours_divisor):
         by = hours_divisor(ctx, clause)
     # A paid holiday without a daily divisor the engine applies is open too.
@@ -222,7 +284,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         unsourced(clause, found, unpayable=bool(days) and by is None)
     )
     if (days or half) and by is not None:
-        result = _paid(ctx, clause, days, by, half, found)
+        result = _paid(ctx, clause, days, by, half)
     elif open_clause:
         listed = ",".join(d.isoformat() for _, d in found)
         result = SundayHoliday(

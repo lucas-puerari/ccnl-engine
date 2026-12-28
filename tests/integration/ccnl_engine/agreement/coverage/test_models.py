@@ -28,12 +28,12 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ("chimica-farmaceutica-federchimica", _NOT_APPLICABLE, date(2027, 7, 1)): 15,
     # Apprentice scatto amount before the October 2024 table not recovered.
     ("acconciatura-estetica-confartigianato", _MISSING, date(2024, 10, 1)): 1,
+    # Art. 13: the allowance of the Responsabile Tecnico from 20 May 2024.
+    ("acconciatura-estetica-confartigianato", _NOT_APPLICABLE, date(2024, 5, 20)): 1,
     # Apprentice scatto amount before the 2025 table not recovered.
     ("panificazione-artigianato-confartigianato", _MISSING, date(2025, 1, 1)): 1,
     # EDR introduced by the verbale of 23 May 2025: not in force before.
     ("noleggio-autobus-conducente-anav", _NOT_APPLICABLE, date(2025, 7, 1)): 11,
-    # Art. 51 bis: the element without second-level bargaining from 2027.
-    ("alimentari-federalimentare", _NOT_APPLICABLE, date(2027, 1, 1)): 8,
     # Art. G37 ter: the DPI contribution from 1 July 2025.
     ("trasporto-aereo-assaeroporti", _NOT_APPLICABLE, date(2025, 7, 1)): 11,
     # Art. 47: the ETDR of the educatori D1 from 1 January 2025.
@@ -66,6 +66,17 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     # Tabella 4 CCNL 27.10.2025: the tutela del malato of the assistente
     # infermiere, a profile absent from Tabella I of the 2022 text.
     ("sanita-aran", _NOT_APPLICABLE, date(2024, 1, 1)): 1,
+    # L. 207/2024 art. 1 c. 128: the advance of 2025-2027 from April 2025, by levels.
+    ("dirigenza-funzioni-centrali-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 3,
+    ("dirigenza-funzioni-locali-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 2,
+    ("dirigenza-istruzione-ricerca-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 2,
+    ("dirigenza-sanitaria-area-sanita-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 1,
+    (
+        "dirigenza-sanitaria-medico-veterinaria-aran",
+        _NOT_APPLICABLE,
+        date(2025, 4, 1),
+    ): 1,
+    ("sanita-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 5,
     # Art. 4 B c. 7: the IVC at 50% from July 2025 (16 levels).
     ("federcasa", _NOT_APPLICABLE, date(2025, 7, 1)): 16,
 }

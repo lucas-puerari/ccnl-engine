@@ -13,7 +13,6 @@ from ccnl_engine.agreement.metadata.review.models import CCNLReview
 from ccnl_engine.agreement.types import PublicPensionFund, TaxSector
 from ccnl_engine.provenance.ruleset.models import (
     RulesetReadiness,
-    VerificationStatus,
 )
 from ccnl_engine.provenance.source.extraction.models import ExtractionTrace
 from ccnl_engine.provenance.source.models import SourceDocument
@@ -22,20 +21,15 @@ from ccnl_engine.regime.models import EmployerActivity
 
 
 class CCNLVerification(BaseModel):
-    """Review confidence and traceability for a CCNL data file.
+    """Who checked a CCNL data file, and when.
 
     Measures *how trustworthy* the values are, orthogonal to field completeness.
     See :class:`CCNLCoverage` for implementation-completeness flags.
 
     Attributes:
-        confidence: Editorial confidence in the data values — ``verified``,
-            ``unverified``, or ``needs_review``.
-        readiness: Production readiness of the ruleset as a whole —
-            ``exploratory``, ``reviewed``, or ``production``. Separate from
-            ``confidence``: a ruleset can be ``confidence=verified`` for its
-            key values but still ``readiness=exploratory`` if it lacks an
-            owner, reference cases, or an update-policy entry. Defaults to
-            ``exploratory`` for all unclassified rulesets.
+        readiness: Who checked the values, ``draft`` when the file states
+            nothing (see
+            :class:`~ccnl_engine.provenance.ruleset.models.RulesetReadiness`).
         verified_cases: Number of ``verified`` reference cases of the CCNL
             checked against a payslip or an official worked example; the
             schema gate keeps it equal to the cases.
@@ -45,16 +39,15 @@ class CCNLVerification(BaseModel):
         reviews: Review log, oldest first. An entry is appended for each
             review and never rewritten.
         owner: Identifier of the person accountable for keeping the
-            ruleset current; required for ``production`` by the CI
+            ruleset current; required above ``draft`` by the CI
             evidence gate.
         review_due: ISO date by which the next review is due (the update
-            SLA); required for ``production`` by the CI evidence gate.
+            SLA); required above ``draft`` by the CI evidence gate.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    confidence: VerificationStatus = VerificationStatus.UNVERIFIED
-    readiness: RulesetReadiness = RulesetReadiness.EXPLORATORY
+    readiness: RulesetReadiness = RulesetReadiness.DRAFT
     verified_cases: int = 0
     generated_cases: int = 0
     reviews: tuple[CCNLReview, ...] = ()
@@ -95,6 +88,38 @@ class OtherSubsector(BaseModel):
     provenance: RuleProvenance
 
 
+class MainSubsector(BaseModel):
+    """The sub-sector of an employer that states none, with others set apart.
+
+    Attributes:
+        code: Its code, accepted as ``EmployerProfile.subsector``; a run that
+            states none is priced as this one, with a notice.
+        apart: What each other sub-sector has rules of its own for, by its code.
+        provenance: The clauses that set them apart.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    code: str = Field(min_length=1)
+    apart: dict[str, str] = Field(min_length=1)
+    provenance: RuleProvenance
+
+
+class InsuredGroupLevels(BaseModel):
+    """The groups of workers INPS sets apart in the sector, by level.
+
+    Attributes:
+        by_level: Group of the INPS rates (``inps.insured_groups`` of the
+            year) by level code; a level not listed pays the sector rates.
+        provenance: The clause or the INPS rule that places the levels.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    by_level: dict[str, str] = Field(min_length=1)
+    provenance: RuleProvenance
+
+
 class CCNLValidity(BaseModel):
     """Contractual validity window of the modelled agreement."""
 
@@ -130,9 +155,9 @@ class CCNLMeta(BaseModel):
             that created its category (the sequenza of the university
             tecnologi, 25 February 2026); ``None`` for a CCNL older than the
             supported years.  No pay table is owed before it.
-        workers_estimate: Approximate number of workers covered by this agreement,
-            as a human-readable string (e.g. ``"~800k"``). Based on CNEL and INPS
-            estimates. Empty string when unknown.
+        workers_estimate: Employees the CNEL prints for the CNEL code
+            (``"1584560"``), the same total in every file of one code; an
+            estimate starts with ``~``. Empty string when unknown.
         public_pension_fund: Pension fund of INPS Gestione Dipendenti
             Pubblici the workers enrol in, which sets their INPS rates;
             ``None`` outside the public administrations.
@@ -148,6 +173,11 @@ class CCNLMeta(BaseModel):
             ``tax_sector``, the core activity of the CCNL, with a notice that
             does not block the run (Igiene ambientale: the collection of
             waste, industria); ``False`` leaves a ``missing_fact`` blocker.
+        cigo_activity_default: Activity of an employer that states none, with a
+            notice (Edilizia artigianato: construction); ``None`` for no default.
+        insured_groups: The levels whose workers INPS charges other rates
+            than those of the sector (the porters and the office staff of
+            the owners of buildings); ``None`` when none does.
         territorial_family: Family of the provincial tables of the CCNL
             (``knowledge/territorial/<family>/``), selected by
             ``PeriodFacts.work_province``; ``None`` when the CCNL has none.
@@ -164,6 +194,7 @@ class CCNLMeta(BaseModel):
             contribution for the listed activities.
         other_subsectors: Sub-sectors that have left the CCNL for another
             one; a run that states one of them is refused with its name.
+        main_subsector: The sub-sector of a run that states none.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -185,13 +216,25 @@ class CCNLMeta(BaseModel):
     public_life_insurance: bool | None = None
     inps_sectors: frozenset[TaxSector] | None = Field(None, min_length=2)
     inps_sector_default: bool = False
+    insured_groups: InsuredGroupLevels | None = None
     territorial_family: str | None = Field(None, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
     territorial_coverage: Literal["every_province", "listed_provinces"] = (
         "every_province"
     )
     cigo_activities: frozenset[EmployerActivity] = frozenset()
     cigo_provenance: RuleProvenance | None = None
+    cigo_activity_default: EmployerActivity | None = None
     other_subsectors: tuple[OtherSubsector, ...] = ()
+    main_subsector: MainSubsector | None = None
+
+    def insured_group(self, level_code: str) -> str | None:
+        """Return the INPS group of the workers of ``level_code``.
+
+        Returns:
+            Its id, ``None`` for a level that pays the rates of the sector.
+        """
+        groups = self.insured_groups
+        return None if groups is None else groups.by_level.get(level_code)
 
     @property
     def withholding_agent(self) -> bool:

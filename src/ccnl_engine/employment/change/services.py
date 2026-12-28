@@ -143,11 +143,8 @@ def month_segments(timeline: Timeline, run: PayrollRun) -> tuple[MonthSegment, .
     ]
     if not starts:
         return ()
+    terms = [(day, in_force_on(timeline, day)) for day in (first, *starts)]
     return tuple(
-        MonthSegment(
-            day,
-            in_force_on(timeline, day).level_code,
-            in_force_on(timeline, day).weekly_hours,
-        )
-        for day in (first, *starts)
+        MonthSegment(day, on.level_code, on.weekly_hours, on.seniority)
+        for day, on in terms
     )

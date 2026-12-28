@@ -802,6 +802,23 @@
       "remediation": "A sixth day other than Saturday is stated by the caller as kind saturday."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17 rows 3 and 7, PDF pp. 25-26"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[lapidei-industria]"
+      ],
+      "remediation": "A reading, by the general criterion: 50% of the festive overtime. The other reading pays the 30% of a weekday."
+    },
+    {
       "id": "overtime_threshold",
       "institute": "overtime",
       "variant": "threshold",
@@ -1464,6 +1481,23 @@
         "tests/mutation/ccnl_engine/compensation/sunday_holiday/test_lapidei.py::test_ognissanti_on_the_sunday_rest_pays_a_twenty_fifth"
       ],
       "remediation": "Recheck the linked test and bundle values against signed text at renewal."
+    },
+    {
+      "id": "sunday_work_ordinary_hours_with_rest",
+      "institute": "sunday_work",
+      "variant": "ordinary_hours_with_rest",
+      "source": {
+        "document_id": "lapidei-industria-travel-source",
+        "section": "Art. 17 row 7, PDF p. 26"
+      },
+      "discriminant": "HolidayWorkEvent.kind",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[lapidei-industria]"
+      ],
+      "remediation": "Recheck the 12%, the premium alone."
     },
     {
       "id": "termination_notice_apprentice_end_15_days",

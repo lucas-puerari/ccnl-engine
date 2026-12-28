@@ -112,7 +112,7 @@ class TestArrearsEventReferencePeriod:
     """
 
     def test_earlier_year_is_taxed_separately(self) -> None:
-        """2025 arrears paid in March 2026: 2,000.00 x 0.23 = 460.00 separate."""
+        """2025 arrears paid in March 2026: (2,000.00 - 189.80) x 0.23 = 416.35."""
         result = calculate_period(
             _req(_arrears(PeriodId(year=2025, month=6))),
             repo=bundled_repository(),
@@ -120,11 +120,11 @@ class TestArrearsEventReferencePeriod:
         )
         decision = _arrears_decision(result)
 
-        assert _account(result, AccountKind.SEPARATE_TAX) == Decimal("460.00")
+        assert _account(result, AccountKind.SEPARATE_TAX) == Decimal("416.35")
         assert decision.reason_code == "separate_taxation"
         assert decision.status is CalculationStatus.FINAL
         assert decision.inputs["reference_period"] == "2025-06"
-        assert decision.amount == Decimal("460.00")
+        assert decision.amount == Decimal("416.35")
         assert decision.rule == "tuir-art17-c1-b"
         assert all(b.detail != "reference_period" for b in result.blockers)
 
@@ -133,7 +133,8 @@ class TestArrearsEventReferencePeriod:
 
         December 2026 paid on 13 January 2027 is a payment of tax year 2027
         (art. 51 c. 1 TUIR); 2025 arrears paid with it are taxed separately
-        under the testo unico of D.Lgs. 117/2026: 2,000.00 x 0.23 = 460.00.
+        under the testo unico of D.Lgs. 117/2026: (2,000.00 - 189.80) x
+        0.23 = 416.35.
         """
         request = replace(
             _req(_arrears(PeriodId(year=2025, month=6))),
@@ -145,7 +146,7 @@ class TestArrearsEventReferencePeriod:
         )
         decision = _arrears_decision(result)
 
-        assert _account(result, AccountKind.SEPARATE_TAX) == Decimal("460.00")
+        assert _account(result, AccountKind.SEPARATE_TAX) == Decimal("416.35")
         assert decision.rule == "dlgs117-2026-art19-c1-b"
         assert decision.inputs["tax_year"] == "2027"
 
@@ -184,7 +185,7 @@ class TestArrearsEventReferencePeriod:
         )
         decision = _arrears_decision(result)
 
-        assert _account(result, AccountKind.SEPARATE_TAX) == Decimal("460.00")
+        assert _account(result, AccountKind.SEPARATE_TAX) == Decimal("416.35")
         assert decision.reason_code == "reference_period_unknown"
         assert decision.status is CalculationStatus.INCOMPLETE
         assert decision.inputs["reference_period"] == "unknown"

@@ -34,7 +34,23 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
     "SicknessEpisode.certified_until": absence_is_fact(
         "the certificate ends on the last day of the episode"
     ),
+    "SicknessEpisode.same_episode_certified_on": absence_is_fact(
+        "no certificate that the days are of one illness: the ordinary comporto"
+    ),
     "SicknessEpisode.periodic_check": absence_is_fact("an ordinary sickness absence"),
+    "SicknessEpisode.missed_check_on": absence_is_fact(
+        "no medical check missed without a reason"
+    ),
+    "SicknessEpisode.checked_until": absence_is_fact(
+        "no earlier check: a missed one takes the pay from the first day"
+    ),
+    "SicknessEpisode.wage_guarantee_net": absence_is_fact(
+        "no cassa integrazione reduces the hours of the sick days"
+    ),
+    "SicknessEpisode.in_wage_guarantee": absence_is_fact(
+        "no cassa integrazione reduces the hours of the sick days; a CCNL that "
+        "then owes a share of its sick pay says so in a notice"
+    ),
     "SicknessEpisode.unjustified_absence_hours_before": absence_is_fact(
         "no unjustified absence in the calendar month before the illness"
     ),
@@ -90,6 +106,14 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown exemption: a short absence the CCNL could pay less has a "
         "missing_fact short_absence_exempt blocker and is paid unreduced",
+    ),
+    "SicknessEpisode.during_notice": requires_fact(
+        "sickness",
+        "event.during_notice",
+        FactEnforcement.REPORTED,
+        "unknown whether the illness started while the notice was worked: the "
+        "ordinary sick pay, with a non-blocking sickness_during_notice_unstated "
+        "notice when the CCNL pays it apart and the employment ends",
     ),
     "SicknessEpisode.has_dependants": requires_fact(
         "sickness",

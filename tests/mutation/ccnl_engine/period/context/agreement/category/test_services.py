@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
 
 _O, _I = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
-_SUNDAY = OvertimeEvent(SUNDAY, Decimal(2), kind=OvertimeKind.SUNDAY)
+_SUNDAY = OvertimeEvent(SUNDAY, Decimal(2), kind=OvertimeKind.REST_DAY)
 _WEEKDAY = OvertimeEvent(WEEKDAY, Decimal(2))
 _NIGHT = NightShiftEvent(WEEKDAY, hours=Decimal(4))
 
@@ -83,7 +83,7 @@ def test_the_roles_not_stated_are_carried() -> None:
     assert hourly.by_category[0].unstated_role_kinds == frozenset({
         "night",
         "holiday",
-        "sunday",
+        "night_holiday",
         "rest_day",
     })
 

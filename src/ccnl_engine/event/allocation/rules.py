@@ -1,0 +1,40 @@
+"""The order the events of a run are posted in."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from ccnl_engine.absence.inputs import AbsenceEvent
+from ccnl_engine.absence.month.room.rules import deduction_order
+
+if TYPE_CHECKING:
+    from ccnl_engine.event.facade import WorkEvent
+
+__all__ = ["processing_order"]
+
+
+def processing_order(events: tuple[WorkEvent, ...]) -> list[tuple[int, WorkEvent]]:
+    """Return the events with their index, the absences in the order they deduct.
+
+    The absences fill the places they hold in ``events``: the sickness, then
+    the suspensions the employer pays, the leaves it does not, and the unpaid
+    absences (:func:`~ccnl_engine.absence.month.room.rules.deduction_order`),
+    each kind by its first day and the unpaid absences as given.  What a month
+    counts past its pay is so always the last of it, whatever order the caller
+    gave; every other event keeps its place.
+
+    Returns:
+        ``(index in events, event)`` pairs in the order they are processed.
+    """
+    order: list[tuple[int, WorkEvent]] = list(enumerate(events))
+    ranked = sorted(
+        (
+            (rank, 0 if isinstance(e, AbsenceEvent) else e.event_date.toordinal(), k)
+            for k, e in order
+            if (rank := deduction_order(e)) is not None
+        )
+    )
+    places = [k for k, event in order if deduction_order(event) is not None]
+    for place, (_, _, k) in zip(places, ranked, strict=True):
+        order[place] = (k, events[k])
+    return order

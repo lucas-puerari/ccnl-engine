@@ -948,6 +948,23 @@
       "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
     },
     {
+      "id": "overtime_sunday_rest_on_another_day",
+      "institute": "overtime",
+      "variant": "sunday_rest_on_another_day",
+      "source": {
+        "document_id": "cnel-20201-2023-12-22",
+        "section": "Arts. 38, 43 and 44, PDF pp. 71 and 76"
+      },
+      "discriminant": "OvertimeEvent.kind",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_overtime_of_a_sunday[pelli-cuoio-industria-assopellettieri]"
+      ],
+      "remediation": "Recheck 50% and 70%, the rates of the festive overtime. The 38% of the workers of discontinuous work (art. 76) is not modelled."
+    },
+    {
       "id": "overtime_teleworker_unmeasured",
       "institute": "overtime",
       "variant": "teleworker_unmeasured",
@@ -2029,9 +2046,11 @@
       "discriminant": "sunday_rest",
       "rule": "src/ccnl_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_2].rate",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/ccnl_engine/working_time/."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_sunday_rest_elsewhere_text.py::test_the_ordinary_hours_of_a_sunday[pelli-cuoio-industria-assopellettieri]"
+      ],
+      "remediation": "Recheck the 45% of the ordinary hours, the premium alone on the monthly pay."
     },
     {
       "id": "sunday_holiday_work",

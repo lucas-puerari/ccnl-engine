@@ -132,7 +132,7 @@
         "section": "art. 34 c. 1",
         "quote": "Per i periodi di congedo parentale di cui all'articolo 32, fino al quattordicesimo anno di vita del figlio, a ciascun genitore lavoratore spetta per tre mesi, non trasferibili, un'indennità pari al 30 per cento della retribuzione, elevata, in alternativa tra i genitori, per la durata massima complessiva di due mesi fino al sesto anno di vita del bambino, alla misura dell'80 per cento della retribuzione e, per la durata massima di un ulteriore mese fino al sesto anno di vita del bambino, all'80 per cento della retribuzione. I genitori hanno altresì diritto, in alternativa tra loro, ad un ulteriore periodo di congedo della durata complessiva di tre mesi, per i quali spetta un'indennità pari al 30 per cento della retribuzione. Nel caso vi sia un solo genitore, allo stesso spetta un'indennità pari al 30 per cento della retribuzione per un periodo massimo di nove mesi."
       },
-      "transformation": "Each day of leave is paid a share of the retribuzione media globale giornaliera of art. 23 (the pay of the month before the leave over 30, with the daily rateo of the extra months; 'L'indennità è calcolata secondo quanto previsto all'articolo 23'): 30% for the parent's three months not transferable to the other parent (nine for a sole parent), 80% for the first of them up to the months of the couple the leave's cohort gives, while the child is under six, then 30% for the three further months of the couple; the months after those are paid only under the income condition of c. 3. A month is a calendar month of a span, or thirty days of shorter spans (INPS FAQ congedo parentale 2024, n. 10). Further months (c. 3): 30% when the parent's individual income is below 2.5 times the yearly trattamento minimo di pensione: 7,954.05 for 2026 (INPS circ. 153 of 19 December 2025, par. 3, provisional, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2025/12/Circolare_15109/Allegati/16484_Circolare-numero-153-del-19-12-2025.pdf, sha256 d1f10e1791458f3d2592369d344ac984ffa94ac27a4daa24b743e8015f3d3f71: 'IMPORTI 7.954,05 € ANNUI').",
+      "transformation": "Each day of leave is paid a share of the retribuzione media globale giornaliera of art. 23 (the pay of the month before the leave over 30, with the daily rateo of the extra months; 'L'indennità è calcolata secondo quanto previsto all'articolo 23'): 30% for the parent's three months not transferable to the other parent (nine for a sole parent), 80% for the first of them up to the months of the couple the leave's cohort gives, while the child is under six, then 30% for the three further months of the couple; the months after those are paid only under the income condition of c. 3, and the prolongation for a child with a serious disability (art. 33) 30% with no such condition (c. 2: 'Per tutto il periodo di prolungamento del congedo di cui all'articolo 33 è dovuta alle lavoratrici e ai lavoratori un'indennità pari al 30 per cento della retribuzione'). A month is a calendar month of a span, or thirty days of shorter spans (INPS FAQ congedo parentale 2024, n. 10). Further months (c. 3): 30% when the parent's individual income is below 2.5 times the yearly trattamento minimo di pensione: 7,954.05 for 2026 (INPS circ. 153 of 19 December 2025, par. 3, provisional, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2025/12/Circolare_15109/Allegati/16484_Circolare-numero-153-del-19-12-2025.pdf, sha256 d1f10e1791458f3d2592369d344ac984ffa94ac27a4daa24b743e8015f3d3f71: 'IMPORTI 7.954,05 € ANNUI').",
       "note": "Cohorts of the 80% months (INPS, scheda 'Indennità di congedo parentale per lavoratrici e lavoratori dipendenti', updated 16 June 2026, page sha256 45bb01b07bf12e26b8a1fb74b8c4050ee4ff98829c9458c8e0959f229fb669ed; L. 197/2022 art. 1 c. 359, L. 213/2023 art. 1 c. 179, L. 207/2024 art. 1 cc. 217-218): one month for leave from 1 January 2023 when the maternity or paternity leave ended after 31 December 2022 or the child was born from 1 January 2023, two from 2024 (after 31 December 2023, born from 2024), three from 2025 (after 31 December 2024, born from 2025); 'L'indennità maggiorata è riconoscibile solo nell'ambito dei sei mesi (tre per ogni genitore) non trasferibili all'altro genitore.' Counting of months (INPS FAQ congedo parentale 2024, pdf sha256 f3f4d4f68b1db21e9f3c7589c5fa2e584a398c055031c4bb1e6481a897f4461f, n. 10): 'Se i periodi sono di durata inferiore al mese, si sommano le giornate di assenza di ciascun periodo fino a raggiungere il numero 30'; a longer period counts its calendar months and leaves the rest as days. Saturdays, Sundays and holidays inside a span are leave days (INPS FAQ congedo parentale 2023, pdf sha256 0e56dde5dc8928e89fc428074fb411a25065ab1c670e602da4157f74b9ca9ef2, n. 10). Hourly leave (art. 32 cc. 1-bis and 1-ter) is not modelled. The leave runs to the child's fourteenth year since the budget law 2026 (INPS news of 27 January 2026 on messaggio 26 gennaio 2026 n. 251, page sha256 34e2dfb30bbfe75d099df311e9c877c4c3b49524e55812d12b490fefe1356238); twelve years before 2026. Art. 35 cc. 1-2 (Normattiva, page sha256 8ba4db68a1ce127134035e8b1de029aa518551a611832b1d8d3e5e76abe99723): every period of parental leave, indemnified or not, is covered by figurative contributions."
     }
   },
@@ -171,7 +171,7 @@
         "quote": "Per i riposi e i permessi di cui al presente Capo è dovuta un'indennità, a carico dell'ente assicuratore, pari all'intero ammontare della retribuzione relativa ai riposi e ai permessi medesimi. L'indennità è anticipata dal datore di lavoro ed è portata a conguaglio con gli apporti contributivi dovuti all'ente assicuratore."
       },
       "transformation": "The hours of rest are deducted at the CCNL hourly base and paid back in full as the INPS indemnity the employer advances: the pay of the rest hours.",
-      "note": "D.Lgs. 151/2001 art. 39 (Normattiva, text in force on 2026-10-31, page sha256 23a2b85196f8f594d978bdf5a9dc08661c3edc0b35d12c9b9cd191837718e6cd) c. 1: 'durante il primo anno di vita del bambino, due periodi di riposo [...] Il riposo è uno solo quando l'orario giornaliero di lavoro è inferiore a sei ore'; c. 2: 'hanno la durata di un'ora ciascuno e sono considerati ore lavorative agli effetti della durata e della retribuzione del lavoro', so the TFR base keeps them; c. 3: half an hour each with a company nursery. Art. 40 (page sha256 98cdfeb1464e8dfa863145c3ae01c46442114b4260b27b0c5d1c02b7973d54f0) gives them to the father; art. 41 (page sha256 48bf34cc526f568dbd4e7cd4a97e0cf5d2ae89ef9007434959efd9e3ed6caf41) doubles them for a multiple birth. Art. 44 c. 1 applies art. 35 c. 2 to the rests: figurative contributions, so the indemnity is out of the INPS base."
+      "note": "D.Lgs. 151/2001 art. 39 (Normattiva, text in force on 2026-10-31, page sha256 23a2b85196f8f594d978bdf5a9dc08661c3edc0b35d12c9b9cd191837718e6cd) c. 1: 'durante il primo anno di vita del bambino, due periodi di riposo [...] Il riposo è uno solo quando l'orario giornaliero di lavoro è inferiore a sei ore'; c. 2: 'hanno la durata di un'ora ciascuno e sono considerati ore lavorative agli effetti della durata e della retribuzione del lavoro', so the TFR base keeps them; c. 3: half an hour each with a company nursery. Art. 40 (page sha256 98cdfeb1464e8dfa863145c3ae01c46442114b4260b27b0c5d1c02b7973d54f0) gives them to the father; art. 41 (page sha256 48bf34cc526f568dbd4e7cd4a97e0cf5d2ae89ef9007434959efd9e3ed6caf41) doubles them for a multiple birth. Art. 44 c. 1 applies art. 35 c. 2 to the rests: figurative contributions, so the indemnity is out of the INPS base. A public administration pays the hours itself as ordinary pay (art. 2 c. 2; art. 39 c. 2): INPS circ. 81/2015 par. 1.1 does not list them among the leaves of its employees with figurative contributions, and its tipo servizio 54 is of the companies of art. 20 c. 2 D.L. 112/2008."
     }
   },
   "extraordinary_leave": {
@@ -179,6 +179,12 @@
       {
         "year": 2026,
         "amount": "119.14"
+      }
+    ],
+    "yearly_totals": [
+      {
+        "year": 2026,
+        "amount": "57836.96"
       }
     ],
     "provenance": {
@@ -195,7 +201,7 @@
         "quote": "2026 57.836,96 43.486,00 119,14 43.486,00 836,27 119,14"
       },
       "transformation": "The indemnity of each calendar day of leave is the last monthly pay of fixed and continuous items times the monthly payments of a year over 365, at most the daily maximum of the year of the day (2026: 119.14 = 43,486.00 / 365).",
-      "note": "D.Lgs. 151/2001 art. 42 (Normattiva, text in force on 2026-10-30, page sha256 ad8aa2d80253c1a760b5e39ac829afa76dc0156f73a1f115150cd2165306a87f), c. 5-ter: 'un'indennità corrispondente all'ultima retribuzione, con riferimento alle voci fisse e continuative del trattamento, e il periodo medesimo è coperto da contribuzione figurativa; l'indennità e la contribuzione figurativa spettano fino a un importo complessivo massimo [...] rivalutato annualmente'; c. 5-quinquies: 'Il periodo di cui al comma 5 non rileva ai fini della maturazione delle ferie, della tredicesima mensilità e del trattamento di fine rapporto.' INPS messaggio 4 gennaio 2024 n. 30 (news page sha256 a2daca1fefc9079e115d5816e5c0f9436d4de5d77195e8576be684b52a17e624): the indemnity includes the rateo of the 13th and of the other extra months, not the variable pay. The daily divisor of the worker's own pay is not stated by a source: open engine limitation extraordinary_leave_daily_base. The ceiling of a year not listed is not known."
+      "note": "D.Lgs. 151/2001 art. 42 (Normattiva, text in force on 2026-10-30, page sha256 ad8aa2d80253c1a760b5e39ac829afa76dc0156f73a1f115150cd2165306a87f), c. 5-ter: 'un'indennità corrispondente all'ultima retribuzione, con riferimento alle voci fisse e continuative del trattamento, e il periodo medesimo è coperto da contribuzione figurativa; l'indennità e la contribuzione figurativa spettano fino a un importo complessivo massimo [...] rivalutato annualmente'; c. 5-quinquies: 'Il periodo di cui al comma 5 non rileva ai fini della maturazione delle ferie, della tredicesima mensilità e del trattamento di fine rapporto.' INPS messaggio 4 gennaio 2024 n. 30 (news page sha256 a2daca1fefc9079e115d5816e5c0f9436d4de5d77195e8576be684b52a17e624): the indemnity includes the rateo of the 13th and of the other extra months, not the variable pay. The daily divisor of the worker's own pay is not stated by a source: open engine limitation extraordinary_leave_daily_base. The ceiling of a year not listed is not known. The yearly total of 2026 (57,836.96, the first figure of the row) holds the indemnity and the contributions; 43,486.00 is it over 1.33. A public administration pays within the total less its own pension contributions (Dipartimento della funzione pubblica circ. 1/2012 par. 3 d, Gazzetta Ufficiale 11 May 2012, 12A05238, 'L'importo si intende al lordo della contribuzione'; INPS circ. 28/2012 Tabella 1: 45,472.00 for 2012 gives 36,730.21 to the CPDEL at 23.80% and 36,611.92 to the CTPS at 24.20%). The rateo of the thirteenth is in the base of a public employee too: INPS messaggio 30/2024 (4 January 2024, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2024/01/Circolare_14420/Allegati/14597_Messaggio-numero-30-del-04-01-2024.pdf, sha256 32dd62a0f95561905b19061d3773ec3428ce721c26bb7dcb68a5f3ea6282e11f), addressed to the private sector, rests on the view of the Ministry of Economy, which pays the State employees: 'ha ritenuto il rateo di tredicesima quale voce fissa e continuativa maturata mensilmente e come tale computabile nella base per il calcolo del congedo straordinario (cfr. il messaggio NoiPA/M.E.F. n. 077/2014 del 13 giugno 2014)', and c. 5-quinquies is there 'per evitare una doppia corresponsione'. The NoiPA messaggio was not read, only as INPS quotes it; a Rome court is reported to hold the opposite, and the judgment was not found. The rateo is inside the ceiling, not on top of it. Read on 2026-12-24."
     }
   },
   "injury": {
@@ -226,8 +232,8 @@
         "section": "art. 68; art. 73; artt. 116 c. 2 and 117",
         "quote": "A decorrere dal quarto giorno successivo a quello in cui è avvenuto l'infortunio [...] un'indennità giornaliera nella misura del sessanta per cento della retribuzione giornaliera [...] a decorrere dal novantunesimo giorno, al settantacinque per cento"
       },
-      "transformation": "The employer pays the day of the injury in full and 60% of the pay for the three days after it (art. 73), unless the CCNL pays more; INAIL pays 60% from the fourth day and 75% from the ninety-first (art. 68). The daily base is the sixth part of the average hourly earnings times the normal weekly hours (art. 116 c. 2, art. 117): for a monthly pay, the monthly pay over the CCNL hourly divisor, times the weekly hours, over six.",
-      "note": "Art. 73 (page sha256 4c53b1df640270bec35a92393c359aabb6d145755cc0b97387ada86982f3b663): 'l'intera retribuzione per la giornata nella quale è avvenuto l'infortunio e il sessanta per cento della retribuzione stessa, salvo migliori condizioni previste [...] da contratti collettivi [...] per i giorni successivi fino a quando sussiste la carenza dell'assicurazione'. Art. 116 c. 2 (sha256 a20a7e3467ed5117111604a1e9117c70168919b527ab8f210109a3a8e63bac24): 'la sesta parte della somma che si ottiene rapportando alla durata oraria normale della settimana di lavoro [...] il guadagno medio orario'; art. 117 (sha256 036174c3455a2f93d54851e5d14ce49189536ff061fb303a608585d98738b552): 'il guadagno medio orario degli ultimi quindici giorni'. Read on 2026-10-20. The days of the bands run from the injury day, non-consecutive days counted for the 90 (art. 68): the engine counts the days of one injury from the day after it. The ratei of the extra months are not added to the INAIL base.",
+      "transformation": "The employer pays the day of the injury in full and 60% of the pay for the three days after it (art. 73), unless the CCNL pays more; INAIL pays 60% from the fourth day and 75% from the ninety-first (art. 68). The daily base is the sixth part of the average hourly earnings times the normal weekly hours (art. 116 c. 2, art. 117): for a monthly pay, the monthly pay over the CCNL hourly divisor, times the weekly hours, over six. Each month of the CCNL beyond the twelve adds a twelfth.",
+      "note": "Art. 73 (page sha256 4c53b1df640270bec35a92393c359aabb6d145755cc0b97387ada86982f3b663): 'l'intera retribuzione per la giornata nella quale è avvenuto l'infortunio e il sessanta per cento della retribuzione stessa, salvo migliori condizioni previste [...] da contratti collettivi [...] per i giorni successivi fino a quando sussiste la carenza dell'assicurazione'. Art. 116 c. 2 (sha256 a20a7e3467ed5117111604a1e9117c70168919b527ab8f210109a3a8e63bac24): 'la sesta parte della somma che si ottiene rapportando alla durata oraria normale della settimana di lavoro [...] il guadagno medio orario'; art. 117 (sha256 036174c3455a2f93d54851e5d14ce49189536ff061fb303a608585d98738b552): 'il guadagno medio orario degli ultimi quindici giorni'. Read on 2026-10-20. The days of the bands run from the injury day, non-consecutive days counted for the 90 (art. 68): the engine counts the days of one injury from the day after it. The twelfths of the extra months: INAIL, Mod. 4 bis R.A. of 12 January 2026, p. 5 (https://www.inail.it/content/dam/inail-hub-site/documenti/modulistica-assicurazione/2026/01/mod_4_bis_12012026.pdf, sha256 45301a9e38db768a94f5e1f4ccfa0c13318c22ce37ab6a5a98f8c4e21b9870a9), 'DATI RETRIBUTIVI OCCORRENTI PER LA DETERMINAZIONE DELLA RETRIBUZIONE MEDIA GIORNALIERA', 'ELEMENTI AGGIUNTIVI A BASE ANNUALE: Tredicesima mensilità [...] Altre mensilità aggiuntive', each 'in %' or 'Importo'; read on 2026-12-24. No official text found gives the percentage or another divisor for a monthly pay: a twelfth for each extra month, and the sixth of the week of art. 116. Where the CCNL is silent the whole indemnity is set against the top-up (maintainer decision of 2026-12-24); the other reading leaves the twelfths to the worker beside the whole pay and the whole 13th.",
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-5",
@@ -245,11 +251,147 @@
     "effective_from": "1965-10-28",
     "effective_until": null,
     "published_at": "2026-10-20",
-    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms).",
-    "verification_status": "verified",
-    "source_hash": "623793ac2cc0db032ea39c997fedcbde27dce219cb0945106ab86df85318b574",
-    "source_type": "official_primary",
-    "verified_by": "claude-opus-5-5",
-    "verified_at": "2026-10-20"
+    "source": "D.Lgs. 151/2001 artt. 22-23 (maternity), 27-bis and 29 (paternity), D.Lgs. 80/2015 art. 24 (gender-violence leave), 34 (parental leave), 43-44 and L. 104/1992 art. 33 (disability permits), 42 c. 5 (extraordinary leave); D.P.R. 1124/1965 artt. 68, 73, 116-117 (work injury), Normattiva, texts in force read on 2026-10-20 and 2026-10-30; L. 653/1940 art. 1 (recall to arms); L. 106/2025 art. 2 (medical permits); INPS msg. 2951/2023 (marriage leave); D.Lgs. 148/2015 art. 3 and INPS circ. 4/2026 (wage guarantee), L. 457/1972 art. 8 and INPS msg. 2418/2026 (CISOA).",
+    "source_hash": "e7499c4cea48aea71ea5a204fe744b6218bbb2a2d8e2936b30e2d8cdbdce06b0",
+    "source_type": "official_primary"
+  },
+  "medical_permit": {
+    "indemnity_rate": "0.6666",
+    "yearly_hours": 10,
+    "provenance": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "l-106-2025-art2",
+          "title": "L. 18 luglio 2025 n. 106, art. 2 (Normattiva)",
+          "kind": "legge",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-07-18;106~art2!vig=2026-12-23",
+          "sha256": "59c1d8cfa895444c31fd9e4ecfb3c25eeb3894b49f2ff6cb7cd88cb6fad96096"
+        },
+        "section": "art. 2 cc. 1-3",
+        "quote": "ai lavoratori compete un'indennità economica determinata nelle misure e secondo le regole previste dalla normativa vigente in materia di malattia"
+      },
+      "transformation": "INPS circ. 152 of 19 December 2025 par. 3: 66.66% of the average daily pay (RMGG) over the hours of work of a day, for each whole hour (par. 4), whatever the days of illness; the hours have figurative cover. Ten hours a year from 1 January 2026 for the worker ill, ten more for each minor child ill: one event for each.",
+      "note": "Circ. 152/2025, copy https://www.fiscoetasse.com/files/21057/circolare-numero-152-del-19-12-2025.pdf, sha256 61bb79cd1437e20f917749da9c7eb7a7f525b48f3e52dada80b4ee6f0f2d70a1: 'determinare la retribuzione oraria dividendo la RMGG per il numero di ore lavorative previste giornalmente, sulla base del contratto di riferimento; applicare la percentuale di indennizzo del 66,66%'. The certificate and the 74% of invalidity are not checked, nor the ten hours across the events of a year.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-23T20:10:42Z",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-23T20:10:42Z",
+        "verification_status": "verified",
+        "effective_from": "2026-01-01"
+      }
+    }
+  },
+  "marriage_leave": {
+    "paid_days": 7,
+    "month_days": 26,
+    "categories": [
+      "operaio"
+    ],
+    "sectors": [
+      "industria",
+      "artigianato",
+      "edilizia"
+    ],
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "inps-msg-2951-2023",
+          "title": "INPS, messaggio 14 agosto 2023 n. 2951, Assegno per congedo matrimoniale (copy)",
+          "kind": "inps_circolare",
+          "url": "https://www.fiscoetasse.com/files/16838/messaggio-n-2951-del-14-08-2023.pdf",
+          "sha256": "06f79e8f59de1c872abf7bb72d0756fd8718c6e582ebd1ee877d512fff6dd910"
+        },
+        "page": "1-2",
+        "quote": "hanno diritto al predetto assegno i lavoratori con qualifica di operaio dei settori dell’industria e dell’artigianato, in base alla classificazione dei datori di lavoro ai fini previdenziali e assistenziali di cui all’articolo 49 della legge 9 marzo 1989, n. 88 [...] un periodo di congedo matrimoniale della durata di otto giorni consecutivi con corresponsione di un assegno, a carico dell’Istituto, pari a sette giorni di retribuzione"
+      },
+      "transformation": "Seven twenty-sixths of the month for an operaio: the eight consecutive days hold them beside a Sunday. No INPS text read says how a day of pay is counted: thirtieths, the other reading, give 522.92 in place of 603.37 on a monthly pay of 2,241.07, and the employer the difference; the net pay of the worker does not change.",
+      "note": "The message names the operai of industry and craft (construction, which INPS classifies in the two, is apart in this engine) whose employer pays the contribution to the family allowances (CUAF), in employment for a week at least; which CCNLs are of those sectors is the CCNL rule marriage_leave. Not sourced: the 5.54% that commercial guides take off the allowance (33.43 on 603.37), in no institutional text read; it is not applied. The allowance is out of the contributions (INPS circ. 263/1997 letter D, https://servizi2.inps.it/circolari/Circolare%20numero%20263%20del%2024-12-1997.htm, sha256 04207a4ad7fa92183cef9236d3ab1a4f5332fcaf4d3975bd5164db162ce4313f) and taxed: the same circular lists the marriage leave among the income in place of wages.",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-23T20:10:42Z",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-23T20:10:42Z",
+        "verification_status": "verified",
+        "effective_from": null
+      }
+    }
+  },
+  "wage_guarantee": {
+    "rate": "0.80",
+    "weather_maximum": {
+      "periods": [
+        {
+          "valid_from": "2026-01-01",
+          "valid_until": "2027-01-01",
+          "value": "1708.44"
+        },
+        {
+          "valid_from": "2027-01-01",
+          "valid_until": null,
+          "gap_kind": "missing"
+        }
+      ]
+    },
+    "worker_share": "0.0584",
+    "farm": {
+      "days_a_year": 90,
+      "direct_from": "2026-07-01",
+      "direct_until": "2027-01-01",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "inps-msg-2418-2026",
+            "title": "INPS, messaggio 20 luglio 2026 n. 2418, CIGO e CISOA per l'emergenza climatica",
+            "kind": "inps_circolare",
+            "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/07/Circolare_15325/Allegati/16882_Messaggio-numero-2418-del-20-07-2026.pdf",
+            "sha256": "024b1ef0568391784480b5bd6389b4c2deaf656a4aee8bce5f5c36b29193a30d"
+          },
+          "section": "par. 2",
+          "quote": "nel periodo compreso tra il 1° luglio 2026 e il 31 dicembre 2026, il trattamento di cui all'articolo 8 della legge 8 agosto 1972, n. 457 (CISOA), per intemperie stagionali, è riconosciuto agli operai agricoli a tempo indeterminato (OTI) e agli operai agricoli a tempo determinato (OTD), anche in caso di riduzione dell'attività lavorativa pari alla metà dell'orario giornaliero contrattualmente previsto e a prescindere dal requisito delle giornate lavorative. [...] Inoltre, le predette integrazioni al reddito non sono conteggiate ai fini del raggiungimento della durata massima di 90 giornate nell'anno [...] il trattamento è concesso dalla Struttura territorialmente competente dell’INPS ed è erogato direttamente dall'Istituto."
+        },
+        "transformation": "The CISOA of L. 457/1972 art. 8 (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1972-08-08;457~art8!vig=): the days not worked, 'per la durata massima di novanta giorni nell'anno', to a permanent worker of over 180 days a year at the same firm. The same rate and share as the ordinary guarantee: 'CISOA = (80% * RG) * (1 – 5,84%)' (INPS, allegato, https://servizi2.inps.it/Servizi/CircMessStd/maestro.ashx?idAllegato=2742&flagOriginale=1, sha256 4151f709e219b98b6e88bed0e8fdfba91871eebf161d1f4b17a79f260ff6f636), the monthly pay over 26, with the ratei of the thirteenth and fourteenth (INPS sheet of the CISOA, https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.cassa-integrazione-speciale-operai-agricoli-cisoa.html, sha256 547b7355fc2bd0c6b52c9337b6fd6f6e5eb1724a457d121c584ffd93337aebb8). No ceiling for the weather (D.Lgs. 148/2015 art. 18 c. 2) nor in the first six months in a row of another cause.",
+        "note": "Art. 8 still prints two thirds: D.Lgs. 148/2015 art. 18 keeps it 'per quanto compatibili' and INPS pays 80%. INPS reads the pay of the month before the stop; the run reads that of its own month.",
+        "extraction": {
+          "method": "ai",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-27T00:02:31Z",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-27T00:02:31Z",
+          "verification_status": "verified",
+          "effective_from": "2026-01-01"
+        }
+      }
+    },
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "inps-circ-4-2026",
+          "title": "INPS, circolare 28 gennaio 2026 n. 4, importi massimi dei trattamenti di integrazione salariale (copy)",
+          "kind": "inps_circolare",
+          "url": "https://www.informazionefiscale.it/IMG/pdf/16539_circolare-numero-4-del-28-01-2026.pdf",
+          "sha256": "2bb466099b968b515e3a573b23662206697b48111d1b799700094f07d0b68568"
+        },
+        "section": "par. 2",
+        "quote": "indicato, rispettivamente, al lordo e al netto della riduzione prevista dall’articolo 26 della legge 28 febbraio 1986, n. 41, che, attualmente, è pari al 5,84%. [...] Tale importo massimo deve essere incrementato, in relazione a quanto disposto dall’articolo 2, comma 17, della legge 28 dicembre 1995, n. 549, nella misura del 20% per i trattamenti di integrazione salariale concessi in favore delle imprese del settore edile e lapideo per intemperie stagionali [...] Importo lordo (euro) 1.708,44 Importo netto (euro) 1.608,66"
+      },
+      "transformation": "The rate is D.Lgs. 148/2015 art. 3 c. 1 (Normattiva, read on 2026-12-24): 'Il trattamento di integrazione salariale ammonta all'80 per cento della retribuzione globale che sarebbe spettata al lavoratore per le ore di lavoro non prestate'. An hour is worth the lower of it and the maximum over the hours that can be worked in the month (INPS msg. 17610/2012 par. 2, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%2017610%20del%2030-10-2012.pdf, sha256 69935f00a3b6c0be1bc573e459fe7a6c10a69dfdfaddaf726818ae572ff25536): the full-time hours for a part-timer, and for a worker hired or gone in the month a sixth of the week for every day but Sundays. A holiday on a weekday is one of those hours, as in the examples of INPS circ. 54/2020, Allegato 2 (20 days in November 2019, https://servizi2.inps.it/CircolariZIP/Circolare%20numero%2054%20del%2016-04-2020_Allegato%20n%202.pdf, sha256 2a1bc4352fe292bcf9b6ae5f736e707e4e8b87efafb73920b7a3762444e7b3cf).",
+      "note": "The maximum of 2027 is published by INPS in January 2027: until it is added a stop of 2027 posts nothing and says so. The employer owes no additional contribution for a weather stop (D.Lgs. 148/2015 art. 13 c. 3).",
+      "extraction": {
+        "method": "ai",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-24T19:49:09Z",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-24T19:49:09Z",
+        "verification_status": "verified",
+        "effective_from": "2026-01-01"
+      }
+    }
   }
 }

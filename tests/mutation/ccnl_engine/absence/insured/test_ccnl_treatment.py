@@ -2,8 +2,10 @@
 
 Impiegato D1, injured on Monday 2 March 2026 and unable to work to 13 March.
 INAIL pays on the weekly earnings of the full-time hours: stated at 38
-instead of the default 40, its share is 38/40 of it, 431.59 x 0.95 = 410.01,
-and the CCNL top-up grows by the difference.
+instead of the default 40, its share is 38/40 of it. With the 13th, the
+INAIL daily base gains x 13 / 12: 431.59 becomes 467.56 and 410.01 becomes
+444.18. On the net
+basis the top-ups are 647.39 - 467.56 / 0.9051 = 130.81 and 156.64.
 
 A maternity leave of March on February's 2,500.00: INPS pays (2,500 +
 2,500 / 12) / 30 x 80% x 31 = 2,238.89 (art. 22-23 D.Lgs. 151/2001), and
@@ -90,8 +92,8 @@ def _run(
 @pytest.mark.parametrize(
     ("full_time", "inail", "top_up"),
     [
-        (None, Decimal("431.59"), Decimal("170.55")),
-        (WeeklyHours(Decimal(38)), Decimal("410.01"), Decimal("194.39")),
+        (None, Decimal("467.56"), Decimal("130.81")),
+        (WeeklyHours(Decimal(38)), Decimal("444.18"), Decimal("156.64")),
     ],
 )
 def test_inail_pays_on_the_full_time_hours(
@@ -128,8 +130,8 @@ def test_the_lines_of_the_injury() -> None:
     assert entries == {
         "deduction_abs": ("it/indemnity/absence_integration", Decimal("971.08")),
         "cash_crnz": ("it/indemnity/absence_integration", Decimal("323.69")),
-        "cash_inail": ("it/indemnity/work_injury", Decimal("431.59")),
-        "cash_intg": ("it/indemnity/absence_integration", Decimal("170.55")),
+        "cash_inail": ("it/indemnity/work_injury", Decimal("467.56")),
+        "cash_intg": ("it/indemnity/absence_integration", Decimal("130.81")),
     }
     assert isinstance(items["abs"], AbsenceDeduction)
     assert isinstance(items["inail"], WorkInjuryItem)
@@ -144,15 +146,15 @@ def test_the_lines_of_the_injury() -> None:
     assert (decision.status.value, decision.reason_code, decision.amount) == (
         "final",
         "ccnl_treatment_applied",
-        Decimal("431.59") + Decimal("170.55") + Decimal("323.69"),
+        Decimal("467.56") + Decimal("130.81") + Decimal("323.69"),
     )
     assert decision.inputs == {
         "first_day": "2026-03-02",
         "last_day": "2026-03-13",
         "deduction": Decimal("971.08"),
-        "indemnity": Decimal("431.59"),
+        "indemnity": Decimal("467.56"),
         "indemnity_advanced": "yes",
-        "integration": Decimal("170.55"),
+        "integration": Decimal("130.81"),
         "carenza": Decimal("323.69"),
     }
     assert "insured_absence_ccnl_not_modelled" not in {i.code for i in result.issues}
@@ -208,7 +210,7 @@ def _tfr(result: PeriodResult) -> Decimal:
             ),
             Decimal("174.22"),
         ),
-        (_INJURY, Decimal("165.41")),
+        (_INJURY, Decimal("165.61")),
         # Parental and extraordinary leave are no cause of art. 2110: the
         # days of leave leave the TFR base (art. 42 c. 5-quinquies says so
         # of the extraordinary leave).

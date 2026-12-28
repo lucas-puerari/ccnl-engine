@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.assurance.ruleset.services import provisional_paths
 from ccnl_engine.capability.results import CapabilityScope
 from ccnl_engine.fund.contractual.rules import contractual_paths
-from ccnl_engine.fund.health.rules import partial_year_paths
+from ccnl_engine.fund.health.yearly.rules import partial_year_paths
 from ccnl_engine.limitation.scope.models import LimitationFacts
 from ccnl_engine.seniority.services import seniority_months_at
 
@@ -41,6 +41,7 @@ def limitation_facts(
     """
     request = ctx.request
     category = ctx.worker_category
+    period = request.employment_period
     return LimitationFacts(
         ccnl_id=ctx.contract.ccnl.meta.ccnl_id,
         as_of=ctx.contract.tctx.competence,
@@ -59,6 +60,9 @@ def limitation_facts(
         traversed=frozenset(ctx.chain.limitations) | traversed | contractual_paths(ctx),
         headcount=request.employer.headcount.value,
         subsector=request.employer.subsector,
+        hired_on=None if period is None else period.started_on,
+        legacy_pay_element=request.legacy_pay_element,
+        roles=request.held_roles,
     )
 
 

@@ -25,16 +25,15 @@ The base salary is the **statutory floor** for each level. It is set by the CCNL
 and cannot be reduced by individual contract.
 
 Because CCNLs are renewed in tranches, the minimum changes at scheduled dates.
-The library models these as a time series: every call passes an `as_of` date and
-the engine resolves the correct value.
+The library models these as a time series: a `PeriodInput` states the payroll run and its payment date. The engine selects the salary period applicable to the run's competence date.
 
 *Example — Metalmeccanico C3 level (monthly, gross):*
 
 | Effective date | Base salary (EUR/month) |
 |---|---:|
-| 2024-06-01 | 2,133 |
-| 2025-01-01 | 2,172 |
-| 2026-01-01 | 2,211 |
+| 2024-06-01 | 2,130.56 |
+| 2025-06-01 | 2,158.26 |
+| 2026-06-01 | 2,211.43 |
 
 ## 3. Historical allowances (*indennità storiche*)
 
@@ -72,9 +71,7 @@ increments (e.g. the first 4 increments every 24 months, then every 36 months).
 
 ### Additional months
 
-All Italian workers receive a **thirteenth month** (*tredicesima*) paid in December.
-Many CCNLs add a **fourteenth month** (*quattordicesima*), usually in June. The
-engine accounts for both via the `parameters.additional_months` time series.
+The engine reads additional-month entitlements from each contract's `parameters.additional_months`. A thirteenth month usually adds one month's pay. Some contracts add a fourteenth month or a fraction of one. The entitlement is an amount of pay, not the number of payslips.
 
 `additional_months` is an entitlement in equivalent months of pay, not a count
 of payslips. Cooperative Sociali grants 13.5: a full tredicesima and half a
@@ -108,74 +105,7 @@ divisor into another.
 
 ## 6. Apprenticeship (*apprendistato professionalizzante*)
 
-The *apprendistato professionalizzante* (D.lgs. 81/2015, Art. 41–47) is a fixed-term
-training contract that allows reduced labour costs. Key features:
-
-- Duration: up to 36 months (can extend to 60 in some sectors).
-- Employer can terminate without notice at the end of the period.
-- Reduced INPS employer contributions (often ~10% for employers with < 9 employees).
-
-Two distinct salary models exist:
-
-### Percentage track (*percentuale*)
-
-The apprentice's pay is expressed as a percentage of the destination level's
-minimum, increasing at preset thresholds.
-
-*Example — Metalmeccanico:*
-
-| Phase | Months elapsed | % of destination level |
-|---|---:|---:|
-| 1 | 0–11 | 70% |
-| 2 | 12–23 | 80% |
-| 3 | 24+ | 90% |
-
-Used in: Metalmeccanico, Chimica, Edilizia, and most industrial CCNLs.
-
-**What the percentage reduces.** The percentage applies to the base salary
-(*minimo tabellare*), to the seniority and to each fixed allowance whose
-`apprenticeship_pct_relevant` flag is `true`. An allowance with the flag
-`false` is paid at its full contractual value. The flag defaults to `true`,
-so an allowance is reduced unless the contract data exempts it.
-
-Many CCNLs list the elements the percentage applies to, and whatever is not
-listed is paid in full. *Example: Trasporto Aereo, Gestori Aeroportuali*,
-Art. G14 c. 16 applies the percentage to "minimi tabellari in vigore,
-indennità di contingenza"; the EDR (Art. G22) is not listed and is paid in
-full to apprentices.
-
-| Level 4, 36-month track, month 0 (75%) | Full value | Apprentice |
-|---|---:|---:|
-| Minimo tabellare | 1307.47 | 980.60 |
-| Indennità di contingenza | 522.19 | 391.64 |
-| EDR (`apprenticeship_pct_relevant: false`) | 41.85 | 41.85 |
-| **Gross** | 1871.51 | **1414.09** |
-
-Each component is rounded to the cent after the percentage. The run records
-an `apprenticeship_scaling` decision with the percentage, the scaled
-components (`base_salary`, `seniority` when due, allowance codes) and the
-unscaled allowance codes. Part-time scaling, when it applies, follows the
-apprenticeship percentage.
-
-Bundled CCNLs that exempt allowances: Trasporto Aereo (EDR), Energia e
-Petrolio (EDR IPCA, indennità di funzione), Igiene Ambientale Utilitalia
-(EDR, indennità integrativa). Vetro Meccanizzato flags its TER but models no
-apprenticeship track, so the flag has no effect there.
-
-### Under-classification track (*sottoinquadramento*)
-
-The apprentice is formally assigned to a level two steps below the destination,
-then moves up at scheduled months.
-
-*Example — Commercio:*
-
-| Phase | Months elapsed | Effective level |
-|---|---:|---|
-| 1 | 0–11 | Destination − 2 |
-| 2 | 12–23 | Destination − 1 |
-| 3 | 24+ | Destination |
-
-Used in: Commercio, Turismo, and most tertiary-sector CCNLs.
+An apprenticeship track can scale pay by a percentage or assign a lower level for a period. The [employment types guide](employment-types.md#apprenticeship-apprendistato) explains both models and shows a runnable example. Each [contract page](../contracts/index.md) lists its actual phases, months and percentages.
 
 ## 7. Part-time
 
@@ -185,12 +115,7 @@ amounts agreed outside the CCNL table) are not scaled.
 
 ## 8. Fixed-term (*tempo determinato*)
 
-Remuneration is identical to a permanent contract. The only difference is an
-additional **NASpI *addizionale*** charged to the employer on the INPS base:
-1.40%, plus 0.50% for each renewal of the contract (Art. 2, c. 28, L.
-92/2012). It is not due for replacement, seasonal, apprenticeship and public
-administration contracts (c. 29) nor for the operai agricoli (c. 3); see
-[Employment types](employment-types.md#fixed-term-tempo-determinato).
+A fixed-term contract may change employer contributions. See [Employment types](employment-types.md#fixed-term-tempo-determinato) for the applicable surcharge, exclusions and example.
 
 ## 9. Social contributions (INPS)
 
@@ -302,10 +227,13 @@ the employer cost counts it once: the INPS contributions include it and the
 TFR accrued is net of it. The deduction is charged on the IVS base of the
 run, events outside the TFR base included, and never exceeds the quota.
 The bundle applies the deduction in industria, terziario, artigianato,
-credito and edilizia. It does not apply it, and the quota accrues whole, in
-public administration (not insured with the FPLD), in domestic work (named
-by c. 15, but paid by flat hourly contributions with no percentage IVS base)
-and in agricoltura (the composition of its employer rate is not sourced).
+credito, edilizia and agricoltura (INPS circ. 208/1982, B: the rise "trova
+applicazione anche nei confronti dei lavoratori agricoli dipendenti"). It does
+not apply it, and the quota accrues whole, in public administration (not
+insured with the FPLD) and in domestic work (named by c. 15, but paid by flat
+hourly contributions with no percentage IVS base). A TFR rate a contract
+fixes above the quota of the law (8.63% of the fixed-term operai agricoli)
+stays whole too; one that rounds it (7.40%, ortofrutticoli) does not.
 For apprentices the 0.50% is not due (INPS circ. 70/2007, note 5): the
 quota accrues whole.
 
@@ -333,10 +261,9 @@ Company or territorial agreements may supplement the national CCNL with addition
 allowances: productivity bonuses, shift premiums, welfare. Each supplementary element
 can be independently configured for INPS, TFR, and apprenticeship scaling.
 
-The 5% preferential tax rate on *premi di risultato* (Art. 1 c. 182 L. 208/2015) is
-**not** computed by the engine.
+The engine computes the applicable substitute-tax regime for a `BonusEvent` of kind `productivity_bonus`. The caller supplies the bonus and the facts required for eligibility. See [Substitute-tax regimes](../engine/substitute-tax-regimes.md).
 
 ---
 
 → [Guide: How to use the library](../domain/employment-types.md)  
-→ [Contracts: all 85 supported CCNLs](../contracts/index.md)
+→ [Contracts: all bundled contract configurations](../contracts/index.md)

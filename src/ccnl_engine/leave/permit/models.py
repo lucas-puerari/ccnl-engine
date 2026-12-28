@@ -77,6 +77,10 @@ class PermitRules(BaseModel):
             apprentice in the first and in the second half of the
             apprenticeship, in place of :attr:`ramp` (Commercio art. 53: 50%
             from half the length, 100% from its end); ``None`` when none.
+        first_level_hours: Hours a year of a first-level apprentice
+            (D.Lgs. 81/2015 art. 43), whole and in place of every other figure
+            (Metalmeccanica Federmeccanica, first-level annex art. 7: "40 ore
+            a titolo di PAR"); ``None`` when the text names none.
         day_hours: Hours that make one day when the text pays the hours left
             by the day (Studi Art. 98: the retribuzione normale giornaliera
             of each of the four festività of 8 hours): at the end of the
@@ -104,6 +108,20 @@ class PermitRules(BaseModel):
             sopra non matureranno per i periodi di assenza [...] senza
             diritto a retribuzione"); ``False`` applies the month rule to
             the absences too.
+        unpaid_days_unserved: Whether the days without any pay are not served
+            toward these hours, whatever the caller states of the other
+            institutes: the month rule counts the days left, or takes a
+            twenty-sixth off for each under that rule (Turismo art.
+            111 c. 9, FIPE art. 114 c. 14: "non maturano per i periodi di
+            assenza del lavoratore senza diritto alla retribuzione"). A day
+            worked in part is a day served.
+        parental_leave_unserved: Whether the days of a parental leave are among the
+            days absent of ``absences_by_day`` or of ``unpaid_days_unserved``,
+            by the measure the bucket states (Logistica art. 9 c. 14:
+            "riproporzionati su base annua in rapporto alle assenze non
+            retribuite (assenze facoltative post-partum, aspettativa, ecc.)";
+            art. 34 c. 5 D.Lgs. 151/2001 keeps them in "salvo quanto
+            diversamente previsto dalla contrattazione collettiva").
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
@@ -119,6 +137,7 @@ class PermitRules(BaseModel):
     ramp: NewHireRamp | None = None
     entry_ramp: tuple[RampStep, ...] = ()
     apprentice_shares: tuple[_Share, _Share] | None = None
+    first_level_hours: Decimal | None = Field(default=None, gt=_ZERO)
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
@@ -127,6 +146,8 @@ class PermitRules(BaseModel):
     patron_day: bool = False
     abolished_festivities: bool = False
     absences_by_day: bool = False
+    unpaid_days_unserved: bool = False
+    parental_leave_unserved: bool = False
     excluded_roles: tuple[str, ...] = ()
     provenance: RuleProvenance | None = None
 
@@ -137,6 +158,13 @@ class PermitRules(BaseModel):
             raise ValueError(msg)
         if self.includes_ex_festivita and self.bucket is not LeaveBucket.ROL:
             msg = "only the rol bucket can include the ex festività hours"
+            raise ValueError(msg)
+        if self.absences_by_day and self.unpaid_days_unserved:
+            msg = "absences_by_day and unpaid_days_unserved are two measures: state one"
+            raise ValueError(msg)
+        measured = self.absences_by_day or self.unpaid_days_unserved
+        if self.parental_leave_unserved and not measured:
+            msg = "parental_leave_unserved needs a measure of the absences"
             raise ValueError(msg)
         for group in {h.subsectors for h in self.annual_hours}:
             sizes = [

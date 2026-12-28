@@ -1,0 +1,61 @@
+"""The unpaid time of a run, read from its events and from the CCNL."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+from ccnl_engine.contribution.minimum_base.day.models import NO_ABSENCE, AbsentTime
+from ccnl_engine.contribution.minimum_base.day.services import run_absent_time
+from ccnl_engine.contribution.minimum_base.results import MinimumBaseReason
+from ccnl_engine.events import AbsenceEvent, SickLeaveEvent
+from ccnl_engine.period.services import bundled_repository
+from ccnl_engine.run.types import PeriodId
+
+if TYPE_CHECKING:
+    from ccnl_engine.event.types import WorkEvent
+    from ccnl_engine.period.context.services import RunContext
+
+_D = Decimal
+_MARCH = (date(2026, 3, 1), date(2026, 3, 31))
+
+
+def _absent(ccnl_id: str, *events: WorkEvent) -> AbsentTime:
+    ccnl = bundled_repository().load_ccnl(ccnl_id)
+    request = SimpleNamespace(
+        events=events,
+        period_id=PeriodId(year=2026, month=3),
+        work_pattern=None,
+        full_time_week_days=5,
+        full_time_weekly_hours=None,
+        weekly_hours=None,
+    )
+    contract = SimpleNamespace(ccnl=ccnl, level=ccnl.levels[0])
+    ctx = cast("RunContext", SimpleNamespace(request=request, contract=contract))
+    return run_absent_time(ctx, _MARCH)
+
+
+def _day(reason: str | None = None) -> AbsenceEvent:
+    return AbsenceEvent(date(2026, 3, 10), _D(8), reason=reason, working_days=1)
+
+
+def test_only_the_unpaid_absences_count() -> None:
+    """A sick pay the caller states is no unpaid absence."""
+    sick = SickLeaveEvent(date(2026, 3, 9), _D(20), sick_days=2)
+
+    assert _absent("commercio-confcommercio", sick) == NO_ABSENCE
+    assert _absent("commercio-confcommercio", sick, _day()) == AbsentTime(1, 1, _D(8))
+
+
+def test_an_absence_paid_in_part_says_no_hours() -> None:
+    """Federmeccanica pays a part of the sickness of a child, for a time."""
+    absent = _absent("metalmeccanico-federmeccanica", _day("child_sickness"))
+
+    assert absent == AbsentTime(0, 1, None, MinimumBaseReason.ABSENCE_IN_MONTH)
+
+
+def test_another_absence_of_the_same_ccnl_counts() -> None:
+    """Without the reason the day is one without any pay."""
+    assert _absent("metalmeccanico-federmeccanica", _day()) == AbsentTime(1, 1, _D(8))

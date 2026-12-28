@@ -1,7 +1,6 @@
 """Resolution of the context of one run from its request.
 
-The loads and resolutions run in a fixed order, so that when several inputs
-are invalid the same error is raised first on every call.
+Loads run in a fixed order for deterministic input errors.
 """
 
 from __future__ import annotations
@@ -10,22 +9,23 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ccnl_engine.absence.named.rules import with_named_leaves
+from ccnl_engine.absence.named.validators import within_their_clause
 from ccnl_engine.apprenticeship.completion import contribution_contract, training_end
-from ccnl_engine.apprenticeship.net_cap.rules import capped_on_contributions
-from ccnl_engine.compensation.allowance.hourly import pay_hourly_allowances
-from ccnl_engine.compensation.change.rules import month_change
+from ccnl_engine.catalog.services import resolve_ccnl
+from ccnl_engine.compensation.duties.rules import split_month
+from ccnl_engine.compensation.entry.term.rules import on_term_level
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.hourly.services import upcoming_percentages
-from ccnl_engine.compensation.presence.rules import add_daily_presence
+from ccnl_engine.compensation.presence.rules import add_daily_presence, rates_of
 from ccnl_engine.compensation.proration.services import run_proration
 from ccnl_engine.compensation.una_tantum.rules import una_tantum_events
-from ccnl_engine.contribution.rate.rules import resolve_rates
 from ccnl_engine.employment.category.rules import resolve_worker_category
 from ccnl_engine.employment.contract.types import Permanent
 from ccnl_engine.employment.full_time.rules import with_contract_full_time
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.employment.lodging.rules import lodging_fringe
 from ccnl_engine.extra_month.liquidation.services import run_settlements
+from ccnl_engine.extra_month.monthly.services import paid_days
 from ccnl_engine.extra_month.offset.services import offset_fourteenth
 from ccnl_engine.extra_month.qualification.services import month_accrual_rule
 from ccnl_engine.extra_month.services import run_accrual, run_fraction
@@ -36,13 +36,18 @@ from ccnl_engine.pay_item.services import _apply_extra_month_policy
 from ccnl_engine.period.context.agreement.category.services import with_premiums
 from ccnl_engine.period.context.agreement.services import load_contract
 from ccnl_engine.period.context.outcome.services import with_outcomes
-from ccnl_engine.period.context.request.chain import (
-    base_chain,
-    ratei_chain,
+from ccnl_engine.period.context.request.chain import base_chain, ratei_chain
+from ccnl_engine.period.context.request.duties.services import (
+    pay_stated_hours,
+    with_level_hours,
 )
+from ccnl_engine.period.context.request.material.services import with_level_material
 from ccnl_engine.period.context.request.month.services import month_chains
+from ccnl_engine.period.context.request.net_cap.services import net_capped
+from ccnl_engine.period.context.request.qualified.services import qualified_chain
 from ccnl_engine.period.context.services import RunContext
 from ccnl_engine.period.payslip.services import resolve_payment
+from ccnl_engine.seniority.freeze.rules import frozen_training
 from ccnl_engine.variable_pay.reflection.services import absence_pay, run_month_pay
 from ccnl_engine.variable_pay.travel.agreed.services import month_pay
 from ccnl_engine.withholding.plan.services import (
@@ -51,11 +56,8 @@ from ccnl_engine.withholding.plan.services import (
 )
 
 if TYPE_CHECKING:
-    from ccnl_engine.compensation.element.types import (
-        ApprenticeshipScaling,
-        MonthlyPayChain,
-    )
-    from ccnl_engine.employment.category.models import WorkerCategory
+    from datetime import date
+
     from ccnl_engine.pay_item.policies import PolicyResolver
     from ccnl_engine.period.context.agreement.services import RunContract
     from ccnl_engine.period.ports import KnowledgeRepository
@@ -67,29 +69,46 @@ __all__ = ["build_context"]
 
 def _completed_request(
     request: PeriodCalculationRequest, contract: RunContract
-) -> tuple[PeriodCalculationRequest, Apprentice | None]:
-    """Convert completed training to qualified employment for all run stages.
+) -> tuple[PeriodCalculationRequest, RunContract, Apprentice | None]:
+    """Convert completed training to qualified employment.
 
     Returns:
-        The effective request and the original apprentice, if converted.
+        The effective request, the contract whose increments leave out the
+        training the CCNL does not count, and the original apprentice, if
+        converted.
     """
     apprentice = request.contract_type
     if not isinstance(apprentice, Apprentice):
-        return request, None
+        return request, contract, None
     hired_on = (
         request.employment_period.started_on if request.employment_period else None
     )
     end = training_end(contract.ccnl, contract.level, apprentice, hired_on)
+    contract = _with_training_frozen(contract, hired_on, end)
     if end is not None and contract.tctx.competence > end:
-        return replace(request, contract_type=Permanent()), apprentice
-    return request, None
+        return replace(request, contract_type=Permanent()), contract, apprentice
+    return request, contract, None
+
+
+def _with_training_frozen(
+    contract: RunContract, hired_on: date | None, end: date | None
+) -> RunContract:
+    """Freeze training months outside increment accrual.
+
+    Returns:
+        ``contract`` with the rules of :func:`frozen_training`, or itself.
+    """
+    parameters = contract.ccnl.parameters
+    rules = frozen_training(parameters.seniority_increments, hired_on, end)
+    if rules is parameters.seniority_increments:
+        return contract
+    parameters = parameters.model_copy(update={"seniority_increments": rules})
+    ccnl = contract.ccnl.model_copy(update={"parameters": parameters})
+    return replace(contract, ccnl=ccnl)
 
 
 def _remember_completion(ctx: RunContext, completed: Apprentice | None) -> RunContext:
-    """Keep the original contract for the decision and the contributions.
-
-    The apprentice rates continue for twelve months after the training
-    (:func:`~ccnl_engine.apprenticeship.completion.contribution_contract`).
+    """Keep apprentice decisions and twelve months of post-training rates.
 
     Returns:
         The context with the original apprentice when training has ended.
@@ -137,29 +156,38 @@ def build_context(
     Returns:
         The run context.
     """
+    request = on_term_level(request, resolve_ccnl(repo, request.ccnl_id))
+    request, defaulted_subsector = with_level_material(request, repo)
     contract = with_premiums(load_contract(request, repo), request, repo)
-    request = replace(
-        with_contract_full_time(request, contract),
-        events=with_named_leaves(request.events, contract.ccnl),
-    )
-    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     worker_category = resolve_worker_category(
         contract.ccnl, contract.level, request.category
     )
-    request, completed = _completed_request(request, contract)
-    chain, apprenticeship = base_chain(request, contract, worker_category)
-    if apprenticeship is not None and contract.ccnl.parameters.apprentice_net_cap:
-        chain, apprenticeship = _net_capped(
-            request, contract, worker_category, chain, apprenticeship
-        )
+    request = replace(
+        with_contract_full_time(request, contract),
+        events=within_their_clause(
+            with_named_leaves(request.events, contract.ccnl),
+            contract.ccnl,
+            worker_category,
+        ),
+    )
+    competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
+    request, contract, completed = _completed_request(request, contract)
+    chain, apprenticeship = net_capped(
+        request,
+        contract,
+        worker_category,
+        completed,
+        base_chain(request, contract, worker_category),
+    )
     full_time, _ = base_chain(request, contract, worker_category, part_time=False)
     settlements = run_settlements(request, contract.ccnl)
     payment = resolve_payment(request)
     kind = payment.run_id.kind
-    change = month_change(request, contract.ccnl, kind)
-    chain, full_time = month_chains(
+    request, change = split_month(request, contract.ccnl, kind)
+    month = month_chains(
         request, contract, worker_category, (change, kind), (chain, full_time)
     )
+    chain, full_time = month.month, month.full_time
     ratei = month_pay(
         ratei_chain(request, contract, worker_category, change, (chain, settlements)),
         contract.ccnl,
@@ -173,21 +201,27 @@ def build_context(
     schedule = resolve_withholding_schedule(request, payment, contract.ccnl, competence)
     opening = request.opening_state
     withholding = schedule.position(payment, opening.cash.paid_runs)
+    proration = with_level_hours(
+        run_proration(request, contract.ccnl, kind, worker_category),
+        request,
+        contract,
+        worker_category,
+        repo,
+    )
+    basis = proration.hourly
+    regular_chain = chain if basis is None else basis.recurring(chain)
     upcoming_gross = upcoming_recurring_gross(
-        chain,
+        regular_chain,
         withholding.upcoming,
         request.employment_period,
         month_accrual_rule(contract.ccnl, worker_category),
         request.work_pattern,
         contract.ccnl.parameters.fourteenth_prior_extra_offset,
         request.prior_extra_month_amount,
+        paid_days(request),
     )
     accrual = run_accrual(request, contract.ccnl, competence)
-    regular_chain = chain
-    proration = run_proration(
-        request, contract.ccnl, payment.run_id.kind, worker_category
-    )
-    if proration.hourly is not None:
+    if basis is not None:
         upcoming_gross += upcoming_percentages(
             contract.ccnl,
             chain,
@@ -198,15 +232,13 @@ def build_context(
         )
     chain = proration.apply(
         _apply_extra_month_policy(
-            run_month_pay(chain, contract.ccnl, request, kind),
+            run_month_pay(chain, contract.ccnl, request, kind, run_fraction(accrual)),
             kind,
             run_fraction(accrual),
         )
     )
     if payment.run_id.kind in {"regular", "termination"} and proration.posts_pay:
-        paid = request.contributable_hours or request.ordinary_hours_worked
-        hours = None if paid is None else paid.value
-        chain = pay_hourly_allowances(chain, hours, competence)
+        chain = pay_stated_hours(chain, request, proration, competence)
     if payment.run_id.kind == "fourteenth":
         chain = offset_fourteenth(
             chain,
@@ -217,10 +249,10 @@ def build_context(
         )
     if payment.run_id.kind == "regular":
         chain = add_daily_presence(
-            absence_pay(chain, contract.ccnl, request, competence),
-            contract.ccnl.parameters.daily_presence_allowances,
+            absence_pay(chain, contract.ccnl, request, competence, regular_chain, repo),
+            rates_of(contract.ccnl.parameters, request.employment_period),
             competence,
-            request.roles or frozenset(),
+            request.held_roles,
             request.presence_days,
             request.site_presence_days,
             ferie_days_taken(request.events),
@@ -231,6 +263,7 @@ def build_context(
         _remember_completion(
             RunContext(
                 request=request,
+                defaulted_subsector=defaulted_subsector,
                 repo=repo,
                 resolver=resolver,
                 contract=contract,
@@ -258,35 +291,9 @@ def build_context(
                 proration=proration,
                 settlements=settlements,
                 full_time_chain=full_time,
+                month_chains=month,
+                qualified_chain=qualified_chain(request, contract, worker_category),
             ),
             completed,
         )
-    )
-
-
-def _net_capped(
-    request: PeriodCalculationRequest,
-    contract: RunContract,
-    worker_category: WorkerCategory | None,
-    chain: MonthlyPayChain,
-    scaling: ApprenticeshipScaling,
-) -> tuple[MonthlyPayChain, ApprenticeshipScaling]:
-    """Cap the apprentice's pay at the qualified worker's net on contributions.
-
-    Returns:
-        The chain and scaling of :func:`capped_on_contributions`, against the
-        chain of a permanent worker of the same level.
-    """
-    rules = contract.year_rules
-    qualified, _ = base_chain(
-        replace(request, contract_type=Permanent()), contract, worker_category
-    )
-    apprentice = resolve_rates(rules, request.contract_type, worker_category)
-    ordinary = resolve_rates(rules, Permanent(), worker_category)
-    return capped_on_contributions(
-        chain,
-        scaling,
-        qualified,
-        apprentice.employee_rate,
-        ordinary.employee_rate,
     )

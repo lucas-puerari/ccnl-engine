@@ -106,6 +106,11 @@ class ParentalLeaveEvent:
             leave starts, for the months beyond the indemnified ones: art.
             34 c. 3 D.Lgs. 151/2001 pays them 30% below 2.5 times the
             trattamento minimo; ``None`` when not stated.
+        prolonged: Whether the whole event is the prolongation of the leave
+            for a child with a serious disability (art. 33 D.Lgs. 151/2001),
+            paid 30% with no income condition (art. 34 c. 2).  It starts
+            when the longest parental leave of the parent ends: pass it as
+            an event of its own.  ``None`` when not stated.
 
     Raises:
         InvalidInputError: When a day is not a date, the leave ends before
@@ -123,6 +128,7 @@ class ParentalLeaveEvent:
     topped_up_days_before: int | None = None
     entered_family_on: date | None = None
     individual_income: Decimal | None = None
+    prolonged: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in ("started_on", "ended_on", "child_born_on"):
@@ -146,6 +152,10 @@ class ParentalLeaveEvent:
         require_bool(
             self.single_parent, "ParentalLeaveEvent.single_parent", feature=_PARENTAL
         )
+        if self.prolonged is not None:
+            require_bool(
+                self.prolonged, "ParentalLeaveEvent.prolonged", feature=_PARENTAL
+            )
         if self.topped_up_days_before is not None:
             require_int(
                 self.topped_up_days_before,

@@ -1,4 +1,4 @@
-"""Assurance of one ruleset: readiness, confidence and their agreement."""
+"""Assurance of one ruleset and its readiness."""
 
 from __future__ import annotations
 
@@ -7,21 +7,16 @@ from datetime import date
 import pytest
 
 from ccnl_engine.provenance.ruleset.assurance.models import RulesetKind
-from ccnl_engine.provenance.ruleset.models import (
-    RulesetReadiness,
-    VerificationStatus,
-)
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 from tests.unit.ccnl_engine.provenance.ruleset.builders import (
     ccnl_ruleset,
     ruleset_identity,
     tax_ruleset,
 )
 
-_EXPLORATORY = RulesetReadiness.EXPLORATORY
-_REVIEWED = RulesetReadiness.REVIEWED
-_PRODUCTION = RulesetReadiness.PRODUCTION
-_VERIFIED = VerificationStatus.VERIFIED
-_UNVERIFIED = VerificationStatus.UNVERIFIED
+_DRAFT = RulesetReadiness.DRAFT
+_AI_VERIFIED = RulesetReadiness.AI_VERIFIED
+_HUMAN_VERIFIED = RulesetReadiness.HUMAN_VERIFIED
 
 
 def test_a_kind_without_tier_reports_no_readiness() -> None:
@@ -31,15 +26,13 @@ def test_a_kind_without_tier_reports_no_readiness() -> None:
     assert ruleset.kind is RulesetKind.TAX
     assert ruleset.readiness is None
     assert not ruleset.readiness_tracked
-    assert ruleset.confidence is _UNVERIFIED
-    assert not ruleset.confidence_contradicts_readiness
-    assert not ruleset.is_production
+    assert not ruleset.is_verified
 
 
 def test_identity_fields_are_exposed() -> None:
     """Id, hash and the id@version form come from the identity."""
     identity = ruleset_identity("ccnl/x")
-    ruleset = ccnl_ruleset(_EXPLORATORY)
+    ruleset = ccnl_ruleset(_DRAFT)
 
     assert ruleset.identity == identity
     assert ruleset.id == "ccnl/x"
@@ -49,28 +42,12 @@ def test_identity_fields_are_exposed() -> None:
 
 
 @pytest.mark.parametrize(
-    ("readiness", "confidence", "contradicts", "production"),
-    [
-        (_EXPLORATORY, _UNVERIFIED, False, False),
-        (_REVIEWED, _VERIFIED, False, False),
-        (_REVIEWED, _UNVERIFIED, True, False),
-        (_REVIEWED, VerificationStatus.NEEDS_REVIEW, True, False),
-        (_PRODUCTION, _UNVERIFIED, True, False),
-        (_PRODUCTION, _VERIFIED, False, True),
-    ],
+    ("readiness", "verified"),
+    [(_DRAFT, False), (_AI_VERIFIED, True), (_HUMAN_VERIFIED, True)],
 )
-def test_confidence_must_back_a_cleared_tier(
-    readiness: RulesetReadiness,
-    confidence: VerificationStatus,
-    *,
-    contradicts: bool,
-    production: bool,
-) -> None:
-    """A reviewed or production tier needs a verified confidence."""
-    ruleset = ccnl_ruleset(readiness, confidence)
-
-    assert ruleset.confidence_contradicts_readiness is contradicts
-    assert ruleset.is_production is production
+def test_verified_tiers(readiness: RulesetReadiness, verified: bool) -> None:
+    """Only AI-checked and person-checked rulesets are verified."""
+    assert ccnl_ruleset(readiness).is_verified is verified
 
 
 @pytest.mark.parametrize(
@@ -79,7 +56,7 @@ def test_confidence_must_back_a_cleared_tier(
 )
 def test_a_review_is_overdue_only_after_its_due_day(on: date, overdue: bool) -> None:
     """The due day is still in time; the day after is not."""
-    ruleset = ccnl_ruleset(_PRODUCTION, review_due=date(2027, 1, 31))
+    ruleset = ccnl_ruleset(_AI_VERIFIED, review_due=date(2027, 1, 31))
 
     assert ruleset.review_overdue(on) is overdue
 

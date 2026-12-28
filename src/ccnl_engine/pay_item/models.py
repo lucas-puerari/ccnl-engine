@@ -10,6 +10,7 @@ from pydantic import Field
 from ccnl_engine.pay_item.base.models import PayItemBase
 from ccnl_engine.pay_item.presence.models import PresenceWorkEarning
 from ccnl_engine.pay_item.severance.models import (
+    OwnershipChangeItem,
     TfrAccrualItem,
     TfrAdvanceItem,
     TfrSettlementItem,
@@ -303,6 +304,7 @@ PayItem = Annotated[
     | EmployerContributionItem
     | NoticeIndemnityItem
     | FixedTermIndemnityItem
+    | OwnershipChangeItem
     | TfrAccrualItem
     | TfrSettlementItem
     | TfrAdvanceItem

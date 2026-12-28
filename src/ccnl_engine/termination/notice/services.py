@@ -4,31 +4,43 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from ccnl_engine.apprenticeship.completion import training_end
+from ccnl_engine.compensation.board.live_in.rules import free_board_value
 from ccnl_engine.compensation.element.indemnity import (
     extra_months_unpaid,
+    hourly_month,
+    in_tfr,
     indemnity_allowances,
+    lodging_in_kind,
+    outside_tfr,
 )
+from ccnl_engine.compensation.intermittent.rules import yearly_payments
 from ccnl_engine.compensation.seasonal.rules import seasonal_business
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.fixed_term.inputs import FixedTerm
+from ccnl_engine.employment.full_time.rules import part_time_ratio
 from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.employment.period.causes import NaspiCase, TerminationCause
-from ccnl_engine.termination.notice.absences import notice_absences
+from ccnl_engine.employment.period.causes import TerminationCause
+from ccnl_engine.termination.notice.absences import notice_absences, open_absences
+from ccnl_engine.termination.notice.apprentice.rules import apprentice_notice
 from ccnl_engine.termination.notice.deferral.rules import deferral_absences
 from ccnl_engine.termination.notice.fixed_term.rules import closure_covered
+from ccnl_engine.termination.notice.period.rules import period_terms
 from ccnl_engine.termination.notice.protection.rules import housed_notice
+from ccnl_engine.termination.notice.regime.rules import regime_unknown
 from ccnl_engine.variable_pay.commission.window.rules import Window
-from ccnl_engine.variable_pay.reflection.services import run_pay_share
+from ccnl_engine.variable_pay.reflection.services import notice_shift_pay, run_pay_share
+from ccnl_engine.variable_pay.shift_premium.rules import shift_average_outside_tfr
+from ccnl_engine.working_time.hourly.policies import HourlyTerms
 
 if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.employment.category.models import WorkerCategory
-    from ccnl_engine.employment.period.inputs import DismissalGround, EmploymentPeriod
+    from ccnl_engine.employment.period.inputs import DismissalGround
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
@@ -51,44 +63,42 @@ class NoticeTerms:
         just_cause: Whether a dismissal or resignation has a just cause.
         permanent: Whether the contract is open-ended: a permanent one, or
             an apprenticeship without a term (D.Lgs. 81/2015 art. 41 c. 1).
-        probation_until: Last day of the probation, ``None`` when not stated.
+        probation_until: Last day of the probation.
         hired_on: First day of the employment, which selects a cohort's bands.
         week_days: Working days of the full-time week, ``None`` when not
             stated; with the national ``holidays`` it counts a notice in
             working days.
-        absences: The documented sickness and work injuries that suspend the
-            notice, by a CCNL that says so (:mod:`.absences`).
+        absences: Sickness and work injuries that suspend the notice (:mod:`.absences`).
+        open_absences: Those a clause may suspend a resignation's notice for.
         deferral: The sickness, work injuries and ferie a dismissal notice
             may not start in, by a CCNL that says so (:mod:`.deferral.rules`).
         ground: The ground of a dismissal, ``None`` when not stated.
-        disciplinary: Whether a dismissal is disciplinary, ``None`` when not
-            stated.
+        disciplinary: Whether a dismissal is disciplinary.
         roles: Roles of the worker, ``None`` when not stated.
         training_hours: Hours of the training a longer resignation notice
             follows (:mod:`.training`), ``None`` when not stated.
-        weekly_hours: Contractual weekly hours of the worker, ``None`` when
-            not stated: they select the bands of some hours.
+        weekly_hours: Contractual weekly hours of the worker, if stated.
         protected_parent: Whether a resignation falls in the protected period
             of a parent (``EmploymentPeriod.naspi_case`` protected
             maternity): D.Lgs. 151/2001 art. 55 cc. 1 and 5 give the
             indemnities of a dismissal and owe no notice.
-        training_ended_on: Last day of an apprentice's training, ``None``
-            for another worker or when not known.
-        fixed_term: The fixed-term contract of the worker, ``None`` for
-            another contract.
+        training_ended_on: Last day of an apprentice's training.
+        fixed_term: The fixed-term contract of the worker.
         closure_covered: Whether the CCNL owes its closure share to the
             employer's business (:func:`.fixed_term.rules.closure_covered`).
         regime_unknown: Whether the CCNL sets the notice by the employer's
             sub-sector (Servizi ambientali art. 69 c. 4) and the run states
             none.
-        monthly: Monthly pay of art. 2121 c.c.: base salary, seniority,
-            cash allowances and the pay share of an agreed diaria.
-        yearly_payments: Monthly payments of a year (13 with the 13th, 14
-            with the 14th).
+        monthly: Monthly pay of art. 2121 c.c.: base salary, seniority, cash
+            allowances, the elements paid by the hour, the pay share of an agreed
+            diaria, the shift premium, the free board and lodging, a porter's too.
+        yearly_payments: Monthly payments of a year (13 or 14).
         extra_unpaid: What the extra months of a year leave out of
             ``monthly``: the elements they do not pay.
+        outside_tfr: The elements the TFR leaves out, with their ratei.
         rule: Identifier of the CCNL rule.
         rule_version: Version of the CCNL ruleset.
+        month_hours: Hours of the worker's month, for a notice in hours.
         source: Location of the clause, if recorded.
     """
 
@@ -103,6 +113,7 @@ class NoticeTerms:
     yearly_payments: Decimal
     rule: str
     rule_version: str
+    month_hours: Decimal | None = None
     source: SourceLocation | None = None
     category: WorkerCategory | None = None
     probation_until: date | None = None
@@ -110,6 +121,7 @@ class NoticeTerms:
     week_days: int | None = None
     holidays: NationalHolidays | None = None
     absences: tuple[tuple[date, date], ...] = ()
+    open_absences: tuple[tuple[date, date], ...] = ()
     deferral: tuple[tuple[date, date], ...] = ()
     ground: DismissalGround | None = None
     disciplinary: bool | None = None
@@ -118,6 +130,7 @@ class NoticeTerms:
     weekly_hours: Decimal | None = None
     regime_unknown: bool = False
     extra_unpaid: Decimal = Decimal(0)
+    outside_tfr: Decimal = Decimal(0)
     protected_parent: bool = False
     training_ended_on: date | None = None
     fixed_term: FixedTerm | None = None
@@ -132,6 +145,14 @@ class NoticeTerms:
             ``monthly`` with the ratei of the extra months that pay it.
         """
         return (self.monthly * self.yearly_payments - self.extra_unpaid) / 12
+
+    def in_tfr(self, amount: Decimal) -> Decimal:
+        """Return what an indemnity of ``amount`` adds to the TFR base.
+
+        Returns:
+            The amount without the elements the TFR leaves out.
+        """
+        return in_tfr(amount, self.monthly_with_ratei, self.outside_tfr)
 
 
 def _seasonal(ctx: RunContext, rules: NoticeRules | None) -> NoticeRules | None:
@@ -203,40 +224,6 @@ def _training_end(ctx: RunContext) -> date | None:
     return training_end(ctx.contract.ccnl, ctx.contract.level, apprentice, hired_on)
 
 
-def _period_terms(period: EmploymentPeriod | None) -> dict[str, Any]:
-    """Return the terms the employment period states, ``None`` without it.
-
-    Returns:
-        The end, its cause, just cause, ground, probation, hire and training.
-    """
-    if period is None:
-        return {**dict.fromkeys(_PERIOD_TERMS), "protected_parent": False}
-    return {
-        "ended_on": period.ended_on,
-        "ended_by": period.ended_by,
-        "just_cause": period.just_cause,
-        "probation_until": period.probation_until,
-        "hired_on": period.started_on,
-        "ground": period.dismissal_ground,
-        "disciplinary": period.disciplinary_dismissal,
-        "training_hours": period.training_hours,
-        "protected_parent": period.naspi_case is NaspiCase.PROTECTED_MATERNITY,
-    }
-
-
-_PERIOD_TERMS = (
-    "ended_on",
-    "ended_by",
-    "just_cause",
-    "probation_until",
-    "hired_on",
-    "ground",
-    "disciplinary",
-    "training_hours",
-    "protected_parent",
-)
-
-
 def notice_terms(ctx: RunContext) -> NoticeTerms:
     """Return the notice terms of the run.
 
@@ -247,17 +234,26 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     work = ccnl.work_rules
     rules = _seasonal(ctx, None if work is None else work.notice)
     rules = housed_notice(rules, request.service_lodging)
+    rules = apprentice_notice(rules, request.contract_type)
     resigned = _fixed_term_resigned(ctx, rules)
-    chain = ctx.regular_chain
-    payments = ccnl.parameters.additional_months.value_at(ctx.contract.tctx.competence)
+    chain = ctx.month_chains.closing
+    board = free_board_value(request.events, HourlyTerms(ccnl=ccnl, pay_chain=chain))
+    board += lodging_in_kind(chain)
+    day = ctx.contract.tctx.competence
+    payments = yearly_payments(ccnl, day)
+    average, unpaid = notice_shift_pay(ctx, chain, payments)
+    month = ccnl.parameters.hourly_divisor.value_at(day)
+    month *= part_time_ratio(request) or 1
+    paid_by_hour = Decimal(0)
+    if rules is not None and rules.hourly_elements:
+        paid_by_hour = hourly_month(chain, day, month)
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
-    year = ctx.contract.tctx.competence.year
     hours = request.weekly_hours
     return NoticeTerms(
-        **_period_terms(period),
+        **period_terms(period),
         rules=rules if resigned is None else resigned,
-        level=request.level_code,
+        level=ctx.contract.level.code,
         seniority=request.seniority,
         permanent=isinstance(request.contract_type, Permanent)
         or resigned is not None
@@ -268,18 +264,25 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         monthly=chain.base
         + chain.seniority
         + indemnity_allowances(chain)
-        + run_pay_share(ctx, Window.NOTICE),
+        + paid_by_hour
+        + run_pay_share(ctx, Window.NOTICE)
+        + average
+        + board,
+        month_hours=month,
         yearly_payments=payments,
-        extra_unpaid=extra_months_unpaid(chain, payments),
+        extra_unpaid=extra_months_unpaid(chain, payments)
+        + unpaid
+        + board * (payments - 12),
+        outside_tfr=outside_tfr(chain, payments)
+        + shift_average_outside_tfr(ccnl, request) * payments / 12,
         rule=f"{name}:work_rules.notice",
-        rule_version=str(year) if ccnl.ruleset is None else ccnl.ruleset.version,
+        rule_version=str(day.year) if ccnl.ruleset is None else ccnl.ruleset.version,
         source=None if rules is None else rules.provenance.location,
         category=ctx.worker_category,
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),
-        absences=notice_absences(
-            ctx, rules, None if period is None else period.ended_by
-        ),
+        absences=notice_absences(ctx, rules),
+        open_absences=open_absences(ctx, rules),
         deferral=deferral_absences(ctx, rules),
         roles=request.roles,
         training_ended_on=_training_end(ctx),
@@ -292,7 +295,5 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
             seasonal=seasonal_business(ccnl, request.employer.options),
         ),
         weekly_hours=None if hours is None else hours.value,
-        regime_unknown=request.employer.subsector is None
-        and work is not None
-        and any(r.notice is not None for r in work.subsector_rules.values()),
+        regime_unknown=regime_unknown(ccnl, request),
     )

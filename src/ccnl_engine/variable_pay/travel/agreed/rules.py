@@ -53,25 +53,31 @@ _ONE = Decimal(1)
 
 
 def at_level(
-    clause: AgreedDiaria | None, level_code: str | None
+    clause: AgreedDiaria | None, level_code: str | None, held: frozenset[str]
 ) -> AgreedDiaria | None:
-    """Return ``clause`` when it applies to ``level_code``.
+    """Return ``clause`` when it applies to a worker of ``level_code``.
 
     Returns:
-        The clause, ``None`` without one or for another level.
+        The clause, ``None`` without one, for another level or for a worker whose
+        ``held`` roles lack the one it names.
     """
-    return clause if clause is not None and level_code in clause.levels else None
+    if clause is None or level_code not in clause.levels:
+        return None
+    return clause if clause.role is None or clause.role in held else None
 
 
-def clause_of(ccnl: CCNL, level_code: str) -> AgreedDiaria | None:
+def clause_of(ccnl: CCNL, level_code: str, held: frozenset[str]) -> AgreedDiaria | None:
     """Return what the CCNL says of the diaria agreed at ``level_code``.
 
     Returns:
-        The clause, ``None`` when the level has no agreed diaria.
+        The clause, ``None`` when the worker with the ``held`` roles has no
+        agreed diaria.
     """
     work = ccnl.work_rules
     travel = None if work is None else work.travel_allowance
-    return None if travel is None else at_level(travel.agreed_diaria, level_code)
+    if travel is None:
+        return None
+    return at_level(travel.agreed_diaria, level_code, held)
 
 
 def agreed_clause(
@@ -85,7 +91,8 @@ def agreed_clause(
     rules = None if terms is None else terms.resolved(event.event_date)
     if terms is None or rules is None or terms.hourly is None:
         return None
-    return at_level(rules.agreed_diaria, terms.hourly.level_code)
+    held = terms.roles or frozenset()
+    return at_level(rules.agreed_diaria, terms.hourly.level_code, held)
 
 
 def paid_share(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Decimal:
@@ -107,7 +114,9 @@ def paid_share(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Decima
     return clause.not_travelled_share
 
 
-def monthly_pay_share(ccnl: CCNL, level_code: str, average: Decimal | None) -> Decimal:
+def monthly_pay_share(
+    ccnl: CCNL, level_code: str, held: frozenset[str], average: Decimal | None
+) -> Decimal:
     """Return the part of the average diaria of a month that is pay.
 
     Returns:
@@ -119,7 +128,7 @@ def monthly_pay_share(ccnl: CCNL, level_code: str, average: Decimal | None) -> D
     """
     if average is None:
         return _ZERO
-    clause = clause_of(ccnl, level_code)
+    clause = clause_of(ccnl, level_code, held)
     if clause is None:
         msg = (
             f"level {level_code} of {ccnl.meta.ccnl_id} has no agreed diaria "

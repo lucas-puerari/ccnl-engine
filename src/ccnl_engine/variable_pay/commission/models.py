@@ -13,7 +13,7 @@ __all__ = ["CommissionGuarantee", "CommissionLevels", "CommissionPay"]
 
 
 class CommissionLevels(BaseModel):
-    """Levels whose extra months hold the average of the commissions.
+    """Levels whose extra months or ferie hold the average of the commissions.
 
     Alimentaristi cooperative, protocollo V.P. art. 2: "la determinazione del
     trattamento retributivo per ferie e 13^ terrà conto della media mensile di
@@ -26,7 +26,9 @@ class CommissionLevels(BaseModel):
             cooperative, protocollo V.P. art. 2: the viaggiatori o piazzisti
             of levels 2 and 3); ``None`` for every worker of the levels.
         runs: The extra months that hold the average (the V.P.: the
-            tredicesima only, art. 5 giving the 14th its own base).
+            tredicesima only, art. 5 giving the 14th its own base), and
+            ``leave`` for the ferie taken or left at the end (Chimica, Appendix
+            3, art. 31: "per ferie e 13a mensilità").
         provenance: The CCNL clause.
     """
 
@@ -34,7 +36,7 @@ class CommissionLevels(BaseModel):
 
     levels: tuple[str, ...] = Field(min_length=1)
     role: str | None = None
-    runs: tuple[Literal["thirteenth", "fourteenth"], ...] = (
+    runs: tuple[Literal["thirteenth", "fourteenth", "leave"], ...] = (
         "thirteenth",
         "fourteenth",
     )
@@ -44,19 +46,24 @@ class CommissionLevels(BaseModel):
 class CommissionGuarantee(BaseModel):
     """The monthly minimum of the staff paid by commission.
 
-    Commercio art. 217: the fixed part and the commissions must give "una
+    Commercio art. 221: the fixed part and the commissions must give "una
     media mensile [...] superiore almeno del 5% [...] alla paga base
     nazionale conglobata"; the minimum is paid "mensilmente [...] tutte le
     volte che tale minimo, tra stipendio e provvigione, non sia raggiunto".
 
     Attributes:
         share: The minimum as a share of the level's paga base (1.05).
+        annual_floor_role: Role whose extra months and ferie pay the greater of
+            annual average commissions and the level minimum, instead of the
+            fixed part plus average. None leaves the ordinary rules unchanged.
         provenance: The CCNL clause.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    share: Decimal = Field(gt=Decimal(1), le=Decimal(2))
+    share: Decimal = Field(ge=Decimal(1), le=Decimal(2))
+    annual_floor_role: str | None = None
+    annual_floor_minimum: Decimal | None = None
     provenance: RuleProvenance
 
 

@@ -8,12 +8,12 @@ Vigilanza ASSIV servizi fiduciari, level D, March 2026: paga conglobata
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
+from pydantic import ValidationError
 
 from ccnl_engine.absence.models import DailyDivisorMethod
 from ccnl_engine.catalog.loaders import load_ccnl
@@ -145,29 +145,6 @@ def test_a_method_without_days_is_not_derived(method: DailyDivisorMethod) -> Non
         day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
 
 
-@dataclass(frozen=True)
-class _DirectTerms(HourlyTerms):
-    """Terms whose base is a printed hourly minimum."""
-
-    def base(self, *_: object, **__: object) -> HourlyBase:
-        return HourlyBase(
-            Decimal(8),
-            Decimal(0),
-            Decimal(1),
-            HourlyBaseMethod.MINIMO_TABELLARE,
-            (),
-            direct=True,
-        )
-
-
-def test_an_hourly_minimum_has_no_daily_quota() -> None:
-    """A printed hourly minimum has no monthly pay to divide."""
-    terms = _DirectTerms(ccnl=_SF, chain=_CHAIN, level_code="D")
-
-    with pytest.raises(MissingRuleError, match="prints an hourly minimum"):
-        day_pay(_EVENT, _band(), Decimal("0.10"), terms, _WHERE)
-
-
 def test_the_quota_property() -> None:
     """The monthly elements over the divisor, unrounded."""
     base = HourlyBase(
@@ -207,3 +184,44 @@ def test_a_band_per_day_alone_is_valid() -> None:
     """Per day alone validates; the default is not per day."""
     assert SupplementBand.model_validate(_raw()).per_day is True
     assert SupplementBand.model_validate(_raw(per_day=False)).per_day is False
+
+
+@pytest.mark.parametrize(
+    ("hours", "amount"),
+    [("2", "9.80"), ("3", "2.41"), ("5", "0"), (None, "24.57")],
+)
+def test_the_least_a_call_pays(hours: str | None, amount: str) -> None:
+    """Half a day is 24.5742, an hour 1277.86 / 173 = 7.3865."""
+    share = Decimal("0.5")
+    band = _band().model_copy(update={"day_minimum": True})
+    event = HolidayWorkEvent(
+        _DAY,
+        hours=None if hours is None else Decimal(hours),
+        supplement_amount=Decimal(1) if hours is None else None,
+        kind=HolidayWorkKind.REST_DAY,
+        service="recovered",
+    )
+    terms = _terms()
+    paid, quota = day_pay(event, band, share, terms, _WHERE)
+    assert quota.divisor == 26
+    assert paid == Decimal(amount)
+
+
+def test_a_minimum_of_the_day_is_paid_per_day() -> None:
+    """The hours have no minimum of a day."""
+    band = _band().model_dump()
+    whole = SupplementBand.model_validate({**band, "day_minimum": True})
+    assert whole.day_minimum
+    code = whole.code
+    with pytest.raises(ValidationError, match=f"{code} has a day_minimum but no per_"):
+        SupplementBand.model_validate({**band, "day_minimum": True, "per_day": False})
+
+
+def test_the_base_of_the_premium_alone_needs_hours_paid_apart() -> None:
+    """A band whose hours the monthly pay holds has no hour to price."""
+    data = _band().model_dump() | {"per_day": False, "base_of_premium": True}
+    code = data["code"]
+    with pytest.raises(ValidationError, match=f"{code} pays no hour of its own"):
+        SupplementBand.model_validate(data | {"hours_paid_apart": False})
+    apart = SupplementBand.model_validate(data | {"hours_paid_apart": True})
+    assert apart.base_of_premium

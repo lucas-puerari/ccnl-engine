@@ -206,11 +206,17 @@ def test_only_an_unrecorded_ccnl_takes_the_limitation() -> None:
 
 
 def test_an_aran_ccnl_makes_the_days_with_its_six_hours() -> None:
-    """Università: 6 hours from 19 January 2024; 4 + 4 + 4 hours are 2 days."""
-    leave = replace(_leave(2, 3, 4), local_hourly_agreement=False)
-    result = _run(leave, ccnl_id="universita-aran", level_code="COLLABORATORE")
-    (item,) = (i for i in result.pay_items if i.kind == "maternity_item")
-    assert item.absence_days == 2
+    """Università: 6 hours from 19 January 2024; 4 + 4 + 4 are 2 days, 4 + 4 none."""
+    ccnl, level = "universita-aran", "COLLABORATORE"
+
+    result = _run(_leave(2, 3, 4), ccnl_id=ccnl, level_code=level)
+
+    (decision,) = (d for d in result.decisions if d.capability == "parental_leave")
+    # The first days paid whole are not stated: 80%, of an hour without a base.
+    assert decision.reason_code == "public_leave_hours_unpriced"
+    assert decision.inputs["hours_not_priced"] == Decimal(12)
+    with pytest.raises(InvalidInputError, match="whole days of leave of 6 hours"):
+        _run(_leave(2, 3), ccnl_id=ccnl, level_code=level)
 
 
 @pytest.mark.parametrize(
@@ -248,6 +254,17 @@ def test_the_criterion_applies_without_regulation(
 ) -> None:
     """Art. 32 c. 1-ter: "In caso di mancata regolamentazione [...] delle modalità"."""
     assert clause.criterion_on(day) is criterion
+
+
+def test_the_hours_of_a_month_are_hours_of_the_ccnl() -> None:
+    """174 hours a month: no general criterion, and not beside a day's own."""
+    clause = ParentalHourlyClause(month_hours=Decimal(174), provenance=_RECORD)
+    assert clause.sets_hours_on(date(2026, 3, 2))
+    assert not clause.criterion_on(date(2026, 3, 2))
+    with pytest.raises(ValueError, match="a day of leave or of a month of it"):
+        ParentalHourlyClause(
+            month_hours=Decimal(174), day_hours=Decimal(6), provenance=_RECORD
+        )
 
 
 def test_a_regulated_ccnl_takes_the_average_day() -> None:

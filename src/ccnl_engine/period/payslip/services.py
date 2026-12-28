@@ -42,6 +42,16 @@ __all__ = [
 
 _ZERO = Decimal(0)
 _FEATURE = "absence"
+#: Deductions no cap limits to the pay of the run, as the message names them.
+_UNCAPPED = {
+    AccountKind.EMPLOYEE_CONTRIBUTIONS: "employee contributions",
+    AccountKind.BILATERAL_FUND_EMPLOYEE: "contractual funds",
+    AccountKind.PENSION_FUND_EMPLOYEE: "pension fund",
+    AccountKind.SUBSTITUTE_TAX: "substitute tax",
+    AccountKind.SEPARATE_TAX: "separate tax",
+    AccountKind.CREDIT_RECOVERIES: "recovery installments",
+    AccountKind.PERSONAL_WITHHOLDINGS: "personal withholdings",
+}
 
 
 def resolve_payment(request: PeriodCalculationRequest) -> PaymentId:
@@ -147,6 +157,22 @@ def check_excess_leave_within_pay(
     )
 
 
+def _deductions(result: PeriodResult) -> str:
+    """Name the deductions of the run other than IRPEF and surtax.
+
+    Returns:
+        Each with its amount, and the benefits in kind whose contributions
+        the cash pay has to cover.
+    """
+    entries = result.ledger_entries
+    amounts = {n: _sum_ledger(entries, a) for a, n in _UNCAPPED.items()}
+    named = ", ".join(f"{n} {v}" for n, v in amounts.items() if v > _ZERO)
+    kind = _sum_ledger(entries, AccountKind.NON_CASH_BENEFITS)
+    if kind <= _ZERO:
+        return named
+    return f"{named}, those due on the benefits in kind of {kind} included"
+
+
 def check_net_covered(result: PeriodResult) -> None:
     """Reject a run whose pay does not cover its deductions.
 
@@ -155,8 +181,9 @@ def check_net_covered(result: PeriodResult) -> None:
     INPS share, which the employer withholds "sulla retribuzione
     corrisposta al lavoratore stesso alla scadenza del periodo di paga cui
     il contributo si riferisce" (L. 218/1952 art. 19), a substitute tax or
-    a recovery installment.  Carrying them to a later payslip, or
-    collecting them from the worker, is not modelled.
+    a recovery installment.  The message names those of the run and what the
+    worker still owes.  Carrying it to a later payslip, or collecting it from
+    the worker, is not modelled.
 
     Raises:
         OutOfScopeError: When the net pay is negative, with reason
@@ -171,9 +198,9 @@ def check_net_covered(result: PeriodResult) -> None:
     )
     msg = (
         f"the net pay of the run is {result.period_net}{absences}: the "
-        "deductions other than IRPEF and surtax (employee contributions, "
-        "substitute tax, recovery installments) exceed the pay of the run, "
-        "and carrying them to a later payslip is not modelled"
+        f"deductions other than IRPEF and surtax ({_deductions(result)}) exceed "
+        f"the pay of the run; the worker still owes {-result.period_net}, and "
+        "carrying it to a later payslip is not modelled"
     )
     raise OutOfScopeError(
         msg,

@@ -23,7 +23,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         _REPORTED,
         "unknown activity: the regime that excludes some activities is "
         "undetermined, with a blocker; a CCNL covering construction or "
-        "stone-working may also have an incomplete CIGO employer rate",
+        "stone-working takes its own default for the CIGO, with a notice (Edilizia "
+        "Artigianato: construction), or has an incomplete CIGO employer rate",
     ),
     "EmployerProfile.public_life_insurance": requires_fact(
         "inps_employee",
@@ -69,8 +70,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "employer.provincial_pay_element",
         _REPORTED,
         "the national element a provincial one replaces is left out; a level "
-        "that pays one (Commercio terzo elemento) has a missing_fact "
-        "provincial_pay_element blocker",
+        "that pays one (Commercio terzo elemento) and a CCNL with a floor alone "
+        "(Operai agricoli) have a missing_fact provincial_pay_element blocker",
     ),
     "EmployerProfile.second_level_premium": requires_fact(
         "base_salary",
@@ -87,8 +88,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "employer.subsector",
         _REPORTED,
         "the overtime of a CCNL that sets it by sub-sector (Alimentari art. "
-        "31) is priced with its first table, with a missing_fact subsector "
-        "blocker",
+        "31) is priced with its first table and an una tantum with a table for "
+        "each (Autostrade) is not paid, with a missing_fact subsector blocker",
     ),
     "EmployerProfile.inps_sector": requires_fact(
         "inps_employer",
@@ -164,6 +165,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
     "EmployerProfile.second_level_rates": absence_is_fact(
         "none agreed: the CCNL bands price the work, or the event states it"
     ),
+    "EmployerProfile.platform_presented_on": absence_is_fact("no platform presented"),
     "EmployerProfile.sickness_window_counting": absence_is_fact("each illness"),
     "SecondLevelElement.valid_until": absence_is_fact("in force, no end"),
     "SecondLevelElement.levels": absence_is_fact("every level"),
@@ -191,7 +193,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown membership: on a CCNL whose sickness integration a cassa "
         "extra legem pays for its members, the employer pays none and the "
         "sick days it covers have a missing_fact extra_legem_fund_member "
-        "blocker; false means the employer pays it",
+        "blocker; false, or a cassa only a province can name: the employer pays",
     ),
     "EmployerProfile.contractual_funds": requires_fact(
         "contractual_funds",
@@ -211,9 +213,7 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "without a net headcount growth, which the employer states"
     ),
     "ContributionExemption.territorial": absence_is_fact("the national cap and code"),
-    "Employment.mothers_exemption": absence_is_fact(
-        "the worker states no exemption of her IVS share"
-    ),
+    "Employment.mothers_exemption": absence_is_fact("no exemption of the IVS share"),
     "Employment.type_b_disadvantaged": absence_is_fact(
         "not a disadvantaged worker of a type-B social cooperative"
     ),

@@ -6,7 +6,8 @@ CCNL portieri Confedilizia, ipotesi of 30 October 2025 (sha256
 8 ore, il salario conglobato ... sarà maggiorato del 15%".  Tabella B
 (p. 10): B5 conglobato 1264.51 in 2026, so the full-time allowance is
 1264.51 x 15% = 189.68.  At 6 of 40 weekly hours it is
-189.68 x 6 / 40 = 28.452, paid 28.45; at 8 hours nothing.
+189.68 x 6 / 40 = 28.452, 28.45 for 25.95 hours; March 2026 has 22 days of
+1.2 hours, 26.4 hours: 28.94.  At 8 hours nothing.
 """
 
 from __future__ import annotations
@@ -65,8 +66,8 @@ def _premium(result: PeriodResult) -> Decimal:
 
 @pytest.mark.census("portieri-fabbricati-confedilizia")
 def test_six_weekly_hours_raise_the_b5_conglobato_by_15_percent() -> None:
-    """189.68 x 6 / 40 = 28.45 on top of the proportioned conglobato."""
-    assert _premium(_march("B5", WeeklyHours(Decimal(6)))) == Decimal("28.45")
+    """28.45 / 25.95 x 26.4 = 28.94 on top of the proportioned conglobato."""
+    assert _premium(_march("B5", WeeklyHours(Decimal(6)))) == Decimal("28.94")
 
 
 @pytest.mark.parametrize(

@@ -413,6 +413,17 @@
       ]
     },
     {
+      "id": "injury",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 191 comma 3",
+      "text": 0,
+      "page": 134,
+      "quote": "sessanta per cento della normale retribuzione giornaliera per i tre giorni",
+      "requirement_ids": [
+        "injury_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "hourly",
       "clause": "Articolo 201",
@@ -1084,6 +1095,17 @@
       ]
     },
     {
+      "id": "sickness",
+      "variant": "waiting_days_vertical",
+      "clause": "Articolo 190 comma 3 lettera b",
+      "text": 0,
+      "page": 134,
+      "quote": "(periodo di carenza) qualora la durata della malattia superi i cinque giorni",
+      "requirement_ids": [
+        "sickness_waiting_days_vertical"
+      ]
+    },
+    {
       "id": "injury",
       "variant": "employer_full_wage",
       "clause": "Articolo 191",
@@ -1566,6 +1588,28 @@
       "requirement_ids": [
         "leave_permits_left_at_the_deadline"
       ]
+    },
+    {
+      "id": "leave",
+      "variant": "unpaid_absence",
+      "clause": "Articolo 114 comma 14",
+      "requirement_ids": [
+        "leave_unpaid_absence"
+      ],
+      "text": 0,
+      "page": 95,
+      "quote": "non maturano per i periodi di assenza del lavoratore senza diritto alla"
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "unpaid_periods",
+      "clause": "Articolo 183 comma 3; Articolo 184 comma 5",
+      "requirement_ids": [
+        "thirteenth_month_unpaid_periods"
+      ],
+      "text": 0,
+      "page": 128,
+      "quote": "saranno detratti i ratei relativi ai"
     },
     {
       "id": "termination_notice",

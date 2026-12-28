@@ -187,16 +187,15 @@ def _resolve_chain(
             seniority is not None
             and seniority.promotion is not None
             and seniority_months is not None
-            and _reprices_on_promotion(ccnl)
+            and _reprices_on_promotion(ccnl, worker_category)
             and eligible_for_seniority
         ):
-            promotion = seniority.promotion
             with rule_scope(feature="seniority"):
                 stated = promoted_seniority(
                     ccnl.parameters.seniority_increments,
                     level.code,
-                    promotion.from_level,
-                    seniority.months_at(promotion.effective_on),
+                    seniority.promotion,
+                    seniority,
                     seniority_months,
                     as_of,
                     worker_category=worker_category,
@@ -271,10 +270,12 @@ def _contract_chain(
             )
             chain = replace(chain, allowances=own)
     else:
-        chosen = isinstance(contract_type, Permanent) and contract_type.entry_pay
+        permanent = contract_type if isinstance(contract_type, Permanent) else None
+        chosen = permanent is not None and permanent.entry_pay
+        clause = None if permanent is None else permanent.entry_pay_clause
         chain = _level_chain(
             ccnl,
-            entry_level(ccnl, level, chosen, hired_on, as_of),
+            entry_level(ccnl, level, chosen, hired_on, as_of, clause),
             count,
             roles,
             as_of,

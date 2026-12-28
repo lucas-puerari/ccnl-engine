@@ -512,11 +512,24 @@
         "section": "Art. 10, commi 13-15"
       },
       "discriminant": "quadri",
-      "rule": "ccnl/marittimi-industria-armatoriale:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/quadri including eligibility and amount, and collect a text-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VII-night_holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-weekday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-saturday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-night]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_a_quadro_takes_no_overtime_pay[VIIQ-night_holiday]"
+      ],
+      "remediation": "Art. 10 c. 13. The lump sum of c. 15 is agreed in the company."
     },
     {
       "id": "overtime_saturday",
@@ -859,9 +872,16 @@
       "discriminant": "worked",
       "rule": "src/ccnl_engine/knowledge/agreement/marittimi-industria-armatoriale.json#work_rules.time_supplements.supplement_bands",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify bundle values and collect a text-specific pytest node; no collected test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[level-four-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[level-four-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[quadro-sunday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_eight_hours_on_a_sunday_or_a_holiday[quadro-holiday]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_the_ninth_sunday_hour_is_festive_overtime[day]",
+        "tests/knowledge/ccnl_engine/working_time/test_marittimi_sunday_overtime_text.py::test_the_ninth_sunday_hour_is_festive_overtime[night]"
+      ],
+      "remediation": "Art. 10 cc. 11 and 14: the engine pays the 50% of the quota and does not keep the compensatory rest."
     },
     {
       "id": "termination_notice_apprentice",

@@ -18,6 +18,7 @@ from ccnl_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
+    from ccnl_engine.seniority.definitions import RaisedMaximum
 
 __all__ = ["matured_amount"]
 
@@ -40,6 +41,7 @@ def matured_amount(
     seniority_months: int,
     first_cadence: int,
     cadence: int,
+    raised: RaisedMaximum | None = None,
 ) -> Decimal:
     """Return ``count`` increments, each at the amount of its own month.
 
@@ -50,6 +52,7 @@ def matured_amount(
         seniority_months: Months of service the run counts.
         first_cadence: Months of service of the first increment.
         cadence: Months between two increments.
+        raised: The day an older maximum was raised, if the CCNL says it.
 
     Returns:
         The sum of the amounts in force on the first day of the month each
@@ -61,5 +64,7 @@ def matured_amount(
     for index in range(count):
         due_at = first_cadence + index * cadence
         day = max(_months_before(as_of, seniority_months - due_at), start)
+        if raised is not None and index >= raised.previous_count:
+            day = max(day, raised.raised_on)
         total += series.value_at(day)
     return money(total)

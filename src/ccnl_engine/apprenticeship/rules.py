@@ -53,19 +53,19 @@ def _percentage_track_chain(
 
     Every bundled percentage track declares whether the percentage reduces
     each allowance of its levels (``apprenticeship_pct_relevant``); an
-    allowance in the track's ``whole_elements`` is paid whole.
+    allowance in the track's ``whole_elements`` is paid whole.  The period of
+    100% follows the training: it pays the destination level, whatever the
+    reference level of the percentages.
 
     Returns:
         A tuple of (chain, apprenticeship_pct, None).
     """
-    reference = (
-        ccnl.level_by_code(track.reference_level)
-        if track.reference_level is not None
-        else level
-    )
+    percentage = track.periods[period_index].percentage
+    trained = percentage == 1
+    code = level.code if trained else (track.reference_level or level.code)
     chain = _level_chain(
         ccnl,
-        reference,
+        ccnl.level_by_code(code),
         count,
         roles,
         as_of,
@@ -84,7 +84,22 @@ def _percentage_track_chain(
                 for a, v in chain.allowances
             ),
         )
-    return chain, track.periods[period_index].percentage, None
+    return chain, percentage, None
+
+
+def _without(level: Level, codes: tuple[str, ...]) -> Level:
+    """Return ``level`` without the allowances an apprentice is not owed.
+
+    They leave before their amounts are read: one with no value yet does not
+    stop the run of a worker it is not paid to.
+
+    Returns:
+        The level itself when none of its allowances is in ``codes``.
+    """
+    kept = tuple(a for a in level.fixed_allowances if a.code not in codes)
+    if len(kept) == len(level.fixed_allowances):
+        return level
+    return level.model_copy(update={"fixed_allowances": kept})
 
 
 def _underclass_track_chain(
@@ -106,13 +121,14 @@ def _underclass_track_chain(
     groups of levels (:func:`track_level`); a track with
     ``minimum_by_group`` pays the minimo of the level's group as its base
     (Chimica: "Minimo contrattuale senza I.P.O."), the allowances of the
-    level kept.
+    level kept but the ``excluded_elements`` of the track.
 
     Returns:
         A tuple of (chain, the period's percentage, pay_level_code).
     """
     period = track.periods[period_index]
     paid = track_level(ccnl, track, level, below, worker_category)
+    paid = _without(paid, track.excluded_elements)
     chain = _level_chain(
         ccnl,
         paid,
@@ -128,7 +144,8 @@ def _underclass_track_chain(
             minimum = track.minimum_by_group[track.level_groups[paid.code]]
             chain = replace(chain, base=minimum.value_at(as_of))
     if period.midpoint_to_destination:
-        chain = _midpoint_chain(chain, ccnl, level, roles, as_of, seniority_months)
+        whole = _without(level, track.excluded_elements)
+        chain = _midpoint_chain(chain, ccnl, whole, roles, as_of, seniority_months)
     return chain, period.percentage, paid.code
 
 

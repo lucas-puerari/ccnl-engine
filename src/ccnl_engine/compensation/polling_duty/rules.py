@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from ccnl_engine.absence.policies import DAILY_DIVISORS
+from ccnl_engine.absence.unit.rules import DAILY_DIVISORS
 from ccnl_engine.compensation.sunday_holiday.rules import clause_of, monthly_pay
 from ccnl_engine.variable_pay.reflection.services import run_pay_share
 
@@ -43,7 +43,7 @@ class PollingDutyTerms:
 
 def _divisor(ctx: RunContext) -> Decimal | None:
     basis = ctx.proration.hourly
-    if basis is not None and basis.by_hours:
+    if basis is not None and basis.by_hours and basis.day_divisor is None:
         return None
     work = ctx.contract.ccnl.work_rules
     absence = None if work is None else work.absence_rules

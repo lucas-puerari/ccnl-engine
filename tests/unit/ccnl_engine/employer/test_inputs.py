@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC, date, datetime
+
 import pytest
 
 from ccnl_engine.employer.inputs import (
@@ -95,4 +97,49 @@ def test_inps_sector_is_parsed_and_checked() -> None:
         EmployerProfile(
             headcount=Headcount(5),
             inps_sector="logistica",  # type: ignore[arg-type]
+        )
+
+
+def test_the_days_the_firm_joined_its_funds_are_frozen() -> None:
+    """A mapping of fund codes to dates, empty when nothing is stated."""
+    days = {"fondo_est": date(2026, 3, 1)}
+    profile = EmployerProfile(headcount=Headcount(5), funds_joined_on=days)
+    days.clear()
+    assert dict(profile.funds_joined_on) == {"fondo_est": date(2026, 3, 1)}
+    assert dict(EmployerProfile(headcount=Headcount(5)).funds_joined_on) == {}
+
+
+@pytest.mark.parametrize(
+    "days",
+    [
+        ["fondo_est"],
+        {" ": date(2026, 3, 1)},
+        {1: date(2026, 3, 1)},
+        {"fondo_est": "2026-03-01"},
+        {"fondo_est": datetime(2026, 3, 1, tzinfo=UTC)},
+        {"fondo_est": date(2026, 3, 1), "ebt": None},
+    ],
+    ids=["no-mapping", "blank", "no-code", "text", "datetime", "one-wrong"],
+)
+def test_other_joining_days_are_rejected(days: object) -> None:
+    """The message names the field and what it takes."""
+    with pytest.raises(InvalidInputError) as error:
+        EmployerProfile(headcount=Headcount(5), funds_joined_on=days)  # type: ignore[arg-type]
+    assert str(error.value).startswith(
+        "EmployerProfile.funds_joined_on must map fund codes to dates; got "
+    )
+    assert error.value.field == "EmployerProfile.funds_joined_on"
+    assert error.value.feature == "employer"
+
+
+def test_the_day_of_the_platform_is_a_date() -> None:
+    """None stated, none presented; anything but a date is rejected."""
+    day = date(2026, 2, 10)
+    stated = EmployerProfile(headcount=Headcount(5), platform_presented_on=day)
+    assert stated.platform_presented_on == day
+    assert EmployerProfile(headcount=Headcount(5)).platform_presented_on is None
+    with pytest.raises(InvalidInputError, match="platform_presented_on"):
+        EmployerProfile(
+            headcount=Headcount(5),
+            platform_presented_on="2026-02-10",  # type: ignore[arg-type]
         )

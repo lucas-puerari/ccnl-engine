@@ -1,4 +1,4 @@
-"""The facts a sickness episode lacks: its fixed term, who pays, how much."""
+"""The facts a sickness episode lacks."""
 
 from __future__ import annotations
 

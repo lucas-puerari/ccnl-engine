@@ -11,6 +11,12 @@ January 2026, a day of pay is a 26th of the month: OV1 1,719.11 / 26 =
 66.1196, half 33.0598 -> 33.06, 10% 6.6120 -> 6.61, four hours 1,719.11 x 4 /
 168 = 40.93; OV2 1,523.14 / 26 = 58.5823, half 29.29, 10% 5.86, four hours
 36.27.  Each fine below is 50.00, above every cap.
+
+Art. 15 (PDF p. 503): "per retribuzione si intende la media mensile dei guadagni
+globali percepiti nei dodici mesi precedenti".  OV1 without the third element and
+with 1,000.00 of average commissions: 2,717.04 / 26 = 104.5015 a day, a tenth
+10.45; half, 52.25, is above the 40.88 of the law, on the base pay (art. 7 c. 4),
+which is withheld.
 """
 
 from __future__ import annotations
@@ -20,7 +26,10 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine import PeriodFacts
 from ccnl_engine.events import DisciplinaryFineEvent
+from ccnl_engine.inputs import CommissionFacts, EmploymentPeriod
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 from tests.knowledge.ccnl_engine.support import regular_period
 
 
@@ -60,3 +69,28 @@ def test_the_other_levels_keep_the_four_hours_of_the_law() -> None:
 
     assert decision.amount == Decimal("42.47")
     assert "ccnl_cap" not in decision.inputs
+
+
+@pytest.mark.census("commercio-confcommercio")
+@pytest.mark.parametrize(
+    ("absence", "withheld", "cap"),
+    [(False, "40.88", "52.25"), (True, "10.45", "10.45")],
+    ids=["other", "absence"],
+)
+def test_the_day_of_pay_holds_the_commissions(
+    *, absence: bool, withheld: str, cap: str
+) -> None:
+    """The average of the twelve months before is in the day of art. 15."""
+    result = commercio_run(
+        DisciplinaryFineEvent(date(2026, 1, 15), Decimal(50), absence),
+        month=1,
+        level_code="OV1",
+        employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+        facts=PeriodFacts(
+            commission=CommissionFacts(twelve_month_average=Decimal(1000))
+        ),
+    )
+    (decision,) = (d for d in result.decisions if d.capability == "disciplinary_fine")
+
+    assert decision.amount == Decimal(withheld)
+    assert decision.inputs["ccnl_cap"] == Decimal(cap)

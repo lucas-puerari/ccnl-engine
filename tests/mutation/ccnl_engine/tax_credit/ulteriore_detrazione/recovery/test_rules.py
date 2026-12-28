@@ -53,7 +53,7 @@ def _year() -> CompetenceYearResult:
     """C3 at 33 of 40 hours: about 20,950 EUR of taxable, 1,000 EUR deduction.
 
     144 absence hours on the tredicesima payslip, the conguaglio, bring the
-    final taxable income to 19,639.09 EUR: not above 20,000 EUR, so the
+    final taxable income to 19,829.55 EUR: not above 20,000 EUR, so the
     deduction is not due (c. 6) and the somma esente is (c. 4).
 
     Returns:
@@ -102,28 +102,26 @@ class TestConguaglioRecovery:
         assert expected == Decimal("999.98")
         assert before.net == expected
 
-    def test_excess_is_recovered_in_ten_installments(self) -> None:
-        """The excess opens a ten installment plan, the first one on the payslip."""
-        last = _year().period_results[-1]
-        before = _year().period_results[-2].closing_state.cash.ulteriore_detrazione
-        excess = before.net
-        (obligation,) = last.closing_state.cash.obligations.recoveries
-        assert obligation.tax_year == 2026
-        assert obligation.plan.kind == ULTERIORE_RECOVERY
-        assert obligation.plan.original_amount == excess
-        assert obligation.plan.installment_amount == money(excess / 10)
-        assert obligation.plan.residual == excess - money(excess / 10)
-        account = last.closing_state.cash.ulteriore_detrazione
-        assert account.net == _ZERO
-        assert account.due == _ZERO
+    def test_the_somma_esente_leaves_nothing_to_put_off(self) -> None:
+        """999.98 less the somma of 19,829.55 x 4.8% = 951.82: 48.16, under 60 EUR.
 
-    def test_irpef_of_the_year_is_withheld_or_deferred(self) -> None:
-        """IRPEF withheld plus the nine deferred installments is the oracle net."""
+        AdE circ. 4/E/2025 par. 1.2, p. 18: "effettuando la compensazione tra le
+        somme a debito e quelle a credito".
+        """
         last = _year().period_results[-1]
-        final = last.closing_state.cash
-        (obligation,) = last.closing_state.cash.obligations.recoveries
-        settled = final.tax.irpef + obligation.plan.residual
-        assert abs(settled - net_irpef(final.earnings.taxable)) <= Decimal("0.01")
+        cash = last.closing_state.cash
+        assert cash.somma_esente.net == money(cash.earnings.taxable * Decimal("0.048"))
+        assert cash.somma_esente.net == Decimal("951.82")
+        assert cash.obligations.recoveries == ()
+        assert cash.ulteriore_detrazione.net == _ZERO
+        assert cash.ulteriore_detrazione.due == _ZERO
+
+    def test_irpef_of_the_year_is_withheld(self) -> None:
+        """The conguaglio closes the year on the oracle net."""
+        final = _year().period_results[-1].closing_state.cash
+        assert abs(final.tax.irpef - net_irpef(final.earnings.taxable)) <= Decimal(
+            "0.01"
+        )
 
 
 @cache

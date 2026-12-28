@@ -7,17 +7,15 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 from ccnl_engine.employment.fact.category.rules import CATEGORY_FACT
 from ccnl_engine.sickness.day.rules import SickDayKind
-from ccnl_engine.sickness.holiday.rules import covered_target_holidays
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
     from datetime import date
 
     from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.calendar.holiday.models import NationalHolidays
-    from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.sickness.day.rules import SickDaySegment
+    from ccnl_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["HOLIDAY_CATEGORY_UNKNOWN", "category_holidays", "holiday_category_issue"]
 
@@ -30,11 +28,14 @@ _PAID = frozenset({SickDayKind.CARENZA, SickDayKind.INDEMNIFIED})
 def category_holidays(
     ccnl: CCNL,
     category: WorkerCategory | None,
-    calendar: NationalHolidays,
-    year: int,
-    employer: EmployerProfile,
+    covered: Callable[[SicknessRules], frozenset[date]],
 ) -> frozenset[date]:
     """Return the holidays the sickness rules of some categories cover alone.
+
+    Args:
+        ccnl: The CCNL of the worker.
+        category: The category of the worker, ``None`` when unknown.
+        covered: The holidays of the run some sickness rules cover.
 
     Returns:
         The days a holiday target of ``sickness_rules_by_category`` covers
@@ -43,14 +44,11 @@ def category_holidays(
     work = ccnl.work_rules
     if category is not None or work is None:
         return frozenset()
-    general = None if work.sickness_rules is None else work.sickness_rules.holiday
-    covered: frozenset[date] = frozenset().union(
-        *(
-            covered_target_holidays(rules.holiday, calendar, year, employer)
-            for rules in work.sickness_rules_by_category.values()
-        )
+    general = work.sickness_rules
+    days: frozenset[date] = frozenset().union(
+        *(covered(rules) for rules in work.sickness_rules_by_category.values())
     )
-    return covered - covered_target_holidays(general, calendar, year, employer)
+    return days if general is None else days - covered(general)
 
 
 def holiday_category_issue(

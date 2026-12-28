@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
     from ccnl_engine.default.models import FieldDefault
 
-__all__ = ["FROM_CCNL", "OCCASIONAL", "OVERTIME_DEFAULTS"]
+__all__ = ["FROM_CCNL", "OCCASIONAL", "OVERTIME_DEFAULTS", "third_shift_week"]
 
 OCCASIONAL = (
     "occasional work, out of the TFR where the CCNL is silent, with the notice "
@@ -22,8 +22,27 @@ FROM_CCNL = (
     "sets none the engine applies, the event is rejected"
 )
 
+
+def third_shift_week(feature: str) -> FieldDefault:
+    """Return the default of ``third_shift_week`` on the events of ``feature``.
+
+    Returns:
+        A reported fact, for the CCNL that has another hour in that week.
+    """
+    return requires_fact(
+        feature,
+        "event.third_shift_week",
+        FactEnforcement.REPORTED,
+        "the hour of the other weeks, with the notice third_shift_week_unknown "
+        "where the CCNL has another one in the week of the third shift (Area "
+        "comunicazione arts. 25 and 60: the month over 156)",
+    )
+
+
 #: Classification of the yearly facts of an overtime event.
 OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
+    "CallBackEvent.at_night": absence_is_fact("a call answered by day"),
+    "SeparateWorkEvent.time": absence_is_fact("work done by day"),
     "OvertimeEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "OvertimeEvent.non_occasional": absence_is_fact(OCCASIONAL),
     "OvertimeEvent.banked": absence_is_fact(
@@ -69,8 +88,11 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "unknown turnista status: the overtime takes the bands of the non "
         "turnisti; an event in the regime of the quote esenti in a firm up to "
-        "the CCNL headcount has a missing_fact in_periodic_shift",
+        "the CCNL headcount has a missing_fact in_periodic_shift, and overtime "
+        "the CCNL pays at another rate to the turnisti (Telecomunicazioni art. "
+        "30, at night) the issue overtime_shift_status_unknown",
     ),
+    "OvertimeEvent.third_shift_week": third_shift_week("overtime"),
     "OvertimeEvent.supplementary_hours_before": requires_fact(
         "overtime",
         "event.supplementary_hours_before",
@@ -83,7 +105,7 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "overtime",
         "event.weekly_supplementary_hours_before",
         FactEnforcement.REPORTED,
-        "no supplementary hours of the week in an earlier run: where a CCNL "
+        "no extra hours of the week in an earlier run: where a CCNL "
         "pays the premium from a later hour of the week, a week that starts in "
         "the month before has the notice overtime_supplementary_week_unknown",
     ),

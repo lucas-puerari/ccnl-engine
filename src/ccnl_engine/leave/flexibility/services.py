@@ -74,10 +74,13 @@ def accrue_weeks(
         The account with each week's hours credited to its programme year;
         the balance is inexact when the programme month is unstated.
     """
+    month = flex.programme_month(month)
     for event in events:
         if not isinstance(event, FlexibilityWeekEvent):
             continue
-        hours = flex.hours_for(event.hours_worked, event.programme_hours)
+        hours = flex.hours_for(
+            event.hours_worked, event.programme_hours, event.programme_weeks
+        )
         year = programme_year(event.event_date, month)
         account = account.credited(
             _BUCKET, year, hours * _TWELVE, exact=month is not None
@@ -117,6 +120,7 @@ def flexibility_payout(
         premium of ``terms``; ``None`` when none is due or the programme
         month is unstated.
     """
+    month = flex.programme_month(month)
     if month is None:
         return None
     due = tuple(

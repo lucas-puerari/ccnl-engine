@@ -37,6 +37,10 @@ class SicknessEpisode:
         started_on: First day of illness.
         ended_on: Last day of illness on the certificates known so far.  A
             later run may pass a later day when the illness is extended.
+        same_episode_certified_on: Date the same-illness classification was
+            certified, for an extended single-episode comporto. ``None`` keeps
+            the ordinary limit; a certificate after the ordinary limit does not
+            qualify.
         certified_until: Last day known when the episode was recorded; ``None``
             for legacy states or caller events. May exceed ``ended_on`` when
             the recorded episode was cut at the end of a run.
@@ -48,7 +52,12 @@ class SicknessEpisode:
             stay or day hospital, sickness during a certified pregnancy, or
             one of the diseases the CCNL lists; for Commercio, Art. 187: a
             hospital stay, day hospital or dialysis, an initial prognosis of
-            at least 12 days, the listed diseases, or a pregnancy); ``None``
+            at least 12 days, the listed diseases, or a pregnancy; for
+            Logistica, Art. 54 bis: a first prognosis of at least 7 days, a
+            hospital stay, the listed diseases, a start not next to a
+            non-working day, a worker the article does not name, or a company
+            without the check with the unions, and for a member of a
+            cooperative, art. 63 A c. 15: a day hospital or dialysis); ``None``
             when not stated.  Read only by a CCNL that reduces short
             absences or the carenza by event, when the reduction could
             apply.
@@ -111,16 +120,46 @@ class SicknessEpisode:
             the illness started; ``None`` when there were none.  Read only by
             a CCNL that reduces its treatment by them (Edilizia ANCE Art. 26:
             1/173 of the treatment for each hour).
+        thermal_cure: Whether the absence is a prescribed cycle of thermal
+            cures, which the CCNL pays apart (Logistica art. 63 E: 90%).
+        missed_check_on: Day of a medical check that did not find the worker
+            at home, without a justified reason; read by a CCNL that takes
+            the treatment away for it (Edilizia ANCE art. 98), an error for
+            another.  The pay of the days of an earlier run is not taken back.
+        checked_until: Last day of the illness an earlier check confirmed,
+            whose pay is kept; read with ``missed_check_on``.
+        wage_guarantee_net: Pay the worker would have had, not ill, for the
+            sick days of the month of the run the CCNL pays, while a cassa
+            integrazione or a contratto di solidarietà reduced the hours: the
+            hours to work and the integrazione salariale, net of the
+            contributions of the worker and before the income tax.  The
+            engine cannot know of a cassa integrazione by itself: ``None``
+            means there was none, and the ordinary sick pay is due.  It is an
+            amount of one run: state it anew in each month of the illness.
+            Not for a suspension at zero hours, whose integrazione salariale
+            takes the place of the INPS indemnity and of the top-up (D.Lgs.
+            148/2015 art. 3 c. 7): those days are no episode of the run.  An
+            error for a CCNL without such a clause.
+        during_notice: Whether the illness started while the worker worked the
+            notice of the end of the employment; ``None`` when not stated.
+            Read only by a CCNL that pays it apart (Unimatica-Confapi).
+        in_wage_guarantee: Whether a cassa integrazione reduces the hours of the
+            department on the sick days, read by a CCNL that then owes a share
+            of its sick pay (Unionchimica art. 45 B: 80%), an error for
+            another.  ``None`` pays the ordinary sick pay, with a notice where
+            the CCNL has the clause.  Not for a suspension at zero hours, as
+            above.
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
-            date, ``short_absence_exempt`` is not a bool,
+            date, ``short_absence_exempt`` or ``in_wage_guarantee`` is not a bool,
             ``prior_worked_days`` is not an int in [0, 366], ``inps_base``
             is not an :class:`InpsSicknessBase` or a
             :class:`SpettacoloSicknessBase`, ``agricultural_days`` is not an
             :class:`AgriculturalDays`,
             ``unjustified_absence_hours_before`` is not a non-negative
-            :class:`~decimal.Decimal`, ``certified_until`` is not a date or
+            :class:`~decimal.Decimal`, nor ``wage_guarantee_net``,
+            ``certified_until`` is not a date or
             precedes ``ended_on``, the episode ends before it starts or
             continues itself.
     """
@@ -144,7 +183,14 @@ class SicknessEpisode:
     inps_recognized: bool | None = None
     contractual_daily_wage_by_year: dict[int, Decimal] | None = None
     certified_until: date | None = None
+    same_episode_certified_on: date | None = None
     unjustified_absence_hours_before: Decimal | None = None
+    thermal_cure: bool = False
+    missed_check_on: date | None = None
+    checked_until: date | None = None
+    wage_guarantee_net: Decimal | None = None
+    during_notice: bool | None = None
+    in_wage_guarantee: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)
@@ -200,6 +246,8 @@ class SicknessEpisode:
         excluded = self.excluded_comporto_days
         if excluded is not None:
             excluded = tuple(d for d in excluded if d <= day)
+        missed = self.missed_check_on
+        known_missed = missed is not None and missed <= day
         return replace(
             self,
             ended_on=day,
@@ -207,6 +255,8 @@ class SicknessEpisode:
             hospital_stays=_cut(self.hospital_stays, day),
             convalescence=_cut(self.convalescence, day),
             excluded_comporto_days=excluded,
+            missed_check_on=missed if known_missed else None,
+            checked_until=self.checked_until if known_missed else None,
         )
 
     def before(self, day: date) -> SicknessEpisode | None:

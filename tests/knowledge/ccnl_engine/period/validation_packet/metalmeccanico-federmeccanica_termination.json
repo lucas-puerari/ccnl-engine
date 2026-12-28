@@ -8,7 +8,7 @@
   "provenance": {
     "source": "April 2026 payslip computed by PagheOpen 02.80.34 (open-source payroll software, run locally without network) on the inputs of this packet, after January, February and March with the same facts; termination date set on the worker, IRPEF conguaglio at the termination accepted; exported as JSON from its CEDOLINO and CEDOLINO_ELEMENTO tables (sheets: month, thirteenth, TFR).",
     "obtained_on": "2026-12-11",
-    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine or its bundle. Same settings as the ordinary month packet (INPS employer rate 29.06%). It computes no INAIL premium per payslip and has no m\u00e8taSalute, so employer_contributions and employer_cost stay pending.",
+    "independence": "Independent software with its own CCNL, INPS and tax tables, not derived from ccnl-engine or its bundle. Same settings as the ordinary month packet: the INPS employer rate of 29.06% is its own row of 2019 for the industry, chosen by us because its row of 2020 (38.55%) adds the worker's share by mistake. It computes no INAIL premium per payslip and has no m\u00e8taSalute and no MetApprendo.",
     "anonymisation": "Synthetic worker and employer: no personal data.",
     "retention": "The exported payslip is kept by the maintainer outside the repository; the packet pins it by SHA-256."
   },
@@ -43,7 +43,8 @@
       "revaluations": "0.00",
       "advances": "0.00"
     },
-    "opening": "zero_balances_at_january"
+    "opening": "zero_balances_at_january",
+    "leave_carried": "none"
   },
   "outputs": [
     {
@@ -57,70 +58,70 @@
     },
     {
       "output": "gross",
-      "value": "2877.68",
+      "value": "3975.52",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 3863.85 = month 2158.26 + thirteenth rateo 719.42 (4/12, equal in both) + residual leave 986.17 (ferie 6.67 days 553.68, ROL 3.61 days 299.67, ex festivit\u00e0 1.60 days 132.82, each at 1/26 of the monthly pay). The engine pays no Federmeccanica residual leave: Art. 10 Sez. IV Tit. III pays it at the 'retribuzione giornaliera globale di fatto' and no clause sets that daily quota (blocker termination_residual_leave)"
+      "explanation": "Provider 3863.85 = month 2158.26 + thirteenth rateo 719.42 (4/12, equal in both) + residual leave 986.17. The leave left is the same in both: ferie 6.67 days (4/12 of 20), permits 34.67 hours (4/12 of 104). The permits are equal: engine 432.48 at 1/173 an hour, provider 432.49 (ROL 299.67, ex festivit\u00e0 132.82). The ferie differ by 111.68 for the daily quota alone: engine 665.36 at 1/21.625 of the monthly pay (99.80), provider 553.68 at 1/26 (83.01). The 20 days a year are days of a five-day week (Art. 10 Sez. IV Tit. III, four weeks), and 1/26 is the quota of a six-day week: the provider pays 6.67 of its days for ferie worth 8.02 of them"
     },
     {
       "output": "employee_contributions",
-      "value": "273.12",
+      "value": "377.32",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 366.60 (298.37 on the month sheet, 68.23 on the thirteenth). The residual leave adds 93.59 (9.49% of 986.17); the remaining -0.11 is the provider rounding each sheet's base to the euro"
+      "explanation": "Provider 366.60 (298.37 on the month sheet, 68.23 on the thirteenth). Same rate 9.49% on bases rounded to the euro: engine 3976, provider 3144 + 719 = 3863. The 113 between them are the 111.67 of residual leave and 1.33 of rounding: 10.72"
     },
     {
       "output": "employer_contributions",
-      "value": "837.65",
-      "perimeter": "INPS contributions (836.35) and m\u00e8taSalute solidarity (1.30) due by the employer for the run (INAIL excluded)",
+      "value": "1156.73",
+      "perimeter": "INPS contributions (1155.43) and m\u00e8taSalute solidarity (1.30) due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending",
-      "explanation": "Not compared: the provider has no m\u00e8taSalute (1.30 solidarity in the engine value) and INAIL is outside both. Provider INPS 1122.59 = engine INPS 836.35 + 286.58 on the residual leave (29.06% of 986.17) - 0.34 of rounding of the bases to the euro"
+      "result": "explained_difference",
+      "explanation": "Provider INPS 1122.59 (913.65 on 3144 and 208.94 on 719), engine 1156.73: 34.14 more. 32.84 is the same 29.06% on 3976 in place of 3863, the 113 of base explained for the worker's contributions. The provider does not compute the other 1.30, the 10% solidarity on the m\u00e8taSalute premium: it rests on our sources alone. INAIL is outside both"
     },
     {
       "output": "tax",
-      "value": "542.47",
+      "value": "783.23",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 1069.07 withheld = IRPEF on the thirteenth 149.77 + conguaglio 804.20 (annual net IRPEF 1509.52 less 705.32 withheld) + regional surtax saldo 2026 115.10 (1.23% of its annual taxable). Of the 526.60 gap, 216.30 is the tax on the residual leave the engine does not pay (IRPEF 205.32 at 23%, surtax 10.98) and 310.30 the January-March path: the engine plan knows the termination and withholds 865.85 on the 120-day work deduction, the provider 555.55 as an open-ended employment; the conguaglio takes the gap back. On the common income both settle net IRPEF 1304.20 (1946.94 gross less the work deduction 642.74 for 120 days) and trattamento integrativo 394.52"
+      "explanation": "Provider 1069.07 withheld = IRPEF on the thirteenth 149.77 + conguaglio 804.20 (annual net IRPEF 1509.52 less 705.32 withheld) + regional surtax saldo 2026 115.10. Engine 666.89 of IRPEF + 116.34 of surtax. The taxable income of the engine is 100.95 higher (111.67 of leave less 10.72 of INPS): IRPEF +23.22 at 23%, surtax +1.24 at 1.23%. The other -310.30 is the January-March path: the engine plan knows the termination and withholds 865.85 on the 120-day work deduction, the provider 555.55 as an open-ended employment, and the conguaglio takes the gap back. Over the year net IRPEF is 1532.74 against 1509.52"
     },
     {
       "output": "net",
-      "value": "2285.73",
+      "value": "3086.30",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 2822.70 (2321.28 month sheet + 501.42 thirteenth; the TFR sheet, net 602.79, is outside the run in both). Gap 536.97 = residual leave 986.17 - its INPS 93.48 - tax 526.60 + trattamento integrativo paid at the conguaglio by the provider (394.52) against 98.63 monthly in the engine (+295.89) - the somma esente 125.01 the engine grants (L. 207/2024 c. 4-5, AdE circ. 4/E/2025: 4.8% on the income annualised over 120 days) and the provider does not"
+      "explanation": "Provider 2822.70 (2321.28 month sheet + 501.42 thirteenth; the TFR sheet, net 602.79, is outside the run in both). Gap +263.60 = gross 111.67 - INPS 10.72 + tax 285.84 - trattamento integrativo paid at the conguaglio by the provider (394.52) against 98.63 monthly in the engine (295.89) + the somma esente 172.70 the engine grants (L. 207/2024 c. 4-5, AdE circ. 4/E/2025: 4.8% on the income annualised over 120 days) and the provider does not"
     },
     {
       "output": "tfr",
-      "value": "198.77",
+      "value": "274.60",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
       "result": "explained_difference",
-      "explanation": "Provider 244.70 against 198.77. Back-solved from the provider's TFRSPETTANTE (x / 13.5 - 0.5% x = 244.70), its TFR base is 3542.60: the month and the thirteenth plus 664.92 of the 986.17 residual leave, which the engine does not pay. January to March accrue 149.08 a month in both"
+      "explanation": "Provider 244.70 (TFRSPETTANTE 244.698 in the export). It is (3863.85 - 299.67) / 13.5 - 0.5% of the INPS base of 3863 = 244.698: the provider keeps the ferie and the ex festivit\u00e0 left in the TFR base and leaves out its ROL, 299.67; leaving out any other element of the payslip gives another value. The CCNL leaves out only the pay of the work beyond the normal hours (Sez. IV Tit. VIII art. 5, declaration, p. 193), so the engine takes the whole gross: 3975.52 / 13.5 - 0.5% of 3976 = 274.60. Of the gap of 29.90, 22.20 is the ROL (299.67 / 13.5) and 7.71 the higher ferie quota of the engine (111.67 / 13.5 less 0.5% of 113), less 0.01 of rounding. January to March accrue 149.08 a month in both"
     },
     {
       "output": "employer_cost",
-      "value": "3927.10",
-      "perimeter": "Gross pay, employer INPS, m\u00e8taSalute solidarity and 13.00 fund premium and TFR accrual of the run (INAIL excluded)",
+      "value": "5421.35",
+      "perimeter": "Gross pay, employer INPS, m\u00e8taSalute solidarity and 13.00 fund premium, MetApprendo 1.50 and TFR accrual of the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
-      "result": "pending",
-      "explanation": "Not compared: the provider has no m\u00e8taSalute (13.00 premium, 1.30 solidarity). Provider 5231.14 = gross 3863.85 + INPS 1122.59 + TFR 244.70; the gap of 1304.04 is the residual leave 986.17, its INPS 286.58 and TFR 45.93, less 0.34 of rounding and the 14.30 of m\u00e8taSalute"
+      "result": "explained_difference",
+      "explanation": "Provider total by components, it stores none: 5231.14 = gross 3863.85 + INPS 1122.59 + TFR 244.70. The engine is 190.21 higher: gross 111.67, INPS 32.84 and TFR 29.90, each explained in its own total, and 15.80 the provider does not compute. The 15.80 (m\u00e8taSalute premium 13.00 and solidarity 1.30, MetApprendo 1.50) rests on our sources alone: no independent figure confirms it. INAIL is outside both"
     }
   ],
   "assumptions": {
-    "residual_leave": "The engine pays no Federmeccanica residual leave until the CCNL sets the daily quota; the gaps it leaves are stated per output."
+    "residual_leave": "No clause sets the daily quota of the ferie left at the end: our reading is 1/21.625 of the monthly pay, five days a week (173 hours / 8), and 1/173 an hour for the permits. The provider's quota, 1/26, is the other reading: 111.68 less in this packet."
   },
   "provider_status": "reconciled",
   "provider": {
@@ -130,19 +131,18 @@
       "employee_contributions": "366.60",
       "tax": "1069.07",
       "net": "2822.70",
-      "tfr": "244.70"
+      "tfr": "244.70",
+      "employer_contributions": "1122.59",
+      "employer_cost": "5231.14"
     },
-    "pending": [
-      "employer_contributions",
-      "employer_cost"
-    ],
+    "pending": [],
     "progressivi": {
       "opening": "zero_balances_at_january: no INPS base of other employers, no recovery, no surtax of 2025, no leave carried from 2025",
       "jan_mar": "January to March computed in PagheOpen with the same inputs as open-ended months, before the termination was set",
       "april": "compared run, last of the employment, termination on 2026-04-30; the engine pays it on 2026-04-28, the provider stores no payment date"
     },
     "excluded_items": [
-      "INAIL premium and m\u00e8taSalute are not computed by the provider",
+      "INAIL premium, m\u00e8taSalute and MetApprendo are not computed by the provider: 15.80 of the employer cost rests on our sources alone",
       "TFR settlement 691.94 (the 2026 accruals, without the 2025 fund of the inputs, which the provider does not hold): the engine pays no TFR in the run"
     ],
     "perimeter": {
@@ -151,7 +151,9 @@
       "employee_contributions": "INPS contributions withheld on the month and thirteenth sheets",
       "tax": "IRPEF of the thirteenth, IRPEF conguaglio and regional surtax saldo 2026 withheld, before tax credits",
       "net": "Net of the month and thirteenth sheets; the TFR settlement sheet (net 602.79, substitute tax 89.15) excluded",
-      "tfr": "TFR accrued in April (TFRSPETTANTE)"
+      "tfr": "TFR accrued in April (TFRSPETTANTE)",
+      "employer_contributions": "INPS of the employer on the month and thirteenth sheets, without m\u00e8taSalute and INAIL",
+      "employer_cost": "Gross, employer INPS and TFR of the run added from its sheets; no m\u00e8taSalute, MetApprendo or INAIL"
     },
     "tolerances": {
       "base_salary": "0.01",
@@ -159,19 +161,22 @@
       "employee_contributions": "0.01",
       "tax": "0.01",
       "net": "0.01",
-      "tfr": "0.01"
+      "tfr": "0.01",
+      "employer_contributions": "0.01",
+      "employer_cost": "0.01"
     },
     "date": "2026-12-11",
     "reason": "Same synthetic inputs computed by an independent payroll program",
-    "closure_evidence": "Base salary and thirteenth rateo (719.42) within 0.01; residual leave 986.17 against none; annual net IRPEF 1509.52 against 1304.20 (205.32 on the leave); every other gap decomposed per output",
+    "closure_evidence": "Base salary, thirteenth rateo (719.42), leave left (6.67 days, 34.67 hours) and pay of the permits (432.48) within 0.01; the ferie at 1/21.625 against 1/26 (+111.68); annual net IRPEF 1532.74 against 1509.52 (23.22 on that gap); the TFR of the provider reproduced to the thousandth (244.698) with its ROL out of the base; every other gap decomposed per output",
     "artifact_sha256": "cfb408184b966914f6bf689b98e3f432bd93648dff6ba98826890370277cf390",
     "provider_version": "PagheOpen 02.80.34"
   },
   "review": {
-    "reviewer": "claude-opus-5-5",
-    "date": "2026-12-11",
+    "reviewer": "claude-opus-5-6",
+    "date": "2026-12-23",
     "owner": "maintainer",
-    "review_by": "2027-06-11"
+    "review_by": "2027-06-23",
+    "rewritten_because": "The residual leave is now paid: the packet states that no leave comes from 2025, and MetApprendo, 1.50 a year from the employer in April (Sez. IV Tit. V art. 7), is in the cost; the employer totals are explained by components, 15.80 of the cost on our sources alone"
   },
   "versions": {
     "engine": "0.6.0",

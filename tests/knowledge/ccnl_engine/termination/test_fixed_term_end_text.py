@@ -33,8 +33,9 @@ September: one month (16 August - 15 September) and 15 days, 1 + 15/30 =
   1,599.60.
 - Collective catering, arts. 96-97 of the same text: level 4 stays at EUR
   1,652.69 to August 2026; 1,652.69 x 14 / 12 x 1.5 = 2,892.2075, EUR 2,892.21;
-  the half 1,446.10375, EUR 1,446.10, without the 8% of art. 95, of the
-  Pubblici Esercizi alone.
+  a seasonal business adds the 8% of art. 95 (declared reading), 1,652.69 x 8%
+  = 132.2152, EUR 132.22: (1,652.69 + 132.22) x 14 / 12 x 1.5 = 3,123.5925,
+  EUR 3,123.59; the half of art. 96, 1,561.79625, EUR 1,561.80.
 """
 
 from __future__ import annotations
@@ -201,10 +202,20 @@ def test_collective_catering_pays_the_term_left() -> None:
 
 
 @pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
+def test_collective_catering_pays_the_season_left_with_its_supplement() -> None:
+    """Arts. 95 and 97 c. 1: the pay the worker would have had, 8% included."""
+    result = _run(
+        _CATERING, just_cause=False, options={"seasonal_business": "seasonal"}
+    )
+
+    assert _end(result) == ("fixed_term_end_indemnity_due", Decimal("3123.59"))
+
+
+@pytest.mark.census("pubblici-esercizi-fipe-angem-ristorazione-collettiva")
 @pytest.mark.parametrize(
     ("business", "expected"),
     [
-        ("seasonal", ("fixed_term_end_indemnity_due", "1446.10")),
+        ("seasonal", ("fixed_term_end_indemnity_due", "1561.80")),
         ("ordinary", ("fixed_term_end_not_owed", "0")),
     ],
     ids=["seasonal", "ordinary"],

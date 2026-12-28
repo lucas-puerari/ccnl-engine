@@ -46,42 +46,42 @@
   "seniority_checks": [
     {
       "level_code": "I",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     },
     {
       "level_code": "II",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     },
     {
       "level_code": "III",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     },
     {
       "level_code": "IV",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     },
     {
       "level_code": "V",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     },
     {
       "level_code": "VI",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     },
     {
       "level_code": "VII",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     },
     {
       "level_code": "VIII",
-      "as_of": "2023-09-01",
+      "as_of": "2024-01-01",
       "expected_amount": "0.00"
     }
   ],

@@ -39,8 +39,8 @@ from ccnl_engine.variable_pay.benefit.handlers import fringe_threshold_of
 from ccnl_engine.variable_pay.loaders import load_variable_pay_rules
 from ccnl_engine.variable_pay.travel.handlers import (
     TravelAllowanceAssessment,
-    _discounted_daily,
 )
+from ccnl_engine.variable_pay.travel.rules import discounted_daily
 from ccnl_engine.variable_pay.travel.terms import TravelTerms
 from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
 from scripts.provenance.rules import KNOWLEDGE_DIR
@@ -460,6 +460,7 @@ def _studi_terms() -> TravelTerms:
     )
 
 
+@pytest.mark.census("studi-professionali-confprofessioni")
 @pytest.mark.parametrize(
     ("hours", "days", "habitual", "over_month", "amount"),
     [
@@ -497,7 +498,7 @@ def test_no_discount_preserves_the_ccnl_daily_rate() -> None:
     """Without a discount the daily rate is not rounded before the block total."""
     rules = _studi_terms().rules
     assert rules is not None
-    assert _discounted_daily(_trip(), rules, Decimal("15.005")) == Decimal("15.005")
+    assert discounted_daily(_trip(), rules, Decimal("15.005")) == Decimal("15.005")
 
 
 def test_discount_flags_are_recorded_with_the_paid_amount() -> None:

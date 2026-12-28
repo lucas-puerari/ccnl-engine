@@ -64,7 +64,7 @@ def test_each_ruleset_is_tagged_by_the_loader_that_read_it() -> None:
 
     assert kinds["ccnl/metalmeccanico-federmeccanica"] == (
         RulesetKind.CCNL,
-        RulesetReadiness.REVIEWED,
+        RulesetReadiness.AI_VERIFIED,
     )
     assert kinds["tax/2026/industria"] == (RulesetKind.TAX, None)
     assert kinds["inps/2026/industria"] == (RulesetKind.INPS, None)
@@ -84,9 +84,7 @@ def test_a_ccnl_without_identity_is_not_reported_and_fails_closed() -> None:
 
     assert all(r.kind is not RulesetKind.CCNL for r in result.rulesets)
     readiness = [
-        b.detail
-        for b in result.blockers
-        if b.code is BlockerCode.RULESET_NOT_PRODUCTION
+        b.detail for b in result.blockers if b.code is BlockerCode.RULESET_NOT_VERIFIED
     ]
     assert readiness == [NO_TRACKED_READINESS]
 
@@ -116,7 +114,7 @@ def test_a_year_without_somma_esente_reports_no_somma_ruleset() -> None:
 
 
 class _ReviewDueRepository(PromotedRepository):
-    """Bundled rules whose CCNL, read as production, records another review date."""
+    """Bundled rules whose AI-verified CCNL has another review date."""
 
     def __init__(self, review_due: date) -> None:
         super().__init__(_METALMECCANICO)
@@ -137,13 +135,11 @@ class _ReviewDueRepository(PromotedRepository):
 
 def _readiness_details(result: PeriodResult) -> list[str]:
     return [
-        b.detail
-        for b in result.blockers
-        if b.code is BlockerCode.RULESET_NOT_PRODUCTION
+        b.detail for b in result.blockers if b.code is BlockerCode.RULESET_NOT_VERIFIED
     ]
 
 
-def test_a_production_ccnl_past_its_review_date_is_not_production() -> None:
+def test_an_ai_verified_ccnl_past_review_date_is_blocked() -> None:
     """A review due the day before the payment blocks the operational run."""
     repo = _ReviewDueRepository(date(2026, 3, 26))
 
@@ -153,7 +149,7 @@ def test_a_production_ccnl_past_its_review_date_is_not_production() -> None:
     assert _readiness_details(operational) == ["ccnl/metalmeccanico-federmeccanica"]
     assert _readiness_details(simulated) == []
     (ccnl,) = [r for r in operational.rulesets if r.kind is RulesetKind.CCNL]
-    assert ccnl.readiness is RulesetReadiness.PRODUCTION
+    assert ccnl.readiness is RulesetReadiness.AI_VERIFIED
     assert ccnl.review_due == date(2026, 3, 26)
 
 
@@ -165,23 +161,19 @@ def test_a_review_due_on_or_after_the_payment_keeps_the_tier(review_due: date) -
     assert _readiness_details(result) == []
 
 
-def test_no_bundled_production_ccnl_is_past_its_review_date_in_2026() -> None:
-    """Every candidate for production records a review date later than 2026.
-
-    A ``reviewed`` CCNL is monitored from the start, so the check covers it
-    with the ``production`` ones (none today: none is complete yet).
-    """
+def test_no_bundled_verified_ccnl_is_past_its_review_date_in_2026() -> None:
+    """Every verified CCNL records a review date later than 2026."""
     repo = BundledKnowledgeRepository()
-    tiers = {RulesetReadiness.REVIEWED, RulesetReadiness.PRODUCTION}
-    production = [
+    tiers = {RulesetReadiness.AI_VERIFIED, RulesetReadiness.HUMAN_VERIFIED}
+    verified = [
         inspect_ruleset(repo, summary.ccnl_id)
         for summary in list_contracts(repo)
         if summary.readiness in tiers
     ]
 
-    assert production
+    assert verified
     assert [
         r.id
-        for r in production
+        for r in verified
         if r.review_due is None or r.review_overdue(date(2026, 12, 31))
     ] == []

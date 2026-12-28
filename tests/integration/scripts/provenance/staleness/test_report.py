@@ -25,7 +25,7 @@ def _write(root: Path, file: str, data: object) -> None:
 def _agreement(periods: list[object], **verification: object) -> object:
     return {
         "levels": [{"base_salary": {"periods": periods}}],
-        "verification": {"readiness": "production"} | verification,
+        "verification": {"readiness": "ai_verified"} | verification,
     }
 
 
@@ -38,9 +38,9 @@ def test_an_agreement_shows_its_review_tranche_and_end(tmp_path: Path) -> None:
     _write(tmp_path, "agreement/x.json", _agreement(periods, review_due="2026-11-30"))
 
     assert staleness(tmp_path, _TODAY, within=60) == [
-        Finding("agreement/x.json", "production: new tranche on 2026-11-01"),
-        Finding("agreement/x.json", "production: pay tables run out on 2026-12-01"),
-        Finding("agreement/x.json", "production: review due on 2026-11-30"),
+        Finding("agreement/x.json", "ai_verified: new tranche on 2026-11-01"),
+        Finding("agreement/x.json", "ai_verified: pay tables run out on 2026-12-01"),
+        Finding("agreement/x.json", "ai_verified: review due on 2026-11-30"),
     ]
 
 

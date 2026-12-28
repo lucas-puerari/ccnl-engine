@@ -12,7 +12,7 @@ national pay and the second-level pay: the premium is in none of them.  Art.
 
 By hand, level 1 in January 2026, minimo 2292.37:
 
-- an hour of overtime at 20%: 2292.37 / 169 x 1.20 = 16.28;
+- an hour of overtime at 29%: 2292.37 / 169 x 1.29 = 17.50;
 - TFR at fifteen years: (2292.37 + 15.00) / 13.5 = 170.92.
 """
 
@@ -141,13 +141,13 @@ def test_the_extra_months_leave_it_out(run: PayrollRun, paid: date) -> None:
 
 
 def test_the_overtime_leaves_it_out() -> None:
-    """One hour on a weekday: 16.28, with the premium 16.38."""
+    """One hour on a weekday: 17.50, with the premium 17.61."""
     result = _run(
         date(2010, 1, 1), events=(OvertimeEvent(date(2026, 1, 20), Decimal(1)),)
     )
 
     assert [i.amount for i in result.pay_items if "overtime" in i.kind] == [
-        Decimal("16.28")
+        Decimal("17.50")
     ]
 
 
@@ -161,9 +161,9 @@ def test_the_absences_leave_it_whole() -> None:
 
 
 def test_the_tfr_counts_it() -> None:
-    """Art. 26 sends to L. 297/1982: 170.92 for January."""
+    """Art. 26 sends to L. 297/1982: 170.92 less 0.50% (art. 3), 159.38."""
     (quota,) = [
         i for i in _run(date(2010, 1, 1)).pay_items if i.item_id.startswith("tfr_2026")
     ]
 
-    assert quota.amount == Decimal("170.92")
+    assert quota.amount == Decimal("159.38")

@@ -17,8 +17,8 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.maternity_rules import MaternityRules
 
 
-def _rules(ccnl_id: str = "turismo-federalberghi") -> MaternityRules:
-    work = load_ccnl(ccnl_id).work_rules
+def _rules() -> MaternityRules:
+    work = load_ccnl("turismo-federalberghi").work_rules
     assert work is not None
     assert work.insured_absence is not None
     assert work.insured_absence.maternity is not None
@@ -71,7 +71,9 @@ def test_nothing_to_ask() -> None:
     )
     assert first_day_notice(event, _rules(), topped_up=False) == ()
     assert first_day_notice(event, None, topped_up=True) == ()
-    days = _rules("commercio-confcommercio")
+    days = _rules().model_copy(
+        update={"integration_months": None, "integration_days": 150}
+    )
     assert first_day_notice(event, days, topped_up=True) == ()
     assert first_day_notice(stated, _rules(), topped_up=True) == ()
 

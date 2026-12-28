@@ -1,13 +1,17 @@
-"""Normally earned variable pay in the maternity employer top-up."""
+"""The maternity employer top-up and the variable pay in its target."""
 
 from __future__ import annotations
 
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.pay_item.rounding.policies import money
+
 if TYPE_CHECKING:
     from ccnl_engine.absence.insured.inputs import MaternityVariablePay
     from ccnl_engine.absence.insured.maternity_rules import MaternityRules
+
+__all__ = ["top_up", "variable_target"]
 
 
 def variable_target(
@@ -32,3 +36,19 @@ def variable_target(
         Decimal(0),
     )
     return included * units / divisor
+
+
+def top_up(gap: Decimal, covered: int, days: int) -> Decimal:
+    """Return the part of the month's ``gap`` the ``covered`` days take.
+
+    Args:
+        gap: What the month lacks to the CCNL target.
+        covered: Days of the month the top-up covers.
+        days: Days of the leave in the month.
+
+    Returns:
+        The amount to the cent, zero without covered days or without a gap.
+    """
+    if not covered:
+        return Decimal(0)
+    return money(max(gap, Decimal(0)) * Decimal(covered) / Decimal(days))

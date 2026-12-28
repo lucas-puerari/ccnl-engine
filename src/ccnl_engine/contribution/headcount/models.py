@@ -18,6 +18,7 @@ from ccnl_engine.contribution.cuaf.models import CuafExemption
 from ccnl_engine.contribution.exemption.models import ReliefExclusion
 from ccnl_engine.contribution.fis.models import FisReduction
 from ccnl_engine.contribution.fpls.models import FplsRules
+from ccnl_engine.contribution.insured_group.models import InsuredGroup
 from ccnl_engine.contribution.minimum_base.models import MinimumBaseRule
 from ccnl_engine.contribution.rate.models import (
     EndOfServiceRates,
@@ -25,8 +26,8 @@ from ccnl_engine.contribution.rate.models import (
     PublicEnamRate,
     PublicFundRates,
     PublicLifeInsuranceRates,
-    SickPaySupplement,
 )
+from ccnl_engine.contribution.sick_pay_supplement.models import SickPaySupplement
 from ccnl_engine.contribution.zone.models import ZoneReduction
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
@@ -109,7 +110,8 @@ class InpsRawRates(BaseModel):
     circ. 208/2001, the denunce of private employers); the Gestione
     Dipendenti Pubblici keeps it to the cent.
     ``sick_pay_supplements`` are the additional sickness contributions of
-    the employers of an INPS sick-pay regime, by regime id.
+    the employers of an INPS sick-pay regime, by regime id;
+    ``insured_groups`` the groups of workers the sector table sets apart.
 
     ``employee_tiers`` and ``employer_tiers`` must be non-empty; an empty
     list would cause ``_resolve_tier`` to raise with no tier available for
@@ -137,6 +139,7 @@ class InpsRawRates(BaseModel):
     zone_reduction: ZoneReduction | None = None
     sick_pay_supplements: dict[str, SickPaySupplement] = {}
     fpls: FplsRules | None = None
+    insured_groups: dict[str, InsuredGroup] = {}
 
 
 class ApprenticeHeadcountShare(BaseModel):

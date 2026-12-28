@@ -59,6 +59,8 @@ class CumulationReport:
             paid within the comporto.
         disability_unpaid: Whether a disability keeps a day within the
             comporto without pay.
+        stays_reach: Whether the days pass the comporto and the stays of an
+            illness counted in it are not stated.
     """
 
     band: SicknessSeniorityBand
@@ -71,6 +73,21 @@ class CumulationReport:
     exemption_reach: bool
     disability_reach: bool = False
     disability_unpaid: bool = False
+    stays_reach: bool = False
+
+
+def _stays_reach(treatment: CumulativeTreatment, last: date) -> bool:
+    """Return whether stays not stated could keep ``last`` in the comporto.
+
+    Returns:
+        Whether ``last`` is past the comporto and an illness of its window
+        does not say its hospital stays.
+    """
+    first = treatment.window_first(last)
+    counted = (*treatment.earlier, treatment.episode)
+    return treatment.comporto_count(last) > treatment.comporto_limit() and any(
+        e.hospital_stays is None and e.ended_on >= first for e in counted
+    )
 
 
 def _unknown_days(treatment: CumulativeTreatment, day: date) -> int:
@@ -170,4 +187,5 @@ def cumulation_report(
         exemption_reach=treatment.short.unknown,
         disability_reach=disability_unknown(treatment, last),
         disability_unpaid=disability_unpaid(treatment, span),
+        stays_reach=_stays_reach(treatment, last),
     )

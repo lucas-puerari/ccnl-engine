@@ -8,6 +8,7 @@ from ccnl_engine.compensation.entry.service import Absences, past_service
 from ccnl_engine.compensation.entry.step.rules import (
     chain_entry,
     months_later,
+    months_on_level,
     steps_on_months,
 )
 from ccnl_engine.compensation.models import Level
@@ -16,7 +17,6 @@ from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,
-    SenioritySource,
 )
 
 #: No time out of effective service.
@@ -77,6 +77,8 @@ def require_preserved_seniority(
     Raises:
         InvalidInputError: If prior-level step amounts cannot be preserved.
     """
+    if _repriced_at_once(ccnl):
+        return
     if (
         level.transition_to is not None
         and months is not None
@@ -100,6 +102,19 @@ def require_preserved_seniority(
         raise InvalidInputError(msg, field="Employment.seniority", feature="seniority")
 
 
+def _repriced_at_once(ccnl: CCNL) -> bool:
+    """Return whether the CCNL says a promotion reprices the matured steps.
+
+    Metalmeccanica artigianato art. 57: "il valore degli scatti già maturati
+    sarà rivalutato sul minimo tabellare della nuova categoria".
+
+    Returns:
+        False for a CCNL without the clause: its reading is not known.
+    """
+    rule = ccnl.parameters.seniority_increments.on_promotion
+    return rule is not None and not rule.at_next_increment and not rule.kept_fixed
+
+
 def transitioned_level(
     ccnl: CCNL,
     level: Level,
@@ -120,8 +135,6 @@ def transitioned_level(
     Returns:
         The effective level for this month's pay.
 
-    Raises:
-        InvalidInputError: If the hire cohort or its history is unknown.
     """
     target = level.transition_to
     if target is None:
@@ -133,24 +146,8 @@ def transitioned_level(
     if (months := level.transition_service_months) is not None:
         return _service_level(ccnl, (level, target, months), as_of, hired_on, absent)
     wait = level.transition_after_months
-    if level.transition_hire_bands:
-        if hired_on is None:
-            msg = "hire date is required to select the junior transition cohort"
-            raise InvalidInputError(
-                msg,
-                field="Employment.employment_period",
-                feature="base_salary",
-            )
-        bands = sorted(level.transition_hire_bands, key=lambda band: band.hired_from)
-        matching = [band for band in bands if hired_on >= band.hired_from]
-        if not matching:
-            msg = "pre-2018 junior classification requires verified 2017 level history"
-            raise InvalidInputError(
-                msg,
-                field="Employment.level_started_on",
-                feature="base_salary",
-            )
-        wait = matching[-1].after_months
+    if level.transition_hire_bands and (hired_on or started_on) is not None:
+        wait = _cohort_wait(level, hired_on)
     if started_on is None and hired_on is not None and chain_entry(ccnl, level):
         started_on = hired_on
     if wait is None or started_on is None:
@@ -164,6 +161,32 @@ def transitioned_level(
         hired_on=hired_on,
         absent=absent,
     )
+
+
+def _cohort_wait(level: Level, hired_on: date | None) -> int:
+    """Return the months on the level of the workers hired with this one.
+
+    Returns:
+        The wait of the latest hire band that starts by ``hired_on``.
+
+    Raises:
+        InvalidInputError: If the hire date is unknown or before every band.
+    """
+    if hired_on is None:
+        msg = "hire date is required to select the junior transition cohort"
+        raise InvalidInputError(
+            msg, field="Employment.employment_period", feature="base_salary"
+        )
+    matching = [b for b in level.transition_hire_bands if hired_on >= b.hired_from]
+    if not matching:
+        msg = (
+            f"the clause that moves workers up from level {level.code} does not "
+            "cover a hire before its first cohort: state the level they hold"
+        )
+        raise InvalidInputError(
+            msg, field="Employment.level_started_on", feature="base_salary"
+        )
+    return max(matching, key=lambda band: band.hired_from).after_months
 
 
 def _waited_level(
@@ -186,10 +209,7 @@ def _waited_level(
         The level of the month: the entry one, the target or a later step.
     """
     level, target, wait = entry
-    elapsed = SeniorityFact.since(
-        started_on, SenioritySource.EMPLOYER_RECORDS
-    ).months_in_month(as_of.year, as_of.month)
-    if elapsed < wait:
+    if months_on_level(level, started_on, as_of) < wait:
         return level
     reached = ccnl.level_by_code(target)
     if not steps_on_months(reached):

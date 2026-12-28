@@ -14,10 +14,8 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.variable_pay.travel.inputs import TravelAllowanceEvent
     from ccnl_engine.working_time.travel.band.models import TravelAllowanceBand
-    from ccnl_engine.working_time.travel.models import (
-        CcnlTravelAllowance,
-        TravelQuotas,
-    )
+    from ccnl_engine.working_time.travel.models import CcnlTravelAllowance
+    from ccnl_engine.working_time.travel.quota.models import TravelQuotas
     from ccnl_engine.working_time.travel.share.models import TravelDailyShare
 
 __all__ = [
@@ -66,9 +64,10 @@ def quota_amount(
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         whole = None if event.abroad else quotas.whole
         if whole is not None and event.meals == 2 and event.overnight:
-            return whole.value_at(day)
+            return quotas.raised(whole.value_at(day), event)
         night = overnight.value_at(day) if event.overnight else _ZERO
-        return meal.value_at(day) * event.meals + night
+        per_meal = quotas.raised(meal.value_at(day), event)
+        return per_meal * event.meals + quotas.raised(night, event)
 
 
 def _quota_series(

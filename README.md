@@ -12,7 +12,14 @@ pip install ccnl-engine
 
 Python 3.12 or later.
 
-## Example
+## Examples
+
+The two tools of the [demo](https://lucas-puerari.github.io/ccnl-engine/demo/), in Python.
+
+### Simulate a year of pay
+
+From a CCNL and a level to every payslip of the year: gross, net and employer
+cost. [Try it in the demo](https://lucas-puerari.github.io/ccnl-engine/demo/simulator.html).
 
 ```python
 from ccnl_engine import CompetenceYearPlan, EmployerProfile, Employment, Headcount, PayrollEngine
@@ -40,9 +47,45 @@ for blocker in year.blockers[:3]:
     print(blocker.code.value, blocker.feature, blocker.detail)
 ```
 
-CI runs this example against the built wheel. A year is not payable until
-the facts it lists in `blockers` are stated:
+A year is not payable until the facts it lists in `blockers` are stated:
 [reading a result](https://lucas-puerari.github.io/ccnl-engine/docs/trust/reading-a-result/).
+
+### Check a payslip
+
+The totals printed on a payslip next to those the engine calculates for the same
+month. [Try it in the demo](https://lucas-puerari.github.io/ccnl-engine/demo/payslip.html), which reads them from the PDF.
+
+```python
+from datetime import date
+from decimal import Decimal
+
+from ccnl_engine import EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput
+from ccnl_engine.inputs import Permanent
+from ccnl_engine.results import compare_totals
+
+result = PayrollEngine.bundled().calculate_period(
+    PeriodInput(
+        run=PayrollRun.regular(year=2026, month=1),
+        payment_date=date(2026, 1, 27),
+        employment=Employment(
+            ccnl_id="commercio-confcommercio", level_code="4", contract_type=Permanent()
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+    )
+)
+payslip = {"gross": Decimal("1781.68"), "net": Decimal("1500.00")}
+comparison = compare_totals(result, payslip)
+for line in comparison.differences:
+    print(line.total, line.expected, line.engine, line.difference)
+print(comparison.matches)  # False: the net of the payslip is lower
+```
+
+A difference is not yet an error of the payslip: `result.blockers` lists the
+facts the engine does not know, such as the municipality and the months before.
+
+CI runs both examples against the built wheel.
+
+Contributions: [quality and review](https://lucas-puerari.github.io/ccnl-engine/docs/contributing/quality-and-review/). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/ccnl-engine/releases).
 
 ## Limits
 

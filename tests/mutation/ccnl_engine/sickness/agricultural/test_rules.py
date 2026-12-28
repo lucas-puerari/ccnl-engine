@@ -27,29 +27,35 @@ _INPS = InpsSickPayRates(
 
 
 @pytest.mark.parametrize(
-    ("previous", "current", "days"),
+    ("previous", "current", "days", "following"),
     [
-        (51, 0, 51),
-        (120, 0, 120),
-        (200, 0, 180),
-        (50, 51, 30),
-        (51, 51, 51),
-        (50, 50, 0),
-        (0, 0, 0),
+        (51, 0, 51, 0),
+        (120, 0, 120, 0),
+        (200, 0, 180, 0),
+        (50, 51, 30, 51),
+        (51, 51, 51, 51),
+        (50, 50, 0, 0),
+        (0, 0, 0, 0),
+        (60, 200, 60, 180),
     ],
 )
-def test_the_days_of_the_elenchi(previous: int, current: int, days: int) -> None:
-    """51 of the year before: theirs, at most 180; else 51 now: 30."""
-    found = agricultural_limit(AgriculturalDays(previous, current), _INPS)
+def test_the_days_of_the_elenchi(
+    previous: int, current: int, days: int, following: int
+) -> None:
+    """51 of the year before: theirs, at most 180; else 51 now: 30.
 
-    assert found == AgriculturalLimit(days, 3)
+    The next year has those of this one, when they are 51.
+    """
+    found = agricultural_limit(AgriculturalDays(previous, current), _INPS, 2026)
+
+    assert found == AgriculturalLimit(days, 2026, following, 3)
     assert found is not None
     assert found.direct_after == 0
 
 
 def test_no_days_stated_no_limit() -> None:
     """The fact left out keeps the year maximum."""
-    assert agricultural_limit(None, _INPS) is None
+    assert agricultural_limit(None, _INPS, 2026) is None
 
 
 @pytest.mark.parametrize(

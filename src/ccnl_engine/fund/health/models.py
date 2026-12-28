@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Literal, Self
+from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -19,9 +19,9 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
+from ccnl_engine.fund.health.coverage.models import FundScope, RateBase
 from ccnl_engine.fund.health.enrolment.models import EnrolmentFee
 from ccnl_engine.fund.health.fixed_term.models import FixedTermOptIn
-from ccnl_engine.fund.health.subsector.models import EmployerSubsectors
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 
 __all__ = [
@@ -80,7 +80,7 @@ class FundAmount(BaseModel):
         return self
 
 
-class ContractualFund(EmployerSubsectors):
+class ContractualFund(FundScope):
     """A fund the CCNL owes for every worker it covers.
 
     Attributes:
@@ -89,96 +89,76 @@ class ContractualFund(EmployerSubsectors):
         categories: Worker categories it covers, ``None`` for all.
         levels: Level codes it covers, ``None`` for all.
         permanent_only: Whether only permanent workers are covered.
-        apprentices_permanent: Whether an apprentice counts as permanent for
-            ``permanent_only``, when the CCNL calls apprenticeship a contract
-            "a tempo indeterminato" (Cooperative sociali art. 28).
+        apprentices_permanent: Whether an apprentice counts as permanent, when
+            the CCNL calls it "a tempo indeterminato" (Cooperative sociali 28).
         fixed_term_opt_in: Fixed terms a ``permanent_only`` fund enrols on
             request (``Employment.fund_opt_ins``); ``None`` for none.
-        fixed_term_only: Whether only fixed-term workers are covered, at a
-            rate of their own (Operai agricoli art. 7: EBAN 0.60%).
-        minimum_fixed_term_months: Months a stated fixed term must reach to
-            be covered (FASDA: "almeno pari a 12 mesi").
+        fixed_term_only: Whether only fixed terms are covered (EBAN 0.60%).
+        minimum_fixed_term_months: Months a fixed term must reach (FASDA: 12).
         fixed_term_over_months: Whether to exceed them (EASI: "superiore a 12").
-        fixed_term_months_in_year: Whether those months count only within the
-            calendar year of the run (FASA: nine months "nell'anno solare").
-        minimum_weekly_hours: Weekly hours below which a part-timer is not
-            covered (FASDA: 50% of the 38-hour week).
-        excludes_probation: Whether a month that starts within the periodo
-            di prova (``EmploymentPeriod.probation_until``) is not covered.
-        provinces: ISO 3166-2:IT work provinces the fund covers alone
-            (Commercio, Sanimpresa: Lazio), ``None`` for all.
+        fixed_term_months_in_year: Whether those count in the year of the run (FASA).
+        minimum_weekly_hours: Weekly hours a part-timer must reach (FASDA: 19).
+        excludes_probation: Whether a month starting in the prova is left out.
+        provinces: The only ISO 3166-2:IT work provinces, ``None`` for all.
         group: Funds that are alternative ways to meet one obligation (the
             EBM contribution of a firm with or without an internal RLS): the
             employer names the one it pays; none owes the first's element.
-        rate_allowances: Codes of the fixed allowances of the level a rate
-            reads besides the base salary: the contingenza of a CCNL whose
-            table lists it apart from the paga base (Commercio Art. 23,
-            "paga base e contingenza").
-        rate_base: ``minimum`` reads the rate on the base salary and the
-            ``rate_allowances``, ``monthly_pay`` on the whole pay of the run.
-        employer: Employer share a month.
-        reduced_employer: Employer share of a part-timer working at most
-            ``reduced_up_to_weekly_hours`` a week, when the fund sets one.
+        rate_allowances: Codes of the allowances a rate reads besides the base.
+        rate_base: ``minimum`` (base salary and ``rate_allowances``),
+            ``monthly_pay``, ``listed_pay`` or ``inps_pay`` (rules).
+        employer: Employer share a month; ``None`` when the CCNL prints none.
+        reduced_employer: Share of the workers of ``reduced.rules``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
         employee: Worker share a month, withheld from the pay.
-        reduced_employee: Worker share of a part-timer working at most
-            ``reduced_up_to_weekly_hours`` a week, when the fund sets one
-            (Multiservizi art. 66: ONBSI 0.25 EUR each below 20 hours).
-        extra_months: Whether the shares are due on the extra months too.
+        reduced_employee: Worker share at those hours (Multiservizi art. 66).
+        extra_months: Whether the extra months owe the shares too.
         employee_deductible: Whether the worker share leaves the IRPEF base.
         inps_base_share: Share of the shares that enters the INPS base of
             the worker (a Cassa Edile fund, L. 153/1969 art. 12 c. 6: 15%),
             the worker share leaving the base in full
-            (:func:`~ccnl_engine.fund.health.rules.cassa_edile_inps_delta`).
-        solidarity_rate: INPS solidarity contribution the employer owes on
-            its share (10% for a health fund, L. 166/1991 art. 9-bis).
+            (:func:`.rules.cassa_edile_inps_delta`).
+        solidarity_rate: INPS solidarity contribution on the employer share (10%
+            for a health fund, L. 166/1991 art. 9-bis).
         default_paid: Whether the fund is paid when the employer states no
-            funds, with a notice that does not block the run, and only when
-            named once the employer states them (Sanedil: posted at its
-            national rate unless the employer's Cassa Edile collects it).
-        on_statement: Whether the fund is posted only when the employer names
-            it, with a notice when it states none (Commercio art. 259).
-        minimum_hours: Hours a month a rate is read on at least, for a
-            worker paid by the hour: the full-time hourly base of the named
-            elements times the paid hours or this floor (Sanedil: "da
-            versare su un minimo di 120 ore"); ``None`` for no floor.
+            funds, with a notice, and only when named once it states them
+            (Sanedil: unless the Cassa Edile collects it).
+        on_statement: Whether only naming it posts the fund (Commercio art. 259).
+        minimum_hours: Hours a month a rate is read on at least, for a worker paid
+            by the hour, on the full-time hourly base (Sanedil: 120); ``None``: none.
         alternative: Elemento distinto the worker is owed when the employer
             does not pay the fund, ``None`` when the CCNL grants none.
-        alternative_in: Code of the fund, or name of the group, whose element
-            also stands for this one, when the CCNL owes a single element for
-            several funds (Studi professionali Art. 13: 43 EUR for CADIPROF
-            and EBIPRO); owed once when either is not paid.
-        alternative_extra_months: Whether the element is paid on the extra
-            months too (e.g. "per 14 mensilità").
-        alternative_extra_payments: Payments a year the element is owed on
-            beyond the monthly payments of the CCNL, each regular run paying
-            a twelfth of them (Vigilanza FEDERDAT servizi fiduciari arts. 21
-            and 64: "per 14 mensilità" in a section with a tredicesima only).
+        alternative_in: Code of the fund, or name of the group, whose single
+            element also stands for this one (Studi professionali Art. 13: 43
+            EUR for CADIPROF and EBIPRO); owed once when either is not paid.
+        alternative_extra_months: Whether the extra months pay the element.
+        alternative_extra_payments: Payments beyond the monthly ones, a twelfth on each
+            regular run (Vigilanza FEDERDAT 21, 64), or on the 13th if in the pay.
         alternative_tfr: Whether the element enters the TFR base.
-        alternative_scaled: Whether the element follows the minimo of the
-            run (part time, partial month) like the pay it belongs to;
-            false when the CCNL owes it in full ("non riproporzionato").
-        charged_in_month: Month (1-12, by year) the yearly amounts are charged
-            whole; ``None`` charges them a twelfth a month.
-        charged_in_months: Months the yearly amounts are charged in equal
-            instalments (FIA, impiegati agricoli art. 42: January and June);
-            empty charges them as ``charged_in_month`` says.
+        alternative_scaled: Whether the element follows the minimo of the run
+            (part time, partial month); false when the text wants it whole.
+        alternative_in_pay: Whether the element is of the retribuzione di fatto
+            (Commercio art. 106), in the overtime too (Terme art. 77 VIII).
+        charged_in_month: Month (1-12, by year; 0: none) the yearly amounts
+            are charged whole; ``None`` for a twelfth a month.
+        charged_in_months: Months of their equal instalments (FIA: January, June).
+        late_entry_whole: Whether who is hired, or passes the prova, after
+            ``charged_in_month`` has the year whole in that month.
+        leaver_whole: Whether who leaves before it has the year whole at the end.
+        prior_year_staff: Whether a worker hired in the year is left out.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
-            hired after 10 January owes, in the month of hiring, as many
-            twelfths as the months left after it and no instalment of that
-            year, and one dismissed owes in the month of leaving the
-            instalments not yet charged (FIA regulation 2025 arts. 6, 11, 15).
+            hired after 10 January owes, in the month of hiring, a twelfth for
+            each month left after it and no instalment of that year; one dismissed
+            owes at the end those not yet charged (FIA regulation arts. 6, 11, 15).
         enrolment_fee: Quota una tantum at the enrolment (``enrolment.rules``).
-        welfare: Whether the employer amount is a welfare benefit made
-            available to the worker (goods and services, outside the pay)
-            rather than a contribution to a fund.
-        opt_in_from: Day from which the fund covers only the worker who
-            chose to pay its worker share (``Employment.fund_opt_ins``); one
-            who does not leaves it, the employer share with it (Alimentari
-            art. 74 quater, FASA from 1 June 2029).  It also states a fund
-            every worker joins unless waiving it in writing (FIA,
-            impiegati agricoli art. 42, "salvo rinuncia scritta"): the
-            worker who has not waived it is named.
+        first_year_whole_from: Day from which an enrolment is charged the year at
+            once, the worker's share whole (``first_year.rules``); ``None``: never.
+        welfare: Whether the employer amount is a welfare benefit (goods and
+            services, outside the pay), not a contribution to a fund.
+        opt_in_from: Day from which the fund covers only the worker who chose
+            to pay its worker share (``Employment.fund_opt_ins``; Alimentari art.
+            74 quater, FASA from 1 June 2029); also a fund joined unless waived in
+            writing (FIA, art. 42): who has not waived it is named.
+        suspended_in_unpaid_leave: Whether a month of unpaid leave owes it none.
         provenance: Source of the clause.
     """
 
@@ -200,8 +180,8 @@ class ContractualFund(EmployerSubsectors):
     provinces: frozenset[str] | None = None
     group: str | None = None
     rate_allowances: frozenset[str] = frozenset()
-    rate_base: Literal["minimum", "monthly_pay"] = "minimum"
-    employer: FundAmount
+    rate_base: RateBase = "minimum"
+    employer: FundAmount | None = None
     reduced_employer: FundAmount | None = None
     reduced_up_to_weekly_hours: Decimal | None = Field(default=None, gt=0)
     employee: FundAmount | None = None
@@ -219,28 +199,48 @@ class ContractualFund(EmployerSubsectors):
     alternative_extra_payments: int = Field(default=0, ge=0, le=2)
     alternative_tfr: bool = False
     alternative_scaled: bool = True
+    alternative_in_pay: bool = False
     charged_in_month: TimeSeries | None = None
     charged_in_months: frozenset[int] = frozenset()
+    late_entry_whole: bool = False
+    leaver_whole: bool = False
+    prior_year_staff: bool = False
     enrolment_twelfths: bool = False
     enrolment_fee: EnrolmentFee | None = None
+    first_year_whole_from: date | None = None
     welfare: bool = False
     opt_in_from: date | None = None
+    suspended_in_unpaid_leave: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _check_instalments(self) -> Self:
-        choice = self.alternative or self.alternative_in or self.group
-        if (self.default_paid or self.on_statement) and choice:
-            msg = f"{self.code}: a fund paid by default has no alternative or group"
-            raise ValueError(msg)
-        if self.charged_in_months and self.charged_in_month is not None:
-            msg = f"{self.code}: state charged_in_month or charged_in_months"
-            raise ValueError(msg)
-        if self.enrolment_twelfths and not self.charged_in_months:
-            msg = f"{self.code}: enrolment_twelfths needs charged_in_months"
-            raise ValueError(msg)
-        if not self.charged_in_months <= frozenset(range(1, 13)):
-            msg = f"{self.code}: charged_in_months are months 1-12"
+        choice = bool(self.alternative or self.alternative_in or self.group)
+        yearly, months = self.charged_yearly, self.charged_in_months
+        whole_first = self.first_year_whole_from is not None
+        by_default = self.default_paid or self.on_statement
+        refused = {
+            "a fund paid by default has no alternative or group": by_default and choice,
+            "a fund without a measure is posted on_statement": self.employer is None
+            and not self.on_statement,
+            "state charged_in_month or charged_in_months": bool(months)
+            and self.charged_in_month is not None,
+            "prior_year_staff needs a fund charged yearly": self.prior_year_staff
+            and not yearly,
+            "first_year_whole_from is of a fund charged monthly": whole_first
+            and yearly,
+            "late_entry_whole needs charged_in_month": self.late_entry_whole
+            and self.charged_in_month is None,
+            "leaver_whole needs late_entry_whole": self.leaver_whole
+            and not self.late_entry_whole,
+            "enrolment_twelfths needs charged_in_months": self.enrolment_twelfths
+            and not months,
+            "charged_in_months are months 1-12": not months <= frozenset(range(1, 13)),
+            "alternative_in_pay needs an alternative": self.alternative_in_pay
+            and self.alternative is None,
+        }
+        if why := next((text for text, wrong in refused.items() if wrong), None):
+            msg = f"{self.code}: {why}"
             raise ValueError(msg)
         return self
 

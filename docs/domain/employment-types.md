@@ -113,6 +113,13 @@ unemployment benefit under art. 47 c. 4:
 `Apprentice.hired_on_unemployment_benefit=True`. Left unstated, those twelve
 months keep the apprentice rates and the result names the missing fact.
 
+A CCNL may end the first period earlier for the apprentice found fit
+(Lavanderie industriali art. 45, to A2: 12 months in place of 20):
+`Apprentice.valuation_passed` states the outcome. Left unstated, the run pays
+the whole first period, and in the months the outcome changes the pay a notice
+gives both amounts; it does not block the payslip. The periods follow the
+day of the hire: who was hired before the renewal keeps the earlier ones.
+
 ## Part time (*tempo parziale*)
 
 Part time is not a contract type: any of the three above can be part time
@@ -133,7 +140,8 @@ worker is paid in proportion to the work done (art. 7 c. 1).
 
 A month outside `WorkPattern.months` pays no monthly pay, has no INPS
 minimum (the hourly minimum of art. 11 c. 1 has no hour to count) and
-accrues no tredicesima or quattordicesima rateo; a month worked pays the
+accrues no tredicesima or quattordicesima rateo, no ferie and no permits; a
+month worked pays the
 weekly-hours ratio. The weekday hours are validated against
 `weekly_hours`, which alone sets the ratio. See
 [Pay components](../engine/pay-components.md#part-time) for what the

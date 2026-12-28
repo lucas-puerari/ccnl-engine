@@ -11,7 +11,8 @@ Chimica-concia, up to 6 years: 65 working days at 100%, 65 at 2/3, 85 at
   illness on Monday 12 January 2026 is working day 66, paid at 2/3; at 72
   months it is still at 100%.
 - With 215 working days before it, a working day in hospital is past the
-  comporto count no more (the stay is left out, up to 65), and is paid 50%.
+  comporto count no more (the stay is left out, up to 65), and is paid 50%:
+  Monday 13 January 2025, 37 days after them, is working day 216 of the pay.
 - A stated life-saving therapy day leaves the comporto count, not the pay.
 """
 
@@ -89,20 +90,22 @@ def test_a_hospital_stay_past_215_keeps_the_job_at_half_pay() -> None:
     rules, cumulation = _rules()
     start = date(2024, 2, 5)
     earlier = SicknessEpisode("long", start, date(2024, 12, 6))
-    worker = _worker()
+    worker = _worker(months=60)
     days = lim.counter(cumulation, worker)
     assert days(earlier.started_on, earlier.ended_on) == 215
-    stay = SicknessEpisode("stay", _DAY, _DAY, hospital_stays=((_DAY, _DAY),))
+    day = date(2025, 1, 13)
+    stay = SicknessEpisode("stay", day, day, hospital_stays=((day, day),))
     treatment = CumulativeTreatment(rules, cumulation, stay, (earlier,), worker)
-    result = treatment.day(1, _DAY)
-    assert treatment.comporto_count(_DAY) == 215
+    result = treatment.day(1, day)
+    assert treatment.comporto_count(day) == 215
     assert not result.beyond_comporto
     assert result.rate == Decimal("0.5")
-    plain = SicknessEpisode("plain", _DAY, _DAY)
+    plain = SicknessEpisode("plain", day, day)
     other = CumulativeTreatment(rules, cumulation, plain, (earlier,), worker)
-    assert other.day(1, _DAY).beyond_comporto
+    assert other.day(1, day).beyond_comporto
 
 
+@pytest.mark.census("chimica-affini-pmi-unionchimica")
 def test_a_life_saving_therapy_day_leaves_the_comporto_count() -> None:
     """The stated therapy day is out of the comporto count, still in the pay one."""
     rules, cumulation = _rules()

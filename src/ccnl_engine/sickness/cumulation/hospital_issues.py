@@ -8,6 +8,8 @@ from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, Iss
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.results import CumulationReport
+    from ccnl_engine.sickness.day.models import SickPayRules
+    from ccnl_engine.sickness.integration.cumulation import SicknessCumulation
     from ccnl_engine.sickness.models import SicknessEpisode
     from ccnl_engine.sickness.term.rules import SicknessTerms
 
@@ -26,8 +28,9 @@ def hospital_issue(
 
     Returns:
         For a CCNL that pays long stays in full, a missing-fact issue when
-        the stays are not stated; for one without that rule, an issue that
-        stays are not modelled; ``None`` without reduced days.
+        the stays are not stated; for one that pays them as the other days,
+        that issue past the comporto alone; for one without a rule, an issue
+        that stays are not modelled; ``None`` without reduced days.
     """
     name = f"sickness episode '{episode.episode_id}'"
     rules = terms.rules
@@ -45,15 +48,13 @@ def hospital_issue(
                 fact="hospital_stays",
             )
         return _convalescence_issue(episode, cumulation.convalescence_max_days)
-    if not report.reduced:
+    stays = None if cumulation is None else cumulation.hospital_comporto
+    if stays is not None and stays.pay_as_other_days:
+        return _comporto_issue(name) if report.stays_reach else None
+    stays_read = _stays_read(cumulation, rules)
+    if not report.reduced or (stays_read and episode.hospital_stays is not None):
         return None
-    stays_read = (
-        cumulation is not None
-        and (cumulation.hospital_stay is not None or cumulation.pay_count is not None)
-    ) or (rules is not None and rules.ccnl.integration_year_hospital_exempt)
     if stays_read:
-        if episode.hospital_stays is not None:
-            return None
         return CalculationIssue(
             code=HOSPITAL_STAY_UNKNOWN,
             capability="sickness",
@@ -74,6 +75,37 @@ def hospital_issue(
         ),
         status=CalculationStatus.PROVISIONAL,
         cause=IssueCause.RULE,
+    )
+
+
+def _stays_read(
+    cumulation: SicknessCumulation | None, rules: SickPayRules | None
+) -> bool:
+    """Return whether the pay of a reduced day reads the hospital stays.
+
+    Returns:
+        Whether the CCNL pays long stays in full, has a pay count of its own
+        or leaves the stays out of the days a year pays.
+    """
+    paid_apart = cumulation is not None and (
+        cumulation.hospital_stay is not None or cumulation.pay_count is not None
+    )
+    return paid_apart or (
+        rules is not None and rules.ccnl.integration_year_hospital_exempt
+    )
+
+
+def _comporto_issue(name: str) -> CalculationIssue:
+    return CalculationIssue(
+        code=HOSPITAL_STAY_UNKNOWN,
+        capability="sickness",
+        message=(
+            f"{name}: days are past the comporto; the hospital stays are left "
+            "out of it and pay the days past it: state the stays of the "
+            "illnesses counted (SicknessEpisode.hospital_stays)"
+        ),
+        status=CalculationStatus.PROVISIONAL,
+        fact="hospital_stays",
     )
 
 
@@ -103,3 +135,18 @@ def _convalescence_issue(
         status=CalculationStatus.PROVISIONAL,
         fact="convalescence",
     )
+
+
+def stays_issue(
+    episode: SicknessEpisode, report: CumulationReport, terms: SicknessTerms
+) -> CalculationIssue | None:
+    """Return the issue of :func:`hospital_issue` for a CCNL with a clause.
+
+    Returns:
+        ``None`` for a CCNL read and found without a clause on hospital stays
+        (``SicknessCumulation.no_hospital_clause``): a stay changes nothing.
+    """
+    cumulation = None if terms.rules is None else terms.rules.ccnl.cumulation
+    if cumulation is not None and cumulation.no_hospital_clause is not None:
+        return None
+    return hospital_issue(episode, report, terms)

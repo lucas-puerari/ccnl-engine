@@ -9,8 +9,8 @@ Two clauses do not name the extra months and do not leave them out:
   January 2025, dismissed on 31 January 2026, one month from the middle or the
   end of a month: 1217.23 x 14 / 12 = 1420.10;
 - Sanità art. 53 c. 9 (p. 81): "la retribuzione fissa e le stesse voci di
-  trattamento accessorio" of a hospital stay.  SUPPORTO, two months: 1701.59
-  x 13 / 12 x 2 = 3686.78.
+  trattamento accessorio" of a hospital stay.  SUPPORTO, two months: tabellare
+  1701.59, advance 17.02 and qualification 9.55, 1728.16 x 13 / 12 x 2 = 3744.35.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ _HIRED, _ENDED = date(2025, 1, 1), date(2026, 1, 31)
     ("ccnl_id", "level", "category", "amount"),
     [
         ("impiegati-tecnici-agricoli", "6", WorkerCategory.IMPIEGATO, "1420.10"),
-        ("sanita-aran", "SUPPORTO", None, "3686.78"),
+        ("sanita-aran", "SUPPORTO", None, "3744.35"),
     ],
     ids=["impiegati-agricoli", "sanita"],
 )

@@ -206,14 +206,21 @@ class _Seniority:
         return Decimal(10) if kwargs["is_apprentice"] else Decimal(30)
 
 
-def test_percentage_base_requires_a_rate() -> None:
-    """A named percentage base cannot be calculated without its rate."""
+@pytest.mark.parametrize(
+    "stated",
+    [
+        pytest.param({"percentage_base_allowances": ("CONTINGENZA",)}, id="named"),
+        pytest.param({"percentage_leaves_out": Decimal(1)}, id="left-out"),
+    ],
+)
+def test_percentage_base_requires_a_rate(stated: dict[str, Any]) -> None:
+    """A percentage base cannot be calculated without its rate."""
     with pytest.raises(ValueError, match="percentage base needs a rate"):
         Allowance(
             code="INVALID",
             description="invalid",
             monthly=_time_series("1"),
-            percentage_base_allowances=("CONTINGENZA",),
+            **stated,
         )
 
 

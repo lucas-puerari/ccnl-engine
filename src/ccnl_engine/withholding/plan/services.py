@@ -41,6 +41,7 @@ if TYPE_CHECKING:
     from ccnl_engine.employment.fact.inputs import WorkPattern
     from ccnl_engine.employment.period.inputs import EmploymentPeriod
     from ccnl_engine.extra_month.offset.models import FourteenthPriorExtraOffset
+    from ccnl_engine.extra_month.parental.services import KindDays
     from ccnl_engine.period.requests import PeriodCalculationRequest
     from ccnl_engine.run.models import PayrollRunId
     from ccnl_engine.withholding.schedule.models import WithholdingSlot
@@ -204,6 +205,7 @@ def upcoming_recurring_gross(
     pattern: WorkPattern | None = None,
     fourteenth_offset: FourteenthPriorExtraOffset | None = None,
     prior_extra_month_amount: Decimal | None = None,
+    paid_days: KindDays | None = None,
 ) -> Decimal:
     """Project the recurring gross of the slots after the current one.
 
@@ -226,6 +228,7 @@ def upcoming_recurring_gross(
         pattern: Work pattern of a vertical part time, ``None`` for every
             month worked.
         fourteenth_offset: Contract clause crediting a pre-existing extra month.
+        paid_days: Days whose ratei the months already paid, by extra month.
         prior_extra_month_amount: Full historical extra monthly amount, excluding
             merit awards; ``None`` when unknown.
 
@@ -233,11 +236,13 @@ def upcoming_recurring_gross(
         Sum of the projected gross of the upcoming slots, zero on the last.
     """
     total = _ZERO
+    paid = {} if paid_days is None else paid_days
     for slot in upcoming:
+        fraction = _slot_fraction(slot, employment, rule, pattern, paid)
         chain = _apply_extra_month_policy(
             regular_chain,
             slot.run.run_kind,
-            _slot_fraction(slot, employment, rule, pattern),
+            fraction,
         )
         if slot.run.run_kind == "fourteenth":
             chain = offset_fourteenth(
@@ -245,7 +250,7 @@ def upcoming_recurring_gross(
                 fourteenth_offset,
                 employment,
                 prior_extra_month_amount,
-                _slot_fraction(slot, employment, rule, pattern),
+                fraction,
             )
         total += money(chain.base + chain.seniority + chain.allowances_total)
     return total
@@ -256,6 +261,7 @@ def _slot_fraction(
     employment: EmploymentPeriod | None,
     rule: MonthAccrualRule,
     pattern: WorkPattern | None,
+    paid: KindDays,
 ) -> Decimal:
     """Return the share of a monthly pay the run of ``slot`` will pay.
 
@@ -270,7 +276,12 @@ def _slot_fraction(
         return _ZERO if idle else slot.pay_fraction
     extra = run_schedule(ExtraMonthKind(kind), slot.run.month, slot.pay_fraction)
     return ExtraMonthAccrual.of(
-        extra, slot.run.year, employment, rule=rule, pattern=pattern
+        extra,
+        slot.run.year,
+        employment,
+        non_accruing_days=paid.get(extra.kind, frozenset()),
+        rule=rule,
+        pattern=pattern,
     ).fraction
 
 

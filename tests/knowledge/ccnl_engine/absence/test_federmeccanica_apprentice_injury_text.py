@@ -5,18 +5,19 @@ economico per infortunio e malattia dell'apprendista non in prova, si applica
 quanto previsto dagli artt. 1 e 2": in the probation the law alone is due.
 
 C3 at 85%: 2,211.43 x 0.85 = 1,879.72, a day 1,879.72 / 26 = 72.297.  INAIL
-60% of 1,879.72 / 173 x 40 / 6 = 43.462 each calendar day from the fourth.
+60% of 1,879.72 / 173 x 40 / 6 x 13 / 12 = 47.0835 each calendar day
+from the fourth (including a twelfth for the 13th month).
 
 Hired on 1 September 2026, injured on the 14th to the 30th:
 - the waiting days, 15 to 17: 3 x 72.297 = 216.89, by the law 60% = 130.13;
-- INAIL from the 18th, 13 days: 565.00, which the employer advances by art. 1
+- INAIL from the 18th, 13 days: 612.09, which the employer advances by art. 1
   (pp. 156-157); in the probation it does not, INAIL pays the worker;
-- top-up of the CCNL, eleven paid days: 795.27 - 565.00 / 0.9386 = 193.31, as
+- top-up of the CCNL, eleven paid days: 795.27 - 612.09 / 0.9386 = 143.14, as
   an apprentice pays 5.84% + 0.30% to the INPS; in the probation none.
 
 Hired on 1 December, injured on the 2nd to the 31st: the 8th, the 25th and the
 26th are brought to the whole pay by art. 9 (p. 124), a clause of its own:
-3 x (72.297 - 43.462) = 86.51.
+3 x (72.297 - 47.0835) = 75.65.
 """
 
 from __future__ import annotations
@@ -66,8 +67,8 @@ def test_past_the_probation_the_ccnl_pays(until: date | None) -> None:
     )
 
     assert paid(result, "_crnz") == Decimal("216.89")
-    assert paid(result, "_inail") == Decimal("565.00")
-    assert paid(result, "_intg") == Decimal("193.31")
+    assert paid(result, "_inail") == Decimal("612.09")
+    assert paid(result, "_intg") == Decimal("143.14")
 
 
 def test_the_holiday_keeps_its_own_clause() -> None:
@@ -81,4 +82,4 @@ def test_the_holiday_keeps_its_own_clause() -> None:
     )
 
     assert paid(result, "_crnz") == Decimal("130.13")
-    assert paid(result, "_intg") == Decimal("86.51")
+    assert paid(result, "_intg") == Decimal("75.65")

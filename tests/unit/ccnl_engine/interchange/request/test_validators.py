@@ -75,6 +75,19 @@ def test_a_text_that_cannot_be_read_is_one_error_without_a_field() -> None:
     assert other_kind.field is None
 
 
+@pytest.mark.parametrize("facts", [False, True], ids=["request", "facts"])
+def test_a_field_the_run_sets_is_refused(facts: bool) -> None:
+    """The days without commissions are read from the events, not stated."""
+    payload = _payload()
+    fields = payload["request"]["fields"]
+    if facts:
+        fields = fields["facts"]["fields"]
+    fields["days_without_commissions"] = {"$tuple": [{"$date": "2026-03-10"}]}
+    errors = validate_request_json(json.dumps(payload), PeriodInput)
+    assert [error.code for error in errors] == ["invalid_input"]
+    assert "days_without_commissions" in str(errors[0])
+
+
 def _year_payload() -> dict[str, Any]:
     plan = CompetenceYearPlan(
         year=2026,

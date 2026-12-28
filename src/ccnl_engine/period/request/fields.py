@@ -7,14 +7,15 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.compensation.home_work.inputs import HomeWorkFacts
 from ccnl_engine.contribution.exemption.inputs import (
     ContributionExemption as Exemption,
 )
 from ccnl_engine.contribution.exemption.inputs import (
     MothersExemption,
 )
+from ccnl_engine.employment.fact.hours.inputs import ContributableHours
 from ccnl_engine.employment.fact.inputs import (
-    ContributableHours,
     WeeklyHours,
     WorkPattern,
 )
@@ -61,16 +62,31 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
             ContributableHours,
             True,
         ),
+        ("earlier_ordinary_hours", request.earlier_ordinary_hours, tuple, True),
+        ("paid_into_fund_before", request.paid_into_fund_before, bool, True),
         ("paid_holiday_days", request.paid_holiday_days, PaidHolidayDays, True),
         ("hourly_pay_elements", request.hourly_pay_elements, Decimal, True),
+        ("holidays_as_permit", request.holidays_as_permit, tuple, False),
         ("commission", request.commission, CommissionFacts, True),
         ("agreed_diaria_average", request.agreed_diaria_average, Decimal, True),
         ("agreed_diaria_days", request.agreed_diaria_days, Decimal, True),
+        ("shift_premium_average", request.shift_premium_average, Decimal, True),
+        (
+            "thirteenth_presence_average",
+            request.thirteenth_presence_average,
+            Decimal,
+            True,
+        ),
         ("service_percentage_pay", request.service_percentage_pay, Decimal, True),
+        ("home_work", request.home_work, HomeWorkFacts, True),
+        ("thirteenth_shift_months", request.thirteenth_shift_months, int, True),
+        ("fourteenth_shift_months", request.fourteenth_shift_months, int, True),
+        ("piecework_hourly_average", request.piecework_hourly_average, Decimal, True),
         ("full_time_weekly_hours", request.full_time_weekly_hours, WeeklyHours, True),
         ("work_pattern", request.work_pattern, WorkPattern, True),
         ("weekly_rest_day", request.weekly_rest_day, Weekday, False),
         ("rota", request.rota, Rota, True),
+        ("legacy_pay_element", request.legacy_pay_element, bool, True),
         ("qualifying_shifts", request.qualifying_shifts, bool, True),
         ("weekly_shifts", request.weekly_shifts, int, True),
         ("employment_period", request.employment_period, EmploymentPeriod, True),
@@ -88,6 +104,7 @@ def period_field_specs(request: PeriodCalculationRequest) -> tuple[FieldSpec, ..
         ("service_lodging", request.service_lodging, ServiceLodging, True),
         ("impatriati", request.impatriati, ImpatriatiRegime, True),
         ("erc_amount", request.erc_amount, Decimal, True),
+        ("union_dues_amount", request.union_dues_amount, Decimal, True),
         ("prior_extra_month_amount", request.prior_extra_month_amount, Decimal, True),
         ("holiday_company_offset", request.holiday_company_offset, Decimal, True),
         (

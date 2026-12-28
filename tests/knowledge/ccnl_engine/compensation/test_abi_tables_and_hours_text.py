@@ -1,0 +1,208 @@
+"""ABI renewal table p. 43 and coordinated text arts. 51, 114, pp. 129, 271.
+
+The signed renewal prints nine monthly amounts from March 2026 for thirteen
+months. Article 114 pays night overtime at 55%, and night work on a rest day
+or holiday at 65%, using 1/360 of annual pay divided by 7.4 hours: monthly
+pay / (360 * 7.4 / 13), rounded divisor 204.92. Four night hours for 3A1:
+2,742.34 / 204.92 * 4 * 1.55 = 82.97; holiday night: * 1.65 = 88.32.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from ccnl_engine import Employment, PayrollRun, PeriodFacts, PeriodInput, PeriodResult
+from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
+    WorkerCategory,
+)
+from ccnl_engine.working_time.inputs import (
+    HolidayWorkEvent,
+    HolidayWorkKind,
+    OvertimeEvent,
+    OvertimeKind,
+)
+from tests.knowledge.ccnl_engine.balance.builders import fresh_tax_year
+from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
+from tests.knowledge.ccnl_engine.support import EMPLOYER, ENGINE
+
+if TYPE_CHECKING:
+    from ccnl_engine.events import WorkEvent
+
+pytestmark = pytest.mark.census("bancari-abi")
+
+_TABLE = {
+    "QD4": "5160.06",
+    "QD3": "4396.88",
+    "QD2": "3965.48",
+    "QD1": "3743.21",
+    "3A4": "3341.90",
+    "3A3": "3059.49",
+    "3A2": "2890.41",
+    "3A1": "2742.34",
+    "1e2A": "2479.45",
+}
+
+
+def _run(
+    level: str,
+    run: PayrollRun,
+    *events: WorkEvent,
+    hired: date = date(2025, 1, 1),
+    ended: date | None = None,
+    probation_until: date | None = None,
+    weekly_hours: WeeklyHours | None = None,
+) -> PeriodResult:
+    """Calculate an ABI period without other wage elements.
+
+    Returns:
+        The calculated payroll period.
+    """
+    return ENGINE.calculate_period(
+        PeriodInput(
+            run=run,
+            payment_date=date(run.year, run.month, 20),
+            employment=Employment(
+                ccnl_id="bancari-abi",
+                level_code=level,
+                category=(
+                    WorkerCategory.QUADRO
+                    if level.startswith("QD")
+                    else WorkerCategory.IMPIEGATO
+                ),
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(
+                    hired, ended, probation_until=probation_until
+                ),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                roles=frozenset(),
+                weekly_hours=weekly_hours,
+                full_time_weekly_hours=(
+                    WeeklyHours(Decimal(37)) if weekly_hours else None
+                ),
+                pension_fund=NoPensionFund(),
+                tfr_fund=no_tfr_fund(run.year),
+                tfr_treasury_fund=False,
+            ),
+            employer=EMPLOYER,
+            facts=PeriodFacts(events=events),
+            opening_state=fresh_tax_year(run.year),
+        )
+    )
+
+
+@pytest.mark.parametrize("level", _TABLE)
+def test_the_nine_signed_minima(level: str) -> None:
+    """Renewal p. 43, March 2026: all nine stipendio amounts."""
+    assert _run(level, PayrollRun.regular(2026, 3)).period_gross == Decimal(
+        _TABLE[level]
+    )
+
+
+def test_the_signed_renewal_also_identifies_the_earlier_table() -> None:
+    """Renewal p. 42: 3A1 is EUR 2,599.29 in July 2023, 2,676.62 in September 2024."""
+    salary = load_ccnl("bancari-abi").level_by_code("3A1").base_salary
+    assert salary.value_at(date(2023, 7, 1)) == Decimal("2599.29")
+    assert salary.value_at(date(2024, 9, 1)) == Decimal("2676.62")
+
+
+def test_the_new_table_starts_in_march_not_february() -> None:
+    """Renewal p. 43: 3A1 is 2,715.28 until March, then 2,742.34."""
+    assert _run("3A1", PayrollRun.regular(2026, 2)).period_gross == Decimal("2715.28")
+    assert _run("3A1", PayrollRun.regular(2026, 3)).period_gross == Decimal("2742.34")
+
+
+def test_a_half_time_worker_receives_half_the_table() -> None:
+    """Art. 38 c. 12, p. 97: 18.5 / 37 times 2,742.34 = 1,371.17."""
+    assert _run(
+        "3A1", PayrollRun.regular(2026, 3), weekly_hours=WeeklyHours(Decimal("18.5"))
+    ).period_gross == Decimal("1371.17")
+
+
+def test_the_thirteenth_of_a_new_hire_counts_the_partial_month() -> None:
+    """Art. 51 c. 2, p. 129: hire 31 August, five twelfths of 2,742.34."""
+    assert _run(
+        "3A1", PayrollRun.thirteenth(2026, 12), hired=date(2026, 8, 31)
+    ).period_gross == Decimal("1142.64")
+
+
+def test_the_thirteenth_accrues_on_resignation_in_probation() -> None:
+    """Art. 41 c. 4, p. 112: 10 March counts as a month, 2,742.34 / 12.
+
+    The single month of service in probation pays EUR 228.53 of Christmas pay.
+    """
+    result = _run(
+        "3A1",
+        PayrollRun.regular(2026, 3),
+        hired=date(2026, 3, 1),
+        ended=date(2026, 3, 10),
+        probation_until=date(2026, 5, 31),
+    )
+    assert sum(
+        (
+            item.amount
+            for item in result.pay_items
+            if item.item_id.startswith("extra_month_thirteenth_")
+        ),
+        Decimal(0),
+    ) == Decimal("228.53")
+
+
+def test_a_full_year_has_a_thirteenth_at_christmas() -> None:
+    """Art. 51: 3A1 receives one month on the extra run, within 20 December."""
+    result = _run("3A1", PayrollRun.thirteenth(2026, 12))
+    assert result.period_gross == Decimal("2742.34")
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected"),
+    [
+        (HolidayWorkKind.SUNDAY, "10.71"),
+        (HolidayWorkKind.REST_DAY, "66.91"),
+        (HolidayWorkKind.HOLIDAY, "69.59"),
+    ],
+    ids=["sunday-not-rest-day", "weekly-rest-worked", "holiday-worked"],
+)
+def test_ordinary_sunday_and_holiday_hours(
+    kind: HolidayWorkKind, expected: str
+) -> None:
+    """Art. 115 cc. 3-5, p. 273: four hours at 13.3822, 20%, 125%, 130%."""
+    event = HolidayWorkEvent(date(2026, 3, 8), hours=Decimal(4), kind=kind)
+    result = _run("3A1", PayrollRun.regular(2026, 3), event)
+    amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("kind", "expected"),
+    [(OvertimeKind.NIGHT, "82.97"), (OvertimeKind.NIGHT_HOLIDAY, "88.32")],
+    ids=["night-55", "holiday-night-65"],
+)
+def test_night_overtime_by_its_own_tier(kind: OvertimeKind, expected: str) -> None:
+    """Art. 114: 3A1, four hours, monthly 2742.34 over divisor 204.92."""
+    event = OvertimeEvent(date(2026, 3, 12), Decimal(4), kind=kind)
+    result = _run("3A1", PayrollRun.regular(2026, 3), event)
+    amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal(expected)
+
+
+def test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day() -> None:
+    """Art. 108 c. 3, p. 255: 37 / 5 = 7.4 hours; 13 * 2742.34 / 360 = 99.03.
+
+    Art. 114 c. 15 pays weekday overtime at 125% of that ordinary hour.
+    One standard day's 7.4 hours beyond the week costs 123.79.
+    """
+    event = OvertimeEvent(date(2026, 3, 12), Decimal("7.4"), kind=OvertimeKind.WEEKDAY)
+    result = _run("3A1", PayrollRun.regular(2026, 3), event)
+    amounts = [item.amount for item in result.pay_items if "_evt0" in item.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal("123.79")
