@@ -21,18 +21,20 @@ pytestmark = pytest.mark.census("bancari-abi")
 
 @pytest.mark.parametrize(
     ("role", "day", "expected"),
-    [("blind_switchboard_five", "7", "70.00"),
-     ("blind_switchboard_six", "6", "60.00")],
+    [("blind_switchboard_five", "7", "70.00"), ("blind_switchboard_six", "6", "60.00")],
 )
 def test_qualifying_days_pay_the_switchboard_rate(
     role: str, day: str, expected: str
 ) -> None:
     """Ten qualifying days pay ten times the signed daily EUR 7 or EUR 6."""
     result = commercio_run(
-        month=3, ccnl_id="bancari-abi", level_code="3A1",
+        month=3,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
         category=WorkerCategory.IMPIEGATO,
         employment_period=EmploymentPeriod(date(2024, 1, 1)),
-        roles=frozenset({role}), facts=PeriodFacts(presence_days=10),
+        roles=frozenset({role}),
+        facts=PeriodFacts(presence_days=10),
     )
     code = "BLIND_FIVE" if day == "7" else "BLIND_SIX"
     assert amounts(result, f"allowance_{code}") == [Decimal(expected)]
@@ -41,7 +43,9 @@ def test_qualifying_days_pay_the_switchboard_rate(
 def test_no_qualifying_days_pay_no_allowance() -> None:
     """The role alone does not produce a daily allowance."""
     result = commercio_run(
-        month=3, ccnl_id="bancari-abi", level_code="3A1",
+        month=3,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
         category=WorkerCategory.IMPIEGATO,
         employment_period=EmploymentPeriod(date(2024, 1, 1)),
         roles=frozenset({"blind_switchboard_five"}),

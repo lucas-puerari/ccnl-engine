@@ -16,8 +16,8 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.events import ArrearsEvent
-from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.inputs import WorkerCategory
+from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.run.types import PeriodId
 from tests.knowledge.ccnl_engine.federmeccanica_cases import run
 
@@ -31,20 +31,29 @@ def test_2023_full_service_arrears_on_the_employers_settlement_date() -> None:
         date(2026, month, 27), Decimal("966.60"), reference_period=PeriodId(2023, 7)
     )
     with_arrears = run(
-        month, arrears, ccnl="bancari-abi", level="3A1", year=2026,
+        month,
+        arrears,
+        ccnl="bancari-abi",
+        level="3A1",
+        year=2026,
         category=WorkerCategory.IMPIEGATO,
         hired=date(2020, 1, 1),
     )
     without = run(
-        month, ccnl="bancari-abi", level="3A1", year=2026,
+        month,
+        ccnl="bancari-abi",
+        level="3A1",
+        year=2026,
         category=WorkerCategory.IMPIEGATO,
         hired=date(2020, 1, 1),
     )
     assert with_arrears.period_gross - without.period_gross == Decimal("966.60")
     assert sum(
-        entry.amount for entry in with_arrears.ledger_entries
+        entry.amount
+        for entry in with_arrears.ledger_entries
         if entry.account == AccountKind.TFR_ACCRUAL
     ) > sum(
-        entry.amount for entry in without.ledger_entries
+        entry.amount
+        for entry in without.ledger_entries
         if entry.account == AccountKind.TFR_ACCRUAL
     )

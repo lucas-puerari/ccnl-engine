@@ -23,11 +23,14 @@ pytestmark = pytest.mark.census("bancari-abi")
 def test_first_foreign_day_after_five_in_the_month() -> None:
     """The caller certifies day six; 79.40 / 2 gives EUR 39.70 at 3A1."""
     day_six = TravelAllowanceEvent(
-        date(2026, 3, 12), days=1, outside_municipality=True,
-        meals_lodging="none", abroad=True, daily_amount=Decimal("39.70"),
+        date(2026, 3, 12),
+        days=1,
+        outside_municipality=True,
+        meals_lodging="none",
+        abroad=True,
+        daily_amount=Decimal("39.70"),
     )
     result = commercio_run(day_six, ccnl_id="bancari-abi", level_code="3A1")
     assert [
-        item.amount for item in result.pay_items
-        if item.kind == "travel_allowance_item"
+        item.amount for item in result.pay_items if item.kind == "travel_allowance_item"
     ] == [Decimal("39.70")]
