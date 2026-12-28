@@ -3344,9 +3344,12 @@
       "discriminant": "italy",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.travel_allowance: EUR 79.40 standard, EUR 133.66 quadri; day fractions/short-range need implementation review and collected tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[3A1-79.40]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[QD1-133.66]"
+      ],
+      "remediation": "Annex 7 p. 306: EUR 79.40 third area; QD EUR 133.665 printed vs stored EUR 133.66; location and art. 78 restrictions require caller facts."
     },
     {
       "id": "travel_allowance_italy_city_level",
@@ -3357,11 +3360,14 @@
         "section": "Allegato 7"
       },
       "discriminant": "italy_city_level",
-      "rule": "ccnl/bancari-abi:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement four municipality population bands by QD/3A/unified area (133.66–173.76 / 79.40–103.22 / 62.75–81.57); test each."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[1e2A-62.75]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_travel_text.py::test_larger_city_amount_stated_by_caller[3A1-200001-500000-87.34]"
+      ],
+      "remediation": "Annex 7 p. 306: small-city unified EUR 62.75; larger city bands paid via TravelAllowanceEvent.daily_amount, which the caller must select."
     },
     {
       "id": "travel_allowance_legacy_first_area",

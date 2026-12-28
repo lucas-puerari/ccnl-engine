@@ -1933,7 +1933,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "003006dfb533df770884a1d1fb454a9004f849e4ef5c1a49f9de4b76d64bccc6",
+    "source_hash": "40d6a31dc1b42bcbe2dd9e2d3294157781bf2b0f0faab9c5c173fe383ee749b1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3363,7 +3363,7 @@
           "section": "Allegato n. 7, Missioni e diarie, centri fino a 200.000",
           "quote": "200.000 133,665 79,40 62,75"
         },
-        "transformation": "The signed table sets EUR 79.40 for third area and EUR 133.665 for quadri only in centres up to 200,000 inhabitants; EUR 62.75 applies to the unified area. These are not unconditional daily payments: art. 78 applies monthly mission thresholds, distance, meal/overnight fractions and location bands. This present rule remains unverified pending those conditions; do not treat it as a complete travel allowance.",
+        "transformation": "Annex 7 p. 306: in towns up to 200,000 inhabitants the daily third-area allowance is EUR 79.40, unified-area EUR 62.75 and quadro EUR 133.665 (stored as EUR 133.66 pending rounding). The caller must state the agreed daily amount for larger towns and conditions in art. 78; no unconditional payment is owed without a mission event.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -3373,6 +3373,29 @@
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-bancari-abi-travel"
+        }
+      },
+      "by_level": {
+        "1e2A": {
+          "bands": [
+            {
+              "hours_from": "0",
+              "hours_until": null,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2005-01-01",
+                    "valid_until": null,
+                    "value": "62.75"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "none",
+          "categories": [
+            "impiegato"
+          ]
         }
       }
     },
@@ -5955,6 +5978,29 @@
         ],
         "outcome": "corrected",
         "date": "2026-12-28"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-travel-areas",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "census.travel_allowance_italy",
+          "census.travel_allowance_italy_city_level"
+        ],
+        "scope": "Compared annex 7 p. 306 with three small-city level payments and nine larger-city employer-stated amounts at 2026-12-28T13:57:47.380359+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Unified area EUR 62.75 per day rather than EUR 79.40; larger cities require TravelAllowanceEvent.daily_amount. QD table is EUR 133.665 but the stored two-decimal amount is EUR 133.66."
+        ],
+        "outcome": "corrected"
       }
     ]
   }
