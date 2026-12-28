@@ -289,6 +289,10 @@ fieldset.tool:disabled { opacity: .6; }
 }
 .input:disabled, .select:disabled { opacity: .45; cursor: not-allowed; }
 .input::placeholder { color: var(--c-faint); }
+/* No arrows in a number field: an amount is typed. */
+.input[type="number"] { appearance: textfield; }
+.input[type="number"]::-webkit-inner-spin-button,
+.input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
 
 /* Form labels */
 label {
