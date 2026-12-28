@@ -3631,14 +3631,14 @@
       "variant": "sales_reps_extra_insurance",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, Art. 12 - Rischio macchina, assicurazione aggiuntiva"
       },
       "discriminant": "sales_reps_extra_insurance",
-      "rule": "ccnl/tessile-smi:workplace_injury",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement additional insurance death EUR 18075.99, total permanent invalidity EUR 20658.28; collect variant-specific test."
+      "remediation": "2022 PDF p. 206: \"aziende garantiranno con polizze assicurative o forme equivalenti\"; insurer capital on death/total disability, not payroll."
     },
     {
       "id": "workplace_injury_silk_finishing_superspecialists",

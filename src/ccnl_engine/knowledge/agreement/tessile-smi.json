@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "5079f7908a6f6e7b8f9a3567e777e5d0bc7a753db7a984b191b54287974b79fe",
+    "source_hash": "00f1b222d97130458dbf4938767078e41f0ffd5cdfaf66da9aa30b6eb70e7c8f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8618,6 +8618,27 @@
         ],
         "findings": [
           "The signed renewal says EUR 2 per addetto per month in 12 months, together with the health contribution. Existing Sanimoda LTC rule and payroll test pay EUR 2 without a worker election or part-time reduction."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-sales-injury-insurance",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T18:57:44.311443+01:00 Signed 2022 PDF p. 206, Allegato A Art. 12: additional insured lump sums on INAIL-recognised death or permanent total disability.",
+        "checked": [
+          "census.workplace_injury_sales_reps_extra_insurance"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The EUR 18,075.99 death and EUR 20,658.28 total permanent disability capitals are guaranteed by an insurance policy or equivalent arrangement, not a component of the periodic wage or the employer INAIL injury top-up. A repair invoice reimbursement in the same article remains open."
         ],
         "outcome": "confirmed"
       }
