@@ -69,6 +69,9 @@ class OvertimeKind(StrEnum):
         TRAINING: Hours of training outside the normal hours, which the CCNL
             pays at the plain hour (Logistica art. 13 c. 13: "esclusivamente la
             retribuzione oraria ordinaria"); no overtime to count.
+        DAILY_REST_LATE_RECOVERY: Hours of missed daily rest recovered after
+            the contractual deadline; the ordinary wage already paid covers
+            the hours, so only the contractual indemnity is due.
     """
 
     WEEKDAY = "weekday"
@@ -96,10 +99,12 @@ class OvertimeKind(StrEnum):
     EXTRA_NON_TEACHING = "non_insegnamento_aggiuntivo"
     UNION_MEETING = "assemblea"
     TRAINING = "formazione"
+    DAILY_REST_LATE_RECOVERY = "recupero_riposo_giornaliero_tardivo"
 
 
 #: Hours already in the pay, which take the premium of their band only.
 PREMIUM_ONLY = frozenset({
+    OvertimeKind.DAILY_REST_LATE_RECOVERY,
     OvertimeKind.ELASTIC_PLACEMENT,
     OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE,
     OvertimeKind.MULTIWEEK,

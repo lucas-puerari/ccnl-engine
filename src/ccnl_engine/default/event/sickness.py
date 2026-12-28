@@ -34,6 +34,9 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
     "SicknessEpisode.certified_until": absence_is_fact(
         "the certificate ends on the last day of the episode"
     ),
+    "SicknessEpisode.same_episode_certified_on": absence_is_fact(
+        "no certificate that the days are of one illness: the ordinary comporto"
+    ),
     "SicknessEpisode.periodic_check": absence_is_fact("an ordinary sickness absence"),
     "SicknessEpisode.missed_check_on": absence_is_fact(
         "no medical check missed without a reason"

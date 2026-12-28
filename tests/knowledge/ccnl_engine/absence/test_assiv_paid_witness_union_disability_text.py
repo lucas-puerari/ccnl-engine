@@ -26,6 +26,8 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv")
         pytest.param("court-witness", "8", 1, "56.50", id="court-witness"),
         pytest.param("union-assembly", "2", None, "16.98", id="union-assembly"),
         pytest.param("union-committee", "2", None, "16.98", id="union-committee"),
+        pytest.param("union-rsa", "2", None, "16.98", id="union-rsa"),
+        pytest.param("union-rsu", "2", None, "16.98", id="union-rsu"),
         pytest.param(
             "safety-representative", "2", None, "16.98", id="safety-representative"
         ),
@@ -61,6 +63,8 @@ def test_authorised_paid_time_keeps_the_month_whole(
         "court-witness",
         "union-assembly",
         "union-committee",
+        "union-rsa",
+        "union-rsu",
         "safety-representative",
         "prenatal-visit",
         "disabled-relative",

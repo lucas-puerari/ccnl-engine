@@ -86,6 +86,7 @@ class CCNLOvertimeBands:
     day: DayEvents = field(default_factory=DayEvents)
     role_bands: tuple[OvertimeBand, ...] = ()
     unstated_exclusions: tuple[OvertimeBand, ...] = ()
+    bank_fixed_premium: Decimal | None = None
 
     @classmethod
     def of(
@@ -137,6 +138,9 @@ class CCNLOvertimeBands:
             unstated,
             limits,
             unstated_exclusions=role_exclusions(own) if roles is None else (),
+            bank_fixed_premium=(
+                None if supplements is None else supplements.overtime_bank_fixed_premium
+            ),
         )
 
     @classmethod
