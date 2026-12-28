@@ -2131,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "3bef076f53139d950a13488fb0bc909bf85bf42300aba3bcf50e4bd77a8dad91",
+    "source_hash": "2320ca43d69c310e98e76ed5915fbf34a97ca7a46049ab8f78fe84d0374ef583",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2475,7 +2475,8 @@
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T15:24:13+01:00",
-              "verification_status": "verified"
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-part-time-rows"
             }
           }
         },
@@ -2517,7 +2518,8 @@
               "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T15:24:13+01:00",
-              "verification_status": "verified"
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-part-time-rows"
             }
           }
         },
@@ -2559,7 +2561,8 @@
               "effective_from": "2024-11-11",
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T15:24:13+01:00",
-              "verification_status": "verified"
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-part-time-rows"
             }
           }
         }

@@ -30,14 +30,11 @@ pytestmark = pytest.mark.census("tessile-smi")
         ("8", "2457.72", "2518.68"),
     ],
 )
-def test_the_signed_ern_table(
-    grade: str, amount_2026: str, amount_2027: str
-) -> None:
+def test_the_signed_ern_table(grade: str, amount_2026: str, amount_2027: str) -> None:
     """The active base salary of every grade agrees with both printed columns."""
     for year, amount in ((2026, amount_2026), (2027, amount_2027)):
         result = regular_period(
             ccnl_id="tessile-smi", level_code=grade, year=year, month=3
         )
-        assert [i.amount for i in result.pay_items if i.kind == "base_salary_earning"] == [
-            Decimal(amount)
-        ]
+        earned = [i.amount for i in result.pay_items if i.kind == "base_salary_earning"]
+        assert earned == [Decimal(amount)]
