@@ -917,11 +917,13 @@
         "section": "Art. 39"
       },
       "discriminant": "six_by_six_38",
-      "rule": "ccnl/tessile-smi:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 38 percent six by six and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_night_shift_text.py::test_rotating_six_by_six_night_has_its_own_rate"
+      ],
+      "remediation": "Art. 39 pays EUR 24.42 on six night shift hours at level 3; scenario does not test the 6x6 schedule or permanent-night 45.5%."
     },
     {
       "id": "overtime_half_hour_turnist",

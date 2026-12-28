@@ -2809,7 +2809,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "6a5a674ed020c4baffb2ef594a9c62f8e4ba7abb3d26738ddaaf7ee82a244bb0",
+    "source_hash": "d196d466cd39d8d0deda2c95ccb5dae0ea0fed23441c4c0f21d4bca7c6ba4029",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3410,9 +3410,9 @@
               },
               "page": "59",
               "section": "Art. 39 - Lavoro notturno, domenicale e festivo",
-              "quote": "Le percentuali di maggiorazione dovute per il lavoro notturno, domenicale e festivo, sono le seguenti:"
+              "quote": "– lavoro notturno per turni 6 x 6 a rotazione...................................................................................38%"
             },
-            "transformation": "Night work in rotating 6 x 6 shifts: 38%.",
+            "transformation": "For a six-hour rotating night shift pay 38% of the contractual hourly base, not the general night 44% or the permanent-night 45.5%; the six-by-six work schedule must be stated by the caller.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6113,6 +6113,27 @@
         ],
         "findings": [
           "Sanimoda employer share is EUR 12 from January 2018, EUR 15 from January 2020 and EUR 18 from January 2026; LTC adds EUR 2 monthly. Both run for twelve months, including part-time with no proportional reduction and without a worker enrolment statement. Eligibility excludes probation and fixed-term contracts shorter than nine months; employer equivalent alternative cover requires separate evidence."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art39-rotating-night",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:26:18+01:00: art. 39 signed 2022 PDF p. 59, explicit rotating six-by-six night premium.",
+        "independence": "same_process",
+        "checked": [
+          "census.night_work_six_by_six_38"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The prior band already computed 38% on rotating night shifts, but its source quote only named the general premium heading. Corrected the provenance to the exact 38% signed clause. Six night hours at level 3 earn EUR 24.42. The role and schedule must be verified by the caller."
         ]
       }
     ]
