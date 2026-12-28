@@ -1,0 +1,57 @@
+"""SMI art. 51, signed 2022 PDF pp. 69-70: higher duties pay.
+
+Level 3 in March 2026 earns EUR 1,853.17; level 4 earns EUR 1,938.95.
+Of 22 working weekdays, six precede the assignment, nine fall in it,
+and seven follow: 505.41 + 793.21 + 589.65 = EUR 1,888.27.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.balance.models import PeriodState
+from ccnl_engine.compensation.change.rules import MonthSegment
+from ccnl_engine.employer.inputs import EmployerProfile, Headcount
+from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.inputs import EmploymentPeriod
+from ccnl_engine.pay_item.models import BaseSalaryEarning
+from ccnl_engine.period.requests import PeriodCalculationRequest
+from ccnl_engine.period.results import PeriodResult
+from ccnl_engine.period.services import (
+    bundled_policies,
+    bundled_repository,
+    calculate_period,
+)
+from ccnl_engine.run.types import PeriodId
+
+pytestmark = pytest.mark.census("tessile-smi")
+
+
+def test_higher_duties_pay_the_difference_for_nine_workdays() -> None:
+    """The art. 51 difference is due from the first assigned day."""
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(year=2026, month=3),
+            payment_date=date(2026, 3, 27),
+            ccnl_id="tessile-smi",
+            level_code="3",
+            category=WorkerCategory.OPERAIO,
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            month_segments=(
+                MonthSegment(date(2026, 3, 1), "3"),
+                MonthSegment(date(2026, 3, 10), "4"),
+                MonthSegment(date(2026, 3, 21), "3"),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert [
+        item.amount for item in result.pay_items if isinstance(item, BaseSalaryEarning)
+    ] == [Decimal("1888.27")]

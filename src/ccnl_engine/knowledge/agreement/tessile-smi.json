@@ -2425,46 +2425,55 @@
                   "status": "verified",
                   "location": {
                     "source_document": {
-                      "document_id": "tessile-smi-tables-77c269b3",
-                      "title": "tessile-smi: tabelle retributive (ccnl-2022.pdf)",
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
                       "kind": "associazione",
-                      "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2022%2Ff3495dfe-2d54-44fa-8603-be436ddfe900%2F20308.pdf",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
                       "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
                     },
                     "page": "111",
-                    "section": "Art. 118 – Indennità di funzione",
-                    "quote": "Ai lavoratori con qualifica di quadro è riconosciuta una indennità di funzione nella misura di 51,65"
+                    "section": "Art. 118 - Indennità di funzione",
+                    "quote": "Ai lavoratori con qualifica di quadro è riconosciuta una indennità di funzione nella misura di 51,65 Euro mensili, fatto salvo quanto previsto dall’art. 87, Sezione seconda del CCNL 27 luglio 1995."
                   },
+                  "transformation": "Add EUR 51.65 monthly to a worker classified as a quadro at level 8. The 1995 legacy exception is not represented by this level-wide allowance.",
                   "extraction": {
                     "method": "ai",
-                    "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
-                    "effective_from": "2024-11-11",
-                    "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T16:10:13+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T16:10:13+01:00",
                     "verification_status": "verified",
-                    "review_id": "2026-11-07-ai-tessile-smi-tables"
+                    "review_id": "2026-12-28-ai-tessile-art118-quadri"
                   }
                 }
               }
             ]
           },
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "tessile-smi",
-                "title": "tessile-smi",
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
                 "kind": "associazione",
-                "url": "https://www.sistemamodaitalia.com/"
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
               },
-              "section": "Tabella retributiva"
+              "page": "111",
+              "section": "Art. 118 - Indennità di funzione",
+              "quote": "Ai lavoratori con qualifica di quadro è riconosciuta una indennità di funzione nella misura di 51,65 Euro mensili, fatto salvo quanto previsto dall’art. 87, Sezione seconda del CCNL 27 luglio 1995."
             },
+            "transformation": "Add EUR 51.65 monthly to a worker classified as a quadro at level 8. The 1995 legacy exception is not represented by this level-wide allowance.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-09-07T15:03:36",
-              "verification_status": "unverified",
-              "effective_from": "2020-01-01"
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:10:13+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:10:13+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-art118-quadri"
             }
           }
         },
@@ -2699,7 +2708,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "f1a82a0511af774da3e8ccef195df76c6de056060741b5cc36ca8e5987cf62b7",
+    "source_hash": "b5596838b9e3b51321d9a50fba11a4930f1ce8582157d6d70359316fe1d20292",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3929,6 +3938,35 @@
             "verified_at": "2026-12-28T15:51:13+01:00",
             "verification_status": "verified",
             "review_id": "2026-12-28-ai-tessile-violence"
+          }
+        }
+      },
+      "marriage_leave": {
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "76-77",
+            "section": "Art. 60 - Congedo matrimoniale",
+            "quote": "in caso di matrimonio, compete al lavoratore non in prova un periodo di congedo di 15 giorni consecutivi con decorrenza della retribuzione. Per la determinazione della stessa si fa riferimento a quanto disposto dall’art. 44 del presente contratto. Gli elementi del punto 2.2 si prendono in considerazione se corrisposti mensilmente e comunque fatte salve diverse pattuizioni aziendali. Per gli operai e gli intermedi il trattamento economico complessivo di cui sopra sarà commisurato al 100% della retribuzione netta, e sarà corrisposto dall’azienda con deduzione di tutte le somme che il lavoratore ha diritto di riscuotere da parte dell’INPS; il trattamento è subordinato al riconoscimento del diritto da parte dell’istituto stesso."
+          },
+          "transformation": "The month remains paid during 15 consecutive calendar days for a worker not in probation. For operai and intermedi offset the INPS allowance against the employer top-up to the normal net remuneration; an impiegato retains regular monthly pay.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T16:07:03+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T16:07:03+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-art60-marriage"
           }
         }
       }
@@ -5821,6 +5859,71 @@
         ],
         "findings": [
           "Up to three days per year are paid for bereavement or documented grave illness. The renewal adds parents of the spouse or partner and children under the same three-day annual limit. March three unpaid days would cost EUR 252.71 at level 3; paid days preserve the EUR 1,853.17 monthly ERN. The engine does not validate kinship or the annual cap."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art60-marriage",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:07:03+01:00: 2022 signed art. 60 PDF pp. 76-77; fifteen consecutive paid calendar days and INPS offset for operai and intermedi.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.marriage_leave",
+          "census.marriage_leave_all"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The 15-day leave keeps EUR 1,853.17 monthly pay for an impiegato at level 3 and INPS pays EUR 498.93 for an operaio, offset against the employer net-pay obligation. Eligibility outside probation and the intermediary category are not tested."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art51-higher-duties",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:07:03+01:00: art. 51 signed 2022 PDF pp. 69-70, higher-level difference for the days actually assigned.",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_higher_duties"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 3 monthly EUR 1,853.17 and level 4 EUR 1,938.95 from the existing signed pay table; art. 51 pays the higher-level difference during nine weekdays in March 2026: EUR 35.10 extra, EUR 1,888.27 base salary. Promotion after five months and the retained half after a six-month replacement remain open."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art118-quadri",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:10:13+01:00: art. 118, signed 2022 PDF p. 111 and level 8 renewal table, monthly quadro function allowance.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[IND_FUN]",
+          "census.base_salary_quadri_function_51_65"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Replaced an unsourced general website in the allowance provenance with the signed 2022 art. 118. At level 8 the monthly EUR 2,457.72 plus EUR 51.65 is EUR 2,509.37 in March 2026; the 1995 legacy exception remains open."
         ]
       }
     ]

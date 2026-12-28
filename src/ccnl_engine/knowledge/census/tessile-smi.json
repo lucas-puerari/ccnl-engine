@@ -373,11 +373,13 @@
         "section": "Art. 118"
       },
       "discriminant": "quadri_function_51_65",
-      "rule": "ccnl/tessile-smi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[IND_FUN]",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement quadri function allowance EUR 51.65 monthly and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_quadri_text.py::test_level_eight_gets_the_monthly_function_allowance"
+      ],
+      "remediation": "Art. 118 awards EUR 51.65 monthly to quadri; the 1995 legacy exception is not tested and needs historical evidence."
     },
     {
       "id": "base_salary_salespeople_2026_2027",
@@ -777,11 +779,14 @@
         "section": "Art. 60"
       },
       "discriminant": "all",
-      "rule": "ccnl/tessile-smi:marriage_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.marriage_leave",
       "calculation": "marriage_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 consecutive paid days, INPS offset for operai/intermedi and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_fifteen_paid_days_for_an_impiegato",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_an_operaio_has_the_seven_day_inps_offset"
+      ],
+      "remediation": "Art. 60 limits leave to 15 consecutive days outside probation; scenarios do not exercise day 16, eligibility or intermedi."
     },
     {
       "id": "maternity_impiegati_100_net",
@@ -2819,11 +2824,13 @@
         "section": "Art. 51"
       },
       "discriminant": "higher_duties",
-      "rule": "ccnl/tessile-smi:worker_category",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels.base_salary",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher duties level pay differential and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_higher_duties_text.py::test_higher_duties_pay_the_difference_for_nine_workdays"
+      ],
+      "remediation": "Art. 51 pays level 4 for nine higher-duty weekdays in March 2026; the test does not cover permanent promotion after five months."
     },
     {
       "id": "worker_category_hunting_12_month",
