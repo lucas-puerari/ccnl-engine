@@ -4,8 +4,12 @@ INPS circ. 131/2026 par. 2 and 3: the cut is owed on the contributions other
 than the pension ones, less the 0.30% for continuing training and net of the
 compensations of the TFR conferred (D.Lgs. 252/2005 art. 10), for the "soli
 operai occupati per 40 ore a settimana", not for part-time workers nor for a
-worker with another relief that admits no other cut.  It changes the cost of
-the employer, never the pay of the worker.  The sources do not name the
+worker with another relief that admits no other cut: each exemption of
+:mod:`~ccnl_engine.contribution.exemption.inputs` "non è cumulabile con altri
+esoneri o riduzioni delle aliquote di finanziamento" (DL 60/2024 artt. 22 c. 8,
+23 c. 5, 24 c. 8; INPS circ. 82/2026 par. 7: "né con le riduzioni contributive
+previste per il settore dell'edilizia").  It changes the cost of the employer,
+never the pay of the worker.  The sources do not name the
 apprentices, whose rates are already reduced by law: they take no cut.
 """
 

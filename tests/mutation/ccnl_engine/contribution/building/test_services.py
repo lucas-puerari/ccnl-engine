@@ -157,7 +157,7 @@ def test_the_cut_of_2027_waits_for_its_decree() -> None:
 
 
 def test_an_exempted_worker_takes_no_second_cut() -> None:
-    """Par. 3: not with the exemption for the young, which admits no other."""
+    """Par. 3 and DL 60/2024 art. 22 c. 8: the young exemption admits no other."""
     young = ContributionExemption(ExemptionMeasure.YOUNG, date(2026, 1, 1))
     hired = date(2026, 1, 1)
     for exemption, cuts in ((young, 0), (None, 1)):
