@@ -1650,9 +1650,14 @@
       "discriminant": "cassa_integrazione",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement CIG/sickness interaction and net cap and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-suspended]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-suspended]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-reduced]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-reduced]"
+      ],
+      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
     },
     {
       "id": "sickness_clerk_cig_full_suspension",
@@ -1665,9 +1670,11 @@
       "discriminant": "clerk_cig_full_suspension",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement clerical and intermediate CIG full suspension sickness treatment; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-suspended]"
+      ],
+      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
     },
     {
       "id": "sickness_clerk_cig_reduced_hours",
@@ -1955,9 +1962,11 @@
       "discriminant": "worker_cig_full_suspension",
       "rule": "ccnl/tessile-smi:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement no sickness supplement for workers fully suspended on CIG; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-suspended]"
+      ],
+      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
     },
     {
       "id": "sickness_worker_cig_reduced_hours",
