@@ -15,7 +15,9 @@ from ccnl_engine import PayrollRun
 from ccnl_engine.compensation.change.rules import MonthSegment
 from ccnl_engine.inputs import WorkerCategory
 from tests.knowledge.ccnl_engine.compensation.test_abi_tables_and_hours_text import _run
-from tests.knowledge.ccnl_engine.compensation.test_higher_duties_stretch_text import _base
+from tests.knowledge.ccnl_engine.compensation.test_higher_duties_stretch_text import (
+    _base,
+)
 
 pytestmark = pytest.mark.census("bancari-abi")
 
@@ -33,9 +35,21 @@ pytestmark = pytest.mark.census("bancari-abi")
         ("3A3", "3059.49"),
         ("3A4", "3341.90"),
     ],
-    ids=["complementary-area", "branch-5", "branch-7", "branch-8", "branch-10", "cashier", "small-branch-1", "small-branch-2", "small-branch-4"],
+    ids=[
+        "complementary-area",
+        "branch-5",
+        "branch-7",
+        "branch-8",
+        "branch-10",
+        "cashier",
+        "small-branch-1",
+        "small-branch-2",
+        "small-branch-4",
+    ],
 )
-def test_the_employer_classified_level_pays_its_signed_table(grade: str, amount: str) -> None:
+def test_the_employer_classified_level_pays_its_signed_table(
+    grade: str, amount: str
+) -> None:
     """Arts. 2(3), 91(4), 101(4-5): grade supplied by the employer.
 
     Branch minima are QD1 at five, QD2 at seven, QD3 at eight, QD4
