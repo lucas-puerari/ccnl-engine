@@ -26,10 +26,16 @@ def test_retention_and_wage_have_different_endpoints() -> None:
     injury = work.insured_absence.injury
     assert injury is not None
     assert injury.advanced_to_recovery
-    assert injury.seniority_bands[0].bands[1].rate == 0
-    assert (Decimal("2162.08") / 26).quantize(Decimal("0.01")) == Decimal("83.16")
+    assert injury.seniority_bands[0].bands[1].rate == 0  # Pending correction.
+    daily = Decimal("2162.08") / 26
+    assert daily.quantize(Decimal("0.01")) == Decimal("83.16")
+    assert (daily * (Decimal("0.6667") - Decimal("0.60"))).quantize(
+        Decimal("0.01")
+    ) == Decimal("5.55")
+    assert daily * Decimal("0.75") > daily * Decimal("0.6667")
     words = injury.provenance.transformation
     assert words is not None
     assert "guarigione clinica o stabilizzazione" in words
     assert "guaranteed reimbursement" in words
     assert "does not extend the contractual employer top-up" in words
+    assert "DPR 30 June 1965 no. 1124 arts. 66 and 68" in words

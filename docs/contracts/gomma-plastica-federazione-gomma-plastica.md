@@ -49,7 +49,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | — |
-| **Last review** | 2026-12-27 |
+| **Last review** | 2026-12-28 |
 | **Latest salary tranche** | 2028-12-01 |
 
 ## Review history
@@ -163,6 +163,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-27 | gpt-6-sol (ai) | corrected |
 | 2026-12-27 | gpt-6-sol (ai) | confirmed |
 | 2026-12-27 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
 
 ??? note "Review 2026-10-18: claude-opus-5-5"
     **Scope:** The TEM minimi of the ten levels against the minimi tables of the renewals of 26 January 2023 (2023-2025) and 10 December 2025 (2026-2028), both published by FILCTEM-CGIL.
@@ -319,7 +320,7 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - Six already configured shift, illness-window, holiday-list and travel-rate variants agree with the signed clauses; five tests compare hand-transcribed amounts and dates.
     - Six non-fixed or paid-time/historical variants are classified with signed quotations; the 2025 renewal replaces the old two-month domestic-violence extension with three months.
-    - Corrected the mistaken 22-06 description of the operaio non-shift night band to 02-06 from signed Art. 12, PDF p. 37. The night-work categories row remains open until the correct time windows are demonstrated in calculation.
+    - Art. 12 c. 2 defines the Gruppo 3 night as 22-06, as confirmed by eye on p. 37; the previous 02-06 correction was mistaken. The night-work categories row remains open until the correct time windows are demonstrated in calculation.
 
 ??? note "Review 2026-12-27: gpt-6-sol"
     **Scope:** Checked at 2026-12-27T13:47:39+01:00 against signed base Arts. 23 and 28 (PDF pp. 50-51, 59).
@@ -711,6 +712,13 @@ Derived from the capability registry. The scenario features and the ones outside
     **Scope:** Read complete signed Art. 39 cc. 8-18 and Chiarimento 2 pp. 65-67 at 2026-12-27T19:06:32+01:00; partially settle 2-notes-and-rows 9, neutral 10-month leave; rolling-window implementation remains open.
 
     - Art. 39 c. 16 says 'periodo neutro' and excludes approved unpaid leave from both job retention and the 36-month window. The calendar-day conversion remains a declared model reading, not printed in the clause. No leave interval input can pause the rolling window yet. Conditional D day after the three-month full-pay stage: EUR 55.44 retained if still within the extended limit versus EUR 0 outside it; no automatic award.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T19:25:28+01:00: compared complete Art. 12 cc. 2 and 4 p. 37, Arts. 38-39 pp. 64-67 and corresponding agreement paths; checked the night test against the signed eye reading.
+
+    - Gruppo 3 night starts at 22, not 02; premiums are unchanged.
+    - DECLARED READING for industry clerks: without an INPS sickness benefit its time limit cannot expire; two-thirds rather than half in the next months, EUR 55.44 rather than EUR 41.58 for an illustrative D day.
+    - DPR 1124/1965 arts. 66 and 68 pay 60 percent through day 90 and 75 percent thereafter; the injury post-full-pay zero band still misses a possible day-90 top-up and is unresolved.
 
 ## Salary table
 
