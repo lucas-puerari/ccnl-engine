@@ -76,7 +76,7 @@
       "clause": "Art. 108",
       "text": 0,
       "page": 107,
-      "quote": "indennità sostitutiva corrispondente alla retribuzione dovuta",
+      "quote": "potranno essere convertiti in permessi retribuiti, oppure compensati con una indennità sostitutiva",
       "requirement_ids": [
         "annual_leave_impiegati_unused_extra"
       ]
@@ -87,7 +87,7 @@
       "clause": "Art. 99",
       "text": 0,
       "page": 101,
-      "quote": "4 settimane più 1 giorno lavorativo per anzianità da oltre 12 fino a 20 anni;",
+      "quote": "5 settimane per anzianità oltre 20 anni.",
       "requirement_ids": [
         "annual_leave_intermedi_seniority"
       ]
@@ -98,7 +98,7 @@
       "clause": "Art. 99",
       "text": 0,
       "page": 102,
-      "quote": "I giorni di ferie - eccedenti il periodo minimo",
+      "quote": "potranno essere convertiti in permessi retribuiti, oppure compensati con una indennità sostitutiva",
       "requirement_ids": [
         "annual_leave_intermedi_unused_extra"
       ]

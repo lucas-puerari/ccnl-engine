@@ -105,7 +105,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement impiegati unused extra holiday compensation and collect a variant-specific test."
+      "remediation": "2022 p. 107 Art. 108: EUR 85.70 for one extra day at level 3 (2026); no mid-service ferie cashout or paid-permit conversion event."
     },
     {
       "id": "annual_leave_intermedi_seniority",
@@ -118,9 +118,11 @@
       "discriminant": "intermedi_seniority",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement intermedi 4 weeks plus day >12y and 5 weeks >20y and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_intermedi_rows_text.py::test_intermedio_entitlement"
+      ],
+      "remediation": "2022 p. 101 Art. 99: \"oltre 12 fino a 20 anni\" earns 21 days; \"oltre 20 anni\" earns 25 days for stated intermedi."
     },
     {
       "id": "annual_leave_intermedi_unused_extra",
@@ -135,7 +137,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement intermedi unused extra days indemnity and collect a variant-specific test."
+      "remediation": "2022 p. 102 Art. 99: EUR 85.70 for one extra day at level 3 (2026); no mid-service ferie cashout or paid-permit conversion event."
     },
     {
       "id": "annual_leave_operai_accrual",
@@ -389,9 +391,11 @@
       "discriminant": "indirect_pay_basis",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement exclude additional elements from indirect deferred pay except exceptions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_rows_text.py::test_overtime_is_not_repeated_in_indirect_pay"
+      ],
+      "remediation": "2022 p. 66 Art. 44 B: \"non si calcolano su nessun istituto indiretto o differito\"; overtime stays outside the thirteenth."
     },
     {
       "id": "base_salary_levels_2026_2027",
@@ -3486,9 +3490,11 @@
       "discriminant": "sewing_thread_packaging_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sewing thread packaging L1 to L2 after 12 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_rows_text.py::test_sewing_thread_packaging_twelve_months"
+      ],
+      "remediation": "2022 pp. 161, 163: \"dopo i primi 12 mesi di permanenza al primo livello\" moves stated sewing-thread packaging from 1 to 2."
     },
     {
       "id": "worker_category_silk_level1_nine_month",
@@ -3535,9 +3541,11 @@
       "discriminant": "wool_weaving_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement wool weaving machine L2 to L3 after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_rows_text.py::test_wool_weaving_eighteen_months"
+      ],
+      "remediation": "2022 pp. 135, 137: \"dopo 18 mesi di permanenza al secondo livello\" moves stated wool weaving-machine duty from 2 to 3."
     },
     {
       "id": "working_time_boiler_pressurisation_hours",

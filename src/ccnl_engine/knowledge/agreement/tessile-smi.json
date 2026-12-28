@@ -2026,6 +2026,37 @@
               "verification_status": "verified"
             }
           }
+        },
+        {
+          "role": "sewing_thread_packaging",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "161, 163",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Addetto alla confezione, imballo, etichettatura (per i primi 12 mesi); (dopo i primi 12 mesi di permanenza al primo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:01:12.077000+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:01:12.077000+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-rows"
+            }
+          }
         }
       ]
     },
@@ -3127,6 +3158,37 @@
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T22:55:43.009729+01:00",
               "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "wool_weaving_machine",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "135, 137",
+              "section": "Capitolo VII, classificazione per comparto",
+              "quote": "Addetto alle macchine di tessitura (per i primi 18 mesi); (dopo 18 mesi di permanenza al secondo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:01:12.077000+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:01:12.077000+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-rows"
             }
           }
         }
@@ -10040,7 +10102,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "0f94c036082d90267e44ec1ccbeb8f22921f8be9d9bca404a065968c9ee93cd3",
+    "source_hash": "59c5fac02a2d608886ed9ec78368eb93bb0db936ca0864bc3cffcb27a473fe24",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13524,6 +13586,21 @@
             "role": "photogravure_in_force_2010",
             "valid_from": "2028-05-22",
             "valid_until": null
+          },
+          {
+            "service_months_min": 0,
+            "annual_days": "20",
+            "role": "intermedio"
+          },
+          {
+            "service_months_min": 145,
+            "annual_days": "21",
+            "role": "intermedio"
+          },
+          {
+            "service_months_min": 241,
+            "annual_days": "25",
+            "role": "intermedio"
           }
         ],
         "termination": {
@@ -13595,20 +13672,19 @@
               "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
               "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
             },
-            "page": "106-107",
-            "section": "Art. 108 - Ferie",
-            "quote": "Nel corso di ogni anno feriale l’impiegato ha diritto a un periodo di riposo, con decorrenza della retribuzione, pari a: - 4 settimane in caso di anzianità di servizio fino a 10 anni alla data di maturazione delle ferie; - 4 settimane più un giorno lavorativo, in caso di anzianità di servizio da oltre 10 anni fino a 18 anni alla data di maturazione delle ferie; - 5 settimane in caso di anzianità di servizio di oltre 18 anni alla data di maturazione delle ferie. All’impiegato che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
+            "page": "101-102",
+            "section": "Art. 99 - Ferie",
+            "quote": "4 settimane per anzianità da 1 a 12 anni; 4 settimane più 1 giorno lavorativo per anzianità da oltre 12 fino a 20 anni; 5 settimane per anzianità oltre 20 anni."
           },
-          "transformation": "For a five-day week, four weeks equal 20 days, four weeks plus one day equal 21 and five weeks equal 25. Strictly more than ten years means month 121 and strictly more than eighteen means month 217. Credit a month for at least 14 calendar days.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-28T16:43:53+01:00",
+            "extraction_timestamp": "2026-12-28T23:01:12.077000+01:00",
             "effective_from": "2022-01-31",
             "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-28T16:43:53+01:00",
+            "verified_at": "2026-12-28T23:01:12.077000+01:00",
             "verification_status": "verified",
-            "review_id": "2026-12-28-ai-tessile-clerk-ferie"
+            "review_id": "2026-12-28-ai-textile-six-rows"
           }
         },
         "permits": [
@@ -18061,6 +18137,93 @@
         ],
         "checked": [
           "census.worker_category_replacement_half_difference"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-six-rows-sewing_thread",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "sewing-thread and wool level passages; checked at 2026-12-28T23:01:12.077000+01:00",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 pp. 161, 163 and 135, 137: 12 months in level 1 and 18 months in level 2, respectively. January 2026 base difference EUR 290.34 and EUR 93.15 per month."
+        ],
+        "checked": [
+          "census.worker_category_sewing_thread_packaging_12_month",
+          "census.worker_category_wool_weaving_18_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-six-rows-intermedi",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "intermedi annual leave; checked at 2026-12-28T23:01:12.077000+01:00",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 p. 101 Art. 99: 20 days through 12 years, 21 after 12 through 20, 25 after 20 on a five-day week."
+        ],
+        "checked": [
+          "work_rules.leave_rules_by_category",
+          "census.annual_leave_intermedi_seniority"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-six-rows-unused",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "unused extra leave for impiegati and intermedi; checked at 2026-12-28T23:01:12.077000+01:00",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 pp. 102, 107: extra days may be converted into paid permits or compensated at current pay. End-of-employment settlement alone cannot do either during employment; EUR 85.70/day at 2026 level 3 base."
+        ],
+        "checked": [
+          "census.annual_leave_impiegati_unused_extra",
+          "census.annual_leave_intermedi_unused_extra"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-six-rows-national",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "national additional elements in indirect pay; checked at 2026-12-28T23:01:12.077000+01:00",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 p. 66 Art. 44 B: national additional elements include their effects on indirect and deferred institutes including TFR; no repeated overtime premium in the thirteenth."
+        ],
+        "checked": [
+          "census.base_salary_indirect_pay_basis"
         ]
       }
     ]
