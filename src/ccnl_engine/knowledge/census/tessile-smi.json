@@ -1897,7 +1897,7 @@
       "calculation": "special_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 10.22 percent utility/roving worker allowance and collect a variant-specific test."
+      "remediation": "2022 pp. 121, 123: pay utility/roving clothing workers 10.22% of ERN; test level 3 after role verification."
     },
     {
       "id": "study_leave_sales_reps_university",
@@ -2814,7 +2814,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement hunting goods first year category wage and collect a variant-specific test."
+      "remediation": "2022 p. 144: first 12 months hunting-goods staff have the table-note wage; add the note amount and a 12-month boundary test."
     },
     {
       "id": "worker_category_inkjet_training_3_to_12",
@@ -2829,7 +2829,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 3S training inkjet 3–12 months and collect a variant-specific test."
+      "remediation": "2022 p. 156: inkjet trainees remain 3S for 3 to 12 months; test both training boundaries and qualified grade."
     },
     {
       "id": "worker_category_jolly",
@@ -3204,7 +3204,7 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement count boiler starting/stopping in paid hours and collect a variant-specific test."
+      "remediation": "2022 p. 151: count pressurising and shutdown as paid boiler hours; test 2 extra ordinary hours."
     },
     {
       "id": "working_time_discontinuous_50_72",

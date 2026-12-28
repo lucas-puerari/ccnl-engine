@@ -2131,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "38f2b19f3ac9fdc1756d040140213fdaa3de46aa266e00be768e8383c538c3a9",
+    "source_hash": "3bef076f53139d950a13488fb0bc909bf85bf42300aba3bcf50e4bd77a8dad91",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4800,6 +4800,31 @@
         ],
         "findings": [
           "2022 PDF p. 67: \"retribuzione mensile / ore lavorative del mese\". For March 2026: 1853.17 / 176 x 2 = EUR 21.06."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-audit-classifications",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:27 CET, compared page-by-page 2022 PDF pp. 121-160 role-specific pay with census gaps.",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_hunting_12_month",
+          "census.working_time_boiler_pressurisation_hours",
+          "census.special_allowance_utilitari_volanti_10_22",
+          "census.worker_category_inkjet_training_3_to_12"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Clothing utility/roving role adds 10.22% ERN on pp. 121, 123; hunting goods first-year table-note pay on p. 144 is not implemented.",
+          "Boiler pressurising and shutdown count as work on p. 151; inkjet operator training lasts 3 to 12 months on p. 156. None is automatically classified or paid."
         ]
       }
     ]
