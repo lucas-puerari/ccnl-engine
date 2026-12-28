@@ -477,9 +477,10 @@
       "calculation": "bilateral_alternative",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_full_time_bilateral_alternative"
+        "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_full_time_bilateral_alternative",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_clauses_text.py::test_bilateral_ear_excluded_from_tfr"
       ],
-      "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
+      "remediation": "2018 art. 17(4) p. 21: 'incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR'. The 2022 renewal p. 2 incorporates the later craft EBNA art. 11 p. 31: '30,00€ lordi mensili per 13 mensilità'. On a January 2026 full-time wood D run the EUR 30 EAR increases gross by EUR 30, but TFR pay base by EUR 0; the statutory 0.5% INPS contribution deduction changes the TFR provision by EUR 0.15."
     },
     {
       "id": "bilateral_alternative_part_time",
@@ -497,6 +498,18 @@
         "tests/knowledge/ccnl_engine/fund/test_wood_stone_bilateral_text.py::test_part_time_bilateral_alternative"
       ],
       "remediation": "2022 renewal PDF p. 2 incorporates the 17 December 2021 craft accord from 1 May 2022. Craft EBNA art. 11 p. 31: \"le imprese non aderenti alla bilateralità e che non versano il relativo contributo, dovranno erogare a ciascun lavoratore un importo forfetario pari a 30,00€ lordi mensili per 13 mensilità\"; 2014 CCNL art. 17 PDF p. 17: \"In caso di lavoratori assunti con contratto part-time, tale importo è corrisposto proporzionalmente all'orario di lavoro\" and \"Per gli apprendisti, l'importo andrà riproporzionato alla percentuale di retribuzione riconosciuta.\""
+    },
+    {
+      "id": "bilateral_direct_welfare",
+      "institute": "bilateral_direct_welfare",
+      "variant": "employer_stated_benefit",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "Art. 17 comma 2 PDF p. 21"},
+      "discriminant": "employer_stated_benefit",
+      "rule": "src/ccnl_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "individual_elements",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_clauses_text.py::test_direct_bilateral_benefit_is_additional_to_ear"],
+      "remediation": "2018 art. 17(2) p. 21: 'il diritto alla erogazione diretta da parte dell'impresa datrice di lavoro di prestazioni equivalenti'. The non-adhering, non-paying employer states the benefit awarded and its equivalent cash amount; EUR 40 stated as an individual element adds EUR 40 to the separate EUR 30 EAR in January 2026."
     },
     {
       "id": "bilateral_funds_employer",
@@ -758,6 +771,18 @@
       "remediation": "2018 renewal p. 20: 'prima metà ... due livelli inferiore' and 'seconda metà ... un livello inferiore'. At wood final level B, the engine uses EUR 1,639.40 then EUR 1,718.25 for the attested 24 months; without attestation or afterward it uses EUR 1,796.32 (March 2024 table)."
     },
     {
+      "id": "entry_pay_wood_f_language_certificate_2018",
+      "institute": "entry_pay",
+      "variant": "wood_f_language_certificate_2018",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "Art. 24 categoria F PDF p. 19"},
+      "discriminant": "wood_f_language_certificate_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_clauses_text.py::test_certified_language_course_changes_declared_grade"],
+      "remediation": "2018 art. 24 p. 19: 'il passaggio automatico nella categoria E avverrà con decorrenza dal mese successivo a quello in cui è avvenuta la consegna della copia dell'attestato'. The employer states deposit date and declares E after month six or the month following a later deposit. January 2026 wood E EUR 1552.82 instead of F EUR 1458.99, EUR 93.83 monthly."
+    },
+    {
       "id": "flexibility_stone_88_hours",
       "institute": "flexibility",
       "variant": "stone_88_hours",
@@ -775,21 +800,22 @@
       "remediation": "Art. 30 bis caps flexible hours at 88 yearly and 48 weekly, with compensatory rest normally within six months; the test checks one 10% hour."
     },
     {
-      "id": "flexibility_wood_61_to_96_hours",
+      "id": "flexibility_wood_81_to_104_hours",
       "institute": "flexibility",
-      "variant": "wood_61_to_96_hours",
+      "variant": "wood_81_to_104_hours",
       "source": {
-        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
-        "section": "Art. 30"
+        "document_id": "cnel-84966-legno-lapidei-2018",
+        "section": "Art. 30 PDF p. 11"
       },
-      "discriminant": "wood_61_to_96_hours",
+      "discriminant": "wood_81_to_104_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements.overtime_bands",
       "calculation": "flexibility",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_flex_2018_text.py::test_wood_flexibility_tiers"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_flex_2018_text.py::test_wood_flexibility_tiers",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_clauses_text.py::test_flexible_last_eight_hours_not_cumulative"
       ],
-      "remediation": "2018 renewal art. 30 PDF p. 11, Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%. The cumulative flexible programme hours are provided on the event; annual 104 hour limit is caller-checked."
+      "remediation": "2018 renewal art. 30 PDF p. 11: Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%. Tale maggiorazione non è cumulabile con quanto previsto all'art.27. Eight hours 97-104 add EUR 13.57, not a simultaneous overtime premium; the caller states the cumulative flexible hours on the event."
     },
     {
       "id": "flexibility_wood_constant_base_2018",
@@ -1439,6 +1465,18 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[legno-D]"
       ],
       "remediation": "Art. 25 requires written probation for wood office workers and bars renewal; the exit tests supply an end date without testing those conditions."
+    },
+    {
+      "id": "reinsertion_other_pay_2018",
+      "institute": "reinsertion_other_pay",
+      "variant": "attested_reinsertion",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "New reinsertion article PDF p. 20"},
+      "discriminant": "attested_reinsertion",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "overtime_and_individual_elements",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/compensation/test_wood_stone_perimeter_clauses_text.py::test_reinsertion_retains_premiums_and_substitute_allowance"],
+      "remediation": "2018 reinsertion p. 20: 'indennità sostitutive eventualmente corrisposte al personale con rapporto di lavoro subordinato, nonché di tutte le maggiorazioni connesse alle specifiche caratteristiche dell'effettiva prestazione lavorativa'. The employer declares actual overtime and the existing substitute canteen amount: one hour at EUR 9.42 times 1.28 plus EUR 30 gives EUR 42.06 above ordinary wood B reinsertion pay."
     },
     {
       "id": "reinsertion_sickness_70_days_2018",

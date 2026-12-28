@@ -255,7 +255,7 @@
       "clause": "Art. 17 comma 4",
       "text": 0,
       "page": 17,
-      "quote": "le imprese non aderenti alla bilateralità e che non versano il relativo contributo dovranno erogare a ciascun lavoratore un importo forfetario pari a € 25 lordi mensili per tredici mensilità.",
+      "quote": "Tale importo, non è assorbibile e rappresenta un elemento aggiuntivo della retribuzione (E.A.R.) che incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, escluso il TFR.",
       "requirement_ids": [
         "bilateral_alternative_full_time"
       ]
@@ -270,6 +270,15 @@
       "requirement_ids": [
         "bilateral_alternative_part_time"
       ]
+    },
+    {
+      "id": "bilateral_direct_welfare",
+      "variant": "employer_stated_benefit",
+      "clause": "Art. 17 comma 2",
+      "text": 6,
+      "page": 21,
+      "quote": "le prestazioni presenti nei sistemi di bilateralità nazionale e regionale rappresentano un diritto contrattuale di ogni singolo lavoratore il quale matura, esclusivamente nei confronti delle imprese non aderenti e non versanti al sistema bilaterale, il diritto alla erogazione diretta da parte dell'impresa datrice di lavoro di prestazioni equivalenti a quelle erogate dagli Enti bilaterali nazionale, regionali e delle province autonome di Trento e Bolzano;",
+      "requirement_ids": ["bilateral_direct_welfare"]
     },
     {
       "id": "bilateral_funds",
@@ -316,6 +325,15 @@
       ]
     },
     {
+      "id": "entry_pay",
+      "variant": "wood_f_language_certificate_2018",
+      "clause": "Art. 24 categoria F",
+      "text": 6,
+      "page": 19,
+      "quote": "laddove i 6 mesi siano già trascorsi alla data della consegna dell'attestato di cui prima il passaggio automatico nella categoria \"E\" avverrà con decorrenza dal mese successivo a quello in cui è avvenuta la consegna della copia dell'attestato. Lo stesso trattamento si applica ai lavoratori italiani che imparino, con le stesse modalità di cui sopra, una lingua straniera.",
+      "requirement_ids": ["entry_pay_wood_f_language_certificate_2018"]
+    },
+    {
       "id": "flexibility",
       "variant": "stone_88_hours",
       "clause": "Art. 30 bis",
@@ -328,13 +346,13 @@
     },
     {
       "id": "flexibility",
-      "variant": "wood_61_to_96_hours",
+      "variant": "wood_81_to_104_hours",
       "clause": "Art. 30",
-      "text": 0,
-      "page": 33,
-      "quote": "per le ore di flessibilità eccedenti le sessanta e fino al massimo delle novantasei ore, verrà riconosciuta una maggiorazione del 15%.",
+      "text": 6,
+      "page": 11,
+      "quote": "per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%. Tale maggiorazione non è cumulabile con quanto previsto all'art.27",
       "requirement_ids": [
-        "flexibility_wood_61_to_96_hours"
+        "flexibility_wood_81_to_104_hours"
       ]
     },
     {
@@ -1515,6 +1533,15 @@
       ]
     },
     {
+      "id": "reinsertion_other_pay",
+      "variant": "attested_reinsertion",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "L'applicazione dello specifico trattamento economico e normativo di cui al precedente comma, non può comportare l'esclusione dei lavoratori dall’utilizzazione dei servizi aziendali, quali mensa e trasporti, ovvero dal godimento delle relative indennità sostitutive eventualmente corrisposte al personale con rapporto di lavoro subordinato, nonché di tutte le maggiorazioni connesse alle specifiche caratteristiche dell'effettiva prestazione lavorativa previste dal presente contratto collettivo (lavoro straordinario, notturno, festivo, ecc.).",
+      "requirement_ids": ["reinsertion_other_pay_2018"]
+    },
+    {
       "id": "reinsertion_sickness",
       "variant": "year_70_days_2018",
       "clause": "New reinsertion article",
@@ -1901,6 +1928,22 @@
       "page": 11,
       "quote": "A fronte del superamento dell'orario contrattuale corrisponderà, di norma entro un periodo di dodici mesi ed in periodi di minore intensità produttiva, una pari entità di riposi compensativi.",
       "reason": "Employer schedules and tracks equivalent recovery within twelve months; recovery has no separate cash payment, and ordinary salary remains payable."
+    },
+    {
+      "institute": "reinsertion_training_2018",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "AI fine di favorire l'inserimento nel contesto aziendale del lavoratore, il datore di lavoro è tenuto ad impartire apposita formazione per un periodo non inferiore a 24 ore, comprensive della formazione in sicurezza relativa al rischio specifico prevista per legge.",
+      "reason": "The employer delivers at least twenty-four hours of training including safety; this is a duty of instruction, not a separately specified payslip amount."
+    },
+    {
+      "institute": "bilateral_2018_half_employer_quota",
+      "clause": "Art. 17 comma 6",
+      "text": 6,
+      "page": 22,
+      "quote": "Per i lavoratori part-time con orario di lavoro fino alle 20 ore settimanali la quota è ridotta del 50%.",
+      "reason": "The historical EUR 125 employer contribution is replaced by the 2021 interconfederal accord incorporated by the 2022 renewal p. 2; the current EUR 11.65 monthly contribution is owed in full even for part-time workers. Neither amount is employee gross pay."
     }
   ],
   "perimeter_verified": false,
