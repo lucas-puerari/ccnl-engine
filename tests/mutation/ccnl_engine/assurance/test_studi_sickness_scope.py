@@ -38,9 +38,15 @@ def test_ordinary_and_other_agreements_have_no_sickness_path() -> None:
 def test_old_band_only_blocks_serious_sickness_touching_pre_signature_days() -> None:
     """Only a pre-signature serious day can take the earlier 70% rate."""
     old = SicknessEpisode(
-        "one", date(2026, 4, 7), date(2026, 12, 2), serious_illness=True
+        "one", date(2026, 4, 7), date(2026, 12, 3), serious_illness=True
     )
     assert f"{_ID}/studi_sickness_december_boundary" in _paths(date(2026, 12, 1), old)
+    before_band = SicknessEpisode(
+        "short", date(2026, 4, 8), date(2026, 12, 3), serious_illness=True
+    )
+    assert f"{_ID}/studi_sickness_december_boundary" not in _paths(
+        date(2026, 12, 1), before_band
+    )
     new = SicknessEpisode(
         "two", date(2026, 4, 7), date(2026, 12, 31), serious_illness=False
     )

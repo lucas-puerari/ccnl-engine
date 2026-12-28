@@ -121,11 +121,21 @@ def _studi_sickness_paths(ctx: RunContext, events: _EventTotals) -> frozenset[st
         counted > 270 or any(e.started_on <= last - timedelta(days=270) for e in active)
     ):
         paths.add(f"{ccnl_id}/studi_disability_comporto_360")
-    if first == date(2026, 12, 1) and any(
-        e.serious_illness
-        and e.started_on <= date(2026, 12, 3) - timedelta(days=240)
-        and e.ended_on >= first
+    pre_signing = date(2026, 12, 3)
+    old_count = sum(
+        (min(e.ended_on, pre_signing) - e.started_on).days + 1
         for e in episodes
+        if e.started_on <= pre_signing
+    )
+    if (
+        first == date(2026, 12, 1)
+        and old_count >= 241
+        and any(
+            (e.serious_illness or e.serious_illness_kind is not None)
+            and e.started_on <= pre_signing
+            and e.ended_on >= first
+            for e in episodes
+        )
     ):
         paths.add(f"{ccnl_id}/studi_sickness_december_boundary")
     return frozenset(paths)
