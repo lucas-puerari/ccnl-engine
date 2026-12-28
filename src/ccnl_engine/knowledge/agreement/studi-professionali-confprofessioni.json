@@ -3862,7 +3862,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "05daddc7d7bf9c644f29fbba77baddc1561f4341969ed435d7bfb6c9dabb3b72",
+    "source_hash": "b9656e9b0ec6bd12011f83c957292cbca22e4998832bdb7c6fa7acd4e676d8cf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3937,7 +3937,38 @@
                 "valid_from": "2024-02-16",
                 "value": "0.15",
                 "provenance": null,
-                "valid_until": null
+                "valid_until": "2026-12-04"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.20",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "12",
+                    "section": "Art. 95 - Lavoro straordinario",
+                    "quote": "20% (venti per cento) per le ore di lavoro eccedenti gli orari di lavoro settimanali di cui al precedente articolo 91 lettere A) e B) e le otto ore giornaliere di cui alla lettera A) dello stesso articolo."
+                  },
+                  "transformation": "Weekday daytime overtime performed on or after signature day: 20% in place of 15%; all omitted bands remain in force including the existing 50% combined night and holiday band.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T18:22:47+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2026-12-04",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T18:22:47+01:00",
+                    "review_id": "2026-12-28-ai-studi-overtime"
+                  }
+                }
               }
             ]
           },
@@ -7416,6 +7447,28 @@
         ],
         "findings": [
           "From January 2027: employer 21 + 10, worker 2, or 63 on 14 months instead of 43. December 2026 remains unchanged."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-overtime",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 95 page 12 and transitional paragraph page 20, including unchanged omitted bands.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "rechecks": [],
+        "outcome": "verified",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "15% becomes 20% for weekday daytime overtime from 4 December; 50% night-holiday band is not expressly repealed."
         ]
       }
     ],
