@@ -1933,7 +1933,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "4109e96f177959e0c46fe5581ce48e57503829dc6609f132f0efedd1310d7547",
+    "source_hash": "003006dfb533df770884a1d1fb454a9004f849e4ef5c1a49f9de4b76d64bccc6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3730,6 +3730,37 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-bancari-abi-work-injury-pay"
           }
+        }
+      }
+    },
+    "probation_exit": {
+      "longest_months": 3,
+      "dismissal_only": true,
+      "whole_month": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "published_on": "2025-07-14",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          },
+          "page": "112",
+          "section": "Art. 41 cc. 1, 3-4 - Periodo di prova",
+          "quote": "Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso."
+        },
+        "transformation": "A dismissal within probation pays the month to its last day, including the Christmas instalment; resignation pays only through the actual last day. Maximum probation is three months.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T13:53:13.840246+01:00",
+          "verification_status": "verified",
+          "effective_from": "2023-07-01",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T13:53:13.840246+01:00"
         }
       }
     }
@@ -5902,6 +5933,28 @@
           "Arts. 97 and 119 reimburse documented expenses after termination. Art. 72 sends EUR 100 to the insurer; annex 10 states the fund pays the elected lump sum, outside employer wage runs."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-probation-whole-month",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.probation_exit",
+          "census.base_salary_probation_employer_month_end"
+        ],
+        "scope": "Art. 41 c. 4, signed coordinated p. 112: employer probation dismissal wage to calendar month end. Checked at 2026-12-28T13:50:16+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "March 2026 3A1 pays EUR 2,742.34, not 22 hourly-divisor weekdays EUR 2,178.67."
+        ],
+        "outcome": "corrected",
+        "date": "2026-12-28"
       }
     ]
   }

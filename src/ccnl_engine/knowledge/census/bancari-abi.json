@@ -374,11 +374,13 @@
         "section": "Art. 41 c. 4, signed PDF p. 112"
       },
       "discriminant": "probation_employer_month_end",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.probation_exit",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 41 c. 4, signed p. 112: \"Nell'ipotesi di recesso ad iniziativa dell'impresa dette competenze devono essere corrisposte sino alla fine del mese in corso.\" The existing probation_exit.whole_month mechanism still prorates a full March at 3A1 to EUR 2,178.67 instead of EUR 2,742.34 when absence_rules.daily_divisor_method is by_hourly: 22 weekdays x EUR 99.03 versus one full monthly wage. Fix full-month proration without changing the worker-favourable deduction for an isolated unpaid absence; also cover the thirteenth rateo and the worker-initiated case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_probation_exit_pays_the_whole_month"
+      ],
+      "remediation": "Art. 41 p. 112: 3A1 March dismissal pays EUR 2,742.34; hire after March 1 and the Christmas rateo remain untested."
     },
     {
       "id": "base_salary_promotion_absorbable_personal",
