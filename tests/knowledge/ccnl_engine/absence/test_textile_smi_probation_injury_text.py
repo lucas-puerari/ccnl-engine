@@ -34,7 +34,5 @@ def test_first_injury_days_are_paid_during_probation() -> None:
         item.amount for item in result.pay_items if item.item_id.endswith("_crnz")
     ] == [Decimal("213.83")]
     assert any(
-        item.amount > 0
-        for item in result.pay_items
-        if item.item_id.endswith("_intg")
+        item.amount > 0 for item in result.pay_items if item.item_id.endswith("_intg")
     )
