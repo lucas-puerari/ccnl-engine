@@ -42,9 +42,9 @@ def test_an_apprentice_keeps_full_pay_for_six_months() -> None:
             carenza_days=0,
             bands=[SickPayBand(day_from=1, day_to=180, rate=Decimal("0.5"))],
             annual_max_days=180,
-            coverage=[
-                SickPayCoverage(covered=False, source="art. 36(6) credit sector")
-            ],
+            coverage=(
+                SickPayCoverage(covered=False, source="art. 36(6) credit sector"),
+            ),
         ),
         inps_cover=False,
         ccnl=sick,
