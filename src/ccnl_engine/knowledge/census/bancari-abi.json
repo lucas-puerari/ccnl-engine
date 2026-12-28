@@ -3046,9 +3046,9 @@
       "discriminant": "legacy_workers",
       "rule": "ccnl/bancari-abi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Compare inherited 2015 notice for former first area/operative profiles against current annex6 and art100 transition; test."
+      "remediation": "Art. 87(6), PDF p. 216: \"in servizio alla data del 1° novembre 1999\"; 1994/1995 ACRI tables absent; employer states preserved personal terms for 2026."
     },
     {
       "id": "termination_notice_maternity_resignation_month_end",
@@ -3159,9 +3159,12 @@
       "discriminant": "areas",
       "rule": "ccnl/bancari-abi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate TFR on listed area-staff compensation, excluding expenses and exceptional pay. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_tfr_basis_text.py::test_the_ordinary_2026_tfr_base_is_the_full_monthly_stipendio[3A1-2742.34-189.43]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_tfr_basis_text.py::test_continuous_pay_enters_the_tfr[3A1]"
+      ],
+      "remediation": "Art. 90(2), p. 219: EUR 135 continuous pay is tested; individually excluded expenses and each listed allowance are not yet checked."
     },
     {
       "id": "termination_tfr_full_base_from_july_2023",
@@ -3352,9 +3355,11 @@
       "discriminant": "extra_thirteen_hours",
       "rule": "ccnl/bancari-abi:training_pay",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed Art. 80 c. 3, PDF p. 201: \"un ulteriore “pacchetto” di 26 ore annuali, di cui 13 retribuite {8 fino al 31 dicembre 2023)\". The 2024+ 26-hour package has 13 paid hours during work and 13 unpaid hours outside normal working time; the paid half still needs a wage-preservation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_study_training_text.py::test_thirteen_extra_training_hours_inside_the_shift_are_paid"
+      ],
+      "remediation": "Art. 80(3), p. 201: EUR 40.15 for 3 hours is retained; firm verifies the 13-hour annual cap; 13 unpaid hours outside shifts are not tested."
     },
     {
       "id": "training_pay_part_time_excess_hours",

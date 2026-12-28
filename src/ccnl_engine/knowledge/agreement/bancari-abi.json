@@ -15327,7 +15327,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "81f1e25ecd1937784a82f0257f72933ab904b0b309435bab830cd98a829df9e5",
+    "source_hash": "567c1d88e4348d84ae9f4b74ece687d6f3b770e73516419025ba33ca1fc22a75",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20660,6 +20660,70 @@
           "The signed table prints EUR 133.665, not EUR 133.66. It does not specify cents rounding. DECLARED READING: half-up at a half-cent yields EUR 133.67, EUR 0.01/day more than half-even and favourable to the worker."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-tfr-area-2026",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "census.termination_tfr_areas"
+        ],
+        "scope": "Art. 90(2), PDF p. 219, compared at 2026-12-28T16:15:43+01:00",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Stipendio belongs to the area TFR base; 3A1 March 2026: EUR 2,742.34 / 13.5 less EUR 13.71 = EUR 189.43. Expense-exclusion input still lowers the accrual by EUR 0.30 erroneously."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-notice-acri-legacy",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.termination_notice_legacy_workers"
+        ],
+        "scope": "Art. 87(6), PDF p. 216, compared at 2026-12-28T16:15:43+01:00",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The surviving ACRI notice applies only to workers in service on 1 November 1999; its 1994 and 1995 tables are not contained in either provided signed text. Employer must supply preserved terms."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-training-13-hours",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.training_pay_extra_thirteen_hours"
+        ],
+        "scope": "Art. 80(3)(b), PDF p. 201, compared at 2026-12-28T16:15:43+01:00",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Thirteen of 26 additional annual training hours are paid in scheduled work; approved three hours keep EUR 2,742.34 rather than losing EUR 40.15. Firm verifies the annual cap."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
