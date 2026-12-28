@@ -53,19 +53,30 @@ def _clerk(months: int, started: int = 1) -> Employment:
 
 @pytest.mark.parametrize(
     ("months", "days", "settlement"),
-    [(120, "20", "145.22"), (121, "21", "152.48"),
-     (216, "21", "152.48"), (217, "25", "181.52")],
+    [
+        (120, "20", "145.22"),
+        (121, "21", "152.48"),
+        (216, "21", "152.48"),
+        (217, "25", "181.52"),
+    ],
 )
 def test_clerk_ferie_after_ten_and_eighteen_years(
     months: int, days: str, settlement: str
 ) -> None:
     """The date boundaries are strictly after the completed ten/eighteen years."""
     result = regular_period(employment=_clerk(months), year=2026, month=3)
-    assert next(b.accrued for b in result.leave_balances if b.bucket.value == "ferie") == Decimal(days) / 12
-    assert [i.amount for i in result.pay_items if i.kind == "leave_settlement_item"] == [Decimal(settlement)]
+    assert (
+        next(b.accrued for b in result.leave_balances if b.bucket.value == "ferie")
+        == Decimal(days) / 12
+    )
+    assert [
+        i.amount for i in result.pay_items if i.kind == "leave_settlement_item"
+    ] == [Decimal(settlement)]
 
 
 def test_a_fourteen_day_clerk_month_is_credited() -> None:
     """Art. 108: a fraction of at least two weeks is a full twelfth."""
     result = regular_period(employment=_clerk(121, 18), year=2026, month=3)
-    assert [i.amount for i in result.pay_items if i.kind == "leave_settlement_item"] == [Decimal("152.48")]
+    assert [
+        i.amount for i in result.pay_items if i.kind == "leave_settlement_item"
+    ] == [Decimal("152.48")]

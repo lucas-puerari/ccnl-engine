@@ -28,6 +28,7 @@ pytestmark = pytest.mark.census("tessile-smi")
 
 def test_cash_handling_is_six_percent_of_ern() -> None:
     """The role alone adds EUR 111.19, not 6% of ERN plus other allowances."""
+
     def run(roles: frozenset[str]) -> Decimal:
         worker = Employment(
             ccnl_id="tessile-smi",
@@ -45,6 +46,4 @@ def test_cash_handling_is_six_percent_of_ern() -> None:
         )
         return regular_period(employment=worker, year=2026, month=3).period_gross
 
-    assert run(frozenset({"maneggio_denaro"})) - run(frozenset()) == Decimal(
-        "111.19"
-    )
+    assert run(frozenset({"maneggio_denaro"})) - run(frozenset()) == Decimal("111.19")

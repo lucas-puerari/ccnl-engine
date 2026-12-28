@@ -50,7 +50,9 @@ def test_a_six_by_six_hour_uses_156_not_173() -> None:
         employment=worker,
         year=2026,
         month=3,
-        events=(ShiftWorkEvent(date(2026, 3, 10), hours=Decimal(6), kind=ShiftKind.NIGHT),),
+        events=(
+            ShiftWorkEvent(date(2026, 3, 10), hours=Decimal(6), kind=ShiftKind.NIGHT),
+        ),
     )
     assert [i.amount for i in result.pay_items if "_evt0" in i.item_id] == [
         Decimal("27.08")
