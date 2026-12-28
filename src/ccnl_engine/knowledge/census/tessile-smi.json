@@ -1257,11 +1257,13 @@
         "section": "Art. 88"
       },
       "discriminant": "final_settlement",
-      "rule": "ccnl/tessile-smi:piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pieceworker ending mid-batch payment and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_the_unfinished_batch_is_paid_at_departure"
+      ],
+      "remediation": "Art. 88 k: EUR 30 accrued paid; advance on a batch still open after departure not tested."
     },
     {
       "id": "piecework_home_worker_22_percent",
@@ -1317,11 +1319,13 @@
         "section": "Art. 88"
       },
       "discriminant": "lost_earnings",
-      "rule": "ccnl/tessile-smi:piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piece rate adjustment against prior four month earnings and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_a_settled_tariff_loses_no_prior_earnings"
+      ],
+      "remediation": "Art. 88 g: test does not check the 15-day threshold or prior four-month average calculation."
     },
     {
       "id": "piecework_minimum_4_13",
@@ -1332,11 +1336,13 @@
         "section": "Art. 88"
       },
       "discriminant": "minimum_4_13",
-      "rule": "ccnl/tessile-smi:piecework",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 4.13 percent minimum piecework or chain work and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_piecework_text.py::test_the_minimum_of_piecework_and_paced_chain_work[173-76.54]"
+      ],
+      "remediation": "Art. 88 a-c: 40-hour scaled floor and sectors beyond level 3 need tests."
     },
     {
       "id": "piecework_shift_break",

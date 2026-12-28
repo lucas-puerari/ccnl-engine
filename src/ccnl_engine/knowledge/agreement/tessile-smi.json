@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "180814e426cafff0d0cc64dffbdaf0a2def47d0a3198eb7e200ee7333f515f0d",
+    "source_hash": "b9983f2131b18d5dd4ac54b1a40207f9687904b73d8747201872e06eef44e730",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6202,6 +6202,48 @@
           }
         ]
       }
+    },
+    "piecework": {
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2022-01-31",
+            "valid_until": null,
+            "value": "0.0413"
+          }
+        ]
+      },
+      "guarantees": {
+        "average": {
+          "share": "1",
+          "with_minimum": true
+        }
+      },
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "92-94",
+          "section": "Art. 88 a-c, g, k",
+          "quote": "Qualora non sia possibile praticare tariffe di cottimo, l’azienda dovrà corrispondere agli operai, le cui prestazioni sono vincolate come sopra detto, una percentuale di maggiorazione del loro elemento retributivo nazionale del 4,13%. Nel caso in cui per cause non dipendenti dalla sua capacità o volontà, un operaio lavorando a cottimo non raggiunga il guadagno minimo di cui al punto b), la retribuzione gli sarà integrata fino a raggiungerlo. Ove si verifichi che per un periodo di tempo non inferiore a 15 giorni l’applicazione di una o più voci delle vigenti tariffe determini una minore retribuzione rispetto ai livelli raggiunti nel quadrimestre precedente per ragioni indipendenti dalla laboriosità degli operai, l’azienda dovrà ricercare ed eliminare la causa del fatto e, contemporaneamente, determinerà la quota di minor guadagno che dovrà essere riconosciuta agli operai, ad integrazione delle retribuzioni già riscosse. L’operaio cottimista che lascia il lavoro per dimissioni o licenziamento quando il cottimo è ancora in corso, ha diritto alla liquidazione dell’eventuale guadagno di cottimo spettantegli fino al momento in cui lascia il lavoro."
+        },
+        "transformation": "The minimum of each pieceworked or paced hour is 4.13% of ERN / 173. For involuntary tariff loss lasting at least 15 days the caller states the average hourly profit of the prior four months and actual hours; pay the larger of that and the current tariff, never below 4.13% of ERN. At level 3 a month has a EUR 76.54 floor; forty hours previously yielding EUR 1.50 per hour guarantee EUR 60. The worker states already earned profit on leaving mid-batch, EUR 30 for a forty-hour example. The caller attests the 15-day condition, averaging window and whether the batch remains open; advances pending final accounting are not computed.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T14:06:03+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T14:06:03+01:00",
+          "verification_status": "verified"
+        }
+      }
     }
   },
   "verification": {
@@ -7716,6 +7758,30 @@
         "findings": [
           "Premium is paid immediately at its actual overtime tier; unspent rest can be monetised in the next year. Election, 32-hour cap and maintenance exclusion are not validated by this rule.",
           "Two unspent hours of 2026 are settled at December 2027 hourly pay, EUR 21.96 at level 3, not at the 2026 rate."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-piecework-88",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:35:56.413526+01:00: signed 2022 art. 88 pp. 92-94; minimum, involuntary four-month earnings loss and final accrued profit.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.piecework",
+          "census.piecework_minimum_4_13",
+          "census.piecework_lost_earnings",
+          "census.piecework_final_settlement"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 3 full-month minimum EUR 76.54; 40 hours EUR 17.70. Forty hours at EUR 1.50 prior profit guarantee EUR 60. The caller must attest the prior four-month hourly average, 15-day loss and the unfinished-batch accrued profit."
         ]
       }
     ]
