@@ -2262,9 +2262,11 @@
       "calculation": "working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[5-859.36]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[5-859.36]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_no_sixth_day_event_has_no_ordinary_saturday_premium[5-0]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_saturday_is_only_wood"
       ],
-      "remediation": "Art. 27 bis normally distributes 40 hours over five days and needs a regional or territorial agreement for multiperiod scheduling; the test checks 20-hour pay."
+      "remediation": "Art. 27 bis, p. 31: 40 hours over five days, normally resting Saturday; the engine halves 40-hour monthly pay at 20 hours. No stone ordinary Saturday 8% exists: an unstated sixth-day event adds EUR 0, and a stated one needs caller-supplied pay. Regional multiperiod scheduling changes placement, not 40-hour monthly pay."
     },
     {
       "id": "working_hours_wood_standard",
@@ -2279,9 +2281,12 @@
       "calculation": "working_hours",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[D-819.86]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[D-819.86]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_saturday_is_only_wood",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_no_sixth_day_event_has_no_ordinary_saturday_premium[D-2.26]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_fifth_ordinary_saturday_hour_is_not_paid_as_ordinary"
       ],
-      "remediation": "Art. 27 pays an 8% Saturday premium for up to four ordinary hours when a wood firm spreads its 40 hours over six days; the test checks half-time only."
+      "remediation": "Art. 27, pp. 30-31: six-day distribution pays 8% of actual hourly pay on Saturday ordinary hours, at most four. The engine pays EUR 2.26 for three and EUR 3.02 for four wood D hours, none without a stated event, and rejects five ordinary hours so excess is classified separately."
     },
     {
       "id": "workplace_injury_wood_and_stone",

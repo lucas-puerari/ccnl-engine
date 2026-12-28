@@ -1,5 +1,7 @@
 """The CCNL supplement bands of night, holiday and shift work and the hourly base."""
 
+from __future__ import annotations
+
 from decimal import Decimal
 from enum import StrEnum
 from typing import Self
@@ -174,6 +176,8 @@ class SupplementBand(BaseModel):
         levels: Level codes the band is reserved to; empty for every level.
         subsectors: Sub-sectors (``EmployerProfile.subsector``) the band is
             reserved to, as an overtime band (Alimentari art. 31 tables).
+        max_hours: Maximum ordinary hours in one event eligible for this band;
+            excess hours need their own classification by the caller.
         categories: Worker categories the band is reserved to.
         excludes_periodic_shift: Whether this band excludes rotating-shift hours.
         periodic_shift_rate: Rate of the rotating-shift hours the band
@@ -224,6 +228,7 @@ class SupplementBand(BaseModel):
     role: str | None = None
     levels: tuple[str, ...] = ()
     subsectors: tuple[str, ...] = ()
+    max_hours: Decimal | None = Field(default=None, gt=0)
     categories: tuple[WorkerCategory, ...] = ()
     excludes_periodic_shift: bool = False
     periodic_shift_rate: Decimal | None = Field(default=None, ge=0, le=1)

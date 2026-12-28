@@ -2498,6 +2498,26 @@
           "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py",
           "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-two-hours-213720",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28 21:37:20 +0100: Compared arts. 27 and 27 bis on 2014 pp. 30-31 with changed bundle, census, engine and cases.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "Ordinary Saturday has an 8% wood premium for at most four hours; stone has no corresponding premium. An excess ordinary event is rejected for separate classification. Multiperiod scheduling needs a regional or territorial agreement but does not itself alter monthly pay."
+        ],
+        "checked": [
+          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "src/ccnl_engine/working_time/supplement/models.py",
+          "src/ccnl_engine/working_time/supplement/policies.py",
+          "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
+        ]
       }
     ]
   },
@@ -9776,7 +9796,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "0a33c7a8a9f562867b7740dba55a231ef65137e8bdb36a79797a7ca9e9858ac8",
+    "source_hash": "ac71753874319d5d60e04e73746463db829282f151be22526e6d13b34185d04d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10857,6 +10877,7 @@
           "code": "U_SATURDAY_SIXTH_DAY_7",
           "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore (solo legno)",
           "work": "saturday_sixth_day",
+          "max_hours": "4",
           "subsectors": [
             "legno",
             "legno_pmi"
@@ -13339,6 +13360,7 @@
               "code": "U_SATURDAY_SIXTH_DAY_7",
               "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore (solo legno)",
               "work": "saturday_sixth_day",
+              "max_hours": "4",
               "subsectors": [
                 "legno",
                 "legno_pmi"
@@ -16007,6 +16029,7 @@
               "code": "U_SATURDAY_SIXTH_DAY_7",
               "description": "Sabato ordinario in settimana distribuita su sei giorni, massimo quattro ore (solo legno)",
               "work": "saturday_sixth_day",
+              "max_hours": "4",
               "subsectors": [
                 "legno",
                 "legno_pmi"

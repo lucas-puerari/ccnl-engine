@@ -31,6 +31,7 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.facade import (
     HolidayWorkEvent,
     NightShiftEvent,
@@ -159,6 +160,9 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
 
     Returns:
         The supplement and what it is computed from.
+
+    Raises:
+        InvalidInputError: When the event exceeds the band's ordinary-hour limit.
     """
     feature = _FEATURES[type(event)]
     field = f"{type(event).__name__}.supplement_amount"
@@ -171,6 +175,20 @@ def resolve_supplement(event: SupplementEvent, terms: HourlyTerms) -> Supplement
     if isinstance(found, str | Unstated):
         reject_underived(field, feature, day, found)
     band, rate = found[0], _day_rate(*found, day)
+    if (
+        band.max_hours is not None
+        and event.hours is not None
+        and event.hours > band.max_hours
+    ):
+        msg = f"{event.hours} ordinary hours exceed the band limit of {band.max_hours}"
+        raise InvalidInputError(
+            msg,
+            field=f"{type(event).__name__}.hours",
+            feature=feature,
+            remediation=(
+                "State eligible ordinary hours and excess hours as separate events."
+            ),
+        )
     if band.excludes_periodic_shift and isinstance(event, HolidayWorkEvent):
         if event.in_periodic_shift is None:
             reject_underived(

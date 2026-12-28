@@ -14,7 +14,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
-from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.errors import InvalidInputError, MissingRuleError
 from ccnl_engine.events import (
     HolidayWorkEvent,
     HolidayWorkKind,
@@ -166,6 +166,47 @@ def test_ordinary_saturday_is_only_wood() -> None:
         supplement_amount=Decimal(0),
     )
     assert _difference("5", stone) == Decimal(0)
+
+
+@pytest.mark.parametrize(("level", "premium"), [("D", "2.26"), ("5", "0")])
+def test_no_sixth_day_event_has_no_ordinary_saturday_premium(
+    level: str, premium: str
+) -> None:
+    """Arts. 27/27 bis pp. 30-31: the caller supplies the six-day work fact.
+
+    Without that event, neither sector earns the ordinary Saturday premium;
+    three wood hours at 1639.71 / 174 * .08 earn EUR 2.26.
+    """
+    employer = EmployerProfile(
+        headcount=Headcount(20), subsector="legno" if level == "D" else "lapidei"
+    )
+    baseline = commercio_run(
+        month=1,
+        employer=employer,
+        ccnl_id="legno-lapidei-artigianato-confartigianato",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    ).period_gross
+    assert baseline == (Decimal("1639.71") if level == "D" else Decimal("1718.71"))
+    if level == "D":
+        event = HolidayWorkEvent(
+            date(2026, 1, 17), hours=Decimal(3), kind=HolidayWorkKind.SATURDAY_SIXTH_DAY
+        )
+        assert _difference(level, event) == Decimal(premium)
+
+
+def test_wood_fifth_ordinary_saturday_hour_is_not_paid_as_ordinary() -> None:
+    """Art. 27 p. 31 caps ordinary Saturday at four hours in a six-day week.
+
+    Five hours wrongly earned EUR 3.77 at 8% before the cap was enforced;
+    the caller separates the excess hour by its actual overtime classification.
+    """
+    event = HolidayWorkEvent(
+        date(2026, 1, 17), hours=Decimal(5), kind=HolidayWorkKind.SATURDAY_SIXTH_DAY
+    )
+    with pytest.raises(InvalidInputError, match="exceed the band limit of 4"):
+        _difference("D", event)
 
 
 def test_stone_sixth_day_overtime() -> None:
