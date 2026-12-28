@@ -70,6 +70,8 @@ class OvertimeBank(BaseModel):
         default_factory=dict
     )
     unused_extra: Decimal = Field(default=Decimal(0), ge=0)
+    cashout_overtime: bool = False
+    cashout_role: str | None = None
 
     @model_validator(mode="after")
     def _own_account_has_a_deadline(self) -> Self:

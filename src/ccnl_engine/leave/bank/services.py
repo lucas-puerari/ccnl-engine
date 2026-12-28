@@ -90,12 +90,15 @@ def accrue_banked(
             if bank.tier_bonus is not None and bands is not None:
                 rate = resolve_overtime_rate(event, bands)
                 credit = rate.multiplier * (_ONE + bank.tier_bonus)
+            premium = bank.kind_premiums.get(event.kind)
+            if bank.cashout_overtime and bands is not None:
+                premium = resolve_overtime_rate(event, bands).multiplier - _ONE
             account = account.credited(
                 bank.bucket,
                 leave_year(rules, event.event_date),
                 event.hours * _TWELVE * credit,
                 exact=True,
-                premium=bank.kind_premiums.get(event.kind),
+                premium=premium,
             )
     return account
 
@@ -112,7 +115,7 @@ def bank_premiums(
     Raises:
         InvalidInputError: When the imported balance lacks its overtime tier.
     """
-    if bank is None or not bank.kind_premiums:
+    if bank is None or not (bank.kind_premiums or bank.cashout_overtime):
         return {}
     due = [
         b

@@ -192,7 +192,12 @@ def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
         facts = accrual_facts(ctx, rules)
         account = accrue_month(account, rules, facts)
         notices = operaio_service_notice(rules, facts)
-        bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.cp.year)
+        bands = CCNLOvertimeBands.of(
+            ctx.contract.ccnl,
+            ctx.cp.year,
+            level_code=ctx.request.level_code,
+            roles=ctx.request.roles,
+        )
         account = accrue_banked(account, rules, ctx.request.events, bands)
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
@@ -219,7 +224,28 @@ def _paid(
         deadline = _deadline_payout(ctx, account, terms)
         account = account if deadline is None else deadline.account
         bank = _bank_payout(ctx, account, terms, bank_pay_change)
-        return RunLeave(bank.account if bank else account, deadline, flex, bank, hours)
+        account = bank.account if bank else account
+        if (
+            bank is None
+            and terms.rules is not None
+            and terms.rules.banked_overtime is not None
+        ):
+            clause = terms.rules.banked_overtime
+            if clause.cashout_role and clause.cashout_role in (ctx.request.roles or ()):
+                due = tuple(
+                    b
+                    for b in account.unsettled()
+                    if b.bucket is clause.bucket and b.residual_twelfths > 0
+                )
+                if due:
+                    payable = LeaveAccount(due, account.known)
+                    base = _settlement_terms(ctx, terms, payable)
+                    paid = settle_leave(payable, base)
+                    bank = replace(
+                        paid, account=account.with_balances(*paid.account.balances)
+                    )
+                    account = bank.account
+        return RunLeave(account, deadline, flex, bank, hours)
     pay = _settlement_terms(ctx, terms, account)
     settlement = settle_leave(rounded_ferie(account, terms.rules), pay)
     return RunLeave(settlement.account, settlement, hours=hours)

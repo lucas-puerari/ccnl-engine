@@ -15845,7 +15845,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "2aa1bfa93ae7aaea3fd5005839465a7e79cc630340f8a1c87f21d33aae07b4b9",
+    "source_hash": "6f910a4349e517a9e8f0076595d65c8dfbc7ad31e4a41de40449876b0bd69b60",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17738,7 +17738,7 @@
             "section": "Art. 114 cc. 8-10",
             "quote": "Resta fermo che il recupero dovrà comunque essere effettuato non oltre 24 mesi dal predetto espletamento. Trascorso tale termine l’impresa, nei successivi 6 mesi, fisserà - previo accordo con la lavoratrice/lavoratore - il recupero delle ore relative a prestazioni rese in aggiunta al normale orario di lavoro, confluite in banca ore e non fruite."
           },
-          "transformation": "Keep each banked hour in a distinct banca_ore bucket; no incorrect end-of-calendar-year payout. The 24-month plus 6-month individual deadline and the termination or elective long-absence cashout remain absent.",
+          "transformation": "Track individual bank hours; cash out unspent hours at overtime rate on termination or when employer certifies an elective prolonged-absence cashout. The individual 24 plus 6 month rest deadline is not a payout.",
           "extraction": {
             "method": "manual",
             "extraction_timestamp": "2026-12-28T20:58:42+01:00",
@@ -17747,7 +17747,9 @@
             "verified_at": "2026-12-28T20:58:42+01:00",
             "review_id": "2026-12-28-gpt-6-sol-time-bank-choice"
           }
-        }
+        },
+        "cashout_overtime": true,
+        "cashout_role": "bank_cashout_long_absence"
       }
     },
     "leave_rules_by_category": {
@@ -26356,6 +26358,70 @@
         ],
         "findings": [
           "Art. 94(3), p. 227: after 31 December 2007 a promotion to QD3 guarantees an annual increase of EUR 3,000, not EUR 250 in each of thirteen months. Previous pay and the absorbable differential are not modelled."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-three-seniority_increments_on_promotion",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared the signed clause at 2026-12-28T21:29:23+01:00.",
+        "checked": [
+          "census.seniority_increments_on_promotion"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 107(1-5), pp. 253-254: listed promotions retain count; other promotions select nearest scatti plus ex ristrutturazione and preserve excess as absorbable pay. No nearest selection exists."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-three-time_bank_exit_absence_cashout",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared the signed clause at 2026-12-28T21:29:23+01:00.",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.time_bank_exit_absence_cashout"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 114(10), p. 270: prolonged absence permits election of overtime pay; exit requires overtime pay of unused hours. Event tier is stored with each banked hour."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-three-working_time_complementary_post_2012",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared the signed clause at 2026-12-28T21:29:23+01:00.",
+        "checked": [
+          "census.working_time_complementary_post_2012"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 3(2), pp. 11-12: reassigned staff receive 2h30 reduction per week actually worked; the full-time 39h30 schedule alone does not credit these hours."
         ],
         "outcome": "flagged"
       }

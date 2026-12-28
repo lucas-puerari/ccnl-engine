@@ -2420,7 +2420,7 @@
       "calculation": "seniority_increments",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 107, pp. 253-254: one QD3 scatto is EUR 109.61/month; no nearest-amount selection or excess-preserving promotion adjustment."
+      "remediation": "Art. 107, pp. 253-254: EUR 109.61/month per QD3 step; nearest-amount promotion selection and absorbable excess are not computed."
     },
     {
       "id": "seniority_increments_quadri",
@@ -3410,9 +3410,9 @@
       "discriminant": "exit_absence_cashout",
       "rule": "ccnl/bancari-abi:time_bank",
       "calculation": "time_bank",
-      "state": "absent",
+      "state": "implemented",
       "scenarios": [],
-      "remediation": "Art. 114(10), p. 270: EUR 33.46 for two unspent 3A1 weekday hours; tracked bank lacks exit and elective long-absence cashout."
+      "remediation": "Art. 114(10), p. 270: unspent hours pay at the overtime rate on exit or certified elective prolonged absence."
     },
     {
       "id": "time_bank_part_time_supplementary_choice",
@@ -3911,7 +3911,7 @@
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 3(2), pp. 11-12: 39h30 works; EUR 133.82 per four worked weeks at 3A1 lacks 2h30 per-week leave credit for reassigned staff."
+      "remediation": "Art. 3(2), pp. 11-12: EUR 133.82 at 3A1 for four worked weeks; 2h30 credit per worked week on reassignment is not computed."
     },
     {
       "id": "working_time_multiperiod",
