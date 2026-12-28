@@ -11,17 +11,21 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from ccnl_engine.events import PieceworkEvent
 from tests.knowledge.ccnl_engine.support import regular_period
 
+if TYPE_CHECKING:
+    from ccnl_engine import PeriodResult
+
 pytestmark = pytest.mark.census("tessile-smi")
 _DAY = date(2026, 3, 10)
 
 
-def _piecework(hours: str, profit: str, *, average: str | None = None):  # type: ignore[no-untyped-def]
+def _piecework(hours: str, profit: str, *, average: str | None = None) -> PeriodResult:
     event = PieceworkEvent(
         _DAY,
         Decimal(hours),
@@ -34,16 +38,17 @@ def _piecework(hours: str, profit: str, *, average: str | None = None):  # type:
     )
 
 
-def _amount(result, kind: str) -> Decimal:  # type: ignore[no-untyped-def]
+def _amount(result: PeriodResult, kind: str) -> Decimal:
     return sum(
-        (item.amount for item in result.pay_items if item.item_id.endswith(kind)), Decimal(0)
+        (item.amount for item in result.pay_items if item.item_id.endswith(kind)),
+        Decimal(0),
     )
 
 
-@pytest.mark.parametrize(
-    ("hours", "expected"), [("173", "76.54"), ("40", "17.70")]
-)
-def test_the_minimum_of_piecework_and_paced_chain_work(hours: str, expected: str) -> None:
+@pytest.mark.parametrize(("hours", "expected"), [("173", "76.54"), ("40", "17.70")])
+def test_the_minimum_of_piecework_and_paced_chain_work(
+    hours: str, expected: str
+) -> None:
     """The art. 88 minimum is 4.13% of the ERN for hours at the tariff."""
     assert _amount(_piecework(hours, "0"), "_piecework_minimum") == Decimal(expected)
 
