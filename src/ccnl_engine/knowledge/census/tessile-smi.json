@@ -13,9 +13,11 @@
       "discriminant": "child_sickness_unpaid",
       "rule": "ccnl/tessile-smi:absence",
       "calculation": "absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid child sickness absence and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_a_sick_child_takes_an_unpaid_day"
+      ],
+      "remediation": "Art. 55 limits this unpaid day to 10 a year; test covers one day, not the annual 10-day cap."
     },
     {
       "id": "absence_variable_monthly_divisor",
@@ -152,9 +154,11 @@
       "discriminant": "operai_four_weeks",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement four paid weeks operai and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_weeks_of_ferie_accrue_in_twelfths"
+      ],
+      "remediation": "Art. 92: test covers 20 days on a five-day week; the 14-day partial-month threshold is still open under operai_accrual."
     },
     {
       "id": "annual_leave_photogravure_2010_seniority",
@@ -542,9 +546,11 @@
       "discriminant": "two_hours",
       "rule": "ccnl/tessile-smi:disciplinary_fine",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fine cap two hours ERN and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_two_hours_of_ern_cap_the_fine"
+      ],
+      "remediation": "Art. 73: test caps EUR 100 at EUR 21.42; three-day suspension has no scenario yet."
     },
     {
       "id": "equalisation_element_company",
@@ -1355,9 +1361,15 @@
       "discriminant": "four_biennial",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle matches 4 biennial increments 6.71-12.91; no specific collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[before]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[first]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[second]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[fourth]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_four_biennial_steps_start_after_the_anniversary[capped]"
+      ],
+      "remediation": "Art. 46: tested level 3 at 23, 24, 48, 96 and 120 months; other levels EUR 6.71-12.91 not tested."
     },
     {
       "id": "seniority_pre_1979_clerical_intermediate",
@@ -3265,9 +3277,11 @@
       "discriminant": "weekly_40",
       "rule": "ccnl/tessile-smi:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 40 hour weekly standard and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_forty_hours_in_five_days_are_the_normal_week"
+      ],
+      "remediation": "Art. 33: test covers level 3 at 40 hours, not the exceptional 36-hour 6x6 schedule."
     },
     {
       "id": "workplace_injury_inail_topup",

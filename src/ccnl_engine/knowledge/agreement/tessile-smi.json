@@ -228,21 +228,29 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "tessile-smi",
-            "title": "tessile-smi",
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
             "kind": "associazione",
-            "url": "https://www.sistemamodaitalia.com/"
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
           },
-          "section": "Scatti di anzianità"
+          "page": "67",
+          "section": "Art. 46 - Aumenti periodici di anzianità",
+          "quote": "quattro aumenti biennali periodici di anzianità fissati nelle misure seguenti: 8° livello Euro 12,91 7° livello Euro 11,88 6° livello Euro 10,33 5° livello Euro 9,81 4° livello Euro 8,26 3° livello Euro 7,75 2° livello Euro 7,23 1° livello Euro 6,71. Gli aumenti periodici decorreranno dal primo giorno del mese successivo a quello in cui si compie il biennio di anzianità."
         },
+        "transformation": "Four increments at 24-month intervals, paid from the month following each completed interval. The 2S and 3S amount follows the printed second and third levels, respectively; the apprentice rule still needs an independent reading of art. 31.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-07T15:03:36",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T14:10:58+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T14:10:58+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-first-rows-leave"
         }
       },
       "apprentice_level_amount": true
@@ -2103,12 +2111,90 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "97a64c0c6e285d7cc6de6a3059cbd2e8ec1712b68806621f0eebaad4617003e8",
+    "source_hash": "cdb281abed5871955adeb8d45e7f247f20ee0f56ae52a10d4f203a5f3cd9cc71",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "fine_caps": [
+      {
+        "levels": [
+          "1",
+          "2",
+          "2S",
+          "3",
+          "3S",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "hours": "2",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "85",
+            "section": "Art. 73 - Provvedimenti disciplinari",
+            "quote": "una multa, fino ad un importo equivalente a due ore dell’elemento retributivo nazionale, oppure, nei casi di maggiore gravità o di recidiva, la sospensione dal lavoro per un massimo di tre giorni."
+          },
+          "transformation": "Cap a disciplinary fine at two hours of ERN, without company additions, over the 173 hourly divisor. Suspension is limited to three days.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T14:06:03+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T14:06:03+01:00",
+            "verification_status": "verified"
+          }
+        }
+      }
+    ],
     "time_supplements": {
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2022-01-31",
+              "valid_until": null,
+              "value": "40"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "50",
+            "section": "Art. 33 - Orario di lavoro, regime ordinario",
+            "quote": "L’orario di lavoro normalmente è di 40 ore settimanali e normalmente di 8 ore giornaliere distribuite normalmente nei primi 5 giorni della settimana."
+          },
+          "transformation": "Forty hours per five-day full-time week, eight hours per day unless the worker's agreed schedule differs.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T14:10:58+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T14:10:58+01:00",
+            "verification_status": "verified"
+          }
+        }
+      },
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
         {
@@ -2716,22 +2802,58 @@
           "annual_days": "20"
         }
       ],
+      "ferie_accrual": {
+        "month_credit": "half_or_more",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "97",
+            "section": "Art. 92 - Ferie",
+            "quote": "All’operaio che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
+          },
+          "transformation": "One twelfth per full month. The existing half_or_more mechanism counts a fraction of 15 days; the text already counts 14. This is a declared engine gap, not an assertion that 14 days are implemented.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T14:10:58+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T14:10:58+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-first-rows-leave"
+          }
+        }
+      },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-tessile-smi-industria",
-            "title": "CCNL Tessile-Abbigliamento-Moda Industria (SMI)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.sistemamodaitalia.com/"
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
           },
-          "section": "Art. ferie"
+          "page": "96-97",
+          "section": "Art. 92 - Ferie",
+          "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto a un periodo di riposo di 4 settimane con decorrenza della retribuzione corrispondente all’orario settimanale contrattuale. All’operaio che non abbia maturato il diritto alle ferie intere spetterà 1/12 delle ferie per ogni mese o frazione di mese non inferiore a due settimane."
         },
+        "transformation": "Four weeks at five working days per week are 20 days per year; credit one twelfth for every month of at least two weeks, including at the end of employment. This field covers operai only; longer entitlements for other categories remain open.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T14:06:03+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T14:06:03+01:00",
+          "verification_status": "verified"
         }
       }
     },
@@ -4116,6 +4238,59 @@
         "findings": [
           "The whole INPS indemnity was set against the net pay, its quota of the thirteenth included: the top-up was too low, and the thirteenth was paid whole beside that quota.",
           "It moves an operaio with the pay of the month before the illness stated (SicknessEpisode.inps_base): without it the indemnity is of the daily pay alone and holds no quota. INPS pays the impiegati nothing."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-first-rows-hours-fine",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 14:13:04 CET. Art. 33 normal 40-hour week and art. 73 disciplinary fine, signed 2022 PDF pp. 50 and 85.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.normal_week",
+          "work_rules.fine_caps",
+          "census.working_time_weekly_40",
+          "census.disciplinary_fine_two_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "A EUR 100 fine previously withheld EUR 42.85 net; the two-hour ERN cap at level 3 is EUR 21.42, a EUR 21.43 overcharge. The 40-hour week is stated explicitly."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-first-rows-leave",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 14:13:05 CET. Art. 92 four weeks of ferie and art. 46 biennial increments, signed 2022 pp. 96-97 and 67; unpaid child illness renewal p. 16.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.absence_rules",
+          "census.annual_leave_operai_four_weeks",
+          "census.seniority_increments_four_biennial",
+          "census.absence_child_sickness_unpaid"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "A full month now credits 20/12 days of ferie; a one-day absence in March deducts EUR 84.24. The 14-day partial-month threshold is not expressible by half_or_more (15 days), so annual_leave_operai_accrual remains open. The ten-day annual cap on child illness is not enforced."
         ]
       }
     ]
