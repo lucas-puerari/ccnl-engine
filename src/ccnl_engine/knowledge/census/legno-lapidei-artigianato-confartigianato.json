@@ -1884,6 +1884,23 @@
       "remediation": "Art. 56(20) p. 10: 'Al lavoratore che venga confermato in servizio, il periodo di apprendistato verrà computato nell'anzianità di servizio, oltre che ai fini degli istituti previsti dalla legge, anche da quelli introdotti e disciplinati dal presente c.c.n.l., ad esclusione degli aumenti periodici di anzianità.' Employer states the full service period after confirmation; wood D office notice with six years including training pays EUR 2717.98, versus EUR 1791.84 with only two attested years. Periodic increases remain separately attested."
     },
     {
+      "id": "seniority_stone_frozen_1995",
+      "institute": "seniority",
+      "variant": "stone_frozen_1995",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 45 bis"
+      },
+      "discriminant": "stone_frozen_1995",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_stone_1995_frozen_amount_is_attested"
+      ],
+      "remediation": "Art. 45 bis PDF p. 44: \"Ai lavoratori che al 1° ottobre 1995 avessero maturato, in seguito all'applicazione di qualsiasi normativa, importi a titolo di aumenti periodici di anzianità, tali cifre verranno congelate \"ad personam\" e concorreranno al raggiungimento dell'importo massimo previsto dal c.c.n.l. per il livello nel quale sono inquadrati.\" The employer attests three frozen increments worth EUR 40 in SeniorityFact.earned; two subsequent increments at EUR 7.75 and EUR 12.75 yield EUR 60.50 monthly, within the five-increment ceiling."
+    },
+    {
       "id": "seniority_stone_level_five_post_2025",
       "institute": "seniority",
       "variant": "stone_level_five_post_2025",
@@ -1936,6 +1953,40 @@
       "remediation": "Art. 45 bis, renewal p. 5: stone 5 tests now check one new EUR 12.75 step in 2026 as well as two old EUR 7.75 steps plus one new EUR 12.75 step, totalling EUR 28.25."
     },
     {
+      "id": "seniority_stone_promotion_reprice",
+      "institute": "seniority",
+      "variant": "stone_promotion_reprice",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 45 bis"
+      },
+      "discriminant": "stone_promotion_reprice",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.subsector_rules.lapidei.seniority_on_promotion",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_promotion_reprices_stone_steps"
+      ],
+      "remediation": "Art. 45 bis PDF p. 44: \"In caso di passaggio del lavoratore a categoria superiore il valore degli scatti maturati sarà rivalutato secondo la cifra indicata in tabella e corrispondente al nuovo livello.\" The employer dates the promotion from level 5 to level 4; two increments at EUR 13.26 each yield EUR 26.52 rather than EUR 25.50 at the previous current level."
+    },
+    {
+      "id": "seniority_wood_f_excluded",
+      "institute": "seniority",
+      "variant": "wood_f_excluded",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 45"
+      },
+      "discriminant": "wood_f_excluded",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.amount_by_level[F]",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_f_level_excludes_periodic_increases"
+      ],
+      "remediation": "Art. 45 PDF p. 42: \"Per quanto riguarda la categoria F non sono previsti scatti in quanto la stessa è transitoria.\" F remains at EUR 0 after three biennia, against EUR 42.89 for three post-2025 D steps."
+    },
+    {
       "id": "seniority_wood_maxed_2024",
       "institute": "seniority",
       "variant": "wood_maxed_2024",
@@ -1951,6 +2002,57 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_maxed_steps_text.py::test_wood_maxed_five_steps_adds_once"
       ],
       "remediation": "2024 signed renewal Art. 45, PDF p. 4: \"Ai lavoratori che hanno raggiunto il numero massimo di scatti previsti alla data del 31 dicembre 2024 verrà risconosciuto esclusivamente un aumento di 5 euro sull'ultimo scatto maturato.\" The caller checks that five steps were reached by 31 December 2024 and states the EUR 5 as IndividualElement(\"scatto_maxed_2024\", Decimal(5), absorbable=False). It is not automatically generated by the seniority field; omitting the input underpays EUR 5 per month. Existing pre-2025 steps are priced at maturity."
+    },
+    {
+      "id": "seniority_wood_next_month",
+      "institute": "seniority",
+      "variant": "wood_next_month",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 45"
+      },
+      "discriminant": "wood_next_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.pay_after_completion_month",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_biennium_begins_to_pay_in_following_month"
+      ],
+      "remediation": "Art. 45 PDF p. 42: \"Gli aumenti periodici decorreranno dal primo mese immediatamente successivo a quello in cui si compie il biennio di anzianità.\" A January 2026 biennium pays EUR 0 in January instead of EUR 14.30, and EUR 14.30 from February; the same effective date applies to stone under art. 45 bis."
+    },
+    {
+      "id": "seniority_wood_office_1980",
+      "institute": "seniority",
+      "variant": "wood_office_1980",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 45"
+      },
+      "discriminant": "wood_office_1980",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_legacy_office_frozen_twelve_steps"
+      ],
+      "remediation": "Art. 45 PDF p. 43: \"Gli impiegati in forza al 31 agosto 1980 manterranno in cifra gli importi degli aumenti periodici di anzianità già maturati alla stessa data ed avranno diritto alia maturazione dei rimanenti aumenti periodici biennali d'anzianità secondo gli importi previsti dalla nuova disciplina, fino ad un massimo complessivo di 12.\" The employer attests twelve accumulated increments including the 1980 frozen carryover, totalling EUR 120 monthly in SeniorityFact.earned. The engine retains EUR 120, not a five-step table replacement; a worker employed in August 1980 has completed more than twelve biennia by 2026."
+    },
+    {
+      "id": "seniority_wood_operaio_office",
+      "institute": "seniority",
+      "variant": "wood_operaio_office",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 45"
+      },
+      "discriminant": "wood_operaio_office",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.seniority_increments.maximum_count",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_operaio_to_impiegato_has_five_not_twelve_increments"
+      ],
+      "remediation": "Art. 45 PDF p. 44: \"Nel caso di passaggio di qualifica da operaio ad impiegato il numero degli aumenti periodici di anzianità maturabili è di 5.\" The employer states the previous operaio service; five matured D increments yield EUR 46.48 monthly in 2026, without the twelve-step exception of the 1980 office cohort."
     },
     {
       "id": "seniority_wood_other_post_2025",
@@ -2424,6 +2526,42 @@
         "tests/knowledge/ccnl_engine/employment/test_wood_stone_perimeter_text.py::test_apprentice_partial_year_gratuity"
       ],
       "remediation": "Art. 56(15) p. 9: 'Nel caso di inizio o cessazione del rapporto di lavoro durante il corso dell'anno, l'apprendista ha diritto a tanti dodicesimi della gratifica natalizia per quanti mesi di servizio prestati presso l'impresa.' Employer supplies the hire or end date; six months of EUR 1172.30 yield EUR 586.15."
+    },
+    {
+      "id": "thirteenth_month_wood_justified_absences",
+      "institute": "thirteenth_month",
+      "variant": "wood_justified_absences",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "wood_justified_absences",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_justified_absence_preserves_christmas_accrual"
+      ],
+      "remediation": "Art. 47 PDF p. 45: \"Agli effetti della liquidazione della gratifica natalizia verranno computate le sospensioni delle prestazioni di lavoro dovute a congedo matrimoniale, assenze giustificate, nonché dovute a malattia, infortunio, nell'ambito dei periodi previsti di conservazione del posto, i periodi di assenza per gravidanza e puerperio, ad integrazione delle quote erogate dagli Istituti preposti.\" The employer classifies a justified June absence as not suspending accrual. June-to-December thirteenth pays EUR 976.91 with or without the absence; the employer records insurer-paid shares separately."
+    },
+    {
+      "id": "thirteenth_month_wood_partial_year",
+      "institute": "thirteenth_month",
+      "variant": "wood_partial_year",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 47"
+      },
+      "discriminant": "wood_partial_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.accrual_rule",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_wood_hire_fraction_strictly_more_than_fifteen_days",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_wood_exit_pays_served_twelfths",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_articles_45_47_text.py::test_confirmed_probation_counts_in_christmas_twelfths"
+      ],
+      "remediation": "Art. 47 PDF p. 45: \"Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della 13% mensilità quanti sono i mesi di servizio prestati presso l'azienda.\" The employer supplies hire and end dates: a 16-day January fraction pays EUR 136.64, a 15-day fraction EUR 0. June 16 exit receives EUR 819.86 for six twelfths; confirmed probation counts and yields EUR 1674.71 for a full year."
     },
     {
       "id": "time_bank_stone_individual",

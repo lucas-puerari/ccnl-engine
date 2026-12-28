@@ -1865,6 +1865,94 @@
       "requirement_ids": [
         "annual_leave_eight_hour_day"
       ]
+    },
+    {
+      "id": "seniority",
+      "variant": "stone_frozen_1995",
+      "clause": "Art. 45 bis",
+      "text": 0,
+      "page": 44,
+      "quote": "Ai lavoratori che al 1° ottobre 1995 avessero maturato, in seguito all'applicazione di qualsiasi normativa, importi a titolo di aumenti periodici di anzianità, tali cifre verranno congelate \"ad personam\" e concorreranno al raggiungimento dell'importo massimo previsto dal c.c.n.l. per il livello nel quale sono inquadrati.",
+      "requirement_ids": [
+        "seniority_stone_frozen_1995"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "stone_promotion_reprice",
+      "clause": "Art. 45 bis",
+      "text": 0,
+      "page": 44,
+      "quote": "In caso di passaggio del lavoratore a categoria superiore il valore degli scatti maturati sarà rivalutato secondo la cifra indicata in tabella e corrispondente al nuovo livello.",
+      "requirement_ids": [
+        "seniority_stone_promotion_reprice"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_f_excluded",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 42,
+      "quote": "Per quanto riguarda la categoria F non sono previsti scatti in quanto la stessa è transitoria.",
+      "requirement_ids": [
+        "seniority_wood_f_excluded"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_next_month",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 42,
+      "quote": "Gli aumenti periodici decorreranno dal primo mese immediatamente successivo a quello in cui si compie il biennio di anzianità.",
+      "requirement_ids": [
+        "seniority_wood_next_month"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_office_1980",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 43,
+      "quote": "Gli impiegati in forza al 31 agosto 1980 manterranno in cifra gli importi degli aumenti periodici di anzianità già maturati alla stessa data ed avranno diritto alia maturazione dei rimanenti aumenti periodici biennali d'anzianità secondo gli importi previsti dalla nuova disciplina, fino ad un massimo complessivo di 12.",
+      "requirement_ids": [
+        "seniority_wood_office_1980"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "wood_operaio_office",
+      "clause": "Art. 45",
+      "text": 0,
+      "page": 44,
+      "quote": "Nel caso di passaggio di qualifica da operaio ad impiegato il numero degli aumenti periodici di anzianità maturabili è di 5.",
+      "requirement_ids": [
+        "seniority_wood_operaio_office"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "wood_justified_absences",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 45,
+      "quote": "Agli effetti della liquidazione della gratifica natalizia verranno computate le sospensioni delle prestazioni di lavoro dovute a congedo matrimoniale, assenze giustificate, nonché dovute a malattia, infortunio, nell'ambito dei periodi previsti di conservazione del posto, i periodi di assenza per gravidanza e puerperio, ad integrazione delle quote erogate dagli Istituti preposti.",
+      "requirement_ids": [
+        "thirteenth_month_wood_justified_absences"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "wood_partial_year",
+      "clause": "Art. 47",
+      "text": 0,
+      "page": 45,
+      "quote": "Nel caso di inizio o di cessazione del rapporto di lavoro durante il corso dell'anno, il lavoratore non in prova ha diritto a tanti dodicesimi dell'ammontare della 13% mensilità quanti sono i mesi di servizio prestati presso l'azienda.",
+      "requirement_ids": [
+        "thirteenth_month_wood_partial_year"
+      ]
     }
   ],
   "exclusions": [

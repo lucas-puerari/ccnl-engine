@@ -97,6 +97,9 @@ class SeniorityIncrements(BaseModel):
     ``mid_month_days`` pays an increment from the first day of the month its
     period completes in when more than these days of the month remain
     (Noleggio autobus art. 47 c. 3: "superiori a 15").
+    ``pay_after_completion_month`` pays a step from the month after its
+    biennium completes, including when completion falls on the first day.
+    Without it, the step starts on that first day.
     ``priced_at_maturation`` prices each increment at the amount in force in
     the month it started to be paid, kept at later renewals (Multiservizi
     art. 22: "calcolata sulla retribuzione tabellare del livello di
@@ -147,6 +150,7 @@ class SeniorityIncrements(BaseModel):
     apprenticeship_credit_share: Decimal | None = Field(default=None, ge=0, le=1)
     counted_after: Mapping[str, int] = Field(default_factory=dict)
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
+    pay_after_completion_month: bool = False
     priced_at_maturation: bool = False
     raised_maximum: RaisedMaximum | None = None
     provenance: RuleProvenance | None = None

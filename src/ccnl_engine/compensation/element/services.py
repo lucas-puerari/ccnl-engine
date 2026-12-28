@@ -126,8 +126,12 @@ def _resolve_chain(
         :class:`~ccnl_engine.compensation.element.types.MonthlyPayChain` with each
         component rounded, and optional apprenticeship scaling.
     """
-    at_change = months_before_change(
-        ccnl.parameters.seniority_increments.cadence_change, seniority
+    rules = ccnl.parameters.seniority_increments
+    at_change = months_before_change(rules.cadence_change, seniority)
+    payable_months = (
+        (None if seniority_months is None else max(0, seniority_months - 1))
+        if rules.pay_after_completion_month
+        else seniority_months
     )
     if isinstance(contract_type, Apprentice):
         contract_type = completed_contract(ccnl, level, contract_type, as_of, hired_on)
@@ -149,7 +153,9 @@ def _resolve_chain(
             as_of,
             seniority_months=seniority_months,
             increment_months=(
-                seniority_months if increment_months is None else increment_months
+                payable_months
+                if increment_months is None
+                else max(0, increment_months - int(rules.pay_after_completion_month))
             ),
             roles=roles,
             worker_category=worker_category,
@@ -175,8 +181,8 @@ def _resolve_chain(
                     ccnl.parameters.seniority_increments,
                     level.code,
                     seniority.earned,
-                    seniority.months,
-                    seniority_months,
+                    max(0, seniority.months - int(rules.pay_after_completion_month)),
+                    payable_months,
                     as_of,
                     worker_category=worker_category,
                     roles=roles,
@@ -196,7 +202,7 @@ def _resolve_chain(
                     level.code,
                     seniority.promotion,
                     seniority,
-                    seniority_months,
+                    payable_months,
                     as_of,
                     worker_category=worker_category,
                     roles=roles,
