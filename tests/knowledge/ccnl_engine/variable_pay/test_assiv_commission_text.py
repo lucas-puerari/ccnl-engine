@@ -89,3 +89,33 @@ def test_producer_ferie_hold_annual_floor_instead_of_fixed_pay() -> None:
         ),
     )
     assert amounts(result, "allowance_commission_average") == [Decimal("36.07")]
+
+
+def test_a_producer_without_an_agreed_fixed_part_has_the_table_one() -> None:
+    """No fixed part: the paga base of the level is the floor and the pay.
+
+    The tredicesima is EUR 1,528.88 on commissions of 1,000 a month; two days
+    of ferie at 1,800 add (1,800 - 1,468.88) x 2 / 26 = EUR 25.47.
+    """
+    december = commercio_run(
+        month=12,
+        run=PayrollRun.thirteenth(2026, 12),
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"produttore_esattore"}),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        facts=PeriodFacts(commission=CommissionFacts(year_average=Decimal(1000))),
+    )
+    assert december.period_gross == Decimal("1528.88")
+    april = commercio_run(
+        LeaveTakenEvent(date(2026, 4, 10), LeaveBucket.FERIE, Decimal(2)),
+        month=4,
+        ccnl_id="vigilanza-privata-assiv",
+        level_code="4",
+        category=WorkerCategory.IMPIEGATO,
+        roles=frozenset({"produttore_esattore"}),
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        facts=PeriodFacts(commission=CommissionFacts(year_average=Decimal(1800))),
+    )
+    assert amounts(april, "allowance_commission_average") == [Decimal("25.47")]
