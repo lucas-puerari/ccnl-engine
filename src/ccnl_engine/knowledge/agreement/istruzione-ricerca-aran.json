@@ -12830,8 +12830,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "verification_status": "unverified",
-    "source_hash": "15d1ccfbac152bfc9d04d32063fcb04ec3bf949536db6f087385a9aed54d61e1",
+    "source_hash": "3eb3ee28aafcf64d4e9cf539bb1fc861cb331e2f9aa41f83415350a211b6f85d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -13984,8 +13983,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {

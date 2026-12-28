@@ -238,3 +238,32 @@ def test_a_leave_balance_before_schema_29_does_not_know_its_hours() -> None:
     balances = migrated["fields"]["accrual"]["fields"]["leave"]["fields"]["balances"]
     assert balances == {"$tuple": [{"fields": {"year": 2026, "hours_twelfths": None}}]}
     assert "hours_twelfths" not in leave["balances"]["$tuple"][0]["fields"]
+
+
+def test_a_state_before_schema_30_holds_no_premium_of_the_banked_hours() -> None:
+    """Balances and episodes of schema 29 gain the three fields, all unstated."""
+    tree = json.loads(_stored(29))["state"]
+    accrual = tree["fields"]["accrual"]["fields"]
+    accrual["leave"]["fields"]["balances"] = {"$tuple": [{"fields": {"year": 2026}}]}
+
+    migrated: Any = STATE_MIGRATIONS[29](tree)
+    after = migrated["fields"]["accrual"]["fields"]
+    (balance,) = after["leave"]["fields"]["balances"]["$tuple"]
+    (episode,) = after["sickness_episodes"]["$tuple"]
+    unstated: dict[str, Any] = {
+        "premium_twelfths": None,
+        "premium_lots": {"$tuple": []},
+    }
+    assert balance == {"fields": {"year": 2026, **unstated}}
+    assert episode["fields"]["same_episode_certified_on"] is None
+    (before,) = accrual["sickness_episodes"]["$tuple"]
+    assert "same_episode_certified_on" not in before["fields"]
+
+
+def test_a_state_before_schema_31_keeps_no_closed_month() -> None:
+    """The hours of the months closed before are asked for, not read as zero."""
+    tree = json.loads(_stored(30))["state"]
+    migrated: Any = STATE_MIGRATIONS[30](tree)
+    accrual = migrated["fields"]["accrual"]["fields"]
+    assert accrual["closed_months"] == {"$tuple": []}
+    assert "closed_months" not in tree["fields"]["accrual"]["fields"]

@@ -1198,8 +1198,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
-    "verification_status": "unverified",
-    "source_hash": "2a04184f698121b9b21fedbc5490bffe475b1035d29d05a2c3962f3a2783963c",
+    "source_hash": "35f01847245d4a7cc4d3659eeea78bb086314a7080ae5d358f38375fd976208d",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },
@@ -2303,8 +2302,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "owner": "maintainer",
     "verified_cases": 0,
     "generated_cases": 1,

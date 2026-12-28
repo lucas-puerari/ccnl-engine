@@ -112,8 +112,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2414,8 +2413,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "0e715fd4e71b7774f221b57bef8c62bfe4ab8e80af1c4051e42db39195182c1f",
+    "source_hash": "5bcd0e7eb0734c4b937fda2633cb6d994662ed8923fd213c193d1b77bca7d6c2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

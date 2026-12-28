@@ -131,8 +131,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3417,8 +3416,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
-    "verification_status": "unverified",
-    "source_hash": "598ffb0efa63d585034493df8c6344c8bd81e6cf290ff03f6ec5739871fbfa14",
+    "source_hash": "88de2bbf05dc4c5ee9a62680db1d7b6e02e8f2624640b8919e27279782ba0815",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

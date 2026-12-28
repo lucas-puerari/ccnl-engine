@@ -1,5 +1,7 @@
 # Payroll state and the year change
 
+Use payroll state to keep payments and obligations in order. For example, December pay after 12 January belongs to the next tax year.
+
 Every run opens with a `PeriodState` and returns the next one as
 `result.closing_state`. Competence and cash are two clocks, so the state
 has two parts with different lifetimes:
@@ -20,7 +22,7 @@ is stated; any other run opened without the history of the employment has a
 `missing_fact opening_state` blocker
 (see [Opening state](opening-state.md#history-of-the-employment)). A run whose
 payment is attributed to another tax year than the state
-(see [tax year attribution](index.md)) is rejected with
+(see [Tax year and payment date](index.md#tax-year-and-payment-date)) is rejected with
 `InvalidInputError`.
 
 ## Competence runs and payments
@@ -195,8 +197,19 @@ payment date, after the ones already closed in its `opening_state`.
 ```python
 from datetime import date
 
-from ccnl_engine import CompetenceYearPlan, TaxYearPlan
+from ccnl_engine import (
+    CompetenceYearPlan, EmployerProfile, Employment, Headcount, PayrollEngine,
+    TaxYearPlan,
+)
+from ccnl_engine.inputs import Permanent
 
+engine = PayrollEngine.bundled()
+employment = Employment(
+    ccnl_id="metalmeccanico-federmeccanica", level_code="C3",
+    contract_type=Permanent(),
+)
+employer = EmployerProfile(headcount=Headcount(50))
+plan_2027 = CompetenceYearPlan(year=2027, employment=employment, employer=employer)
 plan_2026 = CompetenceYearPlan(
     year=2026, employment=employment, employer=employer,
     payment_dates={12: date(2027, 1, 13)},
@@ -226,9 +239,10 @@ settled a conguaglio. Use `calculate_tax_year` instead when a run of the
 year is paid after the first payment of the next tax year (a December paid
 in June, for instance): a competence year computes its late payment alone,
 and the earlier runs of the next year would then be dated before it. The
-late run reads the tax tables of the next year: with the bundled 2026
-tables only, compute 2026 with `calculate_tax_year(TaxYearPlan(tax_year=2026,
-...))`, which leaves the late December to the 2027 tax year.
+late run needs tax rules for its payment year and INPS rules for its
+competence year. Check both years in the installed bundle before choosing
+a year plan. To keep a late December out of the 2026 tax year, compute
+2026 with `calculate_tax_year(TaxYearPlan(tax_year=2026, ...))`.
 
 Ordering: the payments of a tax year close in payment-date order, because
 each withholding reads the totals of the payments before it. Within a

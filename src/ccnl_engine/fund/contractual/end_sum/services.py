@@ -27,6 +27,7 @@ from ccnl_engine.decision.models import (
 from ccnl_engine.decision.rules import _ccnl_rule
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.fund.contractual.deferral.rules import new_hire
+from ccnl_engine.fund.contractual.deferral.services import earlier_hours
 from ccnl_engine.fund.contractual.models import EARLIER_HOURS_UNKNOWN
 from ccnl_engine.ledger.models import AccountKind
 from ccnl_engine.pay_item.facade import (
@@ -118,28 +119,13 @@ def end_sum(ctx: RunContext) -> EndSum:
         return EndSum(issues=(_NO_VALUE,))
     if not hourly:
         return _posted(ctx, hire, value, Decimal(hire.months))
-    hours, earlier = _hours(ctx)
-    if hours is None or earlier is None:
-        issue = _HOURS_UNKNOWN if hours is None else EARLIER_HOURS_UNKNOWN
-        return EndSum(issues=(issue,))
-    return _posted(ctx, hire, value, hours + sum(earlier, _ZERO), to_cassa=True)
-
-
-def _hours(ctx: RunContext) -> tuple[Decimal | None, tuple[Decimal, ...] | None]:
-    """Return the ordinary hours of the month and those of the earlier ones.
-
-    Returns:
-        Each ``None`` when not stated; no earlier month for a worker hired
-        in the month of the run.
-    """
-    request, period = ctx.request, ctx.request.employment_period
-    month = request.period_id
-    own = request.ordinary_hours_worked
-    first = period is not None and (
-        (period.started_on.year, period.started_on.month) == (month.year, month.month)
-    )
-    earlier = () if first else request.earlier_ordinary_hours
-    return None if own is None else own.value, earlier
+    hours, earlier = ctx.request.ordinary_hours_worked, earlier_hours(ctx)
+    if hours is None:
+        return EndSum(issues=(_HOURS_UNKNOWN,))
+    if not isinstance(earlier, tuple):
+        return EndSum(issues=(earlier,))
+    quantity = hours.value + sum(earlier, _ZERO)
+    return _posted(ctx, hire, value, quantity, to_cassa=True)
 
 
 def _posted(

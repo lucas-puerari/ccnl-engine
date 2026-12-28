@@ -5,7 +5,8 @@ the fiscal year, lowered for a CCNL by the ``missing`` notes of its file
 (``ccnl_engine.capability.support.services``).  The index and the
 matrix render the same :func:`coverage_cells`, so they cannot disagree.
 
-Functional coverage, source quality and readiness are three separate axes;
+Functional coverage, source quality, completeness and readiness are separate
+axes;
 no percentage blends them.
 
 Not part of the engine API -- documentation tooling only.
@@ -21,7 +22,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import TYPE_CHECKING
 
-from ccnl_engine.agreement.metadata.review.models import ReviewerKind
+from ccnl_engine.agreement.census.loaders import load_census
 from ccnl_engine.bundle.loaders import resources
 from ccnl_engine.capability.loaders import (
     load_capability_catalog,
@@ -32,10 +33,8 @@ from ccnl_engine.capability.registry.models import (
 )
 from ccnl_engine.capability.support.services import ccnl_capabilities
 from ccnl_engine.catalog.loaders import load_ccnl
-from ccnl_engine.provenance.ruleset.models import (
-    RulesetReadiness,
-    VerificationStatus,
-)
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
+from scripts.completeness.survey import load_survey
 from scripts.documentation.workers.rules import by_workers, workers_text
 from scripts.provenance.rules import inventory
 
@@ -78,17 +77,10 @@ _SCOPE_TITLE = {
 
 _STATUSES = ("verified", "derived", "assumed", "missing")
 
-_VERIFICATION_EMOJI = {
-    "Machine extracted": "⚙️",
-    "AI verified": "🤖",
-    "Human verified": "🧑",
-    "Needs review": "🟡",
-}
-
 _READINESS_SYMBOL = {
-    RulesetReadiness.EXPLORATORY: "🧪",
-    RulesetReadiness.REVIEWED: "🔍",
-    RulesetReadiness.PRODUCTION: "🏁",
+    RulesetReadiness.DRAFT: "📝",
+    RulesetReadiness.AI_VERIFIED: "🤖",
+    RulesetReadiness.HUMAN_VERIFIED: "🧑",
 }
 
 
@@ -218,8 +210,8 @@ class CCNLCoverageRow:
     cells: CoverageCells
     sources: str
     """Payable rules of the file by status: verified / derived / assumed / missing."""
-    verification_label: str
     readiness: RulesetReadiness
+    clauses: str
 
 
 @dataclass(frozen=True)
@@ -232,26 +224,18 @@ class CoverageReport:
     generated_at: date
 
 
-def _verification_label(ccnl: CCNL) -> str:
-    """Name who verified the file, from its review log, not its confidence.
-
-    Only a human review that records the values it checked makes a file
-    human verified: a log entry without ``checked`` proves no value.
+def clauses_modelled(ccnl_id: str) -> str:
+    """Return how many clauses of the signed text the model holds.
 
     Returns:
-        A key of the verification symbols.
+        ``116 of 233``, the census rows closed and all of them; ``not
+        surveyed`` when the text was not read clause by clause yet.
     """
-    vs = ccnl.verification.confidence
-    if vs == VerificationStatus.VERIFIED:
-        if any(
-            review.reviewer_kind == ReviewerKind.HUMAN and review.checked
-            for review in ccnl.verification.reviews
-        ):
-            return "Human verified"
-        return "AI verified"
-    if vs == VerificationStatus.NEEDS_REVIEW:
-        return "Needs review"
-    return "Machine extracted"
+    census = load_census(ccnl_id)
+    if census is None or load_survey(ccnl_id) is None:
+        return "not surveyed"
+    rows = census.requirements
+    return f"{sum(not row.open for row in rows)} of {len(rows)}"
 
 
 def _sources_by_file() -> dict[str, str]:
@@ -282,8 +266,8 @@ def build_coverage_report(year: int) -> CoverageReport:
             agreement_year=(ccnl.meta.agreement_date or "")[:4],
             cells=coverage_cells(catalog, ccnl),
             sources=sources.get(f"agreement/{ccnl.meta.ccnl_id}.json", "—"),
-            verification_label=_verification_label(ccnl),
             readiness=ccnl.verification.readiness,
+            clauses=clauses_modelled(ccnl.meta.ccnl_id),
         )
         for ccnl in bundled_ccnls()
     ]
@@ -297,10 +281,9 @@ def build_coverage_report(year: int) -> CoverageReport:
 _CONTRACTS_PREAMBLE_TEMPLATE = """\
 # CCNL Coverage
 
-**{production} production, {reviewed} reviewed, {exploratory} exploratory.**
-Only a `production` contract is paid in `operational` mode; the others
-are for simulation (see
-[Readiness](../trust/reading-a-result.md#simulation-and-operational-modes)).
+**{human} verified by a person, {ai} verified by AI, {draft} drafts.**
+A draft is for simulation only: `operational` mode does not pay it (see
+[the modes](../trust/reading-a-result.md#simulation-and-operational-modes)).
 
 {count} bundled contract configurations in all, private and public sector,
 including ARAN public-sector agreements and one Presidential Decree
@@ -310,32 +293,33 @@ including ARAN public-sector agreements and one Presidential Decree
 → [Domain: What is a CCNL](../domain/index.md) ·
 [Capability matrix](capability-matrix.md)
 
-## Three separate axes
+## Four separate axes
 
-No percentage blends them: a contract can be fully covered and still rest
-on unverified sources, or be well sourced and not cleared for production.
+No percentage blends them: a contract can be fully covered and still be a
+draft whose values nobody checked again.
 
 - **Coverage:** what the engine computes, from the capability registry of
-  {year}. **Core** is the path every run takes; **Limits** names the
+  {year}. **Core** means evaluated or ruled out on every run. A core capability
+  need not post an amount: it may decide that no payment is due. **Limits** names the
   capabilities this contract's data leave partial (a `missing` note, or a
   model limitation with a monetary impact). The scenario features and the
   ones outside the input are the same for every contract and are listed
   below.
 - **Sources:** payable rules of the contract file by provenance status,
   verified / derived / assumed / missing.
-- **Readiness:** the review tier of the contract ruleset.
+- **Clauses:** clauses of the signed text the model holds, out of those read:
+  how complete the contract is.
+- **Readiness:** who checked the values of the contract: nobody yet (draft),
+  an AI model, or a person (see
+  [the levels](../trust/what-is-verified.md#the-three-levels)).
 
 {scopes}
 {legend}
-| | Readiness and extraction |
+| | Readiness |
 |---|---|
-| 🧪 | Exploratory — demo, research, prototyping only |
-| 🔍 | Reviewed — key values checked by a recorded review; use with disclaimer |
-| 🏁 | Production — full review, verified reference case, owner role |
-| ⚙️ | Machine extracted |
-| 🤖 | AI verified: no human review records the values it checked |
-| 🧑 | Human verified: a human review records the values it checked |
-| 🟡 | Needs review |
+| 📝 | Draft: the values were not checked again, or the model is incomplete |
+| 🤖 | Verified by AI: complete, values checked again by a separate AI review |
+| 🧑 | Verified by a person: a person checked the same values again |
 
 ## Matrix
 """
@@ -349,9 +333,6 @@ on the CCNLs in force (31 December 2023): average of 2022 in the INPS returns, \
 Conto annuale 2021 for the public sector. Domestic work: INPS, 2025. Files with \
 the same CNEL code repeat its total. Igiene ambientale adds the two contracts of \
 that report it replaced. `~` marks an estimate, where the CNEL prints no number.
-[^4]: Salary tables extracted from official CCNL documents using AI-assisted \
-tooling, no manual human review. Verify against the official source before use \
-in production.
 """
 
 
@@ -369,9 +350,9 @@ def render_contracts_index(report: CoverageReport, year: int) -> str:
     tiers = Counter(row.readiness for row in report.ccnl_rows)
     preamble = _CONTRACTS_PREAMBLE_TEMPLATE.format(
         count=len(report.ccnl_rows),
-        production=tiers[RulesetReadiness.PRODUCTION],
-        reviewed=tiers[RulesetReadiness.REVIEWED],
-        exploratory=tiers[RulesetReadiness.EXPLORATORY],
+        human=tiers[RulesetReadiness.HUMAN_VERIFIED],
+        ai=tiers[RulesetReadiness.AI_VERIFIED],
+        draft=tiers[RulesetReadiness.DRAFT],
         year=year,
         scopes="\n".join(report.registry),
         legend=IMPLEMENTATION_LEGEND,
@@ -382,9 +363,9 @@ def render_contracts_index(report: CoverageReport, year: int) -> str:
         (
             "| # | CNEL | CCNL | Sector | Workers[^3] | Renewal"
             " | Core | Limits | Sources (v / d / a / m)"
-            " | Readiness | Ext[^4] |"
+            " | Clauses | Readiness |"
         ),
-        "|---|---|---|---|---:|:---:|:---:|---|---|:---:|:---:|",
+        "|---|---|---|---|---:|:---:|:---:|---|---|---:|:---:|",
     ]
     for i, row in enumerate(report.ccnl_rows, 1):
         link = f"[{row.name}]({row.ccnl_id}.md)"
@@ -392,8 +373,7 @@ def render_contracts_index(report: CoverageReport, year: int) -> str:
             f"| {i} | {row.cnel_code} | {link} | {row.sector}"
             f" | {workers_text(row.workers_estimate)} | {row.agreement_year or '—'}"
             f" | {row.cells.core} | {row.cells.limits} | {row.sources}"
-            f" | {_READINESS_SYMBOL[row.readiness]}"
-            f" | {_VERIFICATION_EMOJI[row.verification_label]} |"
+            f" | {row.clauses} | {_READINESS_SYMBOL[row.readiness]} |"
         )
     lines.append(_CONTRACTS_FOOTER)
     return "\n".join(lines)

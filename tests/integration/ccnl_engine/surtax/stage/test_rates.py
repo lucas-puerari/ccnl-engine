@@ -1,10 +1,10 @@
 """A provisional municipal threshold keeps the zero it gives provisional.
 
-Appiano sulla Strada del Vino (A332): the bundled 2026 table carries from
-2025 an exemption threshold of 25,000 euro whose record is ``assumed``.  A
-taxable income of 21,927.83 is below it: no surtax is due, but the result
-stays provisional, with the prior-year-rates issue, until the 2026 list is
-closed; with a closed record the zero is final.
+Appiano sulla Strada del Vino (A332) exempts up to 25,000 euro.  While the
+2026 list was open its row was carried from 2025 with an ``assumed`` record:
+a taxable income of 21,927.83 is below the threshold and no surtax is due,
+but the result stays provisional, with the prior-year-rates issue.  In the
+bundled table, read after the list closed, the zero is final.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from ccnl_engine.surtax.loaders import load_surtax_rules
 from ccnl_engine.surtax.stage.rules import SurtaxOutcome, compute_surtax
+from tests.integration.ccnl_engine.surtax.open_list import open_list
 
 if TYPE_CHECKING:
     from ccnl_engine.surtax.models import SurtaxRules
@@ -36,7 +37,7 @@ def _appiano(rules: SurtaxRules) -> SurtaxOutcome:
 
 def test_an_assumed_threshold_leaves_the_zero_provisional() -> None:
     """Zero due, provisional, with the issue of the 2025 rates."""
-    rules = load_surtax_rules(2026)
+    rules = open_list("A332")
     entry = rules.comunale["A332"]
     assert entry.provenance is not None
     assert entry.provenance.status is ProvenanceStatus.ASSUMED
@@ -54,20 +55,8 @@ def test_an_assumed_threshold_leaves_the_zero_provisional() -> None:
 
 
 def test_a_closed_list_makes_the_zero_final() -> None:
-    """The same row from a closed list: below the threshold, final."""
-    rules = load_surtax_rules(2026)
-    entry = rules.comunale["A332"]
-    assert entry.provenance is not None
-    closed = entry.model_copy(
-        update={
-            "provenance": entry.provenance.model_copy(
-                update={"status": ProvenanceStatus.VERIFIED}
-            )
-        }
-    )
-    final = rules.model_copy(update={"comunale": {**rules.comunale, "A332": closed}})
-
-    (decision,) = _appiano(final).decisions
+    """The same row from the closed list: below the threshold, final."""
+    (decision,) = _appiano(load_surtax_rules(2026)).decisions
 
     assert (decision.reason_code, decision.status) == (
         "below_exemption_threshold",

@@ -250,6 +250,14 @@ FACT_DEFAULTS: Mapping[str, FieldDefault] = {
         "the hours the days matured at are not kept: the days left are worth "
         "the pay in force"
     ),
+    "LeaveBalance.premium_twelfths": absence_is_fact(
+        "the hours of the bank carry no premium of their kind; a bank that pays "
+        "one (ASSIV art. 82) rejects unspent hours without it"
+    ),
+    "LeaveBalance.premium_lots": absence_is_fact(
+        "the order the hours were banked in is not kept: hours taken carry the "
+        "average premium of the balance"
+    ),
     "LeaveBalance.settled": absence_is_fact(
         "the residual of the balance was not paid: a settled balance is the "
         "one paid at the end of the employment"

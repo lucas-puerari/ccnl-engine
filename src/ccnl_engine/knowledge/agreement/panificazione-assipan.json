@@ -98,8 +98,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2275,8 +2274,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "verification_status": "unverified",
-    "source_hash": "85642918e416ba5cfcc07e66ba04f7e39a4eab71abbec138248618f46165c938",
+    "source_hash": "9379ea90e31692025081c44f27ff93aa2e4801108c84fd8ae216826ee43182a5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

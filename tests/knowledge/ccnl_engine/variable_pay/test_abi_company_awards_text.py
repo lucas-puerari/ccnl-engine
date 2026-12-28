@@ -73,6 +73,35 @@ def test_the_employer_supplies_the_award_after_its_eligibility_decision(
     assert _month(*events) - _month() == Decimal(payable)
 
 
+@pytest.mark.parametrize(
+    ("absence", "payable"),
+    [
+        ("two whole unpaid months", "1000"),
+        ("five paid months: first three protected", "1000"),
+        ("five months maternity: entirely protected", "1200"),
+        ("five months of ferie: entirely protected", "1200"),
+        ("entire year absent", "0"),
+    ],
+)
+def test_the_company_supplies_the_award_after_absence_proration(
+    absence: str, payable: str
+) -> None:
+    """Art. 52(9), p. 132: illustrative EUR 1,200 / 12 = EUR 100/month.
+
+    Two unpaid months cost EUR 200. For five paid months, only months four
+    and five cost EUR 200; maternity and ferie never reduce the EUR 1,200.
+    A whole year absent does not retain the first three paid months. The
+    employer knows the payable company award and supplies BonusEvent.
+    """
+    assert absence
+    events = (
+        (BonusEvent(date(2026, 6, 15), Decimal(payable), kind="productivity_bonus"),)
+        if Decimal(payable)
+        else ()
+    )
+    assert _month(*events) - _month() == Decimal(payable)
+
+
 def test_a_detached_worker_receives_both_company_awards() -> None:
     """Art. 21 c. 2: 500.00 from sender + 120.00 from recipient = 620.00."""
     sender = BonusEvent(date(2026, 6, 15), Decimal(500), kind="productivity_bonus")

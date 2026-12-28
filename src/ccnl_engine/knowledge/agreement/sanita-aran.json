@@ -5085,8 +5085,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "verification_status": "unverified",
-    "source_hash": "11c739fa12f1e21eed6c793c39f1283bfecf2d61588f476e861b5e4010482b8d",
+    "source_hash": "b28378d900c9f81568c16cd873934eb0790f58d061c6e55932f2c81c65469520",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6905,8 +6904,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "draft",
     "owner": "maintainer",
     "verified_cases": 0,
     "reviews": [

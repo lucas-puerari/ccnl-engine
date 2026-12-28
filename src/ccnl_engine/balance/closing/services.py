@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from ccnl_engine.amount.types import _PeriodAmounts
+    from ccnl_engine.balance.competence.month.models import ClosedMonth
     from ccnl_engine.balance.competence.validators import Span
     from ccnl_engine.calendar.payment.models import PaymentId
     from ccnl_engine.decision.models import CalculationDecision
@@ -128,6 +129,7 @@ class RunOutcome:
     windows: tuple[ExtraMonthWindow, ...] | None = None
     notice_spans: tuple[tuple[Span, ...], tuple[Span, ...]] | None = None
     tfr_advances: tuple[TfrAdvancePaid, ...] = ()
+    closed_months: tuple[ClosedMonth, ...] = ()
 
 
 def closing_state(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
@@ -193,6 +195,7 @@ def _advance(opening: PeriodState, outcome: RunOutcome) -> PeriodState:
         outcome.additional_ivs,
         tfr_quota=held_tfr(outcome.entries),
         tfr_advances=outcome.tfr_advances,
+        closed_months=outcome.closed_months,
         leave=outcome.events.leave,
         entry_absences=outcome.entry_absences,
         windows=outcome.windows,

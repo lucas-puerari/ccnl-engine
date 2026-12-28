@@ -191,7 +191,7 @@ a new posting has to name the capability that decides it. The mapping is in
 
 ## Versioning {#versioning}
 
-Every payroll computation records exactly which ruleset versions it used:
+Every payroll computation records exactly which ruleset versions it used. With `result` from the preceding calculation example:
 
 ```python
 from ccnl_engine import engine_version

@@ -83,10 +83,10 @@ class PeriodResult:
             tax regime, in the order they were taken.
         rulesets: Assurance of the rulesets the run read: the CCNL, and
             each tax, INPS and surtax ruleset a payable rule came from, with
-            identity, hash, readiness and confidence.
+            identity, hash and readiness.
         mode: Payability policy of the engine that produced the result;
-            ``operational`` adds a blocker for every ruleset short of
-            ``production``, or whose review was due before
+            ``operational`` adds a blocker for every ``draft``
+            ruleset, or one whose review was due before
             :attr:`payment_date`.
         limitations: Model limitations that concern the run (see
             :class:`~ccnl_engine.limitation.models.ModelLimitation`);

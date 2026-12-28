@@ -135,8 +135,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -1757,8 +1756,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "33879637f5292dc37bb5e0d34cc02cfc9e2fe70b213c24be1b85b48152e9b5ce",
+    "source_hash": "e01c0707d9733800ca27e7fe4d261962905633a2ebd067fd02421fdb7521104d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

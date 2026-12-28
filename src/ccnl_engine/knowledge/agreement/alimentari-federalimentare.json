@@ -4499,8 +4499,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "abb0616e8b43be2605ad137c29ce7559fc0817524893f2c6b2cccca34a5d15a8",
+    "source_hash": "0ead9e2d79c97622cfa26032f10c946114a1b15844703a7b9f89f2fdf7158600",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16445,8 +16444,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "reviewed",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {

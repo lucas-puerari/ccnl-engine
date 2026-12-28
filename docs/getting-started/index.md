@@ -26,6 +26,8 @@ result = PayrollEngine.bundled().calculate_period(PeriodInput(
 print(result.period_gross, result.period_net, result.is_payable, result.blockers)
 ```
 
+This first result is not payable. The blockers identify facts you must supply. See [Reading a result](../trust/reading-a-result.md) for the difference between a calculated amount and a payable one.
+
 [Reading a result](../trust/reading-a-result.md) explains why an unstated
 fact may block payment; [what is verified](../trust/what-is-verified.md)
 explains the evidence behind the rules.

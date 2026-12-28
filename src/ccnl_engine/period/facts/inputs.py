@@ -64,7 +64,9 @@ class PeriodFacts:
             an operaio of the building CCNLs hired from 1 October 2025: in
             the fourth month, which pays the Prevedi contribution of the
             first three, and in the last month of an employment of up to
-            three.  ``None`` is unknown: a ``missing_fact`` blocker there.
+            three.  ``None`` reads the runs the engine closed, whose state
+            keeps their hours: a month it does not hold is a ``missing_fact``
+            blocker there.
         commission: Fixed part and averages of a worker paid by commission;
             ``None`` for any other.  State it in every run of whoever is
             paid by commission, zero included: a commission of an earlier
@@ -185,6 +187,7 @@ class PeriodFacts:
     agreed_diaria_average: Decimal | None = None
     agreed_diaria_days: Decimal | None = None
     shift_premium_average: Decimal | None = None
+    thirteenth_presence_average: Decimal | None = None
     service_percentage_pay: Decimal | None = None
     home_work: HomeWorkFacts | None = None
     thirteenth_shift_months: int | None = None
@@ -240,6 +243,7 @@ class PeriodFacts:
             "agreed_diaria_average",
             "agreed_diaria_days",
             "shift_premium_average",
+            "thirteenth_presence_average",
             "service_percentage_pay",
             "piecework_hourly_average",
         ):

@@ -1797,8 +1797,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "7c8f6b3f35a33c9e99e9c56f768aeb57ed3724efda54f278711a4b659897e015",
+    "source_hash": "19532f0ede85c0d1f6db73bc824e29ab2615c5146f64894a331c81db769bee33",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3780,8 +3779,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "owner": "maintainer",
     "reviews": [

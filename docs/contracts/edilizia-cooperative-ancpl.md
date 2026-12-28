@@ -9,7 +9,8 @@
 | **Last renewal** | 2025-02-21 |
 | **Workers** | ~90,000 |
 | **Ruleset version** | `2026.1` |
-| **Readiness** | 🏁 Production |
+| **Readiness** | 🤖 Verified by AI |
+| **Clauses modelled** | 111 of 111 |
 
 [← Contracts index](index.md)
 
@@ -35,17 +36,15 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | — |
 
-0 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+0 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
 
 ## Assurance
 
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 121 verified / 4 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
 
@@ -57,47 +56,270 @@ Derived from the capability registry. The scenario features and the ones outside
 
 ## Review history
 
-| Date | Reviewer | Scope | Outcome | Findings |
-|---|---|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | The accrual rule of the tredicesima (fractions of a month) against the full CCNL text. | corrected | Art. 96 - Tredicesima mensilità (p. 96): "Nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno devono essere corrisposti tanti dodicesimi dell'ammontare della 13a mensilità per quanti sono i mesi di servizio prestato presso l'impresa. La frazione di mese non superiore ai 15 giorni non va considerata mentre deve essere considerata come mese intero la frazione di mese superiore ai 15 giorni.". Added: more_than 15 (the file applied the engine default, at least 15 days). |
-| 2026-11-07 | claude-opus-5-5 (ai) | The monthly values of the levels against the primary tables (text layer). | confirmed | 2 values found verbatim on the cited pages and marked verified; 30 left as they were (derived or not on a text page). |
-| 2026-11-08 | claude-opus-5-5 (ai) | The monthly values of the levels against the primary tables (text layer). | confirmed | 2 values found verbatim on the cited pages and marked verified; 30 left as they were (derived or not on a text page). |
-| 2026-11-08 | gpt-6-sol (ai) | Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value. | confirmed | 24 values read identically by both readings and equal to the file. |
-| 2026-11-10 | claude-opus-5-5 (ai) | Historical cohort and frozen valuation in Art. 98 of the 2000 text; no inference about continued force in the current agreement. | corrected | Art. 98 (PDF p. 97) limits the annual award to clerical employees already at 20 years' uninterrupted actual service on 30 April 1982. The frozen Art. 80 items 1–14 pay and whole-month fractions on non-disciplinary departure cannot be inferred from current pay; the cohort may still be employed in 2026. |
-| 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[1:day_shift], bands[2:night_shift], bands[5:holiday], bands[6:night_holiday], bands[7:sunday].<br>Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[3:night]: work/role/rate not applicable (guardiano); bands[4:night]: quote skipped; travel: kind delegated applied by hand. |
-| 2026-11-16 | claude-opus-5-5 (ai) | Apprentice pay (Accordo apprendistato, Apprendistato professionalizzante, PDF p. 89): the elements the percentage applies to, read in the cited file by sha256. | corrected | apprenticeship_pct_relevant CONTINGENZA = true: Ex indennità di contingenza inclusa esplicitamente nella base percentuale.<br>apprenticeship_pct_relevant EDR = true: EDR incluso esplicitamente nella base percentuale.<br>apprenticeship_pct_relevant INDENNITA_FUNZIONE = false: Indennità quadro estranea alla base percentuale e alle qualifiche apprendibili; non dovuta ad apprendisti non quadri.<br>Clause: Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione
+| Date | Reviewer | Outcome |
+|---|---|---|
+| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-08 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-08 | gpt-6-sol (ai) | confirmed |
+| 2026-11-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-04 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
+
+??? note "Review 2026-10-18: claude-opus-5-5"
+    **Scope:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
+
+    - Art. 96 - Tredicesima mensilità (p. 96): "Nel caso di inizio o di cessazione del rapporto di lavoro nel corso dell'anno devono essere corrisposti tanti dodicesimi dell'ammontare della 13a mensilità per quanti sono i mesi di servizio prestato presso l'impresa. La frazione di mese non superiore ai 15 giorni non va considerata mentre deve essere considerata come mese intero la frazione di mese superiore ai 15 giorni.". Added: more_than 15 (the file applied the engine default, at least 15 days).
+
+??? note "Review 2026-11-07: claude-opus-5-5"
+    **Scope:** The monthly values of the levels against the primary tables (text layer).
+
+    - 2 values found verbatim on the cited pages and marked verified; 30 left as they were (derived or not on a text page).
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** The monthly values of the levels against the primary tables (text layer).
+
+    - 2 values found verbatim on the cited pages and marked verified; 30 left as they were (derived or not on a text page).
+
+??? note "Review 2026-11-08: gpt-6-sol"
+    **Scope:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
+
+    - 24 values read identically by both readings and equal to the file.
+
+??? note "Review 2026-11-10: claude-opus-5-5"
+    **Scope:** Historical cohort and frozen valuation in Art. 98 of the 2000 text; no inference about continued force in the current agreement.
+
+    - Art. 98 (PDF p. 97) limits the annual award to clerical employees already at 20 years' uninterrupted actual service on 30 April 1982. The frozen Art. 80 items 1–14 pay and whole-month fractions on non-disciplinary departure cannot be inferred from current pay; the cohort may still be employed in 2026.
+
+??? note "Review 2026-11-15: claude-opus-5-5"
+    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: bands[1:day_shift], bands[2:night_shift], bands[5:holiday], bands[6:night_holiday], bands[7:sunday].
+    - Left out: bands[0:night]: more night bands the engine cannot tell apart; bands[3:night]: work/role/rate not applicable (guardiano); bands[4:night]: quote skipped; travel: kind delegated applied by hand.
+
+??? note "Review 2026-11-16: claude-opus-5-5"
+    **Scope:** Apprentice pay (Accordo apprendistato, Apprendistato professionalizzante, PDF p. 89): the elements the percentage applies to, read in the cited file by sha256.
+
+    - apprenticeship_pct_relevant CONTINGENZA = true: Ex indennità di contingenza inclusa esplicitamente nella base percentuale.
+    - apprenticeship_pct_relevant EDR = true: EDR incluso esplicitamente nella base percentuale.
+    - apprenticeship_pct_relevant INDENNITA_FUNZIONE = false: Indennità quadro estranea alla base percentuale e alle qualifiche apprendibili; non dovuta ad apprendisti non quadri.
+    - Clause: Il trattamento economico degli apprendisti non può essere inferiore alle sottoindicate percentuali della retribuzione
 calcolata su minimo di paga base o stipendio mensile, ex indennità di contingenza, indennità territoriale di settore per gli
 operai o premio di produzione per gli impiegati, EDR, eventuale elemento variabile della retribuzione, riferita al livello per
-il quale è finalizzato il rela |
-| 2026-12-04 | claude-opus-5-5 (ai) | Rules cited from consulting sites moved to signed texts or official tables of the signatories; quotes located by sha256 and page by a pi job. | corrected | Contingenza of level I corrected from 513.60 to 513.73 (Fillea table 2025-2027, p. 1, rows sum to the total).<br>33 provenance blocks moved to signed sources.<br>Left as they were (10): /parameters/seniority_increments/provenance, /levels[0]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[1]/provenance, /levels[9]/fixed_allowances[0]/provenance, /levels[9]/fixed_allowances[1]/provenance, /work_rules/time_supplements/overtime_bands[0]/provenance, /work_rules/time_supplements/overtime_bands[1]/provenance, /work_rules/time_supplements/overtime_bands[2]/provenance, /work_rules/time_supplements/overtime_bands[3]/provenance |
-| 2026-12-05 | claude-opus-5-5 (ai) | Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority. | corrected | The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount). |
-| 2026-12-05 | claude-opus-5-5 (ai) | The trasferta basis from a pi proposal with its quote checked on the signed text. | corrected | The file had no travel allowance and no basis for its absence. |
-| 2026-12-05 | claude-opus-5-5 (ai) | Whether the hours of the supplements are paid on top of the monthly pay, against the signed text. | corrected | 5 bands had no hours_paid_apart. |
-| 2026-12-07 | claude-opus-5-5 (ai) | Operai and impiegati of the cooperative text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base, the overtime and supplement bands by category, the absence days, the APE and the premio fedeltà, against the signed 2000 text and the 2008 renewal. | corrected | additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 96 tredicesima, Art. 97 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 58.<br>The operai were paid by the month without the 4.95% riposi annui (Art. 46 bis) and the 18.5% Cassa Edile accrual (Art. 58, net 14.2% of Allegato C): now paid by the hour like edilizia-ance.<br>The overtime bands rested on a secondary web page and the supplement bands on corrupted OCR quotes scoped to levels 1-4, which pay the operai rates to the impiegati of those levels: the bands are now by category, the operai rates of Art. 59 (2008, read from the page image) and the impiegati rates of Art. 90 (night 34%, night overtime 47%, shift 11%).<br>The APE and the provincial Cassa Edile contributions are territorial funds the employer states; the premio fedeltà of Art. 98 is a 1982 cohort the employer states as a bonus (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case)). |
-| 2026-12-07 | claude-opus-5-5 (ai) | The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 58, Art. 66, Art. 67, Allegato C) and the sickness of the operai (Art. 66 as amended in 2004 and 2008) and of the impiegati (Art. 99), against the signed 2000 text and the 2004 and 2008 renewals. | corrected | The ruleset held no sickness rule: a sickness episode paid nothing to an operaio and deducted nothing from an impiegato. Art. 66 (operai: comporto of the 2004 renewal, coefficients of the 2008 renewal) and Art. 99 (impiegati) are now modelled.<br>The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato C rates on the normal hours of the day.<br>A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour.<br>The injury day is not named by Art. 67 for the 4.95%: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), paid on it like on the carenza days. |
-| 2026-12-07 | claude-opus-5-5 (ai) | The daily injury treatment of the operai (Art. 67 Trattamento in caso di infortunio sul lavoro o di malattia professionale) against the text (text layer). | corrected | An injury of an operaio paid by the hour paid the statutory amounts only: the coefficients 0.2538 (from day 4 to day 90) and 0.0574 (from day 91) of the hourly base, on the weekly hours over seven for every day INAIL indemnifies, are now paid by the employer. |
-| 2026-12-08 | claude-opus-5-5 (ai) | The INPS treatment of the sums paid to the Cassa edile (L. 153/1969 art. 12 c. 6, Normattiva HTML of the article in force from 1 January 1998, sha256 checked) and the enrolment of the operai only (CCNL cooperative text of 2000, Art. 73 (PDF p. 80), text layer). | corrected | The INPS base of an operaio was missing 15% of the Cassa edile contributions the employer states with a BilateralFundEvent; now added (parameters.cassa_edile_inps_base_share).<br>An impiegato is not enrolled with the Cassa: a BilateralFundEvent of an impiegato or of a run of no stated category adds nothing to the INPS base. |
-| 2026-12-08 | claude-opus-5-5 (ai) | The 15% of the Cassa Edile sums on the quote di adesione contrattuale the caller states with a BilateralFundEvent, against the Cassa documents that leave them out (Alessandria note alla tabella operai of March 2026, p. 1; Brescia contributi of January 2026, p. 2; text layer, sha256 checked). | corrected | Every event of an operaio took the 15%, quote di adesione contrattuale included; now an event stated with in_cassa_edile_share false takes no share, so the quote keep their withholding and stay out of the INPS base (user decision of 2026-12-08). |
-| 2026-12-10 | claude-opus-5-5 (ai) | The worker's share of the sums paid to the Cassa Edile in the INPS base (L. 153/1969 art. 12 c. 6, Normattiva HTML in force from 1 January 1998, sha256 checked, both sentences of c. 6 and c. 4 lett. f located verbatim), against the worked payslip of the Cassa Edile di Vicenza of March 2026 (PDF pp. 1-2, sha256 checked, text extracted with pdftotext). | corrected | The engine kept the worker's share of a Cassa Edile sum in the INPS base in full, already in the gross it is withheld from, and added 15% of it on top: 85% of it too much in the base. Art. 12 c. 6 subjects the sums 'a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo' at 15% only; the worker's share now leaves the base and enters at the share, on the provincial fund rates and on the BilateralFundEvent alike.<br>c. 6 is the special rule of the Casse edili: c. 4 lett. f keeps in the ordinary base the worker's quotas to the other casse, fondi and gestioni, and a sum out of the 15% (a line the provincial Cassa leaves out, the quote di adesione contrattuale) keeps the worker's share in the base in full.<br>The Cassa Edile di Vicenza example, p. 1: '( 2.598,58 - 7,89 + 19,84) 2.610,53', the 0.375% (7.89) deducted, the 15% of the 6.285% of Cassa rates (19.84) added, the quote di adesione contrattuale (4.63 and 13.05) not deducted; note (*): 'sommando alla retribuzione imponibile del mese l'importo derivante dalla moltiplicazione dei primi 4 elementi della paga per il coefficiente percentuale 0,56775%', which is 15% of 6.285% less 0.375%. |
-| 2026-12-16 | claude-opus-5-5 (ai) | The notice of arts. 72 and 101 of the CCNL text of 2000, unchanged by the renewals to 2025. | corrected | Arts. 72 and 101 (pp. 80, 98-99): the notice was not encoded; the days from the act to the middle or the end of the month add to the months of the impiegati. |
-| 2026-12-22 | claude-opus-5-6 (ai) | Art. 99 of the text of 2000 (PDF pp. 97-98): the seniority of the three points. | corrected | Corrected: 'fino a 2 anni compiuti', 'da oltre 2 anni fino a 6 anni compiuti' and 'superiore a 6 anni compiuti': 25 and 73 to 24 and 72 months.<br>The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The holidays paid on a Sunday: Art. 61 - Festività - Riposo settimanale, PDF p. 51-52. | corrected | Art. 61 point 3) of the coordinated text of 2025 lists 4 ottobre 'dall’anno 2026' and the Santo Patrono; a coincidence with a Sunday pays the monthly pay over 25, as art. 84 of the 2000 text.<br>The 4 November of the 2000 text was not read again. |
-| 2026-12-23 | claude-opus-5-6 (ai) | The maternity top-up: Art. 81 - Tutela della maternità e della paternità, PDF p. 72 (page image). | corrected | The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay. |
-| 2026-12-24 | claude-opus-5-6 (ai) | Sanedil: rate, base, minimum hours and start for operai and impiegati. | corrected | The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati. |
-| 2026-12-24 | claude-opus-5-6 (ai) | Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages. | corrected | The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end was not paid. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements. | corrected | The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.<br>The minimo before is that of 1 July 2023. At each of the eight levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,376.29 + 109.20 = 1,485.49). The quadri take the minimo of their level; the renewal does not touch their 170.00.<br>DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The elements the sick pay of the impiegati and quadri is made of, read on the page images. | corrected | Art. 99 measures it on nn. 1 to 9 of art. 80: the sick pay also held the mensa and the trasporto of a second-level agreement, which the clause leaves out.<br>DECLARED READING: the EDR is not in the list of the elements of pay nor in the one of what is left out; the sick pay keeps it, as the clause owes the 'intero trattamento economico'. The other reading takes 10.33 a month away.<br>OPEN, not encoded: no sick pay in probation, and its loss after a missed medical check (whole for ten days, half after), which this text also provides. |
-| 2026-12-24 | claude-opus-5-6 (ai) | The base of the TFR, art. 36, read on the images of PDF pp. 46 and 47 of the CCNL of 2000; the later accords searched for a change of it. | corrected | Art. 36: 'la retribuzione annua da prendere in considerazione agli effetti del TFR è costituita esclusivamente dai seguenti elementi'. Neither list, operai or impiegati, names the EDR, which art. 36 bis on the same page names for the pension fund: it was in the TFR base, about 0.77 a month too much.<br>The accords of 2008, 2010, 2014, 2018, 2022 and 2025 were searched, five of them scans read by OCR, for the TFR, the EDR and art. 36: none changes that list. The accord of 2004 was not found.<br>DECLARED READING: the 13th month and the premio annuo are on the list and enter the base whole, with the EDR they are made of. The other reading takes 10.33 off each, 0.77 of TFR a time. |
-| 2026-12-24 | claude-opus-5-6 (ai) | Injury of the impiegati (art. 100), sickness in the probation (art. 99) and after a missed medical check (art. 24), read on the page images. | corrected | The injury of an impiegato was paid at the statutory amounts alone: 60% of the waiting days and no top-up of the INAIL indemnity. Art. 100 gives the pay of the sickness.<br>A sickness in the probation was paid: art. 99 leaves it out.<br>A missed medical check stopped the run: art. 24 says what is lost.<br>OPEN, not encoded: art. 24 is for the operai too, for the pay of the firm and of the fund of the sector. Their sick pay is by hourly coefficients, on which the loss is not computed: a missed check of an operaio still stops the run. |
-| 2026-12-27 | claude-opus-5-6 (ai) | Pay of the month: percentages of the operai, holidays and 4 November, overtime hour, part time, Saturday, scatti, Cooperlavoro and the national funds, against the signed texts from 2004 to 2025. | corrected | Level 1 had a scatto of 8.22 no text gives: removed.<br>The 4 November of the operai is paid by the hour, outside the percentages.<br>Injury days 1 to 3 take 2.97%, not 4.95%.<br>The national contributions and Cooperlavoro were missing. |
-| 2026-12-27 | claude-opus-5-6 (ai) | Absences of the operai: illness, injury, probation, marriage leave, weather stops, against the text of 24 May 2004 and the renewal of 24 June 2008. | corrected | An illness in the probation was paid.<br>The days 1 to 3 of an injury had the 60% of the law alone; Art. 67 guarantees the whole pay.<br>The indennità territoriale was out of the sick and injury base.<br>The marriage leave and the weather stops had no rule. |
-| 2026-12-27 | claude-opus-5-6 (ai) | Trasferta, transfers, hardship, rail sites, higher duties, apprenticeship, custodians, call-back, piecework, notice, probation, TFR, study, fines, dues and A.P.E., read clause by clause on the signed texts. | corrected | The hardship, the rail site, the trasferta, the transfers, the piecework, the study leave, the fines and the dues had no rule.<br>Level 8 was a destination of the apprenticeship.<br>The notice of the accord of 3 March 2022 was not in.<br>The custodians of row b) had no level. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The riposi annui absorbed by the shifts of six hours on six days, against Arts. 46 bis and 47 of the text of 24 May 2004. | corrected | The run paid the 4.95% whole in the weeks of these shifts: a fifty-second of the 88 hours is now absorbed, 19.22 a week at level 3. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The points a second model found wrong or incomplete in the whole reading of the agreement, settled on the texts of 2004, 2008, 2010, 2018 and 2022. | corrected | An operaio of level 5 or above had the notice in months of the impiegati: he has 7 or 10 working days (Art. 32, 2022 p. 18; Art. 43 names operai of those levels).<br>The premio di ingresso of 100 euro (2022 p. 10) was in no note and in no census row: added, stated by the employer.<br>The night rates of the operai, 28% and 12%, are in the table of 2008 p. 15, lost in its text layer and read on the image.<br>Wording of the notes on the apprentices' increments, the roles of the impiegati, the galleries, the injury in the probation, the sick pay past one illness and the base of the 0.10%. |
-| 2026-12-27 | claude-opus-5-6 (ai) | Conditions the second model found missing in the notes when it read the corrected parts again: wording only, no value changed. | corrected | The conditions are written: least hours, areas, who has a sum, which article sets it. No amount moves. |
-| 2026-12-27 | claude-opus-5-6 (ai) | The allowances for the handling of money and for the galleries at level 1 (Arts. 86, 88 and 101). | corrected | Art. 101 names impiegati of level 1: the two allowances, owed to the impiegati of any level, were missing there. |
-| 2026-12-27 | claude-opus-5-6 (ai) | Sentences completed after the final reading of the rules and notes. | corrected | The final reading by a second model found these sentences incomplete or wrong: they now say what the pages say; no amount of a payslip moves.<br>The hours away of the operai in sickness, injury, maternity, paternity and gender-violence leave are in the TFR base at the pay of an hour worked (art. 2120 c. 3 c.c.): before, only the 18.5% of the days was. |
-| 2026-12-27 | claude-sonnet-5-6 (ai) | What another model compared with the texts on 26 and 27 December 2026, with our values in view as statements to be tried: the text of 24 May 2004, the CCNL of 2000, the renewals from 2008 to 2025, the accord of 2019 on the apprentices, the tables of 2025 and two pages of the industry text. The list is of the names of the statements, fixed before each reading. Entry written at 08:25. | corrected | No amount of the pay tables was contradicted.<br>CORRECTED on its reading: the EDR out of a closed TFR list, the cassa 8% and the galleria at level 1 too, notes and census rows on the injury, the shifts, the notice and the travel.<br>CHOICE, declared in the notes with their size: the first three days of an injury whole (59.65 at most), the three extra months of several illnesses in full, the 6% of the six-day shifts at night too, the custodians, the 4.95% on the union hours.<br>NOT ON THE PAGES it had: the rates of INPS, INAIL and of the funds of the law, hashes, dates and addresses of the sources.<br>Written after its last reading, on its own words and not read again: the Sanedil 0.60% in the list of the contributions. |
+il quale è finalizzato il rela
+
+??? note "Review 2026-12-04: claude-opus-5-5"
+    **Scope:** Rules cited from consulting sites moved to signed texts or official tables of the signatories; quotes located by sha256 and page by a pi job.
+
+    - Contingenza of level I corrected from 513.60 to 513.73 (Fillea table 2025-2027, p. 1, rows sum to the total).
+    - 33 provenance blocks moved to signed sources.
+    - Left as they were (10): /parameters/seniority_increments/provenance, /levels[0]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[0]/provenance, /levels[8]/fixed_allowances[1]/provenance, /levels[9]/fixed_allowances[0]/provenance, /levels[9]/fixed_allowances[1]/provenance, /work_rules/time_supplements/overtime_bands[0]/provenance, /work_rules/time_supplements/overtime_bands[1]/provenance, /work_rules/time_supplements/overtime_bands[2]/provenance, /work_rules/time_supplements/overtime_bands[3]/provenance
+
+??? note "Review 2026-12-05: claude-opus-5-5"
+    **Scope:** Residuals the signed texts leave open, settled by the maintainer decisions of 2026-12-05: apprentice_seniority.
+
+    - The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+
+??? note "Review 2026-12-05: claude-opus-5-5"
+    **Scope:** The trasferta basis from a pi proposal with its quote checked on the signed text.
+
+    - The file had no travel allowance and no basis for its absence.
+
+??? note "Review 2026-12-05: claude-opus-5-5"
+    **Scope:** Whether the hours of the supplements are paid on top of the monthly pay, against the signed text.
+
+    - 5 bands had no hours_paid_apart.
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** Operai and impiegati of the cooperative text: the hourly pay of the operai with the 4.95% and the 18.5% Cassa Edile accrual, the monthly payments by category, the hourly base, the overtime and supplement bands by category, the absence days, the APE and the premio fedeltà, against the signed 2000 text and the 2008 renewal.
+
+    - additional_months was an assumed 13 for every worker: the impiegati are owed 14 (Art. 96 tredicesima, Art. 97 premio annuo), the operai 12 with the ferie and the gratifica natalizia in the 18.5% of Art. 58.
+    - The operai were paid by the month without the 4.95% riposi annui (Art. 46 bis) and the 18.5% Cassa Edile accrual (Art. 58, net 14.2% of Allegato C): now paid by the hour like edilizia-ance.
+    - The overtime bands rested on a secondary web page and the supplement bands on corrupted OCR quotes scoped to levels 1-4, which pay the operai rates to the impiegati of those levels: the bands are now by category, the operai rates of Art. 59 (2008, read from the page image) and the impiegati rates of Art. 90 (night 34%, night overtime 47%, shift 11%).
+    - The APE and the provincial Cassa Edile contributions are territorial funds the employer states; the premio fedeltà of Art. 98 is a 1982 cohort the employer states as a bonus (maintainer decision of 2026-12-07 (general criterion: closest existing input for a rare case)).
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** The Cassa Edile accrual and the riposi annui on the sick and injury days of the operai (Art. 58, Art. 66, Art. 67, Allegato C) and the sickness of the operai (Art. 66 as amended in 2004 and 2008) and of the impiegati (Art. 99), against the signed 2000 text and the 2004 and 2008 renewals.
+
+    - The ruleset held no sickness rule: a sickness episode paid nothing to an operaio and deducted nothing from an impiegato. Art. 66 (operai: comporto of the 2004 renewal, coefficients of the 2008 renewal) and Art. 99 (impiegati) are now modelled.
+    - The 18.5% Cassa Edile accrual and the 4.95% riposi annui were paid on the hours worked alone: the sick days within the comporto and the injury days now earn them at the Allegato C rates on the normal hours of the day.
+    - A work injury of an operaio paid by the hour deducted the injury days from a pay already limited to the hours worked: the deduction is no longer posted for a worker paid by the hour.
+    - The injury day is not named by Art. 67 for the 4.95%: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading), paid on it like on the carenza days.
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** The daily injury treatment of the operai (Art. 67 Trattamento in caso di infortunio sul lavoro o di malattia professionale) against the text (text layer).
+
+    - An injury of an operaio paid by the hour paid the statutory amounts only: the coefficients 0.2538 (from day 4 to day 90) and 0.0574 (from day 91) of the hourly base, on the weekly hours over seven for every day INAIL indemnifies, are now paid by the employer.
+
+??? note "Review 2026-12-08: claude-opus-5-5"
+    **Scope:** The INPS treatment of the sums paid to the Cassa edile (L. 153/1969 art. 12 c. 6, Normattiva HTML of the article in force from 1 January 1998, sha256 checked) and the enrolment of the operai only (CCNL cooperative text of 2000, Art. 73 (PDF p. 80), text layer).
+
+    - The INPS base of an operaio was missing 15% of the Cassa edile contributions the employer states with a BilateralFundEvent; now added (parameters.cassa_edile_inps_base_share).
+    - An impiegato is not enrolled with the Cassa: a BilateralFundEvent of an impiegato or of a run of no stated category adds nothing to the INPS base.
+
+??? note "Review 2026-12-08: claude-opus-5-5"
+    **Scope:** The 15% of the Cassa Edile sums on the quote di adesione contrattuale the caller states with a BilateralFundEvent, against the Cassa documents that leave them out (Alessandria note alla tabella operai of March 2026, p. 1; Brescia contributi of January 2026, p. 2; text layer, sha256 checked).
+
+    - Every event of an operaio took the 15%, quote di adesione contrattuale included; now an event stated with in_cassa_edile_share false takes no share, so the quote keep their withholding and stay out of the INPS base (user decision of 2026-12-08).
+
+??? note "Review 2026-12-10: claude-opus-5-5"
+    **Scope:** The worker's share of the sums paid to the Cassa Edile in the INPS base (L. 153/1969 art. 12 c. 6, Normattiva HTML in force from 1 January 1998, sha256 checked, both sentences of c. 6 and c. 4 lett. f located verbatim), against the worked payslip of the Cassa Edile di Vicenza of March 2026 (PDF pp. 1-2, sha256 checked, text extracted with pdftotext).
+
+    - The engine kept the worker's share of a Cassa Edile sum in the INPS base in full, already in the gross it is withheld from, and added 15% of it on top: 85% of it too much in the base. Art. 12 c. 6 subjects the sums 'a carico del datore di lavoro e del lavoratore versate alle predette casse ad altro titolo' at 15% only; the worker's share now leaves the base and enters at the share, on the provincial fund rates and on the BilateralFundEvent alike.
+    - c. 6 is the special rule of the Casse edili: c. 4 lett. f keeps in the ordinary base the worker's quotas to the other casse, fondi and gestioni, and a sum out of the 15% (a line the provincial Cassa leaves out, the quote di adesione contrattuale) keeps the worker's share in the base in full.
+    - The Cassa Edile di Vicenza example, p. 1: '( 2.598,58 - 7,89 + 19,84) 2.610,53', the 0.375% (7.89) deducted, the 15% of the 6.285% of Cassa rates (19.84) added, the quote di adesione contrattuale (4.63 and 13.05) not deducted; note (*): 'sommando alla retribuzione imponibile del mese l'importo derivante dalla moltiplicazione dei primi 4 elementi della paga per il coefficiente percentuale 0,56775%', which is 15% of 6.285% less 0.375%.
+
+??? note "Review 2026-12-16: claude-opus-5-5"
+    **Scope:** The notice of arts. 72 and 101 of the CCNL text of 2000, unchanged by the renewals to 2025.
+
+    - Arts. 72 and 101 (pp. 80, 98-99): the notice was not encoded; the days from the act to the middle or the end of the month add to the months of the impiegati.
+
+??? note "Review 2026-12-22: claude-opus-5-6"
+    **Scope:** Art. 99 of the text of 2000 (PDF pp. 97-98): the seniority of the three points.
+
+    - Corrected: 'fino a 2 anni compiuti', 'da oltre 2 anni fino a 6 anni compiuti' and 'superiore a 6 anni compiuti': 25 and 73 to 24 and 72 months.
+    - The higher band was granted up to a month late: completed months are counted, so the seniority exceeds N years from 12 x N.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** The holidays paid on a Sunday: Art. 61 - Festività - Riposo settimanale, PDF p. 51-52.
+
+    - Art. 61 point 3) of the coordinated text of 2025 lists 4 ottobre 'dall’anno 2026' and the Santo Patrono; a coincidence with a Sunday pays the monthly pay over 25, as art. 84 of the 2000 text.
+    - The 4 November of the 2000 text was not read again.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** The maternity top-up: Art. 81 - Tutela della maternità e della paternità, PDF p. 72 (page image).
+
+    - The file had no maternity rule: the leave had the indemnity of the INPS alone, and the clause gives 100% of the pay.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** Sanedil: rate, base, minimum hours and start for operai and impiegati.
+
+    - The contribution of the employer to Sanedil was missing: 0.60% for the operai and 0.26% for the impiegati.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** Ferie, permits and TFR of the impiegati and quadri, read on the images of the pages.
+
+    - The ferie and the 88 hours of permits of the impiegati were missing: what was left at the end was not paid.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The renewal of 21 February 2025 and the minimo before it, for the 5% of L. 199/2025 art. 1 c. 7, read on the page images of the two signed agreements.
+
+    - The renewal was not listed: a worker with employment income of 2025 up to 33,000 had ordinary IRPEF on the whole minimo and a provisional result.
+    - The minimo before is that of 1 July 2023. At each of the eight levels it adds up with the tranche of 1 February 2025 to the table in force from that day (level 4: 1,376.29 + 109.20 = 1,485.49). The quadri take the minimo of their level; the renewal does not touch their 170.00.
+    - DECLARED LIMIT: the 18.5% for ferie and gratifica natalizia and the 4.95% for the riposi, paid with the hourly pay of the operai, also rise with the minimo; the 5% is counted only on the increment in the minimo of the hours paid.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The elements the sick pay of the impiegati and quadri is made of, read on the page images.
+
+    - Art. 99 measures it on nn. 1 to 9 of art. 80: the sick pay also held the mensa and the trasporto of a second-level agreement, which the clause leaves out.
+    - DECLARED READING: the EDR is not in the list of the elements of pay nor in the one of what is left out; the sick pay keeps it, as the clause owes the 'intero trattamento economico'. The other reading takes 10.33 a month away.
+    - OPEN, not encoded: no sick pay in probation, and its loss after a missed medical check (whole for ten days, half after), which this text also provides.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** The base of the TFR, art. 36, read on the images of PDF pp. 46 and 47 of the CCNL of 2000; the later accords searched for a change of it.
+
+    - Art. 36: 'la retribuzione annua da prendere in considerazione agli effetti del TFR è costituita esclusivamente dai seguenti elementi'. Neither list, operai or impiegati, names the EDR, which art. 36 bis on the same page names for the pension fund: it was in the TFR base, about 0.77 a month too much.
+    - The accords of 2008, 2010, 2014, 2018, 2022 and 2025 were searched, five of them scans read by OCR, for the TFR, the EDR and art. 36: none changes that list. The accord of 2004 was not found.
+    - DECLARED READING: the 13th month and the premio annuo are on the list and enter the base whole, with the EDR they are made of. The other reading takes 10.33 off each, 0.77 of TFR a time.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** Injury of the impiegati (art. 100), sickness in the probation (art. 99) and after a missed medical check (art. 24), read on the page images.
+
+    - The injury of an impiegato was paid at the statutory amounts alone: 60% of the waiting days and no top-up of the INAIL indemnity. Art. 100 gives the pay of the sickness.
+    - A sickness in the probation was paid: art. 99 leaves it out.
+    - A missed medical check stopped the run: art. 24 says what is lost.
+    - OPEN, not encoded: art. 24 is for the operai too, for the pay of the firm and of the fund of the sector. Their sick pay is by hourly coefficients, on which the loss is not computed: a missed check of an operaio still stops the run.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** Pay of the month: percentages of the operai, holidays and 4 November, overtime hour, part time, Saturday, scatti, Cooperlavoro and the national funds, against the signed texts from 2004 to 2025.
+
+    - Level 1 had a scatto of 8.22 no text gives: removed.
+    - The 4 November of the operai is paid by the hour, outside the percentages.
+    - Injury days 1 to 3 take 2.97%, not 4.95%.
+    - The national contributions and Cooperlavoro were missing.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** Absences of the operai: illness, injury, probation, marriage leave, weather stops, against the text of 24 May 2004 and the renewal of 24 June 2008.
+
+    - An illness in the probation was paid.
+    - The days 1 to 3 of an injury had the 60% of the law alone; Art. 67 guarantees the whole pay.
+    - The indennità territoriale was out of the sick and injury base.
+    - The marriage leave and the weather stops had no rule.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** Trasferta, transfers, hardship, rail sites, higher duties, apprenticeship, custodians, call-back, piecework, notice, probation, TFR, study, fines, dues and A.P.E., read clause by clause on the signed texts.
+
+    - The hardship, the rail site, the trasferta, the transfers, the piecework, the study leave, the fines and the dues had no rule.
+    - Level 8 was a destination of the apprenticeship.
+    - The notice of the accord of 3 March 2022 was not in.
+    - The custodians of row b) had no level.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The riposi annui absorbed by the shifts of six hours on six days, against Arts. 46 bis and 47 of the text of 24 May 2004.
+
+    - The run paid the 4.95% whole in the weeks of these shifts: a fifty-second of the 88 hours is now absorbed, 19.22 a week at level 3.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The points a second model found wrong or incomplete in the whole reading of the agreement, settled on the texts of 2004, 2008, 2010, 2018 and 2022.
+
+    - An operaio of level 5 or above had the notice in months of the impiegati: he has 7 or 10 working days (Art. 32, 2022 p. 18; Art. 43 names operai of those levels).
+    - The premio di ingresso of 100 euro (2022 p. 10) was in no note and in no census row: added, stated by the employer.
+    - The night rates of the operai, 28% and 12%, are in the table of 2008 p. 15, lost in its text layer and read on the image.
+    - Wording of the notes on the apprentices' increments, the roles of the impiegati, the galleries, the injury in the probation, the sick pay past one illness and the base of the 0.10%.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** Conditions the second model found missing in the notes when it read the corrected parts again: wording only, no value changed.
+
+    - The conditions are written: least hours, areas, who has a sum, which article sets it. No amount moves.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** The allowances for the handling of money and for the galleries at level 1 (Arts. 86, 88 and 101).
+
+    - Art. 101 names impiegati of level 1: the two allowances, owed to the impiegati of any level, were missing there.
+
+??? note "Review 2026-12-27: claude-opus-5-6"
+    **Scope:** Sentences completed after the final reading of the rules and notes.
+
+    - The final reading by a second model found these sentences incomplete or wrong: they now say what the pages say; no amount of a payslip moves.
+    - The hours away of the operai in sickness, injury, maternity, paternity and gender-violence leave are in the TFR base at the pay of an hour worked (art. 2120 c. 3 c.c.): before, only the 18.5% of the days was.
+
+??? note "Review 2026-12-27: claude-sonnet-5-6"
+    **Scope:** What another model compared with the texts on 26 and 27 December 2026, with our values in view as statements to be tried: the text of 24 May 2004, the CCNL of 2000, the renewals from 2008 to 2025, the accord of 2019 on the apprentices, the tables of 2025 and two pages of the industry text. The list is of the names of the statements, fixed before each reading. Entry written at 08:25.
+
+    - No amount of the pay tables was contradicted.
+    - CORRECTED on its reading: the EDR out of a closed TFR list, the cassa 8% and the galleria at level 1 too, notes and census rows on the injury, the shifts, the notice and the travel.
+    - CHOICE, declared in the notes with their size: the first three days of an injury whole (59.65 at most), the three extra months of several illnesses in full, the 6% of the six-day shifts at night too, the custodians, the 4.95% on the union hours.
+    - NOT ON THE PAGES it had: the rates of INPS, INAIL and of the funds of the law, hashes, dates and addresses of the sources.
+    - Written after its last reading, on its own words and not read again: the Sanedil 0.60% in the list of the contributions.
 
 ## Salary table
 
@@ -119,7 +341,8 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Seniority increments
 
-**Cadence:** every 24 months  
+**Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -136,178 +359,47 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**standard** (type: `percentage`)  
-Destination levels: `2`, `3`, `4`, `5`, `6`, `7`  
-percentage: 1.00
+**standard** (type: `percentage`)
 
-**lavorazioni_artistiche** (type: `percentage`)  
-Destination levels: `2`, `3`, `4`  
-percentage: 1.00
+Destination levels: `2`, `3`, `4`, `5`, `6`, `7`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.72 | not applicable |
+| 6 | 12 | 0.72 | not applicable |
+| 12 | 18 | 0.78 | not applicable |
+| 18 | 24 | 0.78 | not applicable |
+| 24 | 30 | 0.85 | not applicable |
+| 30 | 36 | 0.90 | not applicable |
+| 36 | end of track | 1.00 | not applicable |
+
+**lavorazioni_artistiche** (type: `percentage`)
+
+Destination levels: `2`, `3`, `4`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.72 | not applicable |
+| 6 | 12 | 0.72 | not applicable |
+| 12 | 18 | 0.78 | not applicable |
+| 18 | 24 | 0.78 | not applicable |
+| 24 | 30 | 0.85 | not applicable |
+| 30 | 36 | 0.90 | not applicable |
+| 36 | 42 | 0.90 | not applicable |
+| 42 | 48 | 0.90 | not applicable |
+| 48 | end of track | 1.00 | not applicable |
 
 ## Known simplifications
 
+### CCNL-specific coverage notes
+
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
-!!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
-    Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
+No CCNL-specific simplifications are recorded.
 
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
+### Engine-wide limitations
 
-    **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
-
-!!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
-    The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
-
-    **Applies when:** `irpef` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional ruleset of the year with the values of its published sources, drop its provisional flag, then resolve this limitation.
-
-!!! warning "provisional_inps_ruleset · inps_employer · impact unknown · awaiting_publication"
-    The run reads an INPS ruleset marked provisional: the INPS circulars of its year are not published yet, so the rates, the massimale and the minimale (and the hourly contributions of domestic work) are those of the year before, carried over. The indexed amounts change every January: the carried-over values understate them.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional INPS ruleset of the year with the values of the INPS circulars of the year, drop its provisional flag, then resolve this limitation.
-
-!!! note "tfr_compensation_apprentice_guarantee_fund · inps_employer · impact yes · resolved"
-    An apprentice whose TFR goes to a pension fund or to the Fondo Tesoreria takes the 0.28-point relief of D.L. 203/2005 art. 8 and no Fondo di garanzia exemption: the 10% apprentice rate of L. 296/2006 art. 1 c. 773 is split by the D.M. 28 marzo 2007 among FPLD 9.01, CUAF 0.11, malattia 0.53, maternità 0.05 and INAIL 0.30, with no Fondo di garanzia share to exempt.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Resolved: the apprentice rate holds no Fondo di garanzia share, so none is exempted.
-
-!!! note "maternity_daily_base · maternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `maternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "paternity_daily_base · paternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `paternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "gender_violence_daily_base · gender_violence_leave · impact unknown · resolved"
-    The INPS indemnity of the gender-violence leave is computed on the pay of the month before, its fixed and continuous items, as the maternity base (art. 24 c. 4 D.Lgs. 80/2015; art. 23 D.Lgs. 151/2001 by INPS circ. 65/2016 par. 1): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `gender_violence_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "parental_daily_base · parental_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! warning "parental_income_condition · parental_leave · impact unknown · awaiting_publication"
-    The days of parental leave beyond the indemnified months are paid 30% when the parent's individual income (ParentalLeaveEvent.individual_income) is below 2.5 times the yearly trattamento minimo di pensione (art. 34 c. 3 D.Lgs. 151/2001); a year whose minimum the INPS has not published yet (2027) pays them nothing.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Add the trattamento minimo of each new year to the parental rates when the INPS circular publishes it.
-
-!!! note "parental_month_split · parental_leave · impact unknown · resolved"
-    When a rate band or the indemnified months of the parental leave end inside a calendar month, the days of that month are paid in order at the rate of the period each falls in, one day of counter each, the last day what is left of the thirty. INPS attributes the rates to the periods of leave by day, within a month too: circ. 57/2024, example A, gives 30% to 21-31 December 2023 and 80% to 1-20 January 2024, and counts '10 giorni residui' of the further month after 20 days taken.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the rates follow the days of each period, as INPS circ. 57/2024.
-
-!!! note "parental_extra_month_share · parental_leave · impact unknown · resolved"
-    The days of parental leave accrue the 13th and the other extra months in full at the employer's charge: the leave does not reduce them (art. 34 c. 5 D.Lgs. 151/2001), and no source sets a netting of the share the INPS indemnity holds in its base (art. 23 c. 2); by the maintainer's decision of 2026-11-15 the employer pays the whole rateo, as the text reads.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the employer pays the whole rateo of the extra months.
-
-!!! note "disability_permit_tfr · disability_permits · impact unknown · resolved"
-    The days of permit under L. 104/1992 art. 33 c. 3 keep the TFR base. Art. 33 c. 4 refers to art. 43 D.Lgs. 151/2001, which applies art. 34 c. 5: the days are paid and counted in the seniority; no primary source states their TFR base, and by the maintainer's decision of 2026-11-15 they stay in it, as payroll practice holds.
-
-    **Applies when:** `disability_permits` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the permit days stay in the TFR base.
-
-!!! note "notice_indemnity_partial · termination_notice · impact unknown · resolved"
-    A notice partly worked pays the share of its calendar days left of the indemnity the CCNL band gives in monthly pays; the CCNL clause read (Federmeccanica Sez. Quarta Tit. VIII Art. 1) states the indemnity of the whole notice only, and practice also measures the rest by 30ths or 26ths of the monthly pay.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2118 c. 2 c.c. (https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2118&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0&, sha256 834213e542e77f0f1079835b14c444432e208be59a9d3d4c859ff5ede6c8e11d): 'un'indennità equivalente all'importo della retribuzione che sarebbe spettata per il periodo di preavviso'; a notice partly worked owes the pay of the days left, as the engine computes. How a day of that pay is measured stays the declared residual notice_indemnity_day_measure. Read on 2026-11-15.
-
-!!! note "notice_indemnity_extra_months · termination_notice · impact yes · resolved"
-    The indemnity is the monthly pays of the CCNL band on the monthly pay of art. 2121 c.c.; the 13th and 14th the notice would have accrued are not added, although art. 2121 counts 'ogni altro compenso di carattere continuativo', so the indemnity may be understated.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2121 c. 1 c.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2121&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0, sha256 d0e0175efc4dd4c7e4cc4d8431ed107547531932ccfc6dc5e078b94f0a45e7ec): 'L'indennità di cui all'articolo 2118 deve calcolarsi computando [...] ogni altro compenso di carattere continuativo'. The indemnity carries the rateo of the extra months; read on 2026-11-15.
-
-!!! note "notice_indemnity_tfr · termination_notice · impact yes · resolved"
-    The notice indemnity enters the TFR base only when the CCNL puts it there: the Cassazione holds that it is out of it, being referable to a period not worked after the end of the employment, and art. 2120 c. 2 c.c. leaves a different rule to the collective agreement.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the indemnity is out of the TFR base unless the CCNL notice sets tfr_base true.
-
-!!! note "notice_indemnity_day_measure · termination_notice · impact unknown · resolved"
-    A notice in calendar days is paid at the monthly pay over 30 for each calendar day ('la retribuzione che sarebbe spettata', art. 2118 c. 2 c.c.): no law sets a daily measure, and by the maintainer's decision of 2026-11-15 a calendar day is a thirtieth of the month unless the CCNL sets its own. A CCNL whose daily quota differs records its own limitation.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: a calendar day of notice is a thirtieth of the monthly pay.
-
-!!! note "extraordinary_leave_daily_base · extraordinary_leave · impact unknown · resolved"
-    The daily indemnity of the extraordinary leave is the last monthly pay of fixed and continuous items times the monthly payments of a year, over 365 days (366 in a leap year), as INPS circ. 64/2001 par. 4 sets for a month worked full time; for a vertical part time the circular divides the pay of the month by its paid days, rest days included, which ExtraordinaryLeaveEvent.last_month_paid_days states. A vertical or mixed part time that does not state them is paid on the full-time measure, so its indemnity may be misstated.
-
-    **Applies when:** `extraordinary_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: ExtraordinaryLeaveEvent.last_month_paid_days divides the pay of a vertical part time by its paid days (INPS circ. 64/2001 par. 4); a leave that does not state them is paid on the full-time measure with the provisional issue extraordinary_paid_days_unknown, which names the fact.
-
-!!! note "naspi_dismissal_exceptions · naspi_dismissal · impact unknown · resolved"
-    The NASpI contribution of the end of an employment that does not state its case (EmploymentPeriod.naspi_case) is read from the cause, the just cause and the contract type alone: a resignation in the protected period of maternity and a mutual agreement before the labour office or on a transfer over 50 km would owe it (INPS circ. 44/2013 par. 1), a collective dismissal would owe 82% for an employer owing the CIGS contribution (L. 205/2017 art. 1 c. 137) and three times without union agreement (L. 92/2012 art. 2 c. 35), the changes of contractor with a social clause and the closures of a construction site of c. 34 would leave it out. The service counts the fixed-term periods before the open-ended contract and leaves out the leave of art. 42 c. 5 D.Lgs. 151/2001 only through EmploymentPeriod.started_on.
-
-    **Applies when:** `naspi_dismissal` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: EmploymentPeriod.naspi_case states the cases that owe, leave out or multiply the contribution; an end that could be one and does not state it is decided from its cause alone with the provisional issue naspi_dismissal_case_unknown, which names the fact.
-
-!!! note "personal_withholding_same_kind · personal_withholdings · impact unknown · resolved"
-    Two garnishments of the same kind, or two salary assignments, share the measure of their kind (a fifth, or the tenth or seventh of the agente della riscossione) in the order of notification: art. 545 c. 4 c.p.c. sets 'un quinto per i tributi ... ed in eguale misura per ogni altro credito' and art. 5 DPR 180/1950 a cessione 'fino al quinto', but no text read says how two orders of the same kind split the measure, so the later order may be under- or overstated.
-
-    **Applies when:** `personal_withholdings` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 553 c. 1 c.p.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=4&art.idGruppo=93&art.flagTipoArticolo=1&art.codiceRedazionale=040U1443&art.idArticolo=553&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1940-10-28&art.progressivo=0&, sha256 b41bf831e63fcaacfe95231f9595da5d0e5619c162cc455a80632bba90c147cd): the judge 'le assegna in pagamento [...] ai creditori concorrenti' and 'L'obbligo di pagamento decorre, per il terzo, dalla notifica dell'ordinanza di assegnazione'. The amount each garnishment takes is the fact of its ordinanza: PersonalWithholding.installment, and two garnishments of one kind without it give the missing-fact issue personal_withholding_unassigned. Read on 2026-11-15.
-
-!!! note "mid_month_level_change · base_salary · impact unknown · resolved"
-    A promotion on a day other than the first of a month splits the monthly pay of the run between the level before and the new level by the payable days of the CCNL daily quota on each side of the promotion, component by component, as a month of hire or termination; the hourly quotas of the month read the same split chain. No source sets the split (art. 2103 c.c. gives the higher pay from the assignment): by the maintainer's decision of 2026-11-15 the partial-month rule of the CCNL applies.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the month is split by the partial-month rule of the CCNL.
-
-!!! note "arrears_unused_deductions · contract_renewal_arrears · impact yes · resolved"
-    The engine computes the rate of the separate taxation of arrears from PriorYearTaxFacts.net_income_biennio (art. 21 cc. 1, 3 TUIR) and reduces the tax by ArrearsEvent.unused_deductions, the deductions of artt. 12 and 13 cc. 1-2 the worker did not use in the years the arrears refer to (art. 21 c. 4). An arrears event that does not state them, among which the una tantum the engine pays itself, is taxed without the reduction, so the tax may be overstated.
-
-    **Applies when:** `contract_renewal_arrears` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
-
-!!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
-    A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
-
-    **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the extra deduction is an input of the enrolment.
-
-!!! note "cassa_edile_net_without_work · base_salary · impact yes · resolved"
-    In a pay period without any hour worked (a month wholly of sickness or injury), the Allegato on the withholdings of the edilizia CCNLs (point 4: 'Il sistema convenzionale previsto dai punti precedenti non si applica per i periodi di paga nei quali non vi sia retribuzione diretta a carico del datore di lavoro per lavoro prestato per l'intero periodo (malattia e infortunio). Pertanto in tali casi le imposte ed i contributi effettivi sugli accantonamenti sono detratti dall'impresa dagli accantonamenti stessi.') accrues with the Cassa Edile the gross percentage less the real contributions and taxes on it, not the conventional net rate. The engine sets each accrual of such a run, once its contributions and IRPEF are known, to the gross percentage less its pro rata share of the employee contributions (over their base) and of the IRPEF of the period (over its taxable income), by maintainer decision of 2026-12-07; the worker's net pay keeps the rest.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: ccnl_engine.compensation.hourly.absence.services.attribute_accruals sets the accrual of a run without hours worked net of its real withholdings.
+Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
 
 ## Sources
 

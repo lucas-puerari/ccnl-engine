@@ -67,7 +67,8 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "with a missing_fact multiweek_hours_before",
     ),
     "OvertimeEvent.yearly_overtime_hours_before": absence_is_fact(
-        "unknown overtime hours earlier in the year: a CCNL whose overtime "
+        "the hours of the kind in the months of the year closed here, plus the "
+        "earlier events of the run; when a month is unknown a CCNL whose overtime "
         "rate rises past yearly thresholds pays the first tier, with the "
         "provisional issue overtime_tier_not_applied"
     ),
@@ -79,7 +80,8 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "overtime_tier_not_applied"
     ),
     "OvertimeEvent.annual_overtime_hours_before": absence_is_fact(
-        "unknown overtime hours earlier in the year: the yearly overtime limit "
+        "the overtime in the months of the year closed here, plus the earlier "
+        "events of the run; when a month is unknown the yearly overtime limit "
         "of the CCNL (ANCE art. 19) is not checked; it changes no amount"
     ),
     "OvertimeEvent.in_periodic_shift": requires_fact(
@@ -97,7 +99,8 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "overtime",
         "event.supplementary_hours_before",
         FactEnforcement.REPORTED,
-        "unknown earlier supplementary hours of the year: a CCNL whose rate "
+        "the supplementary hours in the months of the year closed here, plus the "
+        "earlier events of the run; when a month is unknown a CCNL whose rate "
         "rises past a share of the annual part-time hours pays the base band "
         "with a missing_fact supplementary_hours_before",
     ),

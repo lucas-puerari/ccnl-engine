@@ -1,8 +1,11 @@
 # Pay components
 
+Use these inputs to adjust contractual pay. For example, a 20-hour week against a 40-hour full-time week halves a monthly minimum.
+
 This page covers the employment facts that adjust gross pay beyond the CCNL
 table minimum: part-time scaling, seniority and worker category. It also
-covers bilateral fund contributions, which change net pay and employer cost.
+covers individual elements and TFR. Bilateral funds and contribution options
+are covered in [Employer funds](pay-components-funds.md).
 
 See [Domain: Components](../domain/components.md) for the legal background.
 
@@ -13,10 +16,11 @@ Pass the contracted `weekly_hours` together with the CCNL
 zero, at most 168, with up to two decimal places (`Decimal("37.5")` for 37
 hours 30 minutes; an `int` is rejected). The engine derives the
 part-time fraction from the two and scales the contractual pay by it.
-`weekly_hours` must not exceed `full_time_weekly_hours`. The contracted hours
-alone never count as full time: without `full_time_weekly_hours` the run
-computes the full-time pay and carries a `missing_fact` blocker for it, on
-a domestic CCNL too, where `weekly_hours` also selects the INPS bracket.
+`weekly_hours` must not exceed `full_time_weekly_hours`. For most monthly-paid contracts, pass both `weekly_hours` and
+`full_time_weekly_hours` to establish the part-time ratio. Domestic work
+has contract-specific exceptions: non-live-in defaults to 40 full-time hours,
+and reduced-hours live-in pays a flat amount up to 30 hours. See
+[Domestic work](domestic-work.md#convivente-vs-non-convivente).
 The bracket of up to 24 weekly hours is chosen on the paga oraria effettiva
 (INPS circ. 9/2026): the monthly pay with board and lodging, spread over
 `weekly_hours` x 52 / 12 hours and raised by the tredicesima. The
@@ -325,6 +329,24 @@ piecework](work-rules-sickness.md#piecework-of-the-days-away).
 | Gender-violence leave | yes | its own law (D.Lgs. 80/2015 art. 24 c. 4) |
 | Parental leave, unpaid absence, unpaid leave asked after the comporto (Commercio art. 196) | no | no cause of art. 2110 c.c., or an "aspettativa non retribuita"; the fixed pay is out too |
 | Permits of L. 104/1992, recall to arms | no | no cause of art. 2110 c.c.: the permits keep the fixed pay in, the recall is of the "normale retribuzione" (Commercio art. 182) |
+
+The averages of a worker paid by commission need not be stated when the engine
+closed the months they count (Commercio, Confesercenti, DMO, travel agencies). Pass
+`PeriodFacts.commission` in every run and leave the averages `None`: the closing state
+keeps the last twelve months (`state.accrual.closed_months`), each with its sales and
+the averages paid for its days off.
+
+| Average left `None` | Months the engine counts |
+| --- | --- |
+| `twelve_month_average` | the twelve before the run; its own month too when closed already |
+| `year_average`, in a tredicesima run | the months of the year closed so far |
+| `half_year_average` | January to June, or July to December, whichever ended last |
+| `notice_average`, `leave_amount`, `year_average` at a termination | none: state them |
+
+A shorter service counts from its first whole month: hired on 12 January with 600, 800,
+1,000 and 900 of commissions from February to May, the quattordicesima holds 3,300 / 4 =
+825. The decision `averaged_on_closed_months` records the amount and the months. When a
+month is missing nothing is averaged and the blocker names it.
 
 The monthly minimum of a worker paid by commission (`work_rules.commission_guarantee`)
 counts the average commissions of the days away as paid, but not on a day whose pay

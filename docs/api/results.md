@@ -78,6 +78,8 @@ only: a result is recomputed from its request, not read back.
 
 ## Comparing with another payroll
 
+A comparison validates only the supplied totals. Always check `result.is_payable` and `result.blockers` separately.
+
 `compare_totals` compares the eight totals of a run with the payslip of
 another payroll computed from the same facts: build the request with
 `request_from_json` or the input types, run it, pass the other payroll's

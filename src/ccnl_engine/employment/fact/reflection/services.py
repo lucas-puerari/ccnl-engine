@@ -8,7 +8,10 @@ from ccnl_engine.employment.fact.commission.rules import commission_issues
 from ccnl_engine.employment.fact.diaria.rules import diaria_issue
 from ccnl_engine.employment.fact.piecework.rules import piecework_issue
 from ccnl_engine.employment.fact.shift.months.rules import shift_months_issues
-from ccnl_engine.employment.fact.shift.rules import shift_average_issue
+from ccnl_engine.employment.fact.shift.rules import (
+    presence_average_issue,
+    shift_average_issue,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.decision.models import CalculationIssue
@@ -28,6 +31,7 @@ def reflected_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
         diaria_issue(ctx),
         piecework_issue(ctx),
         shift_average_issue(ctx),
+        presence_average_issue(ctx),
         *shift_months_issues(ctx),
         *commission_issues(ctx),
     )

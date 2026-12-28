@@ -35,6 +35,21 @@ def test_established_quadri_have_twenty_six_leave_days() -> None:
     assert leave.annual_days(24, date(2026, 3, 31)) == 20
 
 
+def test_area_3a4_earns_two_more_days_after_the_hire_year() -> None:
+    """Art. 60 c. 2, PDF p. 153: 3A4 earns 22 days, other areas 20.
+
+    At EUR 2742.34 monthly 3A1 pay, two days at 13/360 are EUR 198.06.
+    The entitlement itself is stated in working days, irrespective of wages.
+    """
+    work = load_ccnl("bancari-abi").work_rules
+    assert work is not None
+    assert work.leave_rules is not None
+    area = work.leave_rules_by_level["3A4"]
+    assert area.annual_days(24, date(2026, 3, 31)) == Decimal(22)
+    assert work.leave_rules.annual_days(24, date(2026, 3, 31)) == Decimal(20)
+    assert area.annual_days(121, date(2026, 3, 31)) == Decimal(25)
+
+
 def test_a_full_march_of_ferie_left_at_termination() -> None:
     """3A1: 20/12 days * (13 * 2742.34 / 360) = EUR 165.05."""
     result = commercio_run(

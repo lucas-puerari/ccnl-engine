@@ -97,8 +97,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -5456,8 +5455,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "verification_status": "unverified",
-    "source_hash": "db90a95876022ef1d5223b69b87b05a2b526143bed731271ee4865ab14aeb32f",
+    "source_hash": "bdca97cc413e2eae0fba74854273485591ceade5c224c902fec304de9defc3ab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -155,7 +155,7 @@ class CCNLReview(BaseModel):
         rechecks: Ids of earlier entries whose checked values this one
             compared with the sources again; a ``separate_model`` or
             ``human`` recheck covering all of them clears a ``same_process``
-            entry on a ``production`` CCNL.
+            entry of a verified CCNL.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)

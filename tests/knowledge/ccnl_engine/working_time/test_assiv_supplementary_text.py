@@ -86,3 +86,37 @@ def test_two_hours_after_the_yearly_120() -> None:
     assert sum(
         (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
     ) == Decimal("31.92")
+
+
+def test_deferred_option_pays_only_the_hours_now() -> None:
+    """Art. 61 p. 50: two hours cost EUR 16.98 now, not EUR 23.43.
+
+    Under the deferred option, the worker earns 2 x 1,468.88 / 173 now;
+    contractual accruals are due separately when each institute liquidates.
+    The caller states the option with multiplier 1.00, not the 38% band.
+    """
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(20)),
+            period_id=PeriodId(year=2026, month=4),
+            payment_date=date(2026, 4, 27),
+            ccnl_id="vigilanza-privata-assiv",
+            level_code="4",
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1), None),
+            events=(
+                OvertimeEvent(
+                    date(2026, 4, 8),
+                    Decimal(2),
+                    multiplier=Decimal("1.00"),
+                    kind=OvertimeKind.SUPPLEMENTARY,
+                ),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert sum(
+        (i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0)
+    ) == Decimal("16.98")

@@ -119,8 +119,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "reviews": [
@@ -6958,8 +6957,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf",
-    "verification_status": "verified",
-    "source_hash": "ed0bcca3ef31eefcc5cc337a998ee9185675b41dc12cc2a15930d5e6d03de8cd",
+    "source_hash": "af277baba21da0e9b9579f703ec696293b4d4f262e17ad9a085965a34336e7f2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

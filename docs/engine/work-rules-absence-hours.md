@@ -1,11 +1,14 @@
 # Hours of absence and a change of hours
 
+Use this guide to check how hours of absence reduce pay. For example, several absences on one date share a daily cap.
+
 Back to [unpaid absences and the pay of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
 
 ## One hour, and no more than the day
 
-Without `working_days` each hour of an `AbsenceEvent` deducts the pay over the hourly divisor, and the hours of
-one date never deduct more than its daily quota. Turismo, 4th level, April 2026, 1,726.79 a month at 1/172:
+If you give an `AbsenceEvent` hours but no `working_days`, the engine uses
+the hourly rate. Under a daily cap, all absences on one date together cannot
+deduct more than one day's pay. Turismo, 4th level, April 2026, 1,726.79 a month at 1/172:
 10.04 for one hour and 30.12 for three. Eight hours would be 80.32 and stop at the 1/26, 66.42, those of
 several absences on the date together. A part-timer stops at the 26th of his pay.
 

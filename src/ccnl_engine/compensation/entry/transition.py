@@ -135,8 +135,6 @@ def transitioned_level(
     Returns:
         The effective level for this month's pay.
 
-    Raises:
-        InvalidInputError: If the hire cohort or its history is unknown.
     """
     target = level.transition_to
     if target is None:
@@ -148,24 +146,8 @@ def transitioned_level(
     if (months := level.transition_service_months) is not None:
         return _service_level(ccnl, (level, target, months), as_of, hired_on, absent)
     wait = level.transition_after_months
-    if level.transition_hire_bands:
-        if hired_on is None:
-            msg = "hire date is required to select the junior transition cohort"
-            raise InvalidInputError(
-                msg,
-                field="Employment.employment_period",
-                feature="base_salary",
-            )
-        bands = sorted(level.transition_hire_bands, key=lambda band: band.hired_from)
-        matching = [band for band in bands if hired_on >= band.hired_from]
-        if not matching:
-            msg = "pre-2018 junior classification requires verified 2017 level history"
-            raise InvalidInputError(
-                msg,
-                field="Employment.level_started_on",
-                feature="base_salary",
-            )
-        wait = matching[-1].after_months
+    if level.transition_hire_bands and (hired_on or started_on) is not None:
+        wait = _cohort_wait(level, hired_on)
     if started_on is None and hired_on is not None and chain_entry(ccnl, level):
         started_on = hired_on
     if wait is None or started_on is None:
@@ -179,6 +161,32 @@ def transitioned_level(
         hired_on=hired_on,
         absent=absent,
     )
+
+
+def _cohort_wait(level: Level, hired_on: date | None) -> int:
+    """Return the months on the level of the workers hired with this one.
+
+    Returns:
+        The wait of the latest hire band that starts by ``hired_on``.
+
+    Raises:
+        InvalidInputError: If the hire date is unknown or before every band.
+    """
+    if hired_on is None:
+        msg = "hire date is required to select the junior transition cohort"
+        raise InvalidInputError(
+            msg, field="Employment.employment_period", feature="base_salary"
+        )
+    matching = [b for b in level.transition_hire_bands if hired_on >= b.hired_from]
+    if not matching:
+        msg = (
+            f"the clause that moves workers up from level {level.code} does not "
+            "cover a hire before its first cohort: state the level they hold"
+        )
+        raise InvalidInputError(
+            msg, field="Employment.level_started_on", feature="base_salary"
+        )
+    return max(matching, key=lambda band: band.hired_from).after_months
 
 
 def _waited_level(

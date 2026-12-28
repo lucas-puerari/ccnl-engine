@@ -219,3 +219,29 @@ def test_the_days_keep_the_hours_of_the_month_the_hours_do_not(
     held = None if ratio is None else _D(11)
     assert (ferie.accrued_twelfths, ferie.hours_twelfths) == (_D(22), held)
     assert (rol.accrued_twelfths, rol.hours_twelfths) == (_D(20), None)
+
+
+@pytest.mark.parametrize(
+    ("clause", "ratio", "twelfths"),
+    [
+        # Three days of five: 20 x 3/5 = 12 days a year.
+        (True, "0.6", "12"),
+        # Every day worked: the ratio is not stated.
+        (True, None, "20"),
+        # A contract without the clause keeps the whole days.
+        (False, "0.6", "20"),
+    ],
+)
+def test_the_ferie_of_a_vertical_week(
+    *, clause: bool, ratio: str | None, twelfths: str
+) -> None:
+    """The days of a year follow the days worked of the week, if a clause says so."""
+    rules = LeaveRules(
+        default_annual_days=_D(20),
+        vertical_week_prorated=clause,
+        ferie_accrual=FerieAccrual(month_credit=MonthCredit.HALF_OR_MORE),
+    )
+    facts = _facts(vertical_week_ratio=None if ratio is None else _D(ratio))
+    account = accrue_month(LeaveAccount(), rules, facts)
+    balance = account.balance(LeaveBucket.FERIE, 2026)
+    assert balance.accrued_twelfths == _D(twelfths)

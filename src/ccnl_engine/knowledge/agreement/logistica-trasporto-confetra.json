@@ -9744,8 +9744,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-    "verification_status": "unverified",
-    "source_hash": "e2f5f4cfd4f508515acbbb345232d66e85d47eb98a6d3eee6820a31730070f7b",
+    "source_hash": "e0bf28f43a0bb96de76049e2d2b9a47a6d51bfddde76ee1cf6dbfec99d32da6c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -14617,8 +14616,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "owner": "maintainer",
     "verified_cases": 2,
     "reviews": [

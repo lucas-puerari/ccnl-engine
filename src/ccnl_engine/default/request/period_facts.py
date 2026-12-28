@@ -26,11 +26,13 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "pension_fund_contribution",
         "facts.earlier_ordinary_hours",
         _PERIOD_REPORTED,
-        "unknown hours of the earlier months of an operaio of the building "
-        "CCNLs hired from 1 October 2025: the Prevedi contribution of the first "
-        "four months, or the sum paid in its place at the end of an employment "
-        "of up to three, is left out with a missing_fact earlier_ordinary_hours "
-        "blocker; no other run reads them",
+        "the hours of the earlier months of an operaio of the building CCNLs "
+        "hired from 1 October 2025 are those of the runs the engine closed; "
+        "with a month closed elsewhere, or without its hours, the Prevedi "
+        "contribution of the first four months, or the sum paid in its place at "
+        "the end of an employment of up to three, is left out with a "
+        "missing_fact earlier_ordinary_hours blocker that names the month; no "
+        "other run reads them",
     ),
     "ContributableHours.services": requires_fact(
         "base_salary",
@@ -82,7 +84,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "operatore di vendita every one) of a worker paid by commission "
         "pays the fixed part only, with a missing_fact "
         "twelve_month_average blocker; zero is none; a CCNL without the "
-        "clause rejects it",
+        "clause rejects it; the months closed by the engine give it when the "
+        "state holds them all",
     ),
     "CommissionFacts.year_average": requires_fact(
         "base_salary",
@@ -91,7 +94,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "the tredicesima and its ratei of a worker paid by commission "
         "pays the fixed part only, with a missing_fact "
         "year_average blocker; zero is none; a CCNL without "
-        "the clause rejects it",
+        "the clause rejects it; the closed months of the year give it to a "
+        "tredicesima run",
     ),
     "CommissionFacts.leave_amount": requires_fact(
         "leave",
@@ -117,7 +121,8 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "overtime or night hours of a worker paid by "
         "commission pays the fixed part only, with a missing_fact "
         "half_year_average blocker; zero is none; a CCNL "
-        "without the clause rejects it",
+        "without the clause rejects it; the closed months of the half-year "
+        "give it when the state holds them all",
     ),
     "PeriodFacts.agreed_diaria_average": requires_fact(
         "base_salary",
@@ -149,6 +154,15 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "holidays on a Sunday and residual leave, with a missing_fact "
         "shift_premium_average blocker for a worker whose shifts are known not to "
         "be occasional; zero is none; a CCNL without the clause rejects an average",
+    ),
+    "PeriodFacts.thirteenth_presence_average": requires_fact(
+        "base_salary",
+        "facts.thirteenth_presence_average",
+        _PERIOD_REPORTED,
+        "unknown monthly average of actual GPG night and risk allowances: a "
+        "thirteenth or its termination twelfths pays none with a missing_fact "
+        "thirteenth_presence_average blocker; zero states none; administrative "
+        "staff do not qualify; state Employment.roles when unknown",
     ),
     "PeriodFacts.piecework_hourly_average": requires_fact(
         "piecework",

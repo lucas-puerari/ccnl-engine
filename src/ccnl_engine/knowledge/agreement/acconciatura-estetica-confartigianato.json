@@ -1793,8 +1793,7 @@
     "effective_from": "2023-02-01",
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
-    "verification_status": "unverified",
-    "source_hash": "390e05e2f6d1f9b59ae6f17e9dca33e6faf081ccdb08a70561c5815c1b54d74d",
+    "source_hash": "e44dce7485c66f69892d752d33fd65c28136d7178dce0537e50770db666e8d69",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3663,8 +3662,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-01-31",

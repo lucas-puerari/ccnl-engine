@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
@@ -105,6 +106,9 @@ def test_the_permits_past_their_deadline_ask_the_average() -> None:
                 commission=CommissionFacts(),
                 roles=None,
                 period_id=PeriodId(2026, 12),
+                run=None,
+                employment_period=None,
+                opening_state=PeriodState.zero(),
                 employer=EmployerProfile(
                     headcount=Headcount(20), permit_carryover=False
                 ),
@@ -135,7 +139,14 @@ def test_a_rateo_already_paid_asks_nothing() -> None:
             closes_employment=True,
             contract=SimpleNamespace(ccnl=_CCNL),
             request=SimpleNamespace(
-                level_code="4", events=(), commission=CommissionFacts(), roles=None
+                level_code="4",
+                events=(),
+                commission=CommissionFacts(),
+                roles=None,
+                period_id=PeriodId(2026, 3),
+                run=None,
+                employment_period=None,
+                opening_state=PeriodState.zero(),
             ),
         ),
     )

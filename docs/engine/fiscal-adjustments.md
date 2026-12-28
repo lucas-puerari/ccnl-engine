@@ -1,5 +1,7 @@
 # Fiscal adjustments and contribution bases
 
+Use this guide to state tax facts that change the conguaglio. For example, include an earlier employer's CU income in `other_employment_income` as well as `prior_employers`.
+
 ## Adjustments
 
 ### Settlement of the 730-4 statement
@@ -59,6 +61,43 @@ conguaglio recovers what is not due on the total income; the ulteriore
 detrazione needs no input: the conguaglio measures it on the total income,
 and what the earlier payers recognised is already in the IRPEF they
 withheld.
+
+For example, the CU income of 3,000 EUR appears in both fields. The
+conguaglio moves it between accounts, not into the total twice:
+
+```python
+from datetime import date
+from decimal import Decimal
+
+from ccnl_engine.inputs import (
+    CurrentYearTaxFacts, EmploymentSpell, IncomeEstimateQuality,
+)
+from ccnl_engine.irpef.prior.inputs import PriorEmployerIncome
+
+zero = Decimal(0)
+current_year = CurrentYearTaxFacts(
+    tax_year=2026,
+    other_employment_income=Decimal(3000),
+    other_employment_inps_base=Decimal(3000),
+    other_income=zero,
+    main_dwelling_income=zero,
+    exempt_regime_income=zero,
+    estimated_on=date(2026, 12, 1),
+    quality=IncomeEstimateQuality.CERTIFIED,
+    prior_employers=(
+        PriorEmployerIncome(
+            spell=EmploymentSpell(date(2026, 1, 1), date(2026, 2, 28), False),
+            taxable=Decimal(3000),
+            irpef_withheld=Decimal(500),
+            trattamento_paid=zero,
+            regional_surtax_withheld=zero,
+            municipal_advance_withheld=zero,
+            municipal_surtax_withheld=zero,
+            somma_esente_paid=zero,
+        ),
+    ),
+)
+```
 
 ### Art. 15 deductions at the conguaglio
 
@@ -369,6 +408,8 @@ A sickness or a leave the employer pays alone, in whole or in part, is time
 paid. The working days are those of `Employment.work_pattern` or
 `full_time_week_days`, five from Monday when neither is stated.
 
+#### How the minimum is counted for a partial month
+
 Some absences leave more than one possible count:
 
 - three or four days of a week of five are one day each, or their share of
@@ -387,6 +428,8 @@ give different bases the run is refused (`week_partly_absent`,
 fewest days. When the only count gives a base above the pay, the base is
 raised and the notice `inps_minimum_base_days`, which does not block, states
 the days or the hours counted.
+
+#### When the result cannot be paid
 
 The minimum also stays open, below the highest one the month can have, when:
 
@@ -408,7 +451,8 @@ The highest minimum is that of 26 days, or 27 where the day count is not
 sourced, scaled to the part-time hours. The `inps_employee` and
 `inps_employer` decisions of a refused run are `incomplete` with reason
 `minimum_base_undetermined` and no amount, and the issue
-`inps_minimum_base_undetermined` names the reason. A base above the highest
+`inps_minimum_base_undetermined` names the reason. See
+[Reading a result](../trust/reading-a-result.md) for issue codes. A base above the highest
 minimum needs no day count and is final.
 
 ### The extra months and the end of the employment
