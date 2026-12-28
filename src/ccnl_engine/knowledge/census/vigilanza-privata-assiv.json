@@ -421,11 +421,13 @@
         "section": "Art. 72"
       },
       "discriminant": "late_recovery",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate 40% of normal hourly wage for each reduced-rest hour recovered after 30 days.",
+      "rule": "work_rules.time_supplements.overtime_bands[OT_RIPOSO_GIORNALIERO_TARDIVO]",
+      "calculation": "OvertimeEvent(kind=DAILY_REST_LATE_RECOVERY, hours=late recovered hours): 40% of normal hourly wage per hour, premium only.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_assiv_daily_rest_late_text.py::test_two_late_hours_pay_forty_percent_only"
+      ],
+      "remediation": "Caller supplies OvertimeEvent.kind=DAILY_REST_LATE_RECOVERY only for hours recovered after day 30; test covers two hours, not the 12 yearly occurrences cap.",
       "origin": "text",
       "links": {
         "limitations": [],

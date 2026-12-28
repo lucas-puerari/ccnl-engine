@@ -71,6 +71,7 @@ class WorkKind(StrEnum):
     NON_INSEGNAMENTO_AGGIUNTIVO = "non_insegnamento_aggiuntivo"
     ASSEMBLEA = "assemblea"
     FORMAZIONE = "formazione"
+    RECUPERO_RIPOSO_GIORNALIERO_TARDIVO = "recupero_riposo_giornaliero_tardivo"
 
 
 class OvertimeBand(BaseModel):
