@@ -37,9 +37,11 @@ from ccnl_engine.compensation.equalisation.ratei import (
     ratei_elements,
     ratei_share,
 )
+from ccnl_engine.compensation.equalisation.reference.rules import reference_window
 from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.compensation.individual.rules import monthly_on
 from ccnl_engine.compensation.seasonal.rules import seasonal_business
+from ccnl_engine.compensation.una_tantum.rules import _months
 from ccnl_engine.employer.option.models import (
     GUARANTEE,
     GUARANTEE_CASH,
@@ -113,19 +115,22 @@ def _pays(
         ``True`` for the regular run of its month and a termination run of
         an earlier month of the year.
     """
-    month, year = request.period_id.month, request.period_id.year
+    month = request.period_id.month
     paid_in_year, paid_in_month = _payment(element, request)
-    if paid_in_month is None or paid_in_year not in {None, year}:
+    if paid_in_month is None:
         return False
-    if (element.paid_from_year is not None and year < element.paid_from_year) or (
-        element.paid_until_year is not None and year > element.paid_until_year
-    ):
+    _, _, payment_year = reference_window(element, request, kind)
+    if paid_in_year not in {None, payment_year}:
+        return False
+    if element.paid_from_year is not None and payment_year < element.paid_from_year:
+        return False
+    if element.paid_until_year is not None and payment_year > element.paid_until_year:
         return False
     if kind is RunKind.REGULAR:
         return month == paid_in_month
     return (
         kind is RunKind.TERMINATION
-        and month < paid_in_month
+        and (month < paid_in_month or element.reference_from_month is not None)
         and element.settled_on_termination
         and not element.in_service_month_before
         and not element.in_service_payment_month
@@ -139,11 +144,59 @@ def _ratio(request: PeriodCalculationRequest) -> Decimal:
     return weekly.value / full.value
 
 
+def _second_level(
+    element: EqualisationElement, request: PeriodCalculationRequest, kind: RunKind
+) -> Decimal:
+    """Return the second-level pay of the months of the reference period.
+
+    Returns:
+        The monthly elements in force, in proportion for a part time.
+    """
+    start, end, _ = reference_window(element, request, kind)
+    period = request.employment_period
+    if period is not None:
+        start, end = max(start, period.started_on), min(end, period.ended_on or end)
+    days = [date(y, m, 1) for y, m in _months(start, end, element.month_min_days)]
+    monthly = sum(
+        (
+            e.monthly
+            for day in days
+            for e in request.employer.second_level_elements
+            if e.applies_to(request.level_code, day)
+        ),
+        Decimal(0),
+    )
+    return monthly * _ratio(request)
+
+
+def _above_ccnl(
+    request: PeriodCalculationRequest, ccnl: CCNL, share: Decimal
+) -> Decimal | None:
+    """Return the pay above the CCNL of the year before.
+
+    Returns:
+        The stated one, else the individual elements at their amount on 31
+        December over ``share``; ``None`` without either.
+    """
+    above = request.prior_year.pay_above_ccnl
+    if above is not None or not request.individual_elements:
+        return above
+    level = ccnl.level_by_code(request.level_code)
+    day = date(request.period_id.year - 1, 12, 31)
+    kept = ccnl.parameters.minimum_not_absorbed_from
+    monthly = sum(
+        (monthly_on(e, level, day, kept) for e in request.individual_elements),
+        Decimal(0),
+    )
+    return monthly * _MONTHS * share * _ratio(request)
+
+
 def _amount(
     element: EqualisationElement,
     request: PeriodCalculationRequest,
     ccnl: CCNL,
     share: Decimal,
+    kind: RunKind,
 ) -> Decimal:
     """Return the element owed for ``share`` net of the pay above the CCNL.
 
@@ -159,25 +212,39 @@ def _amount(
         return Decimal(0)
     scale = share * (_ratio(request) if element.part_time_proportional else 1)
     owed = yearly * scale
+    if element.second_level_difference:
+        other = _second_level(element, request, kind)
+        return money(max(owed - other, Decimal(0)))
     if not element.deduct_individual:
         return money(owed)
-    above = request.prior_year.pay_above_ccnl
+    above = _above_ccnl(request, ccnl, share)
     if above is None:
-        if not request.individual_elements:
-            return money(owed)
-        level = ccnl.level_by_code(request.level_code)
-        day = date(request.period_id.year - 1, 12, 31)
-        monthly = sum(
-            (monthly_on(e, level, day) for e in request.individual_elements),
-            Decimal(0),
-        )
-        above = monthly * _MONTHS * share * _ratio(request)
+        return money(owed)
     if element.individual_excludes:
         return Decimal(0) if above else money(owed)
     net = owed - above
     if element.floor is not None and element.taper_until is not None:
         net = max(net, min(element.floor * scale, element.taper_until * scale - above))
     return money(max(net, Decimal(0)))
+
+
+def _second_level_unknown(
+    element: EqualisationElement, request: PeriodCalculationRequest
+) -> bool:
+    """Return whether the firm leaves its second-level pay unstated.
+
+    Returns:
+        ``True`` when it does not say whether it has any, or, for an element
+        that pays the difference, when it has some and states no amount.
+    """
+    employer = request.employer
+    if employer.second_level_premium is None:
+        return True
+    return (
+        element.second_level_difference
+        and employer.second_level_premium
+        and not employer.second_level_elements
+    )
 
 
 def equalisation_outcome(
@@ -193,10 +260,9 @@ def equalisation_outcome(
     """
     events: list[BonusEvent | WelfareEvent] = []
     unknowns: list[str] = []
-    premium = request.employer.second_level_premium
     paid = date(request.period_id.year, request.period_id.month, 1)
     ratei = ratei_elements(elements_of(ccnl), request, kind)
-    owed = [(e, served(e, request)) for e in owed_elements(request, ccnl, kind)]
+    owed = [(e, served(e, request, kind)) for e in owed_elements(request, ccnl, kind)]
     for element, share in (*owed, *((e, ratei_share(e, request)) for e in ratei)):
         choice = settlement(element, request, ccnl)
         if choice == GUARANTEE_NOT_DUE or not share:
@@ -205,11 +271,11 @@ def equalisation_outcome(
         amount = (
             money(element.welfare_yearly * _ratio(request))
             if welfare and element.welfare_yearly
-            else _amount(element, request, ccnl, share)
+            else _amount(element, request, ccnl, share, kind)
         )
         if not amount:
             continue
-        if premium is None:
+        if _second_level_unknown(element, request):
             unknowns.append(element.code)
             continue
         events.append(
@@ -243,15 +309,19 @@ def owed_elements(
         second-level bargaining in their year; none a seasonal business
         owes only by an agreement it does not state.
     """
-    if request.employer.second_level_premium:
-        return ()
     return tuple(
         element
         for element in elements_of(ccnl)
-        if _pays(element, request, kind)
+        if (
+            element.second_level_difference or not request.employer.second_level_premium
+        )
+        and _pays(element, request, kind)
         and not _left_to_agreements(element, request, ccnl)
-        and not bargained_in(
-            request, request.period_id.year - element.bargaining_year_before
+        and (
+            element.second_level_difference
+            or not bargained_in(
+                request, request.period_id.year - element.bargaining_year_before
+            )
         )
     )
 

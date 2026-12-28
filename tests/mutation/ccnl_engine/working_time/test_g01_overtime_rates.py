@@ -61,18 +61,19 @@ def test_the_twenty_percent_starts_after_the_48th_hour(
     assert _multiplier(before) == multiplier
 
 
-def _rates(slug: str) -> dict[str, tuple[str, Decimal | None]]:
+def _rates(
+    slug: str, day: date = date(2026, 6, 1)
+) -> dict[str, tuple[str, Decimal | None]]:
     work = load_ccnl(slug).work_rules
     assert work is not None
     assert work.time_supplements is not None
     supplements = work.time_supplements
     bands = {
-        b.code: (str(b.rate.value_at(date(2026, 6, 1))), b.hour_threshold_per_week)
+        b.code: (str(b.rate.value_at(day)), b.hour_threshold_per_week)
         for b in supplements.overtime_bands
     }
     bands.update({
-        b.code: (str(b.rate.value_at(date(2026, 6, 1))), None)
-        for b in supplements.supplement_bands
+        b.code: (str(b.rate.value_at(day)), None) for b in supplements.supplement_bands
     })
     return bands
 
@@ -142,6 +143,6 @@ def test_ortofrutticoli_rates_of_articles_48_to_55() -> None:
 
 def test_studi_rest_day_takes_the_premium_alone() -> None:
     """Studi art. 97 F: the hours on the rest day take the 30% premium alone."""
-    rates = _rates("studi-professionali-confprofessioni")
+    rates = _rates("studi-professionali-confprofessioni", date(2026, 12, 4))
     assert rates["STUDI_RIPOSO"] == ("0.30", None)
     assert rates["STUDI_FESTIVO"] == ("0.30", None)

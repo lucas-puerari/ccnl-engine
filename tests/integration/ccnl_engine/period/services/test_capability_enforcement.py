@@ -111,7 +111,7 @@ class TestOrdinaryMonth:
             ("irpef", CapabilityScope.APPLICABLE),
             ("somma_esente", CapabilityScope.APPLICABLE),
             ("overtime", CapabilityScope.NOT_APPLICABLE),
-            ("family_deductions", CapabilityScope.APPLICABLE),
+            ("family_deductions", CapabilityScope.NOT_APPLICABLE),
             (_RESIDUAL_LEAVE, CapabilityScope.NOT_APPLICABLE),
             ("inail", CapabilityScope.NOT_APPLICABLE),
             ("contribution_exemption", CapabilityScope.NOT_APPLICABLE),
@@ -121,10 +121,7 @@ class TestOrdinaryMonth:
     def test_scope_of_each_capability(
         self, feature: str, scope: CapabilityScope
     ) -> None:
-        """Core stages apply; events and unsupported ones do not.
-
-        The family applies undeclared too: it is decided as none, with a notice.
-        """
+        """Core stages apply; events, unsupported and absent facts do not."""
         report = calculate_period(
             _req(), repo=bundled_repository(), resolver=bundled_policies()
         ).capability_report

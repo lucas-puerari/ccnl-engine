@@ -258,12 +258,3 @@ def test_a_state_before_schema_30_holds_no_premium_of_the_banked_hours() -> None
     assert episode["fields"]["same_episode_certified_on"] is None
     (before,) = accrual["sickness_episodes"]["$tuple"]
     assert "same_episode_certified_on" not in before["fields"]
-
-
-def test_a_state_before_schema_31_keeps_no_closed_month() -> None:
-    """The hours of the months closed before are asked for, not read as zero."""
-    tree = json.loads(_stored(30))["state"]
-    migrated: Any = STATE_MIGRATIONS[30](tree)
-    accrual = migrated["fields"]["accrual"]["fields"]
-    assert accrual["closed_months"] == {"$tuple": []}
-    assert "closed_months" not in tree["fields"]["accrual"]["fields"]

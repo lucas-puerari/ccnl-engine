@@ -95,15 +95,15 @@ def _new(*, month: int = 3, **facts: Any) -> dict[str, Any]:  # noqa: ANN401
 def test_the_four_tranches_of_art_140(
     level: str, before: str, steps: tuple[str, ...]
 ) -> None:
-    """Each minimo is the one before it and its increase."""
+    """The four original tranches precede the four separately tested renewal ones."""
     periods = load_ccnl(_CCNL).level_by_code(level).base_salary.periods
     expected, total = [], Decimal(before)
     for step in steps:
         total += Decimal(step)
         expected.append(total)
 
-    assert [p.value for p in periods] == expected
-    assert [p.valid_from for p in periods] == [
+    assert [p.value for p in periods[:4]] == expected
+    assert [p.valid_from for p in periods[:4]] == [
         date(2024, 3, 1),
         date(2024, 10, 1),
         date(2025, 10, 1),

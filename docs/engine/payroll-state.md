@@ -338,9 +338,10 @@ percentage is chosen on that income "rapportato all'intero anno" (c. 5),
 (€2,000 in 62 days: 5.3%, €106). The 20,000 EUR limit applies to the
 reddito complessivo: the employment income plus the income beyond this
 employment that `current_year` states (`CurrentYearTaxFacts`, net of the
-main dwelling as c. 9 requires). Other income can only raise it, so it
-matters only while an amount is due: without `current_year` such a run takes
-it as zero and carries the notice `somma_esente_income_undeclared`. With employment income of other employers the
+main dwelling as c. 9 requires). Other income can only raise it, so only a
+run with an amount due needs it: without `current_year` such a run carries
+the `incomplete` issue `somma_esente_income_unknown` and a `missing_fact
+current_year` blocker. With employment income of other employers the
 percentage is still taken on the income of this employer, and the run
 carries the `provisional` issue `somma_esente_band_assumed`.
 Its entitlement is verified at the conguaglio, the last withholding slot

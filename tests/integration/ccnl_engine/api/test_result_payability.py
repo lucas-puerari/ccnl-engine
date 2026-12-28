@@ -140,8 +140,7 @@ def test_incomplete_coverage_is_not_payable() -> None:
     }
     assert [i.code for i in result.issues] == [
         "leave_history_unknown",
-        "family_undeclared",
-        "somma_esente_income_undeclared",
+        "somma_esente_income_unknown",
     ]
     assert result.is_payable is False
     assert gaps == {"termination_residual_leave": "unresolved"}
@@ -318,6 +317,32 @@ def test_unknown_surtax_table_is_not_an_amount() -> None:
         decision.reason_code,
     ) in _blocker_keys(result)
     assert result.is_payable is False
+
+
+def test_unknown_family_is_not_an_empty_family() -> None:
+    """Metalmeccanico C3, January 2026, resident in Milan.
+
+    Left unknown, the family cannot rule out the art. 12 TUIR deductions:
+    the result names the requirement; an empty ``FamilyComposition``
+    states that there is no dependant and resolves it.
+    """
+    employment = Employment(
+        ccnl_id=_METALMECCANICO,
+        level_code="C3",
+        category=WorkerCategory.IMPIEGATO,
+        seniority=new_hire(),
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    resident = PeriodFacts(regione="IT-25", comune_belfiore="F205")
+    unresolved = (
+        BlockerCode.REQUIREMENT_UNRESOLVED,
+        "family_deductions",
+        "facts.family_composition",
+    )
+
+    assert unresolved in _blocker_keys(_january(employment, resident))
+    assert unresolved not in _blocker_keys(_january(employment, _MILAN_NO_DEPENDANT))
 
 
 def test_household_employer_needs_no_residence() -> None:

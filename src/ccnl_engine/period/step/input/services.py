@@ -93,7 +93,7 @@ def variable_events(
             var_pay.fringe_benefit,
             var_pay.year,
             with_children=_children_within_limit(ctx),
-            missing_fact=OWN_INCOME,
+            missing_fact=None if request.family_composition is None else OWN_INCOME,
         ),
         opening_fringe_ytd=opening.cash.fringe.value,
         opening_fringe_taxed=opening.cash.fringe.taxed,
@@ -128,14 +128,12 @@ def _children_within_limit(ctx: RunContext) -> bool | None:
     Only a run with a fringe benefit loads the art. 12 rules.
 
     Returns:
-        ``None`` without a fringe benefit or with a child of unknown income and
-        none within the limit; ``False`` without a declared child.
+        ``None`` without a fringe benefit or a family composition, or with a
+        child of unknown income and none within the limit; ``False`` without one.
     """
     family, events = ctx.request.family_composition, ctx.request.events
-    if not any(isinstance(e, FringeEvent) for e in events):
+    if family is None or not any(isinstance(e, FringeEvent) for e in events):
         return None
-    if family is None:
-        return False
     children = [
         d for d in family.dependents if d.relationship is DependentRelationship.CHILD
     ]

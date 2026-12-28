@@ -48,6 +48,6 @@ def serious_rate(treatment: YearTreatment, day: date, count: int) -> Decimal | N
         return None
     window = treatment.window
     paid_count = treatment.window_days(window, day) if window is not None else count
-    bands = treatment.rules.serious_day_bands
+    bands = treatment.rules.in_force(day).serious_day_bands
     band = next((b for b in bands if b.holds(paid_count)), None)
     return None if band is None else band.integration_rate

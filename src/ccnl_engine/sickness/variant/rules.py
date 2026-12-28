@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus, IssueCause
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.inputs import Permanent
+from ccnl_engine.sickness.integration.models import SicknessRules, SicknessRulesChange
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
@@ -16,7 +17,6 @@ if TYPE_CHECKING:
     from ccnl_engine.employer.inputs import EmployerProfile
     from ccnl_engine.employment.category.models import WorkerCategory
     from ccnl_engine.run.types import PeriodId
-    from ccnl_engine.sickness.integration.models import SicknessRules
 
 __all__ = [
     "section_issue",
@@ -71,7 +71,8 @@ def with_sickness_in_force(
 
     Every rule of the CCNL, general, by category and of the apprentices,
     becomes the one of its dated changes in force on the last day of the
-    month, so the month an agreement takes effect in has the new rules
+    month, retaining earlier serious-day bands for days before a change;
+    the month an agreement takes effect in has the new rules
     (:meth:`~ccnl_engine.sickness.integration.models.SicknessRules.in_force`),
     before the employer's counting and the worker's kind select among them.
 
@@ -105,20 +106,46 @@ def with_sickness_in_force(
         monthrange(period_id.year, period_id.month)[1],
     )
     update = {
-        "sickness_rules": None if rules is None else rules.in_force(day),
-        "apprentice_sickness_rules": (
-            None if apprentice is None else apprentice.in_force(day)
-        ),
+        "sickness_rules": _dated_rules(rules, day),
+        "apprentice_sickness_rules": _dated_rules(apprentice, day),
         "sickness_rules_by_category": {
-            k: r.in_force(day) for k, r in by_category.items()
+            k: _dated_rules(r, day) for k, r in by_category.items()
         },
-        "sickness_rules_by_level": {k: r.in_force(day) for k, r in by_level.items()},
+        "sickness_rules_by_level": {
+            k: _dated_rules(r, day) for k, r in by_level.items()
+        },
         "apprentice_sickness_rules_by_category": {
-            k: r.in_force(day)
+            k: _dated_rules(r, day)
             for k, r in work.apprentice_sickness_rules_by_category.items()
         },
     }
     return ccnl.model_copy(update={"work_rules": work.model_copy(update=update)})
+
+
+def _dated_rules(rules: SicknessRules | None, day: date) -> SicknessRules | None:
+    """Select monthly rules, retaining dated serious-day bands when they change.
+
+    Returns:
+        The monthly rule, with its prior dated serious bands available for
+        a sickness crossing a mid-month change; unchanged otherwise.
+    """
+    if rules is None:
+        return None
+    selected = rules.in_force(day)
+    if not any(
+        change.rules.serious_day_bands != rules.serious_day_bands
+        for change in rules.changes
+    ):
+        return selected
+    base = rules.model_copy(update={"changes": ()})
+    return selected.model_copy(
+        update={
+            "changes": (
+                SicknessRulesChange(valid_from=date.min, rules=base),
+                *rules.changes,
+            )
+        }
+    )
 
 
 def with_sickness_variant(

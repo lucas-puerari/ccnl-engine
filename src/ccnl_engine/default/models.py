@@ -49,15 +49,12 @@ class FactEnforcement(StrEnum):
             ``requirement_unresolved`` blocker.
         REPORTED: The run raises a ``missing_fact`` issue or an input
             error naming the fact when the capability needs it.
-        NOTICED: The run takes the default and, where the fact could change
-            its amounts, carries a notice naming it: it stays payable.
         PENDING: Not honoured yet: the default selects a branch of the
             capability without a blocker.
     """
 
     REQUIREMENT = "requirement"
     REPORTED = "reported"
-    NOTICED = "noticed"
     PENDING = "pending"
 
 

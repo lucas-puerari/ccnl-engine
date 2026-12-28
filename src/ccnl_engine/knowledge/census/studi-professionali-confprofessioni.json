@@ -1692,6 +1692,321 @@
       "remediation": "Recheck arts. 110 c. 2 and 113 (PDF pp. 101-111) when the text changes."
     },
     {
+      "id": "renewal_bereavement_assembly",
+      "institute": "paid_leave",
+      "variant": "bereavement_assembly",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 102, 109, 19 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.33",
+      "calculation": "paid_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Arts. 102 and 109 (p. 13), art. 19 bis (pp. 6-7), Annex C art. 10 (p. 19): three working days for a bereavement up to the third degree, within seven days, two events a calendar year; for student workers the days of the exams and the two working days before; 12 yearly hours of assembly in units above 15 employees and one more hour on violence. They leave the monthly pay whole: no line of their own. The caller checks the limits and states the pay of an assembly held outside the working hours.",
+      "links": {}
+    },
+    {
+      "id": "renewal_disability_protection",
+      "institute": "sickness",
+      "variant": "disabled_360_pay_300",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 120-121"
+      },
+      "discriminant": "documented intensive support and direct attribution; protected and paid thresholds",
+      "rule": "work_rules.sickness_rules.changes[0].rules.disability_extension",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"
+      ],
+      "remediation": "Arts. 120-121, pp. 14-15: protection is for workers non in prova. Certified intensive-support disability without directly attributable illness reaches 270 days under art. 120 c. 2 c); only directly attributable illness reaches 360 days of protection and 300 of pay. Recheck the signed clause on source changes."
+    },
+    {
+      "id": "renewal_eeg_june",
+      "institute": "base_salary",
+      "variant": "eeg_2029",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 3 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.equalisation_element",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_eeg_text.py::test_first_june_and_the_old_date"
+      ],
+      "remediation": "Recheck the signed clause on source changes."
+    },
+    {
+      "id": "renewal_first_third_apprentices",
+      "institute": "base_salary",
+      "variant": "dual_apprentice_cohorts",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 28 and Annex B"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "src/ccnl_engine/knowledge/agreement/studi-professionali-confprofessioni.json#dual_apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_renewal_dual_text.py::test_first_level_old_and_new_cohorts",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_renewal_dual_text.py::test_third_level_old_and_new_cohorts",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_studi_renewal_dual_text.py::test_short_practical_placement_halves"
+      ],
+      "remediation": "Recheck the signed-before dual cohorts against Annex B when the agreement changes."
+    },
+    {
+      "id": "renewal_funds_2027",
+      "institute": "bilateral_funds",
+      "variant": "employer_and_worker",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_renewal_funds_text.py::test_contributions_and_in_pay_alternative[2027-1-31-63]"
+      ],
+      "remediation": "Art. 13, p. 3: one enrolment is due for several part-time jobs under this CCNL; monthly contributions are full for part-time workers. Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_ipca_unknown",
+      "institute": "base_salary",
+      "variant": "annual_ipca",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 141 ter"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.27",
+      "calculation": "base_salary",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 141 ter, p. 17: \"Le Parti verificano l’eventuale scostamento\"; \"In caso di scostamento incrementale\". The future check and the amount do not appear in the signed text.",
+      "links": {}
+    },
+    {
+      "id": "renewal_maternity_full",
+      "institute": "maternity_leave",
+      "variant": "full_from_signature",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 113"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.insured_absence.maternity",
+      "calculation": "maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_renewal_maternity_text.py::test_february_leave_before_and_after_signature[2027-1770.37-1542.19-228.18]"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_minimi_2027_2028",
+      "institute": "base_salary",
+      "variant": "four_tranches",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 140"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "levels.base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_minimi_text.py::test_tabular_increase_before_and_after_each_tranche[day0-1726.37]"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_minimum_not_absorbed",
+      "institute": "base_salary",
+      "variant": "superminimo_keeps_the_increase",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 141 bis c. 1"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.minimum_not_absorbed_from",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_superminimo_text.py::test_the_new_tranches_leave_the_superminimo_whole[new-tranche]"
+      ],
+      "remediation": "Art. 141 bis c. 1, p. 16: 'non può essere oggetto di ... assorbimento con altri istituti retributivi': an absorbable superminimo keeps its amount through the tranches from March 2027 (EUR 70.35 a month at level 3). Declared reading.",
+      "links": {}
+    },
+    {
+      "id": "renewal_nonpayment_63",
+      "institute": "bilateral_funds",
+      "variant": "non_adherent",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.health_funds",
+      "calculation": "bilateral_funds",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_studi_renewal_funds_text.py::test_contributions_and_in_pay_alternative[2027-1-31-63]"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_ordinary_night",
+      "institute": "night_shift",
+      "variant": "ordinary_night",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "night_shift",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_ordinary_night_and_sunday_start_at_signature"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_ordinary_sunday",
+      "institute": "holiday_work",
+      "variant": "ordinary_sunday_with_rest",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95 bis"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.supplement_bands",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_ordinary_night_and_sunday_start_at_signature"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_overtime_sunday",
+      "institute": "overtime",
+      "variant": "sunday_from_signing",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_sunday_overtime_by_day_and_at_night"
+      ],
+      "remediation": "Art. 95 (p. 12): 30% by day on a Sunday from 4 December 2026; at night the 50% of the festive night, a declared reading (EUR 2.08 an hour at level 3 over the 30%).",
+      "links": {}
+    },
+    {
+      "id": "renewal_overtime_weekday",
+      "institute": "overtime",
+      "variant": "weekday_from_signing",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 95"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_studi_renewal_hours_text.py::test_weekday_overtime_on_either_side_of_signature"
+      ],
+      "remediation": "Dated amounts checked against the scan.",
+      "links": {}
+    },
+    {
+      "id": "renewal_sick_extra_ninety",
+      "institute": "sickness",
+      "variant": "serious_270_full",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 120-121"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_studi_renewal_sickness_text.py::test_extra_illness_day_before_and_after_signature"
+      ],
+      "remediation": "Arts. 120-121, pp. 14-15: the further 90 days of a serious illness are paid at 100% from 4 December 2026, 70% before (EUR 20.43 a day at level 3).",
+      "links": {}
+    },
+    {
+      "id": "renewal_sickness_december_boundary",
+      "institute": "sickness",
+      "variant": "signing_month_boundary",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Transitional paragraph 1"
+      },
+      "discriminant": "sick day before or after 4 December 2026",
+      "rule": "work_rules.sickness_rules.changes",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"
+      ],
+      "remediation": "Recheck the signed clause on source changes."
+    },
+    {
+      "id": "renewal_tfr_istat_deadline",
+      "institute": "tfr",
+      "variant": "publication_trigger",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 149"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "coverage.notes.32",
+      "calculation": "tfr",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 149, p. 18: \"In caso di ritardo dovuto a cause non imputabili al lavoratore\" and \"non oltre 30 giorni dalla pubblicazione\". Interest is due only for a delay not attributable to the worker, from that deadline. The external publication date is not printed; no interest due date can be computed without it.",
+      "links": {}
+    },
+    {
+      "id": "renewal_welfare_august",
+      "institute": "base_salary",
+      "variant": "welfare_2027",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13 ter"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.welfare_credit",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_welfare_text.py::test_first_august_and_exclusions"
+      ],
+      "remediation": "Art. 13 ter c. 4, pp. 5-6: on 31 July unpaid and unindemnified leave excludes the worker from the whole EUR 120; August credit is EUR 0. Recheck the signed clause on source changes."
+    },
+    {
       "id": "safety_fund_not_applicable_with_internal_rls",
       "institute": "safety_fund",
       "variant": "not_applicable_with_internal_rls",
@@ -1889,6 +2204,106 @@
         "tests/mutation/ccnl_engine/sickness/cumulation/year/test_serious_illness.py::test_studi_serious_month_nine_vs_ordinary"
       ],
       "remediation": "Recheck art. 121 (PDF p. 117) when the text changes."
+    },
+    {
+      "id": "studi_disability_comporto_360",
+      "institute": "sickness",
+      "variant": "all_studi_disability_comporto_360",
+      "discriminant": "certified intensive-support disability and directly attributable sickness",
+      "rule": "work_rules.sickness_rules.changes[0].rules.disability_extension",
+      "calculation": "sickness",
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Arts. 120-121"
+      }
+    },
+    {
+      "id": "studi_eeg_june_2029",
+      "institute": "base_salary",
+      "variant": "all_studi_eeg_june_2029",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "parameters.equalisation_element",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_eeg_text.py::test_first_june_and_the_old_date"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 3 bis"
+      }
+    },
+    {
+      "id": "studi_ipca_2027_unpublished",
+      "institute": "base_salary",
+      "variant": "all_studi_ipca_2027_unpublished",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "IPCA-NEI annual check (Art. 141 ter, signed renewal p. 17): first check by June 2027, increases from the month after the actual check. No adjustment amounts are printed. From July 2027, the minima are projections with the printed tranches only; any later IPCA increase is not included. Signed text: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "not_applicable",
+      "remediation": "Art. 141 ter, p. 17: \"Le Parti verificano l’eventuale scostamento\"; \"In caso di scostamento incrementale\". The future check and the amount do not appear in the signed text.",
+      "links": {},
+      "scenarios": [],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 141 ter"
+      }
+    },
+    {
+      "id": "studi_sickness_december_boundary",
+      "institute": "sickness",
+      "variant": "all_studi_sickness_december_boundary",
+      "discriminant": "serious sick day before or after 4 December 2026",
+      "rule": "work_rules.sickness_rules.changes",
+      "calculation": "sickness",
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_studi_renewal_dated_sickness_text.py::test_day_before_and_day_of_signature_in_the_same_illness"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Transitional paragraph 1"
+      }
+    },
+    {
+      "id": "studi_tfr_istat_deadline",
+      "institute": "tfr",
+      "variant": "all_studi_tfr_istat_deadline",
+      "discriminant": "applies_when.trigger = run",
+      "rule": "TFR late-payment interest remains reference rate plus two points, but the 30-day deadline now runs from publication of the ISTAT index for the termination month, not termination day. The current field still measures the old 30 days from termination. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "not_applicable",
+      "remediation": "Art. 149, p. 18: \"non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo [...] relativo al mese di cessazione\". The date of the external publication is not printed; no interest due date can be computed without it.",
+      "links": {},
+      "scenarios": [],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 149"
+      }
+    },
+    {
+      "id": "studi_welfare_august_2027",
+      "institute": "base_salary",
+      "variant": "all_studi_welfare_august_2027",
+      "discriminant": "applies_when.trigger = owed",
+      "rule": "parameters.welfare_credit",
+      "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_welfare_text.py::test_first_august_and_exclusions"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13 ter"
+      }
     },
     {
       "id": "sunday_holiday_holiday_work",

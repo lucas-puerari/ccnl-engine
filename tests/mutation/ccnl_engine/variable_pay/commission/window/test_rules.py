@@ -8,10 +8,8 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from ccnl_engine.balance.models import PeriodState
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.run.types import PeriodId
 from ccnl_engine.variable_pay.commission.inputs import CommissionFacts
 from ccnl_engine.variable_pay.commission.window.rules import (
     Window,
@@ -54,16 +52,7 @@ def _request(
 ) -> PeriodCalculationRequest:
     return cast(
         "PeriodCalculationRequest",
-        SimpleNamespace(
-            level_code=level,
-            commission=facts,
-            events=events,
-            roles=roles,
-            period_id=PeriodId(2026, 3),
-            run=None,
-            employment_period=None,
-            opening_state=PeriodState.zero(),
-        ),
+        SimpleNamespace(level_code=level, commission=facts, events=events, roles=roles),
     )
 
 

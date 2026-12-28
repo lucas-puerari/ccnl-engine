@@ -188,15 +188,8 @@ class TestCurrentYearFacts:
         assert self._december_decision(plan) is CalculationStatus.FINAL
 
     def test_competence_year_facts_of_another_tax_year_are_not_used(self) -> None:
-        """The 2026 facts do not count for 2027: undeclared, with the notice."""
+        """Without 2027 facts the 2026 ones of the competence year do not count."""
         plan = TaxYearPlan(
             tax_year=2027, competence_years=(_plan(family=self._SPOUSE),)
         )
-        (result,) = calculate_tax_year(
-            plan, repo=_REPO, resolver=bundled_policies()
-        ).period_results
-        (decision,) = [
-            d for d in result.decisions if d.capability == "family_deductions"
-        ]
-        assert decision.reason_code == "no_other_income_declared"
-        assert "family_income_undeclared" in {n.code for n in result.notices}
+        assert self._december_decision(plan) is CalculationStatus.PROVISIONAL

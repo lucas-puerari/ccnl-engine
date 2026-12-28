@@ -63,11 +63,11 @@ class CurrentYearTaxFacts:
     The somma esente of L. 207/2024 art. 1 c. 4 adds the exempt share of
     the impatriati and researcher regimes (c. 9), ``exempt_regime_income``.
 
-    Every amount is required: no other income is stated with zeros (see
-    :meth:`employment_only`).  Without these facts the worker declared nothing,
-    and the employer counts this employment alone (art. 23 cc. 2 and 4 DPR
-    600/1973): a run whose family deductions, credits or contributions could
-    depend on other income is payable and carries a notice.
+    Every amount is required: declaring no other income is a fact, stated
+    with zeros (see :meth:`employment_only`).  Without these facts the
+    reddito complessivo is unknown, and a run whose family deductions depend
+    on it is not payable; so is a run whose contributions could depend on
+    the INPS base of other employments, unless the opening state states it.
 
     Attributes:
         tax_year: The tax year the income belongs to.  Facts of another

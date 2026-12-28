@@ -40,7 +40,7 @@ def equalisation_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
     owed = [
         e
         for e in owed_elements(request, ctx.contract.ccnl, ctx.run_kind)
-        if served(e, request)
+        if served(e, request, ctx.run_kind)
     ]
     return (
         _pay_above(owed, ctx),

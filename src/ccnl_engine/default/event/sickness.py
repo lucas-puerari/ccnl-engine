@@ -75,6 +75,13 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "certificate for a listed grave pathology, certified L. 68/99 civil "
         "disability, or certified life-saving therapy related to either condition)"
     ),
+    "SicknessEpisode.intensive_support_disability_illness": requires_fact(
+        "sickness",
+        "event.intensive_support_disability_illness",
+        FactEnforcement.REPORTED,
+        "without certification of intensive support and direct attribution, "
+        "the ordinary limits apply; qualifying days may need adjustment",
+    ),
     "SicknessEpisode.excluded_comporto_days": absence_is_fact("every sick day counts"),
     "SicknessEpisode.convalescence": requires_fact(
         "sickness",

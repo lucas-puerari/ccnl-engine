@@ -197,16 +197,13 @@ def test_no_province_leaves_the_run_provisional() -> None:
         "PeriodFacts.work_province"
     )
     assert issue.blocks is False
-    assert issue in result.notices
+    assert result.notices == (issue,)
     assert _territorial_blockers(result) == set()
     milano = _run("IT-MI")
     assert set(result.blockers) == set(milano.blockers)
     assert result.is_payable is milano.is_payable
-    (notice,) = (
-        n
-        for n in json.loads(result_to_json(result))["derived"]["notices"]["$tuple"]
-        if "work_province_unknown" in json.dumps(n)
-    )
+    (notice,) = json.loads(result_to_json(result))["derived"]["notices"]["$tuple"]
+    assert '"work_province_unknown"' in json.dumps(notice)
     assert '"blocks": false' in json.dumps(notice)
 
 

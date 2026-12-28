@@ -11,7 +11,6 @@ from ccnl_engine.employment.fact.inputs import PublicEndOfService
 from ccnl_engine.employment.inputs import Apprentice
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.ledger.models import AccountKind
-from ccnl_engine.limitation.types import ResultTotal
 from ccnl_engine.pay_item.rounding.policies import money
 from ccnl_engine.pay_item.services import _ZERO
 
@@ -161,8 +160,6 @@ class TfrAccrual:
                 ),
                 status=CalculationStatus.PROVISIONAL,
                 fact="tfr_treasury_fund",
-                # Only the employer's art. 10 D.Lgs. 252/2005 reductions change.
-                totals=frozenset({ResultTotal.EMPLOYER_COST}),
             ),
         )
 

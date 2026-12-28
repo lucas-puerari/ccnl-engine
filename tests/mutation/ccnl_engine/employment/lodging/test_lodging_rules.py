@@ -219,12 +219,7 @@ def _cash(result: PeriodResult) -> dict[str, Decimal]:
 
 
 def _notice_codes(result: PeriodResult) -> set[str]:
-    """Return the notices of the lodging alone.
-
-    Returns:
-        The codes, without those of what the worker did not declare.
-    """
-    return {n.code for n in result.notices if n.code.startswith("service_lodging")}
+    return {n.code for n in result.notices}
 
 
 _WINTER = frozenset({1, 2, 3, 11, 12})

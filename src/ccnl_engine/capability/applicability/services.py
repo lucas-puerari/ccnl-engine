@@ -23,6 +23,7 @@ __all__ = ["FACT_READERS", "absent_facts"]
 FACT_READERS: Mapping[str, Callable[[PeriodCalculationRequest], object]] = {
     "facts.regione": lambda request: request.regione,
     "facts.comune_belfiore": lambda request: request.comune_belfiore,
+    "facts.family_composition": lambda request: request.family_composition,
 }
 
 

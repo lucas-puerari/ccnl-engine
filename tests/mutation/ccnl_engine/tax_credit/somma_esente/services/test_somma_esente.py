@@ -208,15 +208,14 @@ class TestBeforeTheConguaglio:
 
         assert outcome.issues == ()
 
-    def test_undeclared_income_beyond_the_employment_is_a_notice(self) -> None:
+    def test_unknown_income_beyond_the_employment_is_a_missing_fact(self) -> None:
         """Other income may remove the entitlement (c. 4): current_year is named."""
         outcome = _resolve(Decimal(1200), _opening(), closed=0, current_year=None)
 
         (issue,) = outcome.issues
-        assert issue.code == "somma_esente_income_undeclared"
-        assert issue.status is CalculationStatus.FINAL
+        assert issue.code == "somma_esente_income_unknown"
+        assert issue.status is CalculationStatus.INCOMPLETE
         assert issue.fact == "current_year"
-        assert not issue.blocks
 
     def test_income_facts_of_another_year_are_not_used(self) -> None:
         """Facts of 2025 do not state the reddito complessivo of 2026."""
