@@ -3319,11 +3319,13 @@
         "section": "Art. 45"
       },
       "discriminant": "hourly_divisors_173_156",
-      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.hourly_divisor",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.week_divisors",
       "calculation": "working_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 173 only; implement separate 156 divisor for 6x6 and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_six_by_six_divisor_text.py::test_a_six_by_six_hour_uses_156_not_173"
+      ],
+      "remediation": "Art. 45: test covers 36-hour 6x6 night premium; treatment of hours past 40 and 36-hour five-day arrangements remains open."
     },
     {
       "id": "working_time_impiegati_interruption_full",

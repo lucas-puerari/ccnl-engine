@@ -3249,7 +3249,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "70eef75fa611106804b962ddaef2fd91caca631c63d0a0363a1ba9533ec8ef10",
+    "source_hash": "d2e1590539a8b48e855d2e0b3e62644dda3a9b17d8af4f0a93abe266d4f63c8d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4026,6 +4026,39 @@
               "verified_at": "2026-11-28T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-28-ai-tessile-smi"
+            }
+          }
+        }
+      ],
+      "hourly_divisor_weekly_hours": "40",
+      "week_divisors": [
+        {
+          "weekly_hours": "36",
+          "divisor": "156",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "67",
+              "section": "Art. 45 - Determinazione della retribuzione oraria",
+              "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173. Nei sistemi di orario basati su turni di 6 ore (6x6) la retribuzione oraria per le ore fino alla 40.a settimanale si ottiene dividendo la retribuzione mensile per 156."
+            },
+            "transformation": "For a worker whose full-time schedule is six days of six hours (36 hours weekly), divide monthly pay by 156 for hourly payments up to the fortieth hour; the ordinary 40-hour week uses 173. A 36-hour five-day schedule is not identified by the signed clause.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:47:02+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:47:02+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-six-day-divisor"
             }
           }
         }
@@ -6965,6 +6998,27 @@
         ],
         "findings": [
           "The signed tenure thresholds are strictly over ten and eighteen years. An employed clerk with fourteen calendar days in March receives a full monthly twelfth."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-six-day-divisor",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:47:02+01:00: art. 45 six-by-six hourly coefficient, signed 2022 p. 67.",
+        "independence": "same_process",
+        "checked": [
+          "census.working_time_hourly_divisors_173_156"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Six-by-six uses 156 through the fortieth weekly hour; ordinary forty-hour workers retain 173. The six-day full-time schedule is caller-stated."
         ]
       }
     ]
