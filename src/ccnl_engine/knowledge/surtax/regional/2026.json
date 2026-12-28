@@ -899,8 +899,7 @@
     "effective_until": "2026-12-31",
     "published_at": "2026-09-27",
     "source": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/addregirpef/sceltaregione.htm",
-    "verification_status": "unverified",
-    "source_hash": "2c0921fe401ef1ece85cfac7e43d5eda391a0b2914b306aecca2c776e40b71b1",
+    "source_hash": "bb7bdd0176fb41b54d30df863b3f5fd74fbfdc10fdcf25956f768dfd4850f77f",
     "source_type": "official_primary"
   },
   "provenance": {

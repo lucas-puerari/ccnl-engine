@@ -45,7 +45,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~1k"
+    "workers_estimate": "3759"
   },
   "coverage": {
     "notes": [
@@ -103,8 +103,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2374,8 +2373,7 @@
     "effective_from": "2023-12-21",
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
-    "verification_status": "unverified",
-    "source_hash": "9675a6642c51f9192211e63cc57573fe46d544057b8857a4abdca510cbcf2fc7",
+    "source_hash": "0ccd5c2a372c126f78adb16a9bc582ec4cf9eff6ab9e7219aab8b94c6847419e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

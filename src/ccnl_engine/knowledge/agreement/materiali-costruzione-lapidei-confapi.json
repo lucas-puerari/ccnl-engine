@@ -79,7 +79,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~5000"
+    "workers_estimate": "12342"
   },
   "coverage": {
     "notes": [
@@ -163,8 +163,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3759,8 +3758,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "verification_status": "unverified",
-    "source_hash": "18f3ce4d5f866fd6f3687a5615408e450fdf209e04cc73cb662398e062c5271f"
+    "source_hash": "fa5869c03b20bd1cf40ffa89dc2a0a914bf1536c148e6ce6de10d9b136071505"
   },
   "work_rules": {
     "insured_absence": {

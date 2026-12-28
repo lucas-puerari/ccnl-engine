@@ -669,7 +669,6 @@ def _ruleset(year: int, version: str, retrieved: str) -> dict[str, str]:
         "published_at": retrieved,
         "source": INDEX_URL,
         "source_hash": "",
-        "verification_status": "unverified",
         "source_type": "official_primary",
     }
 

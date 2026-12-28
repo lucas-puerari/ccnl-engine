@@ -34,7 +34,8 @@
       "extraction_timestamp": "2026-09-12",
       "verification_status": "verified",
       "effective_from": null
-    }
+    },
+    "workers_estimate": "3795"
   },
   "coverage": {
     "notes": [
@@ -121,8 +122,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2626,8 +2626,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
-    "verification_status": "unverified",
-    "source_hash": "f9938fbf6932ca894e84eabe8a9c01091523b9bb5c023c2818ed93df9788e80e"
+    "source_hash": "5f6690a2650b892093ac54a7f3934f4e3b52d64715270b60abd8c9a813431d1b"
   },
   "work_rules": {
     "sickness_rules": {

@@ -1,5 +1,7 @@
 # Sickness: INPS base and episodes
 
+Use these rules to inspect the daily INPS sickness base. For example, the previous month's pay determines RMGG.
+
 The daily pay the INPS share is computed on, how a tier counts its months
 and how a CCNL counts several episodes together. The events, the bands and
 the top-up are in [Work rules](work-rules.md#sickness).
@@ -15,7 +17,8 @@ already pays it on its own.
 
 ## INPS daily base
 
-INPS pays its share on the retribuzione media globale giornaliera (RMGG) of
+RMGG (*retribuzione media globale giornaliera*) is the daily pay base used
+for the INPS sickness indemnity. INPS pays its share on the RMGG of
 the month immediately before the illness (INPS circ. 134368 A.G.O. 14 of 28
 January 1981, point 11; circ. 55 of 4 April 2024, Allegato 1), on the days
 it pays (points 7.2.1 and 7.2.2, read on the reproduction of proia.it: INPS

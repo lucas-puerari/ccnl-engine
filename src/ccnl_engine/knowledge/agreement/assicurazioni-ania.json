@@ -45,7 +45,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~45k"
+    "workers_estimate": "57281"
   },
   "coverage": {
     "notes": [
@@ -19513,8 +19513,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
-    "verification_status": "unverified",
-    "source_hash": "d335ea1b91091045047c9da7f3cfc94736d29dcc115c5595237fac8efac0775c",
+    "source_hash": "f5a9536d1e115d2d57bea9e60e3d46c4579aaf7abbfbb5a3af59458b1d9d4f98",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -203,6 +203,8 @@ class SicknessRules(BaseModel):
     waiting_days_follow_indemnity: bool = False
     seasonal_advanced: bool | None = None
     max_duration_days: int = Field(default=_DEFAULT_MAX_DAYS, ge=1)
+    single_episode_comporto_days: int | None = Field(default=None, ge=1)
+    single_episode_comporto_provenance: RuleProvenance | None = None
     cumulation: SicknessCumulation | None = None
     net_basis: bool = False
     counted_indemnity: CountedIndemnity = CountedIndemnity.WHOLE

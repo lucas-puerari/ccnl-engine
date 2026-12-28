@@ -44,6 +44,8 @@ CI runs this example against the built wheel. A year is not payable until
 the facts it lists in `blockers` are stated:
 [reading a result](https://lucas-puerari.github.io/ccnl-engine/docs/trust/reading-a-result/).
 
+Contributions: [quality and review](https://lucas-puerari.github.io/ccnl-engine/docs/contributing/quality-and-review/). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/ccnl-engine/releases).
+
 ## Limits
 
 - Not legal or tax advice, a payroll provider or a filing service.

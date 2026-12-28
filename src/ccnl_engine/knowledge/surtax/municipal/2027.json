@@ -98858,8 +98858,7 @@
     "effective_until": "2027-12-31",
     "published_at": "2026-12-28",
     "source": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_addcomirpef/download/tabella.htm",
-    "source_hash": "6d49e35f93461e891725bd0b0f55d75b8478bd3cba53ed112de5eb41dcad7d49",
-    "verification_status": "unverified",
+    "source_hash": "724b2050c7571db975a555b720df4260875d7031e3a28d146033cc9e83793c33",
     "source_type": "estimated",
     "provisional": true
   },

@@ -34,10 +34,7 @@ from ccnl_engine.bundle.loaders import resources
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.limitation.loaders import load_engine_limitations
 from ccnl_engine.limitation.scope.models import LimitationTrigger
-from ccnl_engine.provenance.ruleset.models import (
-    RulesetReadiness,
-    VerificationStatus,
-)
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.provenance import rules as payable_rules
 from scripts.provenance.reference_case import check as reference_cases
 from scripts.provenance.reference_case.generated import is_generated
@@ -75,39 +72,11 @@ def _readiness_counts(ccnls: list[CCNL]) -> dict[str, str]:
         Snippets keyed by marker name.
     """
     counts = Counter(c.verification.readiness for c in ccnls)
-    rows = [f"| `{tier.value}` | {counts[tier]} |" for tier in RulesetReadiness]
-    table = "\n".join(["| Readiness | CCNL rulesets |", "|---|---:|", *rows])
-    reviewed = sorted(
-        c.meta.ccnl_id
-        for c in ccnls
-        if c.verification.readiness is RulesetReadiness.REVIEWED
-    )
-    names = ", ".join(f"`{ccnl_id}`" for ccnl_id in reviewed) or "none"
     return {
         "ccnl-total": str(len(ccnls)),
-        "readiness-table": f"\n\n{table}\n\n",
-        "readiness-reviewed": str(len(reviewed)),
-        "readiness-production": str(counts[RulesetReadiness.PRODUCTION]),
-        "readiness-reviewed-list": names,
-    }
-
-
-def _review_record_counts(ccnls: list[CCNL]) -> dict[str, str]:
-    """Count the review records of the ``reviewed`` rulesets.
-
-    Returns:
-        Snippets keyed by marker name.
-    """
-    reviewed = [
-        c.verification
-        for c in ccnls
-        if c.verification.readiness is RulesetReadiness.REVIEWED
-    ]
-    recorded = sum(1 for v in reviewed if v.reviews)
-    confirmed = sum(1 for v in reviewed if v.confidence is VerificationStatus.VERIFIED)
-    return {
-        "reviewed-with-reviewer": str(recorded),
-        "reviewed-confidence-verified": str(confirmed),
+        "readiness-draft": str(counts[RulesetReadiness.DRAFT]),
+        "readiness-ai": str(counts[RulesetReadiness.AI_VERIFIED]),
+        "readiness-human": str(counts[RulesetReadiness.HUMAN_VERIFIED]),
     }
 
 
@@ -198,7 +167,6 @@ def bundle_counts() -> dict[str, str]:
     ccnls = _bundled_ccnls()
     return {
         **_readiness_counts(ccnls),
-        **_review_record_counts(ccnls),
         **_provenance_counts(payable_rules.inventory()),
         **_reference_case_counts(),
         **_limitation_counts(ccnls),

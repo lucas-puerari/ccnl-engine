@@ -37,8 +37,7 @@
     "effective_until": null,
     "published_at": "2026-12-23",
     "source": "D.L. 30 dicembre 1979 n. 663, artt. 1-2 (conv. L. 29 febbraio 1980 n. 33) for the waiting period and the indemnity; INPS circ. 9/1983, 145/1993 and 120/2004 for the 180 days of a calendar year (annual_max_provenance); cover as summarised by Assolombarda, Lavoro a tempo indeterminato - Tutele previdenziali (secondary, read 2026-10-04)",
-    "verification_status": "unverified",
-    "source_hash": "67e43f2d70cbfb91ba852af0f0560effd7f8c2301cdb2c037c7ab4e6999f660f",
+    "source_hash": "e49a7be3e510ca7a9fe3379be6bf0de3ad6a65f1d44d1570e16a24bb07fa4839",
     "source_type": "contracting_party"
   },
   "annual_max_days": 180,

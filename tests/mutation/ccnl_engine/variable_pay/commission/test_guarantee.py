@@ -16,6 +16,7 @@ from ccnl_engine.variable_pay.commission.guarantee import (
     COMMISSION_GUARANTEE,
     with_commission_guarantee,
 )
+from ccnl_engine.variable_pay.commission.models import CommissionGuarantee
 
 _COMMERCIO = load_ccnl("commercio-confcommercio")
 _MARCH = date(2026, 3, 15)
@@ -65,6 +66,17 @@ def test_the_month_is_topped_up_to_105_percent(
     base, paid = _paid(Decimal(fixed), commissions, share)
     assert base == Decimal(fixed)
     assert paid == (None if top_up is None else Decimal(top_up))
+
+
+def test_a_guarantee_of_exactly_the_table_is_allowed_but_less_is_not() -> None:
+    """ASSIV art. 34 guarantees 100%, not the Commercio 105%."""
+    source = load_ccnl("vigilanza-privata-assiv").work_rules
+    assert source is not None
+    assert source.commission_guarantee is not None
+    clause = source.commission_guarantee
+    assert clause.share == Decimal(1)
+    with pytest.raises(ValueError, match="greater than or equal to 1"):
+        CommissionGuarantee(share=Decimal("0.99"), provenance=clause.provenance)
 
 
 def test_an_extra_month_pays_the_fixed_part_without_top_up() -> None:

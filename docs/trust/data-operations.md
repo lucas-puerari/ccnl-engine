@@ -11,12 +11,11 @@ Every CCNL ruleset is classified by two orthogonal signals:
 
 | Signal | Field | Values | Meaning |
 |---|---|---|---|
-| Readiness | `verification.readiness` | `exploratory` / `reviewed` / `production` | The use context a recorded review clears the ruleset for (the reviews are AI reviews today); public as `RulesetAssurance.readiness`, enforced in `operational` mode |
-| Verification | `verification.confidence` | `unverified` / `verified` / `needs_review` | File-level review state; public as `RulesetAssurance.confidence`, which flags a `reviewed` or `production` tier without `verified` confidence |
+| Readiness | `verification.readiness` | `draft` / `ai_verified` / `human_verified` | Who checked the values; public as `RulesetAssurance.readiness`, enforced in `operational` mode |
 | Rule provenance | `provenance.status` on each payable rule | `verified` / `derived` / `assumed` / `missing` | How far each value is backed by its source; `assumed` or `missing` makes a result that reads it not payable, `missing` also `incomplete` (see [Provenance](what-is-verified.md)) |
 
-See [Readiness](what-is-verified.md) for promotion criteria between tiers and the
-current classification of each contract.
+See [the three levels](what-is-verified.md#the-three-levels) and the
+[promotion criteria](../contributing/quality-and-review.md#promotion-criteria).
 
 ---
 
@@ -37,7 +36,7 @@ affected salary table values.
 
 ### Owners and next reviews
 
-Each `reviewed` or `production` CCNL names an owner (`verification.owner`),
+Each verified CCNL names an owner (`verification.owner`),
 who monitors its renewals and the INPS and tax rules of its sector within
 the windows above, and the date of its next review
 (`verification.review_due`), after its last review: the evidence gate of
@@ -95,8 +94,7 @@ that never instituted the surtax.
 4. Spot-check a few changed rows, and the largest cities, against the MEF
    page of each municipality
    (`.../nuova_addcomirpef/risultato.htm?lista=1&r=1&pagina=<region>.htm&pr=<province>&cc=<code>&anno=<year>`).
-5. Regenerate the docs (`gen_contract_pages.py`, `gen_trust_counts.py`,
-   `gen_capability_matrix.py`) and run the quality gates.
+5. Regenerate the pages (`uv run python scripts/documentation/contract_page/generate.py`, `uv run python scripts/documentation/trust_count/generate.py` and `uv run python scripts/documentation/capability_matrix/generate.py`) and run the quality gates.
 
 **Cases the build handles.**
 
@@ -144,7 +142,7 @@ substitute tax rule changes (table below).
 
 | When | Task |
 |---|---|
-| First week of each month | Rebuild `surtax/municipal/<year>.json` of the current year from the MEF list (see [Refreshing the municipal surtax table](#refreshing-the-municipal-surtax-table)). 2026: built on 7 and 14 October (`2026.4`, `2026.5`) and 11 December (`2026.6`: 462 more municipalities with an applicable 2026 delibera, 47 bracket, 36 threshold and 15 category-exemption changes against 14 October; the provisional 2027 copy rebuilt from it); the final build of 2026 on 28 December (`2026.8`): 8 bracket and 5 threshold changes against 11 December. |
+| First week of each month | Rebuild `surtax/municipal/<year>.json` of the current year from the MEF list (see [Refreshing the municipal surtax table](#refreshing-the-municipal-surtax-table)). Record the date and source of the last completed build. |
 | After 20 December | Consolidate the municipal table of the year: the MEF list closes on 20 December, so every row of a later build is final; then rebuild the provisional copy of the next year. 2026: done on 28 December. |
 | Mid-January | Insert the ISTAT FOI index (without tobacco) of December of the previous year in `severance/revaluation/<year>.json` (`december` is `null` until then): every December run with a TFR fund to revalue is blocked without it (art. 2120 c. 4 c.c.). |
 | After the budget law and the INPS circulars of the year | Build the `<year>-<sector>.json` tax and INPS files, the somma esente, family deductions, variable pay, surtax and TFR revaluation files of the year, each record with its own source; drop the `provisional` flag of each, and resolve `provisional_ruleset` when no provisional ruleset is left. |
@@ -179,8 +177,7 @@ as percentage points for rate changes (INPS, IRPEF). This makes it possible
 to assess the economic impact of a knowledge-base update without running
 simulations.
 
-Programmatic consumers can watch GitHub releases or compare two dates of a
-CCNL with the rules diff of the engine.
+Programmatic consumers can compare the versions of the bundle they install.
 
 ---
 

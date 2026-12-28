@@ -59,27 +59,17 @@ def test_regime_without_citation_is_demoted() -> None:
     assert data["notte"] == {"source_status": "assumed", "source": {"section": "c. 10"}}
 
 
-def test_cleared_readiness_needs_verified_confidence_and_no_weak_rule() -> None:
-    """Only a CCNL whose data backs the review keeps its tier."""
-    backed = {"verification": {"readiness": "reviewed", "confidence": "verified"}}
-    assert not demote_readiness(backed, weak_rules=0)
+def test_verified_readiness_drops_to_draft_for_weak_rules() -> None:
+    """Both verified levels fall to draft when payable rules are weak."""
+    for tier in ("ai_verified", "human_verified"):
+        backed = {"verification": {"readiness": tier}}
+        assert not demote_readiness(backed, weak_rules=0)
+        weak = {"verification": {"readiness": tier, "owner": "owner"}}
+        assert demote_readiness(weak, weak_rules=1)
+        assert weak["verification"] == {"readiness": "draft", "owner": "owner"}
     assert not demote_readiness({"verification": None}, weak_rules=3)
     assert not demote_readiness({"verification": {}}, weak_rules=3)
-    weak = {
-        "verification": {
-            "readiness": "reviewed",
-            "confidence": "verified",
-            "owner": "owner",
-        }
-    }
-    assert demote_readiness(weak, weak_rules=1)
-    assert weak["verification"] == {
-        "readiness": "exploratory",
-        "confidence": "verified",
-        "owner": "owner",
-    }
-    unverified = {"verification": {"readiness": "production", "confidence": "high"}}
-    assert demote_readiness(unverified, weak_rules=0)
+    assert not demote_readiness({"verification": {"readiness": "draft"}}, weak_rules=3)
 
 
 def _write(path: Path, data: dict[str, Any]) -> None:
@@ -104,7 +94,7 @@ def test_main_rewrites_and_rehashes_only_what_it_demotes(
         ccnl,
         {
             "ruleset": {"source_type": "estimated"},
-            "verification": {"readiness": "reviewed", "confidence": "verified"},
+            "verification": {"readiness": "ai_verified"},
             "parameters": {"accrual_rule": {"provenance": _derived()}},
         },
     )
@@ -115,7 +105,7 @@ def test_main_rewrites_and_rehashes_only_what_it_demotes(
     main(tmp_path)
     data = json.loads(ccnl.read_text("utf-8"))
     assert data["parameters"]["accrual_rule"]["provenance"]["status"] == "assumed"
-    assert data["verification"]["readiness"] == "exploratory"
+    assert data["verification"]["readiness"] == "draft"
     assert data["ruleset"]["source_hash"] == source_hash(data)
     assert sourced.read_text("utf-8") == untouched
     out = capsys.readouterr().out

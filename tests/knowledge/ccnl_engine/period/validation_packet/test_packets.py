@@ -1,6 +1,6 @@
-"""The input packets of the production CCNLs, replayed through the engine.
+"""The input packets of the verified CCNLs, replayed through the engine.
 
-Each production CCNL (the three pilots, Ristorazione collettiva, Turismo,
+Each verified CCNL (the three pilots, Ristorazione collettiva, Turismo,
 Pubblici esercizi, the ANCE operai, the Cooperative sociali and the two
 Logistica Confetra), the Autoscuole, the Metalmeccanica Confapi, the Terme, the
 Studi professionali, the Industria turistica, the Pulizia artigianato, the
@@ -128,7 +128,7 @@ _PACKETS: dict[str, dict[str, Any]] = {
 }
 
 
-def test_every_production_ccnl_has_a_packet_for_every_scenario() -> None:
+def test_every_verified_ccnl_has_a_packet_for_every_scenario() -> None:
     """One file for each CCNL and scenario, named after both, and `_EXTRA`."""
     minimum = {f"{c}_{s}" for c in _PILOTS for s in SCENARIOS}
     assert set(_PACKETS) == minimum | _EXTRA
@@ -475,11 +475,15 @@ def test_the_packet_of_a_reference_case_is_pinned_to_the_cent() -> None:
         assert compute(packet["inputs"], list(stated)) == stated
 
 
-def test_the_packets_cover_every_production_ccnl() -> None:
-    """A CCNL promoted to production gets its packets in the same change."""
+def test_the_packets_cover_every_verified_ccnl() -> None:
+    """A CCNL that becomes verified gets its packets in the same change."""
     rows = matrix()
 
-    assert {c for c, r in rows.items() if r.readiness == "production"} <= set(_PILOTS)
+    verified = {
+        c for c, r in rows.items() if r.readiness in {"ai_verified", "human_verified"}
+    }
+    assert verified
+    assert verified <= set(_PILOTS)
 
 
 def test_no_packet_misses_a_fact_its_inputs_can_state() -> None:

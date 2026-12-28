@@ -1,5 +1,7 @@
 # Substitute-tax regimes
 
+Use regime decisions to check whether a supplement receives substitute tax. For example, a night supplement can use part of the annual cap.
+
 A preferential regime replaces ordinary IRPEF and the regional and municipal
 surtaxes with a flat substitute tax (*imposta sostitutiva*) on the pay items it
 covers. The engine models each regime as data (`PreferentialTaxRegime`, read
@@ -7,6 +9,10 @@ from `knowledge/variable_pay/2026.json`) and checks every covered pay
 item against the worker facts declared on the input before applying it.
 
 ## The regime model
+
+A regime record defines who qualifies, which kinds of pay it covers, its
+tax rate, and any annual cap. The engine reads the record for the payment's
+tax year. The following fields explain each part of that record.
 
 | Field | Meaning |
 |---|---|
@@ -273,6 +279,10 @@ declared as `FOOD_AND_BEVERAGE_SERVICE`, `TOURISM` or `THERMAL_ESTABLISHMENT`
 is `ineligible` (`employer_activity_excluded`); `OTHER` passes the check; an
 activity left `None` is `unknown` (`activity_unknown`), because the law makes
 the exclusion depend on it.
+
+These are event constructor snippets, not a payroll calculation. Pass them in
+`PeriodFacts.events` with `PeriodInput.employment`, `employer` and
+`prior_year`, then inspect `result.decisions` for eligibility.
 
 ```python
 from datetime import date

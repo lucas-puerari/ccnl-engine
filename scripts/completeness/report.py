@@ -7,7 +7,7 @@ impact, none whose fact has no input (``outside_input``), and no capability
 the engine leaves to the caller or does not compute
 (:mod:`scripts.completeness.accepted` lists the ones that are not gaps).
 Readiness, the review of the sources, and the comparison with real
-payslips are separate axes, with one bound: a ``production`` CCNL must be
+payslips are separate axes, with one bound: a verified CCNL must be
 complete (or complete except declared residuals), and ``--check`` fails one
 that is not.  The report never derives a readiness from completeness.
 
@@ -61,7 +61,8 @@ from ccnl_engine.sector.raw.loaders import supported_tax_years
 from scripts.completeness import scenarios
 from scripts.completeness.accepted import BY_DESIGN, RULE_BACKED, accepted
 from scripts.completeness.survey import load_survey, survey_gaps
-from scripts.provenance.rules import PayableRule, inventory
+from scripts.documentation.workers.rules import by_workers
+from scripts.provenance.rules import CLEARED, PayableRule, inventory
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
@@ -634,7 +635,7 @@ class Report:
     """The completeness of every CCNL and the totals of the bundle.
 
     Attributes:
-        rows: One per CCNL, sorted by slug.
+        rows: One per CCNL, most workers first.
         weak_rules: Weak payable rules of the bundle, those of the pending
             resources left out.
         open_limitations: Open limitations, each counted once.
@@ -665,16 +666,16 @@ class Report:
         return tuple(row for row in self.rows if row.complete_except_residuals)
 
     @property
-    def unready_production(self) -> tuple[str, ...]:
-        """The ``production`` CCNLs with open work, each as an error message.
+    def unready_verified(self) -> tuple[str, ...]:
+        """The verified CCNLs with open work, each as an error message.
 
-        A CCNL is cleared for ``production`` only once nothing the model owes
+        A CCNL counts as verified only once nothing the model owes
         it is open: complete, or complete except declared residuals.
         """
         return tuple(
-            f"{row.ccnl_id}: production while not complete ({row.status})"
+            f"{row.ccnl_id}: {row.readiness} while not complete ({row.status})"
             for row in self.rows
-            if row.readiness == "production"
+            if row.readiness in CLEARED
             and not (row.complete or row.complete_except_residuals)
         )
 
@@ -697,7 +698,8 @@ def build_report(today: date | None = None) -> Report:
     day = today or _today()
     rules = inventory()
     pending = pending_data()
-    ccnls = [load_ccnl(summary.ccnl_id) for summary in list_contracts()]
+    ids = sorted((c.ccnl_id for c in list_contracts()), key=by_workers)
+    ccnls = [load_ccnl(ccnl_id) for ccnl_id in ids]
     named = (
         s
         for ccnl in ccnls
@@ -755,10 +757,13 @@ A CCNL whose only remaining limitations are declared residuals
 practice and the signed text found no source and no statutory default)
 is *complete except declared residuals*: no open work is left, but the
 runs those residuals concern stay not payable, so it is not complete.
-Completeness is not readiness and not external validation, but it bounds
-readiness: a `production` CCNL must be complete or complete except declared
-residuals, and `scripts/completeness/report.py --check` fails one that is
-not. [The validation matrix](validation-matrix.md) tracks the comparisons.
+Completeness says how much of the contract the model holds;
+[readiness](what-is-verified.md#completeness-and-readiness) says who checked
+its values. The first is a condition of the second: an `ai_verified` or
+`human_verified` CCNL must be complete or complete except declared residuals,
+and `scripts/completeness/report.py --check` fails one that is not. A complete
+CCNL whose values nobody checked again stays a `draft`.
+[The validation matrix](validation-matrix.md) tracks the comparisons.
 `scripts/completeness/report.py --strict` fails while any CCNL is
 incomplete.
 """
@@ -779,6 +784,18 @@ def render(report: Report) -> str:
             f"Bundle: {report.weak_rules} weak rules, {report.open_limitations} "
             f"open limitations ({report.monetary_limitations} with a monetary "
             f"impact), {report.declared_residuals} declared residuals."
+        ),
+        "",
+        (
+            "The census lists each contract requirement. A contract is "
+            "complete when its survey covers the signed text and every "
+            "requirement is closed. It must also have no weak payable rule, "
+            "monetary open limitation, missing input or capability the engine "
+            "cannot compute. A documented search may leave declared residuals; "
+            "those runs remain not payable. This report checks model "
+            "completeness, not whether an independent payroll matched the "
+            "output. See the [validation matrix](validation-matrix.md) for "
+            "comparisons."
         ),
         "",
         *_window_lines(report),
@@ -883,7 +900,7 @@ def main(argv: list[str] | None = None) -> int:
 
     Returns:
         ``0`` on success; ``1`` on drift, on a census error, on a
-        ``production`` CCNL that is not complete, or with
+        verified CCNL that is not complete, or with
         ``--strict`` while a CCNL has open work (declared residuals aside).
     """
     parser = argparse.ArgumentParser(description=__doc__)
@@ -901,10 +918,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"survey regression: {error} missing outside baseline")
     for error in report.census_errors:
         print(f"census error: {error}")
-    for error in report.unready_production:
+    for error in report.unready_verified:
         print(f"readiness error: {error}")
     text = render(report)
-    failed = report.census_errors or report.unready_production or regressions
+    failed = report.census_errors or report.unready_verified or regressions
     status = 1 if failed else 0
     if args.check:
         if not OUTPUT.is_file() or OUTPUT.read_text("utf-8") != text:

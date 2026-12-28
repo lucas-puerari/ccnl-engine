@@ -1,5 +1,7 @@
 # Regional and municipal surcharges
 
+Use this guide to inspect regional and municipal surtax decisions. For example, an assumed municipal row makes the result provisional.
+
 The engine computes *addizionale regionale* and *addizionale comunale* only
 for the jurisdictions the request names:
 
@@ -184,7 +186,8 @@ when the credit brings the net IRPEF to zero, both surtax decisions are
 pages of the addizionale regionale, one per region or autonomous province
 (`addregirpef.php?reg=NN&anno=2026`, retrieved on 27 September 2026). Each
 row records the URL of its page, the MEF publication date and a
-`derived` provenance; no row has been checked by a named reviewer yet.
+`derived` provenance. See [Dataset provenance and review](../trust/provenance.md)
+for the current review log.
 Where MEF lists two delibere for 2026 (Molise, Puglia) the later one, which
 raises the rates under art. 1 c. 174 L. 311/2004, is bundled.
 

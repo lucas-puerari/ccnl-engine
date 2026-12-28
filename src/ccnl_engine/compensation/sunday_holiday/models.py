@@ -145,6 +145,8 @@ class SundayHolidayPay(BaseModel):
             (:mod:`~.former.services`; Edilizia ANCE art. 17: 4 November).
         paid_in_sickness: Whether a listed holiday in a sickness is paid a
             further daily quota beside the pay of the sickness (art. 79 c. 4).
+        paid_in_ferie: Whether a listed weekday holiday inside a span of ferie
+            pays an extra daily quota (Vigilanza art. 85).
         permit_on_request: Day codes whose further day the worker may take as a
             paid permit instead (:mod:`~.permit.rules`; FISM art. 65).
         statutory_only_roles: Roles (``Employment.roles``) the clause does not
@@ -187,6 +189,7 @@ class SundayHolidayPay(BaseModel):
     former_days_on_request: bool = False
     former_days_by_hour: tuple[str, ...] = ()
     paid_in_sickness: bool = False
+    paid_in_ferie: bool = False
     permit_on_request: tuple[str, ...] = ()
     statutory_only_roles: tuple[str, ...] = ()
     by_category: dict[WorkerCategory, SundayHolidayPay] = Field(default_factory=dict)

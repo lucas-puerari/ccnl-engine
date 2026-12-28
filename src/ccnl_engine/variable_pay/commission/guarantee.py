@@ -138,4 +138,10 @@ def with_commission_guarantee(
         in_tfr = (gap - held).quantize(_CENT, ROUND_HALF_UP)
     paid = _with_fixed_part(level, fixed_part, short, in_tfr)
     levels = tuple(paid if lvl.code == level_code else lvl for lvl in ccnl.levels)
+    if guarantee.annual_floor_role is not None and rules is not None:
+        annual = guarantee.model_copy(
+            update={"annual_floor_minimum": level.base_salary.value_at(as_of)}
+        )
+        rules = rules.model_copy(update={"commission_guarantee": annual})
+        return ccnl.model_copy(update={"levels": levels, "work_rules": rules})
     return ccnl.model_copy(update={"levels": levels})

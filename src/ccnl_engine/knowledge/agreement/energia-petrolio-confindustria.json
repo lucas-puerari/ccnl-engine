@@ -50,7 +50,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~38k"
+    "workers_estimate": "36172"
   },
   "coverage": {
     "notes": [
@@ -6415,8 +6415,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
-    "verification_status": "unverified",
-    "source_hash": "750f5c44a42586955bb39edb63dcd28e33d7bb54c9c90f56f4b36d5dc67303cc",
+    "source_hash": "25cc606eed9e860a3fa7114f93597ba5b53fe95b4d9ef0b65f62de12f0c49518",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

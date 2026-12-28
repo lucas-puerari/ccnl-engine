@@ -25,7 +25,9 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.period.requests import PeriodCalculationRequest
 
-__all__ = ["SHIFT_AVERAGE_FACT", "shift_average_issue"]
+__all__ = ["SHIFT_AVERAGE_FACT", "presence_average_issue", "shift_average_issue"]
+
+PRESENCE_AVERAGE_FACT = "thirteenth_presence_average"
 
 SHIFT_AVERAGE_FACT = "shift_premium_average"
 #: Absences paid on the normal pay, and the paternity, whose TFR holds it.  Not the
@@ -84,6 +86,58 @@ def _holds_average(ctx: RunContext) -> bool:
         or any(isinstance(event, _HOLDING) for event in ctx.request.events)
         or pays_lapsed_permits(ctx)
         or bool(sunday_holiday(ctx).items)
+    )
+
+
+def presence_average_issue(ctx: RunContext) -> CalculationIssue | None:
+    """Report an unstated GPG daily-allowance average when the thirteenth is paid.
+
+    Returns:
+        The missing-fact blocker, or ``None`` if this run needs no GPG average.
+    """
+    request = ctx.request
+    work = ctx.contract.ccnl.work_rules
+    if (
+        request.thirteenth_presence_average is not None
+        or work is None
+        or work.thirteenth_presence_allowances is None
+        or bool(request.held_roles & {"amministrativo", "presenza_amministrativa"})
+        or not (
+            ctx.run_kind is RunKind.THIRTEENTH
+            or any(
+                rateo.kind.value == RunKind.THIRTEENTH.value and rateo.accrued > 0
+                for rateo in ctx.settlements
+            )
+        )
+    ):
+        return None
+    known_gpg = any(
+        role.startswith("gpg_")
+        or role
+        in {
+            "coordinamento",
+            "centrale_bc",
+            "radiogeno",
+            "rischio_fisso",
+            "rischio_strada",
+        }
+        for role in request.held_roles
+    )
+    qualification = (
+        "the GPG technical-operative role"
+        if known_gpg
+        else "the worker's GPG technical-operative or administrative role is not stated"
+    )
+    return CalculationIssue(
+        code=f"{PRESENCE_AVERAGE_FACT}_unknown",
+        capability="base_salary",
+        message=(
+            f"{qualification}: the thirteenth holds the annual monthly average "
+            "of actual GPG night and risk daily allowances, but none is stated; "
+            f"state PeriodFacts.{PRESENCE_AVERAGE_FACT}, zero for none"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        fact=PRESENCE_AVERAGE_FACT,
     )
 
 
