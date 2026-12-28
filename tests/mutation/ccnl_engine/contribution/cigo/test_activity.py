@@ -81,11 +81,11 @@ def _run(
             "legno-lapidei-artigianato-confartigianato",
             "B",
             EmployerActivity.STONE_WORKING,
-            Decimal("511.94"),
+            Decimal("520.49"),
             Decimal("574.67"),
             Decimal("1901.00"),
             Decimal("0.033"),
-            (Decimal(0), Decimal(0)),
+            (Decimal("8.55"), Decimal("2.85")),
         ),
         (
             "edilizia-artigianato-cna",
@@ -116,8 +116,8 @@ def test_operai_activity_contributions(
     1609.88 (79.69 and 297.83) = 1997.73; 15% of the 62.39 due to the Cassa
     Edile, 9.36, and the 6.04 withheld out: 2001.05.  Sector-only employer
     totals are 520.03, 500.39, 511.94, 547.87. Wood B holds both operai
-    and impiegati; wood AS is quadro only.  For explicitly attested artisan
-    FSBA coverage the CIGO replaces FSBA (D.Lgs. 148/2015 art. 10 c. 1 lett.
+    and impiegati; wood AS is quadro only.  The craft firm out of the CIGO
+    adds the FSBA, 8.55 and 2.85 on 1901; the CIGO replaces it (D.Lgs. 148/2015 art. 10 c. 1 lett.
     m and o, art. 26-27). The building comparison leaves 9.00 employer and
     3.00 worker FSBA on 2001. The activity totals are 547.15, 526.49,
     511.94 + 62.73 = 574.67, and 476.44 + 2001 x 7.82% (156.48) = 632.92, the rates
@@ -140,8 +140,7 @@ def test_operai_activity_contributions(
 def test_artisan_separate_workshop_owes_no_cigo(category: WorkerCategory) -> None:
     """On EUR 1901, covered operai add 1901 x 3.30% = EUR 62.73.
 
-    Without an attested FSBA membership the separate workshop stays at
-    EUR 511.94 instead of EUR 574.67.
+    The separate workshop pays 511.94 and the FSBA, 8.55: EUR 520.49.
     Office workers also stay at their sector-only rate, without 1.70% CIGO.
     """
     slug = "legno-lapidei-artigianato-confartigianato"
@@ -164,7 +163,7 @@ def test_artisan_separate_workshop_owes_no_cigo(category: WorkerCategory) -> Non
     )
     assert all(i.code != "cigo_activity_unknown" for i in workshop.issues)
     if category is WorkerCategory.OPERAIO:
-        assert workshop.contribution_breakdown.employer == Decimal("511.94")
+        assert workshop.contribution_breakdown.employer == Decimal("520.49")
         assert covered.contribution_breakdown.employer == Decimal("574.67")
 
 
