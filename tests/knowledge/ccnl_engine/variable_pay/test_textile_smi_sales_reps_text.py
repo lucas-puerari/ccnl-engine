@@ -102,7 +102,9 @@ def test_sales_minimums_in_both_years(
 ) -> None:
     """Renewal p. 37 sets the January ERN and art. 5 pays 6% on it."""
     worker = replace(
-        _employment(), level_code=level, seniority=new_hire(year),
+        _employment(),
+        level_code=level,
+        seniority=new_hire(year),
         tfr_fund=no_tfr_fund(year),
     )
     plain = regular_period(employment=worker, year=year, month=3)

@@ -120,7 +120,7 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_textile_smi_intermedi_rows_text.py::test_intermedio_entitlement"
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_intermedi_rows_text.py::test_intermedio_entitlement[241-25-181.52]"
       ],
       "remediation": "2022 p. 101 Art. 99: \"oltre 12 fino a 20 anni\" earns 21 days; \"oltre 20 anni\" earns 25 days for stated intermedi."
     },
@@ -453,7 +453,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_minimums_in_both_years"
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_minimums_in_both_years[2026-VP1-2103.15-126.19]"
       ],
       "remediation": "Renewal p. 37: VP1/VP2 January 2026 ERN €2,103.15/€1,982.67 and January 2027 €2,156.91/€2,033.07."
     },
@@ -504,7 +504,7 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_supplement_by_level"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_supplement_by_level[2-8.80]"
       ],
       "remediation": "P. 173: finimento serico receives the stated level-specific monthly integration in addition to the minima."
     },
@@ -1517,7 +1517,7 @@
       "calculation": "production_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_award_tenure"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_award_tenure[hired1-12.98]"
       ],
       "remediation": "Pp. 173-174: annual level awards pay monthly by completed tenure, or in full from hire for previous recipients."
     },
@@ -1551,7 +1551,7 @@
       "calculation": "production_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_new_silk_hire_annual_award_progresses_by_service"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_new_silk_hire_annual_award_progresses_by_service[hired1-expected1]"
       ],
       "remediation": "pp. 174-175: \"Primi dodici mesi Nessun importo\" then 20%, 40%, 60%, 80%, 100%; annual level award divided into monthly instalments."
     },
@@ -1793,7 +1793,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_clerk_cig_reduced_hours"
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_clerk_cig_reduced_hours"
       ],
       "remediation": "Allegato G p. 217: “nei limiti della copertura della CIG” for reduced-hours clerks and intermedi, with the supplied net CIG ceiling."
     },
@@ -1845,7 +1845,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_finishing_printer]"
       ],
       "remediation": "Capitolo VIII, p. 171-172: FINIMENTO COTONIERO - Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
     },
@@ -1862,7 +1862,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_machine_printer]"
       ],
       "remediation": "Capitolo VIII, p. 171: Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
     },
@@ -1879,7 +1879,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_spinning_assistant]"
       ],
       "remediation": "Capitolo VIII, p. 171: Coadiutori di assistenti di filatura receives two thirds for the first three sick days; role-selected waiting pay."
     },
@@ -1896,7 +1896,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_fixed_term_comporto"
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_fixed_term_comporto"
       ],
       "remediation": "Art. 29 p. 43: “un terzo della durata del contratto a termine con un minimo di 30 giorni”; employer sick pay ends at comporto."
     },
@@ -1930,7 +1930,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_hospitalised_worker_cig"
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_hospitalised_worker_cig"
       ],
       "remediation": "Allegato G p. 218: “riduzione dell’indennità di malattia INPS ai 2/5”, employer pays difference up to CIG coverage."
     },
@@ -2037,7 +2037,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::sickness_retail_comporto_6_months"
+        "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_retail_comporto_6_months"
       ],
       "remediation": "Protocollo 5 pp. 183-184: “fino a 5 anni ... 6 mesi nell’arco di 18 mesi” for retail distribution workers."
     },
@@ -2467,7 +2467,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_textile_smi_cotton_notice_text.py::test_spinning_assistant_one_month_notice"
+        "tests/knowledge/ccnl_engine/termination/test_textile_smi_cotton_notice_text.py::test_spinning_assistant_one_month_notice[dismissal]"
       ],
       "remediation": "Capitolo VIII, p. 171: “il periodo di preavviso ... è stabilito in un mese”; role-specific calendar month for both exits."
     },
@@ -3524,7 +3524,7 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure[silk_sampling-1-started1-1760.02]"
       ],
       "remediation": "p. 150: \"passeranno nel livello superiore (2°) dopo nove mesi\"; marked jobs promote by stated role and level start."
     },
@@ -3541,7 +3541,7 @@
       "calculation": "worker_category",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_marked_silk_jobs_advance_only_after_level_tenure[silk_weaving-2-started3-1853.17]"
       ],
       "remediation": "pp. 149-150: \"Tessitura (dopo 18 mesi di permanenza al secondo livello)\"; stated weaving role promotes to level 3."
     },

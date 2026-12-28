@@ -10,7 +10,7 @@
 | **Workers** | 157,917 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 199 of 228 |
+| **Clauses modelled** | 200 of 228 |
 
 [← Contracts index](index.md)
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 219 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 221 verified / 1 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -870,7 +870,7 @@ Derived from the capability registry. The scenario features and the ones outside
 ??? note "Review 2026-12-28: gpt-6-sol"
     **Scope:** Renewal p. 37, VP categories in 2026 and 2027
 
-    - 2027 VP1 2156.91 and VP2 2033.07 legible; both January 2026 ERN cells are unreadable.
+    - 2026 VP1 2103.15 and VP2 1982.67 read on the page image; 2027 VP1 2156.91 and VP2 2033.07.
 
 ??? note "Review 2026-12-28: gpt-6-sol"
     **Scope:** Annex G pp. 217-218, reduced hours and hospital stay

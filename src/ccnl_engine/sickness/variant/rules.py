@@ -153,6 +153,28 @@ def _dated_rules(rules: SicknessRules | None, day: date) -> SicknessRules | None
     )
 
 
+def _role_sickness(
+    work: CCNLWorkRules, roles: frozenset[str] | None
+) -> SicknessRules | None:
+    """Return the one applicable sickness role rule, if any.
+
+    Returns:
+        The matching rule, or ``None`` for no role match.
+
+    Raises:
+        InvalidInputError: More than one sickness role applies.
+    """
+    matching = [
+        work.sickness_rules_by_role[role]
+        for role in sorted(roles or ())
+        if role in work.sickness_rules_by_role
+    ]
+    if len(matching) > 1:
+        msg = "more than one sickness role applies"
+        raise InvalidInputError(msg, field="Employment.roles", feature="sickness")
+    return matching[0] if matching else None
+
+
 def with_sickness_variant(
     ccnl: CCNL,
     category: WorkerCategory | None,
@@ -180,9 +202,6 @@ def with_sickness_variant(
     Returns:
         ``ccnl`` unchanged, or a copy whose ``sickness_rules`` are the rules
         of the worker's kind.
-
-    Raises:
-        InvalidInputError: More than one sickness role applies.
     """
     ccnl = _with_leave_of_kind(
         _with_injury_of_kind(
@@ -194,15 +213,7 @@ def with_sickness_variant(
     work = ccnl.work_rules
     if work is None:
         return ccnl
-    matching = [
-        work.sickness_rules_by_role[role]
-        for role in sorted(roles or ())
-        if role in work.sickness_rules_by_role
-    ]
-    if len(matching) > 1:
-        msg = "more than one sickness role applies"
-        raise InvalidInputError(msg, field="Employment.roles", feature="sickness")
-    rules = matching[0] if matching else None
+    rules = _role_sickness(work, roles)
     if rules is None and level_code is not None:
         rules = work.sickness_rules_by_level.get(level_code)
     if rules is None and isinstance(contract_type, Apprentice):

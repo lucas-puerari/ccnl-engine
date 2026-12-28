@@ -33,7 +33,9 @@ def _bands(slug: str, level: str | None = None) -> CCNLOvertimeBands:
     assert rules.time_supplements is not None
     # The main sector, as a run stating no sub-sector.
     bands = rules.time_supplements.overtime_bands
-    return CCNLOvertimeBands(tuple(b for b in bands if not b.subsectors))
+    return CCNLOvertimeBands(
+        tuple(b for b in bands if not b.subsectors and b.role is None)
+    )
 
 
 def _event(

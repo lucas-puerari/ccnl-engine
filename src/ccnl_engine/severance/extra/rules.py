@@ -36,8 +36,6 @@ def extra_tfr_quota(ctx: RunContext) -> Decimal:
     nights = non_ordinary_tfr(contract.ccnl, contract.level, events, day)
     lost = ctx.request.solidarity_lost_tfr_pay
     solidarity = (
-        money(lost / contract.year_rules.tfr.accrual_divisor)
-        if lost is not None
-        else 0
+        money(lost / contract.year_rules.tfr.accrual_divisor) if lost is not None else 0
     )
     return overtime + nights + supplementary_tfr(ctx) + home_work_tfr(ctx) + solidarity
