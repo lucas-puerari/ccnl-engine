@@ -877,11 +877,14 @@
         "section": "Art. 59 c. 4, signed PDF p. 152"
       },
       "discriminant": "sunday_coincidence",
-      "rule": "ccnl/bancari-abi:holiday_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sunday_holidays",
       "calculation": "holiday_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 59 c. 4, PDF p. 152: \"l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.\" Compute one additional paid day for the three listed holidays on Sunday unless the worker agrees to bank equivalent days. At 3A1, the common 1/360 annual daily amount is EUR 99.03. Do not treat 4 October as a listed holiday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_sunday_holiday_text.py::test_april_25_on_sunday_pays_a_day_unless_banked_by_agreement",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_sunday_holiday_text.py::test_ordinary_month_not_paid_a_sunday_holiday_without_a_coincidence"
+      ],
+      "remediation": "EUR 99.03 at 3A1 on 25 April 2027; PeriodFacts.holidays_as_permit banks it by agreement. 1 May and 2 June Sunday dates untested."
     },
     {
       "id": "incentive_bonus_company",
