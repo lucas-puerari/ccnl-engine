@@ -438,6 +438,23 @@
       "remediation": "Signed 2023 renewal Art. 17 c. 3, PDF p. 15: \"I 1.493,30 1.529,25 1.566,80\" (OCR renders I as ]). The 2025 minimum is the 2026 renewal prior baseline: EUR 1,614.73 less EUR 1,566.80 gives EUR 47.93 at I; other levels use their stated 2025 column. Source: https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/230126_GOMMAPLASTICA_RINNOVO%20CCNL%202023-2025.pdf sha256 64d2555ecf25ab391c6b945f54258003594a2796fc195866afad6c3452ded573."
     },
     {
+      "id": "base_salary_tranches_2028",
+      "institute": "base_salary",
+      "variant": "tranches_2028",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "section": "Art. 17 c. 3"
+      },
+      "discriminant": "tranches_2028",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_2028_minimum_columns[F-2141.12-2156.12]"
+      ],
+      "remediation": "Renewal of 2025, Art. 17 c. 3, p. 31: at level F EUR 60 from 1 April 2028 and EUR 15 from 1 December 2028 take the minimum from EUR 2,081.12 to 2,141.12 and to 2,156.12."
+    },
+    {
       "id": "base_salary_unpaid_absence",
       "institute": "base_salary",
       "variant": "unpaid_absence",
@@ -1367,6 +1384,40 @@
       "remediation": "Signed Titolo III, PDF pp. 12-13: 'a carico del lavoratore, l'1,56% della retribuzione annua utile per il TFR'; both parties contribute EUR 34.38 on EUR 2,204.08 monthly TFR pay. First employment after 28 April 1993 sends 100% of TFR; earlier first employment allows 33%, 50%, 75% or 100% by worker choice. On a EUR 152.25 monthly TFR quota the 33% share is EUR 50.24. Contributions begin the first day of the month after application delivery and are proportional for a partial year; the employer states delivery and supplies enrolment only in contribution months. The 2027 employer rate rises to 1.78%, EUR 40.38 on the 2027 D base, and the 2028 employer rate rises to 2.00%, EUR 44.08 on the earlier EUR 2,204.08 base (no 2028 tax tables)."
     },
     {
+      "id": "pension_contribution_effective_date",
+      "institute": "pension_contribution",
+      "variant": "effective_date",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Titolo III Contribuzioni c. 6"
+      },
+      "discriminant": "effective_date",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_share_and_application_month"
+      ],
+      "remediation": "Titolo III c. 6, p. 13: the contributions start on the first day of the month after the form is handed in: a worker who joins in April pays from May, EUR 34.38 at level D, and nothing in March."
+    },
+    {
+      "id": "pension_contribution_employer_new_rates",
+      "institute": "pension_contribution",
+      "variant": "employer_new_rates",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "section": "Titolo III Contribuzioni, nuove aliquote"
+      },
+      "discriminant": "employer_new_rates",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_eight_clauses_text.py::test_new_pension_employer_rates"
+      ],
+      "remediation": "Renewal of 2025, Titolo III, p. 12: the share of the firm is 1.78% from 1 January 2027 and 2% from 1 January 2028, the one of the worker stays 1.56%. At level D in 2027, EUR 2,268.53 a month: EUR 40.38 of the firm and EUR 35.38 of the worker."
+    },
+    {
       "id": "pension_contribution_enrolment_fee",
       "institute": "pension_contribution",
       "variant": "enrolment_fee",
@@ -1382,6 +1433,74 @@
         "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica"
       ],
       "remediation": "Signed Titolo III, PDF p. 13: '€ 3,62 per ciascun dipendente in forza a carico delle aziende ... che non abbiano già provveduto' and '€ 3,62 a carico di ciascun lavoratore che aderisca al Fondo'. The enrolled worker pays EUR 3.62 once at joining; the employer states whether its EUR 3.62 per worker was already settled. For a joining D worker EUR 34.38 plus EUR 3.62 equals EUR 38.00 each; the employer's fee for a non-member remains an employer settlement outside this payroll run."
+    },
+    {
+      "id": "pension_contribution_first_employment_tfr_share",
+      "institute": "pension_contribution",
+      "variant": "first_employment_tfr_share",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Titolo III Contribuzioni c. 4"
+      },
+      "discriminant": "first_employment_tfr_share",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_share_and_application_month"
+      ],
+      "remediation": "Titolo III c. 4, p. 12: who had the first job after 28 April 1993 gives the fund the whole TFR of the month; it is the share the engine sends when the caller states no other."
+    },
+    {
+      "id": "pension_contribution_partial_year",
+      "institute": "pension_contribution",
+      "variant": "partial_year",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Titolo III Contribuzioni c. 6"
+      },
+      "discriminant": "partial_year",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_share_and_application_month"
+      ],
+      "remediation": "Titolo III c. 6, p. 13: in a year begun or ended half-way the contributions are in proportion: the engine posts them month by month on the pay of each month, EUR 34.38 at level D, so months without membership add nothing."
+    },
+    {
+      "id": "pension_contribution_worker_enrolment_fee",
+      "institute": "pension_contribution",
+      "variant": "worker_enrolment_fee",
+      "source": {
+        "document_id": "cnel-b371-138012",
+        "section": "Titolo III Contribuzioni c. 8"
+      },
+      "discriminant": "worker_enrolment_fee",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_industry_funds_text.py::test_fondo_gomma_plastica"
+      ],
+      "remediation": "Titolo III c. 8, p. 13: EUR 3.62 once from the worker who joins the fund, in the month of the enrolment, beside the monthly 1.56%: EUR 38.00 in all at level D."
+    },
+    {
+      "id": "pension_contribution_worker_tfr_share_and_start",
+      "institute": "pension_contribution",
+      "variant": "worker_tfr_share_and_start",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Titolo III Contribuzioni c. 4"
+      },
+      "discriminant": "worker_tfr_share_and_start",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#parameters.employer_funds",
+      "calculation": "src/ccnl_engine: pension_fund",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_worker_selected_tfr_share[0.33-50.24]"
+      ],
+      "remediation": "Titolo III c. 4, p. 12: the other workers choose 33%, 50%, 75% or 100% of the TFR: at 33% EUR 50.24 of EUR 152.25 go to the fund and the rest stays with the firm. The caller states the share."
     },
     {
       "id": "piecework_adjustment_90_percent",
@@ -1657,6 +1776,23 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_ferie_piecework_perimeter_text.py::test_merit_and_biennial_increment_cannot_absorb_one_another"
       ],
       "remediation": "Signed base p. 51: \"non potranno essere assorbiti da eventuali aumenti di merito\" and the reciprocal prohibition. A EUR 20 nonabsorbable individual merit amount stays EUR 20 with a level I EUR 10.33 increment, adding EUR 30.33 to the monthly minimum rather than only EUR 20 or EUR 10.33."
+    },
+    {
+      "id": "seniority_probation_service",
+      "institute": "seniority",
+      "variant": "probation_service",
+      "source": {
+        "document_id": "filctem-gomma-plastica-rinnovo-2026-2028",
+        "section": "Art. 2 A c. 3"
+      },
+      "discriminant": "probation_service",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_trial_counts_toward_service_after_confirmation"
+      ],
+      "remediation": "Renewal of 2025, Art. 2 A c. 3: the trial counts for the length of service: a D worker hired on 1 January 2024 with a trial of two months has the increment of EUR 16.53 from February 2026, not two months later."
     },
     {
       "id": "seniority_qualification_transfer",

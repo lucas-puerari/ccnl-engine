@@ -10,7 +10,7 @@
 | **Workers** | 161,320 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 147 of 147 |
+| **Clauses modelled** | 155 of 155 |
 
 [← Contracts index](index.md)
 
@@ -183,6 +183,9 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | claude-sonnet-5-6 (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-10-18: claude-opus-5-5"
@@ -869,6 +872,42 @@ Derived from the capability registry. The scenario features and the ones outside
     - Art. 4 C defers employer-stated new positions to January 2027, or June 2028 for employers with at most thirty workers; the employer records the applicable position and level.
     - Art. 10 c. 5, p. 30: the premium of increased hours is 16% from January 2026, 10% before; a first reading took the struck-out 10% for a new 40% and was corrected on the page image. The band now has a code the overtime events can use: four level-I hours pay EUR 44.11, where the run stopped with an error.
     - The April and December 2028 F minima are EUR 2141.12 and EUR 2156.12, reflecting the EUR 60 and EUR 15 final instalments, not additional allowances.
+
+??? note "Review 2026-12-28: claude-opus-5-6"
+    **Scope:** Corrections after the last reading by claude-sonnet-5-6: signed base pp. 22-23, 35, 37, 42, 66 and 87, renewal of 2023 p. 14, renewal of 2025 pp. 20, 22 and 30, the last three on their images.
+
+    - Art. 9 c. 4: the reduction hours mature on work, so five days of ordinary sickness in January take 0.98 hours, EUR 9.36 at level I; the file credited them whole.
+    - Art. 2 A c. 13 of 2025 drops 'iniziale': the notice of the first level is for the apprentices hired by 31 December 2025.
+    - Art. 10 c. 5 of 2025: the premium is 16%, the 10% beside it is struck out.
+    - Art. 57: the closed list of the TFR has no leave paid in cash, EUR 5.53 for a day at level I.
+
+??? note "Review 2026-12-28: claude-sonnet-5-6"
+    **Scope:** Second reading of the rules, notes, census rows, reviewed values and clauses left out against the signed base text, the renewals of 2023 and 2025 and the minimum table, machine-read, in eight groups on 27 and 28 December 2026. The list is of the names of the statements, fixed before each reading. Entry written at 23:59.
+
+    - CONTRADICTED, corrected after the reading: the result substitute was written with one amount for every level; the one-off of EUR 3.62 for the pension fund was missing; hourly parental leave was said to be absent from the agreement; the eight-month disability comporto started on the wrong day and for apprentices already in force; two thirds of the pay after the full months were nil for groups 1 and 2; the EUR 2.50 of the health fund was tied to the enrolment.
+    - POINT RAISED, corrected: apprentices received the result substitute (EUR 33 a month at level H) and white-collar workers of level A were refused.
+    - INCOMPLETE as read, the condition is of the caller and is not computed: 27.5 days of ferie need 18 counted years, half of the service as operaio counting; the EUR 2.50 one-off is for who was in force on 1 January 2014; a time change asked by the worker removes the 20% too; a company-set substitute is paid in full to hires from 16 April 2000 only after four years; two thirds of the pay at level D are for groups 1 and 2.
+    - NOT ON THE PAGES: the apprenticeship other than professionalising follows the Accordo of 2016, a text not among the sources.
+    - CHOICE, the reading stays declared: the comporto of a fixed term and its sick pay (EUR 55.44 or nil a day in the example), the 21.625 days of the shift average, the piecework minimum kept at 8%, the retention of eight months not given to apprentices already in force, the substitute paid when the employer states nothing.
+    - The percentages lost by the OCR on p. 37 were read by eye on the page image.
+    - LAST GROUP, 67 statements: 31 supported, 17 incomplete, 14 choices, 3 not on the pages, 2 contradicted. CONTRADICTED: five days of ordinary sickness do not mature the reduction hours (art. 9 c. 4), corrected after the reading and read again by gpt-6-sol; a sum of EUR 202.20 that recomputes to 202.23, left.
+    - LAST GROUP, corrected after the reading: the notice of an apprentice at the first level is for the hires up to 31 December 2025; the leave paid in cash is outside the TFR.
+    - LAST GROUP, INCOMPLETE, a condition the statement does not repeat: the levels and months of the apprenticeship of 2025, the move to quadro after six months, the forklift drivers from H to G after twelve months from 2027 (EUR 87.34 a month), the night-only shifts of group 3, the 39-hour week of the day workers alone, the months of full and of two-thirds sick pay, the 90% kept while a piecework tariff settles, the prompt notice of a damage.
+    - LAST GROUP, NOT READ by this reader: the rates of art. 12 c. 4 nn. 1-5 on p. 37, missing from the machine-read page. claude-opus-5-6, not independent, compared all the rates and the night sums of pp. 37 and 38 with the file on the page images on 28 December 2026: no difference.
+    - The entry 2026-12-27-ai-rubber-i-level-closure calls art. 4 C c. 17 superseded: on the image of p. 26 it is not struck out and it stays in force, as the census row says.
+    - CLAUSES LEFT OUT, 24 with their reasons: 17 supported, 6 incomplete, 1 choice, none that changes a computed sum. INCOMPLETE, completed after the reading: the health rate of 2023, the single hour pool of the guaranteed union officers, documented refunds that the employer states. CHOICE: the eight yearly hours of training of the safety delegates are read as normal paid time, at most EUR 74.67 a year at level I.
+    - Art. 31 c. 5, refund of the indemnity for ending a lease early, was missing from the clauses left out: added after the reading, not read by the second model.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Second reading of the values written by Claude models against the same texts, in four groups on 27 and 28 December 2026. The list is of the names of the statements, fixed before each reading. Entry written at 23:59.
+
+    - CONTRADICTED, corrected after the reading: the EUR 3.62 of the fund is for every employee in force and not only for who does not join; supplementary hours above the cap; the seniority thresholds of the sickness table at exactly 36 and 72 months.
+    - CONTRADICTED on the wording: level A holds position A1, a white-collar qualification in every area the article lists; the function allowance dates from 1 September 2008, the file states it from the first year it covers.
+    - INCOMPLETE as read: the cash allowance needs normal duties with financial liability, which the role states; the thirteenth in maternity takes the substitute only when the firm owes it; the eligibility for the substitute is a fact of the firm.
+    - CHOICE, the reading stays declared: the piecework minimum at 8% with EUR 0.52, better by EUR 4.03 a month at level I; the 30 calendar days of who is under 16 turned into working days; the day divisor of 26 for the sick pay.
+    - NOT ON THE PAGES: the INPS classification and the references outside the agreement.
+    - LAST GROUP, 9 statements corrected by claude-opus-5-6 after the last reading: none contradicted. INCOMPLETE: the sums printed are of level I with no other element; EUR 74.67 for a day of leave is of the minimum alone, EUR 76.06 with the result substitute of art. 19 c. 2.
+    - LAST GROUP, CHOICE: from 2026 'livello di inquadramento del rapporto di apprendistato' is read as the level of the run; the hire date stands for 'in forza' on 1 January 2026.
 
 ## Salary table
 
