@@ -457,11 +457,14 @@
         "section": "Art. 64"
       },
       "discriminant": "no_canteen_034",
-      "rule": "ccnl/tessile-smi:board_lodging",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[SMI_NO_CANTEEN]",
       "calculation": "board_lodging",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 0.34 monthly canteen substitution and indirect-pay base and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_canteen_text.py::test_monthly_substitute_for_an_unavailable_canteen[no-canteen]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_canteen_text.py::test_monthly_substitute_for_an_unavailable_canteen[canteen-available]"
+      ],
+      "remediation": "Art. 64: EUR 0.34 cash with no canteen; local higher rates and the in-kind value require employer facts."
     },
     {
       "id": "board_lodging_sales_reps_actual_expenses",
