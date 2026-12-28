@@ -3395,11 +3395,15 @@
         "section": "Annex 3"
       },
       "discriminant": "annex_amount",
-      "rule": "ccnl/bancari-abi:underground_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[UNDERGROUND]",
       "calculation": "underground_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 45.99 monthly on qualifying underground work. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[1e2A]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[3A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[QD3]"
+      ],
+      "remediation": "Employer must supply role sottosuolo only for continuous predominant underground assignment; the scenario does not test the physical half-height threshold."
     },
     {
       "id": "underground_allowance_regular",
@@ -3410,11 +3414,15 @@
         "section": "Art. 53 comma 4"
       },
       "discriminant": "regular",
-      "rule": "ccnl/bancari-abi:underground_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[UNDERGROUND]",
       "calculation": "underground_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute underground work allowance for majority underground working hours. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[1e2A]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[3A1]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_underground_text.py::test_regular_underground_duty_pays_annex_three[QD3]"
+      ],
+      "remediation": "Employer must supply role sottosuolo only for continuous predominant underground assignment; the scenario does not test the physical half-height threshold."
     },
     {
       "id": "union_leave_equality_commission_substitutes",
