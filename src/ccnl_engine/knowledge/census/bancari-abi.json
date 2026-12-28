@@ -3690,11 +3690,13 @@
         "section": "Art. 113 cc. 1-3, signed PDF p. 267"
       },
       "discriminant": "multiperiod",
-      "rule": "ccnl/bancari-abi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 113 c. 3, p. 267: \"Le lavoratrici/lavoratori interessati percepiscono la retribuzione relativa all'orario settimanale contrattuale, sia nei periodi di superamento che in quelli di corrispondente riduzione dell’orario contrattuale stesso.\" Maintain normal pay in both periods; still absent in payroll."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_multiperiod_text.py::test_a_long_programme_week_keeps_the_contractual_salary"
+      ],
+      "remediation": "Scheduled extra eight hours add EUR 0 to EUR 2742.34 at 3A1. Caller supplies multiperiod kind; 48h/week, 4-month and 2% headcount caps unchecked."
     },
     {
       "id": "working_time_part_time_semifestive",
