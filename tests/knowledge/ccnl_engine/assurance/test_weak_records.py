@@ -51,6 +51,7 @@ from tests.integration.ccnl_engine.period.degraded import (
     DegradedRepository,
     with_assumed_seniority,
 )
+from tests.integration.ccnl_engine.surtax.open_list import OpenListRepository
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.support import regular_period
 
@@ -108,8 +109,10 @@ def test_a_public_run_reads_no_weak_inps_rule() -> None:
     assert not {feature for feature, _ in _weak(result)} & _INPS
 
 
-def _concia_year(comune: str, regione: str) -> tuple[PeriodResult, ...]:
-    year = _ENGINE.calculate_competence_year(
+def _concia_year(
+    comune: str, regione: str, engine: PayrollEngine = _ENGINE
+) -> tuple[PeriodResult, ...]:
+    year = engine.calculate_competence_year(
         CompetenceYearPlan(
             year=2026,
             employment=Employment(
@@ -144,13 +147,14 @@ def _carried(results: tuple[PeriodResult, ...]) -> bool:
 
 
 def test_a_carried_municipal_row_blocks_the_conguaglio() -> None:
-    """Roma has no 2026 delibera yet: its 2025 rates are provisional."""
-    roma = _concia_year("H501", "IT-62")
+    """A comune without a 2026 delibera in an open list: provisional rates."""
+    engine = PayrollEngine(repository=OpenListRepository("H501"))
+    roma = _concia_year("H501", "IT-62", engine)
 
     assert _carried(roma)
     assert not any(r.is_payable for r in roma)
 
 
 def test_a_published_municipal_row_does_not() -> None:
-    """Alghero published its 2026 delibera: the conguaglio is final."""
-    assert not _carried(_concia_year("A192", "IT-88"))
+    """The list closed on 20 December: the conguaglio of Roma is final."""
+    assert not _carried(_concia_year("H501", "IT-62"))
