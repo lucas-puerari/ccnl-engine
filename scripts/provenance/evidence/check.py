@@ -557,6 +557,8 @@ def _ccnl_errors(file: str, data: Json) -> Iterator[str]:
     tier = verification.get("readiness")
     if tier in payable_rules.CLEARED:
         errors = list(_owner_errors(str(tier), verification))
+        if not _reviews(verification):
+            errors.append(f"{tier} without verification.reviews")
         errors += _review_errors(verification)
         if tier == "human_verified":
             errors += _human_errors(verification)

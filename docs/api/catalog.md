@@ -94,8 +94,6 @@ engine.list_contracts(family="edilizia")  # the five construction CCNLs
 
 ::: ccnl_engine.catalog.ValidityWindow
 
-::: ccnl_engine.catalog.VerificationStatus
-
 ::: ccnl_engine.catalog.get_ccnl
 
 ::: ccnl_engine.catalog.search_ccnls

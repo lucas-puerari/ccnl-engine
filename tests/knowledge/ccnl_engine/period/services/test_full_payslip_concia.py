@@ -9,8 +9,6 @@ runs the whole competence year once; every payment, the annual totals, the
 conguaglio and the surtax obligations it leaves for 2027 are compared with
 the oracle.
 
-Concia is the first candidate group for ``production``: no bundled CCNL
-has zero weak rules, four have one (the accrual rule), and of those only
 Concia takes its salaries from a renewal published by the contracting
 parties.  It reads only the shared industria tax and INPS rulesets, the
 family deduction rules, the variable pay rules (the renewal regime on the
