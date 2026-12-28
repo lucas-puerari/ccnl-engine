@@ -1241,7 +1241,7 @@
     },
     {
       "id": "renewal_minimum",
-      "variant": "2024_pre_tranche",
+      "variant": "year_2024_pre_tranche",
       "clause": "Nuovo Art. 44, retr. tabellare",
       "text": 2,
       "page": 3,
@@ -1340,7 +1340,7 @@
     },
     {
       "id": "una_tantum",
-      "variant": "2018",
+      "variant": "year_2018",
       "clause": "Art. 44",
       "text": 6,
       "page": 26,
@@ -1351,7 +1351,7 @@
     },
     {
       "id": "una_tantum",
-      "variant": "2022",
+      "variant": "year_2022",
       "clause": "Art. 44",
       "text": 7,
       "page": 7,
@@ -1362,7 +1362,7 @@
     },
     {
       "id": "una_tantum",
-      "variant": "2024",
+      "variant": "year_2024",
       "clause": "Nuovo art. 44",
       "text": 1,
       "page": 7,
@@ -1472,7 +1472,7 @@
     },
     {
       "id": "prior_service",
-      "variant": "2018",
+      "variant": "year_2018",
       "clause": "Art. 56(5)",
       "text": 6,
       "page": 5,
@@ -1483,7 +1483,7 @@
     },
     {
       "id": "suspension_progression",
-      "variant": "2018",
+      "variant": "year_2018",
       "clause": "Art. 56(7)",
       "text": 6,
       "page": 6,
@@ -1516,7 +1516,7 @@
     },
     {
       "id": "reinsertion_sickness",
-      "variant": "70_days_2018",
+      "variant": "year_70_days_2018",
       "clause": "New reinsertion article",
       "text": 6,
       "page": 20,

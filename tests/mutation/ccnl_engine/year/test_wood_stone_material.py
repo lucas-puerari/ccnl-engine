@@ -14,7 +14,9 @@ from ccnl_engine.compensation.category_months.rules import subsector_months
 from ccnl_engine.employment.change.inputs import EmploymentChange
 from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import WorkerCategory
-from ccnl_engine.period.context.request.material import employer_with_level_material
+from ccnl_engine.period.context.request.material.services import (
+    employer_with_level_material,
+)
 from ccnl_engine.period.services import bundled_policies, bundled_repository
 from ccnl_engine.year.competence.services import calculate_competence_year
 from ccnl_engine.year.payment.category import rules

@@ -1,4 +1,4 @@
-"""Additional-day rates for a documented serious illness."""
+"""Additional-day rates and job protection of a documented serious illness."""
 
 from __future__ import annotations
 
@@ -10,6 +10,28 @@ from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 
 if TYPE_CHECKING:
     from ccnl_engine.sickness.cumulation.year.rules import YearTreatment
+    from ccnl_engine.sickness.integration.models import SicknessRules
+    from ccnl_engine.sickness.models import SicknessEpisode
+
+
+def certified_limit(episode: SicknessEpisode, rules: SicknessRules) -> int | None:
+    """Return the comporto the CCNL sets for the certified illness.
+
+    Returns:
+        The days for a listed grave pathology or a life-saving therapy,
+        ``None`` for another illness or without such a clause.
+    """
+    if not episode.serious_illness:
+        return None
+    if episode.serious_illness_kind is (
+        SeriousIllnessKind.CERTIFIED_LISTED_GRAVE_PATHOLOGY
+    ):
+        return rules.other_serious_comporto_days
+    if episode.serious_illness_kind is (
+        SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
+    ):
+        return rules.therapy_comporto_days
+    return None
 
 
 def serious_rate(treatment: YearTreatment, day: date, count: int) -> Decimal | None:

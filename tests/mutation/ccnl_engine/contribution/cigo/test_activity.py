@@ -117,7 +117,8 @@ def test_operai_activity_contributions(
     Edile, 9.36, and the 6.04 withheld out: 2001.05.  Sector-only employer
     totals are 520.03, 500.39, 511.94, 547.87. Wood B holds both operai
     and impiegati; wood AS is quadro only.  The craft firm out of the CIGO
-    adds the FSBA, 8.55 and 2.85 on 1901; the CIGO replaces it (D.Lgs. 148/2015 art. 10 c. 1 lett.
+    adds the FSBA, 8.55 and 2.85 on 1901; the CIGO replaces it
+    (D.Lgs. 148/2015 art. 10 c. 1 lett.
     m and o, art. 26-27). The building comparison leaves 9.00 employer and
     3.00 worker FSBA on 2001. The activity totals are 547.15, 526.49,
     511.94 + 62.73 = 574.67, and 476.44 + 2001 x 7.82% (156.48) = 632.92, the rates

@@ -3760,7 +3760,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "operaio",
@@ -4103,7 +4104,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -4446,7 +4448,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -4789,7 +4792,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -5132,7 +5136,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -5475,7 +5480,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -5818,7 +5824,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "impiegato",
@@ -6161,7 +6168,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "quadro",
@@ -6504,7 +6512,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "operaio",
@@ -6848,7 +6857,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -7192,7 +7202,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -7536,7 +7547,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -7880,7 +7892,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": null,
@@ -8224,7 +8237,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "impiegato",
@@ -8568,7 +8582,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-wood-stone-cash-role"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": true
         }
       ],
       "category": "quadro",
@@ -9504,7 +9519,7 @@
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
     "verification_status": "unverified",
-    "source_hash": "8e340304415c86c38c633920d0ba8c747e058f718e33d371f51894f6336c78d3",
+    "source_hash": "d99b29ad4d04475cd070fa5d88efec560c075702563218a7d082ddcbb317dfae",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

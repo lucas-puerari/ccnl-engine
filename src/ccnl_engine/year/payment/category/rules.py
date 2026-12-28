@@ -17,7 +17,9 @@ from ccnl_engine.compensation.category_months.rules import (
     with_category_months,
 )
 from ccnl_engine.errors import InvalidInputError
-from ccnl_engine.period.context.request.material import employer_with_level_material
+from ccnl_engine.period.context.request.material.services import (
+    employer_with_level_material,
+)
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL

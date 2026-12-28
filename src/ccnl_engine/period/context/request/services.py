@@ -41,7 +41,7 @@ from ccnl_engine.period.context.request.duties.services import (
     pay_stated_hours,
     with_level_hours,
 )
-from ccnl_engine.period.context.request.material import with_level_material
+from ccnl_engine.period.context.request.material.services import with_level_material
 from ccnl_engine.period.context.request.month.services import month_chains
 from ccnl_engine.period.context.request.net_cap.services import net_capped
 from ccnl_engine.period.context.request.qualified.services import qualified_chain
