@@ -33,6 +33,13 @@
         "url": "https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf",
         "pages": [],
         "published_on": "2024-02-16"
+      },
+      {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+        "kind": "associazione",
+        "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+        "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
       }
     ],
     "extraction": {
@@ -56,7 +63,7 @@
       },
       {
         "kind": "info",
-        "text": "TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The CCNL runs from 16/02/2024 to 15/02/2027 (text of April 2026, PDF p. 19)."
+        "text": "TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The earlier CCNL term ran from 16/02/2024 to 15/02/2027; the signed renewal sets 31/12/2026 to 31/12/2029 (transitional paragraph 3, renewal p. 21) (text of April 2026, PDF p. 19)."
       },
       {
         "kind": "info",
@@ -72,7 +79,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP (Artt. 28-31 and Allegato B CCNL 2024, read in the April 2026 testo ufficiale, PDF pp. 143-144): professionalizzante 70% months 1-12, 85% months 13-24, 93% after, of the minimo of the destination level, one table for every profile; 30 months for Q, 1, 2 (track professionalizzante_30) and 36 months for 3S, 3, 4S, 4 (professionalizzante_36); level 5 excluded (Art. 30 B). Primo livello (qualifica_diploma, every level): 45%, 55%, 65%. Alta formazione e ricerca (alta_formazione_ricerca, Q, 1, 2, 3S): 40%, 50%, 60%. The last band of each track is open-ended: the apprenticeship is prolonged by absences over 30 days (Art. 28 I). A level covered by several tracks needs Apprentice.track."
+        "text": "PRE-RENEWAL FIRST/THIRD LEVEL APPRENTICES ONLY (Art. 28-31 and Annex B of April 2026): professionalizzante 70% months 1-12, 85% months 13-24, 93% after, of the minimo of the destination level, one table for every profile; 30 months for Q, 1, 2 (track professionalizzante_30) and 36 months for 3S, 3, 4S, 4 (professionalizzante_36); level 5 excluded (Art. 30 B). Primo livello (qualifica_diploma, every level): 45%, 55%, 65%. Alta formazione e ricerca (alta_formazione_ricerca, Q, 1, 2, 3S): 40%, 50%, 60%. The last band of each track is open-ended: the apprenticeship is prolonged by absences over 30 days (Art. 28 I). A level covered by several tracks needs Apprentice.track. The 4 December 2026 agreement changes first and third level apprentices signed from that date; this old track does not apply to newly signed contracts."
       },
       {
         "kind": "info",
@@ -84,7 +91,7 @@
       },
       {
         "kind": "info",
-        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading."
+        "text": "BILATERAL CONTRIBUTION: EBIPRO and CADIPROF were paid through December 2026 with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); through December 2026 an employer outside the bilateral system owed the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading."
       },
       {
         "kind": "info",
@@ -133,7 +140,7 @@
       },
       {
         "kind": "info",
-        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Ordinary night work is not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount."
+        "text": "HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Before 4 December 2026 ordinary night work was not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount."
       },
       {
         "kind": "simplification",
@@ -194,10 +201,347 @@
       {
         "kind": "info",
         "text": "TFR ADVANCE (art. 150, PDF p. 131): up to 70% of the TFR at the date of the request, after eight years of service, once in the employment, for health, the first home, the optional leave for maternity and the training leaves, within 10% of the staff a year. The employer states it as a TfrAdvanceEvent: the run pays it whole, outside the INPS base, and withholds its separate tax (art. 19 c. 4 TUIR); without the TFR accrued before it, stated or in the state, the advance is paid without the tax and the run is incomplete. The run does not check these limits. An advance paid before the first run of the engine is stated in TfrFundBalance with its taxable and its tax. The end of the employment takes the advance off the TFR and settles the tax."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 141 ter, p. 17: \"Con cadenza annuale, entro il mese di giugno, le Parti verificano l’eventuale scostamento tra il tasso dell’indice IPCA-NEI consuntivato dall’ISTAT e il tasso previsionale\"; \"In caso di scostamento incrementale, i minimi tabellari sono adeguati [...] con decorrenza dal mese successivo alla verifica\". The outcome of the future 2027 check and the adjustment amount are not in this text. Printed minima remain projections until the parties publish a verification. No ordinary run is blocked for an unestablished future increase.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "17",
+            "section": "Art. 141 ter, paragraph 3",
+            "quote": "In caso di scostamento incrementale, i minimi tabellari sono adeguati in misura corrispondente, con decorrenza dal mese successivo alla verifica."
+          },
+          "transformation": "First check due no later than June 2027 (transitional paragraph 2, page 20); July is the earliest possible month of adjustment, amount unknown, so all later payroll totals are flagged.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:33:44+01:00",
+            "verification_status": "verified",
+            "effective_from": "2027-07-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:33:44+01:00",
+            "review_id": "2026-12-28-ai-studi-ipca"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "DECLARED READING: the text gives signature-day effects without a reserve (transition p. 20), whereas a union press release reportedly says 31 December 2026 after worker consultation; outcome unknown. In favour of workers, apply 4 December provisionally. At level 3, two weekday overtime hours pay 24.99 instead of 23.95, a EUR 1.04 difference; a whole 30-day compulsory leave with monthly pay 1,770.37 and INPS 1,652.35 adds EUR 118.02 under the 100% target, but none under 90%. The press release itself is not a source of numeric rules. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "20",
+            "section": "Transitional paragraph 1",
+            "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo."
+          },
+          "transformation": "4 December 2026 signing date supplied externally; the scan has no printed signing day. The signed text has no reserve. Compare 5% of two overtime hours at 1770.37/170 and monthly maternity target less full INPS indemnity.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "Art. 13 ter, pp. 5-6: EUR 120 a year of welfare from 2027, credited in August to who is in service on 31 July, past the probation, with three months of service in the year for a fixed term, in proportion for a part time. Workers on unpaid and unindemnified leave on 31 July receive EUR 0, not EUR 120. The engine names the credit on the August run and never adds it to the payslip or to the TFR.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "5-6",
+            "section": "Art. 13 ter",
+            "quote": "Sono esclusi i lavoratori e le lavoratrici che, alla medesima data, si trovino in aspettativa non retribuita né indennizzata."
+          },
+          "transformation": "Art. 13 ter, pp. 5-6: EUR 120 credited in August from 2027; unpaid and unindemnified leave on 31 July excludes the entire EUR 120. The caller states the leave; do not add the credit to pay or TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "Art. 3 bis, pp. 1-2: the elemento economico di garanzia of EUR 100, 90 or 80 by level is paid in June from 2029 for the months from June to May, a part of a month of 15 days or more counting whole, in proportion for a part time, less the second-level pay of the same months.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "1-2",
+            "section": "Art. 3 bis",
+            "quote": "L’EEG è riconosciuto con la retribuzione del mese di giugno di ciascun anno, a decorrere dal mese di giugno 2029"
+          },
+          "transformation": "Art. 3 bis, pp. 1-2: the elemento economico di garanzia of EUR 100, 90 or 80 by level is paid in June from 2029 for the months from June to May, a part of a month of 15 days or more counting whole, in proportion for a part time, less the second-level pay of the same months.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. From 4 December 2026 art. 120 c. 2 also protects for 270 days the listed illnesses, transplants and any other illness of particular gravity ('anche di natura cronica, degenerativa o ingravescente') needing documented continuous or life-saving therapy (a), an illness certified under the safeguard clause (b), and certified intensive-support disability without direct attribution (c): the caller marks these with SicknessEpisode.serious_illness. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days, which need direct attribution; job protection is for workers not on probation (non in prova). Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "14-15",
+            "section": "Art. 120 c. 1-3; art. 121",
+            "quote": "Durante la malattia i lavoratori e le lavoratrici non in prova hanno diritto alla conservazione del posto [...] Il periodo di comporto di cui al precedente capoverso sarà elevato di ulteriori 90 (novanta) giorni nei casi di: [...] c) disabilità con necessità di sostegno intensivo, accertata ai sensi dell’articolo 3, comma 3, della legge 5 febbraio 1992, n. 104"
+          },
+          "transformation": "From signing, serious_illness flags the documented cases of art. 120 c. 2 (270 days); certified intensive-support disability without direct attribution is one such case. Direct attribution and certification alone extend protection to 360 days and employer pay through day 300. Job protection is for workers not on probation.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        },
+        "capability": "sickness"
+      },
+      {
+        "kind": "info",
+        "text": "Art. 149, p. 18: \"comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro\"; \"un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento\". The index publication day is external and not specified in the contract. Old termination-day interest trigger must not be used as if it were the new trigger. From 4 December 2026 interest is due only if the delay is not attributable to the worker ('non imputabili al lavoratore'). Without a stated publication date, flag the unsettled late-interest calculation as a notice, not an ordinary run blocker.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "18",
+            "section": "Art. 149",
+            "quote": "In caso di ritardo dovuto a cause non imputabili al lavoratore, sarà corrisposto dalla scadenza di cui al precedente comma un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento"
+          },
+          "transformation": "From signing, interest runs after the 30-day ISTAT publication deadline only if the delay was not attributable to the worker. Before signing preserve the old deadline; the caller must state the publication date and responsibility for delay.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "Paid leave from signing: three working days for bereavement through the third degree of kinship or affinity, within seven days and for up to two events per calendar year. Art. 109 confirms that the exam days as well as the two working days before an exam are paid; from 4 December 2026 paid assemblies gain one annual hour for prevention and Annex C has 12 annual paid hours in units normally employing more than 15 people, even for meetings outside working hours. These paid days/hours leave monthly salary whole for absences during working hours; the run does not enforce the caps or add pay for a meeting outside working hours. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "13",
+            "section": "Arts. 102 and 109",
+            "quote": "Giorni 3 lavorativi per lutti famigliari fino al terzo grado di parentela e di affinità. In tali casi la fruizione dovrà avvenire entro 7 (sette) giorni dall’evento."
+          },
+          "transformation": "No additional cash in a whole paid monthly salary; caller is responsible for entitlement and caps.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-04",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:34:59+01:00",
+            "review_id": "2026-12-28-ai-studi-open-clauses"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "The old 70% serious-illness band applies through 3 December 2026 and the 100% band from signing day. The month rule keeps earlier dated serious bands for each sick day. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "capability": "sickness",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+            },
+            "page": "20",
+            "section": "Transitional paragraph 1",
+            "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo."
+          },
+          "transformation": "The monthly rule retains the dated changes of serious-day bands; select the rate on each sick day, including December 1-3 before signing.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:44:21+01:00",
+            "verification_status": "verified",
+            "effective_from": "2026-12-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:44:21+01:00",
+            "review_id": "2026-12-28-ai-studi-sickness"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "DECLARED READING, art. 141 bis c. 1, p. 16: 'Il TEM non può essere oggetto di compensazione, sostituzione o assorbimento con altri istituti retributivi né con strumenti di welfare'. The TEM is made of the minimi tabellari, with the contingenza and the EDR inside, 'e del valore medio degli scatti di anzianità': the increases of the minimi from 4 December 2026 on (first tranche 1 March 2027) add to an absorbable superminimo and do not reduce it; at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. The increases before that day keep absorbing. The other reading lets the superminimo shrink, because the individual agreement says so and the TEM itself is not cut. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19."
       }
     ]
   },
   "parameters": {
+    "equalisation_element": {
+      "code": "EEG",
+      "yearly_by_level": {
+        "Q": "100.00",
+        "1": "100.00",
+        "2": "100.00",
+        "3S": "90.00",
+        "3": "90.00",
+        "4S": "80.00",
+        "4": "80.00",
+        "5": "80.00"
+      },
+      "paid_in_month": 6,
+      "paid_from_year": 2029,
+      "reference_from_month": 6,
+      "month_min_days": 15,
+      "part_time_proportional": true,
+      "second_level_difference": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "1-2",
+          "section": "Art. 3 bis, commi 2-6",
+          "quote": "Per i lavoratori e le lavoratrici assunti o cessati nel corso del periodo è riproporzionato in dodicesimi, considerando come mese intero le frazioni pari o superiori a 15 giorni."
+        },
+        "transformation": "Pay the level amount in June from 2029 for months June through May, count 15-day fractions, scale for part time, and offset economic second-level treatments only. DECLARED READING: on termination before June settle the June-May reference ending this May; on termination from June through December settle June of this year through the last day worked, assigned to next June's payment year. Thus from June 2028 the 2029 first-payment condition already holds: a level 3 worker leaving 31 October 2028 receives 5/12 of EUR 90, EUR 37.50. The regular June run pays only the preceding twelve months; no month is paid twice. Offset second-level economic treatment on exactly these months; exclude from TFR and other pay bases.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:23:27+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:23:27+01:00",
+          "effective_from": "2029-06-01",
+          "review_id": "2026-12-28-ai-studi-eeg"
+        }
+      }
+    },
+    "welfare_credit": {
+      "yearly": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": "2027-01-01",
+            "gap_kind": "not_applicable"
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "120.00"
+          }
+        ]
+      },
+      "fixed_term_months": 3,
+      "eligibility_month": 7,
+      "eligibility_day": 31,
+      "part_time_proportional": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "5-6",
+          "section": "Art. 13 ter, commi 1-6",
+          "quote": "nel mese di agosto del medesimo anno. [...] alla data del 31 luglio dell’anno di riferimento, abbiano superato il periodo di prova [...] di almeno 3 mesi nel corso del medesimo anno. Sono esclusi i lavoratori e le lavoratrici che, alla medesima data, si trovino in aspettativa non retribuita né indennizzata."
+        },
+        "transformation": "Name a non-cash EUR 120 platform credit on the August run from 2027 for a worker in service and past probation on 31 July, with at least three months of current-year service for fixed terms; scale by hours. The notice asks the caller to confirm unpaid unindemnified leave on that date. No payslip or TFR entry.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:23:27+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:23:27+01:00",
+          "effective_from": "2027-08-01",
+          "review_id": "2026-12-28-ai-studi-welfare"
+        }
+      }
+    },
     "hourly_divisor": {
       "periods": [
         {
@@ -577,8 +921,39 @@
             "periods": [
               {
                 "valid_from": "2024-03-01",
-                "valid_until": null,
+                "valid_until": "2027-01-01",
                 "value": "20.0"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "21.0",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "4",
+                    "section": "Art. 13 - Contribuzione alla bilateralità di settore",
+                    "quote": "21 euro per 12 mensilità a CADIPROF."
+                  },
+                  "transformation": "Employer monthly contribution for 12 months; effective in the calendar month after the December 2026 signing, full even for part time.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T18:22:18+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T18:22:18+01:00",
+                    "review_id": "2026-12-28-ai-studi-funds"
+                  }
+                }
               }
             ]
           }
@@ -590,8 +965,39 @@
             "periods": [
               {
                 "valid_from": "2024-03-01",
-                "valid_until": null,
+                "valid_until": "2027-01-01",
                 "value": "43.0"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "63.0",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "5",
+                    "section": "Art. 13 - Contribuzione alla bilateralità di settore",
+                    "quote": "il datore di lavoro è tenuto a corrispondere al lavoratore un importo pari ad euro 63 (sessantatré) corrisposto per 14 mensilità."
+                  },
+                  "transformation": "Alternative monthly pay element for non-adherence and non-payment, 14 months, full for part time and included in TFR and indirect pay; replaces the old 43 EUR, not the separate reimbursement obligation.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T18:22:18+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T18:22:18+01:00",
+                    "review_id": "2026-12-28-ai-studi-funds"
+                  }
+                }
               }
             ]
           }
@@ -604,28 +1010,26 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-studi-professionali-2024-02-16",
-              "title": "CCNL per i dipendenti degli studi e delle attività professionali, 16 febbraio 2024, testo integrale definitivo (Confprofessioni)",
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
               "kind": "associazione",
-              "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-              "published_on": "2024-02-16",
-              "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
             },
-            "page": "8",
+            "page": "3-5",
             "section": "Art. 13 - Contribuzione alla bilateralità di settore",
-            "quote": "A partire dalla mensilità di marzo 2024 il finanziamento di tutte le attività che vengono esercitate dagli enti bilaterali di settore (CADIPROF EBIPRO), come elencate dal presente Ccnl, viene effettuato mediante un contributo unificato mensile, per dodici mensilità, di 29 euro, di cui 2 euro a carico del lavoratore [...] Per i lavoratori assunti a tempo parziale i versamenti di cui sopra saranno comunque dovuti in misura intera. [...] 20 euro per 12 mensilità a CADIPROF. 9 euro di cui 2 euro a carico del lavoratore e 7 euro a carico del datore di lavoro, per 12 mensilità ad EBIPRO. In caso di mancata adesione al sistema della bilateralità e di omesso versamento del relativo contributo, il datore di lavoro è tenuto a corrispondere al lavoratore un importo pari ad euro 43 (quarantatre) corrisposto per 14 mensilità. [...] incide su tutti gli istituti retributivi di legge e contrattuali, compresi quelli indiretti o differiti, incluso il trattamento di fine rapporto. Per i lavoratori assunti con contratto di lavoro a tempo parziale il suddetto importo non è riproporzionabile."
+            "quote": "21 euro per 12 mensilità a CADIPROF."
           },
-          "transformation": "CADIPROF 20 EUR a month of the employer, 12 months, in full for a part-time worker; health fund, so the employer owes the INPS solidarity contribution of 10% on it. An employer outside the bilateral system owes instead 43 EUR for 14 months, not reproportioned for part time, in the TFR base. The 43 EUR of an employer outside the system are an element of the pay 'che incide su tutti gli istituti retributivi' (art. 13, PDF p. 31), 'non [...] riproporzionabile'. alternative_in_pay: the element is pay of the month, so the hour, the day, the sickness, the notice and the leave left hold it; no longer a sum posted apart at the end of the month. Whole for a part-timer; a month worked in part and the ratei of the 13th and the 14th have their part, as the rest of the pay.",
-          "note": "The 43 EUR element replaces the whole unified contribution (CADIPROF and EBIPRO): it is carried by CADIPROF only, so an employer that states neither fund owes it once; stating EBIPRO alone owes it too. The reimbursement of the benefits a non-adhering employer owes on top of the element and the enrolment fee of Art. 16 are not modelled.",
+          "transformation": "January 2027 employer contributions and alternative element; unchanged worker EBIPRO contribution of 2 EUR and unchanged CADIPROF enrolment fee.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-25T05:55:00Z",
-            "effective_from": "2024-03-01",
-            "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-25T05:55:00Z",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:22:18+01:00",
             "verification_status": "verified",
-            "review_id": "2026-12-25-ai-studi-professionali-confprofessioni-element-in-pay"
+            "effective_from": "2027-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:22:18+01:00",
+            "review_id": "2026-12-28-ai-studi-funds"
           }
         },
         "enrolment_fee": {
@@ -676,8 +1080,39 @@
             "periods": [
               {
                 "valid_from": "2024-03-01",
-                "valid_until": null,
+                "valid_until": "2027-01-01",
                 "value": "7.0"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "10.0",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "4",
+                    "section": "Art. 13 - Contribuzione alla bilateralità di settore",
+                    "quote": "12 euro di cui 2 euro a carico del lavoratore e 10 euro a carico del datore di lavoro, per 12 mensilità ad EBIPRO."
+                  },
+                  "transformation": "Employer monthly contribution for 12 months; effective in the calendar month after the December 2026 signing, full even for part time.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T18:22:18+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2027-01-01",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T18:22:18+01:00",
+                    "review_id": "2026-12-28-ai-studi-funds"
+                  }
+                }
               }
             ]
           }
@@ -698,28 +1133,26 @@
           "status": "verified",
           "location": {
             "source_document": {
-              "document_id": "ccnl-studi-professionali-2024-02-16",
-              "title": "CCNL per i dipendenti degli studi e delle attività professionali, 16 febbraio 2024, testo integrale definitivo (Confprofessioni)",
+              "document_id": "studi-professionali-renewal-2026-12-04",
+              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
               "kind": "associazione",
-              "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-              "published_on": "2024-02-16",
-              "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
             },
-            "page": "8",
+            "page": "3-5",
             "section": "Art. 13 - Contribuzione alla bilateralità di settore",
-            "quote": "A partire dalla mensilità di marzo 2024 il finanziamento di tutte le attività che vengono esercitate dagli enti bilaterali di settore (CADIPROF EBIPRO), come elencate dal presente Ccnl, viene effettuato mediante un contributo unificato mensile, per dodici mensilità, di 29 euro, di cui 2 euro a carico del lavoratore [...] Per i lavoratori assunti a tempo parziale i versamenti di cui sopra saranno comunque dovuti in misura intera. [...] 20 euro per 12 mensilità a CADIPROF. 9 euro di cui 2 euro a carico del lavoratore e 7 euro a carico del datore di lavoro, per 12 mensilità ad EBIPRO."
+            "quote": "12 euro di cui 2 euro a carico del lavoratore e 10 euro a carico del datore di lavoro, per 12 mensilità ad EBIPRO."
           },
-          "transformation": "EBIPRO 7 EUR of the employer and 2 EUR of the worker a month, 12 months, in full for a part-time worker. A bilateral body, not a health fund: no solidarity contribution and the worker share stays in the IRPEF base.",
-          "note": "Paid with CADIPROF as one 29 EUR F24 line (causale ASSP). Its alternative is the element of CADIPROF.",
+          "transformation": "January 2027 employer contributions and alternative element; unchanged worker EBIPRO contribution of 2 EUR and unchanged CADIPROF enrolment fee.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T10:40:00Z",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T10:40:00Z",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T18:22:18+01:00",
             "verification_status": "verified",
-            "effective_from": "2024-03-01",
-            "review_id": "2026-10-20-ai-funds"
+            "effective_from": "2027-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T18:22:18+01:00",
+            "review_id": "2026-12-28-ai-studi-funds"
           }
         }
       }
@@ -810,6 +1243,44 @@
           "page": "71",
           "section": "Art. 140 - Minimi tabellari, prima tranche, column 'Minimo tabellare in vigore al 29 febbraio 2024'",
           "quote": "5°            1.315,12         91,36               1.406,48"
+        }
+      },
+      {
+        "signed_on": "2026-12-04",
+        "tables_from": "2027-03-01",
+        "source": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "16",
+          "section": "Art. 140, increments table",
+          "quote": "I minimi tabellari sono incrementati, a regime, di euro 201,00 lordi mensili per il 3° livello."
+        },
+        "minimum_before": {
+          "5": "1502.19",
+          "4": "1614.12",
+          "4S": "1674.10",
+          "3": "1726.37",
+          "3S": "1742.20",
+          "2": "1878.26",
+          "1": "2156.38",
+          "Q": "2436.76"
+        },
+        "minimum_before_source": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "16",
+          "section": "Art. 140, increments table",
+          "quote": "Per gli altri livelli di inquadramento l’incremento è determinato in proporzione al rapporto tra il minimo tabellare del livello e quello del 3° livello vigenti al 1° dicembre 2026."
         }
       }
     ],
@@ -934,7 +1405,8 @@
           "review_id": "2026-12-24-ai-studi-professionali-confprofessioni-fourteenth-accrual"
         }
       }
-    }
+    },
+    "minimum_not_absorbed_from": "2026-12-04"
   },
   "levels": [
     {
@@ -1038,7 +1510,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1502.19",
             "provenance": {
               "status": "verified",
@@ -1064,6 +1536,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1563.41",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1502.19 + printed tranche 61.22 = 1563.41 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1589.65",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1563.41 + printed tranche 26.24 = 1589.65 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1650.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1589.65 + printed tranche 61.22 = 1650.87 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1677.09",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "5° livello 61,22 26,24 61,22 26,22 174,90"
+              },
+              "transformation": "Calculated minimum: previous minimum 1650.87 + printed tranche 26.22 = 1677.09 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1198,7 +1794,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1614.12",
             "provenance": {
               "status": "verified",
@@ -1224,6 +1820,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1679.90",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1614.12 + printed tranche 65.78 = 1679.90 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1708.09",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1679.90 + printed tranche 28.19 = 1708.09 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1773.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1708.09 + printed tranche 65.78 = 1773.87 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1802.05",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello 65,78 28,19 65,78 28,18 187,93"
+              },
+              "transformation": "Calculated minimum: previous minimum 1773.87 + printed tranche 28.18 = 1802.05 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1424,7 +2144,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1674.10",
             "provenance": {
               "status": "verified",
@@ -1450,6 +2170,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1742.32",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1674.10 + printed tranche 68.22 = 1742.32 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1771.56",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1742.32 + printed tranche 29.24 = 1771.56 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1839.78",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1771.56 + printed tranche 68.22 = 1839.78 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1869.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "4° livello Super 68,22 29,24 68,22 29,23 194,91"
+              },
+              "transformation": "Calculated minimum: previous minimum 1839.78 + printed tranche 29.23 = 1869.01 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1682,7 +2526,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1726.37",
             "provenance": {
               "status": "verified",
@@ -1708,6 +2552,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1796.72",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1726.37 + printed tranche 70.35 = 1796.72 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1826.87",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1796.72 + printed tranche 30.15 = 1826.87 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1897.22",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1826.87 + printed tranche 70.35 = 1897.22 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1927.37",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello 70,35 30,15 70,35 30,15 201,00"
+              },
+              "transformation": "Calculated minimum: previous minimum 1897.22 + printed tranche 30.15 = 1927.37 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -1842,7 +2810,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1742.20",
             "provenance": {
               "status": "verified",
@@ -1868,6 +2836,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1813.19",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1742.20 + printed tranche 70.99 = 1813.19 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1843.62",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1813.19 + printed tranche 30.43 = 1843.62 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "1914.61",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1843.62 + printed tranche 70.99 = 1914.61 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "1945.04",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "3° livello Super 70,99 30,43 70,99 30,43 202,84"
+              },
+              "transformation": "Calculated minimum: previous minimum 1914.61 + printed tranche 30.43 = 1945.04 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2045,7 +3137,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "1878.26",
             "provenance": {
               "status": "verified",
@@ -2071,6 +3163,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "1954.80",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 1878.26 + printed tranche 76.54 = 1954.80 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "1987.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 1954.80 + printed tranche 32.80 = 1987.60 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "2064.14",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 1987.60 + printed tranche 76.54 = 2064.14 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "2096.94",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "2° livello 76,54 32,80 76,54 32,80 218,68"
+              },
+              "transformation": "Calculated minimum: previous minimum 2064.14 + printed tranche 32.80 = 2096.94 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2248,7 +3464,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "2156.38",
             "provenance": {
               "status": "verified",
@@ -2274,6 +3490,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "2244.25",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2156.38 + printed tranche 87.87 = 2244.25 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "2281.91",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2244.25 + printed tranche 37.66 = 2281.91 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "2369.78",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2281.91 + printed tranche 87.87 = 2369.78 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "2407.45",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "1° livello 87,87 37,66 87,87 37,67 251,07"
+              },
+              "transformation": "Calculated minimum: previous minimum 2369.78 + printed tranche 37.67 = 2407.45 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2451,7 +3791,7 @@
           },
           {
             "valid_from": "2026-12-01",
-            "valid_until": null,
+            "valid_until": "2027-03-01",
             "value": "2436.76",
             "provenance": {
               "status": "verified",
@@ -2477,6 +3817,130 @@
                 "verified_at": "2026-10-13T07:21:14Z",
                 "verification_status": "verified",
                 "review_id": "2026-10-13-ai-production"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-03-01",
+            "valid_until": "2027-11-01",
+            "value": "2536.06",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2436.76 + printed tranche 99.30 = 2536.06 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2027-11-01",
+            "valid_until": "2028-03-01",
+            "value": "2578.62",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2536.06 + printed tranche 42.56 = 2578.62 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2027-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-03-01",
+            "valid_until": "2028-11-01",
+            "value": "2677.92",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2578.62 + printed tranche 99.30 = 2677.92 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-03-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
+              }
+            }
+          },
+          {
+            "valid_from": "2028-11-01",
+            "valid_until": null,
+            "value": "2720.47",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "16",
+                "section": "Art. 140, increments table",
+                "quote": "Quadri 99,30 42,56 99,30 42,55 283,71"
+              },
+              "transformation": "Calculated minimum: previous minimum 2677.92 + printed tranche 42.55 = 2720.47 EUR per month; the resulting minimum is not printed.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:21:48+01:00",
+                "verification_status": "verified",
+                "effective_from": "2028-11-01",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:21:48+01:00",
+                "review_id": "2026-12-28-ai-studi-minimi"
               }
             }
           }
@@ -2680,7 +4144,10 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "signed_before": "2026-12-04",
+      "programme": "first_level",
+      "named_only": true
     },
     {
       "type": "percentage",
@@ -2734,7 +4201,10 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "signed_before": "2026-12-04",
+      "programme": "third_level",
+      "named_only": true
     }
   ],
   "ruleset": {
@@ -2743,7 +4213,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "f96b7c1a472918f028279083982fad7df3c1549813f3581da547f4c9af37c295",
+    "source_hash": "310747c0a4d188cc15f00d9d007c7f3e3af3d88aa802a6de82d90ca0ad2d9b5a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2818,7 +4288,38 @@
                 "valid_from": "2024-02-16",
                 "value": "0.15",
                 "provenance": null,
-                "valid_until": null
+                "valid_until": "2026-12-04"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.20",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "12",
+                    "section": "Art. 95 - Lavoro straordinario",
+                    "quote": "20% (venti per cento) per le ore di lavoro eccedenti gli orari di lavoro settimanali di cui al precedente articolo 91 lettere A) e B) e le otto ore giornaliere di cui alla lettera A) dello stesso articolo."
+                  },
+                  "transformation": "Weekday daytime overtime performed on or after signature day: 20% in place of 15%; all omitted bands remain in force including the existing 50% combined night and holiday band.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T18:22:47+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2026-12-04",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T18:22:47+01:00",
+                    "review_id": "2026-12-28-ai-studi-overtime"
+                  }
+                }
               }
             ]
           },
@@ -2885,7 +4386,7 @@
               "section": "Art. 95 - Maggiorazione del lavoro straordinario festivo e notturno",
               "quote": "- 30% (trenta per cento) per le ore di lavoro prestate la notte, intendendosi per tali quelle effettuato dalle"
             },
-            "transformation": "30% for overtime hours worked at night (22:00-06:00); ordinary night work is left to second-level bargaining (Art. 93).",
+            "transformation": "30% for overtime hours worked at night (22:00-06:00). Before 4 December 2026 ordinary night work was left to second-level bargaining (Art. 93); from that day art. 95 bis gives ordinary night work its own national 30% premium.",
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
@@ -2939,6 +4440,154 @@
               "verified_at": "2026-10-13T07:21:14Z",
               "verification_status": "verified",
               "review_id": "2026-10-13-ai-production"
+            }
+          }
+        },
+        {
+          "code": "OT_DOMENICA_2026",
+          "description": "Sunday overtime from signing",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "12",
+                    "section": "Art. 95 - Lavoro straordinario",
+                    "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
+                  },
+                  "transformation": "From 4 December 2026 daytime Sunday overtime earns 30% (art. 95), never stacked with the ordinary Sunday premium of art. 95 bis; before that date the rest-day rule STUDI_RIPOSO is unchanged. Night overtime on a Sunday is OT_NOTTURNO_DOMENICA_2026.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T20:21:30+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2026-12-04",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T20:21:30+01:00",
+                    "review_id": "2026-12-28-ai-studi-sunday-overtime"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95",
+              "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
+            },
+            "transformation": "From 4 December 2026 daytime Sunday overtime earns 30% (art. 95), never stacked with the ordinary Sunday premium of art. 95 bis; before that date the rest-day rule STUDI_RIPOSO is unchanged. Night overtime on a Sunday is OT_NOTTURNO_DOMENICA_2026.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T20:24:13+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:24:13+01:00",
+              "effective_from": "2026-12-04",
+              "review_id": "2026-12-28-ai-studi-sunday-overtime"
+            }
+          }
+        },
+        {
+          "code": "OT_NOTTURNO_DOMENICA_2026",
+          "description": "Night overtime on a Sunday from signing",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.50",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "studi-professionali-renewal-2026-12-04",
+                      "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                      "kind": "associazione",
+                      "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                      "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                    },
+                    "page": "12",
+                    "section": "Art. 95 - Lavoro straordinario",
+                    "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
+                  },
+                  "transformation": "DECLARED READING: from 4 December 2026 art. 95 puts Sundays beside the holidays ('nei giorni festivi e nelle domeniche') and leaves unchanged the 50% of 'lavoro straordinario notturno festivo' (text of April 2026, art. 95): night overtime on a Sunday is paid at that 50%, one premium, the text being open and this reading better for the worker. The other reading keeps 30%, because the 50% names the holidays alone: EUR 2.08 less an hour at level 3 (1,770.37 / 170 x 20%).",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T20:21:30+01:00",
+                    "verification_status": "verified",
+                    "effective_from": "2026-12-04",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T20:21:30+01:00",
+                    "review_id": "2026-12-28-ai-studi-sunday-overtime"
+                  }
+                }
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95",
+              "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche"
+            },
+            "transformation": "DECLARED READING: from 4 December 2026 art. 95 puts Sundays beside the holidays ('nei giorni festivi e nelle domeniche') and leaves unchanged the 50% of 'lavoro straordinario notturno festivo' (text of April 2026, art. 95): night overtime on a Sunday is paid at that 50%, one premium, the text being open and this reading better for the worker. The other reading keeps 30%, because the 50% names the holidays alone: EUR 2.08 less an hour at level 3 (1,770.37 / 170 x 20%).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T20:24:13+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:24:13+01:00",
+              "effective_from": "2026-12-04",
+              "review_id": "2026-12-28-ai-studi-sunday-overtime"
             }
           }
         },
@@ -3206,6 +4855,144 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-13T16:30:00Z",
               "review_id": "2026-12-13-gpt-studi-professionali-confprofessioni-recheck"
+            }
+          }
+        },
+        {
+          "code": "STUDI_ORD_NIGHT",
+          "description": "Ordinary night work under Art. 95 bis, non-cumulative with overtime or other Art. 95 bis premiums",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95 bis - Maggiorazione del lavoro notturno e domenicale ordinario",
+              "quote": "Le ore di lavoro ordinario prestate nel periodo notturno, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino, sono compensate con la quota oraria della normale retribuzione di cui al Titolo XXVIII (Trattamento Economico) e degli eventuali superminimi, maggiorata del 30% (trenta per cento)."
+            },
+            "transformation": "30% hourly premium on ordinary hours from signature day. Night is 22:00 to 06:00; Sunday requires weekly rest on another day. Night on Sunday pays only 30%, not twice; overtime takes the higher premium, never stacks.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T18:23:09+01:00",
+              "verification_status": "verified",
+              "effective_from": "2026-12-04",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:23:09+01:00",
+              "review_id": "2026-12-28-ai-studi-ordinary-premiums"
+            }
+          }
+        },
+        {
+          "code": "STUDI_ORD_SUNDAY",
+          "description": "Ordinary sunday work under Art. 95 bis, non-cumulative with overtime or other Art. 95 bis premiums",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95 bis - Maggiorazione del lavoro notturno e domenicale ordinario",
+              "quote": "Le ore di lavoro ordinario prestate di domenica, nei casi in cui l’articolazione dell’orario settimanale preveda la prestazione domenicale e il riposo settimanale sia fruito in altro giorno ai sensi dell’art. 9 del d.lgs. n. 66/2003 e dell’art. 96 del presente CCNL, sono compensate con la medesima quota oraria maggiorata del 30% (trenta per cento)."
+            },
+            "transformation": "30% hourly premium on ordinary hours from signature day. Night is 22:00 to 06:00; Sunday requires weekly rest on another day. Night on Sunday pays only 30%, not twice; overtime takes the higher premium, never stacks.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T18:23:09+01:00",
+              "verification_status": "verified",
+              "effective_from": "2026-12-04",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:23:09+01:00",
+              "review_id": "2026-12-28-ai-studi-ordinary-premiums"
+            }
+          }
+        },
+        {
+          "code": "STUDI_ORD_NIGHT_SUNDAY",
+          "description": "Ordinary night sunday work under Art. 95 bis, non-cumulative with overtime or other Art. 95 bis premiums",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-03-01",
+                "valid_until": "2026-12-04",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95 bis - Maggiorazione del lavoro notturno e domenicale ordinario",
+              "quote": "Le maggiorazioni di cui ai commi 1 e 2 non sono cumulabili tra loro né con quelle previste dall’art. 95 per il lavoro straordinario: in caso di concorso si applica il trattamento di misura più elevata."
+            },
+            "transformation": "30% hourly premium on ordinary hours from signature day. Night is 22:00 to 06:00; Sunday requires weekly rest on another day. Night on Sunday pays only 30%, not twice; overtime takes the higher premium, never stacks.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T18:23:09+01:00",
+              "verification_status": "verified",
+              "effective_from": "2026-12-04",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:23:09+01:00",
+              "review_id": "2026-12-28-ai-studi-ordinary-premiums"
             }
           }
         }
@@ -3783,7 +5570,121 @@
         },
         "includes_patron_saint": true
       },
-      "integration_follows_indemnity": true
+      "integration_follows_indemnity": true,
+      "changes": [
+        {
+          "valid_from": "2026-12-04",
+          "rules": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "0.75",
+            "max_duration_days": 180,
+            "excluded_treatment_days": true,
+            "comporto_bands": [
+              {
+                "seniority_months_from": 0,
+                "comporto_days": 180,
+                "serious_comporto_days": 270
+              }
+            ],
+            "serious_day_bands": [
+              {
+                "day_from": 181,
+                "day_until": 271,
+                "integration_rate": "1"
+              }
+            ],
+            "day_bands": [
+              {
+                "day_from": 4,
+                "day_until": 21,
+                "integration_rate": "0.75"
+              },
+              {
+                "day_from": 21,
+                "day_until": null,
+                "integration_rate": "1"
+              }
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "14-15",
+                "section": "Arts. 120-121, comporto and sick pay",
+                "quote": "Nei casi di assenze per malattia direttamente riconducibili alla condizione di disabilità del lavoratore con necessità di sostegno intensivo [...] il periodo di conservazione del posto è elevato fino a complessivi 360 (180 più 90 più 90) giorni [...] per il periodo aggiuntivo di comporto di 90 giorni, successivo a quello di 180 giorni di cui all’art. 120, c.1, il datore di lavoro dovrà effettuare un’integrazione tale da raggiungere il 100% della retribuzione di fatto. L’integrazione a carico del datore di lavoro con le modalità suddette è prevista esclusivamente per un periodo massimo di 270 giorni e di 300 giorni per i casi di cui all’art. 120, comma 3."
+              },
+              "transformation": "From signature day the added 90 serious-illness days 181-270 reach 100%; the older 70% on days 241-270 remains before signature. For an episode with certification both of intensive-support disability and direct attribution of the illness, the 365-day window and single-episode job protection reach 360 days; the employer target is 100% through day 300 only and zero employer top-up on days 301-360. The insurer's own payment is not suppressed. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days; from signature certified intensive-support disability without direct attribution still reaches 270 protected and paid days under art. 120 c. 2 letter c, as do the documented cases in letters a and b (caller states SicknessEpisode.serious_illness). Job protection requires non in prova.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:24:34+01:00",
+                "verification_status": "verified",
+                "effective_from": "2026-12-04",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:24:34+01:00",
+                "review_id": "2026-12-28-ai-studi-sickness"
+              }
+            },
+            "comporto_windows": [
+              {
+                "seniority_months_from": 0,
+                "window_months": 12,
+                "comporto_days": 180,
+                "serious_comporto_days": 270,
+                "window_days": 365
+              }
+            ],
+            "holiday": {
+              "rate": "1",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "studi-professionali-confprofessioni-holiday-clause",
+                    "title": "CCNL Studi professionali 2024, testo integrale definitivo (Confprofessioni)",
+                    "kind": "associazione",
+                    "url": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
+                    "sha256": "89c22bb20be410166e3538e3cdc14b011e712ce93d00ed94b54dfb67a4e8b544"
+                  },
+                  "page": "67",
+                  "section": "Art. 124 - Festività nel periodo di malattia o infortunio",
+                  "quote": "Ai sensi della Legge 31 Marzo 1954, n° 90, per le festività cadenti nel periodo di malattia o infortunio, il lavoratore ha diritto ad una indennità integrativa di quella a carico rispettivamente dell’INPS e dell’INAIL, da corrispondersi a carico del datore di lavoro, in modo da raggiungere complessivamente il 100% (cento per cento) della retribuzione di cui al Titolo XXVIII (Trattamento Economico)."
+                },
+                "transformation": "On a national holiday (not a Sunday) falling in a sickness within the comporto, the integration target of the day is 100% of the daily pay, the INPS share of the day netted (sickness_rules.holiday). The injury holiday target nets the INAIL indemnity and ordinary daily integration. The stated local patron saint day is covered on weekdays. From 2026 4 October is a national holiday (L. 151/2025): the clause names the festività without a closed list, so it covers it (decision of 2026-11-17).",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-5",
+                  "extraction_timestamp": "2026-11-08T12:42:01Z",
+                  "verified_by": "claude-opus-5-5",
+                  "verified_at": "2026-11-08T12:42:01Z",
+                  "verification_status": "verified",
+                  "review_id": "2026-11-08-ai-studi-professionali-confprofessioni-patron-holiday"
+                }
+              },
+              "includes_patron_saint": true
+            },
+            "integration_follows_indemnity": true,
+            "disability_extension": {
+              "valid_from": "2026-12-04",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "extra_days": 90
+                }
+              ],
+              "rate": "1",
+              "protected_days": 360,
+              "paid_days": 300
+            }
+          }
+        }
+      ]
     },
     "insured_absence": {
       "injury": {
@@ -3863,7 +5764,7 @@
             "section": "Articolo 113, Congedo di maternità/paternità",
             "quote": "Per gli eventi verificatisi a partire dal 1° gennaio 2025 l'indennità di maternità corrisposta dall'INPS per i periodi previsti dall'art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 90% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l'indennità economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "90% of the gross monthly pay for the whole compulsory leave, less the whole INPS indemnity of the month. The text does not say whether the ratei of the 13th and 14th inside the indemnity count: they do, a decision of the maintainer of 2026-12-24 for every CCNL that is silent. INPS so gives 93.3% of the pay in a month of 30 days (80% x 14/12) and nothing is due; the employer tops up the month of 28 days, or a base lowered by an incomplete month before the leave. The other reading, the ratei left out, would add 10% of the pay in a month of 30 days. The father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The holiday of the leave is art. 110 c. 8.",
+          "transformation": "90% of the gross monthly pay for the whole compulsory leave, less the whole INPS indemnity of the month. The text does not say whether the ratei of the 13th and 14th inside the indemnity count: they do, a decision of the maintainer of 2026-12-24 for every CCNL that is silent. Before 4 December 2026, INPS gives 93.3% of the pay in a 30-day month (80% x 14/12), so nothing is due under the old 90% target. From 4 December 2026 the target is 100% (art. 113, p. 13), so with the ratei counted the employer owes about 6.7%: EUR 118.02 for level 3 on EUR 1,770.37 and INPS EUR 1,652.35. The employer also tops up a month of 28 days, or a base lowered by an incomplete month before the leave. The other reading, the ratei left out, would have the employer pay 10% of a month of 30 days under the 90% target and 20% from 4 December 2026 (EUR 354.07 at level 3 in place of EUR 118.02). The father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The holiday of the leave is art. 110 c. 8.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -3939,7 +5840,39 @@
           "includes_patron_saint": true
         },
         "integration_rate": "0.90",
-        "integration_whole_leave": true
+        "integration_whole_leave": true,
+        "integration_rate_changes": [
+          {
+            "valid_from": "2026-12-04",
+            "rate": "1",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "studi-professionali-renewal-2026-12-04",
+                  "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                  "kind": "associazione",
+                  "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                  "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+                },
+                "page": "13, 20",
+                "section": "Art. 113, maternity leave top-up; transitional paragraph 2",
+                "quote": "Per gli eventi verificatisi a partire dalla data di stipula del presente accordo l’indennità di maternità corrisposta dall’INPS per i periodi previsti dall’art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l’indennità economica dell’INPS non raggiunga un importo superiore. [...] Le modifiche agli articoli 95 e 113 e all’Allegato C si applicano, rispettivamente, alle prestazioni di lavoro straordinario effettuate, ai periodi di congedo di maternità fruiti e alle assemblee svolte a decorrere dalla medesima data."
+              },
+              "transformation": "DECLARED READING in favour of the worker: paragraph 2 on page 20 is the transitional rule and dates the leave periods taken, including those of a leave begun earlier, despite 'eventi verificatisi' on page 13. From signing day each leave day targets 100% rather than 90% of gross ordinary pay; subtract the whole INPS indemnity including the twelfths of the thirteenth and fourteenth months. At level 3 on EUR 1,770.37 and INPS EUR 1,652.35, a full month from January 2027 on gains EUR 118.02 compared with 90%, also in a leave begun before the signing; the first three days of December 2026 stay at 90%.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T18:26:57+01:00",
+                "verification_status": "verified",
+                "effective_from": "2026-12-04",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T18:26:57+01:00",
+                "review_id": "2026-12-28-ai-studi-maternity"
+              }
+            }
+          }
+        ]
       },
       "gender_violence": {
         "employer_days": 90,
@@ -5695,7 +7628,7 @@
         ],
         "findings": [
           "Not modelled before: from 1 January 2025 the employer brings the INPS indemnity up to 90% of the gross monthly pay, unless INPS gives more.",
-          "The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. INPS then gives 93.3% of the pay in a month of 30 days and nothing is due; a month of 28 days is topped up (50.56 EUR at level 3 with two scatti).",
+          "The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. Before 4 December 2026 INPS then gives 93.3% of pay in a 30-day month and nothing is due under the old 90% rule; from 4 December the 100% target means about 6.7%, EUR 118.02 at level 3 (EUR 1,770.37 minus EUR 1,652.35), is due. A month of 28 days is topped up (50.56 EUR at level 3 with two scatti under the old rule).",
           "The other reading, the ratei left out, would add 10% of the pay in a month of 30 days without a holiday, 159.54 EUR at level 4, and 154.23 in June 2026, where 2 June has a top-up of its own."
         ]
       },
@@ -6253,6 +8186,516 @@
           "CHOICE: 3,000.00 paid in January 2026 out of 15,000.00 with 1,000.00 of revaluations are taxed 644.37; its own count is 644.00, on the fund before the quota of the month. The law gives no formula for the share of the revaluations.",
           "PROGRAM, not shown by the runs it had: an advance without the TFR accrued before it, the limits not checked, TfrFundBalance and the end of the employment."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-minimi",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Four tabular increases checked against the signed scan, page 16; resulting minima are arithmetic, not printed.",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "parameters.renewals"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Eight printed rows reconcile to their totals; all 32 calculated minima are derived from the December 2026 minima."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-funds",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 13 monthly fund split and non-payment alternative checked on pages 3-5.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.health_funds"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "From January 2027: employer 21 + 10, worker 2, or 63 on 14 months instead of 43. December 2026 remains unchanged."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-overtime",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 95 page 12 and transitional paragraph page 20, including unchanged omitted bands.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "15% becomes 20% for weekday daytime overtime from 4 December; 50% night-holiday band is not expressly repealed."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-ordinary-premiums",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 95 bis page 12 ordinary night and Sunday premium, non-cumulation.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "30% on ordinary night, Sunday with alternative rest, or their overlap; no double premium."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-sickness",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 120-121 pages 14-15, changed sick pay of added serious-illness days; disability protection and pay cap are open.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.sickness_rules",
+          "coverage.notes.34"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "100% instead of 70% on days 241-270 of certified serious illness, from the day of signing: 1 to 3 December 2026 keep the 70% band, day by day.",
+          "The protection of the intensive-support disability is read in 2026-12-28-ai-studi-disability-final."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-maternity",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 113 page 13 and transitional paragraph page 20: top-up for days of maternity leave taken, including cross-date months.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "100% target from 4 December 2026, after subtracting the entire INPS indemnity; old target 90% before the change."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-ipca",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 141 ter p. 17, first annual check by June 2027 from transitional paragraph p. 20.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.27"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "No IPCA-NEI increase amount is printed; July 2027 and later runs are explicitly limited."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-open-clauses",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Signature-day reading and remaining material provisions in the signed scan; unsupported pay mechanisms explicitly scoped and blocked.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.28",
+          "coverage.notes.29",
+          "coverage.notes.30",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "coverage.notes.33"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Worker-favourable provisional 4 December reading while the consultation result remains unknown; six monetary clauses stay open rather than silently miscomputed."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-census",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Inventory of signed renewal economic clauses, implemented and open, matched to survey rows and the scan.",
+        "independence": "same_process",
+        "checked": [
+          "census.renewal_minimi_2027_2028",
+          "census.renewal_funds_2027",
+          "census.renewal_nonpayment_63",
+          "census.renewal_overtime_weekday",
+          "census.renewal_ordinary_night",
+          "census.renewal_ordinary_sunday",
+          "census.renewal_maternity_full",
+          "census.renewal_sick_extra_ninety",
+          "census.renewal_disability_protection",
+          "census.renewal_first_third_apprentices",
+          "census.renewal_welfare_august",
+          "census.renewal_eeg_june",
+          "census.renewal_ipca_unknown",
+          "census.renewal_tfr_istat_deadline",
+          "census.renewal_bereavement_assembly"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "15 dated requirements inventoried; unsupported amounts link to open limitations and are not represented as implemented."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-second-round",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Redacted scan pages 8-10, 13, 15, 18-20; dual cohort, scoped unresolved sick pay and transitional maternity reading.",
+        "independence": "same_process",
+        "checked": [
+          "census.renewal_first_third_apprentices",
+          "coverage.notes.31",
+          "coverage.notes.34"
+        ],
+        "rechecks": [],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Old apprentice cohorts retain earlier percentages; new dual tracks distinguish employer training and school hours.",
+          "A healthy December or January run has no qualifying sickness blocker. Intensive-support disability attribution and paid-day cap remain unimplemented; maternity transitional rule governs leave days already begun."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-eeg",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Redacted page images 1-2, art. 3 bis, against June-May amount and eligibility.",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Level amounts 100, 90, 80; June 2029, 15-day fractions and part time confirmed. Payment on early termination is a declared reading, not printed."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-welfare",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Redacted page images 5-6, art. 13 ter, and cut line on page 5 against OCR.",
+        "checked": [
+          "parameters.welfare_credit"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "August 2027, EUR 120, 31 July, three months for fixed terms, probation and unpaid unindemnified leave exclusions, and part-time proportion. The historical leave fact remains a non-blocking notice."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-disability-final",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 19:58 CET, compared art. 120 c. 3 and art. 121 on redacted image p. 15; transitional paragraph on p. 20. The signing date is supplied by the task, not printed on the image.",
+        "checked": [
+          "coverage.notes.31"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Certified intensive support and direct attribution: 360 days of protection, 100% employer integration through day 300 only. Page 14 and page 20 last lines are cut on the images and were read in the OCR; no missing number was inferred."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-sunday-overtime",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:24 CET compared redacted p. 12 arts. 95 and 95 bis against the new Sunday overtime band; 4 December transition on p. 20.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_DOMENICA_2026]"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Sunday overtime takes 30% from signing; night Sunday overtime takes one premium, not two. Earlier rest-day band remains unchanged."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-night-sunday",
+        "date": "2026-12-28",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Night overtime on a Sunday moved from 30% to the 50% of the festive night, after the second reading showed the text open; the notes of the maternity ratei and of the serious illnesses reworded.",
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_DOMENICA_2026]",
+          "work_rules.insured_absence.maternity",
+          "coverage.notes.31",
+          "census.renewal_bereavement_assembly",
+          "census.renewal_overtime_sunday"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Art. 95 names 'giorni festivi' and 'domeniche' side by side and leaves the 50% of the 'notturno festivo' as it was: EUR 15.62 an hour at level 3 on a Sunday night, EUR 13.54 under the other reading."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-no-absorption",
+        "date": "2026-12-28",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 141 bis c. 1, p. 16, found by the clause-by-clause check of the whole text; the pointers of two census rows corrected.",
+        "checked": [
+          "parameters.minimum_not_absorbed_from",
+          "coverage.notes.35",
+          "census.renewal_minimum_not_absorbed",
+          "census.renewal_tfr_istat_deadline"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "The tranches of the renewal reduced an absorbable superminimo: at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. They add to it, a reading in favour of the worker."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-corrected-notes",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:27 CET compared redacted pages 3, 5-6, 12-15, 18-19 with revised notes and census rows; p. 5 and p. 14 final lines are cut; continuations were read in the OCR and confirmed on pp. 6 and 15.",
+        "checked": [
+          "coverage.notes.29",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "coverage.notes.33"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "From signing maternity reaches 100%, sick workers not on probation retain protection, art. 120 c. 2 has three qualifying routes, and art. 149 interest requires delay not attributable to the worker. Welfare exclusion is checked on 31 July; assembly rights require units with more than 15 staff."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-eeg-leavers",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:31 CET compared redacted pages 1-2 art. 3 bis cc. 2-6 against the June-May window, partial months, offsets and first payment year; payment at termination remains a declared reading. Page 1 final lines are cut on the image; read their continuation in the OCR and confirmed on page 2.",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "The clause prorates leavers by twelfths with 15-day fractions; June 2028 to May 2029 is the first reference period. A June-to-December leaver settles this year's June onward, not the previous period again."
+        ]
+      },
+      {
+        "id": "2026-12-28-claude-sonnet-studi-renewal",
+        "date": "2026-12-28",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The values and notes of the renewal of 4 December 2026 compared with its 21 pages in four groups, the later ones on what was rewritten after the earlier; then every article of the text against the clause list. The list is of the names of the statements, fixed before each reading. The older rules (before 4 December 2026) are not on these pages and were not read here. Entry written at 20:59.",
+        "independence": "separate_model",
+        "checked": [
+          "census.renewal_bereavement_assembly",
+          "census.renewal_disability_protection",
+          "census.renewal_eeg_june",
+          "census.renewal_first_third_apprentices",
+          "census.renewal_funds_2027",
+          "census.renewal_ipca_unknown",
+          "census.renewal_maternity_full",
+          "census.renewal_minimi_2027_2028",
+          "census.renewal_nonpayment_63",
+          "census.renewal_ordinary_night",
+          "census.renewal_ordinary_sunday",
+          "census.renewal_overtime_weekday",
+          "census.renewal_sick_extra_ninety",
+          "census.renewal_tfr_istat_deadline",
+          "census.renewal_welfare_august",
+          "coverage.notes.27",
+          "coverage.notes.28",
+          "coverage.notes.29",
+          "coverage.notes.30",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "coverage.notes.33",
+          "coverage.notes.34",
+          "levels.base_salary",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.renewals",
+          "parameters.welfare_credit",
+          "work_rules.insured_absence.maternity",
+          "work_rules.sickness_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "apprenticeship",
+          "dual_apprenticeship",
+          "work_rules.time_supplements.overtime_bands[OT_DOMENICA_2026]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_DOMENICA_2026]",
+          "census.renewal_overtime_sunday",
+          "parameters.minimum_not_absorbed_from",
+          "coverage.notes.35",
+          "census.renewal_minimum_not_absorbed",
+          "work_rules.insured_absence.maternity.integration_rate_changes"
+        ],
+        "rechecks": [
+          "2026-12-28-ai-studi-minimi",
+          "2026-12-28-ai-studi-funds",
+          "2026-12-28-ai-studi-overtime",
+          "2026-12-28-ai-studi-ordinary-premiums",
+          "2026-12-28-ai-studi-sickness",
+          "2026-12-28-ai-studi-maternity",
+          "2026-12-28-ai-studi-ipca",
+          "2026-12-28-ai-studi-open-clauses",
+          "2026-12-28-ai-studi-census",
+          "2026-12-28-ai-studi-second-round",
+          "2026-12-28-ai-studi-eeg",
+          "2026-12-28-ai-studi-welfare",
+          "2026-12-28-ai-studi-disability-final",
+          "2026-12-28-ai-studi-sunday-overtime",
+          "2026-12-28-ai-studi-night-sunday",
+          "2026-12-28-ai-studi-no-absorption",
+          "2026-12-28-ai-studi-corrected-notes",
+          "2026-12-28-ai-studi-eeg-leavers"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "CONTRADICTED, corrected after the reading: the maternity note still said nothing is due after the INPS indemnity (true under the 90% target; at 100% EUR 118.02 a month at level 3); the night overtime note still left the ordinary night work to the second level; the note on the absorption called the TEM the minimo alone, and its words now follow p. 16.",
+          "INCOMPLETE, corrected after the reading: the 30% of overtime covers Sundays as well as holidays; the 270 days cover the three letters of art. 120 c. 2; unpaid leave on 31 July excludes the welfare; the protection is for who is past the probation; the interest on a late TFR needs a delay not due to the worker; the assemblies are for units above 15 employees.",
+          "POINT RAISED, corrected: who left from June to December received no share of the guarantee element (EUR 52.50 at level 3 on 31 December).",
+          "CHOICE, the reading stays declared: night overtime on a Sunday at 50%; increases not absorbed by a superminimo; leave days dated from the signing; the insurer's twelfths of the extra months counted in the maternity indemnity, the other way being better for the worker; the calendar year of the sickness count as 365 rolling days; the 15% of the training hours on the pay of the phase.",
+          "NOT READ: a few words at the foot of p. 20 and the number of a law in art. 144; the 90% row of Table 4 was read on the OCR alone."
+        ]
       }
     ],
     "owner": "maintainer",
@@ -6300,5 +8743,190 @@
         "effective_from": "2024-02-16"
       }
     }
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "qualifica_diploma_2026",
+      "programme": "first_level",
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": "0.65"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "work_rate": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "8, 18, 20",
+          "section": "Art. 29 D; Annex B Table 1; transitional paragraph 2",
+          "quote": "Per i primi 12 mesi 65% [...] Dal 13° al 24° mese 75% [...] Dal 25° mese e per gli eventuali mesi successivi 80% [...] per le ore di formazione svolte presso il datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 15 per cento di quella che gli sarebbe dovuta in relazione all’inquadramento contrattuale e alla fase del percorso di apprendistato."
+        },
+        "transformation": "From 4 December 2026 for new contracts only: base pay of the destination level on work hours at 65%, 75%, 80% by contract month; DECLARED READING: employer training at 15% of the phase pay, because the text says 'fase del percorso'; applying 15% to the full level instead would pay EUR 502.66 rather than EUR 484.46 for a level 5 first-phase December hire with 40 of 160 hours of employer training. School hours unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T18:57:47+01:00",
+          "verification_status": "verified",
+          "effective_from": "2026-12-04",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T18:57:47+01:00",
+          "review_id": "2026-12-28-ai-studi-dual"
+        }
+      },
+      "destination_levels": [
+        "5",
+        "4",
+        "4S",
+        "3",
+        "3S",
+        "2",
+        "1",
+        "Q"
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.15",
+      "company_training_on": "work",
+      "company_training_elements": [
+        "base"
+      ]
+    },
+    {
+      "name": "alta_formazione_ricerca_2026",
+      "programme": "third_level",
+      "destination_levels": [
+        "Q",
+        "1",
+        "2",
+        "3S"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": "0.65"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": "0.80"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "work_rate": "0.90"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "9, 18-19, 20",
+          "section": "Art. 31 C; Annex B Table 4; transitional paragraph 2",
+          "quote": "Per i primi 12 mesi 65% [...] Dal 13° al 24° mese 80% [...] Dal 25° mese e per gli eventuali mesi successivi 90% [...] La presente tabella si applica altresì ai contratti di apprendistato per il praticantato di durata superiore a diciotto mesi"
+        },
+        "transformation": "From 4 December 2026: work hours at 65%, 80%, 90% of destination tabular pay; DECLARED READING: 'fase del percorso' means training at the employer at 15% of phase pay, not 15% of the full destination level (the latter pays more); school hours unpaid; long praticantato uses this schedule.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T18:57:47+01:00",
+          "verification_status": "verified",
+          "effective_from": "2026-12-04",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T18:57:47+01:00",
+          "review_id": "2026-12-28-ai-studi-dual"
+        }
+      },
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.15",
+      "company_training_on": "work",
+      "company_training_elements": [
+        "base"
+      ]
+    },
+    {
+      "name": "praticantato_breve_2026",
+      "programme": "third_level",
+      "destination_levels": [
+        "Q",
+        "1",
+        "2",
+        "3S"
+      ],
+      "periods": [
+        {
+          "half": 1,
+          "programme_months_up_to": 18,
+          "work_rate": "0.65"
+        },
+        {
+          "half": 2,
+          "programme_months_up_to": 18,
+          "work_rate": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "9-10, 19, 20",
+          "section": "Art. 32 C; Annex B Table 5; transitional paragraph 2",
+          "quote": "Prima metà della durata contrattuale 65% [...] Seconda metà della durata contrattuale 80% [...] Le due fasce sono calcolate sulla durata complessiva del contratto; le eventuali frazioni di mese sono ripartite in proporzione."
+        },
+        "transformation": "From 4 December 2026: for a practical placement up to 18 months, pay 65% in the first half, 80% in the second, on work hours; DECLARED READING: 'fase del percorso' means employer training at 15% of phase pay, rather than 15% of the full destination level (the latter pays more); school training unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T18:57:47+01:00",
+          "verification_status": "verified",
+          "effective_from": "2026-12-04",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T18:57:47+01:00",
+          "review_id": "2026-12-28-ai-studi-dual"
+        }
+      },
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.15",
+      "company_training_on": "work",
+      "company_training_elements": [
+        "base"
+      ],
+      "named_only": true
+    }
+  ]
 }

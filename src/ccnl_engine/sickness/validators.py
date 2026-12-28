@@ -111,7 +111,12 @@ def validate_episode(episode: SicknessEpisode) -> None:
         maximum=366,
         optional=True,
     )
-    for flag in ("serious_illness", "periodic_check", "has_dependants"):
+    for flag in (
+        "serious_illness",
+        "intensive_support_disability_illness",
+        "periodic_check",
+        "has_dependants",
+    ):
         value = getattr(episode, flag)
         if value is not None:
             require_bool(value, f"{_OWNER}.{flag}", feature=_FEATURE)

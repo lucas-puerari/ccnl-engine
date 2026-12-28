@@ -68,6 +68,11 @@ class EqualisationElement(BaseModel):
             regular run of its month.
         reference_year_before: Whether service is counted in the year before
             payment (the default) rather than the year of payment.
+        reference_from_month: When set, count the twelve months from this
+            month of the year before payment through the month before payment
+            instead of a calendar year. Use the actual end of employment.
+        second_level_difference: Offset only economic second-level treatments
+            over that reference period, rather than individual elements.
         in_service_payment_month: Require service in the payment month instead
             of on 1 January; do not settle on termination before payment.
         deduct_individual: Whether individual pay reduces the yearly amount.
@@ -112,6 +117,8 @@ class EqualisationElement(BaseModel):
     settled_on_termination: bool = True
     bargaining_year_before: bool = True
     reference_year_before: bool = True
+    reference_from_month: int | None = Field(default=None, ge=1, le=12)
+    second_level_difference: bool = False
     in_service_payment_month: bool = False
     deduct_individual: bool = True
     paid_in_month: int | None = Field(default=None, ge=1, le=12)

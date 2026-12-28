@@ -12,13 +12,14 @@ An absorbable element (superminimo assorbibile) is reduced by the
 increases of the minimo tabellare of the level from the day its amount is
 stated to the competence date of the run, never below zero: the increases
 of a renewal replace the individual amount instead of adding to it.  A
-cut of the minimo does not raise it.
+cut of the minimo does not raise it.  A CCNL can forbid it for the increases
+from a day on (``CCNLParameters.minimum_not_absorbed_from``).
 """
 
 from __future__ import annotations
 
 from dataclasses import replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import ROUND_DOWN, Decimal
 from typing import TYPE_CHECKING
 
@@ -46,8 +47,16 @@ _CENT = Decimal("0.01")
 _MONTHS = 12
 
 
-def monthly_on(element: IndividualElement, level: Level, day: date) -> Decimal:
+def monthly_on(
+    element: IndividualElement,
+    level: Level,
+    day: date,
+    not_absorbed_from: date | None = None,
+) -> Decimal:
     """Return the full-time monthly amount of ``element`` on ``day``.
+
+    The increases of the minimo from ``not_absorbed_from`` on add to the
+    element and do not reduce it.
 
     Returns:
         The stated amount, less the increase of the minimo of ``level``
@@ -67,6 +76,8 @@ def monthly_on(element: IndividualElement, level: Level, day: date) -> Decimal:
             f"a day the level {level.code} has no minimo to absorb from"
         )
         raise InvalidInputError(msg, field="IndividualElement.as_of", feature=FEATURE)
+    if not_absorbed_from is not None:
+        day = max(element.as_of, min(day, not_absorbed_from - timedelta(days=1)))
     increase = max(_ZERO, level.base_salary.value_at(day) - then.value)
     return max(_ZERO, element.monthly - increase)
 
@@ -99,7 +110,8 @@ def with_individual_elements(
         return ccnl
     if _outside_tfr(ccnl):
         elements = tuple(replace(e, tfr_relevant=False) for e in elements)
-    amounts = {e.code: monthly_on(e, worker, day) for e in elements}
+    kept = ccnl.parameters.minimum_not_absorbed_from
+    amounts = {e.code: monthly_on(e, worker, day, kept) for e in elements}
     levels = tuple(_with(level, elements, dict(amounts), day) for level in ccnl.levels)
     return ccnl.model_copy(update={"levels": levels})
 
@@ -265,7 +277,8 @@ def individual_element_decisions(ctx: RunContext) -> tuple[CalculationDecision, 
     ruleset = ccnl.ruleset
     decisions = []
     for element in elements:
-        paid = monthly_on(element, contract.level, day)
+        kept = ccnl.parameters.minimum_not_absorbed_from
+        paid = monthly_on(element, contract.level, day, kept)
         absorbed = paid < element.monthly
         inputs: dict[str, Decimal | str] = {
             "element": element.code,
