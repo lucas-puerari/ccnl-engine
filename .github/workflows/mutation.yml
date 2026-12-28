@@ -65,7 +65,10 @@ jobs:
         run: |
           GLOBS=$(uv run python scripts/quality/mutation/check.py \
             --shard "$SHARD" --print-globs)
-          uv run mutmut run $GLOBS
+          # Without CI set: there pytest prints the whole difference of a failed
+          # comparison, up to 50 minutes for two contracts, of a mutant already
+          # caught.
+          CI="" uv run mutmut run $GLOBS
 
       - name: Gather the results of its modules
         env:
@@ -197,7 +200,10 @@ jobs:
             --changed-since "origin/$BASE_REF" --shard "$SHARD" --print-globs)
           uv run python scripts/quality/mutation/check.py \
             --changed-since "origin/$BASE_REF" --narrow-config
-          uv run mutmut run $GLOBS
+          # Without CI set: there pytest prints the whole difference of a failed
+          # comparison, up to 50 minutes for two contracts, of a mutant already
+          # caught.
+          CI="" uv run mutmut run $GLOBS
 
       - name: Gather the results of its modules
         env:
