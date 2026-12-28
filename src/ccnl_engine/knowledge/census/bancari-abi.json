@@ -1196,30 +1196,30 @@
       "institute": "meal_voucher",
       "variant": "smart_hub",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 40"
+        "document_id": "cnel-221747",
+        "section": "Art. 40, signed PDF p. 110"
       },
       "discriminant": "smart_hub",
-      "rule": "ccnl/bancari-abi:meal_voucher",
-      "calculation": "meal_voucher",
-      "state": "absent",
+      "rule": "Art. 40, signed PDF p. 110: noncash meal voucher; no wage transfer",
+      "calculation": "not_applicable: the employer issues a meal voucher, not cash pay",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recognise meal voucher for smart work at alternate office/hub only; test."
+      "remediation": "Art. 40 p. 110: ‘il buono pasto viene riconosciuto ... presso altra sede/hub aziendale’; this is a voucher, not payroll cash."
     },
     {
       "id": "meal_voucher_smart_work_hub",
       "institute": "meal_voucher",
       "variant": "smart_work_hub",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 40, lavoro agile, trattamento economico"
+        "document_id": "cnel-221747",
+        "section": "Art. 40, signed PDF p. 110"
       },
       "discriminant": "smart_work_hub",
-      "rule": "ccnl/bancari-abi:meal_voucher",
-      "calculation": "meal_voucher",
-      "state": "absent",
+      "rule": "Art. 40, signed PDF p. 110: noncash meal voucher; no wage transfer",
+      "calculation": "not_applicable: the employer issues a meal voucher, not cash pay",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Condition meal voucher on working at a different company site/hub during smart work; reconcile other smart-work eligibility with local agreements and test."
+      "remediation": "Art. 40 p. 110: ‘il buono pasto viene riconosciuto ... presso altra sede/hub aziendale’; this is a voucher, not payroll cash."
     },
     {
       "id": "meal_voucher_standard",
@@ -1227,14 +1227,14 @@
       "variant": "standard",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 54 c. 1, signed PDF p. 134"
+        "section": "Art. 54 cc. 1-3, signed PDF p. 134"
       },
       "discriminant": "standard",
-      "rule": "ccnl/bancari-abi:meal_voucher",
-      "calculation": "meal_voucher",
-      "state": "absent",
+      "rule": "Art. 54, signed PDF p. 134: noncash meal voucher; no wage transfer",
+      "calculation": "not_applicable: the employer issues a meal voucher, not cash pay",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 54 c. 1: Add EUR 4 meal voucher per qualifying shift with QD3/QD4 and mission exceptions; collect test."
+      "remediation": "Art. 54 p. 134: ‘un buono giornaliero per la consumazione del pasto di € 4,00’; voucher, not cash pay; QD3/4 excluded."
     },
     {
       "id": "military_recall_seniority_and_suspension",
@@ -3727,11 +3727,11 @@
         "section": "Art. 43 c. 4, signed PDF p. 115"
       },
       "discriminant": "cash_deficit",
-      "rule": "ccnl/bancari-abi:wage_deduction",
-      "calculation": "wage_deduction",
-      "state": "absent",
+      "rule": "Art. 43 c. 4, signed PDF p. 115: reimbursement after a hearing, not a payroll deduction",
+      "calculation": "not_applicable: a separate reimbursement assessed by the firm after hearing the worker",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 43(4), p. 115: cash shortfalls require an actual deficit and employee hearing; no automatic deduction is permitted."
+      "remediation": "Art. 43(4) p. 115: ‘devono essere rimborsate nel termine stabilito dall'impresa che, dopo aver sentito l'interessato’; no wage deduction."
     },
     {
       "id": "worker_category_complementary_post_1999",
