@@ -2588,6 +2588,27 @@
           "Art. 2 already encodes H after twelve I months for H/G apprentices; the missing census qualification is now explicit, with I EUR 1,614.73 versus H EUR 1,796.11, conditional EUR 181.38 per month."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-sickness-eligibility-conditions",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:49:19+0100: compared the entire changed census, agreement review and signed Art. 39 cc. 7-9 and clarification 3 pp. 65-67 and renewal 2025 Art. 2 cc. 9-10 pp. 19-20.",
+        "checked": [
+          "census.sickness_apprentice",
+          "census.sickness_impiegati_quadri",
+          "census.sickness_operai",
+          "verification.reviews[2026-12-28-ai-rubber-sickness-eligibility-conditions]",
+          "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_eligibility_second_reading.py"
+        ],
+        "sources": [],
+        "findings": [
+          "Art. 39 excludes probation and CIG from employer sickness treatment, and loss of economic treatment after an unjustified control-duty breach lasts up to ten days in full and then half except hospital or previously verified days; employer-known facts remain conditions, not ordinary-run blocks.",
+          "Clarification 3 includes insurer indemnity integration for the thirteenth month; apprentice Art. 2 c. 10 also excludes CIG, not just probation."
+        ],
+        "outcome": "corrected"
       }
     ]
   },
@@ -7002,7 +7023,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "d0d5cd7d40289030b2f1285341cdbcf23c7f0232f7bb293780706d306675b67a",
+    "source_hash": "b5df99497182218e02aac825d165a04fe89b8357ed4818614c76a2e82616c955",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

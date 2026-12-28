@@ -1317,7 +1317,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_apprentice_sickness_text.py::test_apprentice_sickness_top_up_and_comporto"
       ],
-      "remediation": "Distinguish apprentices already employed on 1 January 2026: the 2025 renewal retains their prior sickness rules despite the new eight-month disability comporto."
+      "remediation": "The 2025 renewal Art. 2 c. 10 grants the 75% net sickness top-up only to apprentices out of probation and not in CIG; the employer must record CIG and probation, and neither condition should block an ordinary run without those facts. Distinguish apprentices already employed on 1 January 2026: the renewal retains their prior sickness rules despite the new eight-month disability comporto."
     },
     {
       "id": "sickness_comporto_bands",
@@ -1366,7 +1366,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_groups_one_two_full_then_two_thirds_then_half"
       ],
-      "remediation": "Signed 2020 base Art. 39 c. 9, PDF p. 66: \"intera nei primi 3, 4 o 5 mesi\"; \"due terzi nei successivi 3, 5 e 7 mesi\"; \"metà quando non risulti applicabile\". Full, then two-thirds, then half; for level I the two-thirds quota is EUR 41.40 and half quota EUR 31.05 per day (monthly minimum EUR 1,614.73 divided by 26)."
+      "remediation": "Signed 2020 Art. 39 cc. 7 and 9, pp. 65-66: employer treatment for Groups 1 and 2 excludes probation and CIG, and a breach of control duties forfeits all economic treatment for up to ten days and half thereafter except hospital days and days already checked. The employer must record these facts, without blocking an ordinary run when unknown; Art. 39 clarification 3 p. 67 also integrates insurer benefits with respect to the thirteenth month. Full pay precedes two-thirds and then half within retention; for level D the illustrative 1/26 daily minimum yields EUR 83.16, EUR 55.44 and EUR 41.58 respectively."
     },
     {
       "id": "sickness_operai",
@@ -1383,7 +1383,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_group_three_uncovered_only_half_pay"
       ],
-      "remediation": "Test half pay only after insurer benefits cease for their time limit; Art. 39 c. 9 does not grant that half on an insured day."
+      "remediation": "Art. 39 cc. 7 and 9 pp. 65-66 excludes workers in probation or CIG from the employer treatment and forfeits economic treatment after an unjustified breach of control duties for up to ten days, then half thereafter, except hospital or previously verified days; employer-known facts remain conditions, never ordinary-run blocks. Art. 39 clarification 3 p. 67 integrates insurer benefits also for the thirteenth month. Test half pay only after insurer benefits cease exclusively due to their time limit, not on an insured day."
     },
     {
       "id": "sickness_rolling_36_months",
