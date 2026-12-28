@@ -14,8 +14,8 @@ from tests.knowledge.ccnl_engine.turismo_cases import amount, run
 pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 
-def test_elastic_increase_uses_revised_premium() -> None:
-    """Four hours at I: (1614.73 + 30) / 173 * 4 * 1.40 = 53.24."""
+def test_elastic_increase_pays_sixteen_per_cent() -> None:
+    """Four hours at I: (1614.73 + 30) / 173 * 4 * 1.16 = 44.11."""
     result = run(
         "regular",
         1,
@@ -27,7 +27,7 @@ def test_elastic_increase_uses_revised_premium() -> None:
             ),
         ),
     )
-    assert amount(result, "_evt0") == Decimal("53.24")
+    assert amount(result, "_evt0") == Decimal("44.11")
 
 
 @pytest.mark.parametrize(

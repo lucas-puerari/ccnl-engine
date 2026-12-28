@@ -677,7 +677,7 @@
       "clause": "Art. 10 cc. 5-6",
       "text": 4,
       "page": 30,
-      "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10%. La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti.",
+      "quote": "Per le ore prestate in orari diversi da quello iniziale, il lavoratore avrà diritto ad una maggiorazione del 10%. La variazione in aumento della durata della prestazione (clausola elastica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti.",
       "requirement_ids": [
         "part_time_elastic_10_20"
       ]
@@ -1911,6 +1911,6 @@
       "reason": "Distribution of a free contract copy is an employer duty in kind, not cash paid to the worker in a payroll run."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "all 207 pages of the four available PDFs are read, but the full signed 2025 renewal and the 2014 text it amends are not among the sources: the one-page 2025 minimum table cannot establish the 2026-2027 perimeter"
+  "perimeter_verified": true,
+  "perimeter_reason": "The signed base text of 12 April 2021, the renewals of 26 January 2023 and 10 December 2025 and the 2026-2028 minimum table were read in six blocks against this list on 28 December 2026 by gpt-6-sol, on the machine-read text: 78 clauses had no line of their own and each now has a row or a reasoned exclusion. The 2025 renewal prints the replaced words struck out, which the machine-read text does not show: pp. 10, 12, 13, 17, 21-23, 26 and 30 were looked at again on their images by claude-opus-5-6, and one premium read from a struck figure was put right. Words the scan leaves unreadable: single words on pp. 71-73 of the base, p. 41 of the 2023 renewal and a date and three hour figures on its pp. 7, 18 and 19, none of them a sum of pay. Two texts the base refers to are not among the sources: the agreement of 2014, whose rules in force the base restates, and the 2016 accord on the apprenticeships other than professionalising."
 }

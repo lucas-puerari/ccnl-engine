@@ -31,7 +31,7 @@ from tests.knowledge.ccnl_engine.leave.unpaid_absence_cases import accrued, mont
 CCNL = "gomma-plastica-federazione-gomma-plastica"
 
 
-@pytest.mark.census(CCNL)
+@pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_four_days_prorated_for_hire_exit_and_unpaid_suspension() -> None:
     """June has 30 days: a half-month earns 32 / 12 / 2 hours."""
     hired = month(CCNL, "I", of=6, hired=date(2026, 6, 16))
@@ -48,7 +48,7 @@ def test_four_days_prorated_for_hire_exit_and_unpaid_suspension() -> None:
         assert accrued(result)["ex_festivita"] == Decimal("1.3333")
 
 
-@pytest.mark.census(CCNL)
+@pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 def test_firm_stated_39_hour_week_absorbs_existing_reductions() -> None:
     """One company hour weekly absorbs 52 annual hours, 32 rests plus 20 ROL."""
 

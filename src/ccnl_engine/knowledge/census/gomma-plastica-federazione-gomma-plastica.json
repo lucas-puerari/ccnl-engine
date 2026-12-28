@@ -1321,9 +1321,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_elastic_bank_text.py::test_elastic_part_time_premiums",
-        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_elastic_increase_uses_revised_premium"
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_six_clause_decisions.py::test_elastic_increase_pays_sixteen_per_cent"
       ],
-      "remediation": "Signed base Art. 10 cc. 5-6 and final clarification, PDF pp. 35-36; 2025 renewal Art. 10 c. 5, PDF p. 30. The 10%/16% c. 5 premium is NOT due when the worker requests a time change for personal need. For level I and four relocated hours this removes EUR 3.80 at the EUR 1,644.73 monthly Art. 19 c. 2 base. Added hours still receive ordinary pay, not simply disappear from the event input. The 20% short-notice rate applies only to hours in the days between effective and normal seven-day notice: two qualifying and two later hours earn EUR 5.70 instead of EUR 7.61 when all four are incorrectly flagged short. Caller supplies the qualifying events; request origin and notice dates are not engine fields. Banked hours are also stated by caller. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00. The caller can omit the relocated-hours premium event when the worker requested the change for personal need. Renewal Art. 10 c. 5 p. 30: \"è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2\". The revised 40% replaces 16%; on four level-I hours including EUR 30 result substitute, EUR 1644.73 / 173 * 4 * 1.40 = EUR 53.24 rather than EUR 44.11. Employer states increased hours and the annual 30% limit."
+      "remediation": "Signed base Art. 10 cc. 5-6 and final clarification, PDF pp. 35-36; 2025 renewal Art. 10 c. 5, PDF p. 30. The 10%/16% c. 5 premium is NOT due when the worker requests a time change for personal need. For level I and four relocated hours this removes EUR 3.80 at the EUR 1,644.73 monthly Art. 19 c. 2 base. Added hours still receive ordinary pay, not simply disappear from the event input. The 20% short-notice rate applies only to hours in the days between effective and normal seven-day notice: two qualifying and two later hours earn EUR 5.70 instead of EUR 7.61 when all four are incorrectly flagged short. Caller supplies the qualifying events; request origin and notice dates are not engine fields. Banked hours are also stated by caller. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00. The caller can omit the relocated-hours premium event when the worker requested the change for personal need. Renewal Art. 10 c. 5 p. 30: \"maggiorazione del 16\", the old 10% struck out on the page; on four level-I hours including the EUR 30 result substitute, EUR 1644.73 / 173 * 4 * 1.16 = EUR 44.11. Employer states increased hours and the annual 30% limit."
     },
     {
       "id": "part_time_supplemental_16_50",
@@ -1621,7 +1621,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_seniority_function_text.py::test_five_biennia_and_signed_level_amounts",
         "tests/knowledge/ccnl_engine/pension_fund/test_rubber_perimeter_text.py::test_trial_counts_toward_service_after_confirmation"
       ],
-      "remediation": "Signed Art. 23, PDF pp. 50-51: five biennia at most, payable from the month after completion. Renewal Art. 2 A c. 3 p. 21 says 'Il periodo di prova verrà computato sia agli effetti della durata dell’apprendistato sia agli effetti dell’anzianità di servizio.' The employer states hire and confirmation dates; a D worker hired 1 January 2024 with a two-month trial earns the EUR 16.53 biennial increment in February 2026, not EUR 0 by resetting service after trial. Apprenticeship service also continues on confirmation; no increments are paid during training."
+      "remediation": "Signed Art. 23, PDF pp. 50-51: five biennia at most, payable from the month after completion. Renewal Art. 2 A c. 3 p. 21 says 'Il periodo di prova verrà computato sia agli effetti della durata dell’apprendistato sia agli effetti dell’anzianità di servizio.' The employer states hire and confirmation dates; a D worker hired 1 January 2024 with a two-month trial earns the EUR 16.53 biennial increment in February 2026, not EUR 0 by resetting service after trial. Base Art. 2 c. 14 p. 22 and 2025 renewal Art. 2 c. 12 p. 20 count the apprenticeship period as service on continuation: a D worker confirmed after 36 months has one D scatto of EUR 16.53 a month; no increments are paid during training."
     },
     {
       "id": "seniority_level_change_keeps_matured",
@@ -2128,7 +2128,7 @@
       "institute": "termination_notice",
       "variant": "apprentice_initial_level",
       "source": {
-        "document_id": "gomma-renewal-2025",
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
         "section": "Art. 2 A c. 15"
       },
       "discriminant": "apprentice_initial_level",
@@ -2138,7 +2138,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_rubber_initial_notice_text.py::test_resignation_uses_starting_i_even_after_h_progression"
       ],
-      "remediation": "Renewal Art. 2 A c. 15 pp. 22-23: 'I termini saranno quelli corrispondenti al livello di inquadramento iniziale del rapporto di apprendistato'. The employer states initial I in Apprentice.initial_level even after H progression: the resignation owes 14 calendar days of notice rather than H's 21; current H pay remains unchanged."
+      "remediation": "Signed base Art. 2 A c. 15, PDF pp. 22-23: 'I termini saranno quelli corrispondenti al livello di inquadramento iniziale del rapporto di apprendistato'. The employer states initial I in Apprentice.initial_level even after H progression: the resignation owes 14 calendar days of notice rather than H's 21; current H pay remains unchanged."
     },
     {
       "id": "termination_notice_death_indemnity",

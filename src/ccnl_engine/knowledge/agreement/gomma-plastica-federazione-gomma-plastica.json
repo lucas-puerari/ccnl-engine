@@ -3124,7 +3124,7 @@
         "findings": [
           "Art. 2 A H after twelve months at I is already represented by the apprenticeship stages and worker_category_apprentice.",
           "Art. 4 C defers employer-stated new positions to January 2027, or June 2028 for employers with at most thirty workers; the employer records the applicable position and level.",
-          "Art. 10 c. 5 increased-hours premium changes from 16% to 40% from January 2026; four level-I hours pay EUR 53.24 instead of EUR 44.11.",
+          "Art. 10 c. 5, p. 30: the premium of increased hours is 16% from January 2026, 10% before; a first reading took the struck-out 10% for a new 40% and was corrected on the page image. The band now has a code the overtime events can use: four level-I hours pay EUR 44.11, where the run stopped with an error.",
           "The April and December 2028 F minima are EUR 2141.12 and EUR 2156.12, reflecting the EUR 60 and EUR 15 final instalments, not additional allowances."
         ]
       }
@@ -7559,7 +7559,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "3ae0102eb8277c311032ec35612356dfa4670105f9b3c316c3769b84769e0beb",
+    "source_hash": "640c3227c39332eb80015419a986d8f210abedfbe9f5700fbae122708b6bdb92",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8215,7 +8215,7 @@
               {
                 "valid_from": "2026-01-01",
                 "valid_until": null,
-                "value": "0.40"
+                "value": "0.16"
               }
             ]
           },
@@ -8236,7 +8236,7 @@
               "section": "Art. 10 c. 5",
               "quote": "La variazione in aumento della durata della prestazione (clausola ela- stica), è possibile entro un tetto massimo del 30% della durata dell’orario di lavoro a tempo parziale riferita all’anno ed è retribuita con la maggiorazione del 16 40% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli isti- tuti retributivi contrattuali e legali, indiretti e differiti."
             },
-            "transformation": "Art. 10 c. 5, renewal p. 30: the new 40% replaces 16% for increased part-time hours within 30% of agreed annual hours from January 2026; relocation stays 10% and short notice stays 20%. Art. 19 c. 2 includes the result substitute.",
+            "transformation": "Art. 10 c. 5, renewal p. 30: \"maggiorazione del 16\" with the old 10% struck out, for increased part-time hours within 30% of agreed annual hours from January 2026, 10% before; relocation stays 10% and short notice stays 20%. Art. 19 c. 2 includes the result substitute.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
