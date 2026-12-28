@@ -2278,9 +2278,11 @@
       "discriminant": "apprentice_half",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 5, signed PDF p. 86: \"limitatamente alla metà, per la maturazione degli scatti di anzianità e degli automatismi\". At conversion, count half apprentice service toward steps; no test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_apprentice_credit_text.py::test_half_of_a_completed_apprenticeship_counts_towards_the_first_step"
+      ],
+      "remediation": "Art. 36(5), p. 86: SeniorityFact.apprenticeship_months 36 adds 18 to 30 regular months and EUR 49.54; fraction-of-month credit untested."
     },
     {
       "id": "seniority_increments_annex_table",
