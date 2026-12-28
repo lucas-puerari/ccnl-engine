@@ -36,6 +36,7 @@ if TYPE_CHECKING:
     from ccnl_engine import PeriodResult
     from ccnl_engine.compensation.individual.inputs import IndividualElement
     from ccnl_engine.compensation.second_level.inputs import SecondLevelElement
+    from ccnl_engine.contribution.exemption.inputs import ContributionExemption
     from ccnl_engine.events import WorkEvent
     from ccnl_engine.inputs import PersonalWithholding
 
@@ -66,6 +67,8 @@ def building_payslip(
     apprentice: Apprentice | None = None,
     dues: str | None = None,
     withholdings: tuple[PersonalWithholding, ...] = (),
+    reduction: bool | None = None,
+    exemption: ContributionExemption | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
@@ -78,7 +81,9 @@ def building_payslip(
     that of the work; ``weekly`` the hours of a week, on a full time of ``full_week``;
     ``individual`` the elements of the worker alone; ``apprentice`` the contract
     of one, else a permanent one; ``dues`` those of a union a month;
-    ``withholdings`` the sums taken off the net.
+    ``withholdings`` the sums taken off the net; ``reduction`` whether the
+    firm has the yearly cut of the building contributions, ``exemption`` the one
+    of the hire.
 
     Returns:
         The result of the run.
@@ -103,6 +108,7 @@ def building_payslip(
                 tfr_treasury_fund=False,
                 roles=frozenset(roles),
                 personal_withholdings=withholdings,
+                contribution_exemption=exemption,
                 union_dues_from=None if dues is None else hired,
                 union_dues_amount=None if dues is None else Decimal(dues),
                 full_time_week_days=5,
@@ -112,7 +118,9 @@ def building_payslip(
                 ),
             ),
             employer=EmployerProfile(
-                headcount=Headcount(20), second_level_elements=elements
+                headcount=Headcount(20),
+                second_level_elements=elements,
+                building_reduction=reduction,
             ),
             facts=PeriodFacts(
                 events=events,

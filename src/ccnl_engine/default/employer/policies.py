@@ -65,6 +65,13 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "the full employer rates; an agricultural run has a missing_fact "
         "agricultural_zone blocker",
     ),
+    "EmployerProfile.building_reduction": requires_fact(
+        "inps_employer",
+        "employer.building_reduction",
+        _REPORTED,
+        "the full employer rates; a run of a full-time operaio of a building firm "
+        "carries a non-blocking building_reduction_unknown notice",
+    ),
     "EmployerProfile.provincial_pay_element": requires_fact(
         "base_salary",
         "employer.provincial_pay_element",

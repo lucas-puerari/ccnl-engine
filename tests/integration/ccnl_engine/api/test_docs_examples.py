@@ -153,6 +153,18 @@ def test_readme_check_needs_two_python_blocks(tmp_path: Path, blocks: int) -> No
         examples(readme)
 
 
+@pytest.mark.parametrize(
+    ("position", "guide"), [(0, "check_payslip"), (1, "simulate_year")]
+)
+def test_the_readme_and_get_started_show_the_same_example(
+    position: int, guide: str
+) -> None:
+    """The README holds the code of the two examples of Get started."""
+    source = (_EXAMPLES_DIR / guide / "example.py").read_text("utf-8")
+
+    assert source.split('"""\n\n', 1)[1] == examples(_README)[position]
+
+
 class _PayableYear:
     """A year that claims to be payable, the rest delegated to ``year``."""
 
