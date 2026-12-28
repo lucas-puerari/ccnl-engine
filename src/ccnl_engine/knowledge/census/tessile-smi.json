@@ -1571,11 +1571,14 @@
         "section": "Art. 85"
       },
       "discriminant": "staggered_1_64",
-      "rule": "ccnl/tessile-smi:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1.64 percent staggered shifts and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_staggered_text.py::test_staggered_shift_does_not_change_the_squad_rate[staggered]",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_staggered_text.py::test_staggered_shift_does_not_change_the_squad_rate[ordinary-squad]"
+      ],
+      "remediation": "Tests cover 8 hours at 1.64% versus 1.38%; the signed text does not state when a surviving staggered arrangement ends."
     },
     {
       "id": "sickness_apprentice",

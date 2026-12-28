@@ -3249,7 +3249,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "d2e1590539a8b48e855d2e0b3e62644dda3a9b17d8af4f0a93abe266d4f63c8d",
+    "source_hash": "aa31d5af4eb55bbc5b13cfffc7575e60aa13ac2ccc26af26b220474ae62f8179",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4028,6 +4028,49 @@
               "review_id": "2026-11-28-ai-tessile-smi"
             }
           }
+        },
+        {
+          "code": "TESS_SCACCHI",
+          "description": "Legacy staggered shifts of art. 85",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0.0164"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "91",
+              "section": "Art. 85 - Turni a scacchi",
+              "quote": "I turni a scacchi non potranno essere istituiti laddove attualmente non esistono, se non a seguito del parere concorde favorevole delle Organizzazioni sindacali territoriali competenti.\n  Ai lavoratori è dovuta la maggiorazione dell’1,64% sull’elemento retributivo nazionale."
+            },
+            "transformation": "For a worker in an existing staggered-shift arrangement, pay each stated shift hour at 1.64% of national level pay alone, not seniority or allowances; other squad workers retain their distinct 1.38% rate.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:54:28+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "claude-opus-5-5",
+              "verified_at": "2026-12-28T16:54:28+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-scacchi"
+            }
+          },
+          "role": "staggered_shift",
+          "base": "minimo_tabellare"
         }
       ],
       "hourly_divisor_weekly_hours": "40",
@@ -7019,6 +7062,28 @@
         ],
         "findings": [
           "Six-by-six uses 156 through the fortieth weekly hour; ordinary forty-hour workers retain 173. The six-day full-time schedule is caller-stated."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-scacchi",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:54:28+01:00: art. 85 staggered shifts compared with signed 2022 p. 91.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands",
+          "census.shift_work_staggered_1_64"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Staggered shifts retain a separate 1.64% national-pay premium; other squad shifts stay at 1.38%."
         ]
       }
     ]
