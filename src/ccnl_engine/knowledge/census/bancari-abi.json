@@ -672,15 +672,15 @@
       "institute": "contract_expiry_allowance",
       "variant": "three_months_inflation",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 364"
+        "document_id": "cnel-221747",
+        "section": "Arts. 7(5), 8(1), signed PDF pp. 18, 20"
       },
       "discriminant": "three_months_inflation",
-      "rule": "ccnl/bancari-abi:contract_expiry_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "contract_expiry_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm current applicability and implement 30% forecast inflation after three months. Collect a variant-specific test."
+      "remediation": "Arts. 7-8 pp. 18,20: '30% del tasso di inflazione previsto'; signed texts give no forecast or proof of procedural condition. Do not guess."
     },
     {
       "id": "disability_allowance_dependent_child",
@@ -860,15 +860,15 @@
       "institute": "health_fund",
       "variant": "qd3_qd4",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 71"
+        "document_id": "cnel-221747",
+        "section": "Art. 71 cc. 1, 3-4, signed PDF p. 185"
       },
       "discriminant": "qd3_qd4",
-      "rule": "ccnl/bancari-abi:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.25",
       "calculation": "health_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Contribute annual EUR 361.52 for QD3/QD4 health assistance unless equivalent benefit. Add variant-specific test."
+      "remediation": "Art. 71 p. 185: '€ 361,52 per ciascun interessato in servizio'; employer assistance expenditure, not cash salary or TFR."
     },
     {
       "id": "holiday_pay_sunday_coincidence",
@@ -1647,15 +1647,15 @@
       "institute": "pension_fund",
       "variant": "previbank_residual",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 29"
+        "document_id": "cnel-221747",
+        "section": "Previdenza complementare declaration, signed PDF p. 58"
       },
       "discriminant": "previbank_residual",
-      "rule": "ccnl/bancari-abi:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.26",
       "calculation": "pension_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model residual Previbank enrolment and applicable employer contributions from plan; test."
+      "remediation": "Declaration p. 58: 'cui possano aderire'; voluntary Previbank designation sets no contribution or fee rate in the signed texts."
     },
     {
       "id": "promotion_minimum_qd3_annual_3000",
