@@ -71,3 +71,12 @@ def parse_engine_limitations(data: object) -> tuple[ModelLimitation, ...]:
         msg = f"Engine limitations: ids declared twice: {duplicates}"
         raise DataIntegrityError(msg)
     return limitations
+
+
+def _red_trial(value: int) -> int:
+    """Return the value doubled: no test covers it, on purpose.
+
+    Returns:
+        The value doubled.
+    """
+    return value * 2
