@@ -2297,7 +2297,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "ca763e7e4a3ea97622e2b8ad39b0107b17e8954d3b7498dc1f361481e114c23d",
+    "source_hash": "4d406817f0c406d2621595c4830140f9f97a635a4ef225fec7d499394b76b747",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4483,6 +4483,36 @@
             "verified_at": "2026-12-23T18:08:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-bancari-abi-work-injury-pay"
+          }
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "integration_whole_leave": true,
+        "net_basis": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "176-177",
+            "section": "Art. 67 cc. 1-2, Chiarimento delle Parti",
+            "quote": "Durante il congedo di maternità dal lavoro per gravidanza e puerperio, alla lavoratrice/lavoratore compete il trattamento economico in misura pari alla retribuzione goduta in servizio, anche per i periodi di interdizione anticipata (c.d. gravidanza a rischio)."
+          },
+          "transformation": "Top up the statutory indemnity to the whole monthly wage throughout mandatory maternity leave, including early interdiction after 23 November 2023. No net-pay wording is present.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T14:27:50+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T14:27:50+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-maternity-full"
           }
         }
       }
@@ -6954,6 +6984,28 @@
         "outcome": "corrected",
         "id": "2026-12-28-gpt-6-sol-area-leave",
         "date": "2026-12-28"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-maternity-full",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.insured_absence.maternity",
+          "census.maternity_full_pay"
+        ],
+        "scope": "Compared maternity top-up and early interdiction with signed art. 67 cc. 1-2 pp. 176-177 at 2026-12-28T14:27:26+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Full gross wage is due over the whole maternity period, including early interdiction after 23 November 2023; do not cap at five months."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

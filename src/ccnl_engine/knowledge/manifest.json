@@ -303,7 +303,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bancari-abi",
       "ruleset_version": "2026.2",
-      "source_hash": "ca763e7e4a3ea97622e2b8ad39b0107b17e8954d3b7498dc1f361481e114c23d",
+      "source_hash": "4d406817f0c406d2621595c4830140f9f97a635a4ef225fec7d499394b76b747",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bancari-abi.json.gz"
@@ -2758,7 +2758,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9b803883591aa7a9e9e87f9399ba38d6c16405766b1adc8e81bc81f46069f741",
+      "source_hash": "3566c0e26d195e1495af2a64e68f645929fbf24beeb92ad80e4abc6e25188f44",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/bancari-abi.json.gz",

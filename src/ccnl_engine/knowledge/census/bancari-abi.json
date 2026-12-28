@@ -1140,11 +1140,13 @@
         "section": "Art. 67 c. 1, signed PDF p. 176"
       },
       "discriminant": "full_pay",
-      "rule": "ccnl/bancari-abi:maternity",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.maternity",
       "calculation": "maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 67 c. 1, signed PDF p. 176: \"compete il trattamento economico in misura pari alla retribuzione goduta in servizio, anche per i periodi di interdizione anticipata\". Still open: add signed-rule computation and payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_maternity_text.py::test_full_month_of_maternity_keeps_the_ordinary_wage"
+      ],
+      "remediation": "Early interdiction from 24 November 2023 and overlapping illness are not exercised; art. 67 cc. 1-3, pp. 176-177."
     },
     {
       "id": "meal_voucher_legacy_mensa",
