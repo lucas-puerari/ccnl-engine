@@ -743,6 +743,29 @@
       }
     },
     {
+      "id": "gpg_level_progression_18_months",
+      "institute": "base_salary",
+      "variant": "gpg_18_month_level_passage",
+      "source": {
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "GPG, PDF p. 2; 2013 art. 31, PDF p. 39"
+      },
+      "discriminant": "gpg_level_6_or_5",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels.6.transition_after_months",
+      "calculation": "Promote from 6 to 5 and from 5 to 4 on the first of the month after 18 months in level.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[sixth-promoted]",
+        "tests/knowledge/ccnl_engine/compensation/test_assiv_level_progression_text.py::test_the_guard_advances_after_eighteen_months[fifth-promoted]"
+      ],
+      "remediation": "Prior classification rules for workers hired before 8 April 2013 are not supplied; caller must state their current level.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
       "id": "injury_insurance_gpg_death",
       "institute": "injury_insurance",
       "variant": "gpg_death",
@@ -1308,6 +1331,50 @@
         "tests/knowledge/ccnl_engine/compensation/test_assiv_presence_text.py::test_no_administrative_presence_without_qualifying_days"
       ],
       "remediation": "Verified against art. 108, PDF p. 75: \"Indennità presenza (giornaliera) Euro 0,63\".",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "promotion_frozen_steps",
+      "institute": "seniority",
+      "variant": "promotion_frozen_steps",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 111, PDF p. 77"
+      },
+      "discriminant": "GPG promotion; employer states date, level and personal amount",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.seniority_increments.on_promotion",
+      "calculation": "Pay the new minimum plus frozen pre-promotion scatti and any personal excess stated in Employment.individual_elements.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_assiv_promotion_text.py::test_old_steps_hold_until_the_first_new_step"
+      ],
+      "remediation": "Earlier steps stay fixed until next step; test does not check the six-step ceiling for an imported balance.",
+      "origin": "text",
+      "links": {
+        "limitations": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "promotion_higher_duties",
+      "institute": "base_salary",
+      "variant": "promotion_higher_duties",
+      "source": {
+        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+        "section": "Art. 32, PDF pp. 41-42"
+      },
+      "discriminant": "GPG promotion; employer states date, level and personal amount",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#levels.base_salary",
+      "calculation": "Pay the new minimum plus frozen pre-promotion scatti and any personal excess stated in Employment.individual_elements.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_assiv_promotion_text.py::test_the_excess_of_actual_pay_over_the_new_minimum_is_kept"
+      ],
+      "remediation": "Caller states the promotion date and new level after three continuous months; exceptions for absent-worker replacement are caller verified.",
       "origin": "text",
       "links": {
         "limitations": [],

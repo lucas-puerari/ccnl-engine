@@ -1194,6 +1194,39 @@
       "requirement_ids": [
         "precautionary_suspension_paid"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "gpg_18_month_level_passage",
+      "clause": "2023 GPG level tenure; 2013 Art. 31",
+      "text": 6,
+      "page": 2,
+      "quote": "Il periodo di permanenza nei Livelli VI e V dal 1 giugno 2023 passa dagli attuali 24 mesi a 18 mesi di durata per ciascun livello",
+      "requirement_ids": [
+        "gpg_level_progression_18_months"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "promotion_frozen_steps",
+      "clause": "Art. 111 - Scatti di anzianità",
+      "text": 4,
+      "page": 77,
+      "quote": "Nel caso di passaggio di livello, il lavoratore manterrà l’importo in cifra fissa degli scatti pregressi già maturati nel precedente livello fino alla maturazione del nuovo scatto.",
+      "requirement_ids": [
+        "promotion_frozen_steps"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "promotion_higher_duties",
+      "clause": "Art. 32 - Mutamenti di mansioni",
+      "text": 4,
+      "page": 41,
+      "quote": "Ove il dipendente all’atto della promozione percepisca una retribuzione di fatto superiore al trattamento economico previsto per il nuovo livello, conserverà la relativa eccedenza come assegno “ad personam”, avente lo stesso titolo e caratteristiche originarie.",
+      "requirement_ids": [
+        "promotion_higher_duties"
+      ]
     }
   ],
   "exclusions": [
