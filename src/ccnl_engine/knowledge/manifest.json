@@ -6139,7 +6139,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "surtax/2027/regionale",
       "ruleset_version": "2026.2",
-      "source_hash": "ea625f48575740961e9444e0e4285020076960aa728308610c15459c5c2a7cec",
+      "source_hash": "627b85d568e44a93e2cc0fd274df85b8ff6b076d0fc7d533e5f0b8a1fbc94983",
       "source_type": "estimated",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "surtax/regional/2027.json.gz",
