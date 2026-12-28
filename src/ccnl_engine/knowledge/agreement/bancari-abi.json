@@ -173,6 +173,10 @@
       {
         "kind": "info",
         "text": "WARNING: Signed coordinated renewal declaration Previdenza complementare, PDF p. 58, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"Le Parti firmatarie individuano Previbank quale Fondo di previdenza complementare residuale di settore cui possano aderire le lavoratrici/lavoratori privi di forme di previdenza complementare aziendale.\" Transformation: this designates an optional fund, but prints no employer or employee contribution rate or joining fee. Employer must supply plan terms and actual enrolment; no salary deduction or contribution is inferred from this declaration."
+      },
+      {
+        "kind": "info",
+        "text": "Appendix 13, signed coordinated PDF pp. 409-411, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il congedo in parola può essere fruito, sia dal personale a tempo pieno sia dal personale a tempo parziale, su base oraria o giornaliera\"; \"durante il periodo di congedo la lavoratrice ha diritto all’indennità prevista dalla legge\". Transformation: GenderViolenceLeaveEvent.hours applies the statutory daily indemnity in proportion to the 7.4-hour common day (art. 114 c. 15). The statutory three-month maximum applies to both forms. The employer certifies the protection path. TFR: a five-day March 2026 protected month accrues EUR 191.90 versus EUR 189.43 with no leave at 3A1; EUR 2.47 excess is unresolved, so no TFR or entire leave-accrual row is closed."
       }
     ]
   },
@@ -15371,7 +15375,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "06355f71568ae208d88bd4a54063c370ac96d26ca057966b2ef27918efd5d2eb",
+    "source_hash": "51f6dbf9212d6ad49ae2f98bb3f5ce30505006ea56e16635e69eb3af2b2e67d6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24400,6 +24404,28 @@
         ],
         "outcome": "flagged",
         "id": "2026-12-28-gpt-6-sol-ex-holidays"
+      },
+      {
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Appendix 13, signed coordinated PDF pp. 409-411; checked at 2026-12-28T18:39:46+01:00.",
+        "checked": [
+          "coverage.notes.27",
+          "census.family_leave_violence_hourly"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A half-day of 3.7 hours yields EUR 49.03 from the signed statutory indemnity reference and February pay. Five days retain ferie and thirteenth accrual, but TFR is EUR 2.47 higher than the unprotected month; both accrual rows remain open."
+        ],
+        "outcome": "flagged",
+        "id": "2026-12-28-gpt-6-sol-violence-hours"
       }
     ]
   }

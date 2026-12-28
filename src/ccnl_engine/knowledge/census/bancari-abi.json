@@ -748,7 +748,7 @@
       "calculation": "domestic_violence_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Retain full seniority, leave, thirteenth, TFR and company bonus accrual during certified violence leave; test."
+      "remediation": "Appendix 13 p. 411: March 3A1 TFR accrues EUR 191.90 with five protected days, EUR 2.47 above ordinary EUR 189.43; fix before closing."
     },
     {
       "id": "education_bonus_degrees",
@@ -819,15 +819,17 @@
       "institute": "family_leave",
       "variant": "violence_hourly",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Appendix 13, hourly and daily violence leave"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed PDF pp. 409-411"
       },
       "discriminant": "violence_hourly",
-      "rule": "ccnl/bancari-abi:family_leave",
-      "calculation": "family_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 13: hourly violence leave and four-month limit remain untested; statutory indemnity is separate."
+      "rule": "src/ccnl_engine/absence/insured/violence/handlers.py#_handle_gender_violence_leave",
+      "calculation": "GenderViolenceLeaveEvent.hours pays a share of the statutory indemnity; employer certifies protected leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_violence_accrual_text.py::test_hourly_protected_leave_pays_half_a_statutory_day"
+      ],
+      "remediation": "Appendix 13: half-day indemnity EUR 49.03 tested; accumulation to the three-month maximum and notice of five days remain untested."
     },
     {
       "id": "foc_employer_grants",
@@ -3305,7 +3307,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accrue TFR, leave, thirteenth and bonus during violence leave. Collect a variant-specific test."
+      "remediation": "Appendix 13 p. 411: five protected days accrue EUR 191.90 TFR versus EUR 189.43 ordinary at 3A1; fix EUR 2.47 excess before closing."
     },
     {
       "id": "thirteenth_month_acri_1999_components",
