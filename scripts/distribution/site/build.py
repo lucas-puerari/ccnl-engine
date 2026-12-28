@@ -1,4 +1,4 @@
-"""Assemble the demo site: the pages, their scripts, the wheel and pdf.js.
+"""Assemble the demo site: pages, scripts, wheel, fonts, daisyUI and pdf.js.
 
 ``make demo`` and the Pages workflow both call it, so a file added to
 ``demo/`` reaches the published site with no list to keep in step.  Run
@@ -6,7 +6,7 @@ with::
 
     uv run python scripts/distribution/site/build.py \
         --wheels demo/release/packages \
-        --pdfjs demo/release/node_modules/pdfjs-dist/build \
+        --modules demo/release/node_modules \
         --build local --out demo/release/site
 
 ``WHEEL_VERSION`` becomes the version of the wheel found and
@@ -14,6 +14,9 @@ with::
 wheel of an earlier deploy from being reused.  ``lists.json`` holds the
 lists of the forms, made here by ``app.py`` once and not by every visitor;
 it needs the engine installed, so run the script with ``uv run``.
+
+The third-party files are served from ``vendor/`` of the site, each with
+its licence, so that a visit sends no request to a font or style service.
 """
 
 from __future__ import annotations
@@ -33,7 +36,30 @@ DEMO: Final = Path(__file__).resolve().parents[3] / "demo"
 _SERVED: Final = ("*.html", "*.js", "*.css", "*.py", "*.json", "*.pdf", "*.svg")
 #: Suffixes the placeholders are replaced in.
 _TEMPLATED: Final = frozenset({".html", ".js"})
-_PDFJS: Final = ("pdf.min.mjs", "pdf.worker.min.mjs")
+#: Files served from ``vendor/<name>/``, by their package in ``node_modules``.
+_VENDORED: Final = {
+    "pdfjs": (
+        "pdfjs-dist",
+        ("build/pdf.min.mjs", "build/pdf.worker.min.mjs", "LICENSE"),
+    ),
+    "daisyui": ("daisyui", ("daisyui.css", "LICENSE")),
+    "plex-sans": (
+        "@fontsource-variable/ibm-plex-sans",
+        (
+            "files/ibm-plex-sans-latin-wght-normal.woff2",
+            "files/ibm-plex-sans-latin-wght-italic.woff2",
+            "LICENSE",
+        ),
+    ),
+    "plex-mono": (
+        "@fontsource/ibm-plex-mono",
+        (
+            "files/ibm-plex-mono-latin-400-normal.woff2",
+            "files/ibm-plex-mono-latin-500-normal.woff2",
+            "LICENSE",
+        ),
+    ),
+}
 _WHEEL: Final = re.compile(r"ccnl_engine-(?P<version>[^-]+)-py3-none-any\.whl")
 _BUILD: Final = re.compile(r"[A-Za-z0-9._-]+")
 
@@ -62,12 +88,12 @@ def _wheel(directory: Path) -> tuple[Path, str]:
     return found[0]
 
 
-def assemble(wheels: Path, pdfjs: Path, build: str, out: Path) -> None:
+def assemble(wheels: Path, modules: Path, build: str, out: Path) -> None:
     """Write the site to ``out``, replacing what an earlier run left there.
 
     Args:
         wheels: Directory with the wheel of the engine.
-        pdfjs: ``build`` directory of the pdfjs-dist package.
+        modules: ``node_modules`` directory with the vendored packages.
         build: Name of the deploy, part of the address of every asset.
         out: Directory of the site.
 
@@ -78,9 +104,14 @@ def assemble(wheels: Path, pdfjs: Path, build: str, out: Path) -> None:
         msg = f"build name {build!r}: only letters, digits, '.', '_' and '-'"
         raise SiteError(msg)
     wheel, version = _wheel(wheels)
-    missing = [name for name in _PDFJS if not (pdfjs / name).is_file()]
+    vendored = {
+        f"{name}/{Path(file).name}": f"{package}/{file}"
+        for name, (package, files) in _VENDORED.items()
+        for file in files
+    }
+    missing = [file for file in vendored.values() if not (modules / file).is_file()]
     if missing:
-        msg = f"{pdfjs}: missing {', '.join(missing)}"
+        msg = f"{modules}: missing {', '.join(missing)}"
         raise SiteError(msg)
 
     shutil.rmtree(out, ignore_errors=True)
@@ -97,7 +128,7 @@ def assemble(wheels: Path, pdfjs: Path, build: str, out: Path) -> None:
     shutil.copytree(DEMO / "localization", out / "i18n")
     for source, target in (
         (wheel, out / "wheels" / build / wheel.name),
-        *((pdfjs / name, out / "vendor" / "pdfjs" / name) for name in _PDFJS),
+        *((modules / file, out / "vendor" / name) for name, file in vendored.items()),
     ):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
@@ -111,12 +142,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     """
     parser = argparse.ArgumentParser(description="Assemble the demo site.")
     parser.add_argument("--wheels", type=Path, required=True)
-    parser.add_argument("--pdfjs", type=Path, required=True)
+    parser.add_argument("--modules", type=Path, required=True)
     parser.add_argument("--build", required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        assemble(args.wheels, args.pdfjs, args.build, args.out)
+        assemble(args.wheels, args.modules, args.build, args.out)
     except SiteError as error:
         parser.error(str(error))
 
