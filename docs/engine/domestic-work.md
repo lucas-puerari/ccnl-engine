@@ -1,5 +1,7 @@
 # Domestic work (*lavoro domestico*)
 
+Use this guide to prepare a domestic payroll run. For example, a non-live-in worker on 20 weekly hours uses the CCNL 40-hour full-time week.
+
 Domestic employment (*lavoro domestico*) follows a contribution system entirely
 different from the general regime. Understanding the differences is essential before
 computing payrolls for this sector.

@@ -1,5 +1,7 @@
 # Sickness: INPS base and episodes
 
+Use these rules to inspect the daily INPS sickness base. For example, the previous month's pay determines RMGG.
+
 The daily pay the INPS share is computed on, how a tier counts its months
 and how a CCNL counts several episodes together. The events, the bands and
 the top-up are in [Work rules](work-rules.md#sickness).

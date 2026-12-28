@@ -1,5 +1,7 @@
 # Opening state and imported balances
 
+Use this guide to start a payroll chain with known history. For example, import three earlier payments with `OpeningBalances` before computing April.
+
 A run computes the progressive IRPEF of the tax year (art. 23 c. 1 and c. 3
 DPR 600/1973) and the INPS base of the competence year toward the IVS
 massimale (L. 335/1995 art. 2 c. 18) from the state it opens with, and the

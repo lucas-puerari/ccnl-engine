@@ -1,5 +1,7 @@
 # Tax credit decisions
 
+Use these decisions to inspect credits on a payslip. For example, a trattamento integrativo recovery records its remaining installments.
+
 The ulteriore detrazione (Art. 1 c. 6 L. 207/2024) and the trattamento
 integrativo (Art. 1 D.L. 3/2020) each record one `CalculationDecision` per
 run in `result.decisions`, with capability `ulteriore_detrazione_lavoro` or

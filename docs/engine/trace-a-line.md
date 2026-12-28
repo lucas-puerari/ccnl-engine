@@ -1,5 +1,7 @@
 # Tracing a payslip line
 
+Use this path to find the code behind a payslip amount. For example, start at `run_contributions` for an INPS line.
+
 Where each total of a run is computed, from the facade to the rule, so a
 wrong amount on a payslip leads to its code. Every step below is a
 function you can set a breakpoint on; the decisions of the result

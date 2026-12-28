@@ -1,5 +1,7 @@
 # Next-year state and ledger
 
+Use the closing state to carry obligations into the next tax year. For example, a recovery installment can continue on the next year's first run.
+
 ## Opening the next tax year
 
 `PayrollEngine.close_tax_year(closing_state)` takes the closing state of the

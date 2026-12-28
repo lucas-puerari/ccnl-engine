@@ -1,5 +1,7 @@
 # Bilateral fund reference
 
+Use this reference when a contract declares a bilateral fund. For example, a fund without an alternative is posted whether or not the employer names it.
+
 Use [Employer funds](pay-components-funds.md#bilateral-funds-fondi-bilaterali)
 to decide what to declare. This page details the fund rules and examples.
 

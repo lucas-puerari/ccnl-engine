@@ -1,5 +1,7 @@
 # Architecture rules
 
+Use these rules to check imports and public exports. For example, work events are exported from `ccnl_engine.events`.
+
 The [Architecture contract](architecture-contract.md) fixes the layout: one
 root per concept, directories named after domains, files named after roles.
 

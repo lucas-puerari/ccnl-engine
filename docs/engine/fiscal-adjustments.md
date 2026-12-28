@@ -1,5 +1,7 @@
 # Fiscal adjustments and contribution bases
 
+Use this guide to state tax facts that change the conguaglio. For example, include an earlier employer's CU income in `other_employment_income` as well as `prior_employers`.
+
 ## Adjustments
 
 ### Settlement of the 730-4 statement

@@ -1,5 +1,7 @@
 # Architecture contract
 
+Use this contract to place a new module in the right concept and dependency tier. For example, a sickness rule belongs under `sickness/`.
+
 This page fixes the layout of the repository and the names it uses.
 [Architecture rules](architecture.md) states how the layout is checked.
 

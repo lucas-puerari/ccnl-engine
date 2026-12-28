@@ -1,5 +1,7 @@
 # Payroll state and the year change
 
+Use payroll state to keep payments and obligations in order. For example, December pay after 12 January belongs to the next tax year.
+
 Every run opens with a `PeriodState` and returns the next one as
 `result.closing_state`. Competence and cash are two clocks, so the state
 has two parts with different lifetimes:

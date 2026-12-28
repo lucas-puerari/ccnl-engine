@@ -1,5 +1,7 @@
 # Fiscal computation
 
+Use this guide to trace how a run withholds IRPEF. For example, a year-end conguaglio can apply stated art. 15 expenses.
+
 The engine computes the full gross-to-net chain: INPS, IRPEF, *trattamento
 integrativo*, and optionally regional and municipal surcharges.
 

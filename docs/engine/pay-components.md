@@ -1,5 +1,7 @@
 # Pay components
 
+Use these inputs to adjust contractual pay. For example, a 20-hour week against a 40-hour full-time week halves a monthly minimum.
+
 This page covers the employment facts that adjust gross pay beyond the CCNL
 table minimum: part-time scaling, seniority and worker category. It also
 covers individual elements and TFR. Bilateral funds and contribution options

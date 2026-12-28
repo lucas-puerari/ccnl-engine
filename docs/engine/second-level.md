@@ -1,5 +1,7 @@
 # Second-level bargaining
 
+Use employer inputs to add company or territorial pay. For example, declare a 50 EUR monthly `SecondLevelElement` for an agreed allowance.
+
 Company or territorial agreements may add allowances on top of the national
 CCNL minimum. The bundle carries only the national agreements: a
 second-level amount is a caller input, declared on the employer as a

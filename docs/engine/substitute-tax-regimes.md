@@ -1,5 +1,7 @@
 # Substitute-tax regimes
 
+Use regime decisions to check whether a supplement receives substitute tax. For example, a night supplement can use part of the annual cap.
+
 A preferential regime replaces ordinary IRPEF and the regional and municipal
 surtaxes with a flat substitute tax (*imposta sostitutiva*) on the pay items it
 covers. The engine models each regime as data (`PreferentialTaxRegime`, read

@@ -1,5 +1,7 @@
 # Events with their own tax
 
+Use this guide to check event-specific taxation. For example, employee INPS attributable to arrears reduces the separately taxed arrears.
+
 Fringe benefits, the pay a substitute tax takes out of the ordinary IRPEF,
 the arrears of a renewal and the TFR paid in advance. The other events are in
 [Absence and termination events](work-rules-events.md).

@@ -1,5 +1,7 @@
 # Repository layout
 
+Use these trees to find repository resources outside the production package. For example, contract data belongs under `src/ccnl_engine/knowledge/`.
+
 These trees describe the data, demo, scripts and tests. The
 [Architecture contract](architecture-contract.md) gives the rules.
 

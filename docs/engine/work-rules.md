@@ -1,5 +1,7 @@
 # Work rules (L3)
 
+Use `PeriodFacts.events` to price work beyond the monthly base. For example, overtime raises gross pay and an unpaid absence reduces it.
+
 Variable work data for a payroll run (overtime, absences, sick leave,
 supplements, benefits, bonuses) is passed as work events in
 `PeriodFacts.events`: on `PeriodInput.facts` for one run, or in

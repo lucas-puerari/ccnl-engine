@@ -1,5 +1,7 @@
 # Regional and municipal surcharges
 
+Use this guide to inspect regional and municipal surtax decisions. For example, an assumed municipal row makes the result provisional.
+
 The engine computes *addizionale regionale* and *addizionale comunale* only
 for the jurisdictions the request names:
 

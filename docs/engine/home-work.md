@@ -1,5 +1,7 @@
 # Home work (*lavoro a domicilio*)
 
+Use `PeriodFacts.home_work` to price a home worker's tariff pay. For example, 1,000 EUR of tariff pay gives a 220 EUR indirect allowance under the bundled clause.
+
 `parameters.home_work` is the clause of the workers paid by the piecework tariffs
 (L. 877/1973), the bundled Area comunicazione artigianato agreement has this clause in
 art. 54. Set the role `lavorante_a_domicilio` and supply

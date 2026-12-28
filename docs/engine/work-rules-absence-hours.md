@@ -1,5 +1,7 @@
 # Hours of absence and a change of hours
 
+Use this guide to check how hours of absence reduce pay. For example, several absences on one date share a daily cap.
+
 Back to [unpaid absences and the pay of the month](work-rules-events.md#unpaid-absences-and-the-pay-of-the-month).
 
 ## One hour, and no more than the day

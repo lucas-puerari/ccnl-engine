@@ -1,5 +1,7 @@
 # Leaves of a public employee
 
+Use these rules for leave paid by a public administration. For example, the administration restores the applicable share of parental leave pay.
+
 Back to [absence and termination events](work-rules-events.md).
 
 For public employees, the administration pays maternity, parental leave and

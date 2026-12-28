@@ -1,5 +1,7 @@
 # Employer funds and contribution options
 
+Use this guide to declare employer contribution choices. For example, state an empty `contractual_funds` set when no optional fund is paid.
+
 ## Contribution exemptions
 
 `Employment.contribution_exemption` states the exemption of the employer

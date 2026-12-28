@@ -1,5 +1,7 @@
 # Integrating the engine
 
+Use these checks to integrate payroll calls and persist their inputs and state. For example, store `stored_closing_state(result)` to open the next run.
+
 How to run ccnl-engine inside a service: one engine per process, what it
 reads and caches, how it rounds, what to persist, how to upgrade, and which
 personal data a persisted state can hold.

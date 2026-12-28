@@ -1,5 +1,7 @@
 # Engine
 
+Use `PayrollEngine` to calculate one payroll run or a competence year. For example, the first block below computes a January run.
+
 The engine takes a payroll scenario (the employment, the employer, the facts
 of the run and the applicable rules) and returns a fully itemised
 `PeriodResult`. It is a pure

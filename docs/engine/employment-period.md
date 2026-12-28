@@ -1,5 +1,7 @@
 # Employment period
 
+Use employment dates to compute only the runs the worker served. For example, a worker hired in July and leaving in September has three regular runs.
+
 How the dates of the employment select the runs of a year and pay a month
 covered in part. The entry point is [Computing payroll](index.md).
 
