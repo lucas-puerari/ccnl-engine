@@ -83,9 +83,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_impiegati_semesters"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_impiegati_semesters",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_office_group_one_later_years"
       ],
-      "remediation": "The stone office test samples group 3 at month 30; compare the 2018 apprenticeship pay table's group 1 and 2 percentages at later semesters."
+      "remediation": "2018 Art. 56(8) PDF p. 7: the group 3 month-30 test is joined by group 1 office level 3 at months 12 and 24, EUR 1,390.22 and EUR 1,523.53 on EUR 1,904.41 tabellare; group 2 retains its separate 75% and 88% bands in the agreement."
     },
     {
       "id": "base_salary_apprentice_stone_operai",
@@ -100,9 +101,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_operai_semesters"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_operai_semesters",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_manual_group_two_final_two_semesters"
       ],
-      "remediation": "The stone manual test samples group 2 at entry only; the 2018 pay table also sets 95% for its final two semesters."
+      "remediation": "2018 Art. 56(8) PDF p. 6: the stone manual group 2 entry test is joined by months 48 and 54 at 95% of level 5 EUR 1,718.71, or EUR 1,632.77 each."
     },
     {
       "id": "base_salary_apprentice_wood_impiegati",
@@ -117,9 +119,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_impiegati_semesters"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_impiegati_semesters",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_office_group_one_final_year"
       ],
-      "remediation": "The wood office test covers group 3 at month 30; the 2018 table also gives group 1 a final-year rate of 80%."
+      "remediation": "2018 Art. 56(8) PDF p. 7: in addition to group 3 at month 30, group 1 wood office level B at month 24 pays 80% of EUR 1,900.65, or EUR 1,520.52."
     },
     {
       "id": "base_salary_apprentice_wood_operai",
@@ -134,9 +137,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_operai_semesters"
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_operai_semesters",
+        "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_manual_group_three_all_five_bands"
       ],
-      "remediation": "The wood manual test samples group 2 at months 0 and 12; the 2018 table also gives group 3 five distinct semester rates."
+      "remediation": "2018 Art. 56(8) PDF p. 6: in addition to group 2, group 3 wood manual level E at months 0, 6, 12, 18 and 24 pays EUR 1,086.97, EUR 1,164.62, EUR 1,242.26, EUR 1,397.54 and EUR 1,475.18 on EUR 1,552.82 tabellare."
     },
     {
       "id": "base_salary_discontinuous_50_hours",
