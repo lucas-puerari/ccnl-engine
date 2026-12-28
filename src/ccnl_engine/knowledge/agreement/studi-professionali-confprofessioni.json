@@ -3862,7 +3862,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "b9656e9b0ec6bd12011f83c957292cbca22e4998832bdb7c6fa7acd4e676d8cf",
+    "source_hash": "7498eae17e89f87f80a839798bda4b14b313bdd451320539aadb632d4e713149",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4356,6 +4356,129 @@
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-13T16:30:00Z",
               "review_id": "2026-12-13-gpt-studi-professionali-confprofessioni-recheck"
+            }
+          }
+        },
+        {
+          "code": "STUDI_ORD_NIGHT",
+          "description": "Ordinary night work under Art. 95 bis, non-cumulative with overtime or other Art. 95 bis premiums",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95 bis - Maggiorazione del lavoro notturno e domenicale ordinario",
+              "quote": "Le ore di lavoro ordinario prestate nel periodo notturno, intendendosi per tali quelle effettuate dalle ore 22 alle ore 6 del mattino, sono compensate con la quota oraria della normale retribuzione di cui al Titolo XXVIII (Trattamento Economico) e degli eventuali superminimi, maggiorata del 30% (trenta per cento)."
+            },
+            "transformation": "30% hourly premium on ordinary hours from signature day. Night is 22:00 to 06:00; Sunday requires weekly rest on another day. Night on Sunday pays only 30%, not twice; overtime takes the higher premium, never stacks.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T18:23:09+01:00",
+              "verification_status": "verified",
+              "effective_from": "2026-12-04",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:23:09+01:00",
+              "review_id": "2026-12-28-ai-studi-ordinary-premiums"
+            }
+          }
+        },
+        {
+          "code": "STUDI_ORD_SUNDAY",
+          "description": "Ordinary sunday work under Art. 95 bis, non-cumulative with overtime or other Art. 95 bis premiums",
+          "work": "sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95 bis - Maggiorazione del lavoro notturno e domenicale ordinario",
+              "quote": "Le ore di lavoro ordinario prestate di domenica, nei casi in cui l’articolazione dell’orario settimanale preveda la prestazione domenicale e il riposo settimanale sia fruito in altro giorno ai sensi dell’art. 9 del d.lgs. n. 66/2003 e dell’art. 96 del presente CCNL, sono compensate con la medesima quota oraria maggiorata del 30% (trenta per cento)."
+            },
+            "transformation": "30% hourly premium on ordinary hours from signature day. Night is 22:00 to 06:00; Sunday requires weekly rest on another day. Night on Sunday pays only 30%, not twice; overtime takes the higher premium, never stacks.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T18:23:09+01:00",
+              "verification_status": "verified",
+              "effective_from": "2026-12-04",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:23:09+01:00",
+              "review_id": "2026-12-28-ai-studi-ordinary-premiums"
+            }
+          }
+        },
+        {
+          "code": "STUDI_ORD_NIGHT_SUNDAY",
+          "description": "Ordinary night sunday work under Art. 95 bis, non-cumulative with overtime or other Art. 95 bis premiums",
+          "work": "night_sunday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-12-04",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95 bis - Maggiorazione del lavoro notturno e domenicale ordinario",
+              "quote": "Le maggiorazioni di cui ai commi 1 e 2 non sono cumulabili tra loro né con quelle previste dall’art. 95 per il lavoro straordinario: in caso di concorso si applica il trattamento di misura più elevata."
+            },
+            "transformation": "30% hourly premium on ordinary hours from signature day. Night is 22:00 to 06:00; Sunday requires weekly rest on another day. Night on Sunday pays only 30%, not twice; overtime takes the higher premium, never stacks.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T18:23:09+01:00",
+              "verification_status": "verified",
+              "effective_from": "2026-12-04",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T18:23:09+01:00",
+              "review_id": "2026-12-28-ai-studi-ordinary-premiums"
             }
           }
         }
@@ -7469,6 +7592,28 @@
         ],
         "findings": [
           "15% becomes 20% for weekday daytime overtime from 4 December; 50% night-holiday band is not expressly repealed."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-ordinary-premiums",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Art. 95 bis page 12 ordinary night and Sunday premium, non-cumulation.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.supplement_bands"
+        ],
+        "rechecks": [],
+        "outcome": "verified",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "30% on ordinary night, Sunday with alternative rest, or their overlap; no double premium."
         ]
       }
     ],
