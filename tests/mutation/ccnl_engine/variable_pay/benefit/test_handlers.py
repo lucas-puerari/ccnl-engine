@@ -21,6 +21,7 @@ from ccnl_engine import (
     PeriodInput,
     PeriodResult,
 )
+from ccnl_engine.decision.models import CalculationStatus
 from ccnl_engine.events import FringeEvent, WelfareEvent
 from ccnl_engine.inputs import FamilyComposition, PeriodState, Permanent
 from ccnl_engine.ledger.models import AccountKind
@@ -35,6 +36,11 @@ def _run(
     opening: PeriodState | None = None,
     family: FamilyComposition | None = None,
 ) -> PeriodResult:
+    """Calculate a 2026 regular month.
+
+    Returns:
+        The payroll result for the given events, family, and opening state.
+    """
     return _ENGINE.calculate_period(
         PeriodInput(
             run=PayrollRun.regular(year=2026, month=month),
@@ -52,6 +58,11 @@ def _run(
 
 
 def _fringe(month: int, amount: str) -> FringeEvent:
+    """Make a benefit event on the first day of a 2026 month.
+
+    Returns:
+        The fringe event for the given amount and month.
+    """
     return FringeEvent(event_date=date(2026, month, 1), amount=Decimal(amount))
 
 
@@ -79,6 +90,59 @@ def test_a_fringe_above_the_threshold_taxes_the_year() -> None:
     assert (item.ytd_total, item.taxable_amount) == (Decimal(1200), Decimal(1200))
     fringe = april.closing_state.cash.fringe
     assert (fringe.value, fringe.taxed) == (Decimal(1200), Decimal(1200))
+    (decision,) = (d for d in april.decisions if d.capability == "fringe_benefit")
+    assert decision.status is CalculationStatus.FINAL
+    assert decision.amount == Decimal(1200)
+    assert decision.inputs["retroactive_amount"] == Decimal(600)
+
+
+def test_a_second_taxed_fringe_preserves_the_taxed_accumulator() -> None:
+    """AdE 4/E/2025 par. 2.7: after 1,200 taxed, another 300 taxes only 300."""
+    march = _run(3, _fringe(3, "1200.00"), family=FamilyComposition())
+    april = _run(
+        4, _fringe(4, "300.00"), opening=march.closing_state, family=FamilyComposition()
+    )
+    (item,) = (i for i in april.pay_items if isinstance(i, FringeBenefitItem))
+    assert (item.amount, item.ytd_total, item.taxable_amount) == (
+        Decimal(300),
+        Decimal(1500),
+        Decimal(300),
+    )
+    fringe = april.closing_state.cash.fringe
+    assert (fringe.value, fringe.taxed) == (Decimal(1500), Decimal(1500))
+    (decision,) = (d for d in april.decisions if d.capability == "fringe_benefit")
+    assert decision.reason_code == "above_threshold"
+    assert decision.inputs["taxed_before"] == Decimal(1200)
+    assert decision.amount == Decimal(300)
+
+
+def test_two_fringe_events_in_one_month_cross_the_annual_limit() -> None:
+    """AdE 4/E/2025 par. 2.7: 600 + 600 crosses 1,000; tax 1,200 once."""
+    result = _run(
+        3, _fringe(3, "600.00"), _fringe(3, "600.00"), family=FamilyComposition()
+    )
+    items = [i for i in result.pay_items if isinstance(i, FringeBenefitItem)]
+    assert [(i.ytd_total, i.taxable_amount) for i in items] == [
+        (Decimal(600), Decimal(0)),
+        (Decimal(1200), Decimal(1200)),
+    ]
+    assert result.benefit_breakdown.inps_base == Decimal(1200)
+    assert result.closing_state.cash.fringe.taxed == Decimal(1200)
+
+
+def test_two_taxable_events_in_one_month_do_not_tax_the_first_twice() -> None:
+    """AdE 4/E/2025 par. 2.7: 1,200 then 300 taxes 1,200 then 300."""
+    result = _run(
+        3, _fringe(3, "1200.00"), _fringe(3, "300.00"), family=FamilyComposition()
+    )
+    items = [i for i in result.pay_items if isinstance(i, FringeBenefitItem)]
+    assert [(i.ytd_total, i.taxable_amount) for i in items] == [
+        (Decimal(1200), Decimal(1200)),
+        (Decimal(1500), Decimal(300)),
+    ]
+    assert result.benefit_breakdown.inps_base == Decimal(1500)
+    assert result.closing_state.cash.fringe.value == Decimal(1500)
+    assert result.closing_state.cash.fringe.taxed == Decimal(1500)
 
 
 def test_a_fringe_without_the_family_names_the_fact() -> None:
