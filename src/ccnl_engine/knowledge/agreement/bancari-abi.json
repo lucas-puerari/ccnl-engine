@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "0524ee74f289aefe2144f87d234115d5fe8b956f8996b1ccdaf4fe5be513e7d3",
+    "source_hash": "8cb3e83d66970a7ae8a47b08d556a3a2357fbddd5ecbcd3bebee0c2e118ecc9f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20910,6 +20910,29 @@
           "Art. 71 sets EUR 361.52 annual employer assistance expenditure, not cash salary; the Previbank declaration sets no pension contribution rate."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-last-illness-and-unpaid-extension",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_statutory_last_episode",
+          "census.sickness_unpaid_extension"
+        ],
+        "scope": "Checked art. 66(3, 12), signed pp. 172, 174, at 2026-12-28T16:37:58+01:00 against the existing last-episode and unpaid-absence mechanisms.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The last illness retains 30 full-pay days and 60 half-pay days under ten years after an elected rolling comporto, EUR 100 and EUR 50 at an illustrative EUR 100/day.",
+          "An employer-certified month after comporto withholds EUR 2742.34 at 3A1. The employer must certify the eight-month and five-year limits."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

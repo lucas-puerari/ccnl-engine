@@ -2564,30 +2564,34 @@
       "institute": "sickness",
       "variant": "statutory_last_episode",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 chiarimento"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 3, signed PDF p. 172"
       },
       "discriminant": "statutory_last_episode",
-      "rule": "ccnl/bancari-abi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules.last_period_minimum",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply statutory minimum to last sickness episode even in aggregate comporto. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_last_illness_text.py::test_last_episode_keeps_the_statutory_minimum_after_rolling_comporto"
+      ],
+      "remediation": "Art. 66(3), p. 172: 30 full and 60 half-pay days at under 10 years pass; a real multi-episode ledger remains untested."
     },
     {
       "id": "sickness_unpaid_extension",
       "institute": "sickness",
       "variant": "unpaid_extension",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 comma 12"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 12, signed PDF p. 174"
       },
       "discriminant": "unpaid_extension",
-      "rule": "ccnl/bancari-abi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model post-comporto unpaid absence, five-year 12-month aggregate and 24-month oncology exception; test separately from family leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_last_illness_text.py::test_a_month_of_requested_post_comporto_leave_has_no_wages"
+      ],
+      "remediation": "Art. 66(12), p. 174: firm certifies the request, 8-month spell, 12 months in five years and 24-month oncology cap; not enforced."
     },
     {
       "id": "solidarity_contribution_ten_euro_2023",
