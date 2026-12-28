@@ -97,11 +97,6 @@
       },
       {
         "kind": "info",
-        "capability": "equalisation_element",
-        "text": "OPEN PAY GAP. Art. 12 F of the signed 2022 CCNL, PDF p. 17: 'Tale importo annuo, pari a 300 euro lordi, uguale per tutti i lavoratori, sarà erogato con la retribuzione dei mesi di gennaio di ogni anno'. Renewal signed 11 November 2024, PDF p. 4: 'Con decorrenza dal 1° gennaio 2025 l'importo dell’E.G.R. è elevato a 350,00 euro lordi annui, con corresponsione da gennaio 2026.' The January 2026 amount is EUR 350, NOT EUR 300; neither is computed yet. Sources: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1; https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf sha256 58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3."
-      },
-      {
-        "kind": "info",
         "capability": "board_lodging",
         "text": "OPEN PAY GAP. Signed 2022 art. 64, PDF p. 80: \"L’indennità stessa verrà corrisposta ai lavoratori, nella misura mensile di 0,34 Euro ferme restando le misure più elevate che fossero in atto aziendalmente o territorialmente per le aziende della categoria.\" EUR 0.34 per month with no canteen or unable to use it for service reasons is not computed. Higher local rates not read. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
       },
@@ -411,7 +406,83 @@
           }
         }
       }
-    ]
+    ],
+    "equalisation_elements": [
+      {
+        "code": "SMI_EGR_300",
+        "yearly": "300",
+        "paid_in_month": 1,
+        "paid_from_year": 2023,
+        "paid_until_year": 2025,
+        "part_time_proportional": true,
+        "bargaining_year_before": true,
+        "reference_year_before": true,
+        "settled_on_termination": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "17",
+            "section": "Art. 12 F - Elemento di garanzia retributiva",
+            "quote": "Tale importo annuo, pari a 300 euro lordi, uguale per tutti i lavoratori, sarà erogato con la retribuzione dei mesi di gennaio di ogni anno"
+          },
+          "transformation": "Pay EUR 300 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T15:40:00+01:00",
+            "effective_from": "2024-11-11",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T15:40:00+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-egr"
+          }
+        }
+      }
+    ],
+    "equalisation_element": {
+      "code": "SMI_EGR_350",
+      "yearly": "350",
+      "paid_in_month": 1,
+      "paid_from_year": 2026,
+      "paid_until_year": null,
+      "part_time_proportional": true,
+      "bargaining_year_before": true,
+      "reference_year_before": true,
+      "settled_on_termination": false,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-src-58c099d2",
+            "title": "SMI renewal, signed 11 November 2024",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          "page": "4",
+          "section": "Art. 12 F - Elemento di garanzia retributiva",
+          "quote": "Con decorrenza dal 1° gennaio 2025 l'importo dell’E.G.R. è elevato a 350,00 euro lordi annui, con corresponsione da gennaio 2026."
+        },
+        "transformation": "Pay EUR 350 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T15:40:00+01:00",
+          "effective_from": "2024-11-11",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T15:40:00+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-tessile-egr"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -2131,7 +2202,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "0f385b6bfc35e0052d49cbc7efb793846df31b2fea9fdb049a0017d34dfc0315",
+    "source_hash": "c8a0a5c5fe9c2a095eb1b3aa9b3bf7ac76ede5a9cfc3093429311385d1d994fd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4832,10 +4903,10 @@
       },
       {
         "id": "2026-12-28-ai-tessile-two-weeks",
-        "date": "2026-12-28T15:37:58+01:00",
+        "date": "2026-12-28",
         "reviewer": "gpt-6-sol",
         "reviewer_kind": "ai",
-        "scope": "Art. 92 two-week fraction, signed 2022 PDF p. 97.",
+        "scope": "15:37:58 CET: Art. 92 two-week fraction, signed 2022 PDF p. 97.",
         "independence": "same_process",
         "checked": [
           "work_rules.leave_rules",
@@ -4851,6 +4922,33 @@
         ],
         "findings": [
           "Fourteen days now credit a twelfth, EUR 142.83 unused ferie at level 3 on termination."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-egr",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:40:00 CET: EGR art. 12 F, signed 2022 p. 17 and signed renewal p. 4.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.equalisation_element",
+          "parameters.equalisation_elements",
+          "census.equalisation_element_company"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "January 2025 EUR 300; January 2026 EUR 350 to an eligible full-year worker."
         ]
       }
     ]

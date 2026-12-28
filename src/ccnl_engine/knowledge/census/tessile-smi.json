@@ -611,11 +611,14 @@
         "section": "Art. 12 F"
       },
       "discriminant": "no company agreement or extra pay; 2026+",
-      "rule": "ccnl/tessile-smi:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.equalisation_element",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 350 EGR paid in January with prior-year eligibility, proration and exclusions; collect a specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_equalisation_text.py::test_january_guarantee_has_the_signed_amount[0-350.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_equalisation_text.py::test_january_guarantee_has_the_signed_amount[150-200.00]"
+      ],
+      "remediation": "2025 EUR 300 not run end-to-end: tax sector 2025 unavailable; 2026 EUR 350 and EUR 200 after EUR 150 excess tested."
     },
     {
       "id": "expense_reimbursement_home_worker_materials",
