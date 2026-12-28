@@ -2341,9 +2341,11 @@
       "discriminant": "intermedi",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement intermedi Christmas month pro-rated and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_intermedio_christmas_month"
+      ],
+      "remediation": "EUR 1853.17 full-year December 2026 tested with intermedio role; category-specific bases, piecework and partial months remain untested."
     },
     {
       "id": "thirteenth_month_operai",

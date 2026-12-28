@@ -25,16 +25,46 @@ pytestmark = pytest.mark.census("tessile-smi")
         pytest.param(WorkerCategory.IMPIEGATO, date(2026, 1, 1), id="impiegato"),
     ],
 )
-def test_christmas_is_one_month_of_pay(
-    category: WorkerCategory, hired: date
-) -> None:
+def test_christmas_is_one_month_of_pay(category: WorkerCategory, hired: date) -> None:
     """Arts. 93 and 109 pay a full month at Christmas for a full year."""
     result = run(
-        12, ccnl="tessile-smi", level="3", category=category, hired=hired,
-        thirteenth=True, roles=frozenset(), funds=frozenset(),
+        12,
+        ccnl="tessile-smi",
+        level="3",
+        category=category,
+        hired=hired,
+        thirteenth=True,
+        roles=frozenset(),
+        funds=frozenset(),
     )
     assert [
-        item.amount for item in result.pay_items if item.item_id.startswith("base_salary")
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("base_salary")
+    ] == [Decimal("1853.17")]
+
+
+def test_intermedio_christmas_month() -> None:
+    """Art. 100 p. 102: an intermedio gets one month's pay at Christmas.
+
+    The engine's legal category vocabulary has no intermedio: this role uses
+    impiegato for the shared thirteenth calculation. Category-specific bases
+    and absences are not asserted by this test.
+    """
+    result = run(
+        12,
+        ccnl="tessile-smi",
+        level="3",
+        category=WorkerCategory.IMPIEGATO,
+        hired=date(2026, 1, 1),
+        thirteenth=True,
+        roles=frozenset({"intermedio"}),
+        funds=frozenset(),
+    )
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("base_salary")
     ] == [Decimal("1853.17")]
 
 
@@ -50,12 +80,16 @@ def test_all_saints_on_sunday_adds_a_twenty_sixth(
 ) -> None:
     """Arts. 91 and 107: 1 November 2026 is Sunday; 4 November is excluded."""
     result = run(
-        11, ccnl="tessile-smi", level="3", category=category,
-        hired=date(2026, 1, 1), roles=frozenset(), funds=frozenset(),
+        11,
+        ccnl="tessile-smi",
+        level="3",
+        category=category,
+        hired=date(2026, 1, 1),
+        roles=frozenset(),
+        funds=frozenset(),
     )
     assert [
-        item.amount for item in result.pay_items
+        item.amount
+        for item in result.pay_items
         if item.item_id.startswith("sunday_holiday_")
-    ] == [
-        Decimal("71.28")
-    ]
+    ] == [Decimal("71.28")]
