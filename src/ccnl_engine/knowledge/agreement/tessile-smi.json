@@ -2809,7 +2809,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "24f38f6020cea2473d5ec5692f1f8328b81d720c2980d8d92dd03b9ed384dbd8",
+    "source_hash": "48927b1068c49bc8fdf465558f2502d9cf91f50e090642331efee7697659f1d8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6159,6 +6159,36 @@
         ],
         "findings": [
           "In March 2026 2S exceeds 2 by EUR 39.15 and 3S exceeds 3 by EUR 41.77. Art. 52 calls them economic subdivisions, not autonomous levels."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-art52-sector-tasks",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:31:58+01:00: art. 52, 2022 PDF pp. 119-159: ten closed task lists for grade 2S/3S by sector.",
+        "independence": "same_process",
+        "checked": [
+          "census.worker_category_level_2s_abbigliamento",
+          "census.worker_category_level_2s_cotton",
+          "census.worker_category_level_2s_knitwear",
+          "census.worker_category_level_2s_silk",
+          "census.worker_category_level_2s_wool",
+          "census.worker_category_level_3s_abbigliamento",
+          "census.worker_category_level_3s_cotton",
+          "census.worker_category_level_3s_knitwear",
+          "census.worker_category_level_3s_silk",
+          "census.worker_category_level_3s_wool"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Each sector names the super tasks; the same signed text art. 52 calls the grades economic subdivisions. Given a caller-verified 2S/3S grade, ERN is computed; automatic occupational task assessment is not a payroll calculation. The knitwear 2S survey heading is on PDF p. 128, not p. 129."
         ]
       }
     ]

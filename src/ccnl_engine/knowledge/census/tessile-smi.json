@@ -2951,11 +2951,11 @@
         "section": "Capitolo VII Abbigliamento L2 super"
       },
       "discriminant": "level_2s_abbigliamento",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement clothing 2S role eligibility and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 122: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_cotton",
@@ -2966,11 +2966,11 @@
         "section": "Capitolo VII Cotone L2 super"
       },
       "discriminant": "level_2s_cotton",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement cotton/finishing 2S role assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 159: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_knitwear",
@@ -2981,11 +2981,11 @@
         "section": "Capitolo VII Maglieria L2 super"
       },
       "discriminant": "level_2s_knitwear",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement knitwear 2S enumerated roles and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 128: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_silk",
@@ -2996,11 +2996,11 @@
         "section": "Capitolo VII Seta L2 super"
       },
       "discriminant": "level_2s_silk",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement silk 2S spool distribution and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 149: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_2s_wool",
@@ -3011,11 +3011,11 @@
         "section": "Capitolo VII Lana L2 super"
       },
       "discriminant": "level_2s_wool",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement wool level 2S occupation assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 135: “Mansioni identificate come “2° super””. This is a task classification, not a separate payment; the caller supplies grade 2S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_abbigliamento",
@@ -3026,11 +3026,11 @@
         "section": "Capitolo VII L3 super"
       },
       "discriminant": "level_3s_abbigliamento",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement 3S specifically listed clothing tasks and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 119: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_cotton",
@@ -3041,11 +3041,11 @@
         "section": "Capitolo VII Cotone L3 super"
       },
       "discriminant": "level_3s_cotton",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement cotton finishing 3S role assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 156: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_knitwear",
@@ -3056,11 +3056,11 @@
         "section": "Capitolo VII Maglieria L3 super"
       },
       "discriminant": "level_3s_knitwear",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement knitwear 3S role eligibility and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 127: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_silk",
@@ -3071,11 +3071,11 @@
         "section": "Capitolo VII Seta L3 super"
       },
       "discriminant": "level_3s_silk",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement silk weaving 3S loom start role and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 147: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_level_3s_wool",
@@ -3086,11 +3086,11 @@
         "section": "Capitolo VII Lana L3 super"
       },
       "discriminant": "level_3s_wool",
-      "rule": "ccnl/tessile-smi:worker_category",
-      "calculation": "worker_category",
-      "state": "absent",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement wool level 3S occupation assignment and collect a variant-specific test."
+      "remediation": "Art. 52, PDF p. 133: “Mansioni identificate come “3° super””. This is a task classification, not a separate payment; the caller supplies grade 3S, whose ERN is computed."
     },
     {
       "id": "worker_category_medical_material_packaging_12_month",
