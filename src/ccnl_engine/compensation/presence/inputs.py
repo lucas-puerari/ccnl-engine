@@ -6,6 +6,27 @@ from decimal import Decimal
 
 from ccnl_engine.errors import InvalidInputError
 
+_LONGEST_MONTH = 31
+
+
+def _valid_day(day: object) -> bool:
+    """Tell a pair of desk hours and scheduled hours from anything else.
+
+    Returns:
+        Whether the hours at the desk are within the positive hours of the day.
+    """
+    if not isinstance(day, tuple) or len(day) != 2:
+        return False
+    hours, duration = day
+    return (
+        isinstance(hours, Decimal)
+        and isinstance(duration, Decimal)
+        and hours.is_finite()
+        and duration.is_finite()
+        and 0 <= hours <= duration
+        and duration > 0
+    )
+
 
 def validate_duty_days(
     days: tuple[tuple[Decimal, Decimal], ...] | None, *, owner: str
@@ -17,15 +38,10 @@ def validate_duty_days(
     """
     if days is None:
         return
-    if len(days) > 31 or any(
-        not isinstance(hours, Decimal)
-        or not isinstance(duration, Decimal)
-        or not hours.is_finite()
-        or not duration.is_finite()
-        or hours < 0
-        or duration <= 0
-        or hours > duration
-        for hours, duration in days
+    if (
+        not isinstance(days, tuple)
+        or len(days) > _LONGEST_MONTH
+        or not all(_valid_day(day) for day in days)
     ):
         msg = f"{owner}.cash_duty_days must contain at most 31 valid daily durations"
         raise InvalidInputError(

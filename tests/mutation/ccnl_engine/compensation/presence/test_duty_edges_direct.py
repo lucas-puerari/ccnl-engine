@@ -1,6 +1,7 @@
 """Direct validation of certified cash-desk durations."""
 
 from decimal import Decimal
+from typing import cast
 
 import pytest
 
@@ -19,14 +20,26 @@ from ccnl_engine.errors import InvalidInputError
         ((Decimal(-1), Decimal(2)),),
         ((Decimal(1), Decimal(0)),),
         ((Decimal(3), Decimal(2)),),
+        ((Decimal(0), Decimal(0)),),
+        ((Decimal("NaN"), Decimal(2)),),
+        ((Decimal(1), Decimal("NaN")),),
+        ((Decimal(1), Decimal(2)), (Decimal(3), Decimal(2))),
+        ((Decimal(1), Decimal(2), Decimal(3)),),
+        ((Decimal(1),),),
+        (Decimal(1),),
+        ([Decimal(1), Decimal(2)],),
+        [(Decimal(1), Decimal(2))],
+        1.5,
+        object(),
+        True,
     ],
 )
-def test_rejects_each_invalid_duration_alone(
-    days: tuple[tuple[Decimal, Decimal], ...],
-) -> None:
+def test_rejects_each_invalid_duration_alone(days: object) -> None:
     """The field and feature identify the rejected employer fact."""
     with pytest.raises(InvalidInputError) as caught:
-        validate_duty_days(days, owner="PeriodFacts")
+        validate_duty_days(
+            cast("tuple[tuple[Decimal, Decimal], ...]", days), owner="PeriodFacts"
+        )
     assert str(caught.value) == (
         "PeriodFacts.cash_duty_days must contain at most 31 valid daily durations"
     )
