@@ -44,7 +44,6 @@ if TYPE_CHECKING:
     from ccnl_engine.absence.insured.weather.services import WeatherTerms
     from ccnl_engine.agreement.coverage.models import CCNLWorkRules
     from ccnl_engine.agreement.facade import CCNL
-    from ccnl_engine.sickness.term.rules import SicknessTerms
     from ccnl_engine.agreement.types import TaxSector
     from ccnl_engine.agreement.validity.rules import TimeSeries
     from ccnl_engine.compensation.element.types import MonthlyPayChain
@@ -56,6 +55,7 @@ if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
     from ccnl_engine.provenance.source.models import SourceLocation
     from ccnl_engine.seniority.inputs import SeniorityFact
+    from ccnl_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["InsuredTerms", "insured_terms"]
 
