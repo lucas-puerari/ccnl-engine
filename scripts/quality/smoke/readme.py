@@ -1,11 +1,12 @@
-"""README smoke test: run the README example and check what it shows.
+"""README smoke test: run the two README examples and check what they show.
 
 CI runs this script with the interpreter of a clean virtual environment
-that holds only the built wheel, so the example imports the distribution
-that is published, not the source tree.  The checks cover every value the
-example prints: the contract and its levels, the three annual totals, the
-payability under the default mode and the blockers.  The integration tests
-run the same checks against the source tree.
+that holds only the built wheel, so the examples import the distribution
+that is published, not the source tree.  The checks cover every value they
+print: of the year, the contract and its levels, the three annual totals, the
+payability under the default mode and the blockers; of the payslip, the two
+totals compared.  The integration tests run the same checks against the source
+tree.
 
 Usage::
 
@@ -23,58 +24,64 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from ccnl_engine import CompetenceYearResult, PayrollEngine
     from ccnl_engine.catalog import ContractSummary
+    from ccnl_engine.results import TotalsComparison
 
 _README = Path(__file__).resolve().parents[3] / "README.md"
 _PYTHON_BLOCK = re.compile(r"```python\n(.*?)```", re.DOTALL)
+_EXAMPLES = 2
 
 
 class ReadmeExampleError(AssertionError):
-    """The README example ran but shows something it should not."""
+    """A README example ran but shows something it should not."""
 
 
-def quickstart(readme: Path) -> str:
-    """Return the one Python example of ``readme``.
+def examples(readme: Path) -> list[str]:
+    """Return the two Python examples of ``readme``.
 
     Args:
         readme: Path of the README.
 
     Returns:
-        The source of its single fenced ``python`` block.
+        The sources of its fenced ``python`` blocks: the year, the payslip.
 
     Raises:
-        ReadmeExampleError: The README holds no Python block or several.
+        ReadmeExampleError: The README does not hold two Python blocks.
     """
     blocks: list[str] = _PYTHON_BLOCK.findall(readme.read_text("utf-8"))
-    if len(blocks) != 1:
-        message = f"{readme} has {len(blocks)} python blocks, not 1"
+    if len(blocks) != _EXAMPLES:
+        message = f"{readme} has {len(blocks)} python blocks, not {_EXAMPLES}"
         raise ReadmeExampleError(message)
-    return blocks[0]
+    return blocks
 
 
 def run(readme: Path) -> dict[str, Any]:
-    """Execute the README example as ``__main__``.
+    """Execute each README example on its own, as ``__main__``.
 
     Args:
         readme: Path of the README.
 
     Returns:
-        The global namespace the example leaves.
+        The global names the examples leave, those of the year first.
     """
-    namespace: dict[str, Any] = {"__name__": "__main__"}
-    exec(compile(quickstart(readme), str(readme), "exec"), namespace)  # noqa: S102
-    return namespace
+    left: dict[str, Any] = {}
+    for source in examples(readme):
+        namespace: dict[str, Any] = {"__name__": "__main__"}
+        exec(compile(source, str(readme), "exec"), namespace)  # noqa: S102
+        left = namespace | left
+    return left
 
 
 def check(namespace: dict[str, Any]) -> None:
-    """Check the values the README example prints and documents.
+    """Check the values the README examples print and document.
 
     Args:
-        namespace: The globals the example left.
+        namespace: The globals the examples left.
 
     Raises:
         ReadmeExampleError: A value differs from what the README states.
     """
     failures = _failures(namespace["contract"], namespace["engine"], namespace["year"])
+    failures += _comparison_failures(namespace["comparison"])
     if failures:
         raise ReadmeExampleError("; ".join(failures))
 
@@ -110,23 +117,35 @@ def _failures(
     return [message for passed, message in checks if not passed]
 
 
+def _comparison_failures(comparison: TotalsComparison) -> list[str]:
+    """Compare the payslip example with what the README states.
+
+    Returns:
+        A message when the gross differs or the net does not.
+    """
+    lines = {d.total: d.within_tolerance for d in comparison.differences}
+    if lines == {"gross": True, "net": False} and not comparison.matches:
+        return []
+    return [f"the payslip should differ in the net alone: {lines}"]
+
+
 def main(argv: list[str]) -> int:
-    """Run and check the README example.
+    """Run and check the README examples.
 
     Args:
         argv: Optional path of the README; the repository README otherwise.
 
     Returns:
-        0 when the example runs and shows what the README states, 1 otherwise.
+        0 when the examples run and show what the README states, 1 otherwise.
     """
     readme = Path(argv[0]) if argv else _README
     try:
         check(run(readme))
     except Exception as error:  # noqa: BLE001 - any failure fails the smoke test
         failure = f"{type(error).__name__}: {error}"
-        print(f"README example failed: {failure}", file=sys.stderr)
+        print(f"README examples failed: {failure}", file=sys.stderr)
         return 1
-    print("README example: OK")
+    print("README examples: OK")
     return 0
 
 

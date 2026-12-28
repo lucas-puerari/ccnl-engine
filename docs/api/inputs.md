@@ -217,6 +217,22 @@ carries `schema_version`, bumped when a field changes; unlike a persisted
 state, a request carries no engine or bundle version and reads across
 releases.
 
+The [checked-in request fixture](../examples/compare-case/request.json) shows the JSON format. This round trip builds a period request:
+
+```python
+from datetime import date
+from ccnl_engine import EmployerProfile, Employment, Headcount, PayrollRun, PeriodInput
+from ccnl_engine.inputs import Permanent, request_from_json, request_to_json
+
+request = PeriodInput(
+    run=PayrollRun.regular(year=2026, month=6),
+    payment_date=date(2026, 6, 28),
+    employment=Employment(ccnl_id="metalmeccanico-federmeccanica", level_code="C3", contract_type=Permanent()),
+    employer=EmployerProfile(headcount=Headcount(50)),
+)
+assert request_from_json(request_to_json(request), PeriodInput) == request
+```
+
 ::: ccnl_engine.inputs.request_to_json
 
 ::: ccnl_engine.inputs.request_from_json

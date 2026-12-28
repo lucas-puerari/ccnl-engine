@@ -305,21 +305,15 @@ def build_page(rows: dict[str, Row]) -> str:
             " do not edit. -->"
         ),
         "",
-        "What validates each verified CCNL and each one that any",
-        "evidence runs: reference cases, observed payslips replayed through the",
-        "engine, the hand oracles of each contribution sector, and the",
-        "divergences of the review log. `primary` evidence checks the",
-        "transcription of a signed source; a `hand oracle` recomputes the",
-        "pipeline from the same sources; only a `provider output` (a real",
-        "payslip, an official worked example, the output of another payroll",
-        "program) is independent of them. A `payslip generated on fictitious",
-        "data` is weaker than a real one: nobody was paid with it.",
-        "`Totals` lists the complete outputs compared; `Components` the parts",
-        "of a total (fixed allowances, bases, tax components) and `Rates and",
-        "rules` the rates compared: neither covers the total it belongs to.",
-        "Each label shows the strongest independence of the evidence that",
-        "pins it: a provider output on the base salary says nothing of the",
-        "net a hand oracle pins on the same row.",
+        (
+            "This matrix shows what was checked for each CCNL. Totals are "
+            "complete payroll outputs; components and rates check only parts "
+            "of an output. Source checks verify transcription. Hand oracles "
+            "check calculations from the same sources. A provider output is "
+            "independent of those sources. A fictitious payslip from another "
+            "program is independent but weaker than a real one. A check of "
+            "base salary does not validate net pay."
+        ),
         "Readiness depends on the page: a verified CCNL must cover every",
         "total (base salary, gross, employee and employer contributions, tax,",
         "net, TFR, employer cost), with any evidence and with a provider",

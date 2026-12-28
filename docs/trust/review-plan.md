@@ -2,7 +2,7 @@
 
 # Review plan
 
-The CCNLs of one tax sector share its INPS and tax rules, so the plan groups them by sector: the shared rules are verified once for the group, and the CCNL of the first review round anchors it. Before rules derived from the same source are promoted for the other CCNLs of a group, at least one more CCNL of the group is reviewed in full.
+CCNLs are grouped by tax sector because they share INPS and tax rules. A first contract anchors each group's review. Before promoting rules drawn from the same source for another contract, review one more contract in that group in full. Groups and contracts are ranked by workers covered, then by weak rules. Worker counts are CNEL figures or estimates; repeated counts for sections of one agreement make group totals unsuitable as unique worker totals. An aggregator uses a table service instead of a contracting party or official source and should be re-sourced first.
 
 Groups are ordered by the workers they cover, then by their weak (`assumed` or `missing`) rules; the CCNLs within a group follow the same order. *Aggregator* marks a CCNL whose main source is a table service rather than a contracting party or an official body: its rules are the first to re-source. Workers is the number the CNEL prints for the code of the CCNL, or an estimate where it prints none: the CCNLs of one comparto (such as the four Istruzione e Ricerca sections) repeat its figure, so a group total overstates the workers and serves only to rank the groups.
 

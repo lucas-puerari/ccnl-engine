@@ -27,6 +27,8 @@ Any module below these namespaces (the root, `inputs`, `events`,
 notice, including the loaders. CI checks that each page documents every name of its namespace and
 no internal module.
 
+Start with [the first calculation](../getting-started/index.md#calculate-one-month). Use the module pages to look up constructor fields and return types; use the guides for workflows.
+
 ## Guide cross-references
 
 | Guide | Relevant API |
