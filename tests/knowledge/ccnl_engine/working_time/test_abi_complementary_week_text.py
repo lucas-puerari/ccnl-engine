@@ -44,6 +44,7 @@ def test_a_complementary_full_time_week_is_not_prorated() -> None:
                 ccnl_id="bancari-abi",
                 level_code="3A1",
                 contract_type=Permanent(entry_pay=True),
+                roles=frozenset({"complementary_activity"}),
                 employment_period=EmploymentPeriod(hired, None),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 weekly_hours=WeeklyHours(Decimal("39.5")),

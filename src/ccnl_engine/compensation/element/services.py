@@ -275,7 +275,7 @@ def _contract_chain(
         clause = None if permanent is None else permanent.entry_pay_clause
         chain = _level_chain(
             ccnl,
-            entry_level(ccnl, level, chosen, hired_on, as_of, clause),
+            entry_level(ccnl, level, chosen, hired_on, as_of, clause, roles),
             count,
             roles,
             as_of,

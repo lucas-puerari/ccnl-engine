@@ -15361,7 +15361,7 @@
         "section": "Art. 3 c. 2, contratti complementari",
         "quote": "tabelle retributive ridotte del 20%, nei confronti del personale assunto successivamente al 19 gennaio 2012."
       },
-      "transformation": "For a hire after 19 January 2012 in the art. 3 listed complementary activities, Permanent.entry_pay=True selects 80% of the tabular base salary for the full tenure. The employer certifies the listed activity and hire eligibility; this flag alone does not check the hire date. Other individual pay is not reduced.",
+      "transformation": "Only a hire after 19 January 2012 with the employer-certified complementary_activity role and Permanent.entry_pay=True receives 80% of the tabular base. Other pay stays whole. A missing assignment or earlier hire is rejected, preventing a EUR 548.47 monthly underpayment at 3A1.",
       "extraction": {
         "method": "manual",
         "extraction_timestamp": "2026-12-28T18:14:00+01:00",
@@ -15370,7 +15370,10 @@
         "verified_at": "2026-12-28T18:14:00+01:00",
         "review_id": "2026-12-28-gpt-6-sol-complementary-entry"
       }
-    }
+    },
+    "required_role": "complementary_activity",
+    "suspended_from": "0001-01-01",
+    "suspended_until": "2012-01-19"
   },
   "ruleset": {
     "id": "ccnl/bancari-abi",
@@ -15379,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "3bc596df53b9609b674a816b34ed4b1fd2ef2ad46e7f4e988e3da37a0676f8ee",
+    "source_hash": "3b8df2a6b000dcde9f19f26ca379a4012e1a6986f006856b7ac226ca536badfb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24452,6 +24455,27 @@
         ],
         "outcome": "flagged",
         "id": "2026-12-28-gpt-6-sol-part-time-risk"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-entry-eligibility",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Checked the post-19 January 2012 complementary assignment and exclusion from the reduced table, signed art. 3(2), PDF pp. 11-12. Checked at 2026-12-28T19:16:15+01:00.",
+        "checked": [
+          "census.base_salary_complementary_post_2012"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The prior entry_pay flag alone did not check the assignment or hire cutoff; the engine now requires the certified role and rejects earlier hires."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

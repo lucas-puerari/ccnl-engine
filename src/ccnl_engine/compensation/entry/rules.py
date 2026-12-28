@@ -27,6 +27,7 @@ def entry_level(
     hired_on: date | None,
     as_of: date,
     clause: str | None = None,
+    roles: frozenset[str] | None = None,
 ) -> Level:
     """Return the level the month of a permanent hire is paid at.
 
@@ -54,6 +55,8 @@ def entry_level(
         problem = f"{ccnl.meta.ccnl_id} has no entry pay{named}"
     elif level.code in rule.excluded_levels:
         problem = f"the entry pay of {ccnl.meta.ccnl_id} excludes level {level.code}"
+    elif rule.required_role is not None and rule.required_role not in (roles or ()):
+        problem = f"entry pay needs role {rule.required_role}"
     elif hired_on is None:
         problem = "the entry pay needs Employment.employment_period"
     elif rule.suspended_on(hired_on):

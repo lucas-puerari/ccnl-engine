@@ -7,6 +7,7 @@ from decimal import Decimal
 
 import pytest
 
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.inputs import EmploymentPeriod, Permanent
 from tests.knowledge.ccnl_engine.employment.builders import commercio_run
 
@@ -31,8 +32,32 @@ def test_a_new_complementary_hire_has_eighty_percent_of_the_table() -> None:
         ccnl_id="bancari-abi",
         level_code="3A1",
         contract_type=Permanent(entry_pay=True),
+        roles=frozenset({"complementary_activity"}),
         employment_period=hired,
     )
     assert ordinary.period_gross == Decimal("2742.34")
     assert complementary.period_gross == Decimal("2193.87")
     assert ordinary.period_gross - complementary.period_gross == Decimal("548.47")
+
+
+def test_a_hire_without_the_assignment_cannot_take_the_reduced_table() -> None:
+    """Art. 3(2): a mere post-2012 hire cannot lose EUR 548.47 at 3A1."""
+    with pytest.raises(InvalidInputError, match="needs role complementary_activity"):
+        commercio_run(
+            ccnl_id="bancari-abi",
+            level_code="3A1",
+            contract_type=Permanent(entry_pay=True),
+            employment_period=EmploymentPeriod(date(2024, 1, 1)),
+        )
+
+
+def test_a_pre_cutoff_hire_cannot_take_the_reduced_table() -> None:
+    """Art. 3(2): 19 January 2012 is excluded from the 20% reduction."""
+    with pytest.raises(InvalidInputError, match="was suspended"):
+        commercio_run(
+            ccnl_id="bancari-abi",
+            level_code="3A1",
+            contract_type=Permanent(entry_pay=True),
+            roles=frozenset({"complementary_activity"}),
+            employment_period=EmploymentPeriod(date(2012, 1, 19)),
+        )
