@@ -99,6 +99,11 @@
         "kind": "info",
         "capability": "disciplinary_suspension",
         "text": "Signed 2022 art. 73, PDF p. 85: \"oppure, nei casi di maggiore gravità o di recidiva, la sospensione dal lavoro per un massimo di tre giorni.\" The existing absence deduction deducts a caller-stated three-day suspension, EUR 252.71 at level 3 in March 2026, using art. 45 monthly working hours. No engine cap rejects four or more caller-stated days; this remains OPEN. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1. Transformation: withhold 24 of the 176 working hours of March, only when the caller identifies the sanction."
+      },
+      {
+        "kind": "info",
+        "capability": "working_time_lost_hours_recovery",
+        "text": "Art. 57, signed 2022 PDF p. 75: \"Le ore perdute per cause indipendenti dalla volontà delle parti possono essere recuperate, ove l’azienda ne ravvisi la necessità, a regime normale, previa definizione congiunta\"; \"Il recupero potrà essere effettuato entro i 60 giorni utili successivi\". Transformation: with caller-attested agreement and eligible time window, pay one recovered hour at ordinary hourly rate (multiplier 1), level 3 March 2026 EUR 1,853.17 / 173 = EUR 10.71; do not claim a recovery outside the window. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1."
       }
     ]
   },
@@ -3249,7 +3254,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "bb2f792caee5309eaed8fa8d44c5ea46e653bd911a7f3ff3cfc57720defc0367",
+    "source_hash": "2abad4ec1867e1320436494773638b8db25d139f15e5f02217ab29d6f029491b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7147,6 +7152,28 @@
         ],
         "findings": [
           "First unwarned day not recovered retains 80% of the ordinary pay of its lost hours."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-recovery",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:03:03+01:00: art. 57 recovery compared with 2022 p. 75.",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.11",
+          "census.working_time_lost_hours_recovery"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Recovered hours receive ordinary pay, not overtime; the caller must attest agreement and the 60 useful-day window."
         ]
       }
     ]

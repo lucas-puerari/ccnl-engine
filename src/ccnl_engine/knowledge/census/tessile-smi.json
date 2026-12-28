@@ -3369,11 +3369,13 @@
         "section": "Art. 57"
       },
       "discriminant": "lost_hours_recovery",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes.11",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement ordinary-rate lost hours recovered in 60 days and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_recovery_text.py::test_an_hour_recovered_at_normal_rate"
+      ],
+      "remediation": "One hour in March 2026 pays EUR 10.71; the 60 useful-day window and agreement are caller-attested, not automatically checked."
     },
     {
       "id": "working_time_operai_interruption_80",
