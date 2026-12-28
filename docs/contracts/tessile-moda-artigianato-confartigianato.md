@@ -42,7 +42,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | **Core payroll path** | ✅ |
 | **Limits of this contract** | — |
 
-2 documented simplification(s) and 0 missing feature(s): see [Known simplifications](#known-simplifications).
+2 documented simplification(s) and 0 missing feature(s): see [CCNL-specific coverage notes](#known-simplifications). For engine-wide limitations, inspect the [result](../trust/reading-a-result.md#model-limitations).
 
 ## Assurance
 
@@ -62,29 +62,154 @@ Derived from the capability registry. The scenario features and the ones outside
 
 ## Review history
 
-| Date | Reviewer | Scope | Outcome | Findings |
-|---|---|---|---|---|
-| 2026-10-18 | claude-opus-5-5 (ai) | base_salary of levels 1-6 and 6S, all four tranches (2024-07-01, 2025-01-01, 2025-10-01, 2026-10-01), against the Settore tessile abbigliamento table of the Verbale integrativo of 22 July 2024 published by Filctem CGIL (signatory). | corrected | Levels 1-6: all 24 periods match the 'Nuovi minimi contrattuali' table of the Settore tessile abbigliamento (Verbale integrativo 22 July 2024, p. 2, scanned PDF read by OCR and visual check) except level 5 from 2026-10-01: the table prints 1.813,56 (1.751,06 + the printed increment 62,50), the file had 1813.50.<br>Level 6S: the file stores the printed 6s minimo plus the quadri indennità di funzione of EUR 20,66 (art. 119 CCNL 14 Dec 2017; 6° super = quadri per art. 29). All four periods equal printed minimo + 20.66 and are recorded as derived on the CCNL text; the indennità is not repeated in the 2024 renewal and is assumed unchanged.<br>The minimi are conglobated tabellare amounts (single 'Retribuzione tabellare' column, no separate contingenza or EDR), consistent with the file's conglobated model.<br>The file models only the Settore tessile abbigliamento table. The same verbale prints distinct tables for calzaturiero (from 2026-10-01 and for level 6/6s already from 2024), lavorazioni a mano e su misura, pulitintolavanderie, occhialeria, chimica-concia-gomma-plastica-vetro and ceramica; those are not modelled.<br>Corrected to the printed table: 5 2026-10-01: 1813.50 -> 1813.56. |
-| 2026-10-31 | claude-opus-5-5 (ai) | The sick pay and the comporto of the CCNL (work_rules.sickness_rules), read on the signed text. | corrected | Art. 109 (pp. 126-127), operai Tessile, Abbigliamento, Calzaturiero: 80% for days 1-7, the first 3 not paid for an illness under 8 days, 100% of the net pay for days 8-180; Art. 97 (p. 116): 12 months. The file had a flat 80% and no carenza: corrected. Art. 97 holds both a 21-month and a 24-month paragraph on several illnesses, so no window is stored (note). |
-| 2026-11-07 | claude-opus-5-5 (ai) | The Nuovi minimi contrattuali of the chimica, concia, gomma, plastica, vetro (p. 5) and ceramica, terracotta, gres, decorazione di piastrelle (p. 6) tables of the verbale integrativo of 22 July 2024, page images. | confirmed | Chimica (p. 5): the 32 minimi of levels 1-7 and 5s for 1 July 2024, 1 January 2025, 1 October 2025 and 1 October 2026 read on the page image and added as the base_salary_by_subsector chimica of levels 1-6 and the chimica levels 5s and 7.<br>Ceramica (p. 6): the 28 minimi of levels A-G for the same four tranches read on the page image and added as the ceramica levels A-G. |
-| 2026-11-08 | claude-opus-5-5 (ai) | FSBA ordinary contribution, art. 3 of the 2024 regulation, read on the text layer (analysis by a separate model session). | corrected | Added parameters.solidarity_fund FSBA: 0.45%+0.15% up to 15 employees, 0.75%+0.25% above, on the INPS base, fixed terms included. |
-| 2026-11-08 | claude-opus-5-5 (ai) | Art. 67 and 68 of the stesura of 16 July 2024 (pp. 89-90, 94-96), tables read on the page images. | corrected | Added the increments and the apprenticeship tracks of the chimica and ceramica sub-sectors. |
-| 2026-11-14 | claude-opus-5-5 (ai) | INPS circ. 140/2012 par. 3.3 on the apprentice contribution, against the research of a separate model session. | confirmed | The cuneo reductions (0.91) do not apply to apprentices: the artigianato apprentice rates of the bundle are confirmed. |
-| 2026-11-15 | claude-opus-5-5 (ai) | Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes. | corrected | Applied: bands[0:night], bands[1:holiday], bands[2:holiday_compensatory_rest], bands[3:day_shift], bands[4:night_shift], bands[5:night], bands[6:night_shift], bands[7:holiday], bands[8:sunday], bands[9:night_holiday_shift].<br>Left out: bands[10:rest_day]: quote skipped; travel: kind share applied by hand. |
-| 2026-11-16 | claude-opus-5-5 (ai) | Number of monthly pays: the article on the additional months located in the cited file by sha256. | corrected | Sourced: 13 monthly pays. |
-| 2026-11-28 | claude-opus-5-5 (ai) | The window the comporto is counted over. | corrected | Art. 97 (PDF p. 99): 12 months of comporto, summed over 21 months across illnesses; arts. 109 (pp. 108-109) and 118 (p. 114) set the pay bands without a window across episodes. |
-| 2026-12-05 | claude-opus-5-5 (ai) | The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023. | corrected | The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json). |
-| 2026-12-07 | claude-opus-5-5 (ai) | The holidays falling on a Sunday, a Saturday or another holiday (Art. 49, 111 and 115). | corrected | The file had no clause for the holidays on a Sunday: Art. 111 pays the operai 8 hours, Art. 115 the impiegati 1/26, also on a Saturday and on another holiday. |
-| 2026-12-07 | claude-opus-5-5 (ai) | The sector tables of the verbale of 22 July 2024, the levels each table prints, art. 68 administrative apprentices, arts. 119-120 quadri allowances. | corrected | Verbale pp. 2-4 (page images): calzaturiero, lavorazioni a mano e su misura, pulitintolavanderie and occhialeria minimi for the five columns; each column equals the 1 December 2022 minimo plus the printed aumenti retributivi. Modelled as base_salary_by_subsector from 1 July 2024.<br>The occhialeria scale prints no 6s, chimica no 6s, ceramica only A-G: those levels are rejected for those sectors instead of being paid the tessile table.<br>Art. 68 pp. 93, 95: the impiegati amministrativi of all sectors take 3 years at 70, 70, 75, 80, 85, 90%; modelled as a track the run names.<br>Art. 30 p. 54: chimica level 7 is the quadri level; art. 120 p. 134: EUR 51.60 indennità di funzione absorbing up to half of the superminimo. Art. 119 p. 133: 20.66 for the occhialeria quadri on level 6 (role).<br>Lavorazioni a mano e su misura 6S takes the art. 119 indennità of 20.66 like the abbigliamento it belongs to: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading). |
-| 2026-12-07 | claude-opus-5-5 (ai) | Art. 85 (trasferte) and art. 67 (5s increment) of the stesura of 16 July 2024 against the page images. | corrected | The trasferta had no CCNL rule: chimica, vetro operai and vetro impiegati are priced, tessile and ceramica take the agreed amount; vetro is its own sub-sector, and the 5s increment of 16.01 is of vetro only.<br>TRASFERTA (art. 85, stesura 16 July 2024, https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, PDF pp. 112-113, read on the page images): chimica, concia, gomma and plastica 50% of the monthly pay over 25 per day of a mission over 12 hours (35% after the first month, 20% after the second and for habitual travel); vetro operai 20% of the minimo over 25 past 24 hours (15% after the first month and for habitual travel); vetro impiegati 40% over 12 hours up to day 6, 25% from day 7 to day 30, 20% from day 31 or for habitual travel (work_rules.travel_allowance, by_subsector vetro). Tessile/moda and ceramica leave the diaria to company or territorial agreement: the caller states it as TravelAllowanceEvent.daily_amount, and a trasferta without it is paid none with a notice that does not block. The second month starts on day 31, the day after the 7-30 band ends: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: a calendar month may run past day 30, and the 25% then lasts no longer than the text's band). Vetro is its own sub-sector (maintainer decision of 2026-12-07): it takes the chimica tables, increments and apprenticeship, and its own trasferta and 5s increment. Art. 67 prints '5° S 16,01 solo settore vetro' and no amount for the 5s of chimica, concia, gomma and plastica, which the minimi of the verbale of 22 July 2024 (p. 5) still list: the 5s of vetro takes 16.01, the 5s of chimica the 15.49 of level 5, maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: an increment rather than none for a level the table prints). |
-| 2026-12-10 | claude-opus-5-5 (ai) | The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text. | corrected | Art. 43 Area Tessile/Moda (PDF p. 77, OCR of the scanned signed text): '30% per le prime 4 ore; 35% per le successive ore', overtime being the work 'oltre le 8 ore giornaliere e le 40 settimanali'. Both bands were coded OT_DIURNO and the second had threshold 4 where the engine reads total weekly hours: it is now OT_DIURNO_EXTRA with threshold 44 (4 hours read per week, maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).<br>Not changed here: the same article sets straordinario notturno, festivo and notturno-festivo at 50%, while OT_NOTTURNO (33%) and OT_FESTIVO (35%) carry the rates of non-overtime night and Sunday/holiday work. |
-| 2026-12-10 | claude-opus-5-5 (ai) | The night, holiday and night-holiday overtime bands against art. 43 of the signed text; the sickness note on the comporto window against the current model. | corrected | Art. 43 (PDF p. 77, read on the page image): 'lavoro straordinario notturno: 50%; lavoro straordinario festivo: 50%; lavoro straordinario notturno-festivo: 50%'. OT_NOTTURNO (0.33) and OT_FESTIVO (0.35) carried the ordinary night and day holiday rates of the table below, so night and holiday overtime were underpaid: both corrected to 0.50. OT_NOTTURNO_FESTIVO 0.50 confirmed and sourced. The same three rates are in the 2017 text (art. 43).<br>Art. 43 counts Sundays and compensatory rest days as festivi: OT_FESTIVO now also applies to Sunday overtime, which the engine otherwise paid with the weekday bands (30%).<br>The sickness provenance note said no comporto window was stored under the limitation sickness_cumulation_window; the bundle stores 365 days over 21 months (review of 2026-11-28) and the limitation is resolved. Wording rewritten, no value changed.<br>Not changed (outside this review): the overtime bands carry no subsectors, so the chimica, vetro and ceramica sub-sectors take the Tessile/Moda rates, while art. 43 prints their own table (PDF p. 77: 25% day, 65% night, 60% holiday, 70% night holiday overtime). |
-| 2026-12-10 | claude-opus-5-5 (ai) | The overtime rates of the chimica, vetro and ceramica sub-sectors against art. 43 of the signed text. | corrected | The overtime bands named no sub-sector, so the chimica, vetro and ceramica sub-sectors took the Tessile/Moda rates (30% and 35% past the fourth hour, 50% night, holiday and night holiday).<br>Art. 43, Settore Chimica, Gomma-Plastica, Vetro (PDF pp. 77-78, read on the page images): daytime overtime 25%, night overtime 65%, holiday or Sunday overtime 60%, night holiday overtime 70%, which also takes Sunday night overtime (row 4 pays Sunday with holiday overtime; worker-favourable criterion of 2026-12-06); every hour past 40 a week is overtime. Added as bands of the sub-sectors chimica and vetro.<br>Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle (PDF p. 78): daytime overtime 24%, night overtime 45%, holiday overtime (past the eighth hour) 45%; no night holiday row, set to 45% by the non-cumulation clause (the higher of 45% and 45%); Sunday overtime 45% by the worker-favourable criterion of 2026-12-06. The figures 25/65/60/70 belong to chimica and vetro only.<br>Both sub-sectors pay one daytime rate past 40 hours: a band at the 44-hour threshold with the same rate replaces the 35% tier of Tessile/Moda. A run that states no sub-sector is priced with Tessile/Moda, as before. The 2017 text (CNA, art. 43, PDF pp. 69-70) prints the same two tables. |
-| 2026-12-22 | claude-opus-5-6 (ai) | Art. 103 of the text of 16 July 2024 (PDF pp. 121-123), with art. 97 on sickness (p. 116) and the end of the apprenticeship (p. 97), all on the page images. | corrected | The tables are all in calendar days: the weeks of the earlier note are not in this text.<br>The article has five tables by sector, two of them by service; the sentence that counts the notice for the TFR closes the textile area, occhialeria included, and is not in the chemical and ceramics sectors. |
-| 2026-12-22 | claude-opus-5-6 (ai) | Art. 103 (PDF pp. 121-123, page images): the tables, read a second time by an independent reader, and the sentence on the TFR. | confirmed | The days of every table agree with the second reading.<br>The provenance now says that the indemnity in the TFR base is a worker-favourable reading: the sentence names the period of notice alone. |
-| 2026-12-23 | claude-opus-5-6 (ai) | Art. 110, Malattia professionale e infortunio sul lavoro (operai, Area Tessile-Moda), PDF pp. 127; 132; 117; 118-119, on the page images: the pay of a work injury. | corrected | Arts. 98, 110 and 118 pay a work injury in full, by sector and category: none of it was in the file, and a work injury was paid the measures of the law alone. |
-| 2026-12-23 | claude-opus-5-6 (ai) | Art. 98, PDF pp. 116-118, on the page images: the sickness pay of the chemical, glass and ceramics sectors. | corrected | The three sectors were paid as the operai of the textile area (art. 109): short illnesses too little, the first three days of the ceramics operai too much (80% for 65%), the impiegati of ceramics out of the law. |
-| 2026-12-24 | claude-opus-5-6 (ai) | Art. 29 (PDF p. 28) and art. 119 (p. 133) read on the page images. | corrected | The 20.66 asked for the role 'quadro_occhialeria' beside the category: a quadro of level 6 stated by the category alone was not paid it. The role is replaced by the category. |
+| Date | Reviewer | Outcome |
+|---|---|---|
+| 2026-10-18 | claude-opus-5-5 (ai) | corrected |
+| 2026-10-31 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-07 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-08 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-14 | claude-opus-5-5 (ai) | confirmed |
+| 2026-11-15 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-16 | claude-opus-5-5 (ai) | corrected |
+| 2026-11-28 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-05 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-07 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-10 | claude-opus-5-5 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-22 | claude-opus-5-6 (ai) | confirmed |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+
+??? note "Review 2026-10-18: claude-opus-5-5"
+    **Scope:** base_salary of levels 1-6 and 6S, all four tranches (2024-07-01, 2025-01-01, 2025-10-01, 2026-10-01), against the Settore tessile abbigliamento table of the Verbale integrativo of 22 July 2024 published by Filctem CGIL (signatory).
+
+    - Levels 1-6: all 24 periods match the 'Nuovi minimi contrattuali' table of the Settore tessile abbigliamento (Verbale integrativo 22 July 2024, p. 2, scanned PDF read by OCR and visual check) except level 5 from 2026-10-01: the table prints 1.813,56 (1.751,06 + the printed increment 62,50), the file had 1813.50.
+    - Level 6S: the file stores the printed 6s minimo plus the quadri indennità di funzione of EUR 20,66 (art. 119 CCNL 14 Dec 2017; 6° super = quadri per art. 29). All four periods equal printed minimo + 20.66 and are recorded as derived on the CCNL text; the indennità is not repeated in the 2024 renewal and is assumed unchanged.
+    - The minimi are conglobated tabellare amounts (single 'Retribuzione tabellare' column, no separate contingenza or EDR), consistent with the file's conglobated model.
+    - The file models only the Settore tessile abbigliamento table. The same verbale prints distinct tables for calzaturiero (from 2026-10-01 and for level 6/6s already from 2024), lavorazioni a mano e su misura, pulitintolavanderie, occhialeria, chimica-concia-gomma-plastica-vetro and ceramica; those are not modelled.
+    - Corrected to the printed table: 5 2026-10-01: 1813.50 -> 1813.56.
+
+??? note "Review 2026-10-31: claude-opus-5-5"
+    **Scope:** The sick pay and the comporto of the CCNL (work_rules.sickness_rules), read on the signed text.
+
+    - Art. 109 (pp. 126-127), operai Tessile, Abbigliamento, Calzaturiero: 80% for days 1-7, the first 3 not paid for an illness under 8 days, 100% of the net pay for days 8-180; Art. 97 (p. 116): 12 months. The file had a flat 80% and no carenza: corrected. Art. 97 holds both a 21-month and a 24-month paragraph on several illnesses, so no window is stored (note).
+
+??? note "Review 2026-11-07: claude-opus-5-5"
+    **Scope:** The Nuovi minimi contrattuali of the chimica, concia, gomma, plastica, vetro (p. 5) and ceramica, terracotta, gres, decorazione di piastrelle (p. 6) tables of the verbale integrativo of 22 July 2024, page images.
+
+    - Chimica (p. 5): the 32 minimi of levels 1-7 and 5s for 1 July 2024, 1 January 2025, 1 October 2025 and 1 October 2026 read on the page image and added as the base_salary_by_subsector chimica of levels 1-6 and the chimica levels 5s and 7.
+    - Ceramica (p. 6): the 28 minimi of levels A-G for the same four tranches read on the page image and added as the ceramica levels A-G.
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** FSBA ordinary contribution, art. 3 of the 2024 regulation, read on the text layer (analysis by a separate model session).
+
+    - Added parameters.solidarity_fund FSBA: 0.45%+0.15% up to 15 employees, 0.75%+0.25% above, on the INPS base, fixed terms included.
+
+??? note "Review 2026-11-08: claude-opus-5-5"
+    **Scope:** Art. 67 and 68 of the stesura of 16 July 2024 (pp. 89-90, 94-96), tables read on the page images.
+
+    - Added the increments and the apprenticeship tracks of the chimica and ceramica sub-sectors.
+
+??? note "Review 2026-11-14: claude-opus-5-5"
+    **Scope:** INPS circ. 140/2012 par. 3.3 on the apprentice contribution, against the research of a separate model session.
+
+    - The cuneo reductions (0.91) do not apply to apprentices: the artigianato apprentice rates of the bundle are confirmed.
+
+??? note "Review 2026-11-15: claude-opus-5-5"
+    **Scope:** Hourly base, night, holiday and shift supplements, travel allowance: quotes located in the cited files by sha256, values read against the quotes.
+
+    - Applied: bands[0:night], bands[1:holiday], bands[2:holiday_compensatory_rest], bands[3:day_shift], bands[4:night_shift], bands[5:night], bands[6:night_shift], bands[7:holiday], bands[8:sunday], bands[9:night_holiday_shift].
+    - Left out: bands[10:rest_day]: quote skipped; travel: kind share applied by hand.
+
+??? note "Review 2026-11-16: claude-opus-5-5"
+    **Scope:** Number of monthly pays: the article on the additional months located in the cited file by sha256.
+
+    - Sourced: 13 monthly pays.
+
+??? note "Review 2026-11-28: claude-opus-5-5"
+    **Scope:** The window the comporto is counted over.
+
+    - Art. 97 (PDF p. 99): 12 months of comporto, summed over 21 months across illnesses; arts. 109 (pp. 108-109) and 118 (p. 114) set the pay bands without a window across episodes.
+
+??? note "Review 2026-12-05: claude-opus-5-5"
+    **Scope:** The INPS rates of the artigianato employees against the INPS tables of 2007 and 2013 and circ. 70/2023.
+
+    - The artigianato rates are sourced on the INPS tables of 2007 (circ. 136/2007 allegato 2) and 2013 (Tabella 4.1), with the Fondo garanzia 0.20% of circ. 70/2023; their continuity to 2026 is the maintainer decision of 2026-12-05 (contribution/2026/artigianato.json).
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** The holidays falling on a Sunday, a Saturday or another holiday (Art. 49, 111 and 115).
+
+    - The file had no clause for the holidays on a Sunday: Art. 111 pays the operai 8 hours, Art. 115 the impiegati 1/26, also on a Saturday and on another holiday.
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** The sector tables of the verbale of 22 July 2024, the levels each table prints, art. 68 administrative apprentices, arts. 119-120 quadri allowances.
+
+    - Verbale pp. 2-4 (page images): calzaturiero, lavorazioni a mano e su misura, pulitintolavanderie and occhialeria minimi for the five columns; each column equals the 1 December 2022 minimo plus the printed aumenti retributivi. Modelled as base_salary_by_subsector from 1 July 2024.
+    - The occhialeria scale prints no 6s, chimica no 6s, ceramica only A-G: those levels are rejected for those sectors instead of being paid the tessile table.
+    - Art. 68 pp. 93, 95: the impiegati amministrativi of all sectors take 3 years at 70, 70, 75, 80, 85, 90%; modelled as a track the run names.
+    - Art. 30 p. 54: chimica level 7 is the quadri level; art. 120 p. 134: EUR 51.60 indennità di funzione absorbing up to half of the superminimo. Art. 119 p. 133: 20.66 for the occhialeria quadri on level 6 (role).
+    - Lavorazioni a mano e su misura 6S takes the art. 119 indennità of 20.66 like the abbigliamento it belongs to: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading).
+
+??? note "Review 2026-12-07: claude-opus-5-5"
+    **Scope:** Art. 85 (trasferte) and art. 67 (5s increment) of the stesura of 16 July 2024 against the page images.
+
+    - The trasferta had no CCNL rule: chimica, vetro operai and vetro impiegati are priced, tessile and ceramica take the agreed amount; vetro is its own sub-sector, and the 5s increment of 16.01 is of vetro only.
+    - TRASFERTA (art. 85, stesura 16 July 2024, https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf, sha256 a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310, PDF pp. 112-113, read on the page images): chimica, concia, gomma and plastica 50% of the monthly pay over 25 per day of a mission over 12 hours (35% after the first month, 20% after the second and for habitual travel); vetro operai 20% of the minimo over 25 past 24 hours (15% after the first month and for habitual travel); vetro impiegati 40% over 12 hours up to day 6, 25% from day 7 to day 30, 20% from day 31 or for habitual travel (work_rules.travel_allowance, by_subsector vetro). Tessile/moda and ceramica leave the diaria to company or territorial agreement: the caller states it as TravelAllowanceEvent.daily_amount, and a trasferta without it is paid none with a notice that does not block. The second month starts on day 31, the day after the 7-30 band ends: maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: a calendar month may run past day 30, and the 25% then lasts no longer than the text's band). Vetro is its own sub-sector (maintainer decision of 2026-12-07): it takes the chimica tables, increments and apprenticeship, and its own trasferta and 5s increment. Art. 67 prints '5° S 16,01 solo settore vetro' and no amount for the 5s of chimica, concia, gomma and plastica, which the minimi of the verbale of 22 July 2024 (p. 5) still list: the 5s of vetro takes 16.01, the 5s of chimica the 15.49 of level 5, maintainer decision of 2026-12-07 (general criterion: worker-favourable reading: an increment rather than none for a level the table prints).
+
+??? note "Review 2026-12-10: claude-opus-5-5"
+    **Scope:** The weekly hour thresholds of the overtime bands (total hours already worked in the week, OvertimeEvent.weekly_hours_before) against the signed text.
+
+    - Art. 43 Area Tessile/Moda (PDF p. 77, OCR of the scanned signed text): '30% per le prime 4 ore; 35% per le successive ore', overtime being the work 'oltre le 8 ore giornaliere e le 40 settimanali'. Both bands were coded OT_DIURNO and the second had threshold 4 where the engine reads total weekly hours: it is now OT_DIURNO_EXTRA with threshold 44 (4 hours read per week, maintainer decision of 2026-12-06 (general criterion: worker-favourable reading)).
+    - Not changed here: the same article sets straordinario notturno, festivo and notturno-festivo at 50%, while OT_NOTTURNO (33%) and OT_FESTIVO (35%) carry the rates of non-overtime night and Sunday/holiday work.
+
+??? note "Review 2026-12-10: claude-opus-5-5"
+    **Scope:** The night, holiday and night-holiday overtime bands against art. 43 of the signed text; the sickness note on the comporto window against the current model.
+
+    - Art. 43 (PDF p. 77, read on the page image): 'lavoro straordinario notturno: 50%; lavoro straordinario festivo: 50%; lavoro straordinario notturno-festivo: 50%'. OT_NOTTURNO (0.33) and OT_FESTIVO (0.35) carried the ordinary night and day holiday rates of the table below, so night and holiday overtime were underpaid: both corrected to 0.50. OT_NOTTURNO_FESTIVO 0.50 confirmed and sourced. The same three rates are in the 2017 text (art. 43).
+    - Art. 43 counts Sundays and compensatory rest days as festivi: OT_FESTIVO now also applies to Sunday overtime, which the engine otherwise paid with the weekday bands (30%).
+    - The sickness provenance note said no comporto window was stored under the limitation sickness_cumulation_window; the bundle stores 365 days over 21 months (review of 2026-11-28) and the limitation is resolved. Wording rewritten, no value changed.
+    - Not changed (outside this review): the overtime bands carry no subsectors, so the chimica, vetro and ceramica sub-sectors take the Tessile/Moda rates, while art. 43 prints their own table (PDF p. 77: 25% day, 65% night, 60% holiday, 70% night holiday overtime).
+
+??? note "Review 2026-12-10: claude-opus-5-5"
+    **Scope:** The overtime rates of the chimica, vetro and ceramica sub-sectors against art. 43 of the signed text.
+
+    - The overtime bands named no sub-sector, so the chimica, vetro and ceramica sub-sectors took the Tessile/Moda rates (30% and 35% past the fourth hour, 50% night, holiday and night holiday).
+    - Art. 43, Settore Chimica, Gomma-Plastica, Vetro (PDF pp. 77-78, read on the page images): daytime overtime 25%, night overtime 65%, holiday or Sunday overtime 60%, night holiday overtime 70%, which also takes Sunday night overtime (row 4 pays Sunday with holiday overtime; worker-favourable criterion of 2026-12-06); every hour past 40 a week is overtime. Added as bands of the sub-sectors chimica and vetro.
+    - Art. 43, Settore Ceramica, Terracotta, Gres e Decorazione di Piastrelle (PDF p. 78): daytime overtime 24%, night overtime 45%, holiday overtime (past the eighth hour) 45%; no night holiday row, set to 45% by the non-cumulation clause (the higher of 45% and 45%); Sunday overtime 45% by the worker-favourable criterion of 2026-12-06. The figures 25/65/60/70 belong to chimica and vetro only.
+    - Both sub-sectors pay one daytime rate past 40 hours: a band at the 44-hour threshold with the same rate replaces the 35% tier of Tessile/Moda. A run that states no sub-sector is priced with Tessile/Moda, as before. The 2017 text (CNA, art. 43, PDF pp. 69-70) prints the same two tables.
+
+??? note "Review 2026-12-22: claude-opus-5-6"
+    **Scope:** Art. 103 of the text of 16 July 2024 (PDF pp. 121-123), with art. 97 on sickness (p. 116) and the end of the apprenticeship (p. 97), all on the page images.
+
+    - The tables are all in calendar days: the weeks of the earlier note are not in this text.
+    - The article has five tables by sector, two of them by service; the sentence that counts the notice for the TFR closes the textile area, occhialeria included, and is not in the chemical and ceramics sectors.
+
+??? note "Review 2026-12-22: claude-opus-5-6"
+    **Scope:** Art. 103 (PDF pp. 121-123, page images): the tables, read a second time by an independent reader, and the sentence on the TFR.
+
+    - The days of every table agree with the second reading.
+    - The provenance now says that the indemnity in the TFR base is a worker-favourable reading: the sentence names the period of notice alone.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** Art. 110, Malattia professionale e infortunio sul lavoro (operai, Area Tessile-Moda), PDF pp. 127; 132; 117; 118-119, on the page images: the pay of a work injury.
+
+    - Arts. 98, 110 and 118 pay a work injury in full, by sector and category: none of it was in the file, and a work injury was paid the measures of the law alone.
+
+??? note "Review 2026-12-23: claude-opus-5-6"
+    **Scope:** Art. 98, PDF pp. 116-118, on the page images: the sickness pay of the chemical, glass and ceramics sectors.
+
+    - The three sectors were paid as the operai of the textile area (art. 109): short illnesses too little, the first three days of the ceramics operai too much (80% for 65%), the impiegati of ceramics out of the law.
+
+??? note "Review 2026-12-24: claude-opus-5-6"
+    **Scope:** Art. 29 (PDF p. 28) and art. 119 (p. 133) read on the page images.
+
+    - The 20.66 asked for the role 'quadro_occhialeria' beside the category: a quadro of level 6 stated by the category alone was not paid it. The role is replaced by the category.
 
 ## Salary table
 
@@ -111,7 +236,7 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Seniority increments
 
-**Cadence:** every 24 months  
+**Cadence:** every 24 months
 **Maximum:** 4 increments
 
 | Level | Increment (monthly) |
@@ -126,47 +251,139 @@ Latest effective values per level (monthly gross, EUR).
 
 ## Apprenticeship
 
-**gruppo_1_abb** (type: `percentage`)  
-Destination levels: `4`, `5`, `6`, `6S`  
-percentage: 1.00
+**gruppo_1_abb** (type: `percentage`)
+Destination levels: `4`, `5`, `6`, `6S`
 
-**gruppo_2_abb** (type: `percentage`)  
-Destination levels: `3`  
-percentage: 1.00
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.75 | not applicable |
+| 24 | 36 | 0.85 | not applicable |
+| 36 | 42 | 0.88 | not applicable |
+| 42 | 54 | 0.93 | not applicable |
+| 54 | end of track | 1.00 | not applicable |
 
-**gruppo_3_abb** (type: `percentage`)  
-Destination levels: `2`  
-percentage: 1.00
+**gruppo_2_abb** (type: `percentage`)
+Destination levels: `3`
 
-**gruppo_1_chimica** (type: `percentage`)  
-Destination levels: `5s`, `6`, `7`  
-percentage: 1.00
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 24 | 0.75 | not applicable |
+| 24 | 36 | 0.91 | not applicable |
+| 36 | 42 | 0.96 | not applicable |
+| 42 | end of track | 1.00 | not applicable |
 
-**gruppo_2_chimica** (type: `percentage`)  
-Destination levels: `4`, `5`  
-percentage: 1.00
+**gruppo_3_abb** (type: `percentage`)
+Destination levels: `2`
 
-**gruppo_3_chimica** (type: `percentage`)  
-Destination levels: `2`, `3`  
-percentage: 1.00
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.96 | not applicable |
+| 24 | end of track | 1.00 | not applicable |
 
-**gruppo_1_ceramica** (type: `percentage`)  
-Destination levels: `A`, `B`  
-percentage: 1.00
+**gruppo_1_chimica** (type: `percentage`)
+Destination levels: `5s`, `6`, `7`
 
-**gruppo_2_ceramica** (type: `percentage`)  
-Destination levels: `C`, `D`  
-percentage: 1.00
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.75 | not applicable |
+| 24 | 30 | 0.85 | not applicable |
+| 30 | 36 | 0.85 | not applicable |
+| 36 | 42 | 0.90 | not applicable |
+| 42 | 48 | 0.90 | not applicable |
+| 48 | 54 | 0.95 | not applicable |
+| 54 | end of track | 1.00 | not applicable |
 
-**gruppo_3_ceramica** (type: `percentage`)  
-Destination levels: `E`  
-percentage: 1.00
+**gruppo_2_chimica** (type: `percentage`)
+Destination levels: `4`, `5`
 
-**impiegati_amministrativi** (type: `percentage`)  
-Destination levels: `2`, `3`, `4`, `5`, `5s`, `6`, `6S`, `7`, `A`, `B`, `C`, `D`, `E`  
-percentage: 1.00
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.75 | not applicable |
+| 24 | 30 | 0.80 | not applicable |
+| 30 | 36 | 0.80 | not applicable |
+| 36 | 42 | 0.90 | not applicable |
+| 42 | end of track | 1.00 | not applicable |
+
+**gruppo_3_chimica** (type: `percentage`)
+Destination levels: `2`, `3`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.75 | not applicable |
+| 24 | 30 | 0.80 | not applicable |
+| 30 | end of track | 1.00 | not applicable |
+
+**gruppo_1_ceramica** (type: `percentage`)
+Destination levels: `A`, `B`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.75 | not applicable |
+| 24 | 30 | 0.85 | not applicable |
+| 30 | 36 | 0.85 | not applicable |
+| 36 | 42 | 0.85 | not applicable |
+| 42 | 48 | 0.85 | not applicable |
+| 48 | 54 | 0.95 | not applicable |
+| 54 | end of track | 1.00 | not applicable |
+
+**gruppo_2_ceramica** (type: `percentage`)
+Destination levels: `C`, `D`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.75 | not applicable |
+| 24 | 30 | 0.85 | not applicable |
+| 30 | 36 | 0.85 | not applicable |
+| 36 | 42 | 0.90 | not applicable |
+| 42 | end of track | 1.00 | not applicable |
+
+**gruppo_3_ceramica** (type: `percentage`)
+Destination levels: `E`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.75 | not applicable |
+| 24 | 30 | 0.80 | not applicable |
+| 30 | end of track | 1.00 | not applicable |
+
+**impiegati_amministrativi** (type: `percentage`)
+Destination levels: `2`, `3`, `4`, `5`, `5s`, `6`, `6S`, `7`, `A`, `B`, `C`, `D`, `E`
+
+| From month | Until month | Percentage | Under-level |
+|---:|---:|---:|---|
+| 0 | 6 | 0.70 | not applicable |
+| 6 | 12 | 0.70 | not applicable |
+| 12 | 18 | 0.75 | not applicable |
+| 18 | 24 | 0.80 | not applicable |
+| 24 | 30 | 0.85 | not applicable |
+| 30 | 36 | 0.90 | not applicable |
+| 36 | end of track | 1.00 | not applicable |
 
 ## Known simplifications
+
+### CCNL-specific coverage notes
 
 Each simplification below is a model limitation of the registry. An open limitation with a monetary impact (`yes` or `unknown`) makes every result it applies to not payable, with an `open_limitation` blocker; the result lists every applicable limitation in `assurance.limitations`.
 
@@ -184,173 +401,9 @@ Each simplification below is a model limitation of the registry. An open limitat
 
     **Remediation:** Resolved (review of 2026-12-07): the administrative track, the chimica quadri allowance and the occhialeria quadri allowance are modelled; the category stays a fact of the worker.
 
-!!! note "apprentice_seniority_simplified · seniority · impact unknown · resolved"
-    Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.
+### Engine-wide limitations
 
-    **Applies when:** `seniority` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation.
-
-!!! note "sickness_inps_daily_base · sickness · impact unknown · resolved"
-    The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).
-
-    **Applies when:** `sickness` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the INPS share is computed on the base of every regime of the bundle; an episode that states no base the engine can read has the missing_fact issue sickness_inps_base_unknown (fact inps_base), which blocks the run. Tests: tests/mutation/ccnl_engine/sickness/base/test_rules_wiring.py, tests/mutation/ccnl_engine/sickness/base/test_rules.py.
-
-!!! warning "provisional_ruleset · irpef · impact unknown · awaiting_publication"
-    The run reads a tax ruleset marked provisional: the sources of its year are not published yet (budget law of the year; regional and municipal surtax resolutions), so the values are those of the year before, carried over. Rules in force by statute (the IRPEF brackets of art. 11 and the deductions of art. 13 of the testo unico of D.Lgs. 117/2026) carry over unchanged; any change of the budget law is not applied.
-
-    **Applies when:** `irpef` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional ruleset of the year with the values of its published sources, drop its provisional flag, then resolve this limitation.
-
-!!! warning "provisional_inps_ruleset · inps_employer · impact unknown · awaiting_publication"
-    The run reads an INPS ruleset marked provisional: the INPS circulars of its year are not published yet, so the rates, the massimale and the minimale (and the hourly contributions of domestic work) are those of the year before, carried over. The indexed amounts change every January: the carried-over values understate them.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path.
-
-    **Remediation:** Replace each provisional INPS ruleset of the year with the values of the INPS circulars of the year, drop its provisional flag, then resolve this limitation.
-
-!!! note "tfr_compensation_apprentice_guarantee_fund · inps_employer · impact yes · resolved"
-    An apprentice whose TFR goes to a pension fund or to the Fondo Tesoreria takes the 0.28-point relief of D.L. 203/2005 art. 8 and no Fondo di garanzia exemption: the 10% apprentice rate of L. 296/2006 art. 1 c. 773 is split by the D.M. 28 marzo 2007 among FPLD 9.01, CUAF 0.11, malattia 0.53, maternità 0.05 and INAIL 0.30, with no Fondo di garanzia share to exempt.
-
-    **Applies when:** `inps_employer` applies; the run takes the engine code path; contract type in apprentice.
-
-    **Remediation:** Resolved: the apprentice rate holds no Fondo di garanzia share, so none is exempted.
-
-!!! note "maternity_daily_base · maternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `maternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "paternity_daily_base · paternity_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `paternity_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "gender_violence_daily_base · gender_violence_leave · impact unknown · resolved"
-    The INPS indemnity of the gender-violence leave is computed on the pay of the month before, its fixed and continuous items, as the maternity base (art. 24 c. 4 D.Lgs. 80/2015; art. 23 D.Lgs. 151/2001 by INPS circ. 65/2016 par. 1): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `gender_violence_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! note "parental_daily_base · parental_leave · impact unknown · resolved"
-    The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the base of an operaio and of a partial month is the sickness base of the month before.
-
-!!! warning "parental_income_condition · parental_leave · impact unknown · awaiting_publication"
-    The days of parental leave beyond the indemnified months are paid 30% when the parent's individual income (ParentalLeaveEvent.individual_income) is below 2.5 times the yearly trattamento minimo di pensione (art. 34 c. 3 D.Lgs. 151/2001); a year whose minimum the INPS has not published yet (2027) pays them nothing.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Add the trattamento minimo of each new year to the parental rates when the INPS circular publishes it.
-
-!!! note "parental_month_split · parental_leave · impact unknown · resolved"
-    When a rate band or the indemnified months of the parental leave end inside a calendar month, the days of that month are paid in order at the rate of the period each falls in, one day of counter each, the last day what is left of the thirty. INPS attributes the rates to the periods of leave by day, within a month too: circ. 57/2024, example A, gives 30% to 21-31 December 2023 and 80% to 1-20 January 2024, and counts '10 giorni residui' of the further month after 20 days taken.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the rates follow the days of each period, as INPS circ. 57/2024.
-
-!!! note "parental_extra_month_share · parental_leave · impact unknown · resolved"
-    The days of parental leave accrue the 13th and the other extra months in full at the employer's charge: the leave does not reduce them (art. 34 c. 5 D.Lgs. 151/2001), and no source sets a netting of the share the INPS indemnity holds in its base (art. 23 c. 2); by the maintainer's decision of 2026-11-15 the employer pays the whole rateo, as the text reads.
-
-    **Applies when:** `parental_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the employer pays the whole rateo of the extra months.
-
-!!! note "disability_permit_tfr · disability_permits · impact unknown · resolved"
-    The days of permit under L. 104/1992 art. 33 c. 3 keep the TFR base. Art. 33 c. 4 refers to art. 43 D.Lgs. 151/2001, which applies art. 34 c. 5: the days are paid and counted in the seniority; no primary source states their TFR base, and by the maintainer's decision of 2026-11-15 they stay in it, as payroll practice holds.
-
-    **Applies when:** `disability_permits` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the permit days stay in the TFR base.
-
-!!! note "notice_indemnity_partial · termination_notice · impact unknown · resolved"
-    A notice partly worked pays the share of its calendar days left of the indemnity the CCNL band gives in monthly pays; the CCNL clause read (Federmeccanica Sez. Quarta Tit. VIII Art. 1) states the indemnity of the whole notice only, and practice also measures the rest by 30ths or 26ths of the monthly pay.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2118 c. 2 c.c. (https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2118&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0&, sha256 834213e542e77f0f1079835b14c444432e208be59a9d3d4c859ff5ede6c8e11d): 'un'indennità equivalente all'importo della retribuzione che sarebbe spettata per il periodo di preavviso'; a notice partly worked owes the pay of the days left, as the engine computes. How a day of that pay is measured stays the declared residual notice_indemnity_day_measure. Read on 2026-11-15.
-
-!!! note "notice_indemnity_extra_months · termination_notice · impact yes · resolved"
-    The indemnity is the monthly pays of the CCNL band on the monthly pay of art. 2121 c.c.; the 13th and 14th the notice would have accrued are not added, although art. 2121 counts 'ogni altro compenso di carattere continuativo', so the indemnity may be understated.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 2121 c. 1 c.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=267&art.flagTipoArticolo=2&art.codiceRedazionale=042U0262&art.idArticolo=2121&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1942-04-04&art.progressivo=0, sha256 d0e0175efc4dd4c7e4cc4d8431ed107547531932ccfc6dc5e078b94f0a45e7ec): 'L'indennità di cui all'articolo 2118 deve calcolarsi computando [...] ogni altro compenso di carattere continuativo'. The indemnity carries the rateo of the extra months; read on 2026-11-15.
-
-!!! note "notice_indemnity_tfr · termination_notice · impact yes · resolved"
-    The notice indemnity enters the TFR base only when the CCNL puts it there: the Cassazione holds that it is out of it, being referable to a period not worked after the end of the employment, and art. 2120 c. 2 c.c. leaves a different rule to the collective agreement.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the indemnity is out of the TFR base unless the CCNL notice sets tfr_base true.
-
-!!! note "notice_indemnity_day_measure · termination_notice · impact unknown · resolved"
-    A notice in calendar days is paid at the monthly pay over 30 for each calendar day ('la retribuzione che sarebbe spettata', art. 2118 c. 2 c.c.): no law sets a daily measure, and by the maintainer's decision of 2026-11-15 a calendar day is a thirtieth of the month unless the CCNL sets its own. A CCNL whose daily quota differs records its own limitation.
-
-    **Applies when:** `termination_notice` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: a calendar day of notice is a thirtieth of the monthly pay.
-
-!!! note "extraordinary_leave_daily_base · extraordinary_leave · impact unknown · resolved"
-    The daily indemnity of the extraordinary leave is the last monthly pay of fixed and continuous items times the monthly payments of a year, over 365 days (366 in a leap year), as INPS circ. 64/2001 par. 4 sets for a month worked full time; for a vertical part time the circular divides the pay of the month by its paid days, rest days included, which ExtraordinaryLeaveEvent.last_month_paid_days states. A vertical or mixed part time that does not state them is paid on the full-time measure, so its indemnity may be misstated.
-
-    **Applies when:** `extraordinary_leave` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: ExtraordinaryLeaveEvent.last_month_paid_days divides the pay of a vertical part time by its paid days (INPS circ. 64/2001 par. 4); a leave that does not state them is paid on the full-time measure with the provisional issue extraordinary_paid_days_unknown, which names the fact.
-
-!!! note "naspi_dismissal_exceptions · naspi_dismissal · impact unknown · resolved"
-    The NASpI contribution of the end of an employment that does not state its case (EmploymentPeriod.naspi_case) is read from the cause, the just cause and the contract type alone: a resignation in the protected period of maternity and a mutual agreement before the labour office or on a transfer over 50 km would owe it (INPS circ. 44/2013 par. 1), a collective dismissal would owe 82% for an employer owing the CIGS contribution (L. 205/2017 art. 1 c. 137) and three times without union agreement (L. 92/2012 art. 2 c. 35), the changes of contractor with a social clause and the closures of a construction site of c. 34 would leave it out. The service counts the fixed-term periods before the open-ended contract and leaves out the leave of art. 42 c. 5 D.Lgs. 151/2001 only through EmploymentPeriod.started_on.
-
-    **Applies when:** `naspi_dismissal` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: EmploymentPeriod.naspi_case states the cases that owe, leave out or multiply the contribution; an end that could be one and does not state it is decided from its cause alone with the provisional issue naspi_dismissal_case_unknown, which names the fact.
-
-!!! note "personal_withholding_same_kind · personal_withholdings · impact unknown · resolved"
-    Two garnishments of the same kind, or two salary assignments, share the measure of their kind (a fifth, or the tenth or seventh of the agente della riscossione) in the order of notification: art. 545 c. 4 c.p.c. sets 'un quinto per i tributi ... ed in eguale misura per ogni altro credito' and art. 5 DPR 180/1950 a cessione 'fino al quinto', but no text read says how two orders of the same kind split the measure, so the later order may be under- or overstated.
-
-    **Applies when:** `personal_withholdings` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 553 c. 1 c.p.c. (Normattiva, https://www.normattiva.it/atto/caricaArticolo?art.versione=4&art.idGruppo=93&art.flagTipoArticolo=1&art.codiceRedazionale=040U1443&art.idArticolo=553&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=1940-10-28&art.progressivo=0&, sha256 b41bf831e63fcaacfe95231f9595da5d0e5619c162cc455a80632bba90c147cd): the judge 'le assegna in pagamento [...] ai creditori concorrenti' and 'L'obbligo di pagamento decorre, per il terzo, dalla notifica dell'ordinanza di assegnazione'. The amount each garnishment takes is the fact of its ordinanza: PersonalWithholding.installment, and two garnishments of one kind without it give the missing-fact issue personal_withholding_unassigned. Read on 2026-11-15.
-
-!!! note "mid_month_level_change · base_salary · impact unknown · resolved"
-    A promotion on a day other than the first of a month splits the monthly pay of the run between the level before and the new level by the payable days of the CCNL daily quota on each side of the promotion, component by component, as a month of hire or termination; the hourly quotas of the month read the same split chain. No source sets the split (art. 2103 c.c. gives the higher pay from the assignment): by the maintainer's decision of 2026-11-15 the partial-month rule of the CCNL applies.
-
-    **Applies when:** `base_salary` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved by the decision of 2026-11-15: the month is split by the partial-month rule of the CCNL.
-
-!!! note "arrears_unused_deductions · contract_renewal_arrears · impact yes · resolved"
-    The engine computes the rate of the separate taxation of arrears from PriorYearTaxFacts.net_income_biennio (art. 21 cc. 1, 3 TUIR) and reduces the tax by ArrearsEvent.unused_deductions, the deductions of artt. 12 and 13 cc. 1-2 the worker did not use in the years the arrears refer to (art. 21 c. 4). An arrears event that does not state them, among which the una tantum the engine pays itself, is taxed without the reduction, so the tax may be overstated.
-
-    **Applies when:** `contract_renewal_arrears` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: art. 21 c. 4 TUIR (Normattiva, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.del.presidente.della.repubblica:1986-12-22;917~art21!vig=, sha256 aafc3e5d5cd7254c7eb52e74051e86f1243b3a7b3cbadcd951daf7bc5e113fc6): 'Gli aventi diritto agli arretrati devono dichiarare al soggetto che li corrisponde l'ammontare delle detrazioni fruite per ciascuno degli anni cui si riferiscono'. The deductions are a fact the worker declares: ArrearsEvent.unused_deductions, and PriorYearTaxFacts.arrears_unused_deductions for the una tantum the engine pays as arrears; unstated, the run carries the missing-fact issue arrears_unused_deductions_unknown. Read on 2026-11-14.
-
-!!! note "pension_extra_deduction_first_employed · pension_fund_contribution · impact unknown · resolved"
-    A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.
-
-    **Applies when:** `pension_fund_contribution` applies; the run takes the engine code path.
-
-    **Remediation:** Resolved: the extra deduction is an input of the enrolment.
-
-!!! note "inps_minimum_extra_month · inps_employee · impact unknown · resolved"
-    A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The same holds for the ratei paid with a month, by consent or at the end of the employment, for the leave left and for the notice indemnity: they are added to the month raised by itself, and the notice of the run states the base of the other reading (full-time workers who leave on 31 March 2026, at every level of every CCNL whose full month is below the minimum: from 0.09 to 38.81 euros for the worker, the most at level I1 of sistemazioni-idraulico-forestali-impiegati, and from 0.30 to 116.88 for the employer, the most at level VI of vigilanza-privata-federdat-gpg; in the files of tier production at most 26.00 and 81.17, at level 1 of autoscuole-unasca). Two texts lean toward the reading not taken for the ratei paid every month and do not settle it: the UniEmens technical document 4.33 of 29 September 2026, pp. 46 and 54, lets RetribTeorica, brought up to the minimum, hold the extra months already in the monthly pay, for the unemployment benefits; INAIL circ. 25/2026, p. 14, counts the extra months in the contractual hourly pay of a part-timer, compared with the hourly minimum, for the INAIL premium. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.
-
-    **Applies when:** `inps_employee` applies; the run takes the engine code path.
-
-    **Remediation:** Closed as a declared reading, not by a source: general criterion for a silent text. The run of the extra month and the raised ordinary run carry the notice inps_minimum_base_extra_month, which does not block. An INPS text for every employee that counts the extra month in its month would lower the raise of the ordinary run. A run that adds pay to a month already paid by another run (an adjustment, a settlement after the last month) stays blocked, since there the reading can move the base of the run.
+Inspect the [result](../trust/reading-a-result.md#model-limitations) for applicable engine-wide limitations and blockers.
 
 ## Sources
 

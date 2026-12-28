@@ -21,7 +21,8 @@ No percentage blends them: a contract can be fully covered and still be a
 draft whose values nobody checked again.
 
 - **Coverage:** what the engine computes, from the capability registry of
-  2027. **Core** is the path every run takes; **Limits** names the
+  2027. **Core** means evaluated or ruled out on every run. A core capability
+  need not post an amount: it may decide that no payment is due. **Limits** names the
   capabilities this contract's data leave partial (a `missing` note, or a
   model limitation with a monetary impact). The scenario features and the
   ones outside the input are the same for every contract and are listed

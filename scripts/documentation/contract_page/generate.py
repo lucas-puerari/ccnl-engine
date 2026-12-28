@@ -149,7 +149,7 @@ def _render_seniority(params: dict[str, Any]) -> str:
     cadence = si.get("cadence_months", "?")
     maximum = si.get("maximum_count", "?")
     lines = [
-        f"**Cadence:** every {cadence} months  ",
+        f"**Cadence:** every {cadence} months",
         f"**Maximum:** {maximum} increments",
     ]
     amounts = si.get("amount_by_level", {})
@@ -169,40 +169,45 @@ def _render_seniority(params: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _track_params_line(periods: list[Any]) -> str:
-    """Extract percentage/under-level params from the last period row.
+def _period_line(period: dict[str, Any]) -> str:
+    """Format the month range and remuneration of one phase.
 
     Returns:
-        A comma-separated params string, or empty string when nothing applies.
+        Markdown table row.
     """
-    if not periods:
-        return ""
-    prow = periods[-1]
-    parts = []
-    if prow.get("percentage"):
-        parts.append(f"percentage: {prow['percentage']}")
-    if prow.get("levels_below"):
-        parts.append(f"under-level: `{prow['levels_below']}`")
-    return ", ".join(parts)
+    end = period.get("months_until")
+    until = end if end is not None else "end of track"
+    return (
+        f"| {period.get('months_from', 'not stated')} | {until} | "
+        f"{period.get('percentage', 'not applicable')} | "
+        f"{period.get('levels_below', 'not applicable')} |"
+    )
 
 
 def _render_one_track(track: dict[str, Any]) -> str:
-    """Render a single apprenticeship track block.
+    """Render all periods of an apprenticeship track.
 
     Returns:
-        Markdown block for this track.
+        Markdown for the track.
     """
-    track_type = track.get("type", "?")
-    name = track.get("name", "")
-    dest = track.get("destination_levels", [])
-    dest_str = ", ".join(f"`{d}`" for d in dest) if dest else "—"
-    header = f"**{name or track_type}** (type: `{track_type}`)"
-    if dest:
-        header += f"  \nDestination levels: {dest_str}"
-    params = _track_params_line(track.get("periods", []))
-    if params:
-        header += f"  \n{params}"
-    return header
+    name = track.get("name") or track.get("type", "?")
+    levels = (
+        ", ".join(f"`{level}`" for level in track.get("destination_levels", []))
+        or "not stated"
+    )
+    lines = [
+        f"**{name}** (type: `{track.get('type', '?')}`)",
+        f"Destination levels: {levels}",
+    ]
+    periods = track.get("periods", [])
+    if periods:
+        lines.extend([
+            "",
+            "| From month | Until month | Percentage | Under-level |",
+            "|---:|---:|---:|---|",
+        ])
+        lines.extend(_period_line(period) for period in periods)
+    return "\n".join(lines)
 
 
 def _render_apprenticeship(tracks: list[dict[str, Any]]) -> str:
@@ -443,27 +448,38 @@ def _findings(review: dict[str, Any]) -> list[str]:
 
 
 def _review_lines(verification: dict[str, Any]) -> list[str]:
-    """Build the review history table from the review log, oldest first.
+    """Render a compact review table and one detail block per review.
 
     Returns:
-        Markdown lines, from the section heading to a blank line.
+        Markdown lines for the history.
     """
     reviews = verification.get("reviews") or []
     if not reviews:
         return ["## Review history", "", "No review is recorded.", ""]
-    rows = [
-        f"| {r['date']} | {r['reviewer']} ({r['reviewer_kind']}) | {r['scope']}"
-        f" | {r['outcome']} | {'<br>'.join(_findings(r)) or '—'} |"
-        for r in reviews
-    ]
-    return [
+    lines = [
         "## Review history",
         "",
-        "| Date | Reviewer | Scope | Outcome | Findings |",
-        "|---|---|---|---|---|",
-        *rows,
+        "| Date | Reviewer | Outcome |",
+        "|---|---|---|",
+        *[
+            f"| {review['date']} | {review['reviewer']} "
+            f"({review['reviewer_kind']}) | {review['outcome']} |"
+            for review in reviews
+        ],
         "",
     ]
+    for review in reviews:
+        lines.extend([
+            f'??? note "Review {review["date"]}: {review["reviewer"]}"',
+            f"    **Scope:** {review['scope']}",
+            "",
+        ])
+        findings = _findings(review)
+        lines.extend(f"    - {finding.strip()}" for finding in findings)
+        if not findings:
+            lines.append("    No findings recorded.")
+        lines.append("")
+    return lines
 
 
 def _simplification_summary(notes: list[dict[str, Any]]) -> list[str]:
@@ -477,7 +493,10 @@ def _simplification_summary(notes: list[dict[str, Any]]) -> list[str]:
     return [
         (
             f"{simplifications} documented simplification(s) and {missing}"
-            " missing feature(s): see [Known simplifications](#known-simplifications)."
+            " missing feature(s): see "
+            "[CCNL-specific coverage notes](#known-simplifications). "
+            "For engine-wide limitations, inspect the "
+            "[result](../trust/reading-a-result.md#model-limitations)."
         ),
         "",
     ]
@@ -515,7 +534,7 @@ def _info_notes_lines(notes_by_kind: dict[str, list[str]]) -> list[str]:
         return []
     lines: list[str] = ['??? note "Coverage notes"']
     for text in info_notes:
-        lines.extend([f"    {sub}" for sub in text.splitlines()])
+        lines.extend([f"    {sub.rstrip()}" for sub in text.splitlines()])
         lines.append("    ")
     lines.append("")
     return lines
