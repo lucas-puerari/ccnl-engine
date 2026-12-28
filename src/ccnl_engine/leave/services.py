@@ -56,6 +56,7 @@ from ccnl_engine.leave.settlement.rounding import rounded_ferie
 from ccnl_engine.leave.settlement.services import settle_leave
 from ccnl_engine.leave.types import LeaveBucket
 from ccnl_engine.pay_item.rounding.policies import money
+from ccnl_engine.period.context.year_end.services import year_end_pay_change
 from ccnl_engine.run.models import RunKind
 from ccnl_engine.variable_pay.reflection.services import (
     ferie_day_extra,
@@ -271,6 +272,11 @@ def _deadline_payout(
     )
     lapsed = LeaveAccount(lapsing, account.known)
     base = replace(_settlement_terms(ctx, terms, lapsed), deadline=deadline)
+    if deadline.year_end_pay and year < period.year:
+        base = replace(
+            base,
+            monthly_pay=money(base.monthly_pay + year_end_pay_change(ctx, year)),
+        )
     settlement = settle_leave(lapsed, base)
     return replace(
         settlement, account=account.with_balances(*settlement.account.balances)

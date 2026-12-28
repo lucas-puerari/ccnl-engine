@@ -39,15 +39,17 @@
       "institute": "annual_leave",
       "variant": "first_year_disabled",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 58 commi 2–3, disabled worker first-year minimum"
+        "document_id": "cnel-221747",
+        "section": "Art. 60 cc. 2-3, signed PDF p. 153"
       },
       "discriminant": "first_year_disabled",
-      "rule": "ccnl/bancari-abi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.first_year_disabled_minimum",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 60: first-year disability minimum of 12 or 6 days for areas and 20 or 12 for QD still needs an eligibility scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_disabled_first_year_minimum_by_hire_semester"
+      ],
+      "remediation": "Art. 60(2-3), pp. 153-154: first-year disabled role ensures area 12/6 or quadro 20/12 days by hire semester."
     },
     {
       "id": "annual_leave_part_time_current_rate",
@@ -113,7 +115,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 60 c. 13: Account for sickness exceptions in leave accrual. Add variant-specific test."
+      "remediation": "Art. 60(13), p. 155: six protected months then 20/12 days per full month at 3A1 (EUR 165.05); full-year sickness reverses protection. No annual sick-month counter."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -339,11 +341,13 @@
         "section": "Art. 113 c. 8, signed PDF p. 268"
       },
       "discriminant": "multiperiod_exit_balance",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.hourly_base_method",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 113 c. 8: Pay hours over the normal average at termination; no payroll settlement yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_rows_text.py::test_multiperiod_exit_excess_at_plain_hourly_rate"
+      ],
+      "remediation": "Art. 113(8), p. 268: caller-stated excess hours at transfer or exit are paid at one times the hourly rate."
     },
     {
       "id": "base_salary_nine_levels_2026",
@@ -742,15 +746,17 @@
       "institute": "domestic_violence_leave",
       "variant": "accrual",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 13"
+        "document_id": "cnel-221747",
+        "section": "Appendice n. 13, signed PDF p. 411"
       },
       "discriminant": "accrual",
       "rule": "ccnl/bancari-abi:domestic_violence_leave",
       "calculation": "domestic_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 13 p. 411: ferie and TFR accrue; verify that five protected days also preserve the annual company award."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_protected_violence_days_keep_ferie_and_tfr"
+      ],
+      "remediation": "Appendix 13, p. 411: statutory protected days keep leave, seniority and TFR accrual; employer supplies company award amount."
     },
     {
       "id": "education_bonus_degrees",
@@ -979,9 +985,11 @@
       "discriminant": "ex_holidays_unused",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permit_deadline",
       "calculation": "February settlement currently uses February pay, not December pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 61(3), p. 156: use last December salary for 1/360 annual wage per unused day; a EUR 100 monthly raise over 13 months adds EUR 3.61 wrongly."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_ex_holiday_uses_december_pay_at_february_deadline"
+      ],
+      "remediation": "Art. 61(3), p. 156: unused day paid in February at last December monthly salary times 13/360."
     },
     {
       "id": "leave_family_hospital",
@@ -1261,11 +1269,13 @@
         "section": "Art. 68 cc. 1-2, signed PDF p. 178"
       },
       "discriminant": "seniority_and_suspension",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.military_recall",
+      "rule": "ccnl/bancari-abi:military_recall",
       "calculation": "military_recall",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 68(1-2), p. 178: recall suspends work but counts for seniority bands; statutory indemnity payer is unspecified."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_recall_suspends_pay_but_not_seniority"
+      ],
+      "remediation": "Art. 68(1-2), p. 178: a caller-stated unpaid recall suspends wages while the unchanged service date continues seniority."
     },
     {
       "id": "night_work_annex_night_shift",
@@ -2984,11 +2994,13 @@
         "section": "Art. 36 c. 8, signed PDF p. 90"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice.apprentice_end_months",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 8: Employer termination at apprenticeship end owes one month indemnity; no test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_rows_text.py::test_employer_apprentice_end_owes_one_month"
+      ],
+      "remediation": "Art. 36(8), p. 90: employer withdrawal at training end pays one month instead of worked notice."
     },
     {
       "id": "termination_notice_death",
@@ -3144,15 +3156,17 @@
       "institute": "termination_notice",
       "variant": "maternity_resignation_month_end",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 84 comma 3, resignation in dismissal-protected period"
+        "document_id": "cnel-221747",
+        "section": "Art. 88 c. 3, signed PDF p. 218"
       },
       "discriminant": "maternity_resignation_month_end",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice.protected_resignation_month_end",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 84(3) 2019: certified resignation in maternity protection owes pay through calendar month-end; not tested."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_rows_text.py::test_certified_protected_resignation_pays_to_month_end"
+      ],
+      "remediation": "Art. 88(3), p. 218: certified protected resignation pays the salary remaining to the calendar month end."
     },
     {
       "id": "termination_notice_paid_job_search",
@@ -3277,15 +3291,15 @@
       "institute": "termination_tfr",
       "variant": "pension_contributions_excluded",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 5"
+        "document_id": "cnel-221747",
+        "section": "Appendice n. 5, signed PDF p. 362"
       },
       "discriminant": "pension_contributions_excluded",
       "rule": "ccnl/bancari-abi:termination_tfr",
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Exclude employer pension contributions from TFR base and test."
+      "remediation": "Appendix 5, p. 362: EUR 100 employer pension funding adds EUR 7.41/month incorrectly if paid as wages; no company fund rate or input for pension-only amount."
     },
     {
       "id": "termination_tfr_quadri",

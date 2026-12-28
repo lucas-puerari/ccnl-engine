@@ -114,6 +114,20 @@ def _ferie(
     )
     day = facts.last_day
     days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
+    minimum = rules.first_year_disabled_minimum
+    hired = facts.hired_on
+    if (
+        minimum is not None
+        and hired is not None
+        and hired.year == facts.year
+        and facts.roles is not None
+        and "disabled_law_68" in facts.roles
+    ):
+        entitled = minimum[0 if hired.month <= 6 else 1]
+        days = max(days, entitled * _TWELVE / Decimal(13 - hired.month))
+        # Art. 60 c. 2 counts even a hiring fraction as a full month.
+        if facts.month == hired.month and facts.service.served and facts.service.known:
+            credited, exact = Decimal(1), True
     if rules.vertical_week_prorated and facts.vertical_week_ratio is not None:
         days *= facts.vertical_week_ratio
     known = facts.seniority_months is not None or not rules.days_depend_on_seniority(

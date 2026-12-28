@@ -15381,7 +15381,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "39f5047176760c1b0da1f563dbedfe7c2f70bca81c7133ddcece1340e640b051",
+    "source_hash": "684db63ef8fa2c01e6b3d48012763fedefb02b59e6d3187290500481faf27ca7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17221,8 +17221,13 @@
             "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
           },
           "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
-        }
-      }
+        },
+        "year_end_pay": true
+      },
+      "first_year_disabled_minimum": [
+        "12",
+        "6"
+      ]
     },
     "leave_rules_by_category": {
       "quadro": {
@@ -17389,7 +17394,11 @@
             },
             "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
           }
-        }
+        },
+        "first_year_disabled_minimum": [
+          "20",
+          "12"
+        ]
       }
     },
     "sickness_rules": {
@@ -20498,7 +20507,9 @@
           "review_id": "2026-12-27-gpt-6-sol-resignation"
         }
       },
-      "early_end_indemnity": true
+      "early_end_indemnity": true,
+      "protected_resignation_month_end": true,
+      "apprentice_end_months": 1
     },
     "insured_absence": {
       "injury": {
@@ -20881,7 +20892,11 @@
             },
             "transformation": "Settle the previous year unused ex-holiday permits at the February run, using the last monthly pay in the year of competence times 13/360 for each 7.4-hour day. The current mechanism uses current monthly pay, which may have changed since December."
           }
-        }
+        },
+        "first_year_disabled_minimum": [
+          "12",
+          "6"
+        ]
       }
     },
     "standby_rules": {
@@ -25127,6 +25142,212 @@
         ],
         "findings": [
           "Ordinary rest day: hourly pay plus 25%; daytime guard duty: 30% of hourly pay with compensatory rest. An eight-hour 3A1 ordinary shift differs by EUR 5.35 when the 30% band is wrongly treated as general."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-military-recall-seniority-and-suspension",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 68 cc. 1-2, signed PDF p. 178, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "census.military_recall_seniority_and_suspension"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "non risolvono il rapporto di lavoro, ma lo sospendono",
+          "Art. 68(1-2), p. 178: a caller-stated unpaid recall suspends wages while the unchanged service date continues seniority."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-annual-leave-sickness-absence",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 60 c. 13, signed PDF p. 155, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "census.annual_leave_sickness_absence"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "la riduzione non si applica per i primi sei mesi, salvo che l’assenza duri l’intero anno",
+          "Art. 60(13), p. 155: six protected months then 20/12 days per full month at 3A1 (EUR 165.05); full-year sickness reverses protection. No annual sick-month counter."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-termination-notice-apprentice-end",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 36 c. 8, signed PDF p. 90, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "work_rules.notice",
+          "census.termination_notice_apprentice_end"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "un preavviso di un mese, da riconoscersi tramite la corrispondente indennità sostitutiva",
+          "Art. 36(8), p. 90: employer withdrawal at training end pays one month instead of worked notice."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-termination-notice-maternity-resignation-month-end",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 88 c. 3, signed PDF p. 218, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "work_rules.notice",
+          "census.termination_notice_maternity_resignation_month_end"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "spetta - previa presentazione di idonea certificazione medica - il trattamento economico fino al termine del mese in corso",
+          "Art. 88(3), p. 218: certified protected resignation pays the salary remaining to the calendar month end."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-termination-tfr-pension-contributions-excluded",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Appendice n. 5, signed PDF p. 362, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "census.termination_tfr_pension_contributions_excluded"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "escludere dalla base di calcolo del TFR i contributi versati dalle imprese",
+          "Appendix 5, p. 362: EUR 100 employer pension funding adds EUR 7.41/month incorrectly if paid as wages; no company fund rate or input for pension-only amount."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-leave-ex-holidays-unused",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 61 c. 3, signed PDF p. 156, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "work_rules.leave_rules.permit_deadline",
+          "census.leave_ex_holidays_unused"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "sulla base dell'ultima mensilità percepita nell'anno di competenza",
+          "Art. 61(3), p. 156: unused day paid in February at last December monthly salary times 13/360."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-annual-leave-first-year-disabled",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 60 cc. 2-3, signed PDF p. 153, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "work_rules.leave_rules_by_level",
+          "census.annual_leave_first_year_disabled"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "non può comunque essere inferiore a 6 giorni se l’assunzione è avvenuta nel secondo semestre ed a 12 giorni se la stessa è avvenuta nel primo",
+          "Art. 60(2-3), pp. 153-154: first-year disabled role ensures area 12/6 or quadro 20/12 days by hire semester."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-base-salary-multiperiod-exit-balance",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 113 c. 8, signed PDF p. 268, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "work_rules.time_supplements.hourly_base_method",
+          "census.base_salary_multiperiod_exit_balance"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "un compenso pari alla paga oraria per il numero delle ore eccedenti",
+          "Art. 113(8), p. 268: caller-stated excess hours at transfer or exit are paid at one times the hourly rate."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-bank-rows-domestic-violence-leave-accrual",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Appendice n. 13, signed PDF p. 411, compared 2026-12-28T20:18:57+01:00.",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.domestic_violence_leave_accrual"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "ai fini della maturazione delle ferie, della tredicesima mensilità, del trattamento di fine rapporto e del premio aziendale",
+          "Appendix 13, p. 411: statutory protected days keep leave, seniority and TFR accrual; employer supplies company award amount."
         ],
         "outcome": "confirmed"
       }

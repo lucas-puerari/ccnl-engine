@@ -70,10 +70,10 @@
     {
       "id": "annual_leave",
       "variant": "first_year_disabled",
-      "clause": "2019 Art. 58 commi 2–3, disabled worker first-year minimum",
-      "text": 2,
-      "page": 126,
-      "quote": "non può co-\nmunque essere inferiore a 6 giorni se l'assunzione è av-\nvenuta nel secondo semestre ed a 12 giorni se la stessa\nè avvenuta nel primo.",
+      "clause": "Art. 60 cc. 2-3",
+      "text": 5,
+      "page": 153,
+      "quote": "non può comunque essere inferiore a 6 giorni se l’assunzione è avvenuta nel secondo semestre ed a 12 giorni se la stessa è avvenuta nel primo",
       "requirement_ids": [
         "annual_leave_first_year_disabled"
       ]
@@ -117,7 +117,7 @@
       "clause": "Art. 60 c. 13",
       "text": 5,
       "page": 155,
-      "quote": "la riduzione di cui sopra non si applica se l’assenza non supera i sei mesi",
+      "quote": "la riduzione non si applica per i primi sei mesi, salvo che l’assenza duri l’intero anno",
       "requirement_ids": [
         "annual_leave_sickness_absence"
       ]
@@ -247,9 +247,9 @@
       "id": "base_salary",
       "variant": "multiperiod_exit_balance",
       "clause": "Art. 113 c. 8",
-      "text": 0,
+      "text": 5,
       "page": 268,
-      "quote": "8. Nei casì di cessazione del rapporto di lavoro 0\ndi spostamento ad attività per la quale non è previsto\nl'orario multiperiodale, alla lavoratrice/lavoratore viene\ncorrisposto — per le ore eventualmente prestate oltre\nVorario settimanale medio di riferimento - un compenso\npari alla paga oraria per il numero delle ore eccedenti\n(nel caso di spostamento l'interessato può optare, d'’in-\ntesa con l'impresa, per il meccanismo della banca delle\nore).",
+      "quote": "un compenso pari alla paga oraria per il numero delle ore eccedenti",
       "requirement_ids": [
         "base_salary_multiperiod_exit_balance"
       ]
@@ -499,10 +499,10 @@
     {
       "id": "domestic_violence_leave",
       "variant": "accrual",
-      "clause": "Appendice 13",
-      "text": 0,
-      "page": 239,
-      "quote": "tale periodo è computato ai fini dell’anzianità di servizio a tutti gli effetti, nonché\n                  ai fini della maturazione delle ferie, della tredicesima mensilità, del trattamento di",
+      "clause": "Appendice n. 13",
+      "text": 5,
+      "page": 411,
+      "quote": "ai fini della maturazione delle ferie, della tredicesima mensilità, del trattamento di fine rapporto e del premio aziendale",
       "requirement_ids": [
         "domestic_violence_leave_accrual"
       ]
@@ -654,9 +654,9 @@
       "id": "leave",
       "variant": "ex_holidays_unused",
       "clause": "Art. 61 c. 3",
-      "text": 0,
+      "text": 5,
       "page": 156,
-      "quote": "viene liquidata la corrispondente retribuzione sulla base dell’ultima mensilità percepita nell’anno di competenza secondo il comune criterio (1/360 della retribuzione annua per ogni giornata), entro la fine di febbraio dell’anno successivo.",
+      "quote": "sulla base dell'ultima mensilità percepita nell'anno di competenza",
       "requirement_ids": [
         "leave_ex_holidays_unused"
       ]
@@ -1940,10 +1940,10 @@
     {
       "id": "termination_notice",
       "variant": "apprentice_end",
-      "clause": "Art. 36 comma 8",
-      "text": 0,
-      "page": 56,
-      "quote": "spetta alla lavoratrice/lavo-\n              ratore un preavviso di un mese, da riconoscersi tramite la corrispondente indennità\n              sostitutiva.",
+      "clause": "Art. 36 c. 8",
+      "text": 5,
+      "page": 90,
+      "quote": "un preavviso di un mese, da riconoscersi tramite la corrispondente indennità sostitutiva",
       "requirement_ids": [
         "termination_notice_apprentice_end"
       ]
@@ -2039,10 +2039,10 @@
     {
       "id": "termination_notice",
       "variant": "maternity_resignation_month_end",
-      "clause": "2019 Art. 84 comma 3, resignation in dismissal-protected period",
-      "text": 2,
-      "page": 178,
-      "quote": "il trattamento economico fino al\ntermine del mese in corso.",
+      "clause": "Art. 88 c. 3",
+      "text": 5,
+      "page": 218,
+      "quote": "spetta - previa presentazione di idonea certificazione medica - il trattamento economico fino al termine del mese in corso",
       "requirement_ids": [
         "termination_notice_maternity_resignation_month_end"
       ]
@@ -2127,10 +2127,10 @@
     {
       "id": "termination_tfr",
       "variant": "pension_contributions_excluded",
-      "clause": "Appendice 5",
-      "text": 0,
-      "page": 203,
-      "quote": "escludere dalla base di calcolo del TFR i contributi\n              versati dalle imprese per il finanziamento dei trattamenti previdenziali",
+      "clause": "Appendice n. 5",
+      "text": 5,
+      "page": 362,
+      "quote": "escludere dalla base di calcolo del TFR i contributi versati dalle imprese",
       "requirement_ids": [
         "termination_tfr_pension_contributions_excluded"
       ]
@@ -2578,10 +2578,10 @@
     {
       "id": "military_recall",
       "variant": "seniority_and_suspension",
-      "clause": "Art. 68 cc. 1-2, signed PDF p. 178",
-      "text": 0,
+      "clause": "Art. 68 cc. 1-2",
+      "text": 5,
       "page": 178,
-      "quote": "I periodi di cui sopra vengono computati ai fini degli scatti di anzianità, nonché della maturazione degli scaglioni previsti per la determinazione dei trattamenti di ferie, di malattia e di preavviso.",
+      "quote": "non risolvono il rapporto di lavoro, ma lo sospendono",
       "requirement_ids": [
         "military_recall_seniority_and_suspension"
       ]

@@ -15,6 +15,7 @@ preavviso non rientra nella base di computo del T.f.r."), and taxed apart
 
 from __future__ import annotations
 
+from calendar import monthrange
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -139,7 +140,7 @@ def _resignation(
     return effect
 
 
-def _handle_notice_indemnity(
+def _handle_notice_indemnity(  # noqa: PLR0911
     event: NoticeIndemnityEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
     """Pay the indemnity of the notice not given, when the employer owes it.
@@ -171,6 +172,24 @@ def _handle_notice_indemnity(
     }
     if terms.protected_parent and cause is TerminationCause.RESIGNATION:
         inputs["protected_period"] = "true"
+    if (
+        cause is TerminationCause.RESIGNATION
+        and terms.protected_parent
+        and terms.rules is not None
+        and terms.rules.protected_resignation_month_end
+        and event.protected_resignation_certified
+    ):
+        days = 30 - min(ended.day, 30)
+        last = ended.replace(day=monthrange(ended.year, ended.month)[1])
+        inputs |= {
+            "notice_last_day": last.isoformat(),
+            "unworked_days": str(days),
+            "monthly_pay": terms.monthly,
+        }
+        amount = money(terms.monthly * Decimal(days) / Decimal(30))
+        if days:
+            return post(amount, terms, inputs, ctx, (), tfr=True)
+        return EventEffect(decisions=[decided(terms, "notice_worked", _ZERO, inputs)])
     nil = nil_reason(event, terms, cause)
     if nil is not None:
         return EventEffect(decisions=[decided(terms, nil, _ZERO, inputs)])
