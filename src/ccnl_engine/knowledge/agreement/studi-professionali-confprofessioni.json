@@ -203,19 +203,8 @@
         "text": "TFR ADVANCE (art. 150, PDF p. 131): up to 70% of the TFR at the date of the request, after eight years of service, once in the employment, for health, the first home, the optional leave for maternity and the training leaves, within 10% of the staff a year. The employer states it as a TfrAdvanceEvent: the run pays it whole, outside the INPS base, and withholds its separate tax (art. 19 c. 4 TUIR); without the TFR accrued before it, stated or in the state, the advance is paid without the tax and the run is incomplete. The run does not check these limits. An advance paid before the first run of the engine is stated in TfrFundBalance with its taxable and its tax. The end of the employment takes the advance off the TFR and settles the tax."
       },
       {
-        "kind": "simplification",
-        "text": "IPCA-NEI annual check (Art. 141 ter, signed renewal p. 17): first check by June 2027, increases from the month after the actual check. No adjustment amounts are printed. From July 2027, the minima are projections with the printed tranches only; any later IPCA increase is not included. Signed text: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "studi_ipca_2027_unpublished",
-          "applies_when": {
-            "trigger": "owed",
-            "effective_from": "2027-07-01"
-          },
-          "status": "open",
-          "remediation": "Obtain the signed annual IPCA-NEI verification and add dated increases to each level before paying runs from its effective month."
-        },
+        "kind": "info",
+        "text": "Art. 141 ter, p. 17: \"Con cadenza annuale, entro il mese di giugno, le Parti verificano l’eventuale scostamento tra il tasso dell’indice IPCA-NEI consuntivato dall’ISTAT e il tasso previsionale\"; \"In caso di scostamento incrementale, i minimi tabellari sono adeguati [...] con decorrenza dal mese successivo alla verifica\". The outcome of the future 2027 check and the adjustment amount are not in this text. Printed minima remain projections until the parties publish a verification. No ordinary run is blocked for an unestablished future increase.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -274,8 +263,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "Annual welfare EUR 120 first due August 2027, eligibility at 31 July after completion of probation, three months for fixed-term, prorated for part time, no TFR. Existing welfare_credit checks service at 1 January or year end, not 31 July: amount must not silently be omitted. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "kind": "info",
+        "text": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -301,22 +290,11 @@
             "verified_at": "2026-12-28T18:34:59+01:00",
             "review_id": "2026-12-28-ai-studi-open-clauses"
           }
-        },
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "studi_welfare_august_2027",
-          "status": "open",
-          "applies_when": {
-            "trigger": "owed",
-            "effective_from": "2027-08-01"
-          },
-          "remediation": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules."
         }
       },
       {
-        "kind": "simplification",
-        "text": "EEG of EUR 100 Q/1/2, EUR 90 3S/3, EUR 80 4S/4/5, first paid June 2029 for 1 June 2028 to 31 May 2029, with offset only by economic second-level treatment. Existing equalisation model uses calendar years and cannot represent that reference interval. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "kind": "info",
+        "text": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -342,20 +320,6 @@
             "verified_at": "2026-12-28T18:34:59+01:00",
             "review_id": "2026-12-28-ai-studi-open-clauses"
           }
-        },
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "studi_eeg_june_2029",
-          "status": "open",
-          "applies_when": {
-            "trigger": "owed",
-            "effective_from": "2029-06-01",
-            "run_kinds": [
-              "regular"
-            ]
-          },
-          "remediation": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall."
         }
       },
       {
@@ -400,8 +364,8 @@
         }
       },
       {
-        "kind": "simplification",
-        "text": "TFR late-payment interest remains reference rate plus two points, but the 30-day deadline now runs from publication of the ISTAT index for the termination month, not termination day. The current field still measures the old 30 days from termination. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "kind": "info",
+        "text": "Art. 149, p. 18: \"comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro\"; \"un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento\". The index publication day is external and not specified in the contract. Old termination-day interest trigger must not be used as if it were the new trigger. Without a stated publication date, flag the unsettled late-interest calculation as a notice, not an ordinary run blocker.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -427,20 +391,6 @@
             "verified_at": "2026-12-28T18:34:59+01:00",
             "review_id": "2026-12-28-ai-studi-open-clauses"
           }
-        },
-        "capability": "tfr",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "studi_tfr_istat_deadline",
-          "status": "open",
-          "applies_when": {
-            "trigger": "run",
-            "effective_from": "2026-12-04",
-            "run_kinds": [
-              "termination"
-            ]
-          },
-          "remediation": "Implement the ISTAT publication-day input and compute the 30-day late-payment deadline from it, while preserving the previous deadline before signature."
         }
       },
       {
@@ -521,6 +471,92 @@
     ]
   },
   "parameters": {
+    "equalisation_element": {
+      "code": "EEG",
+      "yearly_by_level": {
+        "Q": "100.00",
+        "1": "100.00",
+        "2": "100.00",
+        "3S": "90.00",
+        "3": "90.00",
+        "4S": "80.00",
+        "4": "80.00",
+        "5": "80.00"
+      },
+      "paid_in_month": 6,
+      "paid_from_year": 2029,
+      "reference_from_month": 6,
+      "month_min_days": 15,
+      "part_time_proportional": true,
+      "second_level_difference": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "1-2",
+          "section": "Art. 3 bis, commi 2-6",
+          "quote": "Per i lavoratori e le lavoratrici assunti o cessati nel corso del periodo è riproporzionato in dodicesimi, considerando come mese intero le frazioni pari o superiori a 15 giorni."
+        },
+        "transformation": "Pay the level amount in June from 2029 for months June through May, count 15-day fractions, scale for part time, and offset economic second-level treatments only. Pay the accrued share on termination before June as a declared reading of the clause on leavers; exclude it from TFR and other pay bases.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:23:27+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:23:27+01:00",
+          "effective_from": "2029-06-01",
+          "review_id": "2026-12-28-ai-studi-eeg"
+        }
+      }
+    },
+    "welfare_credit": {
+      "yearly": {
+        "periods": [
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "120.00"
+          }
+        ]
+      },
+      "fixed_term_months": 3,
+      "eligibility_month": 7,
+      "eligibility_day": 31,
+      "part_time_proportional": true,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "5-6",
+          "section": "Art. 13 ter, commi 1-6",
+          "quote": "nel mese di agosto del medesimo anno. [...] alla data del 31 luglio dell’anno di riferimento, abbiano superato il periodo di prova [...] di almeno 3 mesi nel corso del medesimo anno. Sono esclusi i lavoratori e le lavoratrici che, alla medesima data, si trovino in aspettativa non retribuita né indennizzata."
+        },
+        "transformation": "Name a non-cash EUR 120 platform credit on the August run from 2027 for a worker in service and past probation on 31 July, with at least three months of current-year service for fixed terms; scale by hours. The notice asks the caller to confirm unpaid unindemnified leave on that date. No payslip or TFR entry.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T19:23:27+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T19:23:27+01:00",
+          "effective_from": "2027-08-01",
+          "review_id": "2026-12-28-ai-studi-welfare"
+        }
+      }
+    },
     "hourly_divisor": {
       "periods": [
         {
@@ -4191,7 +4227,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "c8f430b38091a5c407b02ebcdff2931d504546d5f3452047f4d00243aac67d1b",
+    "source_hash": "7e79237ea5a4bf666d576774f77f10fa80fd6eb69f53c27fa26fb5a0426095f5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8233,6 +8269,50 @@
         "findings": [
           "Old apprentice cohorts retain earlier percentages; new dual tracks distinguish employer training and school hours.",
           "A healthy December or January run has no qualifying sickness blocker. Intensive-support disability attribution and paid-day cap remain unimplemented; maternity transitional rule governs leave days already begun."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-eeg",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Redacted page images 1-2, art. 3 bis, against June-May amount and eligibility.",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "Level amounts 100, 90, 80; June 2029, 15-day fractions and part time confirmed. Payment on early termination is a declared reading, not printed."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-welfare",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Redacted page images 5-6, art. 13 ter, and cut line on page 5 against OCR.",
+        "checked": [
+          "parameters.welfare_credit"
+        ],
+        "rechecks": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "August 2027, EUR 120, 31 July, three months for fixed terms, probation and unpaid unindemnified leave exclusions, and part-time proportion. The historical leave fact remains a non-blocking notice."
         ]
       }
     ],

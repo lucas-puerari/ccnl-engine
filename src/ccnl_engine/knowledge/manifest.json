@@ -2040,7 +2040,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/studi-professionali-confprofessioni",
       "ruleset_version": "2026.2",
-      "source_hash": "c8f430b38091a5c407b02ebcdff2931d504546d5f3452047f4d00243aac67d1b",
+      "source_hash": "7e79237ea5a4bf666d576774f77f10fa80fd6eb69f53c27fa26fb5a0426095f5",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/studi-professionali-confprofessioni.json.gz"
@@ -4798,7 +4798,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "fcfba3edf7f70437ef1cff4770e8a6a433ca00f6719d4d6d24c933a292df44ec",
+      "source_hash": "5f6f291635904e43e2b9ebac77a585eb182ed35cb0d41e717c4b382fa00b5ec5",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/studi-professionali-confprofessioni.json.gz",

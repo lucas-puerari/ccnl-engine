@@ -1593,6 +1593,72 @@
       "requirement_ids": [
         "renewal_sickness_december_boundary"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "all_studi_eeg_june_2029",
+      "clause": "Art. 3 bis",
+      "text": 2,
+      "page": 2,
+      "quote": "considerando come mese intero le frazioni pari o superiori a 15 giorni.",
+      "requirement_ids": [
+        "studi_eeg_june_2029"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "all_studi_welfare_august_2027",
+      "clause": "Art. 13 ter",
+      "text": 2,
+      "page": 6,
+      "quote": "di servizio, anche non consecutiva, di almeno 3 mesi nel corso del medesimo anno.",
+      "requirement_ids": [
+        "studi_welfare_august_2027"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "all_studi_ipca_2027_unpublished",
+      "clause": "Art. 141 ter",
+      "text": 2,
+      "page": 17,
+      "quote": "In caso di scostamento incrementale, i minimi tabellari sono adeguati in misura corrispondente",
+      "requirement_ids": [
+        "studi_ipca_2027_unpublished"
+      ]
+    },
+    {
+      "id": "tfr",
+      "variant": "all_studi_tfr_istat_deadline",
+      "clause": "Art. 149",
+      "text": 2,
+      "page": 18,
+      "quote": "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT",
+      "requirement_ids": [
+        "studi_tfr_istat_deadline"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "all_studi_disability_comporto_360",
+      "clause": "Arts. 120-121",
+      "text": 2,
+      "page": 15,
+      "quote": "il periodo massimo complessivo di conservazione del posto non può in ogni caso superare 360 giorni.",
+      "requirement_ids": [
+        "studi_disability_comporto_360"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "all_studi_sickness_december_boundary",
+      "clause": "Transitional paragraph 1",
+      "text": 2,
+      "page": 20,
+      "quote": "Le modifiche al CCNL di cui al presente documento entrano in vigore a decorrere dalla data di sottoscrizione del presente accordo.",
+      "requirement_ids": [
+        "studi_sickness_december_boundary"
+      ]
     }
   ],
   "exclusions": [

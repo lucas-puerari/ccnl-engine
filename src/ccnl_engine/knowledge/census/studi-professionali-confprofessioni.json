@@ -1736,16 +1736,13 @@
         "section": "Art. 3 bis"
       },
       "discriminant": "competence date, event date and employment facts",
-      "rule": "coverage.notes.30",
+      "rule": "parameters.equalisation_element",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_eeg_june_2029"
-        ]
-      }
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_eeg_text.py::test_first_june_and_the_old_date"
+      ],
+      "remediation": "Recheck the signed clause on source changes."
     },
     {
       "id": "renewal_first_third_apprentices",
@@ -1795,14 +1792,10 @@
       "discriminant": "competence date, event date and employment facts",
       "rule": "coverage.notes.27",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Obtain the subsequent signed IPCA adjustment.",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_ipca_2027_unpublished"
-        ]
-      }
+      "remediation": "Art. 141 ter, p. 17: \"Le Parti verificano l’eventuale scostamento\"; \"In caso di scostamento incrementale\". The future check and the amount do not appear in the signed text.",
+      "links": {}
     },
     {
       "id": "renewal_maternity_full",
@@ -1961,14 +1954,10 @@
       "discriminant": "competence date, event date and employment facts",
       "rule": "coverage.notes.33",
       "calculation": "tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_tfr_istat_deadline"
-        ]
-      }
+      "remediation": "Art. 149, p. 18: \"non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo [...] relativo al mese di cessazione\". The date of the external publication is not printed; no interest due date can be computed without it.",
+      "links": {}
     },
     {
       "id": "renewal_welfare_august",
@@ -1979,16 +1968,13 @@
         "section": "Art. 13 ter"
       },
       "discriminant": "competence date, event date and employment facts",
-      "rule": "coverage.notes.29",
+      "rule": "parameters.welfare_credit",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement eligibility after probation as of 31 July, three months of service for fixed-term employees and part-time proportionality.",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_welfare_august_2027"
-        ]
-      }
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_welfare_text.py::test_first_august_and_exclusions"
+      ],
+      "remediation": "Recheck the signed clause on source changes."
     },
     {
       "id": "safety_fund_not_applicable_with_internal_rls",
@@ -2192,7 +2178,7 @@
     {
       "id": "studi_disability_comporto_360",
       "institute": "sickness",
-      "variant": "all",
+      "variant": "all_studi_disability_comporto_360",
       "discriminant": "applies_when.trigger = path; qualifying sickness events only",
       "rule": "For certified serious disability-related illness, protection extends to 360 days but employer sick-pay integration only to 300. The current model protects at most 270; assigning 360 to the same sickness ceiling would improperly pay days 301-360. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
@@ -2208,39 +2194,40 @@
     {
       "id": "studi_eeg_june_2029",
       "institute": "base_salary",
-      "variant": "all",
+      "variant": "all_studi_eeg_june_2029",
       "discriminant": "applies_when.trigger = owed",
-      "rule": "EEG of EUR 100 Q/1/2, EUR 90 3S/3, EUR 80 4S/4/5, first paid June 2029 for 1 June 2028 to 31 May 2029, with offset only by economic second-level treatment. Existing equalisation model uses calendar years and cannot represent that reference interval. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "rule": "parameters.equalisation_element",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
-      "state": "absent",
-      "remediation": "Implement EEG June-May reference period, level bands, prorating and second-level-pay shortfall.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_eeg_june_2029"
-        ]
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_eeg_text.py::test_first_june_and_the_old_date"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 3 bis"
       }
     },
     {
       "id": "studi_ipca_2027_unpublished",
       "institute": "base_salary",
-      "variant": "all",
+      "variant": "all_studi_ipca_2027_unpublished",
       "discriminant": "applies_when.trigger = owed",
       "rule": "IPCA-NEI annual check (Art. 141 ter, signed renewal p. 17): first check by June 2027, increases from the month after the actual check. No adjustment amounts are printed. From July 2027, the minima are projections with the printed tranches only; any later IPCA increase is not included. Signed text: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
-      "state": "unverified",
-      "remediation": "Obtain the signed annual IPCA-NEI verification and add dated increases to each level before paying runs from its effective month.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_ipca_2027_unpublished"
-        ]
+      "state": "not_applicable",
+      "remediation": "Art. 141 ter, p. 17: \"Le Parti verificano l’eventuale scostamento\"; \"In caso di scostamento incrementale\". The future check and the amount do not appear in the signed text.",
+      "links": {},
+      "scenarios": [],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 141 ter"
       }
     },
     {
       "id": "studi_sickness_december_boundary",
       "institute": "sickness",
-      "variant": "all",
+      "variant": "all_studi_sickness_december_boundary",
       "discriminant": "applies_when.trigger = path; qualifying sickness events only",
       "rule": "DECEMBER 2026 SICKNESS BOUNDARY: the engine chooses the new illness rule on the last day of the run month, even for an illness paid on 1-3 December before signature. A qualifying sick day in the 241-270 band is overstated by 30% of its daily wage, EUR 20.43 at level 3 on 1,770.37/26. The whole December run is blocked until sickness integration can select the rate by day. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
@@ -2256,33 +2243,34 @@
     {
       "id": "studi_tfr_istat_deadline",
       "institute": "tfr",
-      "variant": "all",
+      "variant": "all_studi_tfr_istat_deadline",
       "discriminant": "applies_when.trigger = run",
       "rule": "TFR late-payment interest remains reference rate plus two points, but the 30-day deadline now runs from publication of the ISTAT index for the termination month, not termination day. The current field still measures the old 30 days from termination. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
-      "state": "absent",
-      "remediation": "Implement the ISTAT publication-day input and compute the 30-day late-payment deadline from it, while preserving the previous deadline before signature.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_tfr_istat_deadline"
-        ]
+      "state": "not_applicable",
+      "remediation": "Art. 149, p. 18: \"non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo [...] relativo al mese di cessazione\". The date of the external publication is not printed; no interest due date can be computed without it.",
+      "links": {},
+      "scenarios": [],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 149"
       }
     },
     {
       "id": "studi_welfare_august_2027",
       "institute": "base_salary",
-      "variant": "all",
+      "variant": "all_studi_welfare_august_2027",
       "discriminant": "applies_when.trigger = owed",
-      "rule": "Annual welfare EUR 120 first due August 2027, eligibility at 31 July after completion of probation, three months for fixed-term, prorated for part time, no TFR. Existing welfare_credit checks service at 1 January or year end, not 31 July: amount must not silently be omitted. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+      "rule": "parameters.welfare_credit",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
-      "state": "absent",
-      "remediation": "Implement the exact 31 July eligibility and August platform contribution including fixed-term and part-time rules.",
-      "origin": "seeded",
-      "links": {
-        "limitations": [
-          "studi-professionali-confprofessioni/studi_welfare_august_2027"
-        ]
+      "state": "implemented",
+      "remediation": "Recheck the signed clause on source changes.",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_welfare_text.py::test_first_august_and_exclusions"
+      ],
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 13 ter"
       }
     },
     {
