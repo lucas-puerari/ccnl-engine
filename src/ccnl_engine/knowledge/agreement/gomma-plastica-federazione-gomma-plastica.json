@@ -2791,7 +2791,7 @@
           "verification.reviews[-1]",
           "scripts/completeness/surveys/gomma-plastica-federazione-gomma-plastica.json#exclusions"
         ],
-        "outcome": "excluded",
+        "outcome": "confirmed",
         "sources": [
           {
             "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
@@ -7233,7 +7233,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "c9ab013ec239a56edfa4034a4dcd0ac3b9c7ef54ab9ba8c4b933cd96a0e3d675",
+    "source_hash": "effb3d434cf91a9c8df38e7de7dd6365fa6137c9a755cfc13d030f8602cc509b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
