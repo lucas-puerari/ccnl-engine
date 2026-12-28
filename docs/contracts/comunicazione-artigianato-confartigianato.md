@@ -9,7 +9,8 @@
 | **Last renewal** | 2024-11-18 |
 | **Workers** | 28,659 |
 | **Ruleset version** | `2026.2` |
-| **Readiness** | 🏁 Production |
+| **Readiness** | 🤖 Verified by AI |
+| **Clauses modelled** | 86 of 86 |
 
 [← Contracts index](index.md)
 
@@ -43,10 +44,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Extraction review** | 🔴 Unverified | Whether a person checked the extracted file against its sources |
 | **Rule provenance** | 70 verified / 6 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
-| **Ruleset confidence** | 🟢 Verified | The confidence the ruleset declares as a whole |
-| **Readiness** | 🏁 Production | Whether runs of this contract can be paid in `operational` mode ([tiers](../trust/what-is-verified.md#the-three-tiers)) |
+| **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
 

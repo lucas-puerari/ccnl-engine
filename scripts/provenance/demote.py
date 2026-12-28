@@ -7,10 +7,9 @@ Two labels are lowered, never raised:
   ruleset, estimate wording, no citation) becomes ``assumed``.  Its
   location, quote and transformation are kept, and its ``note`` records
   why;
-- a ``reviewed`` or ``production`` CCNL whose ``confidence`` is not
-  ``verified`` or whose own payable rules include an ``assumed`` or
-  ``missing`` one becomes ``exploratory``.  The recorded reviewer and
-  review date are kept.
+- an ``ai_verified`` or ``human_verified`` CCNL whose own payable rules
+  include an ``assumed`` or ``missing`` one becomes ``draft``.  The review
+  log and the review date are kept.
 
 The script is idempotent and rehashes the files it changes, keeping their
 indentation.
@@ -92,7 +91,7 @@ def demote_records(node: object, *, estimated: bool) -> int:
 
 
 def demote_readiness(data: dict[str, Any], *, weak_rules: int) -> bool:
-    """Lower a cleared CCNL to ``exploratory`` when the data does not back it.
+    """Lower a verified CCNL to ``draft`` when the data does not back it.
 
     Args:
         data: Decoded CCNL file, changed in place.
@@ -105,10 +104,9 @@ def demote_readiness(data: dict[str, Any], *, weak_rules: int) -> bool:
     verification = data.get("verification")
     if not isinstance(verification, dict):
         return False
-    cleared = verification.get("readiness") in provenance_labels.CLEARED
-    if not cleared or (verification.get("confidence") == "verified" and not weak_rules):
+    if not weak_rules or verification.get("readiness") not in payable_rules.CLEARED:
         return False
-    verification["readiness"] = "exploratory"
+    verification["readiness"] = "draft"
     return True
 
 
@@ -136,7 +134,7 @@ def main(root: Path = KNOWLEDGE) -> None:
             write_rehashed(path, data, text)
             demoted.append(file)
     print(f"Records demoted to assumed: {records}")
-    print(f"CCNLs demoted to exploratory: {len(demoted)}")
+    print(f"CCNLs demoted to draft: {len(demoted)}")
     for file in demoted:
         print(f"  {file}")
 

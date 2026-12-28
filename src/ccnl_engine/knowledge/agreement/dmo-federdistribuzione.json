@@ -5337,8 +5337,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/app/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-    "verification_status": "unverified",
-    "source_hash": "662fa215123f5d0e7123cb5d1f75c663063cec163f8a25f91359dcf312d5e875",
+    "source_hash": "148ccfe4be621ccf8f304f264b0e1ecb83305b1595f66542a3b5a698743fc62a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9411,8 +9410,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "owner": "maintainer",
     "review_due": "2027-04-01",

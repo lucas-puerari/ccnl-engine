@@ -192,8 +192,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3314,9 +3313,8 @@
     "effective_from": "2024-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
-    "verification_status": "unverified",
     "published_at": "2026-09-11",
-    "source_hash": "17d082e05fe1f4c9cc671d111d7befb8c300a2f0c347996ede134c77d74c69b1",
+    "source_hash": "1700a139572dc4afee1cae34cffcfb1b30b8f619f545a7d4575b969ffa72981e",
     "source_type": "contracting_party"
   },
   "work_rules": {

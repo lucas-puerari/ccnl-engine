@@ -359,8 +359,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -5608,8 +5607,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "verification_status": "unverified",
-    "source_hash": "29066fd6f018a1a585ec7e1040a2dafbc7c173d12d7c78e2d1d3d1e6e0ce3bce",
+    "source_hash": "e286cd8790c6b8d385487439ddddd9f848b162c621f1813a10aa5e6d50d1ee56",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

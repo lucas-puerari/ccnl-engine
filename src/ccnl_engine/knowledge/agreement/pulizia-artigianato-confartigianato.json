@@ -148,8 +148,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {
@@ -6540,9 +6539,8 @@
     "effective_from": "2025-12-17",
     "effective_until": "2029-12-31",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
-    "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "07cd88383f8fa9708eb05158f41d53b2055909e4e75c1d84850aafff8f307ead",
+    "source_hash": "2f5c323aa5e8e645b74b771f643a7f0e1061043f302bca86804ae502c57bca0e",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

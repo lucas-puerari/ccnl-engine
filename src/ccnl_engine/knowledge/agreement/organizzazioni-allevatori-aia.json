@@ -101,8 +101,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2413,8 +2412,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "verification_status": "unverified",
-    "source_hash": "6adeaf8de788a594868ec7e32f83234bb7ba571d4e70973c7d0d646f0aa5b5e6",
+    "source_hash": "3d3fad9be99bc12f1e215cc7670e46219a729595c8822dcbdb9ed6c4b11d1f41",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

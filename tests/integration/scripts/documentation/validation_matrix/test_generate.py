@@ -32,16 +32,15 @@ def test_the_page_is_up_to_date() -> None:
     assert main(["--check"]) == 0
 
 
-def test_every_production_ccnl_is_listed_with_evidence() -> None:
-    """A production CCNL always has a reference case, so it has evidence.
-
-    None is production until it is complete; Metalmeccanico, the anchor of
-    the promotion, keeps its evidence as a reviewed CCNL.
-    """
+def test_every_verified_ccnl_is_listed_with_evidence() -> None:
+    """A verified CCNL has evidence from a reference case."""
     rows = matrix()
-    production = [c for c, r in rows.items() if r.readiness == "production"]
+    verified = [
+        c for c, r in rows.items() if r.readiness in {"ai_verified", "human_verified"}
+    ]
 
-    assert all(rows[c].has_evidence for c in production)
+    assert verified
+    assert all(rows[c].has_evidence for c in verified)
     assert rows["metalmeccanico-federmeccanica"].has_evidence
 
 
@@ -81,7 +80,7 @@ def test_the_page_shows_the_strongest_independence_of_each_output() -> None:
 
 
 def _row() -> Row:
-    return Row(readiness="production", last_review="—", review_due="—")
+    return Row(readiness="ai_verified", last_review="—", review_due="—")
 
 
 def test_a_generated_payslip_is_named_and_credits_nothing_by_itself(
@@ -214,26 +213,26 @@ def test_the_summary_lists_each_provider_comparison() -> None:
     assert row.endswith("| — | employer_contributions, employer_cost |")
 
 
-def test_the_summary_names_the_production_ccnls_without_an_employer_cost() -> None:
-    """The care homes, on a pay entered by us; none when it leaves the tier."""
+def test_the_summary_names_verified_ccnls_without_an_employer_cost() -> None:
+    """The care homes lack an independent employer cost comparison."""
     rows = matrix()
-    every = "Employer cost has an independent comparison for every `production` CCNL."
+    every = "Employer cost has an independent comparison for every verified CCNL."
     typed = "istituzioni-servizi-socio-assistenziali-anaste"
     assert (
         f"Employer cost has no independent comparison for `{typed}` "
-        "among the `production` CCNLs."
+        "among the verified CCNLs."
     ) in summary(rows).splitlines()
 
-    rows[typed].readiness = "reviewed"
+    rows[typed].readiness = "draft"
     assert every in summary(rows).splitlines()
 
-    rows["multiservizi-anip"].readiness = "production"
+    rows["multiservizi-anip"].readiness = "human_verified"
 
     lines = summary(rows).splitlines()
     assert every not in lines
     assert (
         "Employer cost has no independent comparison for "
-        "`multiservizi-anip` among the `production` CCNLs."
+        "`multiservizi-anip` among the verified CCNLs."
     ) in lines
 
 
@@ -248,15 +247,15 @@ def test_an_explained_difference_has_its_own_column() -> None:
     )
 
 
-def test_each_production_total_shows_its_strongest_proof() -> None:
-    """A provider match beats an explained difference, which beats a hand oracle."""
-    row = generate.Row(readiness="production", last_review="", review_due="")
+def test_each_verified_total_shows_its_strongest_proof() -> None:
+    """A provider match and an explained difference outrank a hand oracle."""
+    row = generate.Row(readiness="ai_verified", last_review="", review_due="")
     row.pin(["base_salary", "net"], "provider output")
     row.pin(["gross"], "provider output")
     row.explained.add("gross")
     row.pin(["gross", "net", "tax"], "hand oracle")
 
-    lines = generate.production_coverage({"x": row})
+    lines = generate.verified_coverage({"x": row})
     table = next(line for line in lines if line.startswith("| `x`"))
 
     assert table.split(" | ")[1:4] == ["independent", "explained", "—"]
@@ -310,10 +309,10 @@ def test_a_match_in_another_scenario_beats_an_explained_difference() -> None:
     }
 
 
-def test_an_exploratory_ccnl_is_not_counted() -> None:
-    """Only the production CCNLs enter the proof table and its counts."""
-    row = generate.Row(readiness="reviewed", last_review="", review_due="")
+def test_a_draft_ccnl_is_not_counted() -> None:
+    """Only verified CCNLs enter the proof table and its counts."""
+    row = generate.Row(readiness="draft", last_review="", review_due="")
     row.pin(["net"], "provider output")
 
-    lines = generate.production_coverage({"x": row})
+    lines = generate.verified_coverage({"x": row})
     assert lines[-1].startswith("Totals with an independent match: 0 of 0")

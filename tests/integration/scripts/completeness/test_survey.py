@@ -44,7 +44,7 @@ def test_signed_clause_missing_everywhere_blocks_completeness() -> None:
     row = report.CcnlCompleteness(
         ccnl_id="fixture",
         family="fixture",
-        readiness="exploratory",
+        readiness="draft",
         census_rows=0,
         open_rows=(),
         census_errors=(),
@@ -89,7 +89,7 @@ def test_survey_baseline_never_grows(
     row = report.CcnlCompleteness(
         ccnl_id="old",
         family="fixture",
-        readiness="exploratory",
+        readiness="draft",
         census_rows=0,
         open_rows=(),
         census_errors=(),

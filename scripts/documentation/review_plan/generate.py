@@ -73,7 +73,7 @@ class Agreement:
         slug: File name without extension.
         sector: Tax sector.
         workers: Estimated workers covered, 0 when not stated.
-        readiness: Readiness tier, ``exploratory`` when not stated.
+        readiness: Readiness tier, ``draft`` when not stated.
         review_due: Next review date, ``None`` when not set.
         owner: Who monitors the CCNL, ``None`` when not set.
         aggregator: Whether the main source is an aggregator.
@@ -122,7 +122,7 @@ def agreements() -> list[Agreement]:
                 slug=path.stem,
                 sector=data["meta"]["tax_sector"],
                 workers=workers(data["meta"].get("workers_estimate")),
-                readiness=verification.get("readiness", "exploratory"),
+                readiness=verification.get("readiness", "draft"),
                 review_due=verification.get("review_due"),
                 owner=verification.get("owner"),
                 aggregator=_host(data) in AGGREGATORS,

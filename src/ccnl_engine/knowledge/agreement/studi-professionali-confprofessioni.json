@@ -2743,8 +2743,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "verification_status": "unverified",
-    "source_hash": "b4056aea4f0995a604e6c956f1c6c3eadd9f094320614b9a3bfb7c9722f95d8f",
+    "source_hash": "f96b7c1a472918f028279083982fad7df3c1549813f3581da547f4c9af37c295",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4743,8 +4742,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {

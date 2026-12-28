@@ -23,9 +23,9 @@ is one :class:`~ccnl_engine.assurance.models.ResultBlocker`:
   ``unknown``) that concerns the run; it leaves unreliable only the totals
   the limitation names;
 - in ``operational`` mode only, a ruleset that tracks a readiness tier and
-  is not ``production``, or a run where no ruleset tracks one (the CCNL
+  is a ``draft``, or a run where no ruleset tracks one (the CCNL
   identity is missing): the run fails closed;
-- in ``operational`` mode only, a ``production`` ruleset whose next review
+- in ``operational`` mode only, a verified ruleset whose next review
   was due before the payment date of the run: the tier is no longer
   current for that run, whatever the installed bundle says.
 
@@ -93,7 +93,7 @@ def assess(
         rulesets: Rulesets the payable rules of the run came from.
         mode: Payability policy of the engine.
         payment_date: Payment date of the run; in ``operational`` mode a
-            ruleset whose review was due before it is not production.
+            ruleset whose review was due before it counts as a draft.
         limitations: Model limitations that concern the run.
 
     Returns:
@@ -189,7 +189,7 @@ NO_TRACKED_READINESS = "no_ruleset_tracks_readiness"
 def _untracked_readiness_blockers(mode: EngineMode) -> tuple[ResultBlocker, ...]:
     if mode is EngineMode.SIMULATION:
         return ()
-    return (blocker(BlockerCode.RULESET_NOT_PRODUCTION, None, NO_TRACKED_READINESS),)
+    return (blocker(BlockerCode.RULESET_NOT_VERIFIED, None, NO_TRACKED_READINESS),)
 
 
 def _readiness_blockers(
@@ -210,15 +210,15 @@ def _readiness_blockers(
 def _readiness_blocker(
     ruleset: RulesetAssurance, payment_date: dt.date
 ) -> ResultBlocker | None:
-    if not ruleset.is_production:
-        return blocker(BlockerCode.RULESET_NOT_PRODUCTION, None, ruleset.id)
+    if not ruleset.is_verified:
+        return blocker(BlockerCode.RULESET_NOT_VERIFIED, None, ruleset.id)
     if not ruleset.review_overdue(payment_date):
         return None
     remediation = REVIEW_OVERDUE.format(
         detail=ruleset.id, review_due=ruleset.review_due, payment_date=payment_date
     )
     return ResultBlocker(
-        BlockerCode.RULESET_NOT_PRODUCTION, None, ruleset.id, remediation
+        BlockerCode.RULESET_NOT_VERIFIED, None, ruleset.id, remediation
     )
 
 

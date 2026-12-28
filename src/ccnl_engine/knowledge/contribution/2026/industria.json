@@ -312,8 +312,7 @@
     "effective_until": "2026-12-31",
     "published_at": "2026-09-07",
     "source": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2014/12/Circolare_3410/Allegati/1456_Circolare-numero-194-del-30-12-2014_Allegato-n-1.pdf",
-    "verification_status": "unverified",
-    "source_hash": "1530b640080c96fd28a09cfc7de58246fab376577d917e2ed64af47effb167da",
+    "source_hash": "f9cdb4aa17148b7ab6c1e9251717da40f5c5327c4731bf2708048d8cee0bc87a",
     "source_type": "official_primary"
   }
 }

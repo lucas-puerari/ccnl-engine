@@ -2403,8 +2403,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "verification_status": "unverified",
-    "source_hash": "4832ef27a80665353f4c7bafbc6aa3823fc477a22377cb1aa5f1c7e422216c60",
+    "source_hash": "f515df5c86e7098fb047cd42efc984dad4b74bf568afa0afa8e49203c27cdab0",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

@@ -3,7 +3,7 @@
 Two baselines record debt the repository promises to pay down:
 
 - ``scripts/provenance/readiness/baseline.json``: the outputs each
-  production CCNL still misses, per evidence level;
+  verified CCNL still misses, per evidence level;
 - ``scripts/architecture/baseline.json``: the modules over the size limit,
   with their length.
 

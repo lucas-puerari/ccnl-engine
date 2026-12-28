@@ -6,8 +6,8 @@ only in what may be paid:
 - ``simulation`` (the default): a result is payable when nothing in the run
   blocks it.  The readiness of the rulesets is reported, not enforced.
 - ``operational``: in addition, every ruleset that tracks a readiness tier
-  must be ``production``, with a confidence that agrees.  A run that reads a
-  ruleset short of that is returned with a ``ruleset_not_production``
+  must be ``ai_verified`` or ``human_verified``.  A run that reads a
+  ``draft`` is returned with a ``ruleset_not_verified``
   blocker, its amounts still inspectable.
 """
 
@@ -23,7 +23,7 @@ class EngineMode(StrEnum):
 
     Attributes:
         SIMULATION: Amounts with their assurance; readiness is reported only.
-        OPERATIONAL: Amounts are payable only from ``production`` rulesets.
+        OPERATIONAL: Amounts are payable only from verified rulesets.
     """
 
     SIMULATION = "simulation"

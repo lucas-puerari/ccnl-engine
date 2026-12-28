@@ -2071,8 +2071,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "281905e38c85c3a2ca68bc13255b11d7c7e11e6ccf6d2a539214aa6ad4ab3333",
+    "source_hash": "1cd5755364f43c2e9f7d9202f65613d5203cda81a92f5ecce5337afaf16945fc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3386,8 +3385,7 @@
     }
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "owner": "maintainer",
     "reviews": [

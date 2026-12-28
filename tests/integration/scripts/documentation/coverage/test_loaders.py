@@ -29,7 +29,7 @@ def test_index_rows_are_the_derived_cells() -> None:
     assert {row.ccnl_id: row.cells for row in report.ccnl_rows} == cells
     page = render_contracts_index(report, year)
     assert "Coverage %" not in page
-    assert "| Core | Limits | Sources (v / d / a / m) | Readiness |" in page
+    assert "| Core | Limits | Sources (v / d / a / m) | Clauses | Readiness |" in page
 
 
 def test_ccnl_limits_and_sources() -> None:
@@ -72,9 +72,8 @@ def test_every_capability_has_one_scope_listed_once() -> None:
 def test_human_verified_needs_a_human_review_that_records_its_values() -> None:
     """A verified file without such a review is AI verified, never human."""
     year = latest_catalog_year()
-    labels = {
-        row.ccnl_id: row.verification_label
-        for row in build_coverage_report(year).ccnl_rows
+    tiers = {
+        row.ccnl_id: row.readiness for row in build_coverage_report(year).ccnl_rows
     }
     human = {
         ccnl.meta.ccnl_id
@@ -84,9 +83,9 @@ def test_human_verified_needs_a_human_review_that_records_its_values() -> None:
             for review in ccnl.verification.reviews
         )
     }
-    assert {i for i, label in labels.items() if label == "Human verified"} <= human
-    assert labels["commercio-confcommercio"] == "AI verified"
-    assert labels["cooperative-sociali"] != "Human verified"
+    assert {i for i, tier in tiers.items() if tier == "human_verified"} <= human
+    assert tiers["commercio-confcommercio"] == "ai_verified"
+    assert tiers["cooperative-sociali"] != "human_verified"
 
 
 def test_index_leads_with_the_readiness_split() -> None:
@@ -94,6 +93,10 @@ def test_index_leads_with_the_readiness_split() -> None:
     year = latest_catalog_year()
     report = build_coverage_report(year)
     page = render_contracts_index(report, year)
-    production = sum(row.readiness == "production" for row in report.ccnl_rows)
-    split = page.index(f"**{production} production, ")
+    human = sum(row.readiness == "human_verified" for row in report.ccnl_rows)
+    ai = sum(row.readiness == "ai_verified" for row in report.ccnl_rows)
+    draft = sum(row.readiness == "draft" for row in report.ccnl_rows)
+    split = page.index(
+        f"**{human} verified by a person, {ai} verified by AI, {draft} drafts.**"
+    )
     assert split < page.index("bundled contract configurations in all")
