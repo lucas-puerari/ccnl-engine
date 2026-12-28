@@ -48,6 +48,20 @@ def _idle_days(request: PeriodCalculationRequest) -> frozenset[date]:
     )
 
 
+def _week_hours(request: PeriodCalculationRequest) -> tuple[Decimal, ...]:
+    """Return the hours of each weekday, Monday first.
+
+    Returns:
+        The stated pattern; without one, an hour on each day of the full-time
+        week, which only says that the day is worked.
+    """
+    pattern = request.work_pattern
+    if pattern is not None and pattern.weekday_hours is not None:
+        return pattern.weekday_hours
+    full = request.full_time_week_days or 5
+    return tuple(Decimal(1) if n < full else Decimal(0) for n in range(7))
+
+
 def _vertical_ratio(request: PeriodCalculationRequest) -> Decimal | None:
     """Return the share of the full-time week a vertical part time works.
 
@@ -132,9 +146,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
             competence,
             period,
             unpaid.whole | suspended | idle,
-            schedule
-            if schedule is not None
-            else tuple(Decimal(1) if n < full_days else Decimal(0) for n in range(7)),
+            _week_hours(request),
         ),
         quadro=ctx.worker_category is WorkerCategory.QUADRO,
         headcount=request.employer.headcount.value,
