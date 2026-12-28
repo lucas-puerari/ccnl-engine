@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "a545eacb96fe4dfa5901c1ef5a70a31a99b169c36a731811097419f28295ad79",
+    "source_hash": "8adcdfc956ac74882c08eb22e54f860d9a4f27845e4d02e0f1b95feb64d92506",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8066,6 +8066,27 @@
         ],
         "findings": [
           "Art. 78: \"Il trattamento di fine rapporto, spettante in caso di risoluzione del rapporto di lavoro, è disciplinato dall’art. 2120 del codice civile così come modificato dalla legge 29 maggio 1982, n. 297.\" March 2026 level 3 ordinary pay EUR 1853.17 accrues EUR 128.00 after the 0.5% IVS deduction. Pre-1982 historical quotas need separate proof."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-apprentice-seniority",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:09:40.807965+01:00 Art. 31 B PDF p. 47 and art. 46 PDF p. 67, first apprentice step.",
+        "independence": "same_process",
+        "checked": [
+          "census.seniority_increments_apprentice"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 31 B: \"L’intero periodo di apprendistato professionalizzante è utile ai fini della maturazione dell’anzianità aziendale, anche ai fini degli aumenti periodici di anzianità; tali aumenti saranno corrisposti nelle misure previste dal livello di appartenenza.\" At 24 months a level 3 destination apprentice in the level 2 second period receives EUR 7.23, not the destination level 3 step of EUR 7.75."
         ]
       }
     ]

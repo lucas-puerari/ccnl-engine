@@ -1500,9 +1500,11 @@
       "discriminant": "apprentice",
       "rule": "ccnl/tessile-smi:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice seniority at actual level and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_seniority_text.py::test_apprenticeship_counts_towards_the_first_biennial_step"
+      ],
+      "remediation": "Art. 31 B tests a level 3 destination at month 24 (EUR 7.23); the levels 4-8 and prior employer service are not tested."
     },
     {
       "id": "seniority_increments_four_biennial",
