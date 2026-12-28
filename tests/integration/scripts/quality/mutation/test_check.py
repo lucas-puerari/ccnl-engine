@@ -22,6 +22,7 @@ from scripts.quality.mutation.check import (
     mutant_glob,
     record,
     shard_modules,
+    shard_names,
     source_paths,
 )
 
@@ -308,3 +309,58 @@ def test_a_shard_out_of_range_is_refused() -> None:
     """Shard 0, or a shard past the count, names no modules."""
     with pytest.raises(ValueError, match="does not exist"):
         shard_modules(0, 3, source_paths()[:2])
+
+
+@pytest.mark.parametrize(
+    ("sizes", "shards"),
+    [
+        ((), []),
+        ((0, 0), []),
+        ((150,), ["1/1"]),
+        ((561,), ["1/1"]),
+        ((120, 120, 0), ["1/2", "2/2"]),
+        ((400,) * 9, [f"{i}/6" for i in range(1, 7)]),
+    ],
+)
+def test_a_changed_module_is_never_split_and_no_shard_is_empty(
+    sizes: tuple[int, ...], shards: list[str]
+) -> None:
+    """One shard for 200 mutants, at most one for each module and six."""
+    assert shard_names(sizes) == shards
+
+
+def test_the_shards_of_a_pull_request_cover_its_changed_modules(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The shards printed run each changed module once, and hand it over once."""
+    changed = source_paths()[:5]
+    monkeypatch.setattr(
+        "scripts.quality.mutation.check.changed_modules", lambda *_: changed
+    )
+
+    def printed(*options: str) -> str:
+        monkeypatch.setattr(sys, "argv", ["check", "--changed-since", "x", *options])
+        with pytest.raises(SystemExit) as stopped:
+            main()
+        assert stopped.value.code == 0
+        return capsys.readouterr().out
+
+    shards = json.loads(printed("--print-shards"))
+    globs = [printed("--shard", s, "--print-globs").split() for s in shards]
+    metas = [printed("--shard", s, "--print-meta").split() for s in shards]
+
+    assert all(globs)
+    assert sorted(g for shard in globs for g in shard) == sorted(
+        mutant_glob(m) for m in changed if has_mutants(m)
+    )
+    assert sorted(m for shard in metas for m in shard) == sorted(
+        f"mutants/{m}.meta" for m in changed
+    )
+
+
+def test_a_shard_is_never_scored_alone(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A shard without a --print option is refused, not taken for a result."""
+    monkeypatch.setattr(sys, "argv", ["check", "--shard", "1/3"])
+
+    with pytest.raises(SystemExit, match="needs --print-globs"):
+        main()
