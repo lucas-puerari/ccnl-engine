@@ -278,7 +278,9 @@
       "text": 6,
       "page": 21,
       "quote": "le prestazioni presenti nei sistemi di bilateralità nazionale e regionale rappresentano un diritto contrattuale di ogni singolo lavoratore il quale matura, esclusivamente nei confronti delle imprese non aderenti e non versanti al sistema bilaterale, il diritto alla erogazione diretta da parte dell'impresa datrice di lavoro di prestazioni equivalenti a quelle erogate dagli Enti bilaterali nazionale, regionali e delle province autonome di Trento e Bolzano;",
-      "requirement_ids": ["bilateral_direct_welfare"]
+      "requirement_ids": [
+        "bilateral_direct_welfare"
+      ]
     },
     {
       "id": "bilateral_funds",
@@ -331,7 +333,9 @@
       "text": 6,
       "page": 19,
       "quote": "laddove i 6 mesi siano già trascorsi alla data della consegna dell'attestato di cui prima il passaggio automatico nella categoria \"E\" avverrà con decorrenza dal mese successivo a quello in cui è avvenuta la consegna della copia dell'attestato. Lo stesso trattamento si applica ai lavoratori italiani che imparino, con le stesse modalità di cui sopra, una lingua straniera.",
-      "requirement_ids": ["entry_pay_wood_f_language_certificate_2018"]
+      "requirement_ids": [
+        "entry_pay_wood_f_language_certificate_2018"
+      ]
     },
     {
       "id": "flexibility",
@@ -702,7 +706,7 @@
       "clause": "Art. 49, comporto grave infermità",
       "text": 0,
       "page": 50,
-      "quote": "I lavoratori affetti da patologie oncologiche certificate da parte delle strutture ospedaliere e/o delle AA.SS.LL. hanno diritto ad un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi.",
+      "quote": "I lavoratori affetti da patologie oncologiche certificate da parte delle strutture ospedaliere e/o delle AA.SS.LL. hanno diritto ad un prolungamento del periodo di comporto per ulteriori 12 mesi in un periodo di 24 mesi consecutivi. Per questi lavoratori l'indennità sostitutiva della retribuzione netta di fatto prevista dal presente articolo per un periodo massimo di 90 giorni, nei casi di malattia superiore a 180 giorni, è elevata al 50%.",
       "requirement_ids": [
         "sickness_serious_illness"
       ]
@@ -1373,7 +1377,7 @@
       "clause": "Art. 44",
       "text": 7,
       "page": 7,
-      "quote": "L'importo “una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di luglio 2022, la seconda con la retribuzione del mese di ottobre 2022. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite.",
+      "quote": "L'importo “una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di luglio 2022, la seconda con la retribuzione del mese di ottobre 2022. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite. L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per | casi di servizio militare, assenza facoltativa \"post-partum\", part-time, sospensioni per mancanza dilavoro concordate. L'una tantum è esclusa dalla base di calcolo del t.f.r. Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza. L'importo di una tantum verrà riconosciuto al lavoratore anche in caso di dimissioni o licenziamento.",
       "requirement_ids": [
         "una_tantum_2022"
       ]
@@ -1539,7 +1543,9 @@
       "text": 6,
       "page": 20,
       "quote": "L'applicazione dello specifico trattamento economico e normativo di cui al precedente comma, non può comportare l'esclusione dei lavoratori dall’utilizzazione dei servizi aziendali, quali mensa e trasporti, ovvero dal godimento delle relative indennità sostitutive eventualmente corrisposte al personale con rapporto di lavoro subordinato, nonché di tutte le maggiorazioni connesse alle specifiche caratteristiche dell'effettiva prestazione lavorativa previste dal presente contratto collettivo (lavoro straordinario, notturno, festivo, ecc.).",
-      "requirement_ids": ["reinsertion_other_pay_2018"]
+      "requirement_ids": [
+        "reinsertion_other_pay_2018"
+      ]
     },
     {
       "id": "reinsertion_sickness",
@@ -1625,7 +1631,9 @@
       "text": 6,
       "page": 7,
       "quote": "Il periodo di apprendistato per la qualifica o il diploma professionale è ritenuto utile ai fini délla determinazione della progressione retributiva dell’apprendista.",
-      "requirement_ids": ["apprenticeship_qualification_progression_2018"]
+      "requirement_ids": [
+        "apprenticeship_qualification_progression_2018"
+      ]
     },
     {
       "id": "thirteenth_month",
@@ -1634,7 +1642,9 @@
       "text": 6,
       "page": 9,
       "quote": "Nel caso di inizio o cessazione del rapporto di lavoro durante il corso dell'anno, l'apprendista ha diritto a tanti dodicesimi della gratifica natalizia per quanti mesi di servizio prestati presso l'impresa.",
-      "requirement_ids": ["thirteenth_month_apprentice_partial_2018"]
+      "requirement_ids": [
+        "thirteenth_month_apprentice_partial_2018"
+      ]
     },
     {
       "id": "termination_notice",
@@ -1643,7 +1653,9 @@
       "text": 6,
       "page": 9,
       "quote": "Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato; in caso di malattia insorta durante il periodo di preavviso, il rapporto prosegue fino al termine del preavviso stesso.",
-      "requirement_ids": ["termination_notice_apprentice_2018"]
+      "requirement_ids": [
+        "termination_notice_apprentice_2018"
+      ]
     },
     {
       "id": "seniority",
@@ -1652,7 +1664,9 @@
       "text": 6,
       "page": 10,
       "quote": "Al lavoratore che venga confermato in servizio, il periodo di apprendistato verrà computato nell'anzianità di servizio, oltre che ai fini degli istituti previsti dalla legge, anche da quelli introdotti e disciplinati dal presente c.c.n.l., ad esclusione degli aumenti periodici di anzianità.",
-      "requirement_ids": ["seniority_confirmed_apprentice_service_2018"]
+      "requirement_ids": [
+        "seniority_confirmed_apprentice_service_2018"
+      ]
     },
     {
       "id": "flexibility",
@@ -1661,7 +1675,9 @@
       "text": 6,
       "page": 11,
       "quote": "| lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale.",
-      "requirement_ids": ["flexibility_wood_constant_base_2018"]
+      "requirement_ids": [
+        "flexibility_wood_constant_base_2018"
+      ]
     }
   ],
   "exclusions": [
@@ -2000,6 +2016,38 @@
       "page": 24,
       "quote": "Pertanto l'azienda che ometta il versamento della contribuzione a SAN.ARTI. è altresì responsabile verso i lavoratori non iscritti della perdita delle relative prestazioni sanitarie, fatto salvo il risarcimento del maggior danno subito.",
       "reason": "Liability depends on actual lost health benefits and damages, neither a fixed payslip amount nor a payroll-run event. The separate EUR 25 non-enrolment wage element remains payable."
+    },
+    {
+      "institute": "historical_2022_tranches_opening",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 7,
+      "quote": "Le parti hanno convenuto gli incrementi retributivi parametrati sui livelli di seguito indicati a partire dal 1° maggio 2022, 1° settembre 2022, così come da tabelle che seguono.",
+      "reason": "The 2022 tranches are superseded for current payroll by the signed 2024 replacement minima; this opening introduces the tables, not an additional wage item."
+    },
+    {
+      "institute": "historical_2022_tranches_tables",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 8,
+      "quote": "D 45€ 30€ 75 €",
+      "reason": "These 2022 historical increments were replaced by the signed 2024 minima for current payroll; they are not added to the later tabular pay."
+    },
+    {
+      "institute": "una_tantum_inclusive_reflections",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 8,
+      "quote": "L'importo dell''una tantum\" è stato quantificato considerando in esso anche i riflessi sugli istituti di retribuzione diretta ed indiretta, di origine legale o contrattuale, ed è quindi comprensivo degli stessi.",
+      "reason": "The one-off already includes derivative direct and indirect remuneration; the clause grants no separate additional item for this run."
+    },
+    {
+      "institute": "una_tantum_advance_cessation",
+      "clause": "Nuovo art. 44",
+      "text": 7,
+      "page": 8,
+      "quote": "In considerazione di quanto sopra tali importi cessano di essere corrisposti con la retribuzione relativa al mese di maggio 2022.",
+      "reason": "Employer-specific historical advances ended in May 2022; no additional payment is due in a current run. An employer-confirmed advance is offset against the 2022 installment."
     }
   ],
   "perimeter_verified": false,

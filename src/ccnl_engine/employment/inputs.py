@@ -132,6 +132,7 @@ class Employment(EntrustedWork, WithheldSums):
         holiday_company_offset: Former-worker holiday pay already paid; zero none.
         una_tantum_reduced_months: Full-time months of an una tantum period lost to
             absences, reduced hours, part time without a flat share; ``None`` unknown.
+        una_tantum_advance: Employer-confirmed advance to offset in this run.
         prior_extra_month_amount: Extra monthly pay already received beyond the
             thirteenth at entry, merit bonuses out; zero none, ``None`` unknown.
         erc_amount: Annual Elemento di Raccordo Contrattuale of the CCNL grafici
@@ -190,6 +191,7 @@ class Employment(EntrustedWork, WithheldSums):
     prior_extra_month_amount: Decimal | None = None
     holiday_company_offset: Decimal | None = None
     una_tantum_reduced_months: Decimal | None = None
+    una_tantum_advance: Decimal | None = None
     public_end_of_service: PublicEndOfService | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
     contribution_exemption: ContributionExemption | None = None
@@ -246,6 +248,7 @@ class Employment(EntrustedWork, WithheldSums):
         for name in (
             "holiday_company_offset",
             "una_tantum_reduced_months",
+            "una_tantum_advance",
             "prior_extra_month_amount",
             "erc_amount",
             "elastic_clause_allowance",

@@ -259,8 +259,19 @@ def una_tantum_events(
             continue
         met.append(una)
         pay = _whole if una.whole_in_service else _installment
+        advance = getattr(request, "una_tantum_advance", None)
+        remaining = advance if una.covers_from.year == 2019 and advance else _ZERO
         for base in amounts:
-            events.extend(pay(request, una, run, base))
+            installment = pay(request, una, run, base)
+            if remaining:
+                adjusted = []
+                for event in reversed(installment):
+                    offset = min(remaining, event.amount)
+                    remaining -= offset
+                    if event.amount > offset:
+                        adjusted.append(replace(event, amount=event.amount - offset))
+                installment = tuple(reversed(adjusted))
+            events.extend(installment)
     return tuple(events), tuple(met)
 
 

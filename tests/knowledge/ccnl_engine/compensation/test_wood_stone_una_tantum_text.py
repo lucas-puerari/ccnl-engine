@@ -43,6 +43,8 @@ def _paid(
     apprentice: bool = False,
     ended: date | None = None,
     kind: RunKind = RunKind.REGULAR,
+    reduced_months: Decimal = Decimal(0),
+    advance: Decimal | None = None,
 ) -> Decimal:
     request = cast(
         "PeriodCalculationRequest",
@@ -57,7 +59,8 @@ def _paid(
             contract_type=Apprentice(months_elapsed=6) if apprentice else Permanent(),
             category=None,
             prior_year=PriorYearTaxFacts(),
-            una_tantum_reduced_months=Decimal(0),
+            una_tantum_reduced_months=reduced_months,
+            una_tantum_advance=advance,
             employer=SimpleNamespace(subsector=sector),
         ),
     )
@@ -84,6 +87,23 @@ def test_2022_apprentice_both_installments() -> None:
         assert _paid(2022, 7, sector, level, apprentice=True) == Decimal("52.50")
         assert _paid(2022, 10, sector, level, apprentice=True) == Decimal("52.50")
         assert _paid(2022, 9, sector, level, apprentice=True) == Decimal(0)
+
+
+def test_2022_reductions_and_employer_advance() -> None:
+    """Art. 44 pp. 7-8: reduce lost months and deduct confirmed advances."""
+    assert _paid(2022, 7, "legno", "D", reduced_months=Decimal(20)) == Decimal("37.50")
+    assert _paid(2022, 7, "legno", "D", advance=Decimal(25)) == Decimal(50)
+    assert _paid(2022, 7, "legno", "D", advance=Decimal(100)) == Decimal(0)
+    assert _paid(2022, 7, "legno", "D", advance=None) == Decimal(75)
+    assert _paid(
+        2022,
+        6,
+        "legno",
+        "D",
+        ended=date(2022, 6, 20),
+        kind=RunKind.TERMINATION,
+        advance=Decimal(25),
+    ) == Decimal(125)
 
 
 def test_2018_one_off_wood_and_stone() -> None:

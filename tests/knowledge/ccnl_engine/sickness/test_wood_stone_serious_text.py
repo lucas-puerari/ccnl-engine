@@ -8,8 +8,11 @@ not the ordinary EUR 34 in wood or EUR 45 in stone. Ordinary serious illness
 alone does not establish a certified therapy.
 """
 
+from __future__ import annotations
+
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -17,7 +20,6 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employment.apprentice.inputs import Apprentice
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.employment.inputs import Permanent
-from ccnl_engine.sickness.cumulation.rules import CcnlDay
 from ccnl_engine.sickness.day.models import SickPayRules
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.history import SicknessHistory
@@ -25,6 +27,9 @@ from ccnl_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.sickness.variant.rules import with_sickness_variant
 from ccnl_engine.working_time.subsector.rules import with_subsector
+
+if TYPE_CHECKING:
+    from ccnl_engine.sickness.cumulation.rules import CcnlDay
 
 pytestmark = pytest.mark.census("legno-lapidei-artigianato-confartigianato")
 _ID = "legno-lapidei-artigianato-confartigianato"
@@ -76,6 +81,8 @@ def test_2022_therapy_late_pay_and_2014_other_grave_comporto(
     plain = _treatment(sector, None)
     unclassified = _treatment(sector, None, serious=True)
     assert therapy[0].rate == Decimal("0.50")
+    assert Decimal(100) * therapy[0].rate == Decimal(50)
+    assert Decimal(100) * plain[0].rate == Decimal(100) * Decimal(ordinary)
     assert other[0].rate == plain[0].rate == unclassified[0].rate == Decimal(ordinary)
     assert therapy[1].beyond_comporto
     assert not other[1].beyond_comporto
