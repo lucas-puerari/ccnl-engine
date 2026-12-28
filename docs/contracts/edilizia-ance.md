@@ -810,11 +810,13 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 0 increments
 
 ## Apprenticeship
 
 **standard** (type: `percentage`)
+
 Destination levels: `2`, `3`, `4`
 
 | From month | Until month | Percentage | Under-level |
@@ -828,6 +830,7 @@ Destination levels: `2`, `3`, `4`
 | 36 | end of track | 1.00 | not applicable |
 
 **lavorazioni_artistiche** (type: `percentage`)
+
 Destination levels: `2`, `3`, `4`
 
 | From month | Until month | Percentage | Under-level |

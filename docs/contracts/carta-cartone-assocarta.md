@@ -161,6 +161,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -182,6 +183,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **triennale** (type: `percentage`)
+
 Destination levels: `C3`, `C2`, `C1`, `C1S`, `B2`, `B2S`, `B1`, `A`
 
 | From month | Until month | Percentage | Under-level |
@@ -194,6 +196,7 @@ Destination levels: `C3`, `C2`, `C1`, `C1S`, `B2`, `B2S`, `B1`, `A`
 | 30 | end of track | 0.95 | not applicable |
 
 **biennale_categoria_D** (type: `percentage`)
+
 Destination levels: `D2`, `D1`
 
 | From month | Until month | Percentage | Under-level |

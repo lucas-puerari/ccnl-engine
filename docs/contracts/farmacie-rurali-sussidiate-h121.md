@@ -211,6 +211,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 15 increments
 
 | Level | Increment (monthly) |
@@ -228,6 +229,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **farmacista_collaboratore** (type: `under_classification`)
+
 Destination levels: `1`
 
 | From month | Until month | Percentage | Under-level |
@@ -235,6 +237,7 @@ Destination levels: `1`
 | 0 | end of track | not applicable | 0 |
 
 **professionalizzante** (type: `under_classification`)
+
 Destination levels: `4`
 
 | From month | Until month | Percentage | Under-level |

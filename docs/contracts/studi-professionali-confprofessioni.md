@@ -487,6 +487,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 36 months
+
 **Maximum:** 8 increments
 
 | Level | Increment (monthly) |
@@ -503,6 +504,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **professionalizzante_30** (type: `percentage`)
+
 Destination levels: `Q`, `1`, `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -512,6 +514,7 @@ Destination levels: `Q`, `1`, `2`
 | 24 | end of track | 0.93 | not applicable |
 
 **professionalizzante_36** (type: `percentage`)
+
 Destination levels: `3S`, `3`, `4S`, `4`
 
 | From month | Until month | Percentage | Under-level |
@@ -521,6 +524,7 @@ Destination levels: `3S`, `3`, `4S`, `4`
 | 24 | end of track | 0.93 | not applicable |
 
 **qualifica_diploma** (type: `percentage`)
+
 Destination levels: `Q`, `1`, `2`, `3S`, `3`, `4S`, `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -530,6 +534,7 @@ Destination levels: `Q`, `1`, `2`, `3S`, `3`, `4S`, `4`, `5`
 | 24 | end of track | 0.65 | not applicable |
 
 **alta_formazione_ricerca** (type: `percentage`)
+
 Destination levels: `Q`, `1`, `2`, `3S`
 
 | From month | Until month | Percentage | Under-level |

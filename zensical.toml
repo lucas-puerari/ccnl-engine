@@ -75,7 +75,6 @@ nav = [
     { "Architecture" = [
       { "Rules" = "engine/architecture.md" },
       { "Contract" = "engine/architecture-contract.md" },
-      { "Production map" = "engine/architecture-contract-map.md" },
       { "Repository layout" = "engine/architecture-contract-layout.md" },
     ]},
     { "Records" = [

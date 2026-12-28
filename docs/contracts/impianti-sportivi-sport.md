@@ -272,11 +272,13 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 0 increments
 
 ## Apprenticeship
 
 **apprendistato_II_III_IV_36mesi** (type: `under_classification`)
+
 Destination levels: `II`, `III`, `IV`
 
 | From month | Until month | Percentage | Under-level |
@@ -285,6 +287,7 @@ Destination levels: `II`, `III`, `IV`
 | 18 | end of track | not applicable | 1 |
 
 **apprendistato_V_36mesi_semplificato** (type: `under_classification`)
+
 Destination levels: `V`
 
 | From month | Until month | Percentage | Under-level |
@@ -292,6 +295,7 @@ Destination levels: `V`
 | 0 | end of track | not applicable | 1 |
 
 **apprendistato_VI_24mesi_semplificato** (type: `under_classification`)
+
 Destination levels: `VI`
 
 | From month | Until month | Percentage | Under-level |

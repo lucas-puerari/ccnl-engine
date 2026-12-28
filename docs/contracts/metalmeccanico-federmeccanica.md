@@ -596,6 +596,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -613,6 +614,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **professionalizzante_36** (type: `percentage`)
+
 Destination levels: `D2`, `C1`, `C2`, `C3`, `B1`, `B2`, `B3`
 
 | From month | Until month | Percentage | Under-level |
@@ -623,6 +625,7 @@ Destination levels: `D2`, `C1`, `C2`, `C3`, `B1`, `B2`, `B3`
 | 36 | end of track | 1.00 | not applicable |
 
 **professionalizzante_30** (type: `percentage`)
+
 Destination levels: `D2`, `C1`, `C2`, `C3`, `B1`, `B2`, `B3`
 
 | From month | Until month | Percentage | Under-level |
@@ -633,6 +636,7 @@ Destination levels: `D2`, `C1`, `C2`, `C3`, `B1`, `B2`, `B3`
 | 30 | end of track | 1.00 | not applicable |
 
 **professionalizzante_24** (type: `percentage`)
+
 Destination levels: `D2`
 
 | From month | Until month | Percentage | Under-level |

@@ -571,6 +571,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 36 months
+
 **Maximum:** 10 increments
 
 | Level | Increment (monthly) |
@@ -589,6 +590,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **standard** (type: `under_classification`)
+
 Destination levels: `II`, `III`, `IV`, `V`
 
 | From month | Until month | Percentage | Under-level |
@@ -597,6 +599,7 @@ Destination levels: `II`, `III`, `IV`, `V`
 | 18 | end of track | not applicable | 1 |
 
 **sesto-livello** (type: `under_classification`)
+
 Destination levels: `VI`
 
 | From month | Until month | Percentage | Under-level |
@@ -605,6 +608,7 @@ Destination levels: `VI`
 | 12 | end of track | not applicable | 0 |
 
 **tabella_b_48_mesi** (type: `under_classification`)
+
 Destination levels: `II`, `III`
 
 | From month | Until month | Percentage | Under-level |
@@ -613,6 +617,7 @@ Destination levels: `II`, `III`
 | 24 | end of track | not applicable | 1 |
 
 **tabella_b_42_mesi** (type: `under_classification`)
+
 Destination levels: `IV`
 
 | From month | Until month | Percentage | Under-level |
@@ -621,6 +626,7 @@ Destination levels: `IV`
 | 21 | end of track | not applicable | 1 |
 
 **farmacista_parafarmacia** (type: `under_classification`)
+
 Destination levels: `II`
 
 | From month | Until month | Percentage | Under-level |
@@ -628,6 +634,7 @@ Destination levels: `II`
 | 0 | end of track | not applicable | 0 |
 
 **operatori_vendita_1** (type: `under_classification`)
+
 Destination levels: `OV1`
 
 | From month | Until month | Percentage | Under-level |
@@ -636,6 +643,7 @@ Destination levels: `OV1`
 | 18 | end of track | not applicable | 0 |
 
 **operatori_vendita_2** (type: `under_classification`)
+
 Destination levels: `OV2`
 
 | From month | Until month | Percentage | Under-level |
@@ -643,6 +651,7 @@ Destination levels: `OV2`
 | 0 | end of track | not applicable | 0 |
 
 **revisione_legale_24_mesi** (type: `under_classification`)
+
 Destination levels: `II`
 
 | From month | Until month | Percentage | Under-level |
@@ -650,6 +659,7 @@ Destination levels: `II`
 | 0 | end of track | not applicable | 1 |
 
 **revisione_legale_36_mesi** (type: `under_classification`)
+
 Destination levels: `II`
 
 | From month | Until month | Percentage | Under-level |
@@ -658,6 +668,7 @@ Destination levels: `II`
 | 18 | end of track | not applicable | 1 |
 
 **consulenza_24_mesi** (type: `under_classification`)
+
 Destination levels: `II`
 
 | From month | Until month | Percentage | Under-level |

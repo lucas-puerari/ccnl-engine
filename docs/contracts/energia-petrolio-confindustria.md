@@ -182,11 +182,13 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 0 increments
 
 ## Apprenticeship
 
 **livelli_2_3** (type: `percentage`)
+
 Destination levels: `2-1`, `2-2`, `2-3`, `2-4`, `3-1`, `3-2`, `3-3`, `3-4`
 
 | From month | Until month | Percentage | Under-level |
@@ -195,6 +197,7 @@ Destination levels: `2-1`, `2-2`, `2-3`, `2-4`, `3-1`, `3-2`, `3-3`, `3-4`
 | 12 | end of track | 0.95 | not applicable |
 
 **livello_4** (type: `percentage`)
+
 Destination levels: `4-1`, `4-2`, `4-3`, `4-4`
 
 | From month | Until month | Percentage | Under-level |
@@ -203,6 +206,7 @@ Destination levels: `4-1`, `4-2`, `4-3`, `4-4`
 | 12 | end of track | 0.95 | not applicable |
 
 **livello_5** (type: `percentage`)
+
 Destination levels: `5-0`, `5-1`, `5-2`, `5-3`, `5-4`
 
 | From month | Until month | Percentage | Under-level |

@@ -30,38 +30,38 @@ end date. Monetary amounts use `Decimal` and are validated on construction.
 
 | Event | Guide |
 |---|---|
-|  `OvertimeEvent` | [Treatment](work-rules.md) |
-|  `NightShiftEvent` | [Treatment](work-rules.md) |
-|  `HolidayWorkEvent` | [Treatment](work-rules.md) |
-|  `ShiftWorkEvent` | [Treatment](work-rules.md) |
-|  `AbsenceEvent` | [Treatment](work-rules.md) |
-|  `SicknessEpisode` | [Treatment](work-rules.md) |
-|  `MaternityLeaveEvent` | [Treatment](work-rules.md) |
-|  `PaternityLeaveEvent` | [Treatment](work-rules.md) |
-|  `ParentalLeaveEvent` | [Treatment](work-rules.md) |
-|  `DisabilityPermitEvent` | [Treatment](work-rules.md) |
-|  `BoardLodgingEvent` | [Treatment](work-rules.md) |
-|  `MealIndennityEvent` | [Treatment](work-rules.md) |
-|  `NursingRestEvent` | [Treatment](work-rules.md) |
-|  `ExtraordinaryLeaveEvent` | [Treatment](work-rules.md) |
-|  `WorkInjuryEvent` | [Treatment](work-rules.md) |
-|  `WeatherStopEvent` | [Treatment](work-rules.md) |
-|  `SickLeaveEvent` | [Treatment](work-rules.md) |
-|  `FringeEvent` | [Treatment](work-rules.md) |
-|  `WelfareEvent` | [Treatment](work-rules.md) |
-|  `TravelAllowanceEvent` | [Treatment](work-rules.md) |
-|  `StandbyEvent` | [Treatment](work-rules.md) |
-|  `BonusEvent` | [Treatment](work-rules.md) |
-|  `BilateralFundEvent` | [Treatment](work-rules.md) |
-|  `ArrearsEvent` | [Treatment](work-rules.md) |
-|  `TerminationTFREvent` | [Treatment](work-rules.md) |
-|  `PresenceWorkEvent` | [Treatment](work-rules.md) |
-|  `TfrAdvanceEvent` | [Treatment](work-rules.md) |
-|  `LeaveTakenEvent` | [Treatment](work-rules.md) |
-|  `StudyPermitEvent` | [Treatment](work-rules.md) |
-|  `PieceworkEvent` | [Treatment](work-rules.md) |
-|  `AbsentTeammateEvent` | [Treatment](work-rules.md) |
-|  `PollingDutyEvent` | [Treatment](work-rules.md) |
+| `OvertimeEvent` | [Input and treatment](#overtimeevent) |
+| `NightShiftEvent` | [Input and treatment](#nightshiftevent) |
+| `HolidayWorkEvent` | [Input and treatment](#holidayworkevent) |
+| `ShiftWorkEvent` | [Input and treatment](#shiftworkevent) |
+| `AbsenceEvent` | [Input and treatment](#absenceevent) |
+| `SicknessEpisode` | [Input and treatment](#sicknessepisode) |
+| `MaternityLeaveEvent` | [Input and treatment](#maternityleaveevent) |
+| `PaternityLeaveEvent` | [Input and treatment](#paternityleaveevent) |
+| `ParentalLeaveEvent` | [Input and treatment](#parentalleaveevent) |
+| `DisabilityPermitEvent` | [Input and treatment](#disabilitypermitevent) |
+| `BoardLodgingEvent` | [Input and treatment](#boardlodgingevent) |
+| `MealIndennityEvent` | [Input and treatment](#mealindennityevent) |
+| `NursingRestEvent` | [Input and treatment](#nursingrestevent) |
+| `ExtraordinaryLeaveEvent` | [Input and treatment](#extraordinaryleaveevent) |
+| `WorkInjuryEvent` | [Input and treatment](#workinjuryevent) |
+| `WeatherStopEvent` | [Input and treatment](#weatherstopevent) |
+| `SickLeaveEvent` | [Input and treatment](#sickleaveevent) |
+| `FringeEvent` | [Input and treatment](#fringeevent) |
+| `WelfareEvent` | [Input and treatment](#welfareevent) |
+| `TravelAllowanceEvent` | [Input and treatment](#travelallowanceevent) |
+| `StandbyEvent` | [Input and treatment](#standbyevent) |
+| `BonusEvent` | [Input and treatment](#bonusevent) |
+| `BilateralFundEvent` | [Input and treatment](#bilateralfundevent) |
+| `ArrearsEvent` | [Input and treatment](#arrearsevent) |
+| `TerminationTFREvent` | [Input and treatment](#terminationtfrevent) |
+| `PresenceWorkEvent` | [Input and treatment](#presenceworkevent) |
+| `TfrAdvanceEvent` | [Input and treatment](#tfradvanceevent) |
+| `LeaveTakenEvent` | [Input and treatment](#leavetakenevent) |
+| `StudyPermitEvent` | [Input and treatment](#studypermitevent) |
+| `PieceworkEvent` | [Input and treatment](#pieceworkevent) |
+| `AbsentTeammateEvent` | [Input and treatment](#absentteammateevent) |
+| `PollingDutyEvent` | [Input and treatment](#pollingdutyevent) |
 
 ### Event input and treatment reference
 

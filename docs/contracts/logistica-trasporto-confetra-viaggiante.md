@@ -821,6 +821,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -842,6 +843,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **drivers_g_h** (type: `percentage`)
+
 Destination levels: `H1`, `G1`
 
 | From month | Until month | Percentage | Under-level |
@@ -851,6 +853,7 @@ Destination levels: `H1`, `G1`
 | 24 | end of track | 1.00 | not applicable |
 
 **drivers_a_f** (type: `percentage`)
+
 Destination levels: `C3`, `B3`, `A3`, `F2`, `E2`, `D2`
 
 | From month | Until month | Percentage | Under-level |
@@ -860,6 +863,7 @@ Destination levels: `C3`, `B3`, `A3`, `F2`, `E2`, `D2`
 | 24 | end of track | 1.00 | not applicable |
 
 **riders** (type: `percentage`)
+
 Destination levels: `I110`, `I116`, `L110`, `L116`, `L119`
 
 | From month | Until month | Percentage | Under-level |

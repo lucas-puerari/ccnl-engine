@@ -276,6 +276,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 36 months
+
 **Maximum:** 10 increments
 
 | Level | Increment (monthly) |
@@ -291,6 +292,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **II-agenti-immobiliari-36m** (type: `under_classification`)
+
 Destination levels: `II`
 
 | From month | Until month | Percentage | Under-level |
@@ -300,6 +302,7 @@ Destination levels: `II`
 | 36 | end of track | not applicable | 0 |
 
 **III-agenti-immobiliari-36m** (type: `under_classification`)
+
 Destination levels: `III`
 
 | From month | Until month | Percentage | Under-level |
@@ -309,6 +312,7 @@ Destination levels: `III`
 | 36 | end of track | not applicable | 0 |
 
 **III-mediazione-specialistico-24m** (type: `under_classification`)
+
 Destination levels: `III`
 
 | From month | Until month | Percentage | Under-level |
@@ -318,6 +322,7 @@ Destination levels: `III`
 | 24 | end of track | not applicable | 0 |
 
 **IV-agenti-immobiliari-36m** (type: `under_classification`)
+
 Destination levels: `IV`
 
 | From month | Until month | Percentage | Under-level |
@@ -327,6 +332,7 @@ Destination levels: `IV`
 | 36 | end of track | not applicable | 0 |
 
 **V-agenti-immobiliari-36m** (type: `under_classification`)
+
 Destination levels: `V`
 
 | From month | Until month | Percentage | Under-level |

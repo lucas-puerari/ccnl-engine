@@ -182,6 +182,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -199,6 +200,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **apprendistato professionalizzante (livello 4B)** (type: `under_classification`)
+
 Destination levels: `4B`
 
 | From month | Until month | Percentage | Under-level |
@@ -208,6 +210,7 @@ Destination levels: `4B`
 | 22 | end of track | not applicable | 0 |
 
 **apprendistato professionalizzante (livello 4A)** (type: `under_classification`)
+
 Destination levels: `4A`
 
 | From month | Until month | Percentage | Under-level |
@@ -217,6 +220,7 @@ Destination levels: `4A`
 | 22 | end of track | not applicable | 0 |
 
 **apprendistato professionalizzante (livello 3B)** (type: `under_classification`)
+
 Destination levels: `3B`
 
 | From month | Until month | Percentage | Under-level |
@@ -226,6 +230,7 @@ Destination levels: `3B`
 | 22 | end of track | not applicable | 0 |
 
 **apprendistato professionalizzante (livello 3A)** (type: `under_classification`)
+
 Destination levels: `3A`
 
 | From month | Until month | Percentage | Under-level |
@@ -235,6 +240,7 @@ Destination levels: `3A`
 | 22 | end of track | not applicable | 0 |
 
 **apprendistato professionalizzante (livello 2)** (type: `under_classification`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -244,6 +250,7 @@ Destination levels: `2`
 | 22 | end of track | not applicable | 0 |
 
 **apprendistato professionalizzante (livello 1)** (type: `under_classification`)
+
 Destination levels: `1`
 
 | From month | Until month | Percentage | Under-level |
@@ -253,6 +260,7 @@ Destination levels: `1`
 | 20 | end of track | not applicable | 0 |
 
 **apprendistato professionalizzante (livello 5)** (type: `under_classification`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |

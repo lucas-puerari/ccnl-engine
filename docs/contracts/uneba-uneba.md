@@ -185,6 +185,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 36 months
+
 **Maximum:** 10 increments
 
 | Level | Increment (monthly) |
@@ -204,6 +205,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **oss** (type: `percentage`)
+
 Destination levels: `4S`, `4`
 
 | From month | Until month | Percentage | Under-level |
@@ -213,6 +215,7 @@ Destination levels: `4S`, `4`
 | 18 | end of track | 1.00 | not applicable |
 
 **standard_36** (type: `percentage`)
+
 Destination levels: `3`, `3S`, `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -222,6 +225,7 @@ Destination levels: `3`, `3S`, `2`
 | 36 | end of track | 1.00 | not applicable |
 
 **standard_24** (type: `percentage`)
+
 Destination levels: `4`, `4S`
 
 | From month | Until month | Percentage | Under-level |
@@ -231,6 +235,7 @@ Destination levels: `4`, `4S`
 | 24 | end of track | 1.00 | not applicable |
 
 **standard_18** (type: `percentage`)
+
 Destination levels: `6`, `5`, `5S`
 
 | From month | Until month | Percentage | Under-level |

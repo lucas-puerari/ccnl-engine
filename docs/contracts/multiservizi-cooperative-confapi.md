@@ -222,6 +222,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 8 increments
 
 | Level | Increment (monthly) |
@@ -232,6 +233,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **destinazione_2** (type: `under_classification`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -240,6 +242,7 @@ Destination levels: `2`
 | 24 | end of track | not applicable | 0 |
 
 **destinazione_2par115** (type: `under_classification`)
+
 Destination levels: `2par115`
 
 | From month | Until month | Percentage | Under-level |
@@ -248,6 +251,7 @@ Destination levels: `2par115`
 | 24 | end of track | not applicable | 0 |
 
 **destinazione_3** (type: `under_classification`)
+
 Destination levels: `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -257,6 +261,7 @@ Destination levels: `3`
 | 30 | end of track | not applicable | 0 |
 
 **destinazione_4** (type: `under_classification`)
+
 Destination levels: `4`
 
 | From month | Until month | Percentage | Under-level |
@@ -266,6 +271,7 @@ Destination levels: `4`
 | 30 | end of track | not applicable | 0 |
 
 **destinazione_5** (type: `under_classification`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -275,6 +281,7 @@ Destination levels: `5`
 | 36 | end of track | not applicable | 0 |
 
 **destinazione_6** (type: `under_classification`)
+
 Destination levels: `6`
 
 | From month | Until month | Percentage | Under-level |
@@ -284,6 +291,7 @@ Destination levels: `6`
 | 36 | end of track | not applicable | 0 |
 
 **destinazione_7** (type: `under_classification`)
+
 Destination levels: `7`
 
 | From month | Until month | Percentage | Under-level |

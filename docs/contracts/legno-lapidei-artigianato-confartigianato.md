@@ -693,6 +693,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -716,6 +717,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **gruppo_1_legno** (type: `percentage`)
+
 Destination levels: `AS`, `A`, `B`
 
 | From month | Until month | Percentage | Under-level |
@@ -728,6 +730,7 @@ Destination levels: `AS`, `A`, `B`
 | 60 | end of track | 1.00 | not applicable |
 
 **gruppo_2_legno** (type: `percentage`)
+
 Destination levels: `CS`, `C`, `D`
 
 | From month | Until month | Percentage | Under-level |
@@ -740,6 +743,7 @@ Destination levels: `CS`, `C`, `D`
 | 60 | end of track | 1.00 | not applicable |
 
 **gruppo_3_legno** (type: `percentage`)
+
 Destination levels: `E`
 
 | From month | Until month | Percentage | Under-level |
@@ -752,6 +756,7 @@ Destination levels: `E`
 | 30 | end of track | 1.00 | not applicable |
 
 **gruppo_1_legno_impiegati** (type: `percentage`)
+
 Destination levels: `AS`, `A`, `B`
 
 | From month | Until month | Percentage | Under-level |
@@ -761,6 +766,7 @@ Destination levels: `AS`, `A`, `B`
 | 24 | end of track | 0.80 | not applicable |
 
 **gruppo_2_legno_impiegati** (type: `percentage`)
+
 Destination levels: `CS`, `C`, `D`
 
 | From month | Until month | Percentage | Under-level |
@@ -770,6 +776,7 @@ Destination levels: `CS`, `C`, `D`
 | 24 | end of track | 0.88 | not applicable |
 
 **gruppo_3_legno_impiegati** (type: `percentage`)
+
 Destination levels: `E`
 
 | From month | Until month | Percentage | Under-level |
@@ -782,6 +789,7 @@ Destination levels: `E`
 | 30 | end of track | 0.95 | not applicable |
 
 **gruppo_1_lapidei** (type: `percentage`)
+
 Destination levels: `1`, `2`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -794,6 +802,7 @@ Destination levels: `1`, `2`, `3`
 | 60 | end of track | 1.00 | not applicable |
 
 **gruppo_2_lapidei** (type: `percentage`)
+
 Destination levels: `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -806,6 +815,7 @@ Destination levels: `4`, `5`
 | 60 | end of track | 1.00 | not applicable |
 
 **gruppo_3_lapidei** (type: `percentage`)
+
 Destination levels: `6`
 
 | From month | Until month | Percentage | Under-level |
@@ -818,6 +828,7 @@ Destination levels: `6`
 | 30 | end of track | 1.00 | not applicable |
 
 **gruppo_1_lapidei_impiegati** (type: `percentage`)
+
 Destination levels: `1`, `2`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -827,6 +838,7 @@ Destination levels: `1`, `2`, `3`
 | 24 | end of track | 0.80 | not applicable |
 
 **gruppo_2_lapidei_impiegati** (type: `percentage`)
+
 Destination levels: `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -836,6 +848,7 @@ Destination levels: `4`, `5`
 | 24 | end of track | 0.88 | not applicable |
 
 **gruppo_3_lapidei_impiegati** (type: `percentage`)
+
 Destination levels: `6`
 
 | From month | Until month | Percentage | Under-level |

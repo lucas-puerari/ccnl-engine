@@ -213,11 +213,13 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 0 increments
 
 ## Apprenticeship
 
 **professionalizzante** (type: `under_classification`)
+
 Destination levels: `B`, `C`, `D`, `E`
 
 | From month | Until month | Percentage | Under-level |

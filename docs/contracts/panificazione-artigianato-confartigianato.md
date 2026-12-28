@@ -183,6 +183,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -201,6 +202,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **gruppo_1_panificatori** (type: `percentage`)
+
 Destination levels: `A1`
 
 | From month | Until month | Percentage | Under-level |
@@ -212,6 +214,7 @@ Destination levels: `A1`
 | 48 | end of track | 1.00 | not applicable |
 
 **gruppo_a2_panificatori** (type: `percentage`)
+
 Destination levels: `A2`
 
 | From month | Until month | Percentage | Under-level |
@@ -224,6 +227,7 @@ Destination levels: `A2`
 | 54 | end of track | 1.00 | not applicable |
 
 **gruppo_a3_panificatori** (type: `percentage`)
+
 Destination levels: `A3`
 
 | From month | Until month | Percentage | Under-level |
@@ -237,6 +241,7 @@ Destination levels: `A3`
 | 48 | end of track | 1.00 | not applicable |
 
 **gruppo_b1_addetti** (type: `percentage`)
+
 Destination levels: `B1`
 
 | From month | Until month | Percentage | Under-level |
@@ -247,6 +252,7 @@ Destination levels: `B1`
 | 36 | end of track | 1.00 | not applicable |
 
 **gruppo_b2_addetti** (type: `percentage`)
+
 Destination levels: `B2`
 
 | From month | Until month | Percentage | Under-level |
@@ -257,6 +263,7 @@ Destination levels: `B2`
 | 36 | end of track | 1.00 | not applicable |
 
 **gruppo_b3s_addetti** (type: `percentage`)
+
 Destination levels: `B3S`
 
 | From month | Until month | Percentage | Under-level |
@@ -269,6 +276,7 @@ Destination levels: `B3S`
 | 54 | end of track | 1.00 | not applicable |
 
 **gruppo_b4_addetti** (type: `percentage`)
+
 Destination levels: `B3`
 
 | From month | Until month | Percentage | Under-level |

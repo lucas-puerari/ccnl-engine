@@ -583,6 +583,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 36 months
+
 **Maximum:** 6 increments
 
 | Level | Increment (monthly) |
@@ -601,6 +602,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **standard** (type: `percentage`)
+
 Destination levels: `2`, `3`, `4`, `5`, `6s`
 
 | From month | Until month | Percentage | Under-level |
@@ -611,6 +613,7 @@ Destination levels: `2`, `3`, `4`, `5`, `6s`
 | 36 | end of track | 0.95 | not applicable |
 
 **standard_livello_6** (type: `percentage`)
+
 Destination levels: `6`
 
 | From month | Until month | Percentage | Under-level |
@@ -621,6 +624,7 @@ Destination levels: `6`
 | 36 | end of track | 0.95 | not applicable |
 
 **artigiano_2** (type: `percentage`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -631,6 +635,7 @@ Destination levels: `2`
 | 36 | end of track | 0.95 | not applicable |
 
 **artigiano_3** (type: `percentage`)
+
 Destination levels: `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -641,6 +646,7 @@ Destination levels: `3`
 | 36 | end of track | 0.95 | not applicable |
 
 **artigiano_4** (type: `percentage`)
+
 Destination levels: `4`
 
 | From month | Until month | Percentage | Under-level |
@@ -651,6 +657,7 @@ Destination levels: `4`
 | 36 | end of track | 0.95 | not applicable |
 
 **professionalizzante_14bis_2_3** (type: `percentage`)
+
 Destination levels: `2`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -661,6 +668,7 @@ Destination levels: `2`, `3`
 | 36 | end of track | 0.95 | not applicable |
 
 **professionalizzante_14bis_4_5_6s** (type: `percentage`)
+
 Destination levels: `4`, `5`, `6s`
 
 | From month | Until month | Percentage | Under-level |
@@ -671,6 +679,7 @@ Destination levels: `4`, `5`, `6s`
 | 36 | end of track | 0.95 | not applicable |
 
 **professionalizzante_14bis_6** (type: `percentage`)
+
 Destination levels: `6`
 
 | From month | Until month | Percentage | Under-level |
@@ -681,6 +690,7 @@ Destination levels: `6`
 | 36 | end of track | 0.95 | not applicable |
 
 **professionalizzante_14bis_artigiano_2** (type: `percentage`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -691,6 +701,7 @@ Destination levels: `2`
 | 36 | end of track | 0.95 | not applicable |
 
 **professionalizzante_14bis_artigiano_3** (type: `percentage`)
+
 Destination levels: `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -701,6 +712,7 @@ Destination levels: `3`
 | 36 | end of track | 0.95 | not applicable |
 
 **professionalizzante_14bis_artigiano_4** (type: `percentage`)
+
 Destination levels: `4`
 
 | From month | Until month | Percentage | Under-level |

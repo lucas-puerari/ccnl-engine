@@ -150,6 +150,7 @@ def _render_seniority(params: dict[str, Any]) -> str:
     maximum = si.get("maximum_count", "?")
     lines = [
         f"**Cadence:** every {cadence} months",
+        "",
         f"**Maximum:** {maximum} increments",
     ]
     amounts = si.get("amount_by_level", {})
@@ -197,6 +198,7 @@ def _render_one_track(track: dict[str, Any]) -> str:
     )
     lines = [
         f"**{name}** (type: `{track.get('type', '?')}`)",
+        "",
         f"Destination levels: {levels}",
     ]
     periods = track.get("periods", [])

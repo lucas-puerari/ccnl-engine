@@ -124,6 +124,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 36 months
+
 **Maximum:** 6 increments
 
 ## Known simplifications

@@ -288,6 +288,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -304,6 +305,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **artigiane_gruppo_1** (type: `percentage`)
+
 Destination levels: `1A`, `1B`, `2`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -315,6 +317,7 @@ Destination levels: `1A`, `1B`, `2`, `3`
 | 48 | end of track | 1.00 | not applicable |
 
 **artigiane_gruppo_2** (type: `percentage`)
+
 Destination levels: `4`, `5bis`
 
 | From month | Until month | Percentage | Under-level |
@@ -326,6 +329,7 @@ Destination levels: `4`, `5bis`
 | 48 | end of track | 1.00 | not applicable |
 
 **artigiane_gruppo_2_figure_3_anni** (type: `percentage`)
+
 Destination levels: `5bis`
 
 | From month | Until month | Percentage | Under-level |
@@ -335,6 +339,7 @@ Destination levels: `5bis`
 | 24 | end of track | 0.90 | not applicable |
 
 **artigiane_gruppo_3** (type: `percentage`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -345,6 +350,7 @@ Destination levels: `5`
 | 36 | end of track | 1.00 | not applicable |
 
 **artigiane_gruppo_3_figure_2_anni** (type: `percentage`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -355,6 +361,7 @@ Destination levels: `5`
 | 18 | end of track | 0.95 | not applicable |
 
 **impiegati_amministrativi** (type: `percentage`)
+
 Destination levels: `1A`, `1B`, `2`, `3`, `4`, `5bis`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -364,6 +371,7 @@ Destination levels: `1A`, `1B`, `2`, `3`, `4`, `5bis`, `5`
 | 24 | end of track | 0.90 | not applicable |
 
 **pmi** (type: `percentage`)
+
 Destination levels: `1A`, `1B`, `2`, `3`, `4`, `5bis`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -373,6 +381,7 @@ Destination levels: `1A`, `1B`, `2`, `3`, `4`, `5bis`, `5`
 | 24 | end of track | 0.90 | not applicable |
 
 **pmi_figure_2_anni** (type: `percentage`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -383,6 +392,7 @@ Destination levels: `5`
 | 18 | end of track | 0.95 | not applicable |
 
 **artigiane_gruppo_1_previgente_2018** (type: `percentage`)
+
 Destination levels: `1A`, `1B`, `2`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -394,6 +404,7 @@ Destination levels: `1A`, `1B`, `2`, `3`
 | 48 | end of track | 1.00 | not applicable |
 
 **artigiane_gruppo_2_previgente_2018** (type: `percentage`)
+
 Destination levels: `4`, `5bis`
 
 | From month | Until month | Percentage | Under-level |
@@ -405,6 +416,7 @@ Destination levels: `4`, `5bis`
 | 48 | end of track | 1.00 | not applicable |
 
 **artigiane_gruppo_2_figure_3_anni_previgente_2018** (type: `percentage`)
+
 Destination levels: `5bis`
 
 | From month | Until month | Percentage | Under-level |
@@ -414,6 +426,7 @@ Destination levels: `5bis`
 | 24 | end of track | 0.90 | not applicable |
 
 **artigiane_gruppo_3_previgente_2018** (type: `percentage`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -424,6 +437,7 @@ Destination levels: `5`
 | 36 | end of track | 1.00 | not applicable |
 
 **artigiane_gruppo_3_figure_2_anni_previgente_2018** (type: `percentage`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -434,6 +448,7 @@ Destination levels: `5`
 | 18 | end of track | 0.95 | not applicable |
 
 **impiegati_amministrativi_previgente_2018** (type: `percentage`)
+
 Destination levels: `1A`, `1B`, `2`, `3`, `4`, `5bis`, `5`
 
 | From month | Until month | Percentage | Under-level |

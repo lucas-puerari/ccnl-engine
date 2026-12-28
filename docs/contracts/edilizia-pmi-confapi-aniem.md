@@ -354,6 +354,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -369,6 +370,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **gruppo_1_operai** (type: `percentage`)
+
 Destination levels: `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -386,6 +388,7 @@ Destination levels: `4`, `5`
 | 60 | end of track | 1.00 | not applicable |
 
 **gruppo_2_operai** (type: `percentage`)
+
 Destination levels: `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -402,6 +405,7 @@ Destination levels: `3`
 | 51 | end of track | 1.00 | not applicable |
 
 **gruppo_4_operai** (type: `percentage`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -415,6 +419,7 @@ Destination levels: `2`
 | 36 | end of track | 1.00 | not applicable |
 
 **gruppo_3_operai** (type: `percentage`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -430,6 +435,7 @@ Destination levels: `2`
 | 48 | end of track | 1.00 | not applicable |
 
 **gruppo_3_impiegati** (type: `percentage`)
+
 Destination levels: `2`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -445,6 +451,7 @@ Destination levels: `2`, `3`
 | 48 | end of track | 1.00 | not applicable |
 
 **gruppo_2_impiegati** (type: `percentage`)
+
 Destination levels: `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -461,6 +468,7 @@ Destination levels: `4`, `5`
 | 51 | end of track | 1.00 | not applicable |
 
 **gruppo_1_impiegati** (type: `percentage`)
+
 Destination levels: `6`, `7`
 
 | From month | Until month | Percentage | Under-level |
@@ -478,6 +486,7 @@ Destination levels: `6`, `7`
 | 60 | end of track | 1.00 | not applicable |
 
 **specialistico_1sp** (type: `percentage`)
+
 Destination levels: `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -494,6 +503,7 @@ Destination levels: `4`, `5`
 | 54 | end of track | 1.00 | not applicable |
 
 **specialistico_2sp** (type: `percentage`)
+
 Destination levels: `3`, `4`
 
 | From month | Until month | Percentage | Under-level |
@@ -509,6 +519,7 @@ Destination levels: `3`, `4`
 | 45 | end of track | 1.00 | not applicable |
 
 **specialistico_3sp** (type: `percentage`)
+
 Destination levels: `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -523,6 +534,7 @@ Destination levels: `3`
 | 42 | end of track | 1.00 | not applicable |
 
 **contratto_ante_aprile_2024_livello_2** (type: `percentage`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -534,6 +546,7 @@ Destination levels: `2`
 | 24 | end of track | 1.00 | not applicable |
 
 **contratto_ante_aprile_2024** (type: `percentage`)
+
 Destination levels: `3`, `4`, `5`, `6`, `7`
 
 | From month | Until month | Percentage | Under-level |

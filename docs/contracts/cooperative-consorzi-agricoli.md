@@ -191,6 +191,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 12 increments
 
 | Level | Increment (monthly) |
@@ -202,6 +203,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **professionalizzante (livelli 1-5)** (type: `under_classification`)
+
 Destination levels: `1`, `2`, `3`, `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -211,6 +213,7 @@ Destination levels: `1`, `2`, `3`, `4`, `5`
 | 24 | end of track | not applicable | 0 |
 
 **professionalizzante (livello 6)** (type: `under_classification`)
+
 Destination levels: `6`
 
 | From month | Until month | Percentage | Under-level |
@@ -219,6 +222,7 @@ Destination levels: `6`
 | 12 | end of track | not applicable | 0 |
 
 **professionalizzante impiegati (livello 6)** (type: `under_classification`)
+
 Destination levels: `6`
 
 | From month | Until month | Percentage | Under-level |
@@ -227,6 +231,7 @@ Destination levels: `6`
 | 12 | end of track | not applicable | 0 |
 
 **cicli stagionali operai (livelli 3-5)** (type: `under_classification`)
+
 Destination levels: `3`, `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -235,6 +240,7 @@ Destination levels: `3`, `4`, `5`
 | 0 | end of track | not applicable | 0 |
 
 **cicli stagionali impiegati (livelli 1-4)** (type: `under_classification`)
+
 Destination levels: `1`, `2`, `3`, `4`
 
 | From month | Until month | Percentage | Under-level |

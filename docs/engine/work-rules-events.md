@@ -392,7 +392,9 @@ categories (Tabacco art. 39: level 3B holds impiegati and operai), those of a ro
 worker does not hold left out (Vetro art. 73: the qualifica speciale), needs the
 category (`Employment.category`); without it the run raises `notice_category_unknown`. A
 band in working days on an unstated week (`Employment.full_time_week_days`) counts six
-days and adds `notice_week_days_assumed` to every outcome, `notice_worked` included. #### How the amount is measured
+days and adds `notice_week_days_assumed` to every outcome, `notice_worked` included.
+
+#### How the amount is measured
 
 The
 band is that of the service on the day of the act; the indemnity is its monthly pays on
@@ -408,7 +410,9 @@ base di computo del T.f.r." (Cass. 19 January 2023 n. 1581, after Cass. 21216/20
 includes every continuing element: each element of the monthly pay times the payments a
 year that pay it, over twelve. An allowance paid twelve times a year adds no rateo, an
 EDR paid in the 13th and not in the 14th adds one, and the seniority none for an extra
-month it does not enter. #### Tax and contributions
+month it does not enter.
+
+#### Tax and contributions
 
 It is taxed apart (art. 17 c. 1 lett. a TUIR), net of its
 employee INPS, at the rate of the TFR settlement of the run (art. 19 c. 2); its INPS is

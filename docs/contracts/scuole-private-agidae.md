@@ -158,6 +158,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 1 months
+
 **Maximum:** 0 increments
 
 | Level | Increment (monthly) |
@@ -172,6 +173,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **area_prima_ata_l1** (type: `percentage`)
+
 Destination levels: `L1`
 
 | From month | Until month | Percentage | Under-level |
@@ -180,6 +182,7 @@ Destination levels: `L1`
 | 12 | end of track | 1.00 | not applicable |
 
 **area_prima_ata_36** (type: `percentage`)
+
 Destination levels: `L2`, `L3`, `L4`
 
 | From month | Until month | Percentage | Under-level |

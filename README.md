@@ -44,9 +44,7 @@ CI runs this example against the built wheel. A year is not payable until
 the facts it lists in `blockers` are stated:
 [reading a result](https://lucas-puerari.github.io/ccnl-engine/docs/trust/reading-a-result/).
 
-This example omits required payroll facts. It is a smoke check, not a payable payslip. Follow [Get started](docs/getting-started/index.md) and [Reading a result](docs/trust/reading-a-result.md) to supply missing facts.
-
-Contributions: [quality and review](docs/contributing/quality-and-review.md). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/ccnl-engine/releases).
+Contributions: [quality and review](https://lucas-puerari.github.io/ccnl-engine/docs/contributing/quality-and-review/). Version history and breaking changes: [GitHub releases](https://github.com/lucas-puerari/ccnl-engine/releases).
 
 ## Limits
 

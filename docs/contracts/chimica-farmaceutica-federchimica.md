@@ -506,11 +506,13 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 0 increments
 
 ## Apprenticeship
 
 **professionalizzante** (type: `under_classification`)
+
 Destination levels: `E4`, `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, `A3`, `A2`, `A1`
 
 | From month | Until month | Percentage | Under-level |
@@ -519,6 +521,7 @@ Destination levels: `E4`, `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, 
 | 0 | end of track | not applicable | 0 |
 
 **professionalizzante_fibre** (type: `under_classification`)
+
 Destination levels: `E4`, `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, `A3`, `A2`, `A1`
 
 | From month | Until month | Percentage | Under-level |
@@ -527,6 +530,7 @@ Destination levels: `E4`, `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, 
 | 0 | end of track | not applicable | 0 |
 
 **professionalizzante_abrasivi** (type: `under_classification`)
+
 Destination levels: `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, `A1`
 
 | From month | Until month | Percentage | Under-level |
@@ -535,6 +539,7 @@ Destination levels: `E3`, `E2`, `E1`, `D3`, `D2`, `D1`, `C2`, `C1`, `B2`, `B1`, 
 | 0 | end of track | not applicable | 0 |
 
 **professionalizzante_lubrificanti** (type: `under_classification`)
+
 Destination levels: `G`, `F`, `E`, `D`, `C`, `B`, `A`, `Q2`, `Q1`
 
 | From month | Until month | Percentage | Under-level |
@@ -543,6 +548,7 @@ Destination levels: `G`, `F`, `E`, `D`, `C`, `B`, `A`, `Q2`, `Q1`
 | 0 | end of track | not applicable | 1 |
 
 **professionalizzante_lubrificanti_h** (type: `under_classification`)
+
 Destination levels: `H`
 
 | From month | Until month | Percentage | Under-level |

@@ -177,7 +177,7 @@ as percentage points for rate changes (INPS, IRPEF). This makes it possible
 to assess the economic impact of a knowledge-base update without running
 simulations.
 
-An internal rules-diff service compares two effective dates. Programmatic consumers can compare published bundle versions or implement their own data diff.
+Programmatic consumers can compare the versions of the bundle they install.
 
 ---
 

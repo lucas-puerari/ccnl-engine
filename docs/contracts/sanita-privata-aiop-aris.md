@@ -242,11 +242,13 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 0 increments
 
 ## Apprenticeship
 
 **Apprendistato professionalizzante 18 mesi** (type: `percentage`)
+
 Destination levels: `A`, `B`, `C`, `D`
 
 | From month | Until month | Percentage | Under-level |
@@ -255,6 +257,7 @@ Destination levels: `A`, `B`, `C`, `D`
 | 9 | end of track | 0.90 | not applicable |
 
 **Apprendistato professionalizzante 24 mesi** (type: `percentage`)
+
 Destination levels: `A`, `B`, `C`, `D`
 
 | From month | Until month | Percentage | Under-level |
@@ -263,6 +266,7 @@ Destination levels: `A`, `B`, `C`, `D`
 | 12 | end of track | 0.90 | not applicable |
 
 **Apprendistato professionalizzante 36 mesi** (type: `percentage`)
+
 Destination levels: `A`, `B`, `C`, `D`
 
 | From month | Until month | Percentage | Under-level |

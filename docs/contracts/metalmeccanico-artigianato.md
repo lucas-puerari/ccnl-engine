@@ -404,6 +404,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -420,6 +421,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **operai** (type: `percentage`)
+
 Destination levels: `5`, `4`, `3`, `2bis`, `2`, `1`, `1S`
 
 | From month | Until month | Percentage | Under-level |
@@ -434,6 +436,7 @@ Destination levels: `5`, `4`, `3`, `2bis`, `2`, `1`, `1S`
 | 48 | end of track | 1.00 | not applicable |
 
 **impiegati** (type: `percentage`)
+
 Destination levels: `5`, `4`, `3`, `2`, `1`, `1S`
 
 | From month | Until month | Percentage | Under-level |
@@ -446,6 +449,7 @@ Destination levels: `5`, `4`, `3`, `2`, `1`, `1S`
 | 36 | end of track | 1.00 | not applicable |
 
 **impiegati_centralinisti** (type: `percentage`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -456,6 +460,7 @@ Destination levels: `5`
 | 24 | end of track | 1.00 | not applicable |
 
 **restauro_livello_2** (type: `percentage`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -467,6 +472,7 @@ Destination levels: `2`
 | 48 | end of track | 1.00 | not applicable |
 
 **restauro_livelli_3_5** (type: `percentage`)
+
 Destination levels: `5`, `4`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -481,6 +487,7 @@ Destination levels: `5`, `4`, `3`
 | 48 | end of track | 1.00 | not applicable |
 
 **restauro_amministrazione** (type: `percentage`)
+
 Destination levels: `5`, `4`
 
 | From month | Until month | Percentage | Under-level |

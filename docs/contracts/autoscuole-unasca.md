@@ -539,6 +539,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 5 increments
 
 | Level | Increment (monthly) |
@@ -553,6 +554,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **L1-autoscuole-24m** (type: `under_classification`)
+
 Destination levels: `1`
 
 | From month | Until month | Percentage | Under-level |
@@ -560,6 +562,7 @@ Destination levels: `1`
 | 0 | end of track | not applicable | 0 |
 
 **L2-autoscuole-36m** (type: `under_classification`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -568,6 +571,7 @@ Destination levels: `2`
 | 24 | end of track | not applicable | 0 |
 
 **L3-autoscuole-48m** (type: `under_classification`)
+
 Destination levels: `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -577,6 +581,7 @@ Destination levels: `3`
 | 32 | end of track | not applicable | 0 |
 
 **L4-autoscuole-48m** (type: `under_classification`)
+
 Destination levels: `4`
 
 | From month | Until month | Percentage | Under-level |
@@ -586,6 +591,7 @@ Destination levels: `4`
 | 32 | end of track | not applicable | 0 |
 
 **L5-autoscuole-48m** (type: `under_classification`)
+
 Destination levels: `5`
 
 | From month | Until month | Percentage | Under-level |

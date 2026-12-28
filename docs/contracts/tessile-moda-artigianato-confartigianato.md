@@ -237,6 +237,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Seniority increments
 
 **Cadence:** every 24 months
+
 **Maximum:** 4 increments
 
 | Level | Increment (monthly) |
@@ -252,6 +253,7 @@ Latest effective values per level (monthly gross, EUR).
 ## Apprenticeship
 
 **gruppo_1_abb** (type: `percentage`)
+
 Destination levels: `4`, `5`, `6`, `6S`
 
 | From month | Until month | Percentage | Under-level |
@@ -264,6 +266,7 @@ Destination levels: `4`, `5`, `6`, `6S`
 | 54 | end of track | 1.00 | not applicable |
 
 **gruppo_2_abb** (type: `percentage`)
+
 Destination levels: `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -275,6 +278,7 @@ Destination levels: `3`
 | 42 | end of track | 1.00 | not applicable |
 
 **gruppo_3_abb** (type: `percentage`)
+
 Destination levels: `2`
 
 | From month | Until month | Percentage | Under-level |
@@ -285,6 +289,7 @@ Destination levels: `2`
 | 24 | end of track | 1.00 | not applicable |
 
 **gruppo_1_chimica** (type: `percentage`)
+
 Destination levels: `5s`, `6`, `7`
 
 | From month | Until month | Percentage | Under-level |
@@ -301,6 +306,7 @@ Destination levels: `5s`, `6`, `7`
 | 54 | end of track | 1.00 | not applicable |
 
 **gruppo_2_chimica** (type: `percentage`)
+
 Destination levels: `4`, `5`
 
 | From month | Until month | Percentage | Under-level |
@@ -315,6 +321,7 @@ Destination levels: `4`, `5`
 | 42 | end of track | 1.00 | not applicable |
 
 **gruppo_3_chimica** (type: `percentage`)
+
 Destination levels: `2`, `3`
 
 | From month | Until month | Percentage | Under-level |
@@ -327,6 +334,7 @@ Destination levels: `2`, `3`
 | 30 | end of track | 1.00 | not applicable |
 
 **gruppo_1_ceramica** (type: `percentage`)
+
 Destination levels: `A`, `B`
 
 | From month | Until month | Percentage | Under-level |
@@ -343,6 +351,7 @@ Destination levels: `A`, `B`
 | 54 | end of track | 1.00 | not applicable |
 
 **gruppo_2_ceramica** (type: `percentage`)
+
 Destination levels: `C`, `D`
 
 | From month | Until month | Percentage | Under-level |
@@ -357,6 +366,7 @@ Destination levels: `C`, `D`
 | 42 | end of track | 1.00 | not applicable |
 
 **gruppo_3_ceramica** (type: `percentage`)
+
 Destination levels: `E`
 
 | From month | Until month | Percentage | Under-level |
@@ -369,6 +379,7 @@ Destination levels: `E`
 | 30 | end of track | 1.00 | not applicable |
 
 **impiegati_amministrativi** (type: `percentage`)
+
 Destination levels: `2`, `3`, `4`, `5`, `5s`, `6`, `6S`, `7`, `A`, `B`, `C`, `D`, `E`
 
 | From month | Until month | Percentage | Under-level |

@@ -11,8 +11,7 @@ computation modules.
 
 This contract covers principles and dependency tiers. See
 [Repository layout](architecture-contract-layout.md) for the data, demo,
-scripts and test trees and [Production map](architecture-contract-map.md)
-for current production paths.
+scripts and test trees.
 
 ## Principles
 
@@ -71,8 +70,8 @@ src/ccnl_engine/
 ├── provenance/  comparison/
 ```
 
-The subdomains of each concept are in
-[Production map](architecture-contract-map.md).
+The subdomains of a concept are the folders below it in
+[the source tree](https://github.com/lucas-puerari/ccnl-engine/tree/main/src/ccnl_engine).
 
 ## Concepts
 
