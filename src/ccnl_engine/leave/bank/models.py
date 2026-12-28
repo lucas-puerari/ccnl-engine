@@ -29,6 +29,10 @@ class OvertimeBank(BaseModel):
         year_end: The clause that pays the hours left with the December pay
             of their year (Autoscuole art. 16 c. 14: "dovranno essere
             retribuite alla fine di ogni anno"), required by an own account.
+        individual_deadline: The text gives each lot its own clock instead of
+            a common calendar-year deadline. Track the hours, but do not
+            invent a fixed yearly payout before that clock is implemented.
+        individual_deadline_provenance: Signed clause for that clock.
         pay_month: Month whose pay settles the hours left, December by
             default (Logistica art. 13, Banca ore c. 9: "liquidate con le
             competenze del mese di maggio").
@@ -51,6 +55,8 @@ class OvertimeBank(BaseModel):
 
     bucket: LeaveBucket
     year_end: RuleProvenance | None = None
+    individual_deadline: bool = False
+    individual_deadline_provenance: RuleProvenance | None = None
     pay_month: int = Field(default=_DECEMBER, ge=1, le=_DECEMBER)
     carry_years: int = Field(default=0, ge=0, le=1)
     year_end_pay: bool = False
@@ -67,8 +73,13 @@ class OvertimeBank(BaseModel):
 
     @model_validator(mode="after")
     def _own_account_has_a_deadline(self) -> Self:
-        if (self.bucket is LeaveBucket.BANCA_ORE) != (self.year_end is not None):
+        if (self.bucket is LeaveBucket.BANCA_ORE) != (
+            self.year_end is not None or self.individual_deadline
+        ):
             msg = "year_end goes with the banca_ore bucket, and with it alone"
+            raise ValueError(msg)
+        if self.individual_deadline and self.year_end is not None:
+            msg = "an individual deadline has no fixed year-end payout"
             raise ValueError(msg)
         if self.year_end_pay and not self.carry_years:
             msg = "year_end_pay is of hours carried into the next year"

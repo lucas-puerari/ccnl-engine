@@ -179,7 +179,12 @@ class LeaveRules(BaseModel):
             msg = f"permit_deadline: no permits of {sorted(deadline.every_bucket)}"
             raise ValueError(msg)
         bank = self.banked_overtime
-        if bank is not None and bank.year_end is None and bank.bucket not in buckets:
+        if (
+            bank is not None
+            and bank.year_end is None
+            and not bank.individual_deadline
+            and bank.bucket not in buckets
+        ):
             msg = f"banked_overtime has no permits: {bank.bucket}"
             raise ValueError(msg)
         accrual = self.ferie_accrual

@@ -470,6 +470,32 @@
           "verification_status": "verified",
           "review_id": "2026-12-27-gpt-6-sol-signed-fund"
         }
+      },
+      "additional_rate": "0.015",
+      "additional_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-173022",
+            "title": "Signed ABI renewal, 23 November 2023",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2",
+            "published_on": "2023-11-23"
+          },
+          "page": "14",
+          "section": "Art. 6 c. 1(b), signed renewal",
+          "quote": "un contributo addizionale, a carico del datore di lavoro, in caso di fruizione delle prestazioni di cui all’art. 5, comma 1, lettera a) punto 2 nella misura non inferiore all’1,5%, calcolato in rapporto alle retribuzioni perse. In fase di prima applicazione la misura è fissata nell’1,5%."
+        },
+        "transformation": "On a caller-certified suspension with the fund benefit, BilateralFundEvent.fund=FONDO_SOLIDARIETA_CREDITO_additional in lowercase and lost_wages supplies the lost-pay base; the employer owes 1.5% and the worker owes nothing.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-28T20:47:54+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T20:47:54+01:00",
+          "review_id": "2026-12-28-gpt-6-sol-fund-additional"
+        }
       }
     },
     "accrual_rule": {
@@ -605,6 +631,75 @@
             "review_id": "2026-12-28-gpt-6-sol-blind-switchboard"
           }
         }
+      }
+    ],
+    "health_funds": [
+      {
+        "code": "prosolidar",
+        "description": "Prosolidar annual solidarity contribution, art. 22 cc. 2-3",
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "10"
+              }
+            ]
+          }
+        },
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "10"
+              }
+            ]
+          }
+        },
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2023-01-01",
+              "valid_until": null,
+              "value": "12"
+            }
+          ]
+        },
+        "default_paid": true,
+        "opt_in_from": "2023-01-01",
+        "default_opt_in": true,
+        "leaver_whole": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-173022",
+              "title": "Signed ABI renewal, 23 November 2023",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+              "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2",
+              "published_on": "2023-11-23"
+            },
+            "page": "46",
+            "section": "Art. 22 cc. 2-3",
+            "quote": "il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull’importo della tredicesima mensilità; Per ogni dipendente che aderisce al Fondo le Aziende verseranno 10 (dieci) euro annui; salvo diversa volontà"
+          },
+          "transformation": "Charge each participating worker EUR 10 and the employer EUR 10 on the separate December thirteenth run, not the regular December wage; an explicit empty fund_opt_ins documents an opt-out, while an unstated choice retains the signed default. Before December a leaving payroll charges the participating worker once.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T20:45:42+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T20:45:42+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-prosolidar"
+          }
+        },
+        "late_entry_whole": true,
+        "charged_on_thirteenth": true,
+        "extra_months": true
       }
     ]
   },
@@ -15750,7 +15845,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "09b6371e7527dc7f1c2ec14304764ed979adaef049ff38db77325326f04ab58e",
+    "source_hash": "59626394607c28ebab8d23a45d371b4f262fbb619028b6e2f1d9d2da4800046e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17327,6 +17422,32 @@
             "review_id": "2026-12-27-gpt-6-sol-supplementary-hours"
           }
         }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+            "published_on": "2025-07-14"
+          },
+          "page": "99-100",
+          "section": "Art. 38 c. 16(e)",
+          "quote": "In alternativa al compenso per lavoro supplementare la lavoratrice/lavoratore può optare per fruire di permessi a recupero secondo il meccanismo della banca delle ore di cui all’art. 114 del presente contratto"
+        },
+        "transformation": "Part-time supplementary hours elected for rest are banked at one hour per hour worked, with no immediate cash premium. This rule does not settle hours on exit.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-28T20:43:36+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T20:43:36+01:00",
+          "review_id": "2026-12-28-gpt-6-sol-time-bank-choice"
+        }
       }
     },
     "absence_rules": {
@@ -17596,7 +17717,36 @@
       "first_year_disabled_minimum": [
         "12",
         "6"
-      ]
+      ],
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "individual_deadline": true,
+        "individual_deadline_provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+              "published_on": "2025-07-14"
+            },
+            "page": "269-270",
+            "section": "Art. 114 cc. 8-10",
+            "quote": "Resta fermo che il recupero dovrà comunque essere effettuato non oltre 24 mesi dal predetto espletamento. Trascorso tale termine l’impresa, nei successivi 6 mesi, fisserà - previo accordo con la lavoratrice/lavoratore - il recupero delle ore relative a prestazioni rese in aggiunta al normale orario di lavoro, confluite in banca ore e non fruite."
+          },
+          "transformation": "Keep each banked hour in a distinct banca_ore bucket; no incorrect end-of-calendar-year payout. The 24-month plus 6-month individual deadline and the termination or elective long-absence cashout remain absent.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T20:58:42+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T20:58:42+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-time-bank-choice"
+          }
+        }
+      }
     },
     "leave_rules_by_category": {
       "quadro": {
@@ -21624,6 +21774,49 @@
           }
         }
       ]
+    },
+    "commission_levels": {
+      "levels": [
+        "QD4",
+        "QD3",
+        "QD2",
+        "QD1",
+        "3A4",
+        "3A3",
+        "3A2",
+        "3A1",
+        "1e2A"
+      ],
+      "role": "acri_1999",
+      "runs": [
+        "thirteenth"
+      ],
+      "flat_mission_share": "0.4",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-221747",
+            "title": "Signed ABI coordinated CCNL, 14 July 2025",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+            "published_on": "2025-07-14"
+          },
+          "page": "129",
+          "section": "Art. 51 c. 4",
+          "quote": "nei confronti del personale già destinatario dei contratti collettivi ACRI in servizio al 1° novembre 1999, gli eventuali compensi percentuali saranno computati sulla media degli ultimi dodici mesi (dal 1° dicembre dell’anno precedente al 30 novembre dell’anno in corso), mentre le diarie forfettizzate in via mensile o per periodi maggiori saranno computate nella misura del 40%."
+        },
+        "transformation": "The employer certifies the 1999 ACRI cohort with Employment.roles, the December-to-November monthly mean of percentage compensation and the monthly flat mission rate. Add the mean plus 40% of flat missions to the thirteenth only.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-28T20:50:09+01:00",
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T20:50:09+01:00",
+          "review_id": "2026-12-28-gpt-6-sol-acri-thirteenth"
+        }
+      }
     }
   },
   "verification": {
@@ -25869,6 +26062,168 @@
         ],
         "findings": [
           "Art. 107(1-5), pp. 253-254 preserves count in listed promotions, else nearest total amount in the new grade, with excess preserved as an absorbable personal amount."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-seven-solidarity_contribution_ten_euro_2023",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Renewal art. 22 cc. 2-3, signed PDF p. 46, compared 2026-12-28T20:51:39+01:00.",
+        "checked": [
+          "census.solidarity_contribution_ten_euro_2023",
+          "parameters.health_funds"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull’importo della tredicesima mensilità",
+          "Renewal art. 22(2-3), p. 46: EUR 10 withheld in the December payroll paying the thirteenth; EUR 10 employer match, with explicit worker opt-out."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-seven-solidarity_fund_employer_additional_contribution",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Renewal art. 6 c. 1(b), signed PDF p. 14, compared 2026-12-28T20:51:39+01:00.",
+        "checked": [
+          "census.solidarity_fund_employer_additional_contribution",
+          "parameters.solidarity_fund"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022",
+            "sha256": "144b070a9c43abad31923ad7932a6cf39dd5c1cd591138546b15b87059e096d2"
+          }
+        ],
+        "findings": [
+          "un contributo addizionale, a carico del datore di lavoro, in caso di fruizione delle prestazioni di cui all’art. 5, comma 1, lettera a) punto 2 nella misura non inferiore all’1,5%, calcolato in rapporto alle retribuzioni perse",
+          "Renewal art. 6(1)(b), p. 14: a certified qualifying suspension supplies lost wages; the employer pays 1.5%, EUR 15 per EUR 1,000 lost."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-seven-thirteenth_month_acri_1999_components",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 51 c. 4, signed PDF p. 129, compared 2026-12-28T20:51:39+01:00.",
+        "checked": [
+          "census.thirteenth_month_acri_1999_components",
+          "work_rules.commission_levels"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "gli eventuali compensi percentuali saranno computati sulla media degli ultimi dodici mesi; mentre le diarie forfettizzate in via mensile o per periodi maggiori saranno computate nella misura del 40%",
+          "Art. 51(4), p. 129: certified 1999 ACRI cohort takes the December-to-November percentage average plus 40% of flat monthly missions in the thirteenth."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-seven-time_bank_exit_absence_cashout",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 114 c. 10, signed PDF p. 270, compared 2026-12-28T20:51:39+01:00.",
+        "checked": [
+          "census.time_bank_exit_absence_cashout",
+          "work_rules.leave_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Tale compenso viene riconosciuto, altresì, nei casi di cessazione del rapporto, per le prestazioni aggiuntive non recuperate",
+          "Art. 114(10), p. 270: EUR 33.46 for two unspent 3A1 weekday hours; tracked bank lacks exit and elective long-absence cashout.",
+          "The bank now records the hours, but no termination or prolonged-absence payment uses the balance."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-seven-time_bank_part_time_supplementary_choice",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 38 c. 16(e), signed PDF p. 99, compared 2026-12-28T20:51:39+01:00.",
+        "checked": [
+          "census.time_bank_part_time_supplementary_choice",
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.leave_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "In alternativa al compenso per lavoro supplementare la lavoratrice/lavoratore può optare per fruire di permessi a recupero secondo il meccanismo della banca delle ore",
+          "Art. 38(16)(e), pp. 99-100: two supplementary hours elected for rest bank two hours and pay EUR 0 instead of EUR 26.76.",
+          "Art. 114(8-10), pp. 269-270: the bank records two hours of individual compensatory rest without an artificial year-end cashout."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-seven-travel_allowance_legacy_first_area",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 100 norma di raccordo cc. 1, 5, signed PDF p. 243, compared 2026-12-28T20:51:39+01:00.",
+        "checked": [
+          "census.travel_allowance_legacy_first_area"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "a far tempo dal 1°gennaio 2020, di unificare la 1a e la 2a area professionale; già inquadrati al 31 dicembre 2019 nel 3° livello retributivo della 2a area professionale",
+          "Art. 100(1,5), pp. 243-244: \"a far tempo dal 1°gennaio 2020, di unificare la 1a e la 2a area professionale\"; first-area classification last possible 31 December 2019. Only former 2a area level 3 retains old annex 7."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-seven-working_time_complementary_post_2012",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 3 c. 2, signed PDF p. 11, compared 2026-12-28T20:51:39+01:00.",
+        "checked": [
+          "census.working_time_complementary_post_2012"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "39 ore e 30 minuti a far tempo dal 1° luglio 2024; riduzione dell’orario di lavoro di 2 ore e 30 minuti per il numero delle settimane effettivamente lavorate nell’anno",
+          "Art. 3(2), pp. 11-12: 39h30 works; EUR 133.82 per four worked weeks at 3A1 lacks 2h30 per-week leave credit for reassigned staff."
         ],
         "outcome": "flagged"
       }

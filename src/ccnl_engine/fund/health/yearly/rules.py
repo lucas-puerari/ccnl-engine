@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.employment.period.causes import TerminationCause
+from ccnl_engine.run.types import RunKind
 from ccnl_engine.types import present
 
 if TYPE_CHECKING:
@@ -69,6 +70,8 @@ def yearly_share(fund: ContractualFund, ctx: RunContext) -> Decimal | None:
     charged = fund.charged_on(day)
     if charged is None:
         return None
+    if fund.charged_on_thirteenth and charged:
+        charged = ctx.run_kind is RunKind.THIRTEENTH
     given = fund.late_entry_whole and fund.code in (
         ctx.request.funds_paid_this_year or ()
     )

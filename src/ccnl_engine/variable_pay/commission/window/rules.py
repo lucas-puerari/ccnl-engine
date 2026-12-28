@@ -221,6 +221,9 @@ def check_commission(ccnl: CCNL, request: PeriodCalculationRequest) -> None:
         read = {_AVERAGE} if any(_by_role(ccnl, request, w) for w in extra) else set()
     if _has_annual_floor(ccnl, request):
         read.add("year_average")
+    own = _levels(ccnl, request)
+    if own is not None and own.flat_mission_share is not None:
+        read.add("flat_mission_monthly")
     for field in fields(facts):
         if field.name in read or field.name == "fixed_part":
             continue

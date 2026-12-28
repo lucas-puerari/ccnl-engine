@@ -29,6 +29,8 @@ class CommissionLevels(BaseModel):
             tredicesima only, art. 5 giving the 14th its own base), and
             ``leave`` for the ferie taken or left at the end (Chimica, Appendix
             3, art. 31: "per ferie e 13a mensilità").
+        flat_mission_share: Portion of the caller-stated monthly flat mission
+            allowance entering the thirteenth (ABI ACRI legacy, art. 51 c. 4).
         provenance: The CCNL clause.
     """
 
@@ -39,6 +41,9 @@ class CommissionLevels(BaseModel):
     runs: tuple[Literal["thirteenth", "fourteenth", "leave"], ...] = (
         "thirteenth",
         "fourteenth",
+    )
+    flat_mission_share: Decimal | None = Field(
+        default=None, ge=Decimal(0), le=Decimal(1)
     )
     provenance: RuleProvenance
 

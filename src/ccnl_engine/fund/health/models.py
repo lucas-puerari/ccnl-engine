@@ -158,6 +158,10 @@ class ContractualFund(FundScope):
             to pay its worker share (``Employment.fund_opt_ins``; Alimentari art.
             74 quater, FASA from 1 June 2029); also a fund joined unless waived in
             writing (FIA, art. 42): who has not waived it is named.
+        default_opt_in: Treat an unstated worker choice as participation;
+            an explicitly empty ``fund_opt_ins`` records a withdrawal (ABI art. 22).
+        charged_on_thirteenth: A yearly amount due only on the separate
+            thirteenth run, not the regular December payroll (ABI art. 22).
         suspended_in_unpaid_leave: Whether a month of unpaid leave owes it none.
         provenance: Source of the clause.
     """
@@ -210,6 +214,8 @@ class ContractualFund(FundScope):
     first_year_whole_from: date | None = None
     welfare: bool = False
     opt_in_from: date | None = None
+    default_opt_in: bool = False
+    charged_on_thirteenth: bool = False
     suspended_in_unpaid_leave: bool = False
     provenance: RuleProvenance
 

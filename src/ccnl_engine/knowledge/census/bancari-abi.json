@@ -2667,11 +2667,13 @@
         "section": "Renewal art. 22 cc. 2-3, signed PDF p. 46"
       },
       "discriminant": "ten_euro_2023",
-      "rule": "ccnl/bancari-abi:solidarity_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.health_funds",
       "calculation": "solidarity_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Renewal art. 22(2-3), p. 46: EUR 10 employee deduction from thirteenth and EUR 10 employer match remain untested."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_prosolidar_text.py::test_annual_match_is_withheld_only_in_december_unless_worker_opts_out"
+      ],
+      "remediation": "Renewal art. 22(2-3), p. 46: EUR 10 withheld in the December payroll paying the thirteenth; EUR 10 employer match, with explicit worker opt-out."
     },
     {
       "id": "solidarity_fund_employee_contribution",
@@ -2696,14 +2698,16 @@
       "variant": "employer_additional_contribution",
       "source": {
         "document_id": "cnel-173022",
-        "section": "Art. 6 Finanziamento c. 1, signed renewal PDF p. 14"
+        "section": "Renewal art. 6 c. 1(b), signed PDF p. 14"
       },
       "discriminant": "employer_additional_contribution",
-      "rule": "ccnl/bancari-abi:solidarity_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.solidarity_fund",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Renewal art. 6(1), p. 14: employer additional 1.5% of lost wages needs a suspension scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_additional_fund_text.py::test_qualifying_suspension_contribution_uses_lost_wages_not_salary"
+      ],
+      "remediation": "Renewal art. 6(1)(b), p. 14: a certified qualifying suspension supplies lost wages; the employer pays 1.5%, EUR 15 per EUR 1,000 lost."
     },
     {
       "id": "solidarity_fund_employer_ordinary_contribution",
@@ -3343,15 +3347,17 @@
       "institute": "thirteenth_month",
       "variant": "acri_1999_components",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 50 comma 4, ACRI legacy percentage and flat daily allowances"
+        "document_id": "cnel-221747",
+        "section": "Art. 51 c. 4, signed PDF p. 129"
       },
       "discriminant": "acri_1999_components",
-      "rule": "ccnl/bancari-abi:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.commission_levels",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 50(4) 2019: test pre-1999 ACRI cohort with 12-month percentage average and 40% of flat mission payments."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_acri_thirteenth_text.py::test_legacy_percentage_and_flat_mission_join_only_eligible_thirteenth"
+      ],
+      "remediation": "Art. 51(4), p. 129: certified 1999 ACRI cohort takes the December-to-November percentage average plus 40% of flat monthly missions in the thirteenth."
     },
     {
       "id": "thirteenth_month_all",
@@ -3392,30 +3398,32 @@
       "institute": "time_bank",
       "variant": "exit_absence_cashout",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 110 comma 10, banked hours upon prolonged absence or termination"
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 10, signed PDF p. 270"
       },
       "discriminant": "exit_absence_cashout",
       "rule": "ccnl/bancari-abi:time_bank",
       "calculation": "time_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 110(10) 2019: banked hours left on termination or elected cash after prolonged absence need payout tests."
+      "remediation": "Art. 114(10), p. 270: EUR 33.46 for two unspent 3A1 weekday hours; tracked bank lacks exit and elective long-absence cashout."
     },
     {
       "id": "time_bank_part_time_supplementary_choice",
       "institute": "time_bank",
       "variant": "part_time_supplementary_choice",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 37(2)(e), optional supplementary-hour recovery"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 16(e), signed PDF p. 99"
       },
       "discriminant": "part_time_supplementary_choice",
-      "rule": "ccnl/bancari-abi:time_bank",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bank_share",
       "calculation": "time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Offer part-time staff recovery time in lieu of supplementary-hour cash pay, crediting equivalent hours to time bank; test worker election and no double pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_time_bank_choice_text.py::test_worker_election_replaces_supplementary_cash_with_two_hours_rest"
+      ],
+      "remediation": "Art. 38(16)(e), pp. 99-100: two supplementary hours elected for rest bank two hours and pay EUR 0 instead of EUR 26.76."
     },
     {
       "id": "training_paid_hours",
@@ -3628,15 +3636,15 @@
       "institute": "travel_allowance",
       "variant": "legacy_first_area",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "2015 ABI allegato 7"
+        "document_id": "cnel-221747",
+        "section": "Art. 100 norma di raccordo cc. 1, 5, signed PDF p. 243"
       },
       "discriminant": "legacy_first_area",
       "rule": "ccnl/bancari-abi:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Determine whether pre-2020 first-area grandfathering retains city-class EUR 58.88–76.53; add eligibility and tests if applicable."
+      "remediation": "Art. 100(1,5), pp. 243-244: \"a far tempo dal 1°gennaio 2020, di unificare la 1a e la 2a area professionale\"; first-area classification last possible 31 December 2019. Only former 2a area level 3 retains old annex 7."
     },
     {
       "id": "underground_allowance_annex_amount",
@@ -3889,15 +3897,15 @@
       "institute": "working_time",
       "variant": "complementary_post_2012",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 3 c. 2, signed PDF p. 11"
       },
       "discriminant": "complementary_post_2012",
       "rule": "ccnl/bancari-abi:working_time",
       "calculation": "working_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement complementary employee 39h30 weekly schedule and annual reduction accrual; test."
+      "remediation": "Art. 3(2), pp. 11-12: 39h30 works; EUR 133.82 per four worked weeks at 3A1 lacks 2h30 per-week leave credit for reassigned staff."
     },
     {
       "id": "working_time_multiperiod",
