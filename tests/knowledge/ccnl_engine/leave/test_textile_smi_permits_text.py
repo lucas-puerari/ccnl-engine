@@ -66,6 +66,18 @@ def test_six_by_six_has_twenty_four_rol_hours() -> None:
     assert _hours(week=36)[LeaveBucket.ROL] == Decimal(24)
 
 
+def test_no_national_rol_cashout_without_a_company_agreement() -> None:
+    """Art. 33 p. 52: company-defined modalities, not automatic cash in December."""
+    result = regular_period(
+        ccnl_id="tessile-smi", level_code="3", year=2026, month=12
+    )
+    assert all("permit_monetised" not in i.item_id for i in result.pay_items)
+    assert all(
+        not (i.kind == "leave_settlement_item" and "rol" in i.item_id)
+        for i in result.pay_items
+    )
+
+
 def test_six_by_six_retains_the_forty_hour_weekly_pay() -> None:
     """Art. 33.2.2: 36 actual hours retain the EUR 1,853.17 monthly ERN."""
     worker = Employment(

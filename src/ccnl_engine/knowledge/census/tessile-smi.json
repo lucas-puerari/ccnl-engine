@@ -65,11 +65,11 @@
         "section": "Protocollo 5 / 7"
       },
       "discriminant": "company_rol_monetisation",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company ROL cashout where negotiated; collect test."
+      "remediation": "2022 PDF p. 187: \"di monetizzare in tutto o in parte tali permessi\" is an optional company solution; no national amount/date."
     },
     {
       "id": "annual_leave_impiegati_seniority",
@@ -274,15 +274,15 @@
       "institute": "annual_leave",
       "variant": "rol_monetisation",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
-        "section": "Art. 33"
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33 4"
       },
       "discriminant": "rol_monetisation",
-      "rule": "ccnl/tessile-smi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.permits",
       "calculation": "annual_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement monetisation of unused ROL and collect a variant-specific test."
+      "remediation": "2022 PDF p. 52: \"secondo modalità e limiti definiti a livello aziendale.\" Company agreement alone sets limits; no national cashout."
     },
     {
       "id": "annual_leave_sales_reps_commission_average",
