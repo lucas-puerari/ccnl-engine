@@ -2604,6 +2604,38 @@
           "census.bilateral_alternative_full_time",
           "parameters.health_funds"
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-fund-clauses",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2018 renewal art. 17 pp. 22-23 and art. 18 p. 24; 2022 renewal art. 44 p. 7 and incorporation p. 2; 2024 FSBA regulation p. 2.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+            "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88"
+          },
+          {
+            "url": "https://www.fondofsba.it/wp-content/uploads/2024/11/Regolamento_FSBA_11_09_2024.pdf",
+            "sha256": "c345db470ee7a3427e302419a59ed5ce0733502b6a597c9f46fd5df37944b3db"
+          }
+        ],
+        "findings": [
+          "Art. 17 pp. 22-23: both safety refunds credit employers after applications, not workers in a payslip. Historical FSBA 0.45% plus 0.15% is superseded by the 2023 regulation; the EUR 7.65 EBNA quota by the incorporated 2021 accord. The full-quota condition does not restore the superseded rate.",
+          "Art. 18 p. 24: lost SAN.ARTI. benefits and damages depend on actual harm, not a standard wage item.",
+          "2022 art. 44 p. 7: two EUR 75 installments in July and October; 70% gives EUR 52.50 per installment for apprentices. The existing row now cites both dates and the apprentice wording."
+        ],
+        "checked": [
+          "census.una_tantum_2022",
+          "parameters.solidarity_funds"
+        ]
       }
     ]
   },
@@ -9908,7 +9940,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "99a1401a8b1cf8efd6c55c2e55da4b0df3f2be49f02308c757f5fb4525d70d45",
+    "source_hash": "a8f0ae7442fe6fe145354cb6690f3c06e89ad8c00ffc2d8e99a25ff74719632c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

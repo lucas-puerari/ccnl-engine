@@ -5,6 +5,8 @@ July and October 2022, at 70% for an apprentice; 2018 PDF pp. 26-27
 likewise grants EUR 150, paid April and July 2018. Both exclude TFR.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -74,6 +76,14 @@ def test_2022_one_off_wood_and_stone() -> None:
         assert _paid(2022, 6, sector, level) == Decimal(0)
         assert _paid(2022, 7, sector, level, apprentice=True) == Decimal("52.50")
         assert _paid(2022, 7, sector, level, start=date(2022, 4, 30)) == Decimal("1.88")
+
+
+def test_2022_apprentice_both_installments() -> None:
+    """2022 renewal p. 7: EUR 150 / 2 x 70% = EUR 52.50 each."""
+    for sector, level in (("legno", "D"), ("lapidei", "5")):
+        assert _paid(2022, 7, sector, level, apprentice=True) == Decimal("52.50")
+        assert _paid(2022, 10, sector, level, apprentice=True) == Decimal("52.50")
+        assert _paid(2022, 9, sector, level, apprentice=True) == Decimal(0)
 
 
 def test_2018_one_off_wood_and_stone() -> None:

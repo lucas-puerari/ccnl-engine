@@ -1373,7 +1373,7 @@
       "clause": "Art. 44",
       "text": 7,
       "page": 7,
-      "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.",
+      "quote": "L'importo “una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di luglio 2022, la seconda con la retribuzione del mese di ottobre 2022. Agli apprendisti in forza alla data di sottoscrizione del presente accordo sarà erogato a titolo di \"una tantum\" l'importo di cui sopra nella misura del 70% con le medesime decorrenze sopra stabilite.",
       "requirement_ids": [
         "una_tantum_2022"
       ]
@@ -1944,6 +1944,62 @@
       "page": 22,
       "quote": "Per i lavoratori part-time con orario di lavoro fino alle 20 ore settimanali la quota è ridotta del 50%.",
       "reason": "The historical EUR 125 employer contribution is replaced by the 2021 interconfederal accord incorporated by the 2022 renewal p. 2; the current EUR 11.65 monthly contribution is owed in full even for part-time workers. Neither amount is employee gross pay."
+    },
+    {
+      "institute": "bilateral_safety_refund_2018",
+      "clause": "Art. 17 comma 6",
+      "text": 6,
+      "page": 22,
+      "quote": "In caso di elezione del rappresentante interno alla sicurezza, a fronte di formale richiesta da parte dell'azienda e di invio all’Ebna della necessaria documentazione, l'importo relativo sarà riaccreditato all'azienda avente diritto.",
+      "reason": "A conditional credit from EBNA to the employer after its application and supporting documents; no employee payslip payment or deduction."
+    },
+    {
+      "institute": "fsba_2018_rate",
+      "clause": "Art. 17 comma 8 lettera f",
+      "text": 6,
+      "page": 22,
+      "quote": "FSBA0,45%+0,15% della retribuzione imponibile previdenziale.",
+      "reason": "Historical rates replaced from January 2023 by FSBA regulation art. 3: 0.60% up to 15 employees and 1.00% above, split three quarters employer and one quarter worker. Current payroll uses the later rates."
+    },
+    {
+      "institute": "fsba_2018_start_dates",
+      "clause": "Art. 17 comma 9",
+      "text": 6,
+      "page": 23,
+      "quote": "La contribuzione dello 0,45% della retribuzione imponibile previdenziale a carico dei datori di lavoro decorre dal 1° gennaio 2016, mentre l'incremento dello 0,15% della retribuzione imponibile previdenziale a carico dei lavoratori decorre dal 1° luglio 2016 o dall’effettiva operatività del Fondo, qualora questa fosse antecedente a tale data.",
+      "reason": "Historical start dates for rates superseded from January 2023 by FSBA regulation art. 3; no current-payroll rate change."
+    },
+    {
+      "institute": "fsba_2018_fixed_and_variable",
+      "clause": "Art. 17 comma 10",
+      "text": 6,
+      "page": 23,
+      "quote": "i versamenti richiamati al punto 8) saranno composti dalla somma di una cifra fissa destinata a EBNA pari a 7,65 € al mese per 12 mensilità e di una percentuale destinata a FSBA calcolata sulla retribuzione imponibile previdenziale pari allo 0,45% a carico dei datori di lavoro.",
+      "reason": "Historical EUR 7.65 employer EBNA quota superseded by the 2021 accord incorporated in the 2022 renewal p. 2 (EUR 11.65); FSBA percentages superseded from January 2023 by its regulation art. 3. No current-payroll charge at these historical rates."
+    },
+    {
+      "institute": "bilateral_2018_full_fixed_quota",
+      "clause": "Art. 17 comma 11",
+      "text": 6,
+      "page": 23,
+      "quote": "La quota di contribuzione in cifra fissa è dovuta per intero anche per i lavoratori con contratto part-time e con contratto di apprendistato.",
+      "reason": "The EUR 7.65 historical employer quota was superseded by the 2021 accord incorporated in the 2022 renewal p. 2; full EUR 11.65 is now due. Employer fund contribution is not employee gross pay."
+    },
+    {
+      "institute": "bilateral_territorial_safety_refund_2018",
+      "clause": "Art. 17 comma 12",
+      "text": 6,
+      "page": 23,
+      "quote": "In caso di elezione del rappresentante interno alla sicurezza, a fronte di formale richiesta da parte dell'azienda e di invio all'Ente Bilaterale Territorialmente competente della necessaria documentazione, l'importo relativo sarà riaccreditato all'azienda avente diritto.",
+      "reason": "Conditional credit to the employer from the territorial entity following its application; it never changes the employee payslip."
+    },
+    {
+      "institute": "sanarti_lost_benefits_liability",
+      "clause": "Art. 18",
+      "text": 6,
+      "page": 24,
+      "quote": "Pertanto l'azienda che ometta il versamento della contribuzione a SAN.ARTI. è altresì responsabile verso i lavoratori non iscritti della perdita delle relative prestazioni sanitarie, fatto salvo il risarcimento del maggior danno subito.",
+      "reason": "Liability depends on actual lost health benefits and damages, neither a fixed payslip amount nor a payroll-run event. The separate EUR 25 non-enrolment wage element remains payable."
     }
   ],
   "perimeter_verified": false,
