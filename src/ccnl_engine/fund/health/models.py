@@ -145,6 +145,7 @@ class ContractualFund(FundScope):
             ``charged_in_month`` has the year whole in that month.
         leaver_whole: Whether who leaves before it has the year whole at the end.
         prior_year_staff: Whether a worker hired in the year is left out.
+        first_day_staff: Whether only staff in force on 1 January owe the annual share.
         enrolment_twelfths: For a fund with ``charged_in_months``: a worker
             hired after 10 January owes, in the month of hiring, a twelfth for
             each month left after it and no instalment of that year; one dismissed
@@ -205,6 +206,7 @@ class ContractualFund(FundScope):
     late_entry_whole: bool = False
     leaver_whole: bool = False
     prior_year_staff: bool = False
+    first_day_staff: bool = False
     enrolment_twelfths: bool = False
     enrolment_fee: EnrolmentFee | None = None
     first_year_whole_from: date | None = None
@@ -226,6 +228,8 @@ class ContractualFund(FundScope):
             "state charged_in_month or charged_in_months": bool(months)
             and self.charged_in_month is not None,
             "prior_year_staff needs a fund charged yearly": self.prior_year_staff
+            and not yearly,
+            "first_day_staff needs a fund charged yearly": self.first_day_staff
             and not yearly,
             "first_year_whole_from is of a fund charged monthly": whole_first
             and yearly,

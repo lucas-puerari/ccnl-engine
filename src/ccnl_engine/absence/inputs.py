@@ -52,7 +52,7 @@ class AbsenceEvent:
     Attributes:
         event_date: Start date (or sole date) of the absence.
         hours: Number of absent hours.  Must be > 0.
-        hourly_rate: Rate at which the pay is deducted in EUR, above 0;
+        hourly_rate: Rate at which the pay is deducted in EUR, nonnegative;
             reported as caller-supplied.  ``None`` (the default) derives the
             deduction from the CCNL when it is sourced: ``working_days`` at
             the daily quota of a CCNL with a daily divisor, ``hours`` without
@@ -143,7 +143,7 @@ class AbsenceEvent:
             self.hourly_rate,
             "AbsenceEvent.hourly_rate",
             feature=feature,
-            positive=True,
+            minimum=Decimal(0),
             optional=True,
         )
         require_date(

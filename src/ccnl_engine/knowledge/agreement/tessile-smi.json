@@ -623,6 +623,69 @@
             "review_id": "2026-12-28-ai-tessile-art80-funds"
           }
         }
+      },
+      {
+        "code": "ente_bilaterale_moda",
+        "description": "Annual bilateral sector fund for permanent staff in force on 1 January",
+        "permanent_only": true,
+        "first_day_staff": true,
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "1"
+            }
+          ]
+        },
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "5.00"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "1.00"
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-src-58c099d2",
+              "title": "SMI renewal signed 11 November 2024",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+              "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+            },
+            "page": "39",
+            "section": "Protocollo 12",
+            "quote": "a decorrere dall'anno 2026 viene istituito un contributo annuale per addetto a tempo indeterminato in forza alla data del 1° gennaio di ogni anno pari a 6,00 euro, di cui 5,00 euro a carico dell'azienda e 1,00 euro a carico del lavoratore"
+          },
+          "transformation": "Employer names the bilateral fund; annual EUR 5 employer and EUR 1 worker shares are charged in January to permanent staff employed on 1 January.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+            "effective_from": "2026-01-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T23:10:53.069224+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-textile-six-bilateral-fund"
+          }
+        }
       }
     ],
     "home_work": {
@@ -10102,7 +10165,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "59c5fac02a2d608886ed9ec78368eb93bb0db936ca0864bc3cffcb27a473fe24",
+    "source_hash": "4b9a38306979a28250342f5285d6f11511de54220e35357ace4a108c3681cc6a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10844,6 +10907,370 @@
               "review_id": "2026-12-28-ai-tessile-flex-urgent"
             }
           }
+        },
+        {
+          "code": "OT_UNMEASURED_OT_DIURNO",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
+        },
+        {
+          "code": "OT_UNMEASURED_OT_DIURNO_EXTRA",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "hour_threshold_per_week": "45",
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
+        },
+        {
+          "code": "OT_UNMEASURED_OT_NOTTURNO",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
+        },
+        {
+          "code": "OT_UNMEASURED_OT_FESTIVO",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
+        },
+        {
+          "code": "OT_UNMEASURED_OT_NOTTURNO_FESTIVO",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
+        },
+        {
+          "code": "OT_UNMEASURED_OT_FLEX_12",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
+        },
+        {
+          "code": "OT_UNMEASURED_OT_FLEX_15",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale"
+          ],
+          "hour_threshold_per_year": 48,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
+        },
+        {
+          "code": "OT_UNMEASURED_OT_FLEX_21",
+          "description": "Unmeasured telework: no overtime compensation",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale_improvviso"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "64",
+              "section": "Art. 42 6",
+              "quote": "Ai lavoratori in regime di telelavoro, la cui prestazione non è misurata o predeterminata, non si applica la disciplina contrattuale relativa a straordinario, ROL, lavoro festivo e notturno. In caso contrario, troveranno applicazione le disposizioni contrattuali riferite a tali istituti."
+            },
+            "transformation": "The caller states the unmeasured teleworker role; no overtime hourly share or premium is paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-unmeasured-telework"
+            }
+          },
+          "role": "teleworker_unmeasured",
+          "hour_paid": false
         }
       ],
       "hourly_base_provenance": {
@@ -11654,6 +12081,72 @@
               "verified_at": "2026-12-28T17:01:39+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-interruption-operai"
+            }
+          }
+        },
+        {
+          "reason": "marrow_donor_testing",
+          "shares": [
+            {
+              "valid_from": "2022-01-31",
+              "share": "1"
+            }
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "74",
+              "section": "Art. 55",
+              "quote": "Al lavoratore donatore di midollo osseo saranno riconosciuti permessi retribuiti nella misura necessaria all’effettuazione del ciclo di analisi finalizzate ad accertarne l’idoneità alla donazione."
+            },
+            "transformation": "A certified testing absence retains all ordinary pay; the caller states its hours and reason.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-marrow-leave"
+            }
+          }
+        },
+        {
+          "reason": "parental_leave_tfr_only",
+          "suspends_accrual": true,
+          "tfr_accrues": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "75",
+              "section": "Art. 56",
+              "quote": "I periodi di congedo parentale, comunque fruiti su base oraria, giornaliera o continuativa, non sono utili ai fini della maturazione di tutti gli istituti legali e contrattuali, ad eccezione del TFR."
+            },
+            "transformation": "A parental absence stated as AbsenceEvent with no pay due suspends indirect accrual but retains the TFR base of the deducted pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T23:10:53.069224+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T23:10:53.069224+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-six-parental-tfr"
             }
           }
         }
@@ -18224,6 +18717,116 @@
         ],
         "checked": [
           "census.base_salary_indirect_pay_basis"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-six-bilateral-fund",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:10:53.069224+01:00 signed clause review: bilateral-fund",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Protocollo 12 p. 39: EUR 6 per permanent worker in force on 1 January from 2026; EUR 5 employer and EUR 1 worker; payment timing left to the founding agreement, January is the annual payroll accrual."
+        ],
+        "checked": [
+          "parameters.health_funds",
+          "census.bilateral_fund_moda_2026"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-six-marrow-leave",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:10:53.069224+01:00 signed clause review: marrow-leave",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 55 p. 74: necessary donor eligibility testing leave is paid in full, duration is an input."
+        ],
+        "checked": [
+          "work_rules.absence_rules",
+          "census.leave_marrow_donor"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-six-maternity-cohorts",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:10:53.069224+01:00 signed clause review: maternity-cohorts",
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Arts. 102 and 112, pp. 103-104, 108-109: 27% of monthly pay in month six for workers already employed on 1 July 1995; cohort can still be employed. No cohort-qualified additional gross maternity payment is modeled."
+        ],
+        "checked": [
+          "census.maternity_impiegati_cohort_1995_27",
+          "census.maternity_intermedi_cohort_1995_27"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-six-unmeasured-telework",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:10:53.069224+01:00 signed clause review: unmeasured-telework",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 42(6) p. 64: unmeasured teleworkers receive no contractual overtime payment."
+        ],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands",
+          "census.overtime_teleworker_unmeasured_zero"
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-textile-six-parental-tfr",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T23:10:53.069224+01:00 signed clause review: parental-tfr",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 56 p. 75: absence excludes other accrual but retains TFR."
+        ],
+        "checked": [
+          "work_rules.absence_rules",
+          "census.parental_leave_tfr_only_accrual"
         ]
       }
     ]

@@ -318,7 +318,7 @@
       "clause": "Protocollo 12",
       "text": 1,
       "page": 39,
-      "quote": "pari a 6,00 euro, di cui 5,00 euro a carico dell’azienda e 1,00 euro a carico del lavoratore",
+      "quote": "a decorrere dall'anno 2026 viene istituito un contributo annuale per addetto a tempo indeterminato in forza alla data del 1° gennaio di ogni anno pari a 6,00 euro, di cui 5,00 euro a carico dell'azienda e 1,00 euro a carico del lavoratore",
       "requirement_ids": [
         "bilateral_fund_moda_2026"
       ]
@@ -538,7 +538,7 @@
       "clause": "Art. 55",
       "text": 0,
       "page": 74,
-      "quote": "permessi retribuiti nella misura",
+      "quote": "Al lavoratore donatore di midollo osseo saranno riconosciuti permessi retribuiti nella misura necessaria all’effettuazione del ciclo di analisi finalizzate ad accertarne l’idoneità alla donazione.",
       "requirement_ids": [
         "leave_marrow_donor"
       ]

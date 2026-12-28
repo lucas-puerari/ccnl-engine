@@ -517,9 +517,11 @@
       "discriminant": "moda_2026",
       "rule": "ccnl/tessile-smi:bilateral_fund",
       "calculation": "bilateral_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 5 employer and EUR 1 employee annual contribution and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_annual_bilateral_fund"
+      ],
+      "remediation": "2024 Protocollo 12 p. 39: EUR 5 employer plus EUR 1 employee yearly for permanent staff in force on 1 January; charged in January."
     },
     {
       "id": "board_lodging_no_canteen_034",
@@ -846,9 +848,11 @@
       "discriminant": "marrow_donor",
       "rule": "ccnl/tessile-smi:leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid marrow donation testing leave and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_marrow_donor_testing_leave"
+      ],
+      "remediation": "2022 Art. 55 p. 74: paid permits for the necessary marrow donor eligibility tests preserve the regular monthly pay."
     },
     {
       "id": "marriage_leave_all",
@@ -898,7 +902,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement pre-July 1995 impiegati sixth month 27 percent and collect a variant-specific test."
+      "remediation": "EUR 500.36 in month 6 at level 3 (27% of EUR 1,853.17): in force on 1 July 1995, category and extra employer payment need cohort maternity rule."
     },
     {
       "id": "maternity_intermedi_cohort_1995_27",
@@ -913,7 +917,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement pre-July 1995 cohort sixth month 27% and collect a variant-specific test."
+      "remediation": "EUR 500.36 in month 6 at level 3 (27% of EUR 1,853.17): in force on 1 July 1995, category and extra employer payment need cohort maternity rule."
     },
     {
       "id": "maternity_operai_100_net",
@@ -1102,9 +1106,11 @@
       "discriminant": "teleworker_unmeasured_zero",
       "rule": "ccnl/tessile-smi:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement teleworker unmeasured hours excluded from premiums and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_unmeasured_teleworker_overtime"
+      ],
+      "remediation": "2022 Art. 42(6) p. 64: unmeasured telework excludes overtime pay, including its hourly quota."
     },
     {
       "id": "overtime_time_bank",
@@ -1235,9 +1241,11 @@
       "discriminant": "tfr_only_accrual",
       "rule": "ccnl/tessile-smi:parental_leave",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental absence accrues TFR but no other contract accrual and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_parental_absence_keeps_tfr_alone"
+      ],
+      "remediation": "2022 Art. 56 p. 75: parental absence leaves only TFR accruing; named absence suspends indirect accrual."
     },
     {
       "id": "part_time_elastic_extra_24",

@@ -103,6 +103,8 @@ def _staff_share(
     day = ctx.contract.tctx.competence
     if _enters_late(fund, period, day) or _leaves_before(fund, period, day):
         return Decimal(1)
+    if fund.first_day_staff and period.started_on > date(day.year, 1, 1):
+        return Decimal(0)
     if fund.prior_year_staff and period.started_on.year == day.year:
         return Decimal(0)
     return share
