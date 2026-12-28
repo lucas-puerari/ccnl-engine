@@ -23,7 +23,10 @@ def test_the_quotas_add_up(monkeypatch: pytest.MonkeyPatch) -> None:
     )
     run = cast(
         "RunContext",
-        SimpleNamespace(contract=contract, request=SimpleNamespace(events=("e",))),
+        SimpleNamespace(
+            contract=contract,
+            request=SimpleNamespace(events=("e",), solidarity_lost_tfr_pay=None),
+        ),
     )
     seen: list[object] = []
 

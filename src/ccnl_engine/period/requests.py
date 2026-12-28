@@ -256,6 +256,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         )
         for name in (
             "hourly_pay_elements",
+            "solidarity_lost_tfr_pay",
             "holiday_company_offset",
             "una_tantum_reduced_months",
             "elastic_clause_allowance",
