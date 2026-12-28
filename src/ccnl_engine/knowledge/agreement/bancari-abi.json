@@ -152,7 +152,7 @@
       },
       {
         "kind": "source",
-        "text": "Art. 90, signed coordinated PDF pp. 219-220, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Per i quadri direttivi: - stipendio; - tutti gli emolumenti costitutivi del trattamento economico aventi carattere continuativo'; 'La base di calcolo di cui all'art. 86, comma 6, del ccnl 19 dicembre 2019 trova applicazione sino al 30 giugno 2023.' Annex 2 p. 296: 'QD 3° Livello 4.396,88'; '3a Area 1° Livello 2.742,34'. Transformation: use full March 2026 monthly stipendio for ordinary TFR, 1/13.5 less 0.5 percent statutory contribution; QD3 accrues EUR 303.70, 3A1 EUR 189.43. Employer-stated continuous pay is additionally TFR-relevant. Expense exclusion is still open because an excluded EUR 60 individual element incorrectly reduces TFR by EUR 0.30."
+        "text": "Art. 90, signed coordinated PDF pp. 219-220, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Per i quadri direttivi: - stipendio; - tutti gli emolumenti costitutivi del trattamento economico aventi carattere continuativo'; 'La base di calcolo di cui all'art. 86, comma 6, del ccnl 19 dicembre 2019 trova applicazione sino al 30 giugno 2023.' Annex 2 p. 296: 'QD 3° Livello 4.396,88'; '3a Area 1° Livello 2.742,34'. Transformation: use full March 2026 monthly stipendio for ordinary TFR, 1/13.5 less 0.5 percent statutory contribution; QD3 accrues EUR 303.70, 3A1 EUR 189.43. Employer-stated continuous pay is additionally TFR-relevant. An excluded EUR 60 individual element does not enter the TFR quota, but raises the separate statutory 0.50% IVS deduction by EUR 0.30; this is not an art. 90 base error. Employer pension contributions remain to be tested."
       },
       {
         "kind": "info",
@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "3c1e096f5fbff2b2cb5b9062043fe599c89ea5cf0b22af45938a51a78c0be313",
+    "source_hash": "1d6da6c2dc3abefec0a8dfedd39ba2d79b228866d9d42c1704528b33cf1dc270",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21063,6 +21063,27 @@
           "A EUR 6000 foregone notice exceeds EUR 4500 total extraordinary fund allowances by EUR 1500 payable by the employer only after a formal waiver."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-tfr-ivs-distinction",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.21"
+        ],
+        "scope": "Compared the TFR quota and separate IVS deduction against signed art. 90 pp. 219-220 and Annex 2 p. 296 at 2026-12-28T16:59:21+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "The EUR 60 excluded element does not enter the art. 90 quota; its EUR 0.30 effect arises solely from the separate 0.50% IVS deduction on contributory wages. Do not silently exempt it from IVS."
+        ],
+        "outcome": "corrected"
       }
     ]
   }
