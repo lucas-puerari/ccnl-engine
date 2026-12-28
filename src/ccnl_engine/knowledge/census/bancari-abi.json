@@ -1228,11 +1228,16 @@
         "section": "Annex 3"
       },
       "discriminant": "annex_night_shift",
-      "rule": "ccnl/bancari-abi:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 30.68 per night with half when up to two hours. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-short]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-full]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
+      ],
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
     },
     {
       "id": "night_work_auxiliary_overnight",
@@ -1303,11 +1308,16 @@
         "section": "Art. 110 comma 6"
       },
       "discriminant": "night_shift",
-      "rule": "ccnl/bancari-abi:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay Annex 3 night shift allowance full or half by two-hour boundary. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-short]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-full]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
+      ],
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
     },
     {
       "id": "night_work_quadri_shift",
@@ -1318,11 +1328,16 @@
         "section": "Art. 96 comma 6"
       },
       "discriminant": "quadri_shift",
-      "rule": "ccnl/bancari-abi:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay Annex 3 per-night shift allowance, halve for up to two hours. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-short]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[area-full]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-short]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_night_shifts_text.py::test_the_night_turn_in_its_own_tier[quadro-full]"
+      ],
+      "remediation": "Employer must set NightShiftEvent.service to abi_night_short for <=2 hours or abi_night_full for >2; tests do not reject a misclassified event."
     },
     {
       "id": "on_call_standby",
