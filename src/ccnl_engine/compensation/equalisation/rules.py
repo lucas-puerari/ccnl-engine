@@ -28,7 +28,7 @@ taxed with the run as income of its year, out of the TFR base.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -40,6 +40,7 @@ from ccnl_engine.compensation.equalisation.ratei import (
 from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.compensation.individual.rules import monthly_on
 from ccnl_engine.compensation.seasonal.rules import seasonal_business
+from ccnl_engine.compensation.una_tantum.rules import _months
 from ccnl_engine.employer.option.models import (
     GUARANTEE,
     GUARANTEE_CASH,
@@ -159,6 +160,27 @@ def _amount(
         return Decimal(0)
     scale = share * (_ratio(request) if element.part_time_proportional else 1)
     owed = yearly * scale
+    if element.second_level_difference:
+        start = date(request.period_id.year - 1, element.reference_from_month or 1, 1)
+        end = date(request.period_id.year, element.paid_in_month or 1, 1) - timedelta(
+            days=1
+        )
+        period = request.employment_period
+        if period is not None:
+            start = max(start, period.started_on)
+            end = min(end, period.ended_on or end)
+        other = Decimal(0)
+        for year, month in _months(start, end, element.month_min_days):
+            day = date(year, month, 1)
+            other += sum(
+                (
+                    e.monthly
+                    for e in request.employer.second_level_elements
+                    if e.applies_to(request.level_code, day)
+                ),
+                Decimal(0),
+            ) * _ratio(request)
+        return money(max(owed - other, Decimal(0)))
     if not element.deduct_individual:
         return money(owed)
     above = request.prior_year.pay_above_ccnl
@@ -209,7 +231,11 @@ def equalisation_outcome(
         )
         if not amount:
             continue
-        if premium is None:
+        if premium is None or (
+            element.second_level_difference
+            and premium
+            and not request.employer.second_level_elements
+        ):
             unknowns.append(element.code)
             continue
         events.append(
@@ -243,15 +269,19 @@ def owed_elements(
         second-level bargaining in their year; none a seasonal business
         owes only by an agreement it does not state.
     """
-    if request.employer.second_level_premium:
-        return ()
     return tuple(
         element
         for element in elements_of(ccnl)
-        if _pays(element, request, kind)
+        if (
+            element.second_level_difference or not request.employer.second_level_premium
+        )
+        and _pays(element, request, kind)
         and not _left_to_agreements(element, request, ccnl)
-        and not bargained_in(
-            request, request.period_id.year - element.bargaining_year_before
+        and (
+            element.second_level_difference
+            or not bargained_in(
+                request, request.period_id.year - element.bargaining_year_before
+            )
         )
     )
 

@@ -10,7 +10,7 @@ employment of that year less the unpaid absence days over its days.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -42,12 +42,25 @@ def served(element: EqualisationElement, request: PeriodCalculationRequest) -> D
     january = date(year, 1, 1)
     if period is None or not _eligible(element, period, request, january):
         return _ZERO
-    if period.ended_on is not None and period.ended_on < january:
+    if (
+        element.reference_from_month is None
+        and period.ended_on is not None
+        and period.ended_on < january
+    ):
         return _ZERO
     reference = year - element.reference_year_before
-    first = max(period.started_on, date(reference, 1, 1))
-    last = date(reference, 12, 31)
-    if not element.reference_year_before and period.ended_on is not None:
+    first = max(
+        period.started_on, date(reference, element.reference_from_month or 1, 1)
+    )
+    last = (
+        date(year, element.paid_in_month or request.period_id.month, 1)
+        - timedelta(days=1)
+        if element.reference_from_month is not None
+        else date(reference, 12, 31)
+    )
+    if (
+        not element.reference_year_before or element.reference_from_month is not None
+    ) and period.ended_on is not None:
         last = min(last, period.ended_on)
     if last < first:
         return _ZERO
@@ -74,6 +87,10 @@ def _eligible(
         before the month that pays it. An element requiring service in the
         month of payment instead checks that the period overlaps that month.
     """
+    if element.reference_from_month is not None:
+        return period.started_on <= date(
+            request.period_id.year, request.period_id.month, 1
+        )
     if element.in_service_payment_month:
         year, month = request.period_id.year, request.period_id.month
         first = date(year, month, 1)
