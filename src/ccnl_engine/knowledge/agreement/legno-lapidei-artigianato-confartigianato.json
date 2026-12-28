@@ -109,7 +109,7 @@
     "notes": [
       {
         "kind": "info",
-        "text": "PAY: one monthly amount for each level from the signed tables of 15 March 2024; monthly amounts for 174 hours (2014 text, PDF p. 20). DECLARED INPUT READING: the tables do not separately state contingenza, so treat their tabellare as the total of minimo plus contingenza when pricing art. 83/101 cash handling, but do not claim the CCNL says they were merged. If the caller has a separately documented contingenza excluded from that tabellare, its 6% must also be paid: each additional EUR 1.00 of excluded contingenza adds EUR 0.06 to the monthly allowance. The caller may set maneggio_denaro only for an impiegato whose PREVALENT duty handles cash for collections and payments with responsibility for errors including financial errors (wood art. 83 p. 68; stone art. 101 p. 74), not merely for anyone entrusted with cash. F in wood and 7 in stone classify only operai: their EUR 0 allowance placeholders cannot grant the cash role. An eligible wood D at the January 2026 tabellare EUR 1,639.71 receives EUR 98.38, or EUR 98.44 if EUR 1.00 of contingenza was separately excluded."
+        "text": "PAY: one monthly amount for each level from the signed tables of 15 March 2024; monthly amounts for 174 hours (2014 text, PDF p. 20). DECLARED INPUT READING: the tables do not separately state contingenza, so treat their tabellare as the total of minimo plus contingenza when pricing art. 83/101 cash handling, but do not claim the CCNL says they were merged. If the caller has a separately documented contingenza excluded from that tabellare, its 6% must also be paid: each additional EUR 1.00 of excluded contingenza adds EUR 0.06 to the monthly allowance. The caller may set maneggio_denaro only for an impiegato whose PREVALENT duty handles cash for collections and payments with responsibility for errors including financial errors (wood art. 83 p. 68; stone art. 101 p. 74), not merely for anyone entrusted with cash; the role is an employer-attested condition, never a reason to block an ordinary run. F in wood and 7 in stone classify only operai: their EUR 0 allowance placeholders cannot grant the cash role. An eligible wood D at the January 2026 tabellare EUR 1,639.71 receives EUR 98.38, or EUR 98.44 if EUR 1.00 of contingenza was separately excluded."
       },
       {
         "kind": "info",
@@ -2285,6 +2285,24 @@
           "coverage.notes.19",
           "coverage.notes.24"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-final-reading",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 19:24:14 +0100, compared the changed cash eligibility note, 2022 lump sum and sickness/injury transformations with the complete signed clauses in the 2014 and 2022 texts.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "Cash eligibility is employer-attested, not a blocking precondition; a short 2022 lump-sum fraction earns EUR 1.88 of one installment rather than half an installment; only operai have the four-day non-work illness carenza, while impiegati have full gross pay from day one."
+        ],
+        "checked": [
+          "coverage.notes.0",
+          "parameters.una_tantum.1.provenance.transformation",
+          "work_rules.insured_absence.injury.provenance.transformation"
+        ]
       }
     ]
   },
@@ -3290,7 +3308,7 @@
             "section": "Art. 44, una tantum",
             "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro. L'importo di una tantum verrà riconosciuto al lavoratore anche in caso di dimissioni o licenziamento."
           },
-          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2022 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 1.88 more than half of a full installment for a month with fewer than 15 days. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2022 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; the run has no one-off prior-payment input.",
+          "transformation": "The EUR 150 full-time payment is split into two EUR 75 installments in 2022 in both sectors. The apprentice receives 70%, EUR 52.50 per installment. The month losses for military service, parental leave (where named), part time and agreed work suspension are supplied by the caller. The amount is not TFR pay. DECLARED READING: the vacancy begins with the effective year of this renewal and ends the month before the first tranche; any worked fraction counts as a month (month_min_days=1), a worker-favourable interpretation worth EUR 1.88 for one credited month of ONE EUR 75 installment over 40 months, against EUR 0 if a short fraction earns no credit; half an installment is EUR 37.50. The employer advances the future installment on an exit, including a resignation or dismissal; EUR 75 at a full-time level, paid before its regular installment month. 2022 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 150.00 at a full level; the run has no one-off prior-payment input.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -9517,7 +9535,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "4f3ee933c3eaa9a14b81af27e6d84e88004040a6061d86629e59b353fb0bba75",
+    "source_hash": "81bb9aa1f4e39dfba4392b0caafa0e915f00f3197b8c4857a6c079e469fc588d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16648,7 +16666,7 @@
             "section": "Art. 49, Trattamento di malattia ed infortunio, B) Trattamento economico (Legno, arredamento e mobili; Lapidei)",
             "quote": "In caso di malattia professionale o di infortunio, le imprese garantiranno ai lavoratori assenti una integrazione della indennità percepita dall'istituto assicuratore, fino al 100% della retribuzione netta dal 1º giorno e sino a guarigione clinica."
           },
-          "transformation": "The whole net pay from the first day to the recovery, operai and impiegati, in the legno and in the lapidei (p. 49, same words), waiting days included. The clause does not say who pays or advances the INAIL part month by month; caller supplies the insurer payment and reconciles the actual payor. Occupational injury or occupational disease only: the same article treats non-work injury under the sickness rules. On EUR 100 net/day with no insurer share, the first day of a four-day wood or stone non-work illness pays EUR 0 employer carenza (rather than the occupational EUR 100). Nota 2: for the operai the ratei of the gratifica natalizia INAIL pays count in the 100%, and the gratifica is then paid whole: the whole INAIL indemnity is set against the top-up and the thirteenth accrues in full. The probation is suspended and does not take the top-up away. The 2022 text omits this paragraph; no signed 2025 renewal is supplied here, so no 2025 continuation is established by these pages.",
+          "transformation": "The whole net pay from the first day to the recovery, operai and impiegati, in the legno and in the lapidei (p. 49, same words), waiting days included. Nota 1 says the employer directly pays the integration, but does not assign advance payment of the INAIL share; caller supplies the insurer payment and reconciles its actual payor. Occupational injury or occupational disease only: the same article treats non-work injury under the sickness rules. On EUR 100 net/day with no insurer share, the first day of a four-day non-work illness pays EUR 0 employer carenza for an operaio in either sector (rather than the occupational EUR 100); an impiegato instead receives full gross pay from day one for the first six months. Nota 2: for the operai the ratei of the gratifica natalizia INAIL pays count in the 100%, and the gratifica is then paid whole: the whole INAIL indemnity is set against the top-up and the thirteenth accrues in full. The probation is suspended and does not take the top-up away. The 2022 text omits this paragraph; no signed 2025 renewal is supplied here, so no 2025 continuation is established by these pages.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
