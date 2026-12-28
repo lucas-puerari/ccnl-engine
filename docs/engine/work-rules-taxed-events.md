@@ -1,5 +1,7 @@
 # Events with their own tax
 
+Use this guide to check event-specific taxation. For example, employee INPS attributable to arrears reduces the separately taxed arrears.
+
 Fringe benefits, the pay a substitute tax takes out of the ordinary IRPEF,
 the arrears of a renewal and the TFR paid in advance. The other events are in
 [Absence and termination events](work-rules-events.md).
@@ -90,9 +92,11 @@ separate taxable and not the ordinary one: art. 51 c. 2 lett. a TUIR leaves
 the contributions paid by law out of the income, and the Certificazione Unica
 states the arrears "al netto dei contributi previdenziali e assistenziali a
 carico del dipendente" (AdE, [istruzioni CU 2026](https://www.agenziaentrate.gov.it/portale/documents/20143/9602395/CU_istr_2026_agg+24+02.pdf/4184818b-05a3-acce-5956-70811c7d2233),
-punti 511-516, p. 43). Their part is that of the arrears in the INPS base of
-the run, so the additional 1%, the IVS ceiling and a base raised to the
-minimum are shared with the other pay. The decision records it as
+punti 511-516, p. 43). The employee INPS contributions attributable to
+arrears reduce separately taxed arrears, not ordinary taxable pay. The
+calculation shares contributions across arrears and other pay in proportion
+to their INPS bases, including any minimum-base adjustment, extra 1% IVS
+and ceiling. The decision records it as
 `employee_inps`, with the `taxable`. An employer that is not a withholding
 agent withholds none (`not_withholding_agent`) and is not asked for the rate.
 

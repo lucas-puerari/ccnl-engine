@@ -786,6 +786,18 @@ def render(report: Report) -> str:
             f"impact), {report.declared_residuals} declared residuals."
         ),
         "",
+        (
+            "The census lists each contract requirement. A contract is "
+            "complete when its survey covers the signed text and every "
+            "requirement is closed. It must also have no weak payable rule, "
+            "monetary open limitation, missing input or capability the engine "
+            "cannot compute. A documented search may leave declared residuals; "
+            "those runs remain not payable. This report checks model "
+            "completeness, not whether an independent payroll matched the "
+            "output. See the [validation matrix](validation-matrix.md) for "
+            "comparisons."
+        ),
+        "",
         *_window_lines(report),
         "",
         "| CCNL | Family | Readiness | Renewal due | Census | Gaps |",
