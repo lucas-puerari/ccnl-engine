@@ -250,3 +250,5 @@ def accrual_rules(ctx: RunContext) -> tuple[Rule, ...]:
         if accrual.partial_months and rule.provenance is not None:
             rules.setdefault(rule.rule, (rule.rule, rule.provenance))
     return tuple(rules.values()) + erc_rules(ctx)
+
+# trial

@@ -265,3 +265,5 @@ def _with_sector_rules(
         update["entry_pay"] = rules.entry_pay_beside(ccnl.entry_pay)
         update["levels"] = own_levels(ccnl.levels, rules)
     return ccnl.model_copy(update=update)
+
+# trial

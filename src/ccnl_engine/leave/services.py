@@ -302,3 +302,5 @@ def _bank_payout(
     now = _settlement_terms(ctx, terms)
     then = replace(now, monthly_pay=money(now.monthly_pay + change))
     return bank_payout(account, then, ctx.request.period_id)
+
+# trial
