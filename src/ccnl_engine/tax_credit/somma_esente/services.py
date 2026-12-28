@@ -90,19 +90,17 @@ class SommaEsenteOutcome:
 
 #: Other income can only raise the reddito complessivo, so the income beyond
 #: this employment matters only while the somma esente is due.
-#: The employer counts it only when the worker declares it.
-INCOME_UNDECLARED_ISSUE = CalculationIssue(
-    code="somma_esente_income_undeclared",
+INCOME_UNKNOWN_ISSUE = CalculationIssue(
+    code="somma_esente_income_unknown",
     capability=CAPABILITY,
     message=(
         "somma_esente: the reddito complessivo of L. 207/2024 art. 1 c. 4 "
-        "includes the income beyond this employment and the worker declared "
-        "none: it is taken as zero (art. 23 cc. 2 and 4 DPR 600/1973); state "
-        "it in PeriodInput.current_year once declared"
+        "includes the income beyond this employment, which the run does not "
+        "know: state it in PeriodInput.current_year (zero included); the "
+        "amount shown is computed on this employment alone"
     ),
-    status=CalculationStatus.FINAL,
+    status=CalculationStatus.INCOMPLETE,
     fact="current_year",
-    blocks=False,
 )
 #: With employment income of other employers, or the exempt share of the
 #: impatriati and researcher regimes c. 9 counts in the reddito di lavoro
@@ -128,13 +126,13 @@ def _income_issues(
     """Return the issues of the income the somma esente was computed on.
 
     Returns:
-        Nothing when no amount is due; otherwise the undeclared other income,
+        Nothing when no amount is due; otherwise the missing current-year facts,
         or the band taken without the income of other employers.
     """
     if money(annual) <= _ZERO:
         return ()
     if facts is None or facts.tax_year != tax_year:
-        return (INCOME_UNDECLARED_ISSUE,)
+        return (INCOME_UNKNOWN_ISSUE,)
     if facts.other_employment_income > _ZERO or facts.exempt_regime_income > _ZERO:
         return (BAND_ASSUMED_ISSUE,)
     return ()

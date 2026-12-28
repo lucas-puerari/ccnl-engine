@@ -15,6 +15,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.types import validate_open_sequence
@@ -131,6 +132,8 @@ class ApprenticeshipPercentage(BaseModel):
     the older contracts (Edilizia PMI art. 94 S). ``whole_elements`` lists the
     allowances the percentage does not reduce whatever their
     ``apprenticeship_pct_relevant`` (Edilizia art. 92: provincial mensa and trasporto).
+    ``programme`` restricts this percentage track to the stated apprenticeship
+    programme; ``None`` retains the ordinary programme-independent selection.
     ``maximum_months`` is the contractual maximum, not a payroll termination date.
     ``categories`` limits the track to those, if any. ``training_months`` and
     ``suspension_extension_over_days`` date the qualified pay as in
@@ -149,6 +152,7 @@ class ApprenticeshipPercentage(BaseModel):
     objective_one: bool = False
     named_only: bool = False
     signed_before: date | None = None
+    programme: ApprenticeshipProgramme | None = None
     whole_elements: tuple[str, ...] = ()
     maximum_months: int | None = Field(default=None, ge=1)
     training_months: int | None = Field(default=None, ge=1)

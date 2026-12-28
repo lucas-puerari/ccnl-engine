@@ -141,7 +141,7 @@ def test_unknown_surtax_tables_make_the_result_not_final() -> None:
 
     assert result.assurance.calculation is CalculationStatus.INCOMPLETE
     assert result.closing_state.cash.tax.surtax == Decimal(0)
-    assert {issue.code for issue in result.issues if issue.blocks} == {
+    assert {issue.code for issue in result.issues} == {
         "regional_surtax_unknown",
         "municipal_surtax_unknown",
     }

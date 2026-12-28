@@ -54,7 +54,6 @@ from ccnl_engine.withholding.plan.services import (
     resolve_withholding_schedule,
     upcoming_recurring_gross,
 )
-from ccnl_engine.working_time.overtime.year.rules import with_year_hours
 
 if TYPE_CHECKING:
     from datetime import date
@@ -171,7 +170,6 @@ def build_context(
             worker_category,
         ),
     )
-    request = replace(request, events=with_year_hours(request, contract.ccnl))
     competence, fiscal_year = contract.tctx.competence, contract.tctx.fiscal_year
     request, contract, completed = _completed_request(request, contract)
     chain, apprenticeship = net_capped(

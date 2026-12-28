@@ -43,10 +43,9 @@ for difference in comparison.differences:
 print(f"Not compared: {', '.join(comparison.not_compared)}")
 print(f"Payable: {comparison.payable}; matches: {comparison.matches}")
 
-# A missing fact prevents comparison; never treat incomplete totals as a match.
-unknown = replace(request.facts, regione=None, comune_belfiore=None)
-missing = engine.calculate_period(replace(request, facts=unknown))
+# A missing declaration prevents comparison; never treat incomplete totals as a match.
+missing = engine.calculate_period(replace(request, current_year=None))
 assert not missing.is_payable
-print("Missing residence: comparison stopped, not payable")
+print("Missing current-year declaration: comparison stopped, not payable")
 for blocker in missing.blockers:
     print(f"  blocker {blocker.code}: {blocker.detail}")

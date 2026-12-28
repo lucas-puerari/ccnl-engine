@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from ccnl_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
@@ -33,10 +34,17 @@ def require_cohort(
     """
     if apprentice.track is not None or hired_on is None:
         return
+    if apprentice.programme in {
+        ApprenticeshipProgramme.FIRST_LEVEL,
+        ApprenticeshipProgramme.THIRD_LEVEL,
+    }:
+        # The dual cohort is resolved to the old percentage track by pay selection.
+        return
     for track in ccnl.apprenticeship:
         limit = getattr(track, "signed_before", None)
         if (
             limit is not None
+            and (getattr(track, "programme", None) in {None, apprentice.programme})
             and hired_on < limit
             and level.code in track.destination_levels
         ):

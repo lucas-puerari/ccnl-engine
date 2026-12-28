@@ -26,10 +26,11 @@ _CONTAINER = absence_is_fact("an empty container: its fields are classified")
 _CURRENT_YEAR = requires_fact(
     "family_deductions",
     "current_year",
-    FactEnforcement.NOTICED,
-    "the worker declared no income and no INPS base beyond this employment "
-    "(art. 23 cc. 2 and 4 DPR 600/1973): both are taken as zero, with a notice "
-    "on the amounts they could change",
+    _REPORTED,
+    "unknown income beyond this employment: with a dependant that gives right "
+    "to a deduction, or a somma esente due on this employment alone, the run "
+    "has a missing_fact current_year blocker; the INPS base of other "
+    "employments stays unknown unless the opening state states it",
 )
 _UNION_DUES = requires_fact(
     "union_dues", "union_dues_amount", _REPORTED, "amount of the delegation not stated"

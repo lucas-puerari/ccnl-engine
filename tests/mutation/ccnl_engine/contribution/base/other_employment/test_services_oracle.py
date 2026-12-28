@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from ccnl_engine.inputs import InpsBaseYtd, OpeningBalances
+from ccnl_engine.results import BlockerCode
 from tests.knowledge.ccnl_engine.period.builders import (
     regular_run,
 )
@@ -63,8 +64,11 @@ def _ivs(result: PeriodResult) -> dict[str, tuple[Decimal, Decimal]]:
     }
 
 
-def _undeclared_other_employers(result: PeriodResult) -> bool:
-    return any(i.fact == "other_employers" and not i.blocks for i in result.issues)
+def _missing_other_employers(result: PeriodResult) -> bool:
+    return any(
+        b.code is BlockerCode.MISSING_FACT and b.detail == "other_employers"
+        for b in result.blockers
+    )
 
 
 def test_other_employments_above_the_massimale_leave_no_ivs_base() -> None:
@@ -72,7 +76,7 @@ def test_other_employments_above_the_massimale_leave_no_ivs_base() -> None:
     result = _january(Decimal(1_000_000))
 
     assert _ivs(result) == dict.fromkeys(_IVS, (_ZERO, _ZERO))
-    assert not _undeclared_other_employers(result)
+    assert not _missing_other_employers(result)
 
 
 def test_no_other_employment_contributes_the_whole_base() -> None:
@@ -83,13 +87,13 @@ def test_no_other_employment_contributes_the_whole_base() -> None:
     assert all(
         base > _ZERO and amount > _ZERO for base, amount in _ivs(result).values()
     )
-    assert not _undeclared_other_employers(result)
+    assert not _missing_other_employers(result)
 
 
-def test_an_undeclared_base_counts_this_employment_alone() -> None:
-    """The run computes as with none stated and carries the notice."""
-    undeclared = _january(None)
+def test_an_unknown_base_blocks_and_simulates_this_employment_alone() -> None:
+    """Unknown is not zero: the run computes as if none and is not payable."""
+    unknown = _january(None)
 
-    assert _undeclared_other_employers(undeclared)
-    assert not [b for b in undeclared.blockers if b.detail == "other_employers"]
-    assert _ivs(undeclared) == _ivs(_january(_ZERO))
+    assert _missing_other_employers(unknown)
+    assert not unknown.is_payable
+    assert _ivs(unknown) == _ivs(_january(_ZERO))

@@ -31,6 +31,7 @@ _ENGINE = PayrollEngine.bundled()
 _ALL = (
     UnresolvedRequirement("addizionale_regionale", "facts.regione"),
     UnresolvedRequirement("addizionale_comunale", "facts.comune_belfiore"),
+    UnresolvedRequirement("family_deductions", "facts.family_composition"),
 )
 _ENDS_IN_SEPTEMBER = replace(
     CONCIA_D2, employment_period=EmploymentPeriod(date(2026, 1, 1), date(2026, 9, 20))
@@ -53,7 +54,7 @@ def _year(
 
 @pytest.mark.parametrize("ends_in_september", [False, True])
 def test_every_run_requires_the_unknown_facts(ends_in_september: bool) -> None:
-    """Regular, thirteenth and closing runs each name the two facts."""
+    """Regular, thirteenth and closing runs each name the three facts."""
     runs = _year(unknown=True, ends_in_september=ends_in_september)
     kinds = {r.run.run_kind for r in runs if r.run is not None}
     assert len(kinds) == 1 + (not ends_in_september)

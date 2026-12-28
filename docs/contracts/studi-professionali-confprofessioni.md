@@ -10,7 +10,7 @@
 | **Workers** | 317,554 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🤖 Verified by AI |
-| **Clauses modelled** | 127 of 127 |
+| **Clauses modelled** | 151 of 151 |
 
 [← Contracts index](index.md)
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 55 verified / 3 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 60 verified / 35 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -49,8 +49,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | | |
 |---|---|
 | **Last renewal** | 2024-02-16 |
-| **Last review** | 2026-12-27 |
-| **Latest salary tranche** | 2026-12-01 |
+| **Last review** | 2026-12-28 |
+| **Latest salary tranche** | 2028-11-01 |
 
 ## Review history
 
@@ -113,6 +113,25 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-26 | gpt-6-sol (ai) | corrected |
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | claude-sonnet-5-6 (ai) | corrected |
 
 ??? note "Review 2026-10-13: claude-opus-5-5"
     **Scope:** Every payable rule of the file read again in the CCNL of 16 February 2024 (integrale definitivo, 78 pages) and in its April 2026 testo ufficiale for Allegato B, with the D.I. of 21 May 2024 and the INPS circulars for the solidarity fund.
@@ -350,7 +369,7 @@ formativo e dell’anzianità di servizio.
     **Scope:** The top-up of the compulsory maternity leave to 90% (art. 113, PDF pp. 104-105 of the April 2026 text), of the mother and of the father in her place.
 
     - Not modelled before: from 1 January 2025 the employer brings the INPS indemnity up to 90% of the gross monthly pay, unless INPS gives more.
-    - The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. INPS then gives 93.3% of the pay in a month of 30 days and nothing is due; a month of 28 days is topped up (50.56 EUR at level 3 with two scatti).
+    - The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. Before 4 December 2026 INPS then gives 93.3% of pay in a 30-day month and nothing is due under the old 90% rule; from 4 December the 100% target means about 6.7%, EUR 118.02 at level 3 (EUR 1,770.37 minus EUR 1,652.35), is due. A month of 28 days is topped up (50.56 EUR at level 3 with two scatti under the old rule).
     - The other reading, the ratei left out, would add 10% of the pay in a month of 30 days without a holiday, 159.54 EUR at level 4, and 154.23 in June 2026, where 2 June has a top-up of its own.
 
 ??? note "Review 2026-12-24: claude-opus-5-6"
@@ -469,20 +488,121 @@ formativo e dell’anzianità di servizio.
     - CHOICE: 3,000.00 paid in January 2026 out of 15,000.00 with 1,000.00 of revaluations are taxed 644.37; its own count is 644.00, on the fund before the quota of the month. The law gives no formula for the share of the revaluations.
     - PROGRAM, not shown by the runs it had: an advance without the TFR accrued before it, the limits not checked, TfrFundBalance and the end of the employment.
 
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Four tabular increases checked against the signed scan, page 16; resulting minima are arithmetic, not printed.
+
+    - Eight printed rows reconcile to their totals; all 32 calculated minima are derived from the December 2026 minima.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 13 monthly fund split and non-payment alternative checked on pages 3-5.
+
+    - From January 2027: employer 21 + 10, worker 2, or 63 on 14 months instead of 43. December 2026 remains unchanged.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 95 page 12 and transitional paragraph page 20, including unchanged omitted bands.
+
+    - 15% becomes 20% for weekday daytime overtime from 4 December; 50% night-holiday band is not expressly repealed.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 95 bis page 12 ordinary night and Sunday premium, non-cumulation.
+
+    - 30% on ordinary night, Sunday with alternative rest, or their overlap; no double premium.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Arts. 120-121 pages 14-15, changed sick pay of added serious-illness days; disability protection and pay cap are open.
+
+    - 100% instead of 70% on days 241-270 of certified serious illness, from the day of signing: 1 to 3 December 2026 keep the 70% band, day by day.
+    - The protection of the intensive-support disability is read in 2026-12-28-ai-studi-disability-final.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 113 page 13 and transitional paragraph page 20: top-up for days of maternity leave taken, including cross-date months.
+
+    - 100% target from 4 December 2026, after subtracting the entire INPS indemnity; old target 90% before the change.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Art. 141 ter p. 17, first annual check by June 2027 from transitional paragraph p. 20.
+
+    - No IPCA-NEI increase amount is printed; July 2027 and later runs are explicitly limited.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signature-day reading and remaining material provisions in the signed scan; unsupported pay mechanisms explicitly scoped and blocked.
+
+    - Worker-favourable provisional 4 December reading while the consultation result remains unknown; six monetary clauses stay open rather than silently miscomputed.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Inventory of signed renewal economic clauses, implemented and open, matched to survey rows and the scan.
+
+    - 15 dated requirements inventoried; unsupported amounts link to open limitations and are not represented as implemented.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Redacted scan pages 8-10, 13, 15, 18-20; dual cohort, scoped unresolved sick pay and transitional maternity reading.
+
+    - Old apprentice cohorts retain earlier percentages; new dual tracks distinguish employer training and school hours.
+    - A healthy December or January run has no qualifying sickness blocker. Intensive-support disability attribution and paid-day cap remain unimplemented; maternity transitional rule governs leave days already begun.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Redacted page images 1-2, art. 3 bis, against June-May amount and eligibility.
+
+    - Level amounts 100, 90, 80; June 2029, 15-day fractions and part time confirmed. Payment on early termination is a declared reading, not printed.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Redacted page images 5-6, art. 13 ter, and cut line on page 5 against OCR.
+
+    - August 2027, EUR 120, 31 July, three months for fixed terms, probation and unpaid unindemnified leave exclusions, and part-time proportion. The historical leave fact remains a non-blocking notice.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** At 19:58 CET, compared art. 120 c. 3 and art. 121 on redacted image p. 15; transitional paragraph on p. 20. The signing date is supplied by the task, not printed on the image.
+
+    - Certified intensive support and direct attribution: 360 days of protection, 100% employer integration through day 300 only. Page 14 and page 20 last lines are cut on the images and were read in the OCR; no missing number was inferred.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** At 20:24 CET compared redacted p. 12 arts. 95 and 95 bis against the new Sunday overtime band; 4 December transition on p. 20.
+
+    - Sunday overtime takes 30% from signing; night Sunday overtime takes one premium, not two. Earlier rest-day band remains unchanged.
+
+??? note "Review 2026-12-28: claude-opus-5-6"
+    **Scope:** Night overtime on a Sunday moved from 30% to the 50% of the festive night, after the second reading showed the text open; the notes of the maternity ratei and of the serious illnesses reworded.
+
+    - Art. 95 names 'giorni festivi' and 'domeniche' side by side and leaves the 50% of the 'notturno festivo' as it was: EUR 15.62 an hour at level 3 on a Sunday night, EUR 13.54 under the other reading.
+
+??? note "Review 2026-12-28: claude-opus-5-6"
+    **Scope:** Art. 141 bis c. 1, p. 16, found by the clause-by-clause check of the whole text; the pointers of two census rows corrected.
+
+    - The tranches of the renewal reduced an absorbable superminimo: at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. They add to it, a reading in favour of the worker.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** At 20:27 CET compared redacted pages 3, 5-6, 12-15, 18-19 with revised notes and census rows; p. 5 and p. 14 final lines are cut; continuations were read in the OCR and confirmed on pp. 6 and 15.
+
+    - From signing maternity reaches 100%, sick workers not on probation retain protection, art. 120 c. 2 has three qualifying routes, and art. 149 interest requires delay not attributable to the worker. Welfare exclusion is checked on 31 July; assembly rights require units with more than 15 staff.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** At 20:31 CET compared redacted pages 1-2 art. 3 bis cc. 2-6 against the June-May window, partial months, offsets and first payment year; payment at termination remains a declared reading. Page 1 final lines are cut on the image; read their continuation in the OCR and confirmed on page 2.
+
+    - The clause prorates leavers by twelfths with 15-day fractions; June 2028 to May 2029 is the first reference period. A June-to-December leaver settles this year's June onward, not the previous period again.
+
+??? note "Review 2026-12-28: claude-sonnet-5-6"
+    **Scope:** The values and notes of the renewal of 4 December 2026 compared with its 21 pages in four groups, the later ones on what was rewritten after the earlier; then every article of the text against the clause list. The list is of the names of the statements, fixed before each reading. The older rules (before 4 December 2026) are not on these pages and were not read here. Entry written at 20:59.
+
+    - CONTRADICTED, corrected after the reading: the maternity note still said nothing is due after the INPS indemnity (true under the 90% target; at 100% EUR 118.02 a month at level 3); the night overtime note still left the ordinary night work to the second level; the note on the absorption called the TEM the minimo alone, and its words now follow p. 16.
+    - INCOMPLETE, corrected after the reading: the 30% of overtime covers Sundays as well as holidays; the 270 days cover the three letters of art. 120 c. 2; unpaid leave on 31 July excludes the welfare; the protection is for who is past the probation; the interest on a late TFR needs a delay not due to the worker; the assemblies are for units above 15 employees.
+    - POINT RAISED, corrected: who left from June to December received no share of the guarantee element (EUR 52.50 at level 3 on 31 December).
+    - CHOICE, the reading stays declared: night overtime on a Sunday at 50%; increases not absorbed by a superminimo; leave days dated from the signing; the insurer's twelfths of the extra months counted in the maternity indemnity, the other way being better for the worker; the calendar year of the sickness count as 365 rolling days; the 15% of the training hours on the pay of the phase.
+    - NOT READ: a few words at the foot of p. 20 and the number of a law in art. 144; the 90% row of Table 4 was read on the OCR alone.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
 
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
-| `Q` | Manager (Quadro) — staff with managerial functions (Art. 2095 c.c., L. 190/1985) | € 2,436.76 | 2026-12-01 |
-| `1` | 1st Level — staff with directive functions or highly specialised technical role | € 2,156.38 | 2026-12-01 |
-| `2` | 2nd Level — senior concept-grade staff / highly specialised technicians | € 1,878.26 | 2026-12-01 |
-| `3S` | 3rd Level Super — senior concept-grade staff with specialised expertise | € 1,742.20 | 2026-12-01 |
-| `3` | 3rd Level — concept-grade staff with technical or administrative expertise | € 1,726.37 | 2026-12-01 |
-| `4S` | 4th Level Super — qualified staff with higher-grade duties | € 1,674.10 | 2026-12-01 |
-| `4` | 4th Level — qualified clerical staff | € 1,614.12 | 2026-12-01 |
-| `5` | 5th Level — clerical staff performing routine tasks | € 1,502.19 | 2026-12-01 |
+| `Q` | Manager (Quadro) — staff with managerial functions (Art. 2095 c.c., L. 190/1985) | € 2,720.47 | 2028-11-01 |
+| `1` | 1st Level — staff with directive functions or highly specialised technical role | € 2,407.45 | 2028-11-01 |
+| `2` | 2nd Level — senior concept-grade staff / highly specialised technicians | € 2,096.94 | 2028-11-01 |
+| `3S` | 3rd Level Super — senior concept-grade staff with specialised expertise | € 1,945.04 | 2028-11-01 |
+| `3` | 3rd Level — concept-grade staff with technical or administrative expertise | € 1,927.37 | 2028-11-01 |
+| `4S` | 4th Level Super — qualified staff with higher-grade duties | € 1,869.01 | 2028-11-01 |
+| `4` | 4th Level — qualified clerical staff | € 1,802.05 | 2028-11-01 |
+| `5` | 5th Level — clerical staff performing routine tasks | € 1,677.09 | 2028-11-01 |
 
 ## Seniority increments
 
@@ -587,13 +707,14 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
 |---|---|---|---|
 | https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf | altro | 2024-02-16 | [↗](https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf) |
 | https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf | altro | 2024-02-16 | [↗](https://www.confprofessioni.eu/wp-content/uploads/2026/07/00274046_CCNL_Studi_Professionali_2026.04.10_completo.pdf) |
+| Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026 | associazione | — | [↗](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf) |
 
 ??? note "Coverage notes"
     CONGLOBATED MINIMUMS: the minimo tabellare includes the contingenza (up to 01/05/1992) and the EDR (Interconfederal Agreement 31/07/1992), merged under CCNL 10/12/1992 and reaffirmed by Art. 138 CCNL 2024. The only fixed allowance is the ENAC of levels 1, 2 and 3S (Art. 141), gated by a role.
     
     HOURLY DIVISOR: 170, daily divisor 26 (Art. 137 CCNL 2024: 'dividendo l'importo mensile per il divisore convenzionale 170'; Art. 45 for part-time).
     
-    TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The CCNL runs from 16/02/2024 to 15/02/2027 (text of April 2026, PDF p. 19).
+    TRANCHES: four tranches, 01/03/2024, 01/10/2024, 01/10/2025, 01/12/2026 (Art. 140 CCNL 16/02/2024, tables pp. 71-73 of the integrale; the April 2026 testo ufficiale reproduces them). The earlier CCNL term ran from 16/02/2024 to 15/02/2027; the signed renewal sets 31/12/2026 to 31/12/2029 (transitional paragraph 3, renewal p. 21) (text of April 2026, PDF p. 19).
     
     ADDITIONAL MONTHS: 14 (tredicesima Art. 142 + quattordicesima Art. 143 CCNL 2024).
     
@@ -601,13 +722,13 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     ENAC (Art. 141 CCNL 2024): EUR 42.35 (level 1), EUR 102.53 (level 2), EUR 110.40 (level 3S) a month, only for the workers formerly under the Confedertecnica CCNL; the hires from 01/07/2004 get the minimi alone (p. 73). Modelled as an allowance with role 'confedertecnica_pre_2004' (compute(..., roles={'confedertecnica_pre_2004'})).
     
-    APPRENTICESHIP (Artt. 28-31 and Allegato B CCNL 2024, read in the April 2026 testo ufficiale, PDF pp. 143-144): professionalizzante 70% months 1-12, 85% months 13-24, 93% after, of the minimo of the destination level, one table for every profile; 30 months for Q, 1, 2 (track professionalizzante_30) and 36 months for 3S, 3, 4S, 4 (professionalizzante_36); level 5 excluded (Art. 30 B). Primo livello (qualifica_diploma, every level): 45%, 55%, 65%. Alta formazione e ricerca (alta_formazione_ricerca, Q, 1, 2, 3S): 40%, 50%, 60%. The last band of each track is open-ended: the apprenticeship is prolonged by absences over 30 days (Art. 28 I). A level covered by several tracks needs Apprentice.track.
+    PRE-RENEWAL FIRST/THIRD LEVEL APPRENTICES ONLY (Art. 28-31 and Annex B of April 2026): professionalizzante 70% months 1-12, 85% months 13-24, 93% after, of the minimo of the destination level, one table for every profile; 30 months for Q, 1, 2 (track professionalizzante_30) and 36 months for 3S, 3, 4S, 4 (professionalizzante_36); level 5 excluded (Art. 30 B). Primo livello (qualifica_diploma, every level): 45%, 55%, 65%. Alta formazione e ricerca (alta_formazione_ricerca, Q, 1, 2, 3S): 40%, 50%, 60%. The last band of each track is open-ended: the apprenticeship is prolonged by absences over 30 days (Art. 28 I). A level covered by several tracks needs Apprentice.track. The 4 December 2026 agreement changes first and third level apprentices signed from that date; this old track does not apply to newly signed contracts.
     
     SOLIDARITY FUND: the studi professionali pay the Fondo di solidarietà bilaterale per le attività professionali (D.I. 21 May 2024 art. 6) in place of the FIS and owe no CIGS (D.Lgs. 148/2015 art. 20 c. 3-bis): parameters.solidarity_fund replaces the FIS and CIGS shares of the terziario rates with the thirds of 0.50%, 0.80% and 1% by headcount. Up to 15 employees the ordinary rates coincide; above 15 the employer pays about 0.46 points and the worker about 0.24 points less than the terziario rates.
     
     CNEL code H442: archive of the CNEL, deposit 195625 (text of 16 February 2024).
     
-    BILATERAL CONTRIBUTION: EBIPRO and CADIPROF are paid with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); an employer outside the bilateral system owes the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading.
+    BILATERAL CONTRIBUTION: EBIPRO and CADIPROF were paid through December 2026 with a unified contribution of EUR 29 a month for 12 months, EUR 2 of it by the worker (Art. 13), modelled as the contractual funds cadiprof (20 EUR, health fund) and ebipro (7 + 2 EUR); through December 2026 an employer outside the bilateral system owed the worker 43 EUR for 14 months, in the TFR too, and 'oltre al suddetto importo' refunds the cost of the benefits the worker would have had, which the caller states. The CADIPROF enrolment of EUR 24 (Art. 16) is 'una tantum' for each beneficiary: posted once, in the month of the hiring, for a worker no earlier studio enrolled, a reading.
     
     PART-TIME SUPPLEMENTARY HOURS (Art. 42, text of 16 February 2024, p. 36): the quota oraria of the retribuzione di fatto with a 40% maggiorazione (band OT_SUPPLEMENTARE). C. 4 leaves that pay out of 'ogni Istituto retributivo differito, compreso il Trattamento di fine rapporto': an overtime event enters neither the TFR base nor the extra months of the engine.
     
@@ -617,7 +738,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     ENTRY PAY (Art. 56, p. 40): an over 50 or long-term unemployed hired a tempo indeterminato may be paid two levels below for 9 months and one for the 6 after (Permanent.entry_pay, CCNL entry_pay); not for level 5. The engine applies the largest reduction the clause allows ('fino a').
     
-    HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Ordinary night work is not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount.
+    HOURLY RATE AND SUPPLEMENTS (artt. 93-97, 135, 137): without a caller value the engine derives the hourly base, the normale retribuzione of art. 135 over 170. The hours worked on a holiday are paid with the 30% of the straordinario festivo (art. 97 lett. E with art. 95). Those on the weekly rest day take 'la relativa sola maggiorazione' (art. 97 lett. F), which names no percentage: the 30% of the holiday overtime is a declared reading, the more favourable to the worker. Before 4 December 2026 ordinary night work was not derived: art. 93 leaves it to the Area Professionale or the second-level bargaining (the 30% of art. 95 is a rate of night overtime), and the caller states the amount.
     
     LEAVE AT TERMINATION (Art. 137, p. 70): the indemnity for the ferie not taken is the monthly pay divided by 26 ('il computo dell’indennità sostitutiva delle ferie, si ottiene dividendo l’importo mensile per il divisore convenzionale 26'), for any weekly schedule, while the file accrues the 22 days of the settimana corta. The 32 hours of ex festività left are paid by the day, 8 hours at the monthly pay / 26 (the 'retribuzione normale giornaliera' of Art. 98); the 40 hours of ROL of the five-day week (Art. 91) at the monthly pay / 170.
     
@@ -634,6 +755,24 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     INTERMITTENT WORK (art. 58, text of April 2026, PDF pp. 80-81): state the role lavoro_intermittente and PeriodFacts.ordinary_hours_worked. A call revoked less than two hours before is paid as agreed, 'per almeno una giornata lavorativa': the caller states the hours of that day among the hours worked, 8 for a full-time day, a reading: the clause gives no number of hours. The run does not know of the revocation.
     
     TFR ADVANCE (art. 150, PDF p. 131): up to 70% of the TFR at the date of the request, after eight years of service, once in the employment, for health, the first home, the optional leave for maternity and the training leaves, within 10% of the staff a year. The employer states it as a TfrAdvanceEvent: the run pays it whole, outside the INPS base, and withholds its separate tax (art. 19 c. 4 TUIR); without the TFR accrued before it, stated or in the state, the advance is paid without the tax and the run is incomplete. The run does not check these limits. An advance paid before the first run of the engine is stated in TfrFundBalance with its taxable and its tax. The end of the employment takes the advance off the TFR and settles the tax.
+    
+    Art. 141 ter, p. 17: "Con cadenza annuale, entro il mese di giugno, le Parti verificano l’eventuale scostamento tra il tasso dell’indice IPCA-NEI consuntivato dall’ISTAT e il tasso previsionale"; "In caso di scostamento incrementale, i minimi tabellari sono adeguati [...] con decorrenza dal mese successivo alla verifica". The outcome of the future 2027 check and the adjustment amount are not in this text. Printed minima remain projections until the parties publish a verification. No ordinary run is blocked for an unestablished future increase.
+    
+    DECLARED READING: the text gives signature-day effects without a reserve (transition p. 20), whereas a union press release reportedly says 31 December 2026 after worker consultation; outcome unknown. In favour of workers, apply 4 December provisionally. At level 3, two weekday overtime hours pay 24.99 instead of 23.95, a EUR 1.04 difference; a whole 30-day compulsory leave with monthly pay 1,770.37 and INPS 1,652.35 adds EUR 118.02 under the 100% target, but none under 90%. The press release itself is not a source of numeric rules. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
+    
+    Art. 13 ter, pp. 5-6: EUR 120 a year of welfare from 2027, credited in August to who is in service on 31 July, past the probation, with three months of service in the year for a fixed term, in proportion for a part time. Workers on unpaid and unindemnified leave on 31 July receive EUR 0, not EUR 120. The engine names the credit on the August run and never adds it to the payslip or to the TFR.
+    
+    Art. 3 bis, pp. 1-2: the elemento economico di garanzia of EUR 100, 90 or 80 by level is paid in June from 2029 for the months from June to May, a part of a month of 15 days or more counting whole, in proportion for a part time, less the second-level pay of the same months.
+    
+    Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. From 4 December 2026 art. 120 c. 2 also protects for 270 days the listed illnesses, transplants and any other illness of particular gravity ('anche di natura cronica, degenerativa o ingravescente') needing documented continuous or life-saving therapy (a), an illness certified under the safeguard clause (b), and certified intensive-support disability without direct attribution (c): the caller marks these with SicknessEpisode.serious_illness. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days, which need direct attribution; job protection is for workers not on probation (non in prova). Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
+    
+    Art. 149, p. 18: "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro"; "un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento". The index publication day is external and not specified in the contract. Old termination-day interest trigger must not be used as if it were the new trigger. From 4 December 2026 interest is due only if the delay is not attributable to the worker ('non imputabili al lavoratore'). Without a stated publication date, flag the unsettled late-interest calculation as a notice, not an ordinary run blocker.
+    
+    Paid leave from signing: three working days for bereavement through the third degree of kinship or affinity, within seven days and for up to two events per calendar year. Art. 109 confirms that the exam days as well as the two working days before an exam are paid; from 4 December 2026 paid assemblies gain one annual hour for prevention and Annex C has 12 annual paid hours in units normally employing more than 15 people, even for meetings outside working hours. These paid days/hours leave monthly salary whole for absences during working hours; the run does not enforce the caps or add pay for a meeting outside working hours. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
+    
+    The old 70% serious-illness band applies through 3 December 2026 and the 100% band from signing day. The month rule keeps earlier dated serious bands for each sick day. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
+    
+    DECLARED READING, art. 141 bis c. 1, p. 16: 'Il TEM non può essere oggetto di compensazione, sostituzione o assorbimento con altri istituti retributivi né con strumenti di welfare'. The TEM is made of the minimi tabellari, with the contingenza and the EDR inside, 'e del valore medio degli scatti di anzianità': the increases of the minimi from 4 December 2026 on (first tranche 1 March 2027) add to an absorbable superminimo and do not reduce it; at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. The increases before that day keep absorbing. The other reading lets the superminimo shrink, because the individual agreement says so and the TEM itself is not cut. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
     
 
 ## Raw data

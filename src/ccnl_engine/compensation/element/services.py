@@ -7,6 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
+from ccnl_engine.apprenticeship.cohort.rules import dual_cohort
 from ccnl_engine.apprenticeship.completion import completed_contract
 from ccnl_engine.apprenticeship.dual.rules import dual_chain
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
@@ -125,11 +126,13 @@ def _resolve_chain(
     Returns:
         :class:`~ccnl_engine.compensation.element.types.MonthlyPayChain` with each
         component rounded, and optional apprenticeship scaling.
+
     """
     at_change = months_before_change(
         ccnl.parameters.seniority_increments.cadence_change, seniority
     )
     if isinstance(contract_type, Apprentice):
+        contract_type = dual_cohort(ccnl, level, contract_type, hired_on)
         contract_type = completed_contract(ccnl, level, contract_type, as_of, hired_on)
     with rule_scope(ruleset=ccnl.meta.ccnl_id):
         require_preserved_seniority(
@@ -238,7 +241,11 @@ def _contract_chain(
         ccnl, level, increment_months, worker_category, contract_type, months_at_change
     )
     scaling: ApprenticeshipScaling | None = None
-    if isinstance(contract_type, Apprentice) and contract_type.programme in _DUAL:
+    if (
+        isinstance(contract_type, Apprentice)
+        and contract_type.programme in _DUAL
+        and not any(t.name == contract_type.track for t in ccnl.apprenticeship)
+    ):
         chain = dual_chain(
             ccnl,
             level,

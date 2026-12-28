@@ -171,6 +171,8 @@ def _classify(
     direct = paid and paid_by_inps(index, rules, limit)
     if ccnl.beyond_comporto:
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
+    if ccnl.employer_unpaid:
+        return _Day(SickDayKind.INDEMNIFIED, rate, rate, direct)
     kind = SickDayKind.INDEMNIFIED
     if not_yet:
         return _Day(kind, rate, rate, direct, daily_share, ccnl_rate=_ZERO)

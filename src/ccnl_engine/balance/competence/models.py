@@ -28,7 +28,6 @@ from decimal import Decimal
 from typing import final
 
 from ccnl_engine.balance.competence.hours import checked_hours
-from ccnl_engine.balance.competence.month.models import ClosedMonth
 from ccnl_engine.balance.competence.order import check_next
 from ccnl_engine.balance.competence.validators import (
     Span,
@@ -43,7 +42,7 @@ from ccnl_engine.leave.balance.models import LeaveAccount
 from ccnl_engine.run.models import PayrollRunId, RunKind
 from ccnl_engine.severance.provision import models as tfr
 from ccnl_engine.sickness.models import SicknessEpisode
-from ccnl_engine.validators import reject, require_date, require_instance
+from ccnl_engine.validators import require_date, require_instance
 
 __all__ = ["EmploymentAccrualState"]
 
@@ -106,8 +105,6 @@ class EmploymentAccrualState:
         injury_spans: First and last day of the work injuries the runs
             processed, in day order, kept for a year: they defer or suspend
             a notice of a later run as the CCNL says.
-        closed_months: Regular months closed that a clause of a later run
-            reads, in month order; empty when no clause does.
 
     Raises:
         InvalidInputError: When a run id is not a
@@ -130,7 +127,6 @@ class EmploymentAccrualState:
     entry_absence_hours: tuple[tuple[date, Decimal], ...] = ()
     ferie_spans: tuple[Span, ...] = ()
     injury_spans: tuple[Span, ...] = ()
-    closed_months: tuple[ClosedMonth, ...] = ()
 
     def __post_init__(self) -> None:  # noqa: D105
         runs = items(self.competence_runs, _FIELD, PayrollRunId)
@@ -167,12 +163,6 @@ class EmploymentAccrualState:
         for name in ("ferie_spans", "injury_spans"):
             spans = checked_spans(getattr(self, name), f"{_STATE}.{name}")
             object.__setattr__(self, name, spans)
-        path = f"{_STATE}.closed_months"
-        closed = items(self.closed_months, path, ClosedMonth)
-        months = [m.month for m in closed]
-        if months != sorted(set(months)):
-            reject(path, "distinct months, in order", months, feature=_FEATURE)
-        object.__setattr__(self, "closed_months", closed)
 
     def check_next_run(self, run_id: PayrollRunId) -> None:
         """Check that ``run_id`` can close next.
@@ -196,7 +186,6 @@ class EmploymentAccrualState:
         windows: tuple[ExtraMonthWindow, ...] | None = None,
         notice_spans: tuple[tuple[Span, ...], tuple[Span, ...]] | None = None,
         tfr_advances: tuple[tfr.TfrAdvancePaid, ...] = (),
-        closed_months: tuple[ClosedMonth, ...] = (),
     ) -> EmploymentAccrualState:
         """Return the state with ``run_id`` closed and its INPS base added.
 
@@ -217,7 +206,6 @@ class EmploymentAccrualState:
             notice_spans: Ferie and work injury spans after the run,
                 ``None`` to keep the state's.
             tfr_advances: TFR advances the run paid, added to its year.
-            closed_months: Closed months a later run reads, the whole list.
 
         Returns:
             A new state with ``run_id`` appended; it is validated again.
@@ -256,7 +244,6 @@ class EmploymentAccrualState:
             entry_absence_hours=hours,
             ferie_spans=ferie,
             injury_spans=injuries,
-            closed_months=closed_months,
         )
 
     def tfr_quota(self, year: int) -> tfr.TfrQuotaYtd | None:

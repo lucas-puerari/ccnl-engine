@@ -295,17 +295,6 @@ def _no_bank_premiums(tree: object) -> object:
     return migrated
 
 
-def _no_closed_months(tree: object) -> object:
-    """Add the closed months of schema 31 to a schema 30 state: none is kept.
-
-    Returns:
-        A copy of ``tree`` whose clauses on earlier months ask for their hours.
-    """
-    migrated: Any = copy.deepcopy(tree)
-    migrated["fields"]["accrual"]["fields"]["closed_months"] = {"$tuple": []}
-    return migrated
-
-
 #: The step from each schema version to the next, keyed by the version it reads.
 #: A bump of :attr:`PeriodState.SCHEMA_VERSION` comes with the step from the previous
 #: one, so a stored state stays readable (a test holds every version from the first).
@@ -326,5 +315,4 @@ STATE_MIGRATIONS: Mapping[int, StateMigration] = MappingProxyType({
     27: _no_renewal_taxed,
     28: _leave_hours_unknown,
     29: _no_bank_premiums,
-    30: _no_closed_months,
 })

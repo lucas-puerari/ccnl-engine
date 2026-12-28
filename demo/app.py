@@ -714,7 +714,6 @@ def _payload(
         ],
         "sources": _sources(ccnl_id),
         "payability": str(year.assurance.payability),
-        "net_payable": year.assurance.is_net_pay_payable,
         "blockers": [
             {"code": str(b.code), "feature": b.feature, "detail": b.detail}
             for b in year.blockers

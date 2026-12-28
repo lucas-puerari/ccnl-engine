@@ -253,33 +253,14 @@ dependent and the amount per relationship. Its reason:
 | Reason | Status | When |
 |---|---|---|
 | `deductions_applied` / `no_deduction_due` | `final` | The reddito complessivo is known; or no income is needed: no dependent gives right to a deduction in any month, or this employment alone takes every deduction past its phase-out (zero whatever the other income) |
-| `no_dependant_declared` | `final` | `family_composition` is `None`: no dependant; notice `family_undeclared` |
-| `no_other_income_declared` | `final` | A dependent gives right to a deduction and `current_year` is missing or of another tax year: the income beyond this employment is zero; notice `family_income_undeclared` |
-| `required_fact_missing` | `provisional` | A declared dependant may qualify and leaves a condition unknown (see above): blocker `missing_fact`, the result is not payable |
+| `required_fact_missing` | `provisional` | A dependant may qualify and leaves a condition unknown (see above), or a dependent gives right to a deduction and `current_year` is missing or of another tax year. The decision has no amount; `inputs["simulated_amount"]` holds the deductions on this employment alone, which the IRPEF of the run uses (as for the IVS massimale and the seniority); issue `family_income_unknown` (`incomplete`, `fact="current_year"`), blocker `missing_fact`: the result is `incomplete` and not payable |
 | `estimated_income_at_conguaglio` | `provisional` | The conguaglio rests on a `current_year` of quality `estimated`: state `declared` or `certified` figures to settle the year |
 
-A `TaxYearPlan.current_year` replaces the facts of its
+Missing income is never taken as zero: a worker whose only income is this
+employment states it with `CurrentYearTaxFacts.employment_only(tax_year,
+estimated_on)`. A `TaxYearPlan.current_year` replaces the facts of its
 competence years, so a December paid in January reads the facts of the year
 it is paid in.
-
-## What the worker did not declare
-
-The employer counts dependants once the worker declares them (art. 23 c. 2 DPR
-600/1973), other income once the worker asks for it (c. 2 and c. 4), and the pay of
-other employers once shown (INPS circ. 48/2024). So a field left `None` is not a gap
-in the calculation: the run takes none, stays payable and says so with a notice
-(`CalculationIssue.blocks` is `False`). `engine.required_facts(request)` lists the
-field with status `assumed`.
-
-| Field left `None` | The run takes | Notice |
-|---|---|---|
-| `PeriodFacts.family_composition` | no dependant | `family_undeclared` |
-| `PeriodInput.current_year` | no income beyond this employment | `family_income_undeclared`, `ulteriore_income_undeclared`, `somma_esente_income_undeclared`, each only where an amount depends on it |
-| `InpsBaseYtd.other_employers` | no INPS base with other employers | `other_employment_inps_base_undeclared` |
-
-Ask the worker when you see the notice: income declared late is recovered at the
-conguaglio or in the tax return. A dependant declared without one of the conditions of
-art. 12 TUIR still blocks the payment, because the declaration is incomplete.
 
 ## IVS ceiling
 

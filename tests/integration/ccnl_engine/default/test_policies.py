@@ -594,19 +594,11 @@ def test_requirements_are_the_applicability_facts_of_the_registry() -> None:
 
 
 def test_a_fact_an_issue_names_is_reported() -> None:
-    """The fields an issue names are ``reported``, or ``noticed`` by a notice."""
+    """The fields a ``missing_fact`` issue names are ``reported``."""
     enforcement = {
         path: INPUT_DEFAULTS[path].enforcement for path in PUBLIC_FACTS.values()
     }
-    noticed = {p for p, e in enforcement.items() if e is FactEnforcement.NOTICED}
-    assert noticed == {
-        "PeriodInput.current_year",
-        "PeriodFacts.family_composition",
-        "InpsBaseYtd.other_employers",
-    }
-    assert set(enforcement.values()) - {FactEnforcement.NOTICED} == {
-        FactEnforcement.REPORTED
-    }
+    assert set(enforcement.values()) == {FactEnforcement.REPORTED}
 
 
 def _required_fields(*enforcements: FactEnforcement) -> set[str]:

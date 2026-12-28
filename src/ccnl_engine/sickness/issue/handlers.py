@@ -101,6 +101,35 @@ def _missing(episode: SicknessEpisode, terms: SicknessTerms) -> CalculationIssue
     )
 
 
+def _certificate_unstated(
+    episode: SicknessEpisode, terms: SicknessTerms
+) -> tuple[CalculationIssue, ...]:
+    """Return the question a day past the ordinary comporto raises.
+
+    Returns:
+        The issue when the CCNL protects longer an illness due to a certified
+        disability and the episode does not say whether it is one.
+    """
+    rules = terms.rules
+    rule = None if rules is None else rules.ccnl.disability_extension
+    if (
+        rule is None
+        or rule.protected_days is None
+        or episode.intensive_support_disability_illness is not None
+    ):
+        return ()
+    return (
+        _issue(
+            "sickness_intensive_support_unknown",
+            "The directly attributable intensive-support disability illness "
+            "is not certified in the input; ordinary sickness limits apply "
+            "until the episode fact is stated",
+            CalculationStatus.PROVISIONAL,
+            "intensive_support_disability_illness",
+        ),
+    )
+
+
 def episode_issues(
     episode: SicknessEpisode, pay: EpisodePay | None, terms: SicknessTerms
 ) -> tuple[CalculationIssue, ...]:
@@ -122,6 +151,7 @@ def episode_issues(
     rules = terms.rules
     kinds = {segment.kind for segment in pay.segments}
     if SickDayKind.BEYOND_COMPORTO in kinds:
+        issues.extend(_certificate_unstated(episode, terms))
         issues.append(
             _issue(
                 BEYOND_COMPORTO,
