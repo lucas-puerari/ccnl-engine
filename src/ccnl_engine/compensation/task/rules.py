@@ -150,7 +150,7 @@ def _line(
     of the salary alone.
 
     Returns:
-        A monthly allowance in the TFR base.
+        A monthly allowance whose TFR inclusion follows the signed task rule.
     """
     return Allowance(
         code=task.code,
@@ -164,5 +164,6 @@ def _line(
         apprenticeship_pct_relevant=False,
         part_time_proportionable=task.part_time_proportionable,
         absence_relevant=task.absence_relevant,
+        tfr_relevant=task.tfr_relevant,
         provenance=allowances.provenance,
     )

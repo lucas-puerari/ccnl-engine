@@ -32,7 +32,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py::test_ferie_160_hours_at_hire_and_after_five_years"
       ],
-      "remediation": ""
+      "remediation": "Art. 41 excludes listed holidays falling during leave from the 160 hours and extends the leave period accordingly; the test only checks annual entitlement."
     },
     {
       "id": "annual_leave_termination_accrual",
@@ -50,7 +50,8 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[16-125.65]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[17-0]"
-      ]
+      ],
+      "remediation": "Art. 41 also requires proportional leave on dismissal; the settlement test exercises resignation and the January 15-day boundary only."
     },
     {
       "id": "apprenticeship_suspension_end_2018",
@@ -84,7 +85,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_impiegati_semesters"
       ],
-      "remediation": ""
+      "remediation": "The stone office test samples group 3 at month 30; compare the 2018 apprenticeship pay table's group 1 and 2 percentages at later semesters."
     },
     {
       "id": "base_salary_apprentice_stone_operai",
@@ -101,7 +102,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_stone_operai_semesters"
       ],
-      "remediation": ""
+      "remediation": "The stone manual test samples group 2 at entry only; the 2018 pay table also sets 95% for its final two semesters."
     },
     {
       "id": "base_salary_apprentice_wood_impiegati",
@@ -118,7 +119,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_impiegati_semesters"
       ],
-      "remediation": ""
+      "remediation": "The wood office test covers group 3 at month 30; the 2018 table also gives group 1 a final-year rate of 80%."
     },
     {
       "id": "base_salary_apprentice_wood_operai",
@@ -135,7 +136,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentices_text.py::test_wood_operai_semesters"
       ],
-      "remediation": ""
+      "remediation": "The wood manual test samples group 2 at months 0 and 12; the 2018 table also gives group 3 five distinct semester rates."
     },
     {
       "id": "base_salary_discontinuous_50_hours",
@@ -169,7 +170,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_higher_duties_text.py::test_wood_higher_duties_for_ten_working_days"
       ],
-      "remediation": ""
+      "remediation": "Art. 26 assigns the higher category for continuous mixed duties but preserves existing pay during temporary lower duties; neither case is tested."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -220,7 +221,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_other_levels_2026"
       ],
-      "remediation": ""
+      "remediation": "At the next renewal compare Art. 44's stone artisan level 5 October 2026 minimum of EUR 1762.71, beyond the two tested tranche dates."
     },
     {
       "id": "base_salary_stone_pmi_2026",
@@ -237,7 +238,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_pmi_2026"
       ],
-      "remediation": ""
+      "remediation": "At the next renewal compare Art. 44's stone PMI level 5 October 2026 minimum of EUR 1775.71; the test uses only January and October 2026."
     },
     {
       "id": "base_salary_wood_d_january_2026",
@@ -271,7 +272,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_october_2026"
       ],
-      "remediation": ""
+      "remediation": "At the next renewal compare Art. 44's wood artisan D minimum of EUR 1674.71 from 1 October 2026; no later tranche is tested."
     },
     {
       "id": "base_salary_wood_other_levels_2026",
@@ -288,7 +289,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_other_levels_2026"
       ],
-      "remediation": ""
+      "remediation": "The wood artisan test checks 1 January 2026; Art. 44 also raises level D from EUR 1639.71 to EUR 1674.71 on 1 October."
     },
     {
       "id": "base_salary_wood_pmi_2026",
@@ -305,7 +306,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_pmi_2026"
       ],
-      "remediation": ""
+      "remediation": "At the next renewal compare Art. 44's wood PMI D October 2026 minimum of EUR 1686.71; its January figure is EUR 1650.71."
     },
     {
       "id": "bereavement_leave_stone",
@@ -418,7 +419,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[5-lapidei-105.76]"
       ],
-      "remediation": ""
+      "remediation": "Art. 101 requires cash handling to be the clerk's prevalent duty with liability for errors; the role-tag test does not establish either fact."
     },
     {
       "id": "cash_allowance_wood_impiegati",
@@ -435,7 +436,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_cash_role_text.py::test_cash_handling_is_six_percent_for_eligible_clerk[D-legno-100.48]"
       ],
-      "remediation": ""
+      "remediation": "Art. 83 conditions the 6% allowance on prevalent collections and payments with financial error liability, not merely a cash-role flag."
     },
     {
       "id": "death_notice_heirs",
@@ -453,7 +454,7 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[legno-D-1791.84]",
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_death_text.py::test_heirs_receive_notice_indemnity[lapidei-5-1875.75]"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 81 refers both notice indemnity and TFR on death to civil-code rules; the heirs test asserts notice indemnity only."
     },
     {
       "id": "digital_training_paid_2022",
@@ -487,7 +488,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[lapidei-5-29.63]"
       ],
-      "remediation": ""
+      "remediation": "Art. 97 also caps suspension at three days; the stone fine test covers only a EUR 50 proposed fine against the three-hour cap."
     },
     {
       "id": "disciplinary_fine_legno_three_hours",
@@ -504,7 +505,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[legno-D-28.27]"
       ],
-      "remediation": ""
+      "remediation": "Art. 89 limits a manual worker's fine to three base-pay hourly shares; no test checks a proposed fine below that cap."
     },
     {
       "id": "disciplinary_suspension_stone_three_days",
@@ -521,7 +522,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[lapidei-5-operaio-3-198.31]"
       ],
-      "remediation": ""
+      "remediation": "Art. 97 allows at most three days of suspension; the test supplies exactly three and does not check rejection of a fourth day."
     },
     {
       "id": "disciplinary_suspension_wood_impiegato_five_days",
@@ -538,7 +539,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-impiegato-5-315.33]"
       ],
-      "remediation": ""
+      "remediation": "Art. 85 sets a five-day ceiling for office suspension; the test does not exercise a proposed sixth day."
     },
     {
       "id": "disciplinary_suspension_wood_operaio_three_days",
@@ -555,7 +556,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-operaio-3-189.20]"
       ],
-      "remediation": ""
+      "remediation": "Art. 89 sets a three-day manual suspension limit; no test exercises a suspension shorter than the cap."
     },
     {
       "id": "entry_pay_lapidei_art22_trainee",
@@ -640,7 +641,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_flexible_week"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 30 bis caps flexible hours at 88 yearly and 48 weekly, with compensatory rest normally within six months; the test checks one 10% hour."
     },
     {
       "id": "flexibility_wood_61_to_96_hours",
@@ -689,7 +690,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_hazardous_text.py::test_wood_pays_only_stated_hazardous_hours",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_hazardous_text.py::test_stone_does_not_inherit_wood_hazardous_pay"
-      ]
+      ],
+      "remediation": "Art. 80 permits offsetting an existing allowance for the same hazard and restricts outdoor height exposure to at least 4.50 metres."
     },
     {
       "id": "health_fund_sanarti_employer",
@@ -723,7 +725,7 @@
         "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_sanarti_alternative_on_thirteenth",
         "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_sanarti_fixed_term_requires_twelve_months_in_original_contract"
       ],
-      "remediation": ""
+      "remediation": "Art. 18 is silent on TFR for the EUR 25 EAR; the rule excludes it by analogy with Art. 17, while inclusion adds EUR 325 yearly to the TFR base."
     },
     {
       "id": "health_fund_sanarti_unstated",
@@ -740,7 +742,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_unspecified_sanarti_enrolment_is_incomplete_not_free"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "The caller must distinguish SAN.ARTI. enrollment from nonenrollment: Art. 18 charges EUR 10.42 for 12 pays or EUR 25 for 13 pays."
     },
     {
       "id": "holiday_pay_abolished_november_fourth",
@@ -758,7 +760,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
       ],
-      "remediation": ""
+      "remediation": "Art. 36 also grants 32 hours of replacement permits for four abolished holidays; the Sunday-quota test does not check their accrual."
     },
     {
       "id": "holiday_work_stone_ordinary",
@@ -775,7 +777,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[5-118.53]"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 bis makes the largest of overlapping night, festive and overtime premiums absorb the others; the test has only ordinary festive hours."
     },
     {
       "id": "holiday_work_wood_ordinary",
@@ -792,7 +794,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[D-105.55]"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 sets 60% for festive night overtime, not cumulative ordinary holiday and night premiums; the test checks only 40% holiday work."
     },
     {
       "id": "marriage_leave_all",
@@ -841,7 +843,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_recall_text.py::test_wood_recall_to_arms_keeps_statutory_indemnity"
       ],
-      "remediation": ""
+      "remediation": "Art. 74 preserves the job if the recalled worker returns within 30 days; the five-day recall test does not exercise that return deadline."
     },
     {
       "id": "night_work_stone_nonshift",
@@ -858,7 +860,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[5-39.51]"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 bis defines night as 22:00 to 06:00; the eight-hour nonshift test does not check a shift crossing either boundary."
     },
     {
       "id": "night_work_stone_shift",
@@ -875,7 +877,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[5-14.22]"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 bis pays 18% for rotating nights and 50% otherwise; the shift test does not check mixed night and festive hours."
     },
     {
       "id": "night_work_wood_regular",
@@ -892,7 +894,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_night[D-26.39]"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 sets 35% for ordinary night work and 50% for night overtime; the test does not cross the overtime threshold."
     },
     {
       "id": "night_work_wood_shift",
@@ -909,7 +911,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_rotating_night[D-18.85]"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 pays rotating-night hours at 25%; the test does not exercise a partly daytime rotating shift."
     },
     {
       "id": "ordinary_sunday_lapidei_alternative_rest",
@@ -926,7 +928,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[5]"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 29 bis distinguishes an ordinary Sunday with weekly rest elsewhere from festive work with compensatory rest at 12%; keep those facts distinct."
     },
     {
       "id": "ordinary_sunday_legno_alternative_rest",
@@ -943,7 +945,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[D]"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 29 excludes Sunday work from festive pay if weekly rest is on another day; the caller must identify the actual weekly rest day."
     },
     {
       "id": "overtime_stone_sixth_day",
@@ -960,7 +962,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_sixth_day_overtime"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 bis pays the first two sixth-day overtime hours at 28% and later ones at 50%; the four-hour test does not check the 2-hour boundary alone."
     },
     {
       "id": "overtime_wood_41_to_44",
@@ -978,7 +980,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_first_four_extra_weekday_hours",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
       ],
-      "remediation": ""
+      "remediation": "Art. 27 sets 25% through weekly hour 44; the test starts at 40 and does not exercise an event spanning the 44-hour boundary."
     },
     {
       "id": "overtime_wood_weekday",
@@ -998,7 +1000,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_wood_after_forty_four_weekday_hours",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_ordinary_overtime_does_not_take_wood_tier"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 caps exceptional overtime at 250 hours yearly and requires recovery of one third in unpaid eight-hour rest blocks; tests check pay only."
     },
     {
       "id": "paid_break_wood_shift",
@@ -1045,7 +1047,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
       ],
-      "remediation": ""
+      "remediation": "Art. 36 grants replacement permits in twelfths on hiring and leaving; the test pays a full prior-year balance but does not check a partial year."
     },
     {
       "id": "paid_leave_stone_rol_16_hours",
@@ -1063,7 +1065,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[lapidei-5]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
       ],
-      "remediation": ""
+      "remediation": "Art. 27 bis credits a twelfth only when the month's service exceeds 15 days; the stone test checks a full-year rate, not day 15 versus 16."
     },
     {
       "id": "paid_leave_termination_rol",
@@ -1079,7 +1081,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid"
-      ]
+      ],
+      "remediation": "Art. 37 allows unused wood permits to be paid by 31 January or managed through the individual hours bank; the test checks resignation cash only."
     },
     {
       "id": "paid_leave_wood_rol_16_hours",
@@ -1097,7 +1100,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
       ],
-      "remediation": ""
+      "remediation": "Art. 37 permits unused wood hours to enter the individual hours bank instead of January payment; the test covers payment only."
     },
     {
       "id": "paid_leave_wood_rol_january_settlement",
@@ -1132,7 +1135,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_relocated_hours",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_relocated_hours"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 53(b) requires written consent and five working days' notice before relocating hours; the eight-hour premium tests do not supply those facts."
     },
     {
       "id": "part_time_proportional_all_institutes",
@@ -1167,7 +1170,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_wood_supplementary_hours",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_part_time_flex_text.py::test_stone_supplementary_hours"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "The rule reads Art. 53(c)'s annual 25% ceiling as 520 full-time hours; an alternative uses a 20-hour part-timer's 260 hours."
     },
     {
       "id": "piecework_homeworkers",
@@ -1185,7 +1188,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_work_text.py::test_wood_home_worker_receives_indirect_pay_and_expenses",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_home_work_text.py::test_stone_cannot_receive_wood_home_worker_clause"
       ],
-      "remediation": ""
+      "remediation": "Art. 56(5) also specifies a 7.4% monthly TFR accrual on home-work earnings; the test checks allowances and a TFR item but not later revaluation."
     },
     {
       "id": "piecework_wood_minimum_five_percent",
@@ -1237,7 +1240,7 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[lapidei-5]",
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[lapidei-5]"
       ],
-      "remediation": ""
+      "remediation": "Art. 25 bis suspends stone probation during illness or injury up to the job-retention limit; the immediate-exit tests do not exercise suspension."
     },
     {
       "id": "probation_exit_legno_impiegato_later",
@@ -1272,7 +1275,7 @@
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_no_notice_on_exit_during_probation[legno-D]",
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_probation_text.py::test_resignation_during_probation_owes_no_notice[legno-D]"
       ],
-      "remediation": ""
+      "remediation": "Art. 25 requires written probation for wood office workers and bars renewal; the exit tests supply an end date without testing those conditions."
     },
     {
       "id": "reinsertion_sickness_70_days_2018",
@@ -1337,7 +1340,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[D-legno_pmi-1505.71-1560.71]",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_renewal_text.py::test_renewal_keeps_the_minimum_before_the_first_tranche[5-lapidei_pmi-1584.71-1639.71]"
       ],
-      "remediation": ""
+      "remediation": "Art. 44's printed prior column ends on 29 February 2024; the first EUR 55 level D or 5 increase starts 1 March 2024."
     },
     {
       "id": "resignation_just_cause_notice",
@@ -1354,7 +1357,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_just_cause_resignation_receives_notice_indemnity"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "The caller must state just cause separately from resignation; the test uses wood D only and does not exercise the stone notice bands."
     },
     {
       "id": "seniority_apprentice_from_2025",
@@ -1372,7 +1375,7 @@
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[D-legno-gruppo_2_legno]",
         "tests/knowledge/ccnl_engine/apprenticeship/test_wood_stone_apprentice_steps_text.py::test_ongoing_apprentice_earns_eight_euros_after_two_years[5-lapidei-gruppo_2_lapidei]"
       ],
-      "remediation": ""
+      "remediation": "The 2024 renewal grants EUR 8 per apprentice step from 1 January 2025, including ongoing contracts; the test checks only a 26-month first step."
     },
     {
       "id": "seniority_stone_level_five_post_2025",
@@ -1423,7 +1426,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[5-lapidei-28.25]"
       ],
-      "remediation": ""
+      "remediation": "Art. 45 bis raises newly matured stone level 5 steps to EUR 12.75 from January 2025; the test samples only retained older steps."
     },
     {
       "id": "seniority_wood_maxed_2024",
@@ -1457,7 +1460,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_step_cohorts_text.py::test_older_steps_keep_their_pre_2025_value[D-legno-32.89]"
       ],
-      "remediation": ""
+      "remediation": "Art. 45 raises a newly matured wood D step to EUR 14.296 from January 2025; the test covers only earlier step cohorts."
     },
     {
       "id": "sickness_apprentice_stone",
@@ -1474,7 +1477,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[operaio-lapidei-18]",
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[impiegato-lapidei-18]"
-      ]
+      ],
+      "remediation": "Art. 55(13) retains a stone apprentice's job for nine months within 18 after recurrent sickness; the test uses a single 200-day episode."
     },
     {
       "id": "sickness_apprentice_wood",
@@ -1491,7 +1495,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[operaio-legno-12]",
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[impiegato-legno-12]"
-      ]
+      ],
+      "remediation": "Art. 55(13) retains a wood apprentice's job for nine months within 12 after relapse; the test does not check multiple episodes."
     },
     {
       "id": "sickness_serious_illness",
@@ -1510,7 +1515,8 @@
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_therapy_late_pay_and_2014_other_grave_comporto[lapidei-0.45]",
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_certified_therapy_includes_apprentices[legno]",
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_serious_text.py::test_2022_certified_therapy_includes_apprentices[lapidei]"
-      ]
+      ],
+      "remediation": "The 2022 Art. 49 therapy rate requires certified grave oncological disease needing life-saving therapy; the tests use preclassified episode flags."
     },
     {
       "id": "sickness_stone_impiegati",
@@ -1526,7 +1532,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[lapidei-0.45]"
-      ]
+      ],
+      "remediation": "Art. 49 pays stone clerks full gross for six months and 45% of net for at most 90 later days; the test checks the day 180 to 181 switch only."
     },
     {
       "id": "sickness_stone_operai",
@@ -1542,7 +1549,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[lapidei-6-7-0.45]"
-      ]
+      ],
+      "remediation": "Art. 49 pays stone manual workers the first three days only if illness exceeds six days; the test does not check a second illness in the 24-month window."
     },
     {
       "id": "sickness_wood_impiegati",
@@ -1558,7 +1566,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_office_sickness_changes_from_gross_to_net[legno-0.34]"
-      ]
+      ],
+      "remediation": "Art. 49 sets wood office pay to 34% net after day 180 for at most 90 days; the test does not exercise day 271."
     },
     {
       "id": "sickness_wood_operai",
@@ -1574,7 +1583,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[legno-7-8-0.34]"
-      ]
+      ],
+      "remediation": "Art. 49 pays wood manual waiting days only when illness exceeds seven days; the test does not check multiple spells in 18 months."
     },
     {
       "id": "study_leave_courses",
@@ -1622,7 +1632,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_abolished_fourth_november_and_all_saints_sunday_quotas",
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_sunday_holidays_text.py::test_fourth_october_is_not_a_contractual_holiday"
       ],
-      "remediation": ""
+      "remediation": "Art. 35 also adds a day's pay when the local patron holiday falls on Sunday, except when it meets a compensatory rest day."
     },
     {
       "id": "sunday_holiday_stone_worked",
@@ -1640,7 +1650,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[5-118.53]",
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_festive_work_with_compensatory_rest"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 bis gives 12% for festive work with compensatory rest rather than 50% ordinary festive pay; the caller must identify that rest."
     },
     {
       "id": "sunday_holiday_wood_worked",
@@ -1657,7 +1667,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[D-105.55]"
       ],
-      "remediation": ""
+      "remediation": "Art. 29 does not treat an ordinary Sunday shift as festive when weekly rest falls elsewhere; the test only works the actual rest Sunday."
     },
     {
       "id": "supplementary_pension_employer_employee",
@@ -1675,7 +1685,7 @@
         "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[D-legno-16.75-1.68]",
         "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[5-lapidei-17.63-1.76]"
       ],
-      "remediation": ""
+      "remediation": "Art. 77 calculates each 1% Fon.Te. share on tabular pay, not gross earnings; the test does not cover a worker contribution above 1%."
     },
     {
       "id": "supplementary_pension_without_enrolment",
@@ -1692,7 +1702,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_without_worker_enrolment_does_not_withhold_contributions"
       ],
-      "remediation": ""
+      "remediation": "The caller must state Fon.Te. enrollment before withholding either 1% share or transferring TFR; the test has no worker election."
     },
     {
       "id": "suspension_progression_2018",
@@ -1726,7 +1736,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_stone_seventh_level_notice_is_working_days"
       ],
-      "remediation": ""
+      "remediation": "The 2024 Art. 99 makes level 7 notice 15 working days; the test models three five-day weeks and does not cover a holiday within notice."
     },
     {
       "id": "termination_notice_wood_impiegati",
@@ -1743,7 +1753,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_office_notice_starts_on_half_month"
       ],
-      "remediation": ""
+      "remediation": "Art. 86 starts wood office notice at midmonth or month-end; the test starts after 10 March but does not exercise a notice at month-end."
     },
     {
       "id": "termination_notice_wood_operai",
@@ -1760,7 +1770,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_notice_text.py::test_wood_manual_notice_can_start_any_day"
       ],
-      "remediation": ""
+      "remediation": "The 2024 Art. 91 grants wood F 15 days instead of level D's one month; the any-day start test covers D only."
     },
     {
       "id": "termination_tfr_stone_legacy",
@@ -1791,7 +1801,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_wood_stone_tfr_text.py::test_wood_tfr_includes_the_earned_thirteenth_at_full_rate[office]"
-      ]
+      ],
+      "remediation": "Art. 87 counts 15 or more days of a year fraction as a full month for TFR; the test uses a full three-month employment period."
     },
     {
       "id": "termination_tfr_wood_operai",
@@ -1891,7 +1902,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_overnight_daily_allowance"
       ],
-      "remediation": ""
+      "remediation": "Art. 48 bis pays 20% daily only when a mission exceeds 24 hours; test 25 hours but not exactly 24, and keep expense refunds separate."
     },
     {
       "id": "travel_allowance_wood_day",
@@ -1908,7 +1919,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_day_trip_worked_hours"
       ],
-      "remediation": ""
+      "remediation": "Art. 48(A) excludes external-installation firms from the 15% worked-hour allowance; the eight-hour day-trip test does not state that exception."
     },
     {
       "id": "travel_allowance_wood_overnight",
@@ -1925,7 +1936,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_overnight_daily_allowance"
       ],
-      "remediation": ""
+      "remediation": "Art. 48(B) reduces the overnight daily allowance from 20% to 15% after a month away; the test checks only the initial daily amount."
     },
     {
       "id": "una_tantum_2018",
@@ -2042,7 +2053,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_day_uses_worker_favourable_daily_divisor"
-      ]
+      ],
+      "remediation": "The rule reads Art. 72 as monthly pay divided by 26 for a day; eight hourly deductions under Art. 42 would instead cost EUR 75.39, not EUR 63.07."
     },
     {
       "id": "unpaid_absence_hour",
@@ -2058,7 +2070,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_unpaid_text.py::test_unpaid_hour_uses_174_hourly_divisor"
-      ]
+      ],
+      "remediation": "Art. 42 fixes an hourly divisor of 174; the one-hour test does not cover a partial hour or a day reported as eight separate hours."
     },
     {
       "id": "unpaid_leave_education_both_sectors",
@@ -2076,7 +2089,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_educational_leave_excludes_wages_ferie_and_tfr[lapidei-5]"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 60 limits training leave to 11 months over working life and requires five sector years plus two with the firm; the full-month test checks neither."
     },
     {
       "id": "unpaid_leave_family_rehabilitation",
@@ -2094,7 +2107,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_family_rehabilitation_leave_has_no_deferred_cost[lapidei-5]"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 62 limits family rehabilitation leave to three months once per affected relative, with public-service attestations; the test uses one month."
     },
     {
       "id": "unpaid_leave_rehabilitation",
@@ -2112,7 +2125,7 @@
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_rehabilitation_leave_does_not_accrue_ferie[lapidei-5]"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 62 grants job retention for treatment up to three years to permanent employees with public-service documentation; the test only suspends March accrual."
     },
     {
       "id": "unpaid_leave_stone_personal_family",
@@ -2129,7 +2142,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_unpaid_leave_text.py::test_stone_personal_family_leave_excludes_ferie_and_tfr"
       ],
-      "remediation": ""
+      "remediation": "Art. 67 requires written request and documented grave personal or family need; the full-month absence test does not state those conditions."
     },
     {
       "id": "violence_leave_additional_two_months",
@@ -2147,7 +2160,7 @@
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[10]",
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_violence_text.py::test_two_additional_months_pay_thirty_percent_of_the_table[11]"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "The new 2024 article requires a certified protection path and excludes the 30% added-month indemnity from indirect and deferred benefits; tests check pay only."
     },
     {
       "id": "worker_category_stone_entry_seven",
@@ -2194,7 +2207,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[5-859.36]"
       ],
-      "remediation": ""
+      "remediation": "Art. 27 bis normally distributes 40 hours over five days and needs a regional or territorial agreement for multiperiod scheduling; the test checks 20-hour pay."
     },
     {
       "id": "working_hours_wood_standard",
@@ -2211,7 +2224,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_forty_hour_week_half_time[D-819.86]"
       ],
-      "remediation": ""
+      "remediation": "Art. 27 pays an 8% Saturday premium for up to four ordinary hours when a wood firm spreads its 40 hours over six days; the test checks half-time only."
     },
     {
       "id": "workplace_injury_wood_and_stone",

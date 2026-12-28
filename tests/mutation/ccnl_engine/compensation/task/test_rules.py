@@ -113,6 +113,18 @@ def test_a_task_within_the_salary_or_of_no_unit_adds_no_line() -> None:
     assert with_assigned_tasks(ccnl, _request("A3", None), _DAY) is ccnl
 
 
+def test_an_hourly_task_excluded_by_the_agreement_stays_out_of_tfr() -> None:
+    """The signed ASSIV art. 31 excludes the head-escort task from TFR."""
+    lines = _lines(
+        "4",
+        {"escort_lead_hours": "8"},
+        ccnl_id="vigilanza-privata-assiv",
+    )
+    assert _amounts(lines) == {"escort_lead_hours": "4.00"}
+    assert not lines["escort_lead_hours"].tfr_relevant
+    assert lines["escort_lead_hours"].months_per_year == 12
+
+
 def test_the_line_of_a_task_carries_its_flags() -> None:
     """Out of the extra months, whole in a part time, never at a percentage."""
     lines = _lines("A3", {"lifts": "1", "boilers_gas": "2", "sums_collected": "1000"})
