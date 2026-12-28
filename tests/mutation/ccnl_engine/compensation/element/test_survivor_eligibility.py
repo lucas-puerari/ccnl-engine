@@ -116,6 +116,64 @@ def test_transition_prices_new_step_at_promoted_level() -> None:
     )
 
 
+def test_transition_before_cutoff_uses_stated_level_start() -> None:
+    """November 2025: level 6 pays 1592.38 and 18.78 + 20.66 = 39.44.
+
+    Without the 2024 level start, junior base 1464.53 and two 18.78
+    steps = 37.56 would instead be paid.
+    """
+    ccnl = load_ccnl("logistica-trasporto-confetra")
+    fact = SeniorityFact(
+        36,
+        date(2025, 10, 1),
+        SenioritySource.PAYSLIP,
+        earned=EarnedIncrements(1, Decimal("18.78")),
+    )
+    chain, scaling = _resolve_chain(
+        ccnl,
+        ccnl.level_by_code("6J"),
+        Permanent(),
+        date(2025, 11, 1),
+        seniority_months=48,
+        increment_months=0,
+        seniority=fact,
+        hired_on=date(2020, 1, 1),
+        level_started_on=date(2024, 1, 1),
+    )
+    assert scaling is None
+    assert (
+        chain.base,
+        chain.seniority,
+        tuple((a.code, v) for a, v in chain.allowances),
+        chain.limitations,
+    ) == (
+        Decimal("1592.38"),
+        Decimal("39.44"),
+        (
+            ("EPA", Decimal("23.33")),
+            ("EDR_2021", Decimal("8.26")),
+            ("ELEMENTO_PEREQUATIVO", Decimal("24.24")),
+            ("INDENNITA_TRASPORTI_SPECIALI", Decimal("156.05")),
+        ),
+        (),
+    )
+
+
+def test_apprentice_promotion_requires_preserved_seniority() -> None:
+    """At month 25, junior 6J moves to 6: an old step is 18.78, not 20.66."""
+    ccnl = load_ccnl("logistica-trasporto-confetra")
+    with pytest.raises(InvalidInputError, match="prior-level increments") as caught:
+        _resolve_chain(
+            ccnl,
+            ccnl.level_by_code("6J"),
+            Apprentice(25, track="standard"),
+            date(2025, 11, 1),
+            seniority_months=24,
+        )
+    assert caught.value.field == "Employment.seniority"
+    assert caught.value.feature == "seniority"
+
+
 def test_transition_requires_preserved_seniority_before_chain() -> None:
     """A mature 6J step is 18.78, not the new level-6 step 20.66."""
     ccnl = load_ccnl("logistica-trasporto-confetra")

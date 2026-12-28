@@ -18,7 +18,7 @@ from ccnl_engine.working_time.subsector.rules import with_subsector
 
 
 def test_earned_increment_uses_employees_category_price() -> None:
-    """Retained 11 + employee level-2 29.44 = 40.44; base 2009.35 + 160."""
+    """Retained 11 + employee level-3 26.86 = 37.86; base 1849.52."""
     ccnl = load_ccnl("cooperative-consorzi-agricoli")
     fact = SeniorityFact(
         23,
@@ -28,7 +28,7 @@ def test_earned_increment_uses_employees_category_price() -> None:
     )
     chain, scaling = _resolve_chain(
         ccnl,
-        ccnl.level_by_code("2"),
+        ccnl.level_by_code("3"),
         Permanent(),
         date(2026, 1, 1),
         seniority_months=24,
@@ -42,7 +42,7 @@ def test_earned_increment_uses_employees_category_price() -> None:
         chain.seniority,
         tuple((a.code, v) for a, v in chain.allowances),
         chain.limitations,
-    ) == (Decimal("2009.35"), Decimal("40.44"), (("IND_FUNZIONE_2", Decimal(160)),), ())
+    ) == (Decimal("1849.52"), Decimal("37.86"), (), ())
 
 
 def test_earned_increment_uses_qualified_role_price() -> None:
