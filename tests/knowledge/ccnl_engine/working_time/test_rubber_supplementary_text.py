@@ -1,8 +1,9 @@
 """Signed base Art. 10 cc. 9, 11, PDF p. 36, read on page image.
 
-At level I in January 2026 the minimum is EUR 1,614.73 and the hourly
-ratio uses 173. Four hours at 16% cost EUR 43.31, four past the annual
-30% share at 50% cost EUR 56.00. Two on each side cost EUR 49.66.
+The base is the pay of art. 19 c. 2 (p. 45), which counts the substitute of
+the result bonus: at level I in January 2026 EUR 1,614.73 and the 30.00 of
+Annex 1 (p. 99), over 173. Four hours at 16% cost EUR 44.11, four past the
+annual 30% share at 50% cost EUR 57.04. Two on each side cost EUR 50.58.
 """
 
 from datetime import date
@@ -18,7 +19,7 @@ pytestmark = pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
 
 @pytest.mark.parametrize(
     ("before", "expected"),
-    [("0", "43.31"), ("300", "56.00"), ("298", "49.66")],
+    [("0", "44.11"), ("300", "57.04"), ("298", "50.58")],
 )
 def test_part_time_supplementary_annual_limit(before: str, expected: str) -> None:
     """The signed 16% and 50% rates straddle 30% of 1,000 annual hours."""

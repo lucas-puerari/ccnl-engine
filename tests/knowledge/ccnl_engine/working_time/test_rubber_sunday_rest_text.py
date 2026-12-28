@@ -45,7 +45,11 @@ def test_ordinary_sunday_with_a_different_weekly_rest() -> None:
 
 
 def test_sunday_shift_premiums_are_additive() -> None:
-    """Art. 12 c. 9: rotating day shift 4% plus Sunday 25%."""
+    """Art. 12 c. 9: rotating day shift 4% plus Sunday 25%.
+
+    Art. 19 c. 1 alone is the base (c. 8): 1,614.73 / 173 x 8 x 29% = 21.65,
+    21.66 with each premium rounded.  An adult: c. 10 is for minors.
+    """
     result = run(
         "regular",
         1,
@@ -57,7 +61,7 @@ def test_sunday_shift_premiums_are_additive() -> None:
             ShiftWorkEvent(date(2026, 1, 4), hours=Decimal(8), kind=ShiftKind.DAY),
         ),
         weekly_rest_day=Weekday.TUESDAY,
-        employment={"level_code": "I"},
+        employment={"level_code": "I", "roles": frozenset()},
     )
     amounts = [i.amount for i in result.pay_items if "_evt" in i.item_id]
     assert sum(amounts, Decimal(0)) == Decimal("21.66")

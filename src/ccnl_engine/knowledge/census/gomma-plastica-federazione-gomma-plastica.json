@@ -1015,9 +1015,9 @@
       "calculation": "part_time",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[0-43.31]",
-        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[300-56.00]",
-        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[298-49.66]"
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[0-44.11]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[300-57.04]",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_supplementary_text.py::test_part_time_supplementary_annual_limit[298-50.58]"
       ],
       "remediation": "Art. 10 c. 11, signed base PDF p. 36, calls the 16%/50% premium inclusive of effects on indirect and deferred institutes. Declared: the already-inclusive premium has no second TFR accrual, versus accruing TFR separately on the premium (EUR 0.45 more on four level-I hours with EUR 6.08 premium); the separately paid ordinary hour is a distinct question. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00."
     },
@@ -1053,7 +1053,8 @@
       "calculation": "piecework",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before"
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before[1.00-36.00]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_the_90_percent_of_the_quarter_before[0.50-29.99]"
       ],
       "remediation": "Signed base Art. 22 cc. 15, 17, PDF pp. 48-49: settlement up to 40 days; greater of the 90% quarterly average and the minimum."
     },
