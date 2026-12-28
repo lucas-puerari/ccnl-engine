@@ -2131,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "eabcc963d3ef6aeaadc2634dedfe78c397591e015bafd3b3ee346a4208afb88f",
+    "source_hash": "38f2b19f3ac9fdc1756d040140213fdaa3de46aa266e00be768e8383c538c3a9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4779,6 +4779,27 @@
         ],
         "findings": [
           "2022 PDF pp. 96-97 pays 20/12 days for one whole month on exit; the 14-day boundary remains open."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-unpaid-hour",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:26 CET, compared art. 45 hourly deduction with March scheduled hours; added an hourly scenario beside the daily ones.",
+        "independence": "same_process",
+        "checked": [
+          "census.absence_variable_monthly_divisor"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "2022 PDF p. 67: \"retribuzione mensile / ore lavorative del mese\". For March 2026: 1853.17 / 176 x 2 = EUR 21.06."
         ]
       }
     ]

@@ -34,9 +34,10 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a day of July]",
         "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[all July but a day]",
-        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a week of February]"
+        "tests/knowledge/ccnl_engine/absence/test_month_hours_text.py::test_tessile_smi[a week of February]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_first_rows_text.py::test_an_unpaid_hour_uses_the_working_hours_of_the_month"
       ],
-      "remediation": "Recheck the clause at the next renewal."
+      "remediation": "March 2026 two-hour absence uses 176 scheduled hours; 6x6 at 156 contractual hours is not covered."
     },
     {
       "id": "annual_leave_abolished_holidays_32_30",

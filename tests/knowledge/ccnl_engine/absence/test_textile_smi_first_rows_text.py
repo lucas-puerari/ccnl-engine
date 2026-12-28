@@ -54,6 +54,16 @@ def test_a_sick_child_takes_an_unpaid_day() -> None:
     ]
 
 
+def test_an_unpaid_hour_uses_the_working_hours_of_the_month() -> None:
+    """Art. 45: the unpaid hour is ERN / 176 in the March schedule."""
+    day = date(2026, 3, 10)
+    event = AbsenceEvent(day, Decimal(2), end_date=day, no_pay_due=True)
+    result = _march(event)
+    assert [i.amount for i in result.pay_items if i.kind == "absence_deduction"] == [
+        Decimal("21.06")
+    ]
+
+
 def test_two_hours_of_ern_cap_the_fine() -> None:
     """Art. 73: the cap is not two hours of any additional company pay."""
     event = DisciplinaryFineEvent(date(2026, 3, 10), Decimal(100))
