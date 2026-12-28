@@ -2689,11 +2689,14 @@
         "section": "Art. 54"
       },
       "discriminant": "damages_10",
-      "rule": "ccnl/tessile-smi:wage_deduction",
-      "calculation": "wage_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 10 percent net pay damage deduction cap and collect a variant-specific test."
+      "rule": "src/ccnl_engine:personal_withholdings",
+      "calculation": "personal_withholding",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/employment/test_textile_smi_damages_text.py::test_damages_are_withheld_from_net[monthly]",
+        "tests/knowledge/ccnl_engine/employment/test_textile_smi_damages_text.py::test_damages_are_withheld_from_net[at-end]"
+      ],
+      "remediation": "Art. 54 PDF p. 73: EUR 80 monthly and EUR 600 at end tested; caller must attest the 10% of net cap, not enforced by the engine."
     },
     {
       "id": "welfare_benefit_annual_2026",

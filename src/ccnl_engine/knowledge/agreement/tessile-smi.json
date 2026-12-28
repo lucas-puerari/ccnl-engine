@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "e53245363659f32b6c83f2af6b9bae1ac1b05a5d8df535999009b97caf96ffe8",
+    "source_hash": "c68975a0eb04fab7f5cbbf93b1566c26ff29ee90fdb81051f6e01f0f67a23a2c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7804,6 +7804,27 @@
         ],
         "findings": [
           "Art. 87 PDF p. 92: \"Ove sia effettuata oltre i limiti dell’orario contrattuale di lavoro è considerata come prestazione straordinaria ai fini retributivi.\" An after-hours cleaning hour at level 3 earns EUR 14.46 at the 35% overtime rate."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-damage-54",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:38:24.527514+01:00: art. 54 damages from net pay, signed 2022 PDF p. 73.",
+        "independence": "same_process",
+        "checked": [
+          "census.wage_deduction_damages_10"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "\"L’importo del risarcimento, in relazione all’entità del danno arrecato, sarà ratealmente trattenuto nella misura massima del 10% della retribuzione netta per ogni periodo di paga, salvo il caso di risoluzione del rapporto, nella quale ipotesi il saldo eventualmente sarà ritenuto su tutti i compensi ed indennità dovuti al lavoratore a qualsiasi titolo.\" Caller attests EUR 80 within 10% net; EUR 600 at employment end. The engine does not validate the net cap."
         ]
       }
     ]
