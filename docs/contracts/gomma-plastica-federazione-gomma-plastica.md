@@ -10,7 +10,7 @@
 | **Workers** | 161,320 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 📝 Draft |
-| **Clauses modelled** | 106 of 106 |
+| **Clauses modelled** | 147 of 147 |
 
 [← Contracts index](index.md)
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 133 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 134 verified / 0 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 📝 Draft | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -164,6 +164,26 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-27 | gpt-6-sol (ai) | confirmed |
 | 2026-12-27 | gpt-6-sol (ai) | flagged |
 | 2026-12-28 | gpt-6-sol (ai) | flagged |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-28 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-10-18: claude-opus-5-5"
     **Scope:** The TEM minimi of the ten levels against the minimi tables of the renewals of 26 January 2023 (2023-2025) and 10 December 2025 (2026-2028), both published by FILCTEM-CGIL.
@@ -320,7 +340,7 @@ Derived from the capability registry. The scenario features and the ones outside
 
     - Six already configured shift, illness-window, holiday-list and travel-rate variants agree with the signed clauses; five tests compare hand-transcribed amounts and dates.
     - Six non-fixed or paid-time/historical variants are classified with signed quotations; the 2025 renewal replaces the old two-month domestic-violence extension with three months.
-    - Art. 12 c. 2 defines the Gruppo 3 night as 22-06, as confirmed by eye on p. 37; the previous 02-06 correction was mistaken. The night-work categories row remains open until the correct time windows are demonstrated in calculation.
+    - Art. 12 c. 2 defines the Gruppo 3 night as 22-06, as confirmed by eye on p. 37; the previous 02-06 correction was mistaken. The category-specific 22-06 night window is represented by GP_NOTTURNO_OPERAI.
 
 ??? note "Review 2026-12-27: gpt-6-sol"
     **Scope:** Checked at 2026-12-27T13:47:39+01:00 against signed base Arts. 23 and 28 (PDF pp. 50-51, 59).
@@ -606,7 +626,7 @@ Derived from the capability registry. The scenario features and the ones outside
 ??? note "Review 2026-12-27: gpt-6-sol"
     **Scope:** Signed 2020 Titolo III, PDF pp. 12-13, paragraphs 5-8, and signed 2025 renewal Titolo III, PDF p. 12; checked each enrolment fee and TFR share clause.
 
-    - The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. The payroll fee is placed in the joining month.
+    - The firm pays EUR 3.62 per employee in force unless already paid, in addition to the worker's EUR 3.62 at enrolment. Contributions start in the month after delivery of the application, not necessarily the month after joining; first employed after 28 April 1993 remit all TFR, whereas earlier workers select 33/50/75/100%. Only the worker's EUR 3.62 is tied to enrolment; the employer's EUR 3.62 is due once for each employee in force at a firm that has not already paid, whether the employee joins the fund or not. The current pension-fund fee mechanism posts the employer portion only in a member's joining month and cannot yet charge a non-member from EmployerProfile.funds_joined_on.
 
 ??? note "Review 2026-12-27: gpt-6-sol"
     **Scope:** Read signed 2020 Titolo IV pp. 14-15 in full and signed 2023 renewal Titolo IV pp. 6-7: 2020 contribution retained in 2023, replaced in January 2024.
@@ -720,6 +740,136 @@ Derived from the capability registry. The scenario features and the ones outside
     - DECLARED READING for industry clerks: without an INPS sickness benefit its time limit cannot expire; two-thirds rather than half in the next months, EUR 55.44 rather than EUR 41.58 for an illustrative D day.
     - DPR 1124/1965 arts. 66 and 68 pay 60 percent through day 90 and 75 percent thereafter; the injury post-full-pay zero band still misses a possible day-90 top-up and is unresolved.
 
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T19:38:37+01:00: compared entire changed agreement and census paths with signed Art. 20 cc. 9-10 pp. 46-47, renewal 2023 Title IV pp. 6-7, and Art. 32 pp. 60-61.
+
+    - Art. 20 c. 10 retains a 40-hour reference for multieweek schedules; a hypothetical D eight-hour absence with 184 reference hours deducts EUR 94.00, versus EUR 78.34 if incorrectly divided by 220.8 variable-week hours.
+    - Title IV C.8 routes EUR 14 to a company scheme only when it operated on 1 January 2023; unknown employer history cannot block an ordinary national-fund run.
+    - Art. 32 permits ordinary-rate recovery only for force majeure or interruptions agreed by territorial unions, within 30 days and one hour daily on the stated workday types; I one hour is EUR 9.33.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T19:42:01+0100: compared the entire changed census, agreement review and signed base Art. 57 p. 87 and renewal 2025 Arts. 2 p. 19 and 45 p. 35.
+
+    - The Art. 57 closed TFR elements count during Art. 2120 c. 3 absences: a hypothetical EUR 100 listed monthly element preserves EUR 7.41 of annual TFR quota for one month rather than zero.
+    - Art. 45 excludes basic safety training from the twelve hours and lapses unused hours missed for worker-attributable reasons; D twelve ordinary scheduled hours preserve EUR 149.97, not an extra allowance.
+    - Art. 2 already encodes H after twelve I months for H/G apprentices; the missing census qualification is now explicit, with I EUR 1,614.73 versus H EUR 1,796.11, conditional EUR 181.38 per month.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T19:49:19+0100: compared the entire changed census, agreement review and signed Art. 39 cc. 7-9 and clarification 3 pp. 65-67 and renewal 2025 Art. 2 cc. 9-10 pp. 19-20.
+
+    - Art. 39 excludes probation and CIG from employer sickness treatment, and loss of economic treatment after an unjustified control-duty breach lasts up to ten days in full and then half except hospital or previously verified days; employer-known facts remain conditions, not ordinary-run blocks.
+    - Clarification 3 includes insurer indemnity integration for the thirteenth month; apprentice Art. 2 c. 10 also excludes CIG, not just probation.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T19:55:19+0100: compared changed agreement and census entries with signed Art. 12 cc. 2 and 7 pp. 37-38, Art. 11 cc. 2-4 pp. 36-37 and Art. 10 c. 11 p. 36 and Art. 8 c. 2 p. 29.
+
+    - Gruppo 3 workers exclusively on the rotating night shift receive the shift premium and fixed night amount in place of the 30% non-shift night rate; role-specific discontinuous bands already put 25% on the 61st hour and 35% after it.
+    - Art. 10 c. 11 already has a 50% supplementary rate beyond the 30% annual limit; Art. 8 c. 2 absorbs rest and ROL hours in a 39-hour regime. Previously implemented sickness treatment is described as a condition, not an instruction to test.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T20:06:14+0100: compared changed injury, fund and piecework rows against signed Arts. 12, 14, 22, 38-40 and fund Arts. 4-5, pp. 12-13, 39-40, 47-50 and 64-68.
+
+    - Injury top-up now selects Gruppi 1-2 category-specific two-thirds and half targets, while Gruppo 3 retains no later employer top-up during INAIL coverage.
+    - The historical piecework amount is employer-stated; the transitory 2021/2022 clause has a declared worker-favourable reading retaining the printed 8% on the present minimum. The non-member employer fee is a one-off cost entered by the firm by hand, not worker pay.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T20:11:50+0100: compared all ten result substitute allowance starts with Art. 24 cc. 5-6 and the final clarification on base PDF pp. 52 and 99.
+
+    - The general three-year substitute begins January 2022, not September 2020. Before then Art. 24 c. 5 still pays eligible small firms; the current allowance cannot distinguish that cohort, and apprentice exclusion is also unresolved.
+    - The declared readings for expired banked hours and the monthly damage cap now state opposing interpretations and amounts.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28T20:25:41+0100: compared selected declared readings and their alternatives with the signed clauses and conditional arithmetic.
+
+    - Recorded worker-favourable election and base readings with the competing interpretation and conditional euro amount; no new payroll event inferred.
+
+??? note "Review 2026-12-28: claude-opus-5-6"
+    **Scope:** Renewal 2025 Art. 2 p. 19, base text 2020 Art. 3 c. 3 p. 24, Art. 4 par. C p. 27, Art. 12 pp. 37-39, Art. 22 norme transitorie c. 1.
+
+    - An apprentice received the result substitute (EUR 33 a month at level H); Art. 2 gives the contractual minimum alone.
+    - Level A was reserved to the quadri; Art. 4 par. C lists A1 among the 'qualifica impiegatizia': a white-collar worker of level A was refused.
+    - Art. 24 c. 5 before 2022 and the firm's EUR 3.62 for who does not join the fund are stated in the notes and not computed; the piecework minimum stays at the printed 8%.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28 21:12:22 +0100; signed 2020 text pp. 12-15, 29-42, 50, 57, 66-67 and 2025 renewal pp. 19-21.
+
+    - Corrected one-off contributions, qualification-service wording and nine census conditions without changing computed amounts; level A was already correctly classified in coverage.notes.17.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** 2026-12-28 21:50:35 +0100; signed base text pp. 73, 78-79, compared with agreement and rubber tests by article and keyword.
+
+    - Eight physical equipment and clothing supply clauses have no payroll cash formula; purchase costs remain outside payroll. The unread last OCR word of the protective-equipment sentence was not inferred.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed 2020 text pp. 12-15 and signed 2025 renewal pp. 12, 21; pension shares, one-off charges, superseded health terms, assembly and probation service.
+
+    - The worker's 1.56% pension share, chosen TFR transfer and proportional start were present in the fund terms but absent from the survey; the employer states delivery and the worker's cohort and election.
+    - The EUR 3.62 joining charge was computed, but the EUR 3.62 firm charge for a non-member remains an employer settlement outside the enrolment calculation.
+    - The EUR 8 health contributions were replaced in January 2024; the EUR 2.50 foundation fee and the 2019-2022 assembly hour are historical. The apprenticeship trial counts toward service; the stated hire date preserves the biennial increment.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed base pp. 22, 29-30, 35, 50-51 and renewal pp. 22-23; eight clause decisions.
+
+    - Apprentice resignations use the employer-stated starting level rather than the current H level. Continuous mixed duties and the thirty-day promotion exception require employer-stated grade and replacement status.
+    - The ordinary 40-hour five-day schedule remains full-time. Substitute-rest accrual excludes employer-reported unpaid and CIG suspension days. An employer-stated 39-hour week absorbs 52 annual hours of existing reductions.
+    - Apprenticeship service for increments and qualification-transfer service are already described in the existing seniority rows.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed base Art. 11 c. 5 and Art. 12 cc. 3-4 p. 37, Art. 12 clarifications p. 40, Art. 16 cc. 2-3 p. 42 against payroll events and survey for eight clauses; later renewals do not replace these provisions.
+
+    - Normal discontinuous schedule pay needs employer input for extra-month inclusion; Sunday rest notice and the weekly holiday-hour count likewise require employer-stated events.
+    - Festive overtime and non-shift night rates were already in the rule bands but had no dedicated festive overtime survey institute; ordinary Sunday with compensatory rest was already surveyed under sunday_holiday.work.
+    - On a non-concentrated six-day week leave now accrues at 24/30 working days (33 for the legacy cohort) and a 25.95 settlement divisor, rather than five-day counts. A holiday during leave preserves a working day unless it coincides with the five-day-week rest.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed base Art. 16 cc. 4, 8, 10 p. 42, Art. 22 cc. 13-14 p. 48, c. 20 and cc. 25-26 p. 49, cc. 27-29 p. 50 and Art. 23 c. 6 p. 51 with existing payroll events. Later renewals leave these provisions in force.
+
+    - Employer certification and actual leave days, justified cash compensation, travel legs on recall, tariff delegates and temporary shortfalls are distinct from sickness treatment, exit leave payout, ordinary missions and settlement floors.
+    - Tariff separation preserves EUR 29.99 on an under-minimum 40-hour tariff even alongside a EUR 50 tariff. Estimated long-job advances are offset on final settlement. A EUR 20 merit amount and EUR 10.33 seniority increment remain separate.
+    - The existing one-off amount for justified leave and the delegate paid-time case rely on employer facts; the engine does not automatically infer either qualification or debit a leave balance on a non-termination one-off.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed base Art. 30 c. 1 p. 59, Art. 31 cc. 2-4 and 6 p. 60, Art. 33 c. 2 p. 61, Art. 38 c. 6 p. 64 and Art. 39 cc. 6-7 p. 65 with the existing payroll events. Later renewals leave these provisions in force.
+
+    - Analytic expense settlements are distinct from the daily mission allowance and the transfer award, including a move requested by the worker.
+    - Destination-only local elements, refusal dismissal, requested exit after a qualifying suspension and retained rescue hours require employer-reported facts.
+    - An unjustified missed medical check removes employer sick pay for the first ten illness days and halves it thereafter while sparing hospital and previously checked days; late sickness notification is reported as an unpaid absence.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed base Art. 39 cc. 10, 12-13, 15-16 pp. 66-67, Art. 40 cc. 4-5 p. 68 and Art. 41 par. A cc. 13-14 p. 71; later renewals leave these provisions in force.
+
+    - Sickness restarts after the clean interval and credited sickness and maternity retain contractual leave accrual within their stated limits.
+    - The employer supplies notice expiry, serious-illness unpaid leave and the maternity-interrupting illness; the exit indemnities and neutral leave were already recorded under other institutes.
+    - RLSSA training curriculum and duration do not prescribe an additional payroll payment.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed base Art. 41 par. B c. 16 p. 72, Art. 42 lett. d p. 73 and Art. 44 cc. 1-3, 5-6 pp. 78-79; 2023 renewal alters Art. 41 par. A only and 2025 renewal leaves these provisions in force.
+
+    - Exposed-group delegates retain actual pay during employer-approved on-shift discussions; employer investigation and registration expenses do not enter payroll.
+    - Art. 42 protective equipment and Art. 44 work clothing are already listed as in-kind exclusions; none specifies a payroll cash amount.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed base Art. 44 p. 79, Art. 48 p. 81, Art. 57 p. 87, Art. 63 pp. 92-93 and Art. 69 p. 96; later renewals leave these provisions in force.
+
+    - Art. 44 c. 9 was already listed as an in-kind exclusion; Art. 48 property recoveries now have separate employer-stated scenarios.
+    - Art. 57 second TFR advance now declares the 70% share; Art. 63 nomination arithmetic and Art. 69 copy distribution are not separate payroll amounts.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Compared signed 2023 renewal pp. 7 and 17 and later 2025 renewal pp. 10, 12 and 19; the earlier assembly period is closed.
+
+    - The additional assembly hour expired in 2025; the older OCR dates refer to a superseded period.
+    - Approved unpaid child illness deducts EUR 91.87; enrolled health coverage retains EUR 14 during an employer-stated leave day.
+    - The worker pension share and both TFR destinations were already listed; the 2027 employer increase computes EUR 40.38 and the 2028 rate is recorded but full 2028 payroll lacks tax tables.
+    - A destination D apprentice classified two levels below receives the F minimum EUR 2,021.12.
+
+??? note "Review 2026-12-28: gpt-6-sol"
+    **Scope:** Signed renewal pp. 19, 26, 30-31 and signed minimum table p. 1; compared the six specified clauses only.
+
+    - Art. 2 A H after twelve months at I is already represented by the apprenticeship stages and worker_category_apprentice.
+    - Art. 4 C defers employer-stated new positions to January 2027, or June 2028 for employers with at most thirty workers; the employer records the applicable position and level.
+    - Art. 10 c. 5, p. 30: the premium of increased hours is 16% from January 2026, 10% before; a first reading took the struck-out 10% for a new 40% and was corrected on the page image. The band now has a code the overtime events can use: four level-I hours pay EUR 44.11, where the run stopped with an error.
+    - The April and December 2028 F minima are EUR 2141.12 and EUR 2156.12, reflecting the EUR 60 and EUR 15 final instalments, not additional allowances.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -727,7 +877,7 @@ Latest effective values per level (monthly gross, EUR).
 | Level | Description | Base salary (monthly) | Effective from |
 |---|---|---:|:---:|
 | `Q` | Q — senior manager grade (quadro under L. 190/1985), highest responsibility | € 2,664.67 | 2028-12-01 |
-| `A` | A — quadro, highly specialised technical or functional expert | € 2,508.94 | 2028-12-01 |
+| `A` | A — white-collar employee of the highest grade (positions A1 of art. 4), highly specialised technical or functional expert | € 2,508.94 | 2028-12-01 |
 | `B` | B — technical or administrative manager, high professional grade | € 2,366.95 | 2028-12-01 |
 | `C` | C — department head, white-collar employee with operational autonomy | € 2,335.85 | 2028-12-01 |
 | `D` | D — team leader, qualified technical/administrative employee | € 2,306.49 | 2028-12-01 |
@@ -834,11 +984,19 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     SHIFT RETENTION (Art. 26, signed base PDF p. 58): Ai lavoratori che si siano avvicendati su tre o su due turni per oltre 20 anni, qualora vengano definitivamente spostati ad orari diurni, sarà riconosciuto “ad personam” un importo in cifra corrispondente all'80% dell'eventuale conseguente perdita di guadagno calcolata in base alla maggiorazione a tale titolo mediamente realizzata negli ultimi tre anni precedenti la decorrenza dell'“ad personam” stesso. After over 20 years on two or three shifts and six months permanently on days, the caller states 80% of the lost three-year average as IndividualElement(code="ad_personam_turni", extra_months=True, tfr_relevant=True). Art. 57 p. 87 includes this amount in TFR. EUR 100 monthly lost at level I: EUR 80 retained. On renewed shifts the caller states only the higher sum. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: three-year average and employment history are caller-stated, not invented by payroll.
     
-    Art. 32, base PDF pp. 60-61: at most 60 minutes of force-majeure interruption stays paid ONLY for Gruppo 3; if kept at the plant during an interruption longer than 60 minutes all presence hours are paid without a group restriction; caller omits unpaid absence events only for eligible hours. Recoverable hours within 30 days are stated as OvertimeEvent with multiplier 1. EUR 9.33 per recovered hour at level I in January 2026. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: normal hourly pay (EUR 1,614.73 / 173); no overtime premium.
+    Art. 32, base PDF pp. 60-61: at most 60 minutes of force-majeure interruption stays paid ONLY for Gruppo 3; if kept at the plant during an interruption longer than 60 minutes all presence hours are paid without a group restriction; caller omits unpaid absence events only for eligible hours. Only force majeure or interruptions agreed by the territorial unions permit recovery, within 30 days and at most one hour per day on working days or nonworking weekdays for rotating shifts, stated as OvertimeEvent with multiplier 1. EUR 9.33 per recovered hour at level I in January 2026. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: normal hourly pay (EUR 1,614.73 / 173); no overtime premium.
     
     TFR closed list, signed base Art. 57 PDF p. 87: monthly minimum, seniority increments, individual merit and excess pay, quadro function allowance, rotating-shift and retained shift premiums, production premium, result substitute, piecework and protected ad personam piecework, discontinuous pay through 48 weekly hours and meal allowance enter, as do the listed elements in thirteenth pay and notice indemnity; reimbursements do not. Caller-stated IndividualElement must mark its TFR relevance according to the clause. EUR 1,744.73 TFR base = EUR 1,614.73 minimum + EUR 30 result substitute (Art. 24 cc. 5-6) + EUR 80 shift retention + EUR 20 meal pay; EUR 1,764.73 gross adds EUR 20 expense reimbursement. The EUR 30 is not an arithmetic error. Source: https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf sha256 2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4. Transformation: listed elements enter the TFR base; other sums do not.
     
     HISTORIC TFR (Art. 57 Nota a verbale, signed base PDF p. 88): EUR 28.41 for a worker in force and not in probation on 31 March 1977, and EUR 64.56 for one in force and not in probation on 14 July 1980. Amounts already paid must not be paid again. Caller supplies historic entitlement and payment status; no unconditional grant to current workers.
+    
+    Art. 24 c. 5 applies to eligible small firms before 2022, but no payroll run for those months is available because tax and contribution tables start in 2025; this is not a current pay error.
+    
+    Every firm applying this contract owes EUR 3.62 once for each employee in force unless it has already paid, whether or not the employee joins the fund. This is a one-off employer cost, not worker pay, deliberately not computed by the enrolment mechanism.
+    
+    DECLARED READING: Art. 22 Norme transitorie c. 1 says "sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente" at 1 January 2021 and 2022. Retain the printed c. 2 minimum of 8% of the current level minimum plus EUR 0.52 monthly, the worker-favourable reading; at I the other reading would remove 8% of the EUR 25.57 and EUR 24.77 increases, EUR 4.03 monthly (EUR 129.70 to EUR 125.67 in 2026). Later renewals do not repeat the transitory clause.
+    
+    Art. 4 par. C, base PDF p. 27: 'Qualifica impiegatizia: area amministrazione: A1-B1-C1-F1', and A1 in every other area: level A belongs to the impiegati. The quadri are level Q alone, with the function allowance of Art. 28 c. 5.
     
     HOURLY DIVISOR: signed base Art. 18, PDF p. 45: 'Per tutti i lavoratori la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.' The divisor is contractual, not a rounded weekly-hours estimate.
     
