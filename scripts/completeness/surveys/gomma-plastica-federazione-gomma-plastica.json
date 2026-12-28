@@ -24,6 +24,12 @@
       "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4",
       "version": "Stesura firmata 12 aprile 2021, CNEL deposito 138012",
       "signed_on": "2021-04-12"
+    },
+    {
+      "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+      "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316",
+      "version": "Signed renewal 10 December 2025 (2026-2028)",
+      "signed_on": "2025-12-10"
     }
   ],
   "institutes": [
@@ -31,8 +37,8 @@
       "id": "annual_leave",
       "variant": "apprentice_under_16",
       "clause": "Art. 2 c. 10",
-      "text": 0,
-      "page": 13,
+      "text": 3,
+      "page": 22,
       "quote": "La durata delle ferie è di 30 giorni di calendario per gli apprendisti di età inferiore a 16 anni",
       "requirement_ids": [
         "annual_leave_apprentice_under_16"
@@ -42,9 +48,9 @@
       "id": "annual_leave",
       "variant": "category_seniority",
       "clause": "Art. 16 c. 1",
-      "text": 0,
-      "page": 27,
-      "quote": "5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 18 anni.",
+      "text": 3,
+      "page": 42,
+      "quote": "— 5 settimane (pari a 25 giorni lavorativi) per anzianità oltre 10 anni.",
       "requirement_ids": [
         "annual_leave_category_seniority"
       ]
@@ -64,8 +70,8 @@
       "id": "base_salary",
       "variant": "damage_deduction_limit",
       "clause": "Art. 29 c. 2",
-      "text": 0,
-      "page": 41,
+      "text": 3,
+      "page": 59,
       "quote": "riduzioni superiori al 10% del suo importo.",
       "requirement_ids": [
         "base_salary_damage_deduction_limit"
@@ -98,8 +104,8 @@
       "variant": "late_arrival",
       "clause": "Art. 47 c. 2",
       "text": 0,
-      "page": 53,
-      "quote": "Al ritardatario, il conteggio delle ore di lavoro sarà effettuato a partire da mezz'ora",
+      "page": 80,
+      "quote": "Al ritardatario, il conteggio delle ore di lavoro sarà effettuato a partire da mezz'ora dopo l'orario normale di ingresso nello stabilimento, sempreché il ritardo non superi la mezz'ora stessa.",
       "requirement_ids": [
         "base_salary_late_arrival"
       ]
@@ -131,7 +137,7 @@
       "variant": "pay_components",
       "clause": "Art. 19 c. 2",
       "text": 0,
-      "page": 30,
+      "page": 45,
       "quote": "Ai fini del pagamento degli istituti del contratto che richiamano il presente articolo",
       "requirement_ids": [
         "base_salary_pay_components"
@@ -141,9 +147,9 @@
       "id": "base_salary",
       "variant": "probation_termination",
       "clause": "Art. 3 cc. 3-4",
-      "text": 0,
-      "page": 15,
-      "quote": "in tutti gli altri casi di licenziamento l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine",
+      "text": 3,
+      "page": 24,
+      "quote": "in tutti gli altri casi di licenziamento l'azienda è tenuta a corrispondere",
       "requirement_ids": [
         "base_salary_probation_termination"
       ]
@@ -172,6 +178,17 @@
     },
     {
       "id": "base_salary",
+      "variant": "renewal_prior_minimum",
+      "clause": "Art. 17 c. 3, 2023 renewal",
+      "text": 1,
+      "page": 15,
+      "quote": "] 1.493,30 1.529,25 1.566,80",
+      "requirement_ids": [
+        "base_salary_renewal_prior_minimum"
+      ]
+    },
+    {
+      "id": "base_salary",
       "variant": "unpaid_absence",
       "clause": "Art. 50 c. 2",
       "text": 0,
@@ -186,7 +203,7 @@
       "variant": "work_interruption",
       "clause": "Art. 32 cc. 1-3",
       "text": 0,
-      "page": 42,
+      "page": 61,
       "quote": "questi ha diritto alla corresponsione della retribuzione per tutte le ore di presenza.",
       "requirement_ids": [
         "base_salary_work_interruption"
@@ -207,9 +224,9 @@
       "id": "bonus_pdr",
       "variant": "legacy_cohorts",
       "clause": "Art. 24 Nota a verbale",
-      "text": 0,
-      "page": 39,
-      "quote": "ai lavoratori in forza alla data del 15.4.2000 continueranno ad essere corrisposti",
+      "text": 3,
+      "page": 57,
+      "quote": "ai lavoratori in forza alla data del 15 aprile 2000 continueranno ad essere",
       "requirement_ids": [
         "bonus_pdr_legacy_cohorts"
       ]
@@ -218,9 +235,9 @@
       "id": "bonus_pdr",
       "variant": "substitute",
       "clause": "Art. 24 cc. 5-6",
-      "text": 0,
-      "page": 35,
-      "quote": "sarà erogata l'indennità sostitutiva del premio di risultato prevista all'allegato 1",
+      "text": 3,
+      "page": 52,
+      "quote": "sarà erogata l'indennità sostitutiva del premio di risultato prevista all'allegato 1 del presente contratto.",
       "requirement_ids": [
         "bonus_pdr_substitute"
       ]
@@ -229,9 +246,9 @@
       "id": "bonus_pdr",
       "variant": "substitute_levels",
       "clause": "Allegato 1",
-      "text": 0,
-      "page": 64,
-      "quote": "Importi dell'Indennità sostitutiva del Premio di risultato mensile",
+      "text": 3,
+      "page": 99,
+      "quote": "IMPORTI DELL'INDENNITÀ — SOSTITUTIVA — DEL PREMIO DI",
       "requirement_ids": [
         "bonus_pdr_substitute_levels"
       ]
@@ -256,6 +273,17 @@
       "quote": "multa fino all'importo di 3 ore di paga;",
       "requirement_ids": [
         "disciplinary_deduction_fine_suspension"
+      ]
+    },
+    {
+      "id": "domestic_violence_leave",
+      "variant": "extra_three_months",
+      "clause": "2025 renewal, initiatives for victims of gender violence",
+      "text": 4,
+      "page": 10,
+      "quote": "diritto ad astenersi dal lavoro per motivi connessi al percorso di protezione per un periodo retribuito ulteriore di tre mesi",
+      "requirement_ids": [
+        "domestic_violence_leave_extra_three_months"
       ]
     },
     {
@@ -317,9 +345,9 @@
       "id": "late_pay_interest",
       "variant": "employer_delay",
       "clause": "Art. 20 c. 2",
-      "text": 0,
-      "page": 30,
-      "quote": "ritardi di oltre 10 giorni il pagamento",
+      "text": 3,
+      "page": 46,
+      "quote": "Nel caso che l'azienda, per fatto da essa dipendente e al di fuori dei casi di contestazione ritardi di oltre 10 giorni il pagamento, decorreranno di pieno diritto gli interessi nella misura del 5% in più del tasso ufficiale di sconto",
       "requirement_ids": [
         "late_pay_interest_employer_delay"
       ]
@@ -355,6 +383,17 @@
       "quote": "anche con riferimento alla 13ª mensilità.",
       "requirement_ids": [
         "maternity_leave_thirteenth_integration"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "statutory_treatment",
+      "clause": "Art. 37 c. 2",
+      "text": 3,
+      "page": 64,
+      "quote": "Il richiamo alle armi non risolve il rapporto di lavoro, ed il lavoratore ha diritto, oltre che alla conservazione del posto, al trattamento previsto dalle disposizioni in vigore all'atto del richiamo.",
+      "requirement_ids": [
+        "military_recall_statutory_treatment"
       ]
     },
     {
@@ -614,9 +653,9 @@
       "id": "part_time",
       "variant": "supplemental_16_50",
       "clause": "Art. 10 c. 11",
-      "text": 0,
-      "page": 23,
-      "quote": "Le prestazioni supplementari, comprese nel limite quantitativo di cui al comma 9, saranno retribuite con la",
+      "text": 3,
+      "page": 36,
+      "quote": "Le prestazioni supplementari, comprese nel limite quantitativo di cui al comma 9, saranno retribuite con la maggiorazione del 16% sulla retribuzione di cui all’art. 19, comma 2, comprensiva dell’incidenza degli istituti retributivi contrattuali e legali, indiretti e differiti.",
       "requirement_ids": [
         "part_time_supplemental_16_50"
       ]
@@ -636,8 +675,8 @@
       "id": "piecework",
       "variant": "adjustment_90_percent",
       "clause": "Art. 22 c. 17",
-      "text": 0,
-      "page": 32,
+      "text": 3,
+      "page": 49,
       "quote": "non sia inferiore al 90% di quello medio realizzato nel trimestre precedente",
       "requirement_ids": [
         "piecework_adjustment_90_percent"
@@ -647,9 +686,9 @@
       "id": "piecework",
       "variant": "minimum_8_percent",
       "clause": "Art. 22 c. 2",
-      "text": 0,
-      "page": 31,
-      "quote": "un utile di cottimo non inferiore all’8% del minimo contrattuale",
+      "text": 3,
+      "page": 47,
+      "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l’aggiunta dell’importo di € 0,52 mensili.",
       "requirement_ids": [
         "piecework_minimum_8_percent"
       ]
@@ -658,9 +697,9 @@
       "id": "piecework",
       "variant": "pre_2000_cohort",
       "clause": "Art. 22 Norma transitoria",
-      "text": 0,
-      "page": 34,
-      "quote": "ai soli lavoratori in forza alla data del 30.4.2000.",
+      "text": 3,
+      "page": 50,
+      "quote": "ai soli lavoratori in forza alla data del 30 aprile 2000",
       "requirement_ids": [
         "piecework_pre_2000_cohort"
       ]
@@ -669,8 +708,8 @@
       "id": "piecework",
       "variant": "retained_80_percent",
       "clause": "Art. 22 c. 22",
-      "text": 0,
-      "page": 33,
+      "text": 3,
+      "page": 49,
       "quote": "sarà riconosciuto, \"ad personam\", un importo pari all'80%",
       "requirement_ids": [
         "piecework_retained_80_percent"
@@ -691,8 +730,8 @@
       "id": "seniority",
       "variant": "qualification_transfer",
       "clause": "Art. 7 c. 3",
-      "text": 0,
-      "page": 18,
+      "text": 3,
+      "page": 29,
       "quote": "al 50% nei casi di passaggio dalla qualifica operaia alla qualifica speciale o alla qualifica impiegatizia.",
       "requirement_ids": [
         "seniority_qualification_transfer"
@@ -702,8 +741,8 @@
       "id": "shift_work",
       "variant": "average_for_leave",
       "clause": "Art. 14 c. 1",
-      "text": 0,
-      "page": 26,
+      "text": 3,
+      "page": 40,
       "quote": "sulla base della maggiorazione media realizzata negli ultimi dodici mesi.",
       "requirement_ids": [
         "shift_work_average_for_leave"
@@ -757,9 +796,9 @@
       "id": "shift_work",
       "variant": "retained_80_percent",
       "clause": "Art. 26",
-      "text": 0,
-      "page": 40,
-      "quote": "sarà riconosciuto “ad personam” un importo in cifra corrispondente all'80%",
+      "text": 3,
+      "page": 58,
+      "quote": "Ai lavoratori che si siano avvicendati su tre o su due turni per oltre 20 anni, qualora vengano definitivamente spostati ad orari diurni, sarà riconosciuto “ad personam” un importo in cifra corrispondente all'80% dell'eventuale conseguente perdita di guadagno calcolata in base alla maggiorazione a tale titolo mediamente realizzata negli ultimi tre anni precedenti la decorrenza dell'“ad personam” stesso.",
       "requirement_ids": [
         "shift_work_retained_80_percent"
       ]
@@ -767,9 +806,9 @@
     {
       "id": "sickness",
       "variant": "apprentice",
-      "clause": "Art. 2 c. 12",
-      "text": 0,
-      "page": 13,
+      "clause": "Art. 2 par. A cc. 9-10",
+      "text": 4,
+      "page": 19,
       "quote": "corresponsione di una integrazione della predetta indennità sino a raggiungere il 75% della retribuzione netta",
       "requirement_ids": [
         "sickness_apprentice"
@@ -779,9 +818,9 @@
       "id": "sickness",
       "variant": "comporto_bands",
       "clause": "Art. 39 c. 8",
-      "text": 0,
-      "page": 45,
-      "quote": "mesi 6 per gli aventi anzianità di servizio fino a 3 anni;",
+      "text": 4,
+      "page": 33,
+      "quote": "mesi 6 (mesi 8 in caso di disabilità) per gli aventi anzianità di servizio fino a 3 anni;",
       "requirement_ids": [
         "sickness_comporto_bands"
       ]
@@ -801,9 +840,9 @@
       "id": "sickness",
       "variant": "impiegati_quadri",
       "clause": "Art. 39 c. 9",
-      "text": 0,
-      "page": 45,
-      "quote": "Appartenenti ai Gruppi 1) e 2) di cui all'art. 4:",
+      "text": 3,
+      "page": 66,
+      "quote": "Appartenenti ai Gruppi 1) e 2) di cui all’art. 4:",
       "requirement_ids": [
         "sickness_impiegati_quadri"
       ]
@@ -812,9 +851,9 @@
       "id": "sickness",
       "variant": "operai",
       "clause": "Art. 39 c. 9",
-      "text": 0,
-      "page": 45,
-      "quote": "Appartenenti al Gruppo 3) di cui all'art. 4:",
+      "text": 3,
+      "page": 65,
+      "quote": "qualora la corresponsione delle indennità a carico degli istituti di cui sopra venisse a cessare esclusivamente per il superamento dei limiti temporali",
       "requirement_ids": [
         "sickness_operai"
       ]
@@ -834,9 +873,9 @@
       "id": "sickness",
       "variant": "serious_lifesaving",
       "clause": "Art. 39 c. 8",
-      "text": 1,
-      "page": 18,
-      "quote": "e di gravi patologie che richiedano il",
+      "text": 4,
+      "page": 33,
+      "quote": "non saranno tenuti in considerazione i giorni di assenza per malattia.per terapie salvavita",
       "requirement_ids": [
         "sickness_serious_lifesaving"
       ]
@@ -856,9 +895,9 @@
       "id": "sunday_holiday",
       "variant": "coincidence",
       "clause": "Art. 15 c. 2",
-      "text": 0,
-      "page": 27,
-      "quote": "verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25",
+      "text": 3,
+      "page": 41,
+      "quote": "o con il giorno destinato al riposo compensativo, qualora non si proceda a spostamento, verrà corrisposto al lavoratore, in aggiunta alla retribuzione mensile, l'importo di 1/25",
       "requirement_ids": [
         "sunday_holiday_coincidence"
       ]
@@ -887,6 +926,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "death_indemnity",
+      "clause": "Art. 58; Art. 56",
+      "text": 3,
+      "page": 88,
+      "quote": "sostitutiva del preavviso ed il trattamento di fine rapporto",
+      "requirement_ids": [
+        "termination_notice_death_indemnity"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "e_over_10_dismissal",
       "clause": "Art. 56 cc. 3-7",
       "text": 0,
@@ -902,7 +952,7 @@
       "clause": "Art. 54 c. 1",
       "text": 3,
       "page": 84,
-      "quote": "con la perdita dell'indennità di preavviso",
+      "quote": "Il licenziamento con immediata rescissione del rapporto di lavoro può essere inflitto, con la perdita dell'indennità di preavviso",
       "requirement_ids": [
         "termination_notice_no_notice_for_cause"
       ]
@@ -1007,6 +1057,17 @@
       ]
     },
     {
+      "id": "unpaid_leave",
+      "variant": "public_union_office_service_credit",
+      "clause": "Art. 64",
+      "text": 3,
+      "page": 94,
+      "quote": "Durante l'aspettativa non compete retribuzione alcuna, mentre decorre l'anzianità (non però agli effetti della tredicesima mensilità e del godimento delle ferie), fino ad una durata massima di 2 anni, prolungata a 3",
+      "requirement_ids": [
+        "unpaid_public_union_office_service_credit"
+      ]
+    },
+    {
       "id": "worker_category",
       "variant": "apprentice",
       "clause": "Art. 2 cc. 8-9",
@@ -1040,6 +1101,17 @@
       ]
     },
     {
+      "id": "working_time",
+      "variant": "rotating_shift_annual_days",
+      "clause": "Art. 8 par. A, 2025 renewal",
+      "text": 4,
+      "page": 29,
+      "quote": "Nelle situazioni di organizzazione dell’attività lavorativa continuativamente programmata per 17 o più turni settimanali",
+      "requirement_ids": [
+        "working_time_rotating_shift_annual_days"
+      ]
+    },
+    {
       "id": "workplace_injury",
       "variant": "all",
       "clause": "Art. 38 cc. 4-5",
@@ -1048,6 +1120,61 @@
       "quote": "mentre a lui compete il trattamento dallo stesso articolo stabilito.",
       "requirement_ids": [
         "workplace_injury_all"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "level_change_keeps_matured",
+      "clause": "Art. 23 cc. 4-6",
+      "text": 3,
+      "page": 51,
+      "quote": "In caso di passaggio di livello, il lavoratore manterrà l’importo degli scatti di anzianità maturati nel livello di provenienza. Tale importo sarà diviso per il valore dello scatto di anzianità corrispondente al nuovo livello. Il quoziente indicherà il numero intero e la frazione di scatti di anzianità già maturati dal lavoratore e, per differenza con il totale degli scatti previsti dal presente articolo, il numero intero e la frazione di scatti di anzianità da maturare. La frazione di biennio in corso al momento del passaggio di livello sarà utile agli effetti della maturazione del successivo scatto di anzianità.",
+      "requirement_ids": [
+        "seniority_level_change_keeps_matured"
+      ]
+    },
+    {
+      "id": "classification",
+      "variant": "logistics_forklift_h_to_g_2027",
+      "clause": "Art. 4 par. C",
+      "text": 4,
+      "page": 26,
+      "quote": "A partire dal 1° gennaio 2027, i lavoratori e le lavoratrici inquadrati/e al liv H dell’area commerciale - logistica, con posizione professionale di carrellista, saranno inquadrati/e al livello G con posizione di “carrellista movimentatore merci” dopo dodici mesi di permanenza nel livello H.",
+      "requirement_ids": [
+        "classification_logistics_forklift_h_to_g_2027"
+      ]
+    },
+    {
+      "id": "classification",
+      "variant": "level_i_removed_2028",
+      "clause": "Art. 4 par. C",
+      "text": 4,
+      "page": 26,
+      "quote": "A far data dal 1° dicembre 2028 sarà eliminato il livello I nelle aree di produzione e delle funzioni integrate trasversali. Pertanto, le posizioni di “addetti/e a lavori di preparazione”, “aiuto esecutivo” per l’area produzione e le posizioni di “addetto/a a lavori non rientranti nel ciclo produttivo”, “addetto/a al prelievo e consegna di documenti” e “addetto/a all’archivio” saranno inquadrati nel livello H.",
+      "requirement_ids": [
+        "classification_level_i_removed_2028"
+      ]
+    },
+    {
+      "id": "training",
+      "variant": "permanent_not_in_probation_12_hours_2026_2028",
+      "clause": "Art. 45 c. 2",
+      "text": 4,
+      "page": 35,
+      "quote": "non in prova, assunti a tempo indeterminato, un monte ore pro-capite pari a 12 ore di formazione",
+      "requirement_ids": [
+        "training_permanent_not_in_probation_12_hours_2026_2028"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_day_rlssa_extra_permit_2026_2028",
+      "clause": "Titolo V A - Giornata nazionale della sicurezza",
+      "text": 4,
+      "page": 13,
+      "quote": "alla RLSSA in servizio negli orari coincidenti con la stessa, viene riconosciuto un apposito permesso",
+      "requirement_ids": [
+        "safety_day_rlssa_extra_permit_2026_2028"
       ]
     }
   ],

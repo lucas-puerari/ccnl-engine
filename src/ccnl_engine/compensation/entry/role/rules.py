@@ -1,0 +1,64 @@
+"""Select mandatory role-specific classification passages before pricing a month."""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import TYPE_CHECKING
+
+from ccnl_engine.errors import InvalidInputError
+
+if TYPE_CHECKING:
+    from ccnl_engine.agreement.facade import CCNL
+    from ccnl_engine.employment.inputs import Employment
+    from ccnl_engine.period.requests import PeriodCalculationRequest
+
+
+def with_role_transitions(
+    ccnl: CCNL, worker: PeriodCalculationRequest | Employment, day: date
+) -> CCNL:
+    """Activate only passages whose role is stated and cutoff has arrived.
+
+    Returns:
+        The agreement with applicable mandatory level steps selected.
+
+    Raises:
+        InvalidInputError: When the date in the old level needed to price a
+            stated role's mandatory step is missing, or roles conflict.
+    """
+    if not any(level.role_transitions for level in ccnl.levels):
+        return ccnl
+    changed = []
+    for level in ccnl.levels:
+        matches = [
+            rule
+            for rule in level.role_transitions
+            if rule.role in (worker.roles or ()) and day >= rule.from_day
+        ]
+        if len(matches) > 1:
+            msg = "multiple mandatory role passages apply"
+            raise InvalidInputError(
+                msg,
+                field="Employment.roles",
+                feature="base_salary",
+            )
+        if not matches or level.code != worker.level_code:
+            changed.append(level)
+            continue
+        rule = matches[0]
+        if rule.after_months and worker.level_started_on is None:
+            msg = "the mandatory role passage needs the date the level began"
+            raise InvalidInputError(
+                msg,
+                field="Employment.level_started_on",
+                feature="base_salary",
+            )
+        changed.append(
+            level.model_copy(
+                update={
+                    "transition_to": rule.to,
+                    "transition_after_months": rule.after_months or None,
+                    "transition_by": rule.from_day if not rule.after_months else None,
+                }
+            )
+        )
+    return ccnl.model_copy(update={"levels": tuple(changed)})

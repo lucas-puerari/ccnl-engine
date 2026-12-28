@@ -138,14 +138,17 @@ def test_the_advance_ends_with_the_treatment(
 
 
 def test_two_clauses_carry_it_on() -> None:
-    """Gomma after 9 April: 1,823.32 x 13 / 12 = 1,975.26 in May.
+    """Gomma after 9 April: 2,072.06 a month, 2,011.18 in May.
+
+    2,021.12 + 13.94 + 37.00 (Annex 1, p. 99, in art. 19 c. 2, p. 45):
+    2,072.06 / 173 x 40 / 6 x 75% x 31 = 1,856.47; x 13 / 12 = 2,011.18.
 
     Farmacie advances INAIL through December and into January.
     """
     may = _advance(
         "gomma-plastica-federazione-gomma-plastica", "F", _OPERAIO, date(2026, 5, 31)
     )
-    assert may == ("1975.26", "1975.26", "31")
+    assert may == ("2011.18", "2011.18", "31")
     january = _advance(
         "farmacie-municipalizzate-assofarm", "1", _IMPIEGATO, date(2027, 1, 31)
     )
