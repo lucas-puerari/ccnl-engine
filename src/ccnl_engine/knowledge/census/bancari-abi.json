@@ -1248,11 +1248,13 @@
         "section": "2019 Annex 3, unified area overnight presence"
       },
       "discriminant": "auxiliary_overnight",
-      "rule": "ccnl/bancari-abi:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 18.42 per qualifying overnight presence to unified-area auxiliary personnel; test distinct from night-shift allowance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[overnight]"
+      ],
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
     },
     {
       "id": "night_work_auxiliary_security",
@@ -1263,11 +1265,14 @@
         "section": "2019 Annex 3, overnight auxiliary security"
       },
       "discriminant": "auxiliary_security",
-      "rule": "ccnl/bancari-abi:night_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 24.52 when auxiliary night security exceeds normal daily hours and EUR 14.71 otherwise; test both against the current Annex 3."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-extra]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-normal]"
+      ],
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
     },
     {
       "id": "night_work_guard_monthly_2015_legacy",
@@ -1989,11 +1994,13 @@
         "section": "2019 Annex 3, unified area Saturday day guard"
       },
       "discriminant": "day_guard_flat",
-      "rule": "ccnl/bancari-abi:saturday_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "saturday_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 49.04 flat Saturday day-guard allowance for eligible unified-area staff, distinct from tourist branch allowance and 30% weekly-rest premium; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[saturday-guard]"
+      ],
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
     },
     {
       "id": "saturday_work_tourist_branch",
@@ -2322,11 +2329,14 @@
         "section": "Annex 3"
       },
       "discriminant": "annex_daytime",
-      "rule": "ccnl/bancari-abi:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 4.30 day-shift allowance. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[unified-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[third-area-day]"
+      ],
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
     },
     {
       "id": "shift_work_daytime",
@@ -2337,11 +2347,14 @@
         "section": "Art. 110 comma 3"
       },
       "discriminant": "daytime",
-      "rule": "ccnl/bancari-abi:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay daytime shift allowance and credit 11 hours bank when 37h selected. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[unified-day]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[third-area-day]"
+      ],
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
     },
     {
       "id": "shift_work_late_exit",
@@ -2352,11 +2365,13 @@
         "section": "Art. 109 comma 3"
       },
       "discriminant": "late_exit",
-      "rule": "ccnl/bancari-abi:shift_work",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay annex late-exit daily allowance for exits after 18:15. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[late-exit]"
+      ],
+      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
     },
     {
       "id": "sickness_apprentice",

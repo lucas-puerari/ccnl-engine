@@ -2297,7 +2297,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "c66de1727cfdb2199e81567318d3567480f24af2f6403abbd364e3755e5fc247",
+    "source_hash": "ff0285a4540a597aa5178c2c530b3a4040cfce4503ae541d5ad1838fa0479ef9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3252,6 +3252,288 @@
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-28T14:14:17.136234+01:00",
               "review_id": "2026-12-28-gpt-6-sol-night-turns"
+            }
+          }
+        },
+        {
+          "code": "ABI_OVERNIGHT",
+          "description": "ABI annex 3: abi_overnight",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "18.42"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_overnight",
+          "levels": [
+            "1e2A"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "298",
+              "section": "Allegato n. 3",
+              "quote": "- pernottamento 18,42"
+            },
+            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 18.42 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
+          }
+        },
+        {
+          "code": "ABI_WATCH_EXTRA",
+          "description": "ABI annex 3: abi_watch_extra",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "24.52"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_watch_extra",
+          "levels": [
+            "1e2A"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "298",
+              "section": "Allegato n. 3",
+              "quote": "- vigilanza notturna superiore all’orario normale 24,52 diurno"
+            },
+            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 24.52 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
+          }
+        },
+        {
+          "code": "ABI_WATCH_NORMAL",
+          "description": "ABI annex 3: abi_watch_normal",
+          "work": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "14.71"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_watch_normal",
+          "levels": [
+            "1e2A"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "298",
+              "section": "Allegato n. 3",
+              "quote": "- vigilanza notturna non superiore all’orario 14,71 normale diurno"
+            },
+            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 14.71 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
+          }
+        },
+        {
+          "code": "ABI_SATURDAY_GUARD",
+          "description": "ABI annex 3: abi_saturday_guard",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "49.04"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_saturday_guard",
+          "levels": [
+            "1e2A"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "298",
+              "section": "Allegato n. 3",
+              "quote": "- custodia diurna nella giornata di sabato 49,04"
+            },
+            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 49.04 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
+          }
+        },
+        {
+          "code": "ABI_DAY_SHIFT",
+          "description": "ABI annex 3: abi_day_shift",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "4.30"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_day_shift",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "260, 298",
+              "section": "Art. 110 cc. 2-3; Allegato n. 3",
+              "quote": "nel secondo caso compete agli interessati una riduzione di orario di 11 ore che viene riversata in banca delle ore. - turno diurno 4,30"
+            },
+            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 4.30 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
+            }
+          }
+        },
+        {
+          "code": "ABI_LATE_EXIT",
+          "description": "ABI annex 3: abi_late_exit",
+          "work": "day_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "3.68"
+              }
+            ]
+          },
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "service": "abi_late_exit",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4",
+            "QD1",
+            "QD2",
+            "QD3",
+            "QD4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "257, 298",
+              "section": "Art. 109 c. 3; Allegato n. 3",
+              "quote": "Nei casi in cui l’orario giornaliero termini oltre le ore 18.15 ed entro le 19.15 (19.30 per le attività soggette a specifiche regolamentazioni), alle lavoratrici/lavoratori compete l’indennità giornaliera di cui all’allegato n. 3 per ciascun giorno in cui effettuano tale orario, - indennità per orari giornalieri che terminano 3,68 dopo le 18,15 e fino alle 19,15"
+            },
+            "transformation": "The employer states qualifying duty in ShiftWorkEvent.service or NightShiftEvent.service; pay EUR 3.68 per actual turn (shifts=1). The event does not infer duty eligibility from the clock.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T14:15:50.228485+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T14:15:50.228485+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-annex-three-duties"
             }
           }
         }
@@ -6516,6 +6798,32 @@
         ],
         "findings": [
           "Night shift EUR 30.68, short turn EUR 15.34. The employer must classify the duration using NightShiftEvent.service."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-annex-three-duties",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.night_work_auxiliary_overnight",
+          "census.night_work_auxiliary_security",
+          "census.saturday_work_day_guard_flat",
+          "census.shift_work_annex_daytime",
+          "census.shift_work_daytime",
+          "census.shift_work_late_exit"
+        ],
+        "scope": "Compared annex 3 p. 298, art. 109 p. 257 and art. 110 p. 260 to the six duty rates at 2026-12-28T14:15:50.228485+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Unified area: EUR 18.42 overnight, EUR 24.52 or EUR 14.71 night security, EUR 49.04 Saturday guarding; daytime shifts EUR 4.30, late exit EUR 3.68."
         ],
         "outcome": "confirmed"
       }
