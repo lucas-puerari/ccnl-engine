@@ -56,6 +56,18 @@ def _named_in(request: PeriodCalculationRequest, clause: WelfareCredit) -> bool:
     return period_id.month == _DECEMBER or (leaves and period_id.month >= _SEPTEMBER)
 
 
+def _fixed_term_end(contract: FixedTerm, period: EmploymentPeriod) -> date | None:
+    """Find the actual or planned last day of the fixed term.
+
+    Returns:
+        The last day when stated or inferable, otherwise ``None``.
+    """
+    end = period.ended_on or contract.term_ends_on
+    if end is None and contract.planned_months is not None:
+        end = months_after(period.started_on, contract.planned_months) - _DAY
+    return end
+
+
 def _too_short(
     request: PeriodCalculationRequest, clause: WelfareCredit, first: date
 ) -> bool:
@@ -69,9 +81,7 @@ def _too_short(
     contract, period = request.contract_type, request.employment_period
     if not isinstance(contract, FixedTerm) or period is None:
         return False
-    end = period.ended_on or contract.term_ends_on
-    if end is None and contract.planned_months is not None:
-        end = months_after(period.started_on, contract.planned_months) - _DAY
+    end = _fixed_term_end(contract, period)
     if clause.fixed_term_contract_duration:
         planned = contract.planned_months
         if planned is not None:
