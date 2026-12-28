@@ -205,7 +205,7 @@
     {
       "id": "annual_leave",
       "variant": "sales_reps_commission_average",
-      "clause": "Allegati A–C",
+      "clause": "Allegato viaggiatori e piazzisti, art. 11",
       "text": 0,
       "page": 206,
       "quote": "media mensile di tali elementi percepiti nei 12 mesi precedenti",
@@ -216,7 +216,7 @@
     {
       "id": "annual_leave",
       "variant": "sales_reps_four_holidays",
-      "clause": "Allegati A–C",
+      "clause": "Allegato viaggiatori e piazzisti, art. 3",
       "text": 0,
       "page": 203,
       "quote": "4 giornate di riposo",
@@ -227,7 +227,7 @@
     {
       "id": "annual_leave",
       "variant": "sales_reps_seven_reduction_days",
-      "clause": "Allegati A–C",
+      "clause": "Allegato viaggiatori e piazzisti, art. 3",
       "text": 0,
       "page": 203,
       "quote": "ridotta di 7 giornate annue.",
@@ -392,7 +392,7 @@
     {
       "id": "cash_handling",
       "variant": "sales_reps_six_percent",
-      "clause": "Allegati A–C",
+      "clause": "Allegato viaggiatori e piazzisti, art. 5",
       "text": 0,
       "page": 204,
       "quote": "una indennità pari al 6 per cento",
@@ -986,7 +986,7 @@
     {
       "id": "sales_commission",
       "variant": "sales_reps_closed_deals",
-      "clause": "Allegati A–C",
+      "clause": "Allegato viaggiatori e piazzisti, art. 11",
       "text": 0,
       "page": 206,
       "quote": "La provvigione sarà corrisposta solo sugli affari andati a buon fine.",
@@ -1723,7 +1723,7 @@
     {
       "id": "thirteenth_month",
       "variant": "sales_reps_commission_average",
-      "clause": "Allegati A–C",
+      "clause": "Allegato viaggiatori e piazzisti, art. 11",
       "text": 0,
       "page": 206,
       "quote": "per ferie e 13ª mensilità",
@@ -2196,7 +2196,7 @@
     {
       "id": "worker_category",
       "variant": "photogravure_first_hire_12_month",
-      "clause": "Capitolo VII Fotoincisione L1",
+      "clause": "Capitolo VII fotoincisione, livello 1",
       "text": 0,
       "page": 166,
       "quote": "per un periodo non superiore a 12 mesi",

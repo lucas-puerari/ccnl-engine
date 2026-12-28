@@ -338,9 +338,11 @@
       "discriminant": "sales_reps_commission_average",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12-month mean commission in vacation pay; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_vacation_commission_average"
+      ],
+      "remediation": "PDF p. 206, “media mensile ... 12 mesi precedenti”: role-based commission leave allowance uses the caller-stated twelve-month average."
     },
     {
       "id": "annual_leave_sales_reps_four_holidays",
@@ -353,9 +355,11 @@
       "discriminant": "sales_reps_four_holidays",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps four former-holiday rest days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_rest_days"
+      ],
+      "remediation": "PDF p. 203, “4 giornate di riposo”: four eight-hour former-holiday days accrue in the ex_festivita bucket."
     },
     {
       "id": "annual_leave_sales_reps_seven_reduction_days",
@@ -368,9 +372,11 @@
       "discriminant": "sales_reps_seven_reduction_days",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 7 yearly work reduction days; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_rest_days"
+      ],
+      "remediation": "PDF p. 203, “ridotta di 7 giornate annue”: seven eight-hour days accrue in the rol bucket."
     },
     {
       "id": "base_salary_indirect_pay_basis",
@@ -611,9 +617,11 @@
       "discriminant": "sales_reps_six_percent",
       "rule": "ccnl/tessile-smi:cash_handling",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sales reps 6% national remuneration element cash handling allowance; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_cash_allowance"
+      ],
+      "remediation": "PDF p. 204, “6 per cento ... in vigore al 1° gennaio”: CASH_VP role allowance snapshots each readable January ERN."
     },
     {
       "id": "company_supplement_photogravure",
@@ -1530,9 +1538,11 @@
       "discriminant": "sales_reps_closed_deals",
       "rule": "ccnl/tessile-smi:sales_commission",
       "calculation": "sales_commission",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement commission accrual on completed deals including indirect/late deals; collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_successful_indirect_and_late_deals"
+      ],
+      "remediation": "PDF p. 206, “affari andati a buon fine ... affari indiretti”: caller reports successful deal commissions in the liquidation month, including indirect and late deals."
     },
     {
       "id": "scholarship_children_company_amount",
@@ -3333,7 +3343,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement photogravure new worker L1 maximum 12 months and collect a variant-specific test."
+      "remediation": "PDF p. 166: level 1 up to 12 months; photogravure-specific ERN has no selected table. EUR 1,469.68/month ordinary level 1 at stake; need sector ERN."
     },
     {
       "id": "worker_category_professional_apprentice_levels",

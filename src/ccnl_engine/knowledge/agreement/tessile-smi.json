@@ -3136,6 +3136,496 @@
           "effective_from": "2020-01-01"
         }
       }
+    },
+    {
+      "code": "VP1",
+      "order": 12,
+      "description": "Sales representative category 1",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-11-11",
+            "valid_until": "2024-12-01",
+            "value": "1932.91",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-12-01",
+            "valid_until": "2026-01-01",
+            "value": "2039.31",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2027-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2156.91",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "CASH_VP",
+          "description": "Sales representative cash handling with financial error liability, 6% of January ERN",
+          "role": "sales_rep_cash_handler",
+          "uncommon_role": true,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": "2025-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "122.36",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL SMI signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "204",
+                    "section": "Allegato viaggiatori e piazzisti, art. 5",
+                    "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+                  },
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                    "effective_from": "2024-11-11",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-sales-cash"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "129.41",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL SMI signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "204",
+                    "section": "Allegato viaggiatori e piazzisti, art. 5",
+                    "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+                  },
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                    "effective_from": "2024-11-11",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-sales-cash"
+                  }
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "204",
+              "section": "Allegato viaggiatori e piazzisti, art. 5",
+              "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+            },
+            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T21:41:59.277290+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-sales-cash"
+            }
+          }
+        }
+      ],
+      "category": "impiegato",
+      "ladder": "sales_representatives",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-src-58c099d2",
+            "title": "SMI renewal signed 11 November 2024",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          "page": "37",
+          "section": "Viaggiatori e piazzisti, ERN",
+          "quote": "1a cat. 1.932,91 € 2.039,31 € 2.1 03,1p€ 2.156,91 €"
+        },
+        "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+          "effective_from": "2024-11-11",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T21:41:59.277290+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-textile-sales-cash"
+        }
+      }
+    },
+    {
+      "code": "VP2",
+      "order": 11,
+      "description": "Sales representative category 2",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-11-11",
+            "valid_until": "2024-12-01",
+            "value": "1823.07",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
+          },
+          {
+            "valid_from": "2024-12-01",
+            "valid_until": "2026-01-01",
+            "value": "1922.82",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2027-01-01",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2027-01-01",
+            "valid_until": null,
+            "value": "2033.07",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "tessile-smi-src-58c099d2",
+                  "title": "SMI renewal signed 11 November 2024",
+                  "kind": "associazione",
+                  "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                  "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+                },
+                "page": "37",
+                "section": "Viaggiatori e piazzisti, ERN",
+                "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
+              },
+              "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6-sol",
+                "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                "effective_from": "2024-11-11",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                "verification_status": "verified",
+                "review_id": "2026-12-28-ai-textile-sales-cash"
+              }
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "CASH_VP",
+          "description": "Sales representative cash handling with financial error liability, 6% of January ERN",
+          "role": "sales_rep_cash_handler",
+          "uncommon_role": true,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-11-11",
+                "valid_until": "2025-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2025-01-01",
+                "valid_until": "2026-01-01",
+                "value": "115.37",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL SMI signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "204",
+                    "section": "Allegato viaggiatori e piazzisti, art. 5",
+                    "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+                  },
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                    "effective_from": "2024-11-11",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-sales-cash"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": "2027-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2027-01-01",
+                "valid_until": null,
+                "value": "121.98",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL SMI signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "204",
+                    "section": "Allegato viaggiatori e piazzisti, art. 5",
+                    "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+                  },
+                  "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+                    "effective_from": "2024-11-11",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T21:41:59.277290+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-textile-sales-cash"
+                  }
+                }
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL SMI signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "204",
+              "section": "Allegato viaggiatori e piazzisti, art. 5",
+              "quote": "indennità pari al 6 per cento dell’elemento retributivo nazionale in vigore al 1° gennaio di ciascun anno"
+            },
+            "transformation": "Annual January ERN snapshot, monthly payable for the stated cash-handling role; unreadable 2026 January ERN stays a missing period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T21:41:59.277290+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-textile-sales-cash"
+            }
+          }
+        }
+      ],
+      "category": "impiegato",
+      "ladder": "sales_representatives",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-src-58c099d2",
+            "title": "SMI renewal signed 11 November 2024",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          "page": "37",
+          "section": "Viaggiatori e piazzisti, ERN",
+          "quote": "2alcaf 1.823,07 € 1.922,82 € 1.982.6](€ 2.033,07 €"
+        },
+        "transformation": "Separate sales-representative ERN; 2026 OCR digits are unreadable and recorded as a missing salary period.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+          "effective_from": "2024-11-11",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T21:41:59.277290+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-textile-sales-cash"
+        }
+      }
     }
   ],
   "apprenticeship": [
@@ -3553,7 +4043,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "27ff4758e57e5fb22694731c9c6e59b32549ecaad9c0b15e1c19ac35ad71b702",
+    "source_hash": "06415b322c3213057801ca3fa5ebbb5f536a5be160f1ebeb46f8a43fc853549d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7337,6 +7827,43 @@
         },
         "after_probation": true
       }
+    },
+    "commission_levels": {
+      "levels": [
+        "VP1",
+        "VP2"
+      ],
+      "role": "sales_rep",
+      "runs": [
+        "leave",
+        "thirteenth"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL SMI signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "206",
+          "section": "Allegato viaggiatori e piazzisti, art. 11",
+          "quote": "per ferie e 13ª mensilità ... media mensile di tali elementi percepiti nei 12 mesi precedenti"
+        },
+        "transformation": "CommissionFacts.twelve_month_average is the last 12 monthly liquidations (or actual shorter service) for ferie and thirteenth; the caller supplies successful deal amounts via commission events.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T21:41:59.277290+01:00",
+          "effective_from": "2024-11-11",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T21:41:59.277290+01:00",
+          "verification_status": "verified",
+          "review_id": "2026-12-28-ai-textile-sales-leave-commission"
+        }
+      }
     }
   },
   "verification": {
@@ -9936,6 +10463,120 @@
           "Level 2 lasts two years, but its photogravure ERN is distinct from the main level 2, and no sector-specific ERN selector is present."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-textile-photo-first-hire",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:41:59.277290+01:00 PDF p. 166 photogravure first-hire classification",
+        "checked": [
+          "census.worker_category_photogravure_first_hire_12_month"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The first-hire level 1 lasts at most twelve months; separate photogravure ERN ends March 2024. The current payroll bundle cannot evaluate its 2023 dates because global parameters start November 2024, nor its post-March 2024 ERN because the signed renewal does not print it."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-textile-sales-leave-commission",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:41:59.277290+01:00 PDF p. 206 sales representative paid vacation",
+        "checked": [
+          "work_rules.commission_levels",
+          "census.annual_leave_sales_reps_commission_average"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The role reads the last 12 liquidations of commissions for vacation; shorter service uses its actual duration."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-textile-sales-rest",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:41:59.277290+01:00 PDF p. 203 sales representative former holidays and reduction",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.annual_leave_sales_reps_four_holidays",
+          "census.annual_leave_sales_reps_seven_reduction_days"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Four former-holiday and seven reduction days yield 32 and 56 paid hours on an eight-hour day."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-textile-sales-cash",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:41:59.277290+01:00 PDF pp. 204 and 37 sales representative cash liability",
+        "checked": [
+          "levels.base_salary",
+          "levels[*].fixed_allowances[CASH_VP]",
+          "census.cash_handling_sales_reps_six_percent"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The fixed 2027 annual snapshot is 6% of the January 2027 category ERN; 2026 scanned digits are unreadable."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-textile-sales-deals",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T21:41:59.277290+01:00 PDF p. 206 successful, indirect and late sales deals",
+        "checked": [
+          "census.sales_commission_sales_reps_closed_deals"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Commission is earned only on successful deals; the caller reports the amount when it is paid, including successful indirect or late deals."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
