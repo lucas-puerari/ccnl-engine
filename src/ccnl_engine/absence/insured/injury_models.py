@@ -219,23 +219,7 @@ class InjuryRules(BaseModel):
         if starts and (self.integration_rate is not None or self.integration_bands):
             msg = "injury seniority bands replace the top-up"
             raise ValueError(msg)
-        for category in WorkerCategory:
-            applicable = [
-                b
-                for b in self.seniority_bands
-                if b.categories is None or category in b.categories
-            ]
-            selected = [b.seniority_months_from for b in applicable]
-            if selected and (selected != sorted(set(selected)) or selected[0] != 0):
-                msg = f"injury seniority bands overlap or lack month 0 for {category}"
-                raise ValueError(msg)
-            if (
-                applicable
-                and any(b.categories is None for b in applicable)
-                and any(b.categories is not None for b in applicable)
-            ):
-                msg = f"injury seniority bands mix general and category for {category}"
-                raise ValueError(msg)
+        self._check_categories()
         if self.waiting_shares and self.carenza_rate is not None:
             msg = "the waiting days have a carenza_rate or waiting_shares, not both"
             raise ValueError(msg)
@@ -254,6 +238,21 @@ class InjuryRules(BaseModel):
                 msg = f"injury integration bands must be in order; got {order}"
                 raise ValueError(msg)
         return self
+
+    def _check_categories(self) -> None:
+        for category in WorkerCategory:
+            bands = [
+                b
+                for b in self.seniority_bands
+                if b.categories is None or category in b.categories
+            ]
+            starts = [b.seniority_months_from for b in bands]
+            if starts and (starts != sorted(set(starts)) or starts[0] != 0):
+                msg = f"injury seniority bands overlap or lack month 0 for {category}"
+                raise ValueError(msg)
+            if len({b.categories is None for b in bands}) > 1:
+                msg = f"injury seniority bands mix general and category for {category}"
+                raise ValueError(msg)
 
     def _check_fixed_term(self) -> None:
         bands = self.integration_bands

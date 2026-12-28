@@ -247,6 +247,22 @@
             "review_id": "2026-12-27-ai-rubber-historic-tfr-figures"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "Art. 24 c. 5 applies to eligible small firms before 2022, but no payroll run for those months is available because tax and contribution tables start in 2025; this is not a current pay error."
+      },
+      {
+        "kind": "info",
+        "text": "A firm new to the fund adds EUR 3.62 by hand once for each employee who does not join. This is a one-off employer cost, not worker pay, deliberately not computed by the enrolment mechanism."
+      },
+      {
+        "kind": "info",
+        "text": "DECLARED READING: Art. 22 Norme transitorie c. 1 says \"sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente\" at 1 January 2021 and 2022. Retain the printed c. 2 minimum of 8% of the current level minimum plus EUR 0.52 monthly, the worker-favourable reading; at I the other reading would remove 8% of the EUR 25.57 and EUR 24.77 increases, EUR 4.03 monthly (EUR 129.70 to EUR 125.67 in 2026). Later renewals do not repeat the transitory clause."
+      },
+      {
+        "kind": "info",
+        "text": "Art. 4 par. C, base PDF p. 27: 'Qualifica impiegatizia: area amministrazione: A1-B1-C1-F1', and A1 in every other area: level A belongs to the impiegati. The quadri are level Q alone, with the function allowance of Art. 28 c. 5."
       }
     ]
   },
@@ -2643,7 +2659,7 @@
         "sources": [],
         "findings": [
           "Injury top-up now selects Gruppi 1-2 category-specific two-thirds and half targets, while Gruppo 3 retains no later employer top-up during INAIL coverage.",
-          "The historical piecework amount is employer-stated; the transitory 2021/2022 minimum re-proportioning remains uncalculated. The employer's fund fee for non-members remains unposted by the enrolment mechanism."
+          "The historical piecework amount is employer-stated; the transitory 2021/2022 clause has a declared worker-favourable reading retaining the printed 8% on the present minimum. The non-member employer fee is a one-off cost entered by the firm by hand, not worker pay."
         ],
         "outcome": "corrected"
       },
@@ -2690,6 +2706,40 @@
           "Recorded worker-favourable election and base readings with the competing interpretation and conditional euro amount; no new payroll event inferred."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-apprentice-pay-and-level-a",
+        "date": "2026-12-28",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Renewal 2025 Art. 2 p. 19, base text 2020 Art. 3 c. 3 p. 24, Art. 4 par. C p. 27, Art. 12 pp. 37-39, Art. 22 norme transitorie c. 1.",
+        "checked": [
+          "levels.category",
+          "levels.fixed_allowances.apprentices",
+          "work_rules.hire_cohorts",
+          "coverage.notes.14",
+          "coverage.notes.15",
+          "coverage.notes.16",
+          "coverage.notes.17",
+          "census.annual_leave_adolescent_under_16",
+          "census.base_salary_probation_termination",
+          "census.bonus_pdr_substitute",
+          "census.maternity_leave_thirteenth_integration",
+          "census.shift_work_cumulation"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "An apprentice received the result substitute (EUR 33 a month at level H); Art. 2 gives the contractual minimum alone.",
+          "Level A was reserved to the quadri; Art. 4 par. C lists A1 among the 'qualifica impiegatizia': a white-collar worker of level A was refused.",
+          "Art. 24 c. 5 before 2022 and the firm's EUR 3.62 for who does not join the fund are stated in the notes and not computed; the piecework minimum stays at the printed 8%."
+        ]
       }
     ]
   },
@@ -3049,7 +3099,7 @@
               "section": "Titolo III - Previdenza complementare, Contribuzioni c. 8",
               "quote": "€ 3,62 per ciascun dipendente in forza a carico delle aziende che applichino il presente contratto e che non abbiano già provveduto a tale versamento; € 3,62 a carico di ciascun lavoratore che aderisca al Fondo, da versare al momento dell’iscrizione."
             },
-            "transformation": "EUR 3.62 once on the employer for each employee in force unless already paid; EUR 3.62 once on the joining worker at enrolment. The worker fee is due only at enrolment. The employer fee is due once for every employee in force when the firm has not already paid, including non-members; the current pension-fund enrolment mechanism cannot charge non-members and must not be taken as proof of this employer cost. A member previously enrolled must not be charged a second time.",
+            "transformation": "EUR 3.62 once on the employer for each employee in force unless already paid; EUR 3.62 once on the joining worker at enrolment. The worker fee is due only at enrolment. The employer fee is due once for every employee in force when the firm has not already paid, including non-members; the firm adds this one-off employer cost by hand for each non-member; the enrolment mechanism intentionally does not compute it. A member previously enrolled must not be charged a second time.",
             "note": "The signed text does not date the employer's once-only fee to the fund's founding: it says 'che non abbiano già provveduto'. Payroll cannot independently know whether a previous employer has paid it. The joining-month booking follows 'al momento dell’iscrizione'; the first contribution is separately due the month after delivery of the application.",
             "extraction": {
               "method": "ai",
@@ -3597,7 +3647,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -4060,7 +4111,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -4400,7 +4452,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -4710,7 +4763,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -4754,7 +4808,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -5064,7 +5119,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -5108,7 +5164,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -5418,7 +5475,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -5462,7 +5520,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -5772,7 +5831,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -5816,7 +5876,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -6126,7 +6187,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -6170,7 +6232,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "provenance": {
@@ -6204,7 +6267,7 @@
     {
       "code": "A",
       "order": 9,
-      "description": "A — quadro, highly specialised technical or functional expert",
+      "description": "A — white-collar employee of the highest grade (positions A1 of art. 4), highly specialised technical or functional expert",
       "base_salary": {
         "periods": [
           {
@@ -6480,7 +6543,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -6524,10 +6588,11 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
-      "category": "quadro",
+      "category": "impiegato",
       "provenance": {
         "status": "verified",
         "location": {
@@ -6832,7 +6897,8 @@
             "superminimo_individuale",
             "indennita_analoga_aziendale"
           ],
-          "tfr_relevant": true
+          "tfr_relevant": true,
+          "apprentices": false
         },
         {
           "code": "GP_CASH",
@@ -6880,7 +6946,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-end-cash-saturday"
             }
-          }
+          },
+          "apprentices": false
         },
         {
           "code": "GP_PDR_SOSTITUTIVO",
@@ -6924,7 +6991,8 @@
               "verification_status": "verified",
               "review_id": "2026-12-27-ai-rubber-pdr-substitute"
             }
-          }
+          },
+          "apprentices": false
         }
       ],
       "category": "quadro",
@@ -7104,7 +7172,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "311ef4e3abb23d21d659440035b028641c14cfbc586d6c147145c73dd2996647",
+    "source_hash": "da3ecca4d6e4723878165dbe155c98c73083620cbb0af66d739a5a4ed1ce99b3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9964,7 +10032,7 @@
             "section": "Art. 16, Norma transitoria",
             "quote": "I lavoratori di cui ai Gruppi 1) e 2) dell'art. 4, assunti precedentemente al 31.3.1996, al compimento del 18mo anno di anzianità, hanno diritto a 5 settimane e 2,5 giorni di ferie (pari a 27,5 giorni lavorativi)."
           },
-          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 have completed 18 years by the start of the signed agreement. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group must be stated by the caller because the level alone does not distinguish the groups. Groups 1 and 2 instead reach 25 days after 10 years, group 3 after 18 years; the pre-1996 cohort retains 27.5 days at exit. Only the under-16 calendar-day exception remains open.",
+          "transformation": "Workers hired strictly before 31 March 1996 in groups 1 and 2 have completed 18 years by the start of the signed agreement. Match the hire date through 30 March 1996 inclusive and require the stated group role; replace the ordinary annual entitlement with 27.5 working days. The group must be stated by the caller because the level alone does not distinguish the groups. Groups 1 and 2 instead reach 25 days after 10 years, group 3 after 18 years; the pre-1996 cohort retains 27.5 days at exit. The under-16 calendar days are in leave_rules.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -11106,7 +11174,7 @@
           "section": "Art. 22 cc. 2-4, 17, 22-24, Norme transitorie c. 2; Art. 57",
           "quote": "un utile di cottimo non inferiore al 8% del minimo contrattuale del proprio livello, con l'aggiunta dell'importo di € 0,52 mensili. Durante il periodo di assestamento sarà concessa al lavoratore una integrazione del guadagno di cottimo realizzato con le tariffe in corso di assestamento, in modo che il guadagno stesso non sia inferiore al 90% di quello medio realizzato nel trimestre precedente alla variazione della lavorazione. Ai lavoratori che abbiano lavorato a cottimo per oltre 15 anni, qualora vengano definitivamente spostati a lavori ad economia, sarà riconosciuto, \"ad personam\", un importo pari all’80% dell’eventuale conseguente perdita di guadagno, calcolata in base al rendimento medio realizzato negli ultimi 3 anni precedenti la decorrenza dell’\"ad personam\". [...] — cottimo o \"ad personam\" di cui al comma 22 dell’art. 22; Il compenso sostitutivo del cottimo e di altri incentivi di cui all'art. 25 del CCNL 30 marzo 1996, viene definitivamente consolidato negli importi in atto precedentemente alla stipula del CCNL 15.4.2000 e continuerà ad essere erogato \"ad personam\" ai soli lavoratori in forza alla data del 30 aprile 2000, Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell'indennità sostitutiva del premio di risultato"
         },
-        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table. Art. 22 c. 30 p. 50 also grants the minimum piecework percentage to a worker paced by other pieceworkers, on top of base salary: caller records paced hours as PieceworkEvent with zero independent earnings. DECLARED READING: c. 30's 'percentuale minima di cottimo' includes c. 2's EUR 0.52 monthly addition (EUR 29.99 for 40 paced hours at I), rather than percentage alone (EUR 29.87); EUR 0.12 difference for those hours. Art. 22 c. 29 separately preserves profit for a transfer to time work on unchanged production conditions.",
+        "transformation": "The minimum of an entire 173-hour month is 8% of the level minimum plus EUR 0.52; store the fixed addition as a negative base deduction of EUR 6.50 (= 0.52 / 0.08), so it scales with the hours. At level I in 2026: 0.08 x (1,614.73 + 6.50) = EUR 129.70. DECLARED READING: the printed 8% continues on the present minimum. Art. 22 Norme transitorie c. 1 says \"sarà riproporzionato senza oneri né vantaggi rispetto alla situazione precedente\" at 1 January 2021 and 2022; an alternative freezes the impact of those increases, 8% of EUR 25.57 plus EUR 24.77 = EUR 4.03 monthly at I, giving EUR 125.67 instead of EUR 129.70 in 2026. Later renewals do not repeat this clause. DECLARED READING: pay the top-up on the worker-stated hours when a tariff falls short for reasons beyond the worker; EUR 129.70 for a full month at I. During settlement, the floor is the greater of the 8% plus EUR 0.52 hourly floor and 90% of the caller-stated average hourly profit of the prior quarter, for at most 40 days (Art. 22 cc. 15, 17). After over 15 years of piecework and six months on time work, the caller states 80% of the lost average earnings of the preceding three years as a non-absorbable, extra-month and TFR-relevant IndividualElement (code ad_personam_cottimo); EUR 100 lost monthly becomes EUR 80 monthly at level I. The amount cannot be stacked with a later piecework profit (Art. 22 c. 24): caller supplies the higher of the two, not both. Art. 22 Norme transitorie c. 2, base PDF p. 50: 'continuerà ad essere erogato “ad personam” ai soli lavoratori in forza alla data del 30 aprile 2000' and 'Gli importi di cui sopra saranno corrisposti diminuiti di una cifra pari a € 4,13 nel caso in cui il lavoratore interessato usufruisca anche dell’indennità sostitutiva del premio di risultato'. The caller states the historically consolidated EUR 30 as an IndividualElement, or EUR 25.87 if also paid the result substitute; only HR can know the legacy sum. Do not infer the amount from the current pay table. Art. 22 c. 30 p. 50 also grants the minimum piecework percentage to a worker paced by other pieceworkers, on top of base salary: caller records paced hours as PieceworkEvent with zero independent earnings. DECLARED READING: c. 30's 'percentuale minima di cottimo' includes c. 2's EUR 0.52 monthly addition (EUR 29.99 for 40 paced hours at I), rather than percentage alone (EUR 29.87); EUR 0.12 difference for those hours. Art. 22 c. 29 separately preserves profit for a transfer to time work on unchanged production conditions.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",

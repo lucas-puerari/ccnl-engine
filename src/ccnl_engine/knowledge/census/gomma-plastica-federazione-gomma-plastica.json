@@ -17,7 +17,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_rubber_under_sixteen_text.py::test_every_adolescent_under_sixteen_receives_thirty_calendar_days"
       ],
-      "remediation": "Art. 16 c. 5, p. 42: all adolescents below age sixteen receive 30 calendar days; on a five-day week the declared working-day equivalent is 150/7, including non-apprentices. The caller supplies the age role."
+      "remediation": "DECLARED READING: Art. 16 c. 5, p. 42: 'il periodo di cui al 1° comma è stabilito in 30 giorni di calendario' for everybody under sixteen, apprentice or not; on a five-day week they are 30 x 5 / 7 = 150/7 working days (21.43). The other reading, 30 working days, gives 8.57 days more: EUR 640.03 a year at level I. The caller states the age role."
     },
     {
       "id": "annual_leave_apprentice_under_16",
@@ -77,7 +77,7 @@
         "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_legacy_group_receives_unused_ferie_on_exit",
         "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_new_hire_receives_ferie_and_both_permit_pools_on_exit"
       ],
-      "remediation": "Art. 16 c. 9 and Norma transitoria (signed base PDF pp. 42-43): the pre-31 March 1996 group 1/2 cohort earns 27.5 working days annually, including pro-rata cash at exit; a hire on 31 March does not. The caller must state the group role, as the level alone does not distinguish it. Other category/seniority tiers remain open in annual_leave_category_seniority."
+      "remediation": "Art. 16 c. 9 and Norma transitoria (signed base PDF pp. 42-43): the pre-31 March 1996 group 1/2 cohort earns 27.5 working days annually, including pro-rata cash at exit; a hire on 31 March does not. The caller must state the group role, as the level alone does not distinguish it. The other tiers are in annual_leave_category_seniority."
     },
     {
       "id": "base_salary_damage_deduction_limit",
@@ -202,7 +202,7 @@
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_piecework_text.py::test_eighty_percent_of_the_lost_profit_is_retained",
         "tests/knowledge/ccnl_engine/variable_pay/test_rubber_shift_average_text.py::test_the_yearly_average_in_the_thirteenth"
       ],
-      "remediation": "Signed base Art. 19 c. 2, PDF p. 45: 'Ai fini del pagamento degli istituti del contratto che richiamano il presente articolo, gli elementi retributivi contrattuali da computare ove spettanti e le relative modalità di calcolo sono i seguenti: - elementi retributivi di cui al 1° comma del presente articolo; - cottimo di cui all'art. 22: media del mese precedente; - ad personam cottimo di cui all'art. 22, comma 22; - ad personam compenso sostitutivo del cottimo e di altri incentivi'. The same closed list includes the result substitute, regular shift average and individual shift supplement. Caller-stated individual elements must be eligible. At I: 1614.73 + 30 + 20 merits over 25 = EUR 66.59 daily; one biennial increment of 10.33 instead of merit yields EUR 66.20. The separate shift-average-on-ferie case remains open."
+      "remediation": "Signed base Art. 19 c. 2, PDF p. 45: 'Ai fini del pagamento degli istituti del contratto che richiamano il presente articolo, gli elementi retributivi contrattuali da computare ove spettanti e le relative modalità di calcolo sono i seguenti: - elementi retributivi di cui al 1° comma del presente articolo; - cottimo di cui all'art. 22: media del mese precedente; - ad personam cottimo di cui all'art. 22, comma 22; - ad personam compenso sostitutivo del cottimo e di altri incentivi'. The same closed list includes the result substitute, regular shift average and individual shift supplement. Caller-stated individual elements must be eligible. At I: 1614.73 + 30 + 20 merits over 25 = EUR 66.59 daily; one biennial increment of 10.33 instead of merit yields EUR 66.20. The shift average on the ferie is a row of its own."
     },
     {
       "id": "base_salary_probation_termination",
@@ -217,9 +217,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_first_group_probation_dismissal_pays_until_half_month"
+        "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_first_group_probation_dismissal_pays_until_half_month",
+        "tests/knowledge/ccnl_engine/termination/test_rubber_probation_cause_text.py::test_level_a_probation_dismissal_around_the_second_month[third-month]"
       ],
-      "remediation": "Add an Art. 3 probation dismissal after the second month for levels A or Q; their first two months pay only actual service."
+      "remediation": "Art. 3 c. 3, pp. 24-25: a dismissal in probation pays the service alone in the first two months for levels A and Q (first month for the others of groups 1 and 2), later until the half or the end of the month; group 3 and a resignation always the service alone. Shown at F and at A on both sides of the second month."
     },
     {
       "id": "base_salary_production_i_to_h",
@@ -355,7 +356,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_rubber_result_substitute_text.py::test_annex_one_all_ten_monthly_amounts"
       ],
-      "remediation": "Art. 24 cc. 5-6, base PDF p. 52: at most 100 employees with no prior result/production negotiation receive the Annex 1 substitute; the separate three-year no-result-bargaining condition of c. 6 first applies from 1 January 2022 (Chiarimento p. 57). The Annex p. 99 states ten distinct monthly amounts, I EUR 30 through Q EUR 51: the reader's I-only printout was not the whole model. H EUR 33 rather than I EUR 30, conditional EUR 3 more monthly. DECLARED READING: the Art. 24 c. 6 words 'in mancanza di contrattazione del premio di risultato' permit the substitute when the caller has no company-bargaining facts, rather than requiring proof of no company premium before any payment. Alternative with a stated result premium cannot also pay it; at level I in 2022 this changes monthly pay by EUR 30. Pending: distinguish c. 5 and c. 6 eligibility for employers above 100 in 2020-2021 (potential H EUR 33 instead of EUR 0), and exclude the substitute from apprentice pay per R25 Art. 2 c. 7 p. 19; do not assume those cohorts are resolved."
+      "remediation": "Art. 24 cc. 5-6, base PDF p. 52: at most 100 employees with no prior result/production negotiation receive the Annex 1 substitute; the separate three-year no-result-bargaining condition of c. 6 first applies from 1 January 2022 (Chiarimento p. 57). The Annex p. 99 states ten distinct monthly amounts, I EUR 30 through Q EUR 51: the reader's I-only printout was not the whole model. H EUR 33 rather than I EUR 30, conditional EUR 3 more monthly. DECLARED READING: the Art. 24 c. 6 words 'in mancanza di contrattazione del premio di risultato' permit the substitute when the caller has no company-bargaining facts, rather than requiring proof of no company premium before any payment. Alternative with a stated result premium cannot also pay it; at level I in 2022 this changes monthly pay by EUR 30. An apprentice has the contractual minimum alone (renewal 2025, Art. 2, p. 19: 'la retribuzione spettante è composta dal minimo contrattuale'): no substitute, EUR 33 a month at level H. The small firms of c. 5 before 2022 are outside the years the engine runs."
     },
     {
       "id": "bonus_pdr_substitute_levels",
@@ -614,7 +615,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_maternity_preserves_the_whole_christmas_month"
       ],
-      "remediation": "Add a case with a stated insurer share of the 13th; Art. 40's clarification requires employer integration of that share, beyond full December gross."
+      "remediation": "Art. 40 clarification, p. 68: the insurer's share of the 13th is made up by the employer: after three months of compulsory leave the December run at level I pays the whole EUR 1,644.73."
     },
     {
       "id": "military_recall_statutory_treatment",
@@ -1228,9 +1229,10 @@
       "calculation": "shift_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_sunday_shift_premiums_are_additive"
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_sunday_shift_premiums_are_additive",
+        "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_a_rotating_night_shift_on_a_sunday_with_compensatory_rest"
       ],
-      "remediation": "Add a rotating night shift on Sunday with compensatory rest; Art. 12 adds the Sunday rate to the 28% shift premium and fixed night amount."
+      "remediation": "Art. 12 cc. 4 and 9, pp. 37-39: the premiums of a shift and of a Sunday add up: a rotating day shift 4% + 25% (EUR 21.66 for eight hours at level I), a rotating night 28% + EUR 10.38 + 25% (EUR 49.96)."
     },
     {
       "id": "shift_work_day_night",
@@ -1572,7 +1574,7 @@
         "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_thirty_thirtieths_of_the_month_over_thirteen_point_five",
         "tests/knowledge/ccnl_engine/severance/test_rubber_tfr_denominator_text.py::test_earlier_service_is_in_the_fund_stated_by_the_caller"
       ],
-      "remediation": "Signed base Art. 57 c. 4, PDF p. 87: 'La quota annua ottenuta dividendo per 13.5 i surriportati elementi retributivi corrisposti nell'anno al lavoratore, sarà computata nella misura di 30/30.' Note to Art. 57, PDF p. 88: 'L'indennità di anzianità maturata secondo la previgente disciplina viene accantonata e rivalutata secondo le disposizioni della legge 297/82.' The engine uses 13.5; the employer must provide the earlier reserve as TfrFundBalance, never infer it from current wages. The two special legacy cohorts are a separate still-open row."
+      "remediation": "Signed base Art. 57 c. 4, PDF p. 87: 'La quota annua ottenuta dividendo per 13.5 i surriportati elementi retributivi corrisposti nell'anno al lavoratore, sarà computata nella misura di 30/30.' Note to Art. 57, PDF p. 88: 'L'indennità di anzianità maturata secondo la previgente disciplina viene accantonata e rivalutata secondo le disposizioni della legge 297/82.' The engine uses 13.5; the employer must provide the earlier reserve as TfrFundBalance, never infer it from current wages. The two special legacy sums are in termination_tfr_legacy_cohorts."
     },
     {
       "id": "termination_tfr_included_elements",

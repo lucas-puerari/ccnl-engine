@@ -199,6 +199,14 @@ class MonthlyPayChain:
             )
         )
 
+    def for_apprentice(self, apprentice: bool) -> MonthlyPayChain:
+        """Leave out allowances explicitly unavailable to apprentices.
+
+        Returns:
+            The chain without allowances excluded for an apprentice.
+        """
+        return self._keeping(lambda a: not (apprentice and not a.apprentices))
+
     def for_fixed_term(self, fixed_term: bool) -> MonthlyPayChain:
         """Drop the allowances of the permanent workers from a fixed term.
 
