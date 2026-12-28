@@ -32,7 +32,9 @@ def with_role_transitions(
         matches = [
             rule
             for rule in level.role_transitions
-            if rule.role in (worker.roles or ()) and day >= rule.from_day
+            if rule.role in (worker.roles or ())
+            and day >= rule.from_day
+            and (rule.until_day is None or day <= rule.until_day)
         ]
         if len(matches) > 1:
             msg = "multiple mandatory role passages apply"

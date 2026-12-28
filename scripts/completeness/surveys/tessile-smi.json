@@ -1976,10 +1976,10 @@
     {
       "id": "worker_category",
       "variant": "graduate_floor",
-      "clause": "Art. 105",
-      "text": 0,
-      "page": 105,
-      "quote": "non potrà essere assegnato a un livello inferiore al sesto",
+      "clause": "Assunzione di laureati e diplomati (renewal)",
+      "text": 1,
+      "page": 26,
+      "quote": "non potrà essere assegnato a un livello inferiore al quinto",
       "requirement_ids": [
         "worker_category_graduate_floor"
       ]

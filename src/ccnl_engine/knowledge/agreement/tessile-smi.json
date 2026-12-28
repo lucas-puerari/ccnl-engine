@@ -1785,6 +1785,217 @@
               "review_id": "2026-12-28-ai-textile-silk-128"
             }
           }
+        },
+        {
+          "role": "felt_battuto_veil_stacking",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "143",
+              "section": "Capitolo VII Feltro battuto livello 2",
+              "quote": "Sovrapposizione veli dischi e tranciatura dischi (personale con almeno 12 mesi di anzianità nel reparto)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "clothing_first_hire_simple_work",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 9,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "124",
+              "section": "Capitolo VII Abbigliamento livello 1",
+              "quote": "Vi appartengono inoltre, per un periodo non superiore a 9 mesi, i lavoratori di prima assunzione nel settore addetti a lavori semplici che non richiedono specifica esperienza di lavoro."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "fishing_net_first_hire_simple_work",
+          "to": "2",
+          "from_day": "2022-01-31",
+          "after_months": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "168",
+              "section": "Capitolo VII Retifici da pesca livello 1",
+              "quote": "Vi appartengono, inoltre, per un periodo non superiore a 12 mesi, i lavoratori di prima assunzione nel settore addetti a lavori semplici che non richiedono specifica esperienza di lavoro."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_masters_relevant_level6",
+          "to": "6",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_diploma_relevant_pre_renewal",
+          "to": "5",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "until_day": "2024-11-10"
+        },
+        {
+          "role": "first_hire_bachelors_relevant_level5",
+          "to": "5",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "diploma di laurea triennale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_technical_vocational_relevant_level4",
+          "to": "4",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quarto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ]
     },
@@ -2647,6 +2858,157 @@
               "review_id": "2026-12-28-ai-textile-silk-129"
             }
           }
+        },
+        {
+          "role": "felt_weaving_machine",
+          "to": "3",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "139",
+              "section": "Capitolo VII Feltro tessuto livello 3",
+              "quote": "Addetto alle macchine di tessitura (dopo 18 mesi di permanenza al secondo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_masters_relevant_level6",
+          "to": "6",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_diploma_relevant_pre_renewal",
+          "to": "5",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "until_day": "2024-11-10"
+        },
+        {
+          "role": "first_hire_bachelors_relevant_level5",
+          "to": "5",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "diploma di laurea triennale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_technical_vocational_relevant_level4",
+          "to": "4",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quarto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ]
     },
@@ -2883,7 +3245,130 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "first_hire_masters_relevant_level6",
+          "to": "6",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_diploma_relevant_pre_renewal",
+          "to": "5",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "until_day": "2024-11-10"
+        },
+        {
+          "role": "first_hire_bachelors_relevant_level5",
+          "to": "5",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "diploma di laurea triennale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_technical_vocational_relevant_level4",
+          "to": "4",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quarto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3",
@@ -3853,6 +4338,157 @@
               "verification_status": "verified"
             }
           }
+        },
+        {
+          "role": "specialist_fresista",
+          "to": "4",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "119",
+              "section": "Capitolo VII Bottoni ed articoli affini livello 4",
+              "quote": "Fresista specialista, con autonoma capacità di realizzazione degli utensili (dopo 18 mesi di permanenza al terzo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_masters_relevant_level6",
+          "to": "6",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_diploma_relevant_pre_renewal",
+          "to": "5",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "until_day": "2024-11-10"
+        },
+        {
+          "role": "first_hire_bachelors_relevant_level5",
+          "to": "5",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "diploma di laurea triennale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_technical_vocational_relevant_level4",
+          "to": "4",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quarto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ]
     },
@@ -4089,7 +4725,130 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "first_hire_masters_relevant_level6",
+          "to": "6",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_diploma_relevant_pre_renewal",
+          "to": "5",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "until_day": "2024-11-10"
+        },
+        {
+          "role": "first_hire_bachelors_relevant_level5",
+          "to": "5",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "diploma di laurea triennale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_technical_vocational_relevant_level4",
+          "to": "4",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quarto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "4",
@@ -4904,6 +5663,97 @@
               "verification_status": "verified"
             }
           }
+        },
+        {
+          "role": "first_hire_masters_relevant_level6",
+          "to": "6",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        },
+        {
+          "role": "first_hire_diploma_relevant_pre_renewal",
+          "to": "5",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al quinto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          },
+          "until_day": "2024-11-10"
+        },
+        {
+          "role": "first_hire_bachelors_relevant_level5",
+          "to": "5",
+          "from_day": "2024-11-11",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-rinnovo-2024",
+                "title": "Renewal signed 11 November 2024",
+                "kind": "associazione",
+                "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+                "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+              },
+              "page": "26",
+              "section": "Assunzione di laureati e diplomati",
+              "quote": "diploma di laurea triennale"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2024-11-11",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
         }
       ]
     },
@@ -5690,7 +6540,39 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "first_hire_masters_relevant_level6",
+          "to": "6",
+          "from_day": "2022-01-31",
+          "after_months": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "105",
+              "section": "Art. 105 Laureati e diplomati",
+              "quote": "non potrà essere assegnato a un livello inferiore al sesto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:46:54.903661+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:46:54.903661+01:00",
+              "verification_status": "verified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "6",
@@ -8978,7 +9860,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "d0b15c2a0afe79690e15e90608d29820da19cfa283728510523e3546e3fccbdc",
+    "source_hash": "03ee6879ad8de29f5261f9e7fdce03e6be307fceb8f6e7fba0447ad4c21edabc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16764,6 +17646,136 @@
           "Renewal PDF p. 37: from January 2026 the ERN is EUR 1853.17 at level 3, 1938.95 at level 4, and 2037.96 at level 5."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-textile-classification-1",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Felt battuto veil stacking after twelve months in department, PDF p. 143. Reviewed at 2026-12-28T22:46:54.903661+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 2 is due for the stated veil stacking duty with twelve months in department; no earlier classification is stipulated."
+        ],
+        "checked": [
+          "census.worker_category_felt_battuto_12_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-textile-classification-2",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Felt weaving after eighteen months at level 2, PDF p. 139. Reviewed at 2026-12-28T22:46:54.903661+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The same weaving duty occurs at level 2 for the first eighteen months and level 3 afterward."
+        ],
+        "checked": [
+          "census.worker_category_felt_weaving_18_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-textile-classification-3",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "First hire in clothing doing simple work, PDF p. 124. Reviewed at 2026-12-28T22:46:54.903661+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 1 is allowed for no longer than nine months for this stated first-hire duty."
+        ],
+        "checked": [
+          "census.worker_category_first_hire_level1_nine_months"
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-textile-classification-4",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "First hire in fishing nets doing simple work, PDF p. 168. Reviewed at 2026-12-28T22:46:54.903661+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 1 is allowed for no longer than twelve months for this stated first-hire duty."
+        ],
+        "checked": [
+          "census.worker_category_fishing_net_first_hire_12_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-textile-classification-5",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Specialist fresista in button making, PDF pp. 119, 122. Reviewed at 2026-12-28T22:46:54.903661+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The specialist duty is at level 3 for the first eighteen months and at level 4 afterward."
+        ],
+        "checked": [
+          "census.worker_category_fresista_18_month"
+        ]
+      },
+      {
+        "id": "2026-12-28-gpt-textile-classification-6",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "First-hire education floors, PDF p. 105 and renewal pp. 26-27. Reviewed at 2026-12-28T22:46:54.903661+01:00.",
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Master’s degree relevant to level 6 has floor 6; diploma relevant to level 5 has floor 5 before 11 November 2024. The renewal adds bachelor floor 5 and technical/vocational diploma floor 4. The type of academy preceding the word academy is unclear in the OCR and was not encoded."
+        ],
+        "checked": [
+          "census.worker_category_graduate_floor"
+        ]
       }
     ]
   },

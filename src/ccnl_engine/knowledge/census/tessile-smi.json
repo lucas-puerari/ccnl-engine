@@ -3002,9 +3002,11 @@
       "discriminant": "felt_battuto_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement felt worker progression after 12 months in department and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_felt_battuto_twelve_months_in_department"
+      ],
+      "remediation": "PDF p. 143: \"almeno 12 mesi di anzianità nel reparto\"; stated veil-stacking role and department-start date price level 2."
     },
     {
       "id": "worker_category_felt_weaving_18_month",
@@ -3017,9 +3019,11 @@
       "discriminant": "felt_weaving_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement felt loom worker L2 to L3 after 18 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_felt_weaving_eighteen_months_at_level_two"
+      ],
+      "remediation": "PDF p. 139: \"dopo 18 mesi di permanenza al secondo livello\"; stated loom role and level-start date price level 3."
     },
     {
       "id": "worker_category_first_hire_level1_nine_months",
@@ -3032,9 +3036,11 @@
       "discriminant": "first_hire_level1_nine_months",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement first-hire sector level 1 maximum nine months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_clothing_first_hire_nine_month_limit"
+      ],
+      "remediation": "PDF p. 124: \"per un periodo non superiore a 9 mesi\"; stated first-hire clothing simple-work role prices level 2 after nine months."
     },
     {
       "id": "worker_category_fishing_net_first_hire_12_month",
@@ -3047,9 +3053,11 @@
       "discriminant": "fishing_net_first_hire_12_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fishing net new worker L1 maximum 12 months and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_fishing_net_first_hire_twelve_month_limit"
+      ],
+      "remediation": "PDF p. 168: \"per un periodo non superiore a 12 mesi\"; stated first-hire fishing-net simple-work role prices level 2 after twelve months."
     },
     {
       "id": "worker_category_fresista_18_month",
@@ -3062,9 +3070,11 @@
       "discriminant": "fresista_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specialist fresista level 4 after 18 months level 3 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_specialist_fresista_eighteen_months_at_level_three"
+      ],
+      "remediation": "PDF pp. 119, 122: \"dopo 18 mesi di permanenza al terzo livello\"; stated specialist fresista role prices level 4 after eighteen months."
     },
     {
       "id": "worker_category_graduate_floor",
@@ -3077,9 +3087,11 @@
       "discriminant": "graduate_floor",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement graduate level 6 and diploma level 5 floor and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_classification_text.py::test_first_hire_education_floors_after_renewal"
+      ],
+      "remediation": "PDF p. 105 and renewal pp. 26-27: \"non potrà essere assegnato a un livello inferiore\"; stated first-hire relevant-degree roles price floors 6/5/4 by date."
     },
     {
       "id": "worker_category_higher_duties",
