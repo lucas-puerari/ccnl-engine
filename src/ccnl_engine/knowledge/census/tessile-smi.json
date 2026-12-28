@@ -1914,9 +1914,11 @@
       "discriminant": "impiegati_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati coincident holiday extra 1/26 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_all_saints_on_sunday_adds_a_twenty_sixth[impiegato]"
+      ],
+      "remediation": "November 2026 Sunday 1 November adds EUR 71.28; patron and coincident holidays remain untested."
     },
     {
       "id": "sunday_holiday_intermedi_overlap_1_26",
@@ -1974,9 +1976,11 @@
       "discriminant": "operai_overlap_1_26",
       "rule": "ccnl/tessile-smi:sunday_holiday",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement holiday coincidence extra 1/26 or 2/26 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_all_saints_on_sunday_adds_a_twenty_sixth[operaio]"
+      ],
+      "remediation": "November 2026 Sunday 1 November adds EUR 71.28; Saturday and coincident holidays remain untested."
     },
     {
       "id": "supplementary_pension_full_tfr_even_no_ern",
@@ -2302,9 +2306,11 @@
       "discriminant": "impiegati",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement impiegati Christmas month pro-rated and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_christmas_is_one_month_of_pay[impiegato]"
+      ],
+      "remediation": "December 2026 full-year EUR 1853.17 verified; a 14-day partial month and monthly company elements remain untested."
     },
     {
       "id": "thirteenth_month_intermedi",
@@ -2332,9 +2338,11 @@
       "discriminant": "operai",
       "rule": "ccnl/tessile-smi:thirteenth_month",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one month at Christmas operai and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_christmas_and_holidays_text.py::test_christmas_is_one_month_of_pay[operaio]"
+      ],
+      "remediation": "December 2026 full-year EUR 1853.17 verified; tests do not cover the December piecework average or a 14-day partial month."
     },
     {
       "id": "thirteenth_month_sales_reps_commission_average",

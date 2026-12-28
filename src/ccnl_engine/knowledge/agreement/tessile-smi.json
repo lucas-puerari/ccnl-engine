@@ -2116,7 +2116,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "5da471316925d36ebaeccb009409f22ca7895cf3df40992f370bb4182b95c699",
+    "source_hash": "82949d29a7d476da75916ec2602c1800f33dbcac8d8b86d2212048ade956e373",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4372,6 +4372,36 @@
         ],
         "findings": [
           "2022 sets EUR 300; renewal raises the guarantee to EUR 350 from January 2026. EUR 350 remains missing. Audit also finds missing union leave on pp. 20-26; no source is treated as an instruction."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-christmas-sunday",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 14:43:10 CET. 2022 PDF arts. 91, 93, 107, 109, pp. 95, 97, 105, 107; December 2026 minimum from renewal PDF p. 37.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.additional_months",
+          "work_rules.sunday_holidays",
+          "census.thirteenth_month_operai",
+          "census.thirteenth_month_impiegati",
+          "census.sunday_holiday_operai_overlap_1_26",
+          "census.sunday_holiday_impiegati_overlap_1_26"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Full-year December 2026 extra month is EUR 1853.17 for operai and impiegati; 1 November Sunday at level 3 adds EUR 71.28. Intermediate-category cases remain open."
         ]
       }
     ]
