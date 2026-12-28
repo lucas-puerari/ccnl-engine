@@ -1315,15 +1315,15 @@
       "institute": "night_work",
       "variant": "guard_monthly_2015_legacy",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "2015 ABI Art. 91 comma 3, imported in 2023 coordinated appendix"
+        "document_id": "cnel-221747",
+        "section": "Art. 117 c. 1, signed PDF p. 276; annex 3, p. 298"
       },
       "discriminant": "guard_monthly_2015_legacy",
-      "rule": "ccnl/bancari-abi:night_work",
-      "calculation": "night_work",
-      "state": "absent",
+      "rule": "Art. 117(1) refers to the unsigned 2015 occupational classifications; annex 3 sets current per-night amounts.",
+      "calculation": "No separate 2015 monthly amount in either signed text. Any personal historical amount is stated by the employer.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 91(3) 2015: historic monthly guardian amount is missing; reconcile with Annex 3 EUR 24.52/14.71 per-duty pay."
+      "remediation": "Art. 117(1), PDF p. 276: 'di cui all‘art. 91 del ccnl 31 marzo 2015'; classification only; no signed 2015 monthly amount."
     },
     {
       "id": "night_work_guard_substitute",
