@@ -33,7 +33,7 @@ from ccnl_engine.sickness.models import SicknessEpisode
 from ccnl_engine.working_time.inputs import HolidayWorkEvent
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Iterable, Iterator
 
     from ccnl_engine.calendar.holiday.models import NationalHolidays
     from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
@@ -172,6 +172,22 @@ def _in_sickness(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
     return [(code, day) for day, code in found.items()]
 
 
+def _crossed(ctx: RunContext, event: LeaveTakenEvent) -> Iterator[dt.date]:
+    """Yield the days a leave goes through, holidays and rests included.
+
+    Yields:
+        Each day from the first, until the days of leave are used up: only a
+        day the worker would have worked uses one.
+    """
+    calendar = ctx.repo.load_national_holidays()
+    day, left = event.event_date, event.quantity
+    while left > 0:
+        yield day
+        if _worked_weekday(ctx, day) and not calendar.is_holiday(day):
+            left -= 1
+        day += _DAY
+
+
 def _in_ferie(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
     """Return listed weekday holidays inside a span of annual leave.
 
@@ -179,31 +195,28 @@ def _in_ferie(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
         A holiday crossed while consuming the requested number of ferie days,
         once per date, excluding holidays already paid on the weekly rest.
     """
-    calendar = ctx.repo.load_national_holidays()
+    year = ctx.request.period_id.year
     first, last = _month(ctx)
     rest_paid = {day for _, day in sundays(ctx)}
-    found: dict[dt.date, str] = {}
-    for event in ctx.request.events:
-        if (
-            not isinstance(event, LeaveTakenEvent)
-            or event.bucket is not LeaveBucket.FERIE
-        ):
-            continue
-        day, left = event.event_date, event.quantity
-        while left > 0:
-            if (
-                first <= day <= last
-                and day.weekday() != SUNDAY
-                and day not in rest_paid
-                and employed(ctx, day)
-            ):
-                for holiday in calendar.holidays:
-                    if holiday.on(day.year) == day and holiday.day in clause.holidays:
-                        found[day] = holiday.day
-            if _worked_weekday(ctx, day) and not calendar.is_holiday(day):
-                left -= 1
-            day += _DAY
-    return [(code, day) for day, code in found.items()]
+    listed = {
+        holiday.on(year): holiday.day
+        for holiday in ctx.repo.load_national_holidays().holidays
+        if holiday.day in clause.holidays
+    }
+    crossed = {
+        day
+        for event in ctx.request.events
+        if isinstance(event, LeaveTakenEvent) and event.bucket is LeaveBucket.FERIE
+        for day in _crossed(ctx, event)
+    }
+    return [
+        (listed[day], day)
+        for day in sorted(crossed & listed.keys())
+        if first <= day <= last
+        and day.weekday() != SUNDAY
+        and day not in rest_paid
+        and employed(ctx, day)
+    ]
 
 
 def further_days(ctx: RunContext, clause: SundayHolidayPay | None) -> _Found:
