@@ -14,6 +14,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.events import AbsenceEvent
 from ccnl_engine.inputs import NoPensionFund, Permanent, WorkerCategory
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
@@ -56,8 +57,39 @@ def test_first_day_sent_home_unwarned_keeps_eighty_percent() -> None:
     ] == [Decimal("16.85")]
 
 
+@pytest.mark.parametrize(
+    ("category", "end", "hours"),
+    [
+        (WorkerCategory.IMPIEGATO, date(2026, 3, 10), Decimal(8)),
+        (WorkerCategory.OPERAIO, date(2026, 3, 11), Decimal(16)),
+    ],
+    ids=["clerk", "two-days"],
+)
+def test_unannounced_first_day_does_not_leak(
+    category: WorkerCategory, end: date, hours: Decimal
+) -> None:
+    """The eighty percent is only for operai on the first day."""
+    with pytest.raises(InvalidInputError):
+        regular_period(
+            employment=_worker(category),
+            year=2026,
+            month=3,
+            events=(
+                AbsenceEvent(
+                    date(2026, 3, 10),
+                    hours,
+                    end_date=end,
+                    no_pay_due=False,
+                    reason="work_interruption_unannounced",
+                ),
+            ),
+        )
+
+
 def test_employer_ordered_clerk_suspension_retains_salary() -> None:
     """Art. 106: no unpaid absence is supplied for employer-ordered downtime."""
-    result = regular_period(employment=_worker(WorkerCategory.IMPIEGATO), year=2026, month=3)
+    result = regular_period(
+        employment=_worker(WorkerCategory.IMPIEGATO), year=2026, month=3
+    )
     assert result.period_gross == Decimal("1853.17")
     assert not [item for item in result.pay_items if item.kind == "absence_deduction"]
