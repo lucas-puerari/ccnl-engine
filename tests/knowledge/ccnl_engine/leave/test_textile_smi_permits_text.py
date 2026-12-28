@@ -3,8 +3,8 @@
 Signed 2022 PDF pp. 50-52, 96; renewal PDF p. 12. Ordinary
 five-day workers earn 56 ROL and 4 x 8 = 32 former-holiday hours.
 The 5x8 rolling rest earns 64 ROL; the six-day 6x6 earns 24 ROL
-and 5 x 6 = 30 former-holiday hours. The squad-specific 52-hour
-baseline and its additional night hours remain open.
+and 5 x 6 = 30 former-holiday hours. Ordinary squads earn 52 ROL,
+or 60 if they worked at least 50 nights in the preceding year.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine import Employment
-from ccnl_engine.inputs import NoPensionFund, Permanent, WeeklyHours
+from ccnl_engine.inputs import NoPensionFund, Permanent, WeeklyHours, WorkerCategory
 from ccnl_engine.leave.types import LeaveBucket
 from tests.knowledge.ccnl_engine.seniority.builders import new_hire
 from tests.knowledge.ccnl_engine.severance.builders import no_tfr_fund
@@ -25,11 +25,15 @@ pytestmark = pytest.mark.census("tessile-smi")
 
 
 def _hours(
-    *, week: int = 40, roles: frozenset[str] = frozenset()
+    *,
+    week: int = 40,
+    roles: frozenset[str] = frozenset(),
+    category: WorkerCategory = WorkerCategory.OPERAIO,
 ) -> dict[LeaveBucket, Decimal]:
     worker = Employment(
         ccnl_id="tessile-smi",
         level_code="3",
+        category=category,
         seniority=new_hire(2026),
         roles=roles,
         tfr_fund=no_tfr_fund(2026),
@@ -59,6 +63,17 @@ def test_rolling_five_day_week_has_eight_extra_rol_hours() -> None:
     """Art. 33.2.1: 64 instead of the ordinary 56 annual hours."""
     assert _hours()[LeaveBucket.ROL] == Decimal(56)
     assert _hours(roles=frozenset({"rolling_5x8"}))[LeaveBucket.ROL] == Decimal(64)
+
+
+@pytest.mark.parametrize("category", [WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO])
+def test_squads_earn_fifty_two_or_sixty_rol_hours(category: WorkerCategory) -> None:
+    """Art. 33.1.1 p. 50: 52 hours, plus eight after 50 actual nights."""
+    assert _hours(roles=frozenset({"squadre"}), category=category)[
+        LeaveBucket.ROL
+    ] == Decimal(52)
+    assert _hours(roles=frozenset({"squadre_50_notti"}), category=category)[
+        LeaveBucket.ROL
+    ] == Decimal(60)
 
 
 def test_six_by_six_has_twenty_four_rol_hours() -> None:

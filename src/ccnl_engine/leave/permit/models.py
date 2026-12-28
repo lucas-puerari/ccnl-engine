@@ -93,7 +93,8 @@ class PermitRules(BaseModel):
         seniority_hours: Hours added from a length of service, by tier (the
             highest reached applies).
         raises: Figures the base entitlement is raised to for the holders of
-            a role (Turismo art. 114 c. 5: 116 hours).
+            a role (Turismo art. 114 c. 5: 116 hours), or exact role-specific
+            figures when ``replaces_base`` is set (SMI art. 33).
         patron_day: Whether the yearly hours accrue whole on the patron
             saint day of an employer that replaced that holiday with them
             (Logistica art. 60 c. 7: "matureranno al momento della
@@ -219,8 +220,9 @@ class PermitRules(BaseModel):
             hours = max(above, key=lambda h: h.headcount_above or 0).hours
         else:
             hours = next(h.hours for h in tiers if h.headcount_above is None)
-        raised = [r.hours for r in self.raises if roles and r.role in roles]
-        hours = max([hours, *raised])
+        matched = [r for r in self.raises if roles and r.role in roles]
+        exact = [r.hours for r in matched if r.replaces_base]
+        hours = max(exact) if exact else max([hours, *(r.hours for r in matched)])
         same_week = [a for a in self.week_absorption if a.weekly_hours == week]
         chosen = [a for a in same_week if subsector in a.subsectors] or [
             a for a in same_week if not a.subsectors

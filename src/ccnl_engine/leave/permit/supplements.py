@@ -23,6 +23,8 @@ class PermitRaise(BaseModel):
     Attributes:
         role: The ``Employment.roles`` code of the workers it covers.
         hours: Hours a year of a full-time worker.
+        replaces_base: Whether the role's exact figure can also be lower
+            than the ordinary pool (SMI art. 33: squad 52 versus daytime 56).
         provenance: Source of the clause.
     """
 
@@ -30,6 +32,7 @@ class PermitRaise(BaseModel):
 
     role: str
     hours: Decimal = Field(gt=Decimal(0))
+    replaces_base: bool = False
     provenance: RuleProvenance
 
 

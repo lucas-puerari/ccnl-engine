@@ -3547,7 +3547,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "03d8b4eb0698a40d27a4d31a69a2df70876373694d98deffee2f3cf2b1b440ff",
+    "source_hash": "4fdcbcdbf1b30525636b3a381e90993d9f68fd6900c8dbb1bd97c3a54180802e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5302,6 +5302,68 @@
                   "review_id": "2026-12-28-ai-tessile-permits"
                 }
               }
+            },
+            {
+              "role": "squadre",
+              "hours": "52",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "50",
+                  "section": "Art. 33 1.1 - Riduzioni dell’orario di lavoro",
+                  "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore;"
+                },
+                "transformation": "A squad worker earns 52 hours, or 52 + 8 = 60 after at least 50 nights of actual work in the preceding year. Caller states the qualifying squad role from the prior year. No 56-hour daytime base leaks into the squad calculation.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-28T19:28:46.354959+01:00",
+                  "effective_from": "2022-01-31",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T19:28:46.354959+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-28-ai-tessile-squad-rol"
+                }
+              },
+              "replaces_base": true
+            },
+            {
+              "role": "squadre_50_notti",
+              "hours": "60",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "tessile-smi-testo-coordinato-2022",
+                    "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                    "kind": "associazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                    "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                  },
+                  "page": "50",
+                  "section": "Art. 33 1.1 - Riduzioni dell’orario di lavoro",
+                  "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto se operanti su turno notturno per almeno 50 notti l’anno di prestazione effettiva, da calcolarsi in rapporto alle prestazioni notturne maturate nell’anno precedente: ulteriori 8 ore."
+                },
+                "transformation": "A squad worker earns 52 hours, or 52 + 8 = 60 after at least 50 nights of actual work in the preceding year. Caller states the qualifying squad role from the prior year. No 56-hour daytime base leaks into the squad calculation.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6-sol",
+                  "extraction_timestamp": "2026-12-28T19:28:46.354959+01:00",
+                  "effective_from": "2022-01-31",
+                  "verified_by": "gpt-6-sol",
+                  "verified_at": "2026-12-28T19:28:46.354959+01:00",
+                  "verification_status": "verified",
+                  "review_id": "2026-12-28-ai-tessile-squad-rol"
+                }
+              },
+              "replaces_base": true
             }
           ],
           "week_absorption": [
@@ -5350,7 +5412,7 @@
               "section": "Art. 33, 1.1, 2.1, 2.2, 4",
               "quote": "– giornalieri: 56 ore; – addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore; –addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto se operanti su turno notturno per almeno 50 notti l’anno di prestazione effettiva, da calcolarsi in rapporto alle prestazioni notturne maturate nell’anno precedente: ulteriori 8 ore."
             },
-            "transformation": "56 hours annually for ordinary daytime workers; a 5x8 rolling rest shift raises the amount to 64; a full-time 36-hour 6x6 schedule has 24, so absorb 32 of 56 hours. The additional eight hours for 50 nights and the 52-hour squad baseline are not yet represented. Month credit is a twelfth for fractions of at least two weeks (2024 renewal art. 33 p. 12); a distinct 52-hour squad schedule remains open. The separately stated 64 (p. 51) and 24 hours (p. 52) determine those two shift cases.",
+            "transformation": "56 hours annually for ordinary daytime workers; a 5x8 rolling rest shift raises the amount to 64; a full-time 36-hour 6x6 schedule has 24, so absorb 32 of 56 hours. A squad earns 52 hours, or 60 after 50 qualifying nights in the previous year. Month credit is a twelfth for fractions of at least two weeks (2024 renewal art. 33 p. 12); the caller states a qualifying squad role. The separately stated 64 (p. 51) and 24 hours (p. 52) determine those two shift cases.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -6695,6 +6757,68 @@
                     "review_id": "2026-12-28-ai-tessile-permits"
                   }
                 }
+              },
+              {
+                "role": "squadre",
+                "hours": "52",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "50",
+                    "section": "Art. 33 1.1 - Riduzioni dell’orario di lavoro",
+                    "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore;"
+                  },
+                  "transformation": "A squad worker earns 52 hours, or 52 + 8 = 60 after at least 50 nights of actual work in the preceding year. Caller states the qualifying squad role from the prior year. No 56-hour daytime base leaks into the squad calculation.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T19:28:46.354959+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T19:28:46.354959+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-tessile-squad-rol"
+                  }
+                },
+                "replaces_base": true
+              },
+              {
+                "role": "squadre_50_notti",
+                "hours": "60",
+                "provenance": {
+                  "status": "verified",
+                  "location": {
+                    "source_document": {
+                      "document_id": "tessile-smi-testo-coordinato-2022",
+                      "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                      "kind": "associazione",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                      "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+                    },
+                    "page": "50",
+                    "section": "Art. 33 1.1 - Riduzioni dell’orario di lavoro",
+                    "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto se operanti su turno notturno per almeno 50 notti l’anno di prestazione effettiva, da calcolarsi in rapporto alle prestazioni notturne maturate nell’anno precedente: ulteriori 8 ore."
+                  },
+                  "transformation": "A squad worker earns 52 hours, or 52 + 8 = 60 after at least 50 nights of actual work in the preceding year. Caller states the qualifying squad role from the prior year. No 56-hour daytime base leaks into the squad calculation.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6-sol",
+                    "extraction_timestamp": "2026-12-28T19:28:46.354959+01:00",
+                    "effective_from": "2022-01-31",
+                    "verified_by": "gpt-6-sol",
+                    "verified_at": "2026-12-28T19:28:46.354959+01:00",
+                    "verification_status": "verified",
+                    "review_id": "2026-12-28-ai-tessile-squad-rol"
+                  }
+                },
+                "replaces_base": true
               }
             ],
             "week_absorption": [
@@ -6743,7 +6867,7 @@
                 "section": "Art. 33, 1.1, 2.1, 2.2, 4",
                 "quote": "– giornalieri: 56 ore; – addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore; –addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto se operanti su turno notturno per almeno 50 notti l’anno di prestazione effettiva, da calcolarsi in rapporto alle prestazioni notturne maturate nell’anno precedente: ulteriori 8 ore."
               },
-              "transformation": "56 hours annually for ordinary daytime workers; a 5x8 rolling rest shift raises the amount to 64; a full-time 36-hour 6x6 schedule has 24, so absorb 32 of 56 hours. The additional eight hours for 50 nights and the 52-hour squad baseline are not yet represented. Month credit is a twelfth for fractions of at least two weeks (2024 renewal art. 33 p. 12); a distinct 52-hour squad schedule remains open. The separately stated 64 (p. 51) and 24 hours (p. 52) determine those two shift cases.",
+              "transformation": "56 hours annually for ordinary daytime workers; a 5x8 rolling rest shift raises the amount to 64; a full-time 36-hour 6x6 schedule has 24, so absorb 32 of 56 hours. A squad earns 52 hours, or 60 after 50 qualifying nights in the previous year. Month credit is a twelfth for fractions of at least two weeks (2024 renewal art. 33 p. 12); the caller states a qualifying squad role. The separately stated 64 (p. 51) and 24 hours (p. 52) determine those two shift cases.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -8953,6 +9077,31 @@
           "Point 5 expressly sets 22% indirect pay, 2% equipment reimbursement and 7.4% TFR substitute on EUR 1,000 tariff earnings: EUR 220, EUR 20, EUR 74 before the usual TFR deduction. The distinct 0.50% incapacity allowance stays open."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-squad-rol",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:28:46.354959+01:00 Art. 33 1.1, signed 2022 PDF p. 50, squad ROL baseline and night-work increment.",
+        "checked": [
+          "work_rules.leave_rules",
+          "work_rules.leave_rules_by_category",
+          "census.annual_leave_rol_day_night",
+          "census.annual_leave_rol_squad_52",
+          "census.annual_leave_rol_squad_50_nights"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Squad workers earn 52 ROL hours, not the 56 daytime hours; after at least 50 actual nights in the preceding year they earn 60 hours, eight more. At level 3, eight hours represent EUR 85.70 at EUR 1,853.17 / 173. The caller must state the qualifying prior-year night-work role."
+        ],
+        "outcome": "corrected"
       }
     ]
   }

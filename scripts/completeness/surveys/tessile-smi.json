@@ -2489,6 +2489,28 @@
       "requirement_ids": [
         "sickness_probation_no_contractual_pay"
       ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_squad_52",
+      "clause": "Art. 33 1.1",
+      "text": 0,
+      "page": 50,
+      "quote": "addetti alle squadre di cui al comma 4 dell’art. 38 del presente contratto: 52 ore;",
+      "requirement_ids": [
+        "annual_leave_rol_squad_52"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "rol_squad_50_nights",
+      "clause": "Art. 33 1.1",
+      "text": 0,
+      "page": 50,
+      "quote": "ulteriori 8 ore.",
+      "requirement_ids": [
+        "annual_leave_rol_squad_50_nights"
+      ]
     }
   ],
   "exclusions": [

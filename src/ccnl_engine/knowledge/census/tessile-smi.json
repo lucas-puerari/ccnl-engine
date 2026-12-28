@@ -265,9 +265,12 @@
       "discriminant": "rol_day_night",
       "rule": "ccnl/tessile-smi:annual_leave",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 33 p. 50: squad workers earn 52 hours, plus 8 after 50 night shifts in the prior year; these role-specific amounts remain unimplemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[impiegato]"
+      ],
+      "remediation": "Art. 33: tested 52 and 60 annual hours; caller must verify 50 actual nights in the prior year, not infer them from this month."
     },
     {
       "id": "annual_leave_rol_monetisation",
@@ -283,6 +286,42 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "2022 PDF p. 52: \"secondo modalità e limiti definiti a livello aziendale.\" Company agreement alone sets limits; no national cashout."
+    },
+    {
+      "id": "annual_leave_rol_squad_50_nights",
+      "institute": "annual_leave",
+      "variant": "rol_squad_50_nights",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "rol_squad_50_nights",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[impiegato]"
+      ],
+      "remediation": "Art. 33: 60 annual hours are tested; caller must verify at least 50 actual nights in the previous year."
+    },
+    {
+      "id": "annual_leave_rol_squad_52",
+      "institute": "annual_leave",
+      "variant": "rol_squad_52",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 33"
+      },
+      "discriminant": "rol_squad_52",
+      "rule": "ccnl/tessile-smi:annual_leave",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[operaio]",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_permits_text.py::test_squads_earn_fifty_two_or_sixty_rol_hours[impiegato]"
+      ],
+      "remediation": "Art. 33: 52 annual hours are tested; the employer must identify squad membership, not use the 56-hour daytime pool."
     },
     {
       "id": "annual_leave_sales_reps_commission_average",
