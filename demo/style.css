@@ -177,10 +177,6 @@ fieldset.tool:disabled { opacity: .6; }
 .simulator .form-grid > * { grid-column: 1; }
 @media (max-width: 960px) { .simulator { grid-template-columns: minmax(0, 1fr); } }
 .results-empty { display: grid; gap: 20px; }
-.results-hint {
-  margin: 0; padding: 28px 24px; text-align: center; color: var(--c-muted);
-  border: 1px dashed var(--c-border-strong); border-radius: var(--radius-box);
-}
 .results-empty .section-note { margin: 4px 0 0; }
 .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .case-card { padding: 20px; box-shadow: var(--shadow-sm); }

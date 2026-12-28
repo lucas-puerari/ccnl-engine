@@ -270,7 +270,6 @@
   "payslip.sub": "Confronta i totali di un cedolino con quelli che il motore calcola per lo stesso mese, contratto e livello.",
   "payslip.title": "Controlla una busta paga",
   "results.custom": "Il tuo scenario",
-  "results.empty": "Scegli CCNL e livello, poi premi Calcola: il risultato compare qui.",
   "results.engine": "Calcolato con il motore {engine}, dati {bundle}.",
   "results.error": "Il calcolo non è riuscito: {msg}",
   "results.headcount_assumed": "{n} dipendenti (ipotesi)",

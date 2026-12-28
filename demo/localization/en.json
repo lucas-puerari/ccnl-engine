@@ -270,7 +270,6 @@
   "payslip.sub": "Compare the totals of a payslip with those the engine calculates for the same month, agreement and level.",
   "payslip.title": "Check a payslip",
   "results.custom": "Your scenario",
-  "results.empty": "Choose a CCNL and a level, then press Calculate: the result appears here.",
   "results.engine": "Calculated with engine {engine}, data {bundle}.",
   "results.error": "The calculation failed: {msg}",
   "results.headcount_assumed": "{n} employees (assumed)",
