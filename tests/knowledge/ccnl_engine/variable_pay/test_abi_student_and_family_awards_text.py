@@ -29,7 +29,8 @@ def test_an_eligible_worker_receives_the_one_time_degree_award(
     """Art. 69(7-8): e.g. 2,742.34 + 136.35 = EUR 2,878.69."""
     assert qualification
     result = _run(
-        "3A1", PayrollRun.regular(2026, 6),
+        "3A1",
+        PayrollRun.regular(2026, 6),
         BonusEvent(date(2026, 6, 15), Decimal(award)),
     )
     assert result.period_gross == Decimal("2742.34") + Decimal(award)
@@ -49,7 +50,8 @@ def test_the_certified_dependent_student_award(student: str, award: str) -> None
     """Art. 70(1-2): away increments are 51.65 and 77.47 EUR."""
     assert student
     result = _run(
-        "3A1", PayrollRun.regular(2026, 10),
+        "3A1",
+        PayrollRun.regular(2026, 10),
         BonusEvent(date(2026, 10, 15), Decimal(award)),
     )
     assert result.period_gross - Decimal("2742.34") == Decimal(award)
@@ -61,11 +63,13 @@ def test_first_year_university_advance_is_credited_against_final_award() -> None
     Course progress and the 40-credit condition are employer-verified inputs.
     """
     december = _run(
-        "3A1", PayrollRun.regular(2026, 12),
+        "3A1",
+        PayrollRun.regular(2026, 12),
         BonusEvent(date(2026, 12, 15), Decimal("116.20")),
     )
     march = _run(
-        "3A1", PayrollRun.regular(2027, 3),
+        "3A1",
+        PayrollRun.regular(2027, 3),
         BonusEvent(date(2027, 3, 15), Decimal("100.71")),
     )
     assert december.period_gross - Decimal("2742.34") == Decimal("116.20")
@@ -75,7 +79,8 @@ def test_first_year_university_advance_is_credited_against_final_award() -> None
 def test_certified_dependent_child_disability_annual_provision() -> None:
     """Art. 77(9): age below 26 and certification yield EUR 103.29 a year."""
     result = _run(
-        "3A1", PayrollRun.regular(2026, 6),
+        "3A1",
+        PayrollRun.regular(2026, 6),
         BonusEvent(date(2026, 6, 15), Decimal("103.29")),
     )
     assert result.period_gross == Decimal("2845.63")
