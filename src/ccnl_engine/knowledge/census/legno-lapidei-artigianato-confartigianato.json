@@ -1096,9 +1096,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[lapidei-5]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_rol_twelfth_requires_sixteen_service_days[15-expected0-lapidei-5]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_rol_twelfth_requires_sixteen_service_days[16-expected1-lapidei-5]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
       ],
-      "remediation": "Art. 27 bis credits a twelfth only when the month's service exceeds 15 days; the stone test checks a full-year rate, not day 15 versus 16."
+      "remediation": "Art. 27 bis p. 31: 'frazione di mese superiore a 15 giorni'. Stone ROL accrues 0 hours on day 15 and 16/12 hours on day 16; the engine settles unused hours by the next 31 January."
     },
     {
       "id": "paid_leave_termination_rol",
@@ -1115,7 +1117,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid"
       ],
-      "remediation": "Art. 37 allows unused wood permits to be paid by 31 January or managed through the individual hours bank; the test checks resignation cash only."
+      "remediation": "Art. 37 p. 36: 'direttamente retribuiti ... entro il 31 gennaio ... oppure gestiti ... banca ore individuale'. The engine pays unused ROL at resignation or the January deadline; it has no ROL-to-bank election. At wood D, banking 16 hours instead would defer EUR 153.80 of January cash."
     },
     {
       "id": "paid_leave_wood_rol_16_hours",
@@ -1131,9 +1133,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_annual_permit_hours_in_each_sector[legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_rol_twelfth_requires_sixteen_service_days[15-expected0-legno-D]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_rol_twelfth_requires_sixteen_service_days[16-expected1-legno-D]",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py::test_unused_permits_paid_at_the_following_january_deadline"
       ],
-      "remediation": "Art. 37 permits unused wood hours to enter the individual hours bank instead of January payment; the test covers payment only."
+      "remediation": "Art. 37 p. 36: 'in dodicesimi ... superiore a 15 giorni'; wood ROL accrues 0 at 15 days and 16/12 hours at 16. The alternative 'banca ore individuale' is not selectable in the engine; 16 banked hours instead of January cash would defer EUR 153.80 at wood D."
     },
     {
       "id": "paid_leave_wood_rol_january_settlement",
@@ -1388,9 +1392,10 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_just_cause_resignation_receives_notice_indemnity"
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_just_cause_resignation_receives_notice_indemnity",
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py::test_stone_resignation_with_and_without_declared_just_cause"
       ],
-      "remediation": "The caller must state just cause separately from resignation; the test uses wood D only and does not exercise the stone notice bands."
+      "remediation": "Art. 86 p. 69 and 2024 Art. 99 p. 6 set notice by category and sector. The caller states just cause: at stone level 5 the engine credits EUR 1,861.94 for just-cause resignation, versus EUR 1,861.94 owed by the worker without that declaration."
     },
     {
       "id": "seniority_apprentice_from_2025",
@@ -1533,7 +1538,7 @@
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[operaio-legno-12]",
         "tests/knowledge/ccnl_engine/sickness/test_wood_stone_apprentice_text.py::test_apprentice_pay_ends_at_180_and_job_lasts_nine_months[impiegato-legno-12]"
       ],
-      "remediation": "Art. 55(13) retains a wood apprentice's job for nine months within 12 after relapse; the test does not check multiple episodes."
+      "remediation": "Art. 55(13) p. 58: 'conservazione del posto ... 9 mesi ... nell'arco dei 12 mesi' after relapse regulates job protection, not the monthly pay rate. The engine's apprentice sickness pay ends at day 180; no multiple-episode job-preservation case is shown here."
     },
     {
       "id": "sickness_serious_illness",
@@ -1586,9 +1591,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[lapidei-6-7-0.45]"
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[lapidei-6-7-0.45]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_second_illness_keeps_its_own_waiting_boundary"
       ],
-      "remediation": "Art. 49 pays stone manual workers the first three days only if illness exceeds six days; the test does not check a second illness in the 24-month window."
+      "remediation": "Art. 49 pp. 48-49: 'primi 3 giorni ... malattia superiore a 6 giorni'. After a previous spell the engine still pays EUR 0 for day one of a six-day second illness and EUR 100 at EUR 100 net/day when the second illness lasts seven days. The 24-month window governs job protection."
     },
     {
       "id": "sickness_wood_impiegati",
@@ -1621,9 +1627,10 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[legno-7-8-0.34]"
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_sickness_waiting_and_late_days[legno-7-8-0.34]",
+        "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py::test_manual_second_illness_keeps_its_own_waiting_boundary"
       ],
-      "remediation": "Art. 49 pays wood manual waiting days only when illness exceeds seven days; the test does not check multiple spells in 18 months."
+      "remediation": "Art. 49 p. 48: 'primi 3 giorni ... malattia superiore a 7 giorni'. After a previous spell the engine pays EUR 0 for day one of a seven-day second illness and EUR 100 at EUR 100 net/day when it lasts eight days. The 18-month window governs job protection."
     },
     {
       "id": "study_leave_courses",
@@ -1687,9 +1694,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[5-118.53]",
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_festive_work_with_compensatory_rest"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_stone_festive_work_with_compensatory_rest",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_worked_holiday[5-118.53]"
       ],
-      "remediation": "Art. 29 bis gives 12% for festive work with compensatory rest rather than 50% ordinary festive pay; the caller must identify that rest."
+      "remediation": "Art. 29 bis p. 32: 'lavoro festivo con riposo compensativo: 12%' rather than 'lavoro festivo: 50%'. With the rest stated by the caller the engine pays EUR 9.48 for eight stone hours; ordinary holiday work pays EUR 118.53 including base hours."
     },
     {
       "id": "sunday_holiday_wood_worked",
@@ -1704,9 +1712,10 @@
       "calculation": "sunday_holiday",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[D-105.55]"
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_sunday_on_weekly_rest[D-105.55]",
+        "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py::test_ordinary_sunday_with_rest_elsewhere_is_not_festive[D]"
       ],
-      "remediation": "Art. 29 does not treat an ordinary Sunday shift as festive when weekly rest falls elsewhere; the test only works the actual rest Sunday."
+      "remediation": "Art. 29 p. 32: 'Non si considera festivo ... domenica ... riposo compensativo in altro giorno'. The engine adds EUR 0 for eight ordinary Sunday hours when rest is elsewhere; on the actual weekly rest day it adds EUR 105.55 including the base hours."
     },
     {
       "id": "supplementary_pension_employer_employee",
@@ -1722,9 +1731,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[D-legno-16.75-1.68]",
-        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[5-lapidei-17.63-1.76]"
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_one_percent_on_each_sector_tabellare[5-lapidei-17.63-1.76]",
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_worker_elects_more_than_contractual_minimum"
       ],
-      "remediation": "Art. 77 calculates each 1% Fon.Te. share on tabular pay, not gross earnings; the test does not cover a worker contribution above 1%."
+      "remediation": "Art. 77 p. 66: 'retribuzione tabellare', '1% a carico del lavoratore', '1% a carico dell'impresa'. The engine calculates each share as EUR 16.75 at wood D. If the worker elects 2%, it withholds EUR 33.49 while the firm stays at EUR 16.75."
     },
     {
       "id": "supplementary_pension_without_enrolment",
@@ -1739,9 +1749,10 @@
       "calculation": "supplementary_pension",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_without_worker_enrolment_does_not_withhold_contributions"
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_without_worker_enrolment_does_not_withhold_contributions",
+        "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py::test_fonte_election_changes_both_shares_and_tfr"
       ],
-      "remediation": "The caller must state Fon.Te. enrollment before withholding either 1% share or transferring TFR; the test has no worker election."
+      "remediation": "Art. 77 p. 66: Fon.Te. receives TFR and 1% each from worker and firm upon enrolment. With no worker election the engine posts EUR 0 for both; with the election it posts EUR 16.75 each at wood D and routes TFR to the fund."
     },
     {
       "id": "suspension_progression_2018",

@@ -2455,6 +2455,27 @@
           "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py",
           "tests/knowledge/ccnl_engine/working_time/test_wood_stone_premiums_text.py"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-eleven-rows-210547",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 21:05:47 +0100 compared the changed files in full with 2014 CCNL arts. 27 bis, 29, 29 bis, 37, 49, 55(13), 77, 86 and 2024 art. 99.",
+        "outcome": "confirmed",
+        "sources": [],
+        "findings": [
+          "The ROL bank election cannot be represented, so both affected census rows disclose the January cash exposure. Job preservation windows are distinct from the sickness payment bands. Caller choices for notice, weekly rest and pension election are distinguished."
+        ],
+        "checked": [
+          "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json",
+          "src/ccnl_engine/knowledge/census/legno-lapidei-artigianato-confartigianato.json",
+          "tests/knowledge/ccnl_engine/leave/test_wood_stone_permits_text.py",
+          "tests/knowledge/ccnl_engine/termination/test_wood_stone_just_cause_text.py",
+          "tests/knowledge/ccnl_engine/sickness/test_wood_stone_categories_text.py",
+          "tests/knowledge/ccnl_engine/pension_fund/test_wood_stone_fonte_text.py"
+        ]
       }
     ]
   },
@@ -9733,7 +9754,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "ca3984704db76baf0d22e5c85ef8616799f93de1d19c12f8fa66b91a22cd466b",
+    "source_hash": "677a6f498e78778a39d108e68cc426b16a77dd4b9fe9dd618d0b751ca911d795",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
