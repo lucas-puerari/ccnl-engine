@@ -2111,7 +2111,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "cdb281abed5871955adeb8d45e7f247f20ee0f56ae52a10d4f203a5f3cd9cc71",
+    "source_hash": "87716d4edfb1cc521b5f5bd59764b256e8e16ac0f3a6872ed9cb90464272698d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2802,6 +2802,36 @@
           "annual_days": "20"
         }
       ],
+      "termination": {
+        "ferie_divisor": "21.625",
+        "permits_hourly": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "96-97",
+            "section": "Art. 92 - Ferie",
+            "quote": "Nel corso di ogni anno feriale il lavoratore ha diritto a un periodo di riposo di 4 settimane con decorrenza della retribuzione corrispondente all’orario settimanale contrattuale. Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro."
+          },
+          "transformation": "For a normal five-day, eight-hour week, pay each unused day at eight hourly quotas: monthly pay / (173 / 8). Do not settle unused permits until their separate rules have been read.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T14:25:25+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T14:25:25+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-end-ferie"
+          }
+        }
+      },
       "ferie_accrual": {
         "month_credit": "half_or_more",
         "provenance": {
@@ -4272,7 +4302,6 @@
         "scope": "Checked 14:13:05 CET. Art. 92 four weeks of ferie and art. 46 biennial increments, signed 2022 pp. 96-97 and 67; unpaid child illness renewal p. 16.",
         "independence": "same_process",
         "checked": [
-          "work_rules.leave_rules",
           "work_rules.absence_rules",
           "census.annual_leave_operai_four_weeks",
           "census.seniority_increments_four_biennial",
@@ -4291,6 +4320,27 @@
         ],
         "findings": [
           "A full month now credits 20/12 days of ferie; a one-day absence in March deducts EUR 84.24. The 14-day partial-month threshold is not expressible by half_or_more (15 days), so annual_leave_operai_accrual remains open. The ten-day annual cap on child illness is not enforced."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-end-ferie",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "Checked 14:25:25 CET. Art. 92 termination exception, 2022 PDF pp. 96-97; monthly pay over 173 under art. 45 p. 67.",
+        "independence": "same_process",
+        "checked": [
+          "census.annual_leave_operai_end_unused"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "A full month of unused ferie at level 3 pays EUR 142.83 at the end. The five-day divisor 21.625 does not describe the six-by-six schedule; that remains open."
         ]
       }
     ]

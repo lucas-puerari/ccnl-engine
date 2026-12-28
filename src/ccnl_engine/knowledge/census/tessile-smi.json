@@ -144,6 +144,23 @@
       "remediation": "Implement one twelfth for each >= two weeks including protected absences and collect a variant-specific test."
     },
     {
+      "id": "annual_leave_operai_end_unused",
+      "institute": "annual_leave",
+      "variant": "operai_end_unused",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 92"
+      },
+      "discriminant": "operai_end_unused",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.termination",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_end_text.py::test_a_leaver_is_paid_the_ferie_of_the_month"
+      ],
+      "remediation": "Art. 92: test pays EUR 142.83 for one full month; 14-day partial months and 6x6 are not covered."
+    },
+    {
       "id": "annual_leave_operai_four_weeks",
       "institute": "annual_leave",
       "variant": "operai_four_weeks",

@@ -127,6 +127,15 @@
     },
     {
       "id": "annual_leave",
+      "variant": "operai_end_unused",
+      "clause": "Art. 92",
+      "text": 0,
+      "page": 97,
+      "quote": "Il periodo minimo di ferie di quattro settimane non può essere sostituito dalla relativa indennità per ferie non godute, salvo il caso di risoluzione del rapporto di lavoro.",
+      "requirement_ids": ["annual_leave_operai_end_unused"]
+    },
+    {
+      "id": "annual_leave",
       "variant": "photogravure_2010_seniority",
       "clause": "Capitolo VIII",
       "text": 0,
