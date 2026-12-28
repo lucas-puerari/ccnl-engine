@@ -15336,7 +15336,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "8cb3e83d66970a7ae8a47b08d556a3a2357fbddd5ecbcd3bebee0c2e118ecc9f",
+    "source_hash": "239d825c8069ae7a2e51ae7757ae419411af47d785f3a5be02c2b922337a1486",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20931,6 +20931,27 @@
         "findings": [
           "The last illness retains 30 full-pay days and 60 half-pay days under ten years after an elected rolling comporto, EUR 100 and EUR 50 at an illustrative EUR 100/day.",
           "An employer-certified month after comporto withholds EUR 2742.34 at 3A1. The employer must certify the eight-month and five-year limits."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-transition-seniority",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.seniority_transition_credit"
+        ],
+        "scope": "Compared appendix 1 signed p. 334 to the employer-stated original hire date and four-year seniority step at 2026-12-28T16:40:51+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Appendix 1 counts service from original hire in full; the supplied March 2022 hire earns EUR 49.54 in March 2026, versus a January 2025 hire."
         ],
         "outcome": "confirmed"
       }

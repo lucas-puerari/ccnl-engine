@@ -2396,15 +2396,17 @@
       "institute": "seniority",
       "variant": "transition_credit",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 1"
+        "document_id": "cnel-221747",
+        "section": "Appendix 1, signed PDF p. 334"
       },
       "discriminant": "transition_credit",
-      "rule": "ccnl/bancari-abi:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Credit full tenure in transitioning companies for increments, sickness and leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_abi_transition_text.py::test_original_hire_date_counts_before_the_company_adopts_abi"
+      ],
+      "remediation": "Appendix 1, p. 334: employer supplies original hire date and transition agreement; EUR 49.54 step passes; leave and sickness tenure untested."
     },
     {
       "id": "shift_work_annex_daytime",
