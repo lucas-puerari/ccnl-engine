@@ -1898,11 +1898,14 @@
         "section": "Capitolo VII Abbigliamento L3/L2"
       },
       "discriminant": "utilitari_volanti_10_22",
-      "rule": "ccnl/tessile-smi:special_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[SMI_ABBIGLIAMENTO_UTILITARI]",
       "calculation": "special_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "2022 pp. 121, 123: pay utility/roving clothing workers 10.22% of ERN; test level 3 after role verification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_utilitari_text.py::test_only_the_clothing_special_duties_get_ten_point_twenty_two[clothing-utility]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_utilitari_text.py::test_only_the_clothing_special_duties_get_ten_point_twenty_two[no-special-duties]"
+      ],
+      "remediation": "Art. VII clothing L2/L3: level 3 earns EUR 189.39 in March 2026; qualification from the employer remains caller-stated."
     },
     {
       "id": "study_leave_sales_reps_university",

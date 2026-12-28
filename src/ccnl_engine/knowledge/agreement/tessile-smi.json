@@ -763,7 +763,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "SMI_ABBIGLIAMENTO_UTILITARI",
+          "description": "Clothing utility or roving duties at level 2",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "abbigliamento_utilitari_volanti",
+          "uncommon_role": true,
+          "percentage_rate": "0.1022",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "123",
+              "section": "Capitolo VII, Abbigliamento, livello 2",
+              "quote": "Mansione speciale: utilitari o volanti (10,22% di maggiorazione sull’elemento retributivo nazionale)"
+            },
+            "transformation": "For a worker in the specified clothing duties pay 10.22% of ERN of this level, excluding seniority and individual pay. Do not award this role to other subsectors.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T15:43:00+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:43:00+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-utilitari"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1061,7 +1106,52 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "SMI_ABBIGLIAMENTO_UTILITARI",
+          "description": "Clothing utility or roving duties at level 3",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "abbigliamento_utilitari_volanti",
+          "uncommon_role": true,
+          "percentage_rate": "0.1022",
+          "percentage_include_individual": false,
+          "percentage_include_seniority": false,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "121",
+              "section": "Capitolo VII, Abbigliamento, livello 3",
+              "quote": "Mansione speciale: utilitari o volanti (10,22% di maggiorazione sull’elemento retributivo nazionale)"
+            },
+            "transformation": "For a worker in the specified clothing duties pay 10.22% of ERN of this level, excluding seniority and individual pay. Do not award this role to other subsectors.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T15:43:00+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T15:43:00+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-utilitari"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2202,7 +2292,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "c8a0a5c5fe9c2a095eb1b3aa9b3bf7ac76ede5a9cfc3093429311385d1d994fd",
+    "source_hash": "1cb581efcc07eba441f3714bee5f79d4ce2b88045b9cdc1a13247623ea536bd1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4949,6 +5039,28 @@
         ],
         "findings": [
           "January 2025 EUR 300; January 2026 EUR 350 to an eligible full-year worker."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-utilitari",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:43 CET: clothing special duties in signed 2022 pp. 121 and 123.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[SMI_ABBIGLIAMENTO_UTILITARI]",
+          "census.special_allowance_utilitari_volanti_10_22"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Level 3 special worker receives 10.22% ERN, EUR 189.39 in March 2026."
         ]
       }
     ]
