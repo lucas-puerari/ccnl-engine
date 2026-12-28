@@ -538,9 +538,7 @@ def _ruleset(year: CompetenceYearResult) -> dict[str, Any]:
     """
     for ruleset in year.rulesets:
         if ruleset.kind is RulesetKind.CCNL:
-            return {
-                "readiness": str(ruleset.readiness) if ruleset.readiness else None
-            }
+            return {"readiness": str(ruleset.readiness) if ruleset.readiness else None}
     return {"readiness": None}
 
 
