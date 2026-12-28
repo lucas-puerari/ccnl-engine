@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "a8f73cca1683b6344c6e5e00bc3aaafde3dde7b5cde81c82baae974a9a376111",
+    "source_hash": "bcc7552f7f5c2ec12d21959328917b82cf5028b4e12a382e3353cd95a5b226a9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8370,6 +8370,91 @@
           "After the employer pays more than ten days late, interest is the official rate plus 2 percentage points; after more than thirty days, plus 5. This run computes wages owed before payment and cannot observe a future breach. The employer must settle interest separately."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-award-national",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:24:55.349810+01:00 Art. 12 C, signed 2022 PDF p. 16, conditional company award.",
+        "independence": "same_process",
+        "checked": [
+          "census.bonus_pdr_company"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The company itself defines objectives and parameters; there is no national award amount or results to calculate."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-award-template",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:24:55.349810+01:00 Protocol 8 template section 4, signed 2022 PDF p. 191, optional company bonus model.",
+        "independence": "same_process",
+        "checked": [
+          "census.bonus_pdr_company_model_part_time",
+          "census.bonus_pdr_company_model_prorata"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The template conditions a part-time share and twelfths of service on an agreed award; no amount or payment month is fixed nationally."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-scholarship",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:24:55.349810+01:00 Art. 67, signed 2022 PDF p. 83, scholarship for children of employees.",
+        "independence": "same_process",
+        "checked": [
+          "census.scholarship_children_company_amount"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "A scholarship is payable after three years if course conditions hold, but the employer sets its amount after consulting the worker representation. No national amount or due date."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-sales-expenses",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:24:55.349810+01:00 Annex A art. 6, signed 2022 PDF p. 205, travelling sales workers meals and lodging.",
+        "independence": "same_process",
+        "checked": [
+          "census.board_lodging_sales_reps_actual_expenses"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "The employer reimburses actual authorised reasonable expenses when the worker cannot return home, rather than a nationally set flat amount."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

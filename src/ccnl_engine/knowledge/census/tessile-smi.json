@@ -486,29 +486,29 @@
       "variant": "sales_reps_actual_expenses",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, art. 6"
       },
       "discriminant": "sales_reps_actual_expenses",
       "rule": "ccnl/tessile-smi:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement reimbursement of sales reps reasonable documented lodging and meals; collect variant-specific test."
+      "remediation": "2022 PDF p. 205, annex art. 6: ‘saranno rimborsate nei limiti della normalità.’ Actual documented expenses vary; no national flat lodging or meals rate."
     },
     {
       "id": "bonus_pdr_company",
       "institute": "bonus_pdr",
       "variant": "company",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
+        "document_id": "tessile-smi-testo-coordinato-2022",
         "section": "Art. 12 C"
       },
       "discriminant": "company negotiated objectives",
       "rule": "ccnl/tessile-smi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company-agreed award calculation with company objectives and collected test."
+      "remediation": "2022 PDF p. 16, art. 12 C: ‘obiettivi definiti nei programmi concordati’; no national award amount or results, so no national payroll calculation."
     },
     {
       "id": "bonus_pdr_company_model_part_time",
@@ -521,9 +521,9 @@
       "discriminant": "company_model_part_time",
       "rule": "ccnl/tessile-smi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement conditional company bonus part-time prorata where template adopted; collect variant-specific test."
+      "remediation": "2022 PDF p. 191, template §4: ‘l’importo del PdR sarà ridotto in proporzione al minor orario contrattuale.’ Applies only to an adopted company award."
     },
     {
       "id": "bonus_pdr_company_model_prorata",
@@ -536,9 +536,9 @@
       "discriminant": "company_model_prorata",
       "rule": "ccnl/tessile-smi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement conditional company bonus month prorata where template adopted; collect variant-specific test."
+      "remediation": "2022 PDF p. 191, template §4: ‘in proporzione ai mesi di servizio prestati (in dodicesimi).’ Optional model has no agreed amount or payment month."
     },
     {
       "id": "cash_allowance_impiegati_6_percent",
@@ -1485,9 +1485,9 @@
       "discriminant": "children_company_amount",
       "rule": "ccnl/tessile-smi:scholarship",
       "calculation": "scholarship",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement company-agreed scholarship for textile course children and collect a variant-specific test."
+      "remediation": "2022 PDF p. 83, art. 67: ‘La misura della borsa di studio verrà stabilita dall’azienda, sentita la RSU.’ No national amount or payment date."
     },
     {
       "id": "seniority_increments_apprentice",
