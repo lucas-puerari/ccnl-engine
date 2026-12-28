@@ -3339,11 +3339,13 @@
         "section": "Art. 106"
       },
       "discriminant": "impiegati_interruption_full",
-      "rule": "ccnl/tessile-smi:working_time",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes.12",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full salary during employer-ordered interruption for clerks and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_interruption_text.py::test_employer_ordered_clerk_suspension_retains_salary"
+      ],
+      "remediation": "March 2026 clerk retains EUR 1,853.17 with no CIG; the test does not exercise a negotiated reduced-pay interruption."
     },
     {
       "id": "working_time_intermedi_interruption_full",
