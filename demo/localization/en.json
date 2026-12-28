@@ -262,7 +262,7 @@
   "payslip.review.discarded": "Personal data dropped",
   "payslip.review.elements": "Pay items",
   "payslip.review.missing": "To fill in by hand",
-  "payslip.review.note": "Correct the wrong fields and fill in those that were not found. Next to each field is the text it was read from: it stays on this page.",
+  "payslip.review.note": "Correct the wrong fields and fill in those that were not found. The mark next to a field shows the text it was read from: it stays on this page.",
   "payslip.review.title": "Check what was read",
   "payslip.sample.button": "Use an example payslip",
   "payslip.sample.note": "This is the example payslip, an invented one.",

@@ -6,6 +6,7 @@ body { margin: 0; }
 /* Palette: Zinc Pro, neutral zinc base, indigo primary (Linear/Vercel feel)   */
 
 [data-theme="ccnl-light"] {
+  color-scheme: light;
   /* daisyUI semantic tokens */
   --color-base-100:         #FAFAFA;   /* zinc-50 , card */
   --color-base-200:         #F4F4F5;   /* zinc-100, page bg */
@@ -46,6 +47,7 @@ body { margin: 0; }
 }
 
 [data-theme="ccnl-dark"] {
+  color-scheme: dark;
   /* daisyUI semantic tokens */
   --color-base-100:         #18181B;   /* zinc-900, card */
   --color-base-200:         #09090B;   /* zinc-950, page bg */
@@ -206,10 +208,9 @@ fieldset.tool:disabled { opacity: .6; }
 }
 .step > p { margin: 10px 0; }
 .ps-choose-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-#ps-fields th { font-weight: 500; }
-#ps-fields th label { margin: 0; font-size: 13px; }
-#ps-fields .input, #ps-fields .select { min-width: 150px; }
-.ps-source { font-size: 12px; color: var(--c-muted); }
+#ps-fields { margin: 16px 0; }
+/* The marks sit at the left of the card: their text opens to the right. */
+@media (min-width: 541px) { #ps-fields .tip::after { left: -10px; transform: none; overflow-wrap: anywhere; } }
 #ps-compare td:first-child::first-letter { text-transform: uppercase; }
 #ps-compare :is(th, td):not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .is-equal { color: var(--color-success); }

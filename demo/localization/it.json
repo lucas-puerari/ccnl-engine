@@ -262,7 +262,7 @@
   "payslip.review.discarded": "Dati personali scartati",
   "payslip.review.elements": "Voci",
   "payslip.review.missing": "Da completare a mano",
-  "payslip.review.note": "Correggi i campi sbagliati e completa quelli che non sono stati trovati. Accanto a ogni campo c'è il testo da cui è stato letto: resta in questa pagina.",
+  "payslip.review.note": "Correggi i campi sbagliati e completa quelli che non sono stati trovati. Il pallino accanto a un campo mostra il testo da cui è stato letto: resta in questa pagina.",
   "payslip.review.title": "Controlla i dati letti",
   "payslip.sample.button": "Usa una busta paga d'esempio",
   "payslip.sample.note": "Questa è la busta paga d'esempio, inventata.",

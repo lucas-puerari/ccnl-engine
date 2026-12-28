@@ -74,6 +74,11 @@ def test_the_levels_are_those_of_the_contract_read(flow: dict[str, Any]) -> None
     assert flow["levels"] == {"new_reading": True, "manual_change": True}
 
 
+def test_only_a_field_that_was_read_has_a_mark(flow: dict[str, Any]) -> None:
+    """The mark holds the line of the payslip the field comes from."""
+    assert flow["sources"] == {"marks": 1, "text": True}
+
+
 def test_each_outcome_of_a_comparison(flow: dict[str, Any]) -> None:
     """The assumptions are listed whenever the run was attempted."""
     assert flow["outcome_refused"] == {"shown": True, "assumptions": True}
