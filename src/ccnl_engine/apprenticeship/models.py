@@ -15,6 +15,7 @@ from typing import Annotated, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from ccnl_engine.agreement.validity.rules import TimeSeries
+from ccnl_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
 from ccnl_engine.types import validate_open_sequence
@@ -149,6 +150,7 @@ class ApprenticeshipPercentage(BaseModel):
     objective_one: bool = False
     named_only: bool = False
     signed_before: date | None = None
+    programme: ApprenticeshipProgramme | None = None
     whole_elements: tuple[str, ...] = ()
     maximum_months: int | None = Field(default=None, ge=1)
     training_months: int | None = Field(default=None, ge=1)

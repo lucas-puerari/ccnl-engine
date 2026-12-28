@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from ccnl_engine.agreement.validity.rules import rule_scope
 from ccnl_engine.apprenticeship.completion import completed_contract
+from ccnl_engine.apprenticeship.models import ApprenticeshipPercentage
 from ccnl_engine.apprenticeship.dual.rules import dual_chain
 from ccnl_engine.apprenticeship.rules import _apprentice_chain
 from ccnl_engine.compensation.element.rules import _level_chain
@@ -130,6 +131,18 @@ def _resolve_chain(
         ccnl.parameters.seniority_increments.cadence_change, seniority
     )
     if isinstance(contract_type, Apprentice):
+        if contract_type.programme in _DUAL and hired_on is not None:
+            older = [
+                t
+                for t in ccnl.apprenticeship
+                if isinstance(t, ApprenticeshipPercentage)
+                and t.programme is contract_type.programme
+                and t.signed_before is not None
+                and hired_on < t.signed_before
+                and level.code in t.destination_levels
+            ]
+            if len(older) == 1 and contract_type.track is None:
+                contract_type = replace(contract_type, track=older[0].name)
         contract_type = completed_contract(ccnl, level, contract_type, as_of, hired_on)
     with rule_scope(ruleset=ccnl.meta.ccnl_id):
         require_preserved_seniority(
@@ -238,7 +251,11 @@ def _contract_chain(
         ccnl, level, increment_months, worker_category, contract_type, months_at_change
     )
     scaling: ApprenticeshipScaling | None = None
-    if isinstance(contract_type, Apprentice) and contract_type.programme in _DUAL:
+    if (
+        isinstance(contract_type, Apprentice)
+        and contract_type.programme in _DUAL
+        and not any(t.name == contract_type.track for t in ccnl.apprenticeship)
+    ):
         chain = dual_chain(
             ccnl,
             level,

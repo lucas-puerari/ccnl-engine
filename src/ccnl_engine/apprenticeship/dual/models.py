@@ -93,6 +93,7 @@ class DualTrack(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     name: str = Field(min_length=1)
+    named_only: bool = False
     programme: Literal[
         ApprenticeshipProgramme.FIRST_LEVEL, ApprenticeshipProgramme.THIRD_LEVEL
     ]

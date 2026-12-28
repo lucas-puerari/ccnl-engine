@@ -401,50 +401,6 @@
       },
       {
         "kind": "simplification",
-        "text": "First- and third-level apprenticeship contracts started from 4 December 2026 require new work percentages, 15% for employer-led training and zero for school hours, while older contracts retain older percentages. Current apprenticeship tracks lack contract-cohort selection and hours distinction for these contracts. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "studi-professionali-renewal-2026-12-04",
-              "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
-              "kind": "associazione",
-              "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
-              "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
-            },
-            "page": "18",
-            "section": "Annex B, Table 1",
-            "quote": "Per i primi 12 mesi 65%"
-          },
-          "transformation": "Implement dated apprentice cohorts and dual hour-weighted pay, retaining earlier contracts until expiry.",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-12-28T18:34:59+01:00",
-            "verification_status": "verified",
-            "effective_from": "2026-12-04",
-            "verified_by": "gpt-6-sol",
-            "verified_at": "2026-12-28T18:34:59+01:00",
-            "review_id": "2026-12-28-ai-studi-open-clauses"
-          }
-        },
-        "capability": "base_salary",
-        "monetary_impact": "yes",
-        "limitation": {
-          "variant": "studi_apprentice_dual_2026",
-          "status": "open",
-          "applies_when": {
-            "trigger": "run",
-            "effective_from": "2026-12-04",
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Implement dated apprentice cohorts and dual hour-weighted pay, retaining earlier contracts until expiry."
-        }
-      },
-      {
-        "kind": "simplification",
         "text": "TFR late-payment interest remains reference rate plus two points, but the 30-day deadline now runs from publication of the ISTAT index for the termination month, not termination day. The current field still measures the old 30 days from termination. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
         "provenance": {
           "status": "verified",
@@ -4166,7 +4122,10 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "signed_before": "2026-12-04",
+      "programme": "first_level",
+      "named_only": true
     },
     {
       "type": "percentage",
@@ -4220,7 +4179,10 @@
           "verification_status": "verified",
           "review_id": "2026-10-13-ai-production"
         }
-      }
+      },
+      "signed_before": "2026-12-04",
+      "programme": "third_level",
+      "named_only": true
     }
   ],
   "ruleset": {
@@ -4229,7 +4191,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "06b1398e43c915fabd63984f66bce7779e41b5183c7ea56f19c53464131565bb",
+    "source_hash": "9dd00b1baa98794bf0efaa3f2e1a9c2542226486797ffa3b064520574a49438e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8198,8 +8160,7 @@
           "coverage.notes.30",
           "coverage.notes.31",
           "coverage.notes.32",
-          "coverage.notes.33",
-          "coverage.notes.34"
+          "coverage.notes.33"
         ],
         "rechecks": [],
         "outcome": "flagged",
@@ -8295,5 +8256,190 @@
         "effective_from": "2024-02-16"
       }
     }
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "qualifica_diploma_2026",
+      "programme": "first_level",
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": "0.65"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "work_rate": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "8, 18, 20",
+          "section": "Art. 29 D; Annex B Table 1; transitional paragraph 2",
+          "quote": "Per i primi 12 mesi 65% [...] Dal 13° al 24° mese 75% [...] Dal 25° mese e per gli eventuali mesi successivi 80% [...] per le ore di formazione svolte presso il datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 15 per cento di quella che gli sarebbe dovuta in relazione all’inquadramento contrattuale e alla fase del percorso di apprendistato."
+        },
+        "transformation": "From 4 December 2026 for new contracts only: base pay of the destination level on work hours at 65%, 75%, 80% by contract month; employer training at 15% of that phase pay; school hours unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T18:57:47+01:00",
+          "verification_status": "verified",
+          "effective_from": "2026-12-04",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T18:57:47+01:00",
+          "review_id": "2026-12-28-ai-studi-dual"
+        }
+      },
+      "destination_levels": [
+        "5",
+        "4",
+        "4S",
+        "3",
+        "3S",
+        "2",
+        "1",
+        "Q"
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.15",
+      "company_training_on": "work",
+      "company_training_elements": [
+        "base"
+      ]
+    },
+    {
+      "name": "alta_formazione_ricerca_2026",
+      "programme": "third_level",
+      "destination_levels": [
+        "Q",
+        "1",
+        "2",
+        "3S"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": "0.65"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": "0.80"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "work_rate": "0.90"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "9, 18-19, 20",
+          "section": "Art. 31 C; Annex B Table 4; transitional paragraph 2",
+          "quote": "Per i primi 12 mesi 65% [...] Dal 13° al 24° mese 80% [...] Dal 25° mese e per gli eventuali mesi successivi 90% [...] La presente tabella si applica altresì ai contratti di apprendistato per il praticantato di durata superiore a diciotto mesi"
+        },
+        "transformation": "From 4 December 2026: work hours at 65%, 80%, 90% of destination tabular pay; training at the employer at 15% of phase pay, school hours unpaid; long praticantato uses this schedule.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T18:57:47+01:00",
+          "verification_status": "verified",
+          "effective_from": "2026-12-04",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T18:57:47+01:00",
+          "review_id": "2026-12-28-ai-studi-dual"
+        }
+      },
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.15",
+      "company_training_on": "work",
+      "company_training_elements": [
+        "base"
+      ]
+    },
+    {
+      "name": "praticantato_breve_2026",
+      "programme": "third_level",
+      "destination_levels": [
+        "Q",
+        "1",
+        "2",
+        "3S"
+      ],
+      "periods": [
+        {
+          "half": 1,
+          "programme_months_up_to": 18,
+          "work_rate": "0.65"
+        },
+        {
+          "half": 2,
+          "programme_months_up_to": 18,
+          "work_rate": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "studi-professionali-renewal-2026-12-04",
+            "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          },
+          "page": "9-10, 19, 20",
+          "section": "Art. 32 C; Annex B Table 5; transitional paragraph 2",
+          "quote": "Prima metà della durata contrattuale 65% [...] Seconda metà della durata contrattuale 80% [...] Le due fasce sono calcolate sulla durata complessiva del contratto; le eventuali frazioni di mese sono ripartite in proporzione."
+        },
+        "transformation": "From 4 December 2026: for a practical placement up to 18 months, pay 65% in the first half, 80% in the second, on work hours; employer training is 15% of phase pay and school training unpaid.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T18:57:47+01:00",
+          "verification_status": "verified",
+          "effective_from": "2026-12-04",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T18:57:47+01:00",
+          "review_id": "2026-12-28-ai-studi-dual"
+        }
+      },
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.15",
+      "company_training_on": "work",
+      "company_training_elements": [
+        "base"
+      ],
+      "named_only": true
+    }
+  ]
 }

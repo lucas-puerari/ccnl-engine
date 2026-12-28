@@ -33,10 +33,14 @@ def require_cohort(
     """
     if apprentice.track is not None or hired_on is None:
         return
+    if apprentice.programme.value in {"first_level", "third_level"}:
+        # The dual cohort is resolved to the old percentage track by pay selection.
+        return
     for track in ccnl.apprenticeship:
         limit = getattr(track, "signed_before", None)
         if (
             limit is not None
+            and (getattr(track, "programme", None) in {None, apprentice.programme})
             and hired_on < limit
             and level.code in track.destination_levels
         ):
