@@ -30,7 +30,7 @@ if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import TaxSector
     from ccnl_engine.sector.models import YearRules
 
-_CODE = "other_employment_inps_base_unknown"
+_CODE = "other_employment_inps_base_undeclared"
 #: Enrolled in 1990: the massimale does not apply, the 1% threshold does.
 _BEFORE_1996 = ContributionHistory(date(1990, 3, 1))
 _AFTER_1996 = ContributionHistory(date(2005, 3, 1))
@@ -62,7 +62,7 @@ def _facts(
     [None, _BEFORE_1996, _AFTER_1996],
     ids=["history_unknown", "before_1996", "after_1996"],
 )
-def test_an_unknown_base_is_reported_whatever_the_history(
+def test_an_undeclared_base_is_noticed_whatever_the_history(
     history: ContributionHistory | None,
 ) -> None:
     """The 1% threshold applies to every history; the massimale from 1996."""

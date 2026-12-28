@@ -186,9 +186,8 @@ def _amounts_on(
 ) -> RunAmounts:
     """Compute the amounts of the run with ``minimum`` as its INPS minimum.
 
-    The surtax and family deduction rules are loaded only when the employer
-    is a withholding agent and the request declares a residence or a family
-    composition.
+    The family deduction rules are loaded only when the employer is a
+    withholding agent, the surtax ones when the request states a residence too.
 
     Returns:
         The amounts of the run and their computations.
@@ -200,9 +199,7 @@ def _amounts_on(
     )
     surtax_rules = ctx.repo.load_surtax_rules(fiscal_year) if needs_surtax else None
     family_rules = (
-        ctx.repo.load_family_deduction_rules(fiscal_year)
-        if withholds and request.family_composition is not None
-        else None
+        ctx.repo.load_family_deduction_rules(fiscal_year) if withholds else None
     )
     actual = ctx.monthly_gross + totals.inps_base
     inps = ctx.contract.year_rules.inps

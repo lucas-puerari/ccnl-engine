@@ -39,6 +39,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "funds_joined_on": "EmployerProfile.funds_joined_on",
     "fund_rates": "EmployerProfile.fund_rates",
     "current_year": "PeriodInput.current_year",
+    "family_composition": "PeriodFacts.family_composition",
     "employment_income": "PriorYearTaxFacts.employment_income",
     "ended_by": "EmploymentPeriod.ended_by",
     "disciplinary_dismissal": "EmploymentPeriod.disciplinary_dismissal",

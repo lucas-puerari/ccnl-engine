@@ -364,7 +364,7 @@ class TestEmploymentPeriodRuns:
         ] * 5
         assert result.assurance.calculation is CalculationStatus.INCOMPLETE
         assert {i.code for r in result.period_results for i in r.issues} == {
-            "somma_esente_income_unknown",
+            "somma_esente_income_undeclared",
             "leave_history_unknown",
         }
 

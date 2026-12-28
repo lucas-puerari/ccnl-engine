@@ -28,14 +28,13 @@ from ccnl_engine.decision.models import (
     CalculationStatus,
 )
 from ccnl_engine.family.deduction.rules import compute_family_deductions
-from ccnl_engine.family.inputs import DependentRelationship
+from ccnl_engine.family.inputs import DependentRelationship, FamilyComposition
 from ccnl_engine.irpef.other_income.inputs import IncomeEstimateQuality
 
 if TYPE_CHECKING:
     from decimal import Decimal
 
     from ccnl_engine.family.deduction.rules import FamilyDeductions
-    from ccnl_engine.family.inputs import FamilyComposition
     from ccnl_engine.family.models import FamilyDeductionRules
     from ccnl_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 
@@ -44,6 +43,21 @@ __all__ = ["CAPABILITY", "FACT", "RunFamily", "resolve_family"]
 CAPABILITY = "family_deductions"
 FACT = "current_year"
 REQUIRED_FACT_MISSING = "required_fact_missing"
+NO_OTHER_INCOME = "no_other_income_declared"
+NO_DEPENDANT = "no_dependant_declared"
+#: The employer takes a dependant into account only once declared.
+FAMILY_UNDECLARED = CalculationIssue(
+    code="family_undeclared",
+    capability=CAPABILITY,
+    message=(
+        "the worker declared no family: no dependant is taken into account "
+        "(art. 23 c. 2 DPR 600/1973); state PeriodFacts.family_composition once "
+        "declared"
+    ),
+    status=CalculationStatus.PROVISIONAL,
+    fact="family_composition",
+    blocks=False,
+)
 _NONE = "none"
 
 
@@ -57,6 +71,8 @@ class RunFamily:
         facts: Current-year facts of the request, if supplied.
         own_income: Employment income of the year projected by the run.
         conguaglio: Whether the run settles the tax year.
+        declared: Whether the worker declared the family; without a
+            declaration there is no dependant (art. 23 c. 2 DPR 600/1973).
     """
 
     family: FamilyComposition
@@ -64,6 +80,7 @@ class RunFamily:
     facts: CurrentYearTaxFacts | None
     own_income: Decimal
     conguaglio: bool
+    declared: bool = True
 
     @property
     def usable_facts(self) -> CurrentYearTaxFacts | None:
@@ -99,8 +116,8 @@ class RunFamily:
         return self.deductions_at(self.own_income)
 
     @property
-    def undetermined(self) -> bool:
-        """Whether the deductions depend on income the run does not know.
+    def undeclared(self) -> bool:
+        """Whether the deductions rest on no other income being declared.
 
         Above zero, a deduction is zero only past its phase-out, where more
         income keeps it zero: when this employment alone exhausts every
@@ -127,18 +144,21 @@ class RunFamily:
         )
 
     def issues(self) -> tuple[CalculationIssue, ...]:
-        """Return the missing-fact issues of undetermined deductions.
+        """Return the issues of the income and of the dependants.
 
         Returns:
-            An incomplete issue naming ``current_year`` when the income is
-            unknown, and one per unknown condition of a dependant.
+            The notice of a family not declared alone, else a notice naming
+            ``current_year`` when the worker declared no other income, and a
+            missing fact per unknown condition of a dependant.
         """
+        if not self.declared:
+            return (FAMILY_UNDECLARED,)
         income = self._income_issue()
         facts = tuple(_fact_issue(fact) for fact in self.missing_facts)
         return facts if income is None else (income, *facts)
 
     def _income_issue(self) -> CalculationIssue | None:
-        if not self.undetermined:
+        if not self.undeclared:
             return None
         facts = self.facts
         found = (
@@ -147,16 +167,17 @@ class RunFamily:
             else f"current-year facts of {facts.tax_year}"
         )
         return CalculationIssue(
-            code="family_income_unknown",
+            code="family_income_undeclared",
             capability=CAPABILITY,
             message=(
                 "the art. 12 TUIR family deductions depend on the reddito "
-                f"complessivo of {self.rules.year}, and the run has {found}: "
-                "state the income beyond this employment (zero included); the "
-                "deductions shown are a simulation on this employment alone"
+                f"complessivo of {self.rules.year}, and the run has {found}: the "
+                "income beyond this employment is taken as zero (art. 23 cc. 2 "
+                "and 4 DPR 600/1973); state it once the worker declares it"
             ),
-            status=CalculationStatus.INCOMPLETE,
+            status=CalculationStatus.PROVISIONAL,
             fact=FACT,
+            blocks=False,
         )
 
     def decision(self) -> CalculationDecision:
@@ -164,13 +185,13 @@ class RunFamily:
 
         Returns:
             A decision whose reason is ``deductions_applied``,
-            ``no_deduction_due``, ``required_fact_missing`` (the income or
-            a condition of a dependant unknown) or
-            ``estimated_income_at_conguaglio``.
+            ``no_deduction_due``, ``required_fact_missing`` (a condition of a
+            dependant unknown), ``no_dependant_declared``,
+            ``no_other_income_declared`` or ``estimated_income_at_conguaglio``.
         """
         deductions = self.deductions
         total = deductions.total
-        if self.undetermined or self.missing_facts:
+        if self.missing_facts:
             # Provisional, not incomplete, like the IVS and seniority
             # decisions: the run read the rules for its simulation, so they
             # stay in its rulesets; the incomplete issue blocks payment.
@@ -179,6 +200,12 @@ class RunFamily:
                 REQUIRED_FACT_MISSING,
                 None,
             )
+        elif not self.declared:
+            # Final: what the worker did not declare is not the employer's to
+            # guess (art. 23 DPR 600/1973); the issue is a notice.
+            status, reason, amount = CalculationStatus.FINAL, NO_DEPENDANT, total
+        elif self.undeclared:
+            status, reason, amount = CalculationStatus.FINAL, NO_OTHER_INCOME, total
         elif self.estimated_at_conguaglio:
             status, reason, amount = (
                 CalculationStatus.PROVISIONAL,
@@ -206,9 +233,7 @@ class RunFamily:
         facts = self.usable_facts
         inputs: dict[str, Decimal | str] = {
             "own_income": self.own_income,
-            "reddito_complessivo": (
-                "undetermined" if self.undetermined else self.income(self.own_income)
-            ),
+            "reddito_complessivo": self.income(self.own_income),
             "external_income": _NONE if facts is None else facts.external_income,
             "estimated_on": _NONE if facts is None else facts.estimated_on.isoformat(),
             "estimate_quality": _NONE if facts is None else facts.quality.value,
@@ -221,8 +246,6 @@ class RunFamily:
             inputs[kind.value] = deductions.of(kind)
         if self.missing_facts:
             inputs["missing_facts"] = ",".join(self.missing_facts)
-        if self.undetermined:
-            inputs["simulated_amount"] = deductions.total
         return inputs
 
 
@@ -251,9 +274,16 @@ def resolve_family(
     """Return the family deductions of a run.
 
     Returns:
-        ``None`` without a family composition or its rules: the deductions
-        were not computed.
+        ``None`` without the rules of the year, as for an employer who is not
+        a withholding agent; without a declared family, no dependant.
     """
-    if family is None or rules is None:
+    if rules is None:
         return None
-    return RunFamily(family, rules, facts, own_income, conguaglio)
+    return RunFamily(
+        FamilyComposition() if family is None else family,
+        rules,
+        facts,
+        own_income,
+        conguaglio,
+        declared=family is not None,
+    )

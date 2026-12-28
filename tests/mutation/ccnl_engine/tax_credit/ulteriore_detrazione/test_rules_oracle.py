@@ -71,11 +71,11 @@ def test_income_beyond_the_employment_removes_it(above: CurrentYearTaxFacts) -> 
     assert _ulteriore(_january(above)) == 0
 
 
-def test_unknown_income_is_a_missing_fact_while_it_is_due() -> None:
+def test_an_undeclared_income_is_a_notice_while_it_is_due() -> None:
     """Without current_year the amount on this employment alone is flagged."""
     result = _january(None)
     assert _ulteriore(result) > 0
-    assert "ulteriore_income_unknown" in {i.code for i in result.issues}
-    assert "ulteriore_income_unknown" not in {
+    assert "ulteriore_income_undeclared" in {i.code for i in result.issues}
+    assert "ulteriore_income_undeclared" not in {
         i.code for i in _january(employment_only()).issues
     }

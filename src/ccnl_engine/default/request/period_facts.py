@@ -281,10 +281,10 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
     ),
     "PeriodFacts.family_composition": requires_fact(
         "family_deductions",
-        "facts.family_composition",
-        _PERIOD_REQUIREMENT,
-        "unknown family: the art. 12 TUIR deductions are not ruled out; an "
-        "empty FamilyComposition states that there is no dependant",
+        "family_composition",
+        FactEnforcement.NOTICED,
+        "the worker declared no family: no dependant is taken into account "
+        "(art. 23 c. 2 DPR 600/1973), with a notice",
     ),
     "CurrentYearTaxFacts.prior_employers": absence_is_fact(
         "no request under art. 23 c. 4 DPR 600/1973: the conguaglio takes in "
