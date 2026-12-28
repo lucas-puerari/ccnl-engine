@@ -1860,11 +1860,13 @@
         "section": "Art. 53 c. 2, signed PDF p. 133"
       },
       "discriminant": "absence_over_month",
-      "rule": "ccnl/bancari-abi:risk_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 53 c. 2, signed PDF p. 133: \"non spetta nel caso di assenza dal servizio superiore al mese che non sia dovuta a ferie o a malattia.\". Suspend risk allowance when qualifying cash handling ceases or non-vacation/non-sickness absence exceeds one month; retain during protected vacation/sickness; test dates and substitutions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_risk_stops_when_the_cash_assignment_stops"
+      ],
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
     },
     {
       "id": "risk_allowance_cash",
@@ -1875,11 +1877,13 @@
         "section": "Art. 53"
       },
       "discriminant": "cash",
-      "rule": "ccnl/bancari-abi:risk_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute Annex 5 cash-risk amounts and replacements. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-busy-126.62]"
+      ],
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
     },
     {
       "id": "risk_allowance_cash_handling_long_shift",
@@ -1890,11 +1894,13 @@
         "section": "PDF page 261"
       },
       "discriminant": "cash_handling_long_shift",
-      "rule": "ccnl/bancari-abi:risk_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement +20% beyond five hours and additional 14% beyond six for cash-handling categories. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over5-151.94]"
+      ],
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
     },
     {
       "id": "risk_allowance_cash_profiles",
@@ -1905,11 +1911,16 @@
         "section": "Annex 5"
       },
       "discriminant": "cash_profiles",
-      "rule": "ccnl/bancari-abi:risk_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seven cash desk profiles with high/low locality amounts, company exceptions. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-other-94.95]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD3-b-busy-0]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD2-g-other-36.38]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-other-27.23]"
+      ],
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
     },
     {
       "id": "risk_allowance_long_teller_shift",
@@ -1920,11 +1931,13 @@
         "section": "Annex 5"
       },
       "discriminant": "long_teller_shift",
-      "rule": "ccnl/bancari-abi:risk_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Increase allowance proportionally up to 20% after five hours and another 14% after six. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_risk_text.py::test_long_teller_shift_raises_monthly_cash_risk[over6-169.67]"
+      ],
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; part-time floor remains open."
     },
     {
       "id": "risk_allowance_part_time",
