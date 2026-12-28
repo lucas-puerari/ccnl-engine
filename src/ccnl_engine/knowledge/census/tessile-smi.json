@@ -732,9 +732,9 @@
       "discriminant": "interest",
       "rule": "ccnl/tessile-smi:late_payment",
       "calculation": "late_payment",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement late pay statutory reference rate + 2/5 percent and collect a variant-specific test."
+      "remediation": "Art. 47, PDF p. 68: \"Se l’azienda ritarderà oltre tali 10 giorni, decorreranno, a favore dei lavoratori, gli interessi\"; after-run breach, not wage due."
     },
     {
       "id": "leave_bereavement",

@@ -3328,7 +3328,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "744d70f56505f91ebcfdc13300b27e2323e5b675dd486a03174fc7cccfd7f79f",
+    "source_hash": "103884ba6c45a33428888209e2e85c21508c1338ad0d9dac8842937f88458268",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8350,6 +8350,28 @@
           "Level 3 in March 2026: 60% of EUR 1,853.17 is EUR 1,111.90 in year one, 90% is EUR 1,667.85 in year four. Training hours are not yet calculated."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-ai-tessile-late-pay",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T18:17:33.003346+01:00 Art. 47, signed 2022 PDF p. 68, wages paid late.",
+        "independence": "same_process",
+        "checked": [
+          "census.late_payment_interest"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Se l’azienda ritarderà oltre tali 10 giorni, decorreranno, a favore dei lavoratori, gli interessi sulla somma corrisposta in ritardo nella misura del 2% in più del tasso ufficiale di sconto. Qualora il ritardo nel pagamento superi i 30 giorni decorrono di pieno diritto gli interessi nella misura del 5% in aggiunta al tasso ufficiale di sconto.",
+          "After the employer pays more than ten days late, interest is the official rate plus 2 percentage points; after more than thirty days, plus 5. This run computes wages owed before payment and cannot observe a future breach. The employer must settle interest separately."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
