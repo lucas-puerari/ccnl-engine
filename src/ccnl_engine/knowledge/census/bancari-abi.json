@@ -414,15 +414,17 @@
       "institute": "base_salary",
       "variant": "substitute_quadri",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 92 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 92 c. 3, signed PDF p. 225"
       },
       "discriminant": "substitute_quadri",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher-level substitution allowance until permanent appointment or return. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_quadro_substitute_receives_the_assigned_qd3_rate"
+      ],
+      "remediation": "Art. 92(3), p. 225: employer states assignment dates; seven weekdays at QD3 add EUR 137.26 to QD2; six-month permanence untested."
     },
     {
       "id": "base_salary_temporary_higher_area",
