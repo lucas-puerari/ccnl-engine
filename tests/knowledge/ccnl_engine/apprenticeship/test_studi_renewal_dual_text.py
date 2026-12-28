@@ -7,6 +7,10 @@ A December 3 hire is paid for 25/26 contractual days and a December 4
 hire for 24/26. The new first-level pay is 1,502.19 * .65 *
 (80/160 + 40/160 * .15) * 24/26 = EUR 484.46. The old level 5
 first-level pay is 1,502.19 * .45 * 25/26 = EUR 649.99.
+DECLARED READING: art. 29 D, p. 8 says "fase del percorso". The 15%
+training rate applies to phase pay: EUR 484.46; applying it to the full
+level pay instead gives 1,502.19 * (.65 * 80/160 + .15 * 40/160)
+* 24/26 = EUR 502.66. The other reading favours the worker.
 At level 2 the new third-level pay is 1,878.26 * .65 * .5375 * 24/26
 = EUR 605.74, then 1,878.26 * .80 * .5375 * 24/26 = EUR 745.52
 in the second half of a 16-month placement. The old third-level first

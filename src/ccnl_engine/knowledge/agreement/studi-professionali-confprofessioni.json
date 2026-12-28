@@ -4203,7 +4203,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "4c1150f8f03036dc7ea7f253c50675af69dea7c9865b781b81b655c670535cfa",
+    "source_hash": "579741c71fae6c15253c7e2391e974d12d1adb5c7ec167e8bcbfd8015919d3e0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8406,7 +8406,7 @@
           "section": "Art. 29 D; Annex B Table 1; transitional paragraph 2",
           "quote": "Per i primi 12 mesi 65% [...] Dal 13° al 24° mese 75% [...] Dal 25° mese e per gli eventuali mesi successivi 80% [...] per le ore di formazione svolte presso il datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 15 per cento di quella che gli sarebbe dovuta in relazione all’inquadramento contrattuale e alla fase del percorso di apprendistato."
         },
-        "transformation": "From 4 December 2026 for new contracts only: base pay of the destination level on work hours at 65%, 75%, 80% by contract month; employer training at 15% of that phase pay; school hours unpaid.",
+        "transformation": "From 4 December 2026 for new contracts only: base pay of the destination level on work hours at 65%, 75%, 80% by contract month; DECLARED READING: employer training at 15% of the phase pay, because the text says 'fase del percorso'; applying 15% to the full level instead would pay EUR 502.66 rather than EUR 484.46 for a level 5 first-phase December hire with 40 of 160 hours of employer training. School hours unpaid.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -8477,7 +8477,7 @@
           "section": "Art. 31 C; Annex B Table 4; transitional paragraph 2",
           "quote": "Per i primi 12 mesi 65% [...] Dal 13° al 24° mese 80% [...] Dal 25° mese e per gli eventuali mesi successivi 90% [...] La presente tabella si applica altresì ai contratti di apprendistato per il praticantato di durata superiore a diciotto mesi"
         },
-        "transformation": "From 4 December 2026: work hours at 65%, 80%, 90% of destination tabular pay; training at the employer at 15% of phase pay, school hours unpaid; long praticantato uses this schedule.",
+        "transformation": "From 4 December 2026: work hours at 65%, 80%, 90% of destination tabular pay; DECLARED READING: 'fase del percorso' means training at the employer at 15% of phase pay, not 15% of the full destination level (the latter pays more); school hours unpaid; long praticantato uses this schedule.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -8533,7 +8533,7 @@
           "section": "Art. 32 C; Annex B Table 5; transitional paragraph 2",
           "quote": "Prima metà della durata contrattuale 65% [...] Seconda metà della durata contrattuale 80% [...] Le due fasce sono calcolate sulla durata complessiva del contratto; le eventuali frazioni di mese sono ripartite in proporzione."
         },
-        "transformation": "From 4 December 2026: for a practical placement up to 18 months, pay 65% in the first half, 80% in the second, on work hours; employer training is 15% of phase pay and school training unpaid.",
+        "transformation": "From 4 December 2026: for a practical placement up to 18 months, pay 65% in the first half, 80% in the second, on work hours; DECLARED READING: 'fase del percorso' means employer training at 15% of phase pay, rather than 15% of the full destination level (the latter pays more); school training unpaid.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
