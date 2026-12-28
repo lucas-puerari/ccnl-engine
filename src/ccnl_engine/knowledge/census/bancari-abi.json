@@ -2013,15 +2013,17 @@
       "institute": "risk_allowance",
       "variant": "part_time",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 38 comma 13"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 cc. 12-13, signed PDF p. 97"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/bancari-abi:risk_allowance",
-      "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate risk allowance by actual exposure with minimum 2/5 daily amount. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
+      "calculation": "risk_allowance, prorated using Employment.weekly_hours / full_time_weekly_hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_part_time_risk_text.py::test_half_time_cash_desk_receives_half_the_full_time_risk_allowance"
+      ],
+      "remediation": "Art. 38(13): EUR 63.31 half-time monthly cash allowance is tested; the separate 2/5 daily minimum on short assignments is not enforced."
     },
     {
       "id": "role_allowance_company_key_role",

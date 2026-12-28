@@ -177,6 +177,10 @@
       {
         "kind": "info",
         "text": "Appendix 13, signed coordinated PDF pp. 409-411, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il congedo in parola può essere fruito, sia dal personale a tempo pieno sia dal personale a tempo parziale, su base oraria o giornaliera\"; \"durante il periodo di congedo la lavoratrice ha diritto all’indennità prevista dalla legge\". Transformation: GenderViolenceLeaveEvent.hours applies the statutory daily indemnity in proportion to the 7.4-hour common day (art. 114 c. 15). The statutory three-month maximum applies to both forms. The employer certifies the protection path. TFR: a five-day March 2026 protected month accrues EUR 191.90 versus EUR 189.43 with no leave at 3A1; EUR 2.47 excess is unresolved, so no TFR or entire leave-accrual row is closed."
+      },
+      {
+        "kind": "info",
+        "text": "Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: the minimum two-fifths daily rate for a short assignment is not enforced; at EUR 126.62 monthly the signed clause does not state a daily divisor, so its euro size cannot be established from the signed texts alone."
       }
     ]
   },
@@ -15375,7 +15379,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "51f6dbf9212d6ad49ae2f98bb3f5ce30505006ea56e16635e69eb3af2b2e67d6",
+    "source_hash": "3bc596df53b9609b674a816b34ed4b1fd2ef2ad46e7f4e988e3da37a0676f8ee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24426,6 +24430,28 @@
         ],
         "outcome": "flagged",
         "id": "2026-12-28-gpt-6-sol-violence-hours"
+      },
+      {
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Art. 38(12-13) signed PDF p. 97 and annex 5 p. 300; checked at 2026-12-28T18:48:20+0100.",
+        "checked": [
+          "coverage.notes.28",
+          "census.risk_allowance_part_time"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Half-time continuing cash assignment pays EUR 63.31 of EUR 126.62; two-fifths daily short-assignment minimum is untested."
+        ],
+        "outcome": "flagged",
+        "id": "2026-12-28-gpt-6-sol-part-time-risk"
       }
     ]
   }
