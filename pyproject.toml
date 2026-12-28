@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ccnl-engine"
-version = "0.6.0"
+version = "0.7.0"
 description = "The open, auditable second opinion for Italian payroll. CCNL gross-to-net and employer cost from versioned rules with cited sources."
 readme = "README.md"
 license = { text = "MIT" }
