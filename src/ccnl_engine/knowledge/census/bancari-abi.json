@@ -122,7 +122,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_abi_ferie_text.py::test_a_full_march_of_ferie_left_at_termination"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 60 c. 12: the case tests one whole month at 3A1; a leaver who took more ferie than accrued is not tested."
     },
     {
       "id": "base_salary_1999_nonabsorbable_personal",
@@ -179,7 +179,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[3A1]",
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_nine_signed_minima[1e2A]"
       ],
-      "remediation": ""
+      "remediation": "The contract expired on 31 March 2026: replace the nine minima when the renewal is signed."
     },
     {
       "id": "base_salary_apprentice",
@@ -278,7 +278,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_night_overtime_by_its_own_tier[night-55]"
       ],
-      "remediation": ""
+      "remediation": "Art. 114 c. 15: 7.5 hours a day until June 2024, 7.4 from July 2024; check the daily hours in the renewal."
     },
     {
       "id": "base_salary_insourced",
@@ -344,7 +344,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_new_table_starts_in_march_not_february"
       ],
-      "remediation": ""
+      "remediation": "Annex 2 is the last table of the 2023 renewal, from March 2026; add the first table of the next renewal."
     },
     {
       "id": "base_salary_precautionary_suspension",
@@ -1364,7 +1364,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_night_overtime_by_its_own_tier[night-55]"
       ],
-      "remediation": ""
+      "remediation": "Art. 114 c. 15: 55% is tested on an hour of 3A1; check the rate in the renewal."
     },
     {
       "id": "overtime_night_holiday_65",
@@ -1381,7 +1381,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_night_overtime_by_its_own_tier[holiday-night-65]"
       ],
-      "remediation": ""
+      "remediation": "Art. 114 c. 15: 65% is tested on a worked holiday night; check the rate in the renewal."
     },
     {
       "id": "overtime_on_call_intervention",
@@ -1547,7 +1547,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_a_half_time_worker_receives_half_the_table"
       ],
-      "remediation": ""
+      "remediation": "Art. 38 c. 12: tested on a half-time month; a change of hours inside the month is not tested here."
     },
     {
       "id": "part_time_supplementary_hours",
@@ -2348,7 +2348,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_oncology_twice_the_ordinary_period"
       ],
-      "remediation": ""
+      "remediation": "Art. 66 c. 5: the caller states the oncological diagnosis; the second model has not read the row yet."
     },
     {
       "id": "sickness_rolling_48_months",
@@ -2365,7 +2365,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_rolling_eight_months_of_full_pay"
       ],
-      "remediation": ""
+      "remediation": "Art. 66 c. 2: the caller states the illnesses of the last 48 months; without them the higher pay is assumed."
     },
     {
       "id": "sickness_secco",
@@ -2382,7 +2382,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_ordinary_six_months_of_full_pay"
       ],
-      "remediation": ""
+      "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again."
     },
     {
       "id": "sickness_severe_disability",
@@ -2399,7 +2399,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_severe_disability_one_and_a_half_times"
       ],
-      "remediation": ""
+      "remediation": "Art. 66 c. 4: the caller states the certified disability; the second model has not read the row yet."
     },
     {
       "id": "sickness_statutory_last_episode",
@@ -2611,7 +2611,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_ordinary_sunday_and_holiday_hours[holiday-worked]"
       ],
-      "remediation": ""
+      "remediation": "Art. 115 c. 5: the premium of a worked holiday; the extra day of a holiday on a Sunday is an open note."
     },
     {
       "id": "sunday_holiday_rest_day_25",
@@ -2628,7 +2628,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_ordinary_sunday_and_holiday_hours[weekly-rest-worked]"
       ],
-      "remediation": ""
+      "remediation": "Art. 115 c. 3: tested on the weekly rest worked; the substitute rest is left to the caller."
     },
     {
       "id": "sunday_holiday_semiholiday_extra_30",
@@ -2660,7 +2660,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_ordinary_sunday_and_holiday_hours[sunday-not-rest-day]"
       ],
-      "remediation": ""
+      "remediation": "Art. 115 c. 4: tested on a Sunday that is not the rest day; check the rate in the renewal."
     },
     {
       "id": "supplementary_pension_generational_extra",
@@ -2795,7 +2795,7 @@
         "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[1e2A-11-3-0]",
         "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_notice_by_area_and_service[1e2A-16-4-0]"
       ],
-      "remediation": ""
+      "remediation": "Arts. 86 and 87 and annex 6: the bands follow area and service; the older cohorts need a second reading."
     },
     {
       "id": "termination_notice_employer_death",
@@ -2933,7 +2933,7 @@
         "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[dismissal]",
         "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[resignation]"
       ],
-      "remediation": ""
+      "remediation": "Art. 41 c. 3: the caller states the end of the probation; the pay to the end of the month is an open row."
     },
     {
       "id": "termination_notice_resignation",
@@ -2950,7 +2950,8 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_one_calendar_month_of_resignation_notice[3A1]",
         "tests/knowledge/ccnl_engine/termination/test_abi_probation_text.py::test_employer_ending_resignation_notice_pays_the_remainder"
-      ]
+      ],
+      "remediation": "Art. 88 cc. 1-2: one calendar month; the employer that releases the worker early pays the remainder."
     },
     {
       "id": "termination_tfr_acri_full_historical_basis",
@@ -3087,7 +3088,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_a_full_year_has_a_thirteenth_at_christmas"
       ],
-      "remediation": ""
+      "remediation": "Art. 51: tested on a full year; the 10 euro of Prosolidar withheld in the thirteenth is an open row."
     },
     {
       "id": "thirteenth_month_probation",
@@ -3104,7 +3105,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_the_thirteenth_accrues_on_resignation_in_probation"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 41 c. 4: tested on a resignation; the dismissal in probation is not tested here."
     },
     {
       "id": "time_bank_exit_absence_cashout",
@@ -3407,7 +3408,7 @@
         "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-hour]",
         "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_absence_uses_the_common_hour[one-day]"
       ],
-      "remediation": ""
+      "remediation": "The clause on the unpaid day is silent: 1/360 of the annual pay is a declared reading, 6.44 a day under 1/26 at 3A1."
     },
     {
       "id": "unpaid_leave_personal_family",
@@ -3619,7 +3620,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_tables_and_hours_text.py::test_a_standard_week_since_july_2024_uses_a_seven_point_four_hour_day"
       ],
-      "remediation": "Recheck the clause when the text changes."
+      "remediation": "Art. 108 c. 3: 37 hours from July 2024; check the week of the renewal."
     },
     {
       "id": "workplace_injury_inail_offset",
