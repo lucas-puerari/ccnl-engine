@@ -56,9 +56,17 @@ year_2026 = engine.calculate_competence_year(
     CompetenceYearPlan(year=2026, employment=employment, employer=employer)
 )
 opening_2027 = year_2026.next_opening_state  # close_tax_year of the closing state
-# engine.calculate_competence_year(
-#     CompetenceYearPlan(year=2027, ..., opening_state=opening_2027))
+year_2027 = engine.calculate_competence_year(
+    CompetenceYearPlan(
+        year=2027, employment=employment, employer=employer,
+        opening_state=opening_2027,
+    )
+)
 ```
+
+`next_opening_state` is available only after the year closes. If runs are
+uncovered or blocked, inspect `period_results` and resolve their blockers
+before using the next-year state.
 
 ## Recovery carried into the next year
 
@@ -80,7 +88,8 @@ employment that ends recovers the residual in full on its last run.
   employment.
 - Each carried installment records a `CalculationDecision` with capability
   `trattamento_integrativo_recovery` (rule `dl3-2020-art1-c3`) or
-  `somma_esente_recovery` (rule `l207-2024-art1-c7`), reason
+  `somma_esente_recovery` or `ulteriore_detrazione_lavoro_recovery`
+(rule `l207-2024-art1-c7`), reason
   `installment_posted`, `last_installment_posted`,
   `installment_posted_adjustment_run` or `settled_at_termination`, the
   origin tax year, the installment number and the residual before it, and

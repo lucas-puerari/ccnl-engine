@@ -36,9 +36,8 @@ report on a capability it decided. Ask the caller for an `assumed` fact
 when it may apply rather than deducing it. The JSON shape of a request is
 checked apart, by `validate_request_json`.
 
-The registry of input defaults still honours ten facts by their default
-alone (`pending`). Each is surfaced as `assumed` when its capability is
-decided:
+The following defaults can leave relevant facts assumed. Ask for them
+when the listed conditions apply:
 
 | Field | What the default assumes | Ask when |
 |---|---|---|
@@ -88,11 +87,8 @@ only for a payslip outside a plan.
 ## Cost of a run
 
 The first calculation of a process loads the CCNL and the tax year it
-needs; later ones read the caches. On a laptop (Apple silicon, CPython
-3.12) a regular month of Commercio level 4 took about 80 ms cold and
-1.4 ms warm. Measure on your own hardware: the figures are an order of
-magnitude, not a promise. To keep the first run of a batch off the
-critical path, compute one run per CCNL and tax year you serve at start-up;
+needs; later ones read the caches. Measure cold and warm runs on your own
+hardware. To keep the first run of a batch off the critical path, compute one run per CCNL and tax year you serve at start-up;
 that also surfaces a damaged bundle (`DataIntegrityError`) at deploy time,
 not during payroll.
 
@@ -119,17 +115,14 @@ For each payslip keep:
 - `engine_version`, `bundle_version` and, from `result.rulesets`, the id,
   version and source hash of each ruleset the run read.
 
-Balances imported from another provider are stored the same way, with
-`stored_imported_state(engine.import_opening_balances(...))`: their
-producer is the import, with no `bundle_version`. Reading a stored state
-(`stored_state_from_json`) and writing it again keeps its producer; a
-later engine never stamps its own versions on it. A stored state of an
-earlier schema is migrated when read, and the migration is recorded in
-`StoredState.migrations` with the version of the engine that applied it. A
-stored request is not migrated: `ccnl_engine.inputs.request_from_json`
-accepts only the current request schema (`REQUEST_SCHEMA_VERSION`) and
-raises `InvalidInputError` on any other. A result is never read back;
-recompute it from its request.
+To persist imported balances, pass `engine.import_opening_balances(...)` to
+`stored_imported_state(...)`. Imported states record the import as producer
+and have no bundle version. `stored_state_from_json` preserves the producer
+when you read and write a state. It records any schema migration in
+`StoredState.migrations`, with the engine version that applied it.
+Stored requests are different: `request_from_json` accepts only
+`REQUEST_SCHEMA_VERSION` and raises `InvalidInputError` otherwise.
+Recompute results from their requests instead of deserializing them.
 
 ## Upgrades
 
