@@ -7,7 +7,7 @@
 | **Family** | `farmacie` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2021-09-07 |
-| **Workers (est.)** | ~60k |
+| **Workers** | 75,221 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

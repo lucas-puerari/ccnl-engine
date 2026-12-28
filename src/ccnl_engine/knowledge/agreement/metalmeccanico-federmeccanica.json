@@ -86,7 +86,7 @@
       "verification_status": "unverified",
       "effective_from": "2025-11-22"
     },
-    "workers_estimate": "~1,7M",
+    "workers_estimate": "1584560",
     "agreement_date": "2025-11-22",
     "validity": {
       "valid_from": "2025-11-22",
@@ -4563,7 +4563,7 @@
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
     "verification_status": "unverified",
-    "source_hash": "ce908670da7ee886fe2c719c4ae62bb7bf12efd1889bbce4b129e9fdd0b481f2",
+    "source_hash": "6a01f12dcb2366418df53781121f12e8af0ebe2da50ce19c88327449a37e09dc",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },

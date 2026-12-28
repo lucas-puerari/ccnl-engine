@@ -7,7 +7,7 @@
 | **Family** | `carta-grafica` |
 | **Tax sector** | `artigianato` |
 | **Last renewal** | 2024-11-18 |
-| **Workers (est.)** | ~60k |
+| **Workers** | 28,659 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

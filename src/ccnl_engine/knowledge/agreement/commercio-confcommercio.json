@@ -63,7 +63,7 @@
       "effective_until": null,
       "back_calculation": null
     },
-    "workers_estimate": "~800k",
+    "workers_estimate": "2353179",
     "agreement_date": "2024-03-22",
     "validity": {
       "valid_from": "2023-04-01",
@@ -5148,7 +5148,7 @@
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
     "verification_status": "unverified",
-    "source_hash": "b5b5881532503ebf016264c083a6401eaa3354d83800d56cbede022255789fd9",
+    "source_hash": "852114bc15042147640b7791333f66ac99fbe00b05132ef5d6f525fd32a78698",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

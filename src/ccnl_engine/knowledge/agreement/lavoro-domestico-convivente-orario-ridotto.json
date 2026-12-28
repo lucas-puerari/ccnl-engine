@@ -36,7 +36,8 @@
       "extraction_timestamp": "2026-10-08T00:00:00",
       "verification_status": "unverified",
       "effective_from": null
-    }
+    },
+    "workers_estimate": "804464"
   },
   "coverage": {
     "notes": [
@@ -1198,7 +1199,7 @@
     "effective_until": null,
     "source": "https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf",
     "verification_status": "unverified",
-    "source_hash": "d47fd3e7967e74255783e7359497d4c43d023000cafb2dbcbd1c11387b2cf4b2",
+    "source_hash": "2a04184f698121b9b21fedbc5490bffe475b1035d29d05a2c3962f3a2783963c",
     "published_at": "2026-10-08",
     "source_type": "commercial_secondary"
   },

@@ -7,7 +7,7 @@
 | **Family** | `servizi-professionali` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2025-07-28 |
-| **Workers (est.)** | ~22k |
+| **Workers** | 19,712 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

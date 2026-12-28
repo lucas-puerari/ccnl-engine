@@ -59,7 +59,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~5422"
+    "workers_estimate": "2987"
   },
   "coverage": {
     "notes": [
@@ -4658,7 +4658,7 @@
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "0eac051a16c5db85ee243f6f336a14a11d3e219ae80c10ef99f82b0b3fcffb07",
+    "source_hash": "57fc668f72642cb3495acc8bc16f75ed91fefb496adc54d4688118e642940071",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

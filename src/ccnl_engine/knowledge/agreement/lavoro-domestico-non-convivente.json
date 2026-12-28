@@ -37,7 +37,7 @@
       "verification_status": "unverified",
       "effective_from": "2025-11-01"
     },
-    "workers_estimate": "~900k",
+    "workers_estimate": "804464",
     "agreement_date": "2025-10-28",
     "validity": {
       "valid_from": "2025-11-01",
@@ -3050,7 +3050,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "e5f23bada00aecb40dfa4e41d6524856430cb22e549f933ec3d2ba2fe761f50a",
+    "source_hash": "b75fec0ce655302fe185e160ca83f496b03f81c7ea24f79d6d49723caab6928a",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },

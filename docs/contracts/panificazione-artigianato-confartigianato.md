@@ -7,7 +7,7 @@
 | **Family** | `alimentare` |
 | **Tax sector** | `artigianato` |
 | **Last renewal** | 2024-06-06 |
-| **Workers (est.)** | ~90k |
+| **Workers** | 116,360 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

@@ -7,7 +7,7 @@
 | **Family** | `turismo` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2024-07-22 |
-| **Workers (est.)** | — |
+| **Workers** | 52,092 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

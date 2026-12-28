@@ -7,7 +7,7 @@
 | **Family** | `servizi-immobiliari` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2024-11-06 |
-| **Workers (est.)** | ~6k |
+| **Workers** | 661 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

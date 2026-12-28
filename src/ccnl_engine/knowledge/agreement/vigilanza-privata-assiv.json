@@ -153,7 +153,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~85k"
+    "workers_estimate": "55327"
   },
   "coverage": {
     "notes": [
@@ -5609,7 +5609,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "a3af0a385139b6e7867a99af03b5de072f03e56540a9d233fcdc9c2289979e27",
+    "source_hash": "29066fd6f018a1a585ec7e1040a2dafbc7c173d12d7c78e2d1d3d1e6e0ce3bce",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

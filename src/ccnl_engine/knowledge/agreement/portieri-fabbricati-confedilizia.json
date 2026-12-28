@@ -92,7 +92,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~40k"
+    "workers_estimate": "38063"
   },
   "coverage": {
     "notes": [
@@ -8178,7 +8178,7 @@
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
     "verification_status": "verified",
-    "source_hash": "f46bd82e0ade2c7024c25979a7dd991d07b119f3e8b5eee007365500ab27aee7",
+    "source_hash": "de9c42230ea13785550498e6d113f83758b63faf971e70d428e9014a8ce28b5e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

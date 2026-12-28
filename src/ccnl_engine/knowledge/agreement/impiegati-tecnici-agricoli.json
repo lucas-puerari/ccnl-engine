@@ -50,7 +50,7 @@
       "valid_from": "2024-07-01",
       "valid_until": "2027-12-31"
     },
-    "workers_estimate": "~80k"
+    "workers_estimate": "~80000"
   },
   "coverage": {
     "notes": [
@@ -3159,7 +3159,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "0c76a0ae7fdac8f86cee9d86a9f62501c4b9365f67768a8307bf1337bfb2585b",
+    "source_hash": "1284e6ba8f20a201f5d569dda3f1fa4a678cba4b8a582ea06550687d5944cb9f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

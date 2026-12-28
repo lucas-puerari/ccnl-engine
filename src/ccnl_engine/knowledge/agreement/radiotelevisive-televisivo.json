@@ -36,7 +36,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": ""
+    "workers_estimate": "12941"
   },
   "coverage": {
     "notes": [
@@ -2704,7 +2704,7 @@
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "988942afab6b0cf7c8587515de0f265a22aa33a115e0c28b8561f8aa4c860fe0"
+    "source_hash": "8680311ea0430628693183d198e211a7807d235fa8365c88d6c3c1c379f09ac6"
   },
   "work_rules": {
     "notice": {

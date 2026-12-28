@@ -70,7 +70,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~380k"
+    "workers_estimate": "370134"
   },
   "coverage": {
     "notes": [
@@ -7388,7 +7388,7 @@
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
     "verification_status": "unverified",
-    "source_hash": "6b50b2782d0d3a511e712f41206056da70659a4baab7cc568cb8940c961d2ed5",
+    "source_hash": "896c4858f8ccca692fd2d682c9941afa0ca6e4a0b4da76f4897b5045be626906",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

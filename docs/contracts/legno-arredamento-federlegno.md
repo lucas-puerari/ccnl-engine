@@ -7,7 +7,7 @@
 | **Family** | `legno-arredamento` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2023-06-20 |
-| **Workers (est.)** | ~90k |
+| **Workers** | 112,376 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

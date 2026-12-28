@@ -60,7 +60,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~2k"
+    "workers_estimate": "~1822"
   },
   "coverage": {
     "notes": [
@@ -2414,7 +2414,7 @@
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
     "verification_status": "unverified",
-    "source_hash": "943f947ababc4ca5b27bb397971ce640bf40a0c74fd30a5a5e86968974fd6587",
+    "source_hash": "6adeaf8de788a594868ec7e32f83234bb7ba571d4e70973c7d0d646f0aa5b5e6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

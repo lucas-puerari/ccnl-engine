@@ -37,7 +37,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~900k"
+    "workers_estimate": "804464"
   },
   "coverage": {
     "notes": [
@@ -3341,7 +3341,7 @@
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
     "verification_status": "unverified",
-    "source_hash": "cd18214eac6d428a2358d6549ddc9eb65a4f418b98900c4215239e085ad59b75",
+    "source_hash": "1ea0641123c5cb4c44ef92f48f0fd0df291809e5b4c6a02f9ed9e3404a8584ca",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },

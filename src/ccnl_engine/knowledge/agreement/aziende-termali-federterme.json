@@ -55,7 +55,8 @@
       "extraction_timestamp": "2026-09-12",
       "verification_status": "verified",
       "effective_from": null
-    }
+    },
+    "workers_estimate": "3950"
   },
   "coverage": {
     "notes": [
@@ -4499,7 +4500,7 @@
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
     "verification_status": "unverified",
-    "source_hash": "51666e6a23d4648a0091043392309733192d305fd7b6d713a156f27d1edd2ad4",
+    "source_hash": "cb06b64c58c966e503cedea5d758999979a205165318f55f3691b433edfb266d",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },

@@ -38,6 +38,7 @@ from ccnl_engine.provenance.ruleset.models import (
     RulesetReadiness,
     VerificationStatus,
 )
+from scripts.documentation.workers.rules import by_workers
 from scripts.provenance import rules as payable_rules
 from scripts.provenance.reference_case import check as reference_cases
 from scripts.provenance.reference_case.generated import is_generated
@@ -78,9 +79,12 @@ def _readiness_counts(ccnls: list[CCNL]) -> dict[str, str]:
     rows = [f"| `{tier.value}` | {counts[tier]} |" for tier in RulesetReadiness]
     table = "\n".join(["| Readiness | CCNL rulesets |", "|---|---:|", *rows])
     reviewed = sorted(
-        c.meta.ccnl_id
-        for c in ccnls
-        if c.verification.readiness is RulesetReadiness.REVIEWED
+        (
+            c.meta.ccnl_id
+            for c in ccnls
+            if c.verification.readiness is RulesetReadiness.REVIEWED
+        ),
+        key=by_workers,
     )
     names = ", ".join(f"`{ccnl_id}`" for ccnl_id in reviewed) or "none"
     return {

@@ -7,7 +7,7 @@
 | **Family** | `lavoro-domestico` |
 | **Tax sector** | `lavoro-domestico` |
 | **Last renewal** | 2026-01-01 |
-| **Workers (est.)** | ~900k |
+| **Workers** | 804,464 |
 | **Ruleset version** | `2026.3` |
 | **Readiness** | 🏁 Production |
 

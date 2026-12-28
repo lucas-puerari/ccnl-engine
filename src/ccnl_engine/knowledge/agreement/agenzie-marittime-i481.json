@@ -43,7 +43,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~5k"
+    "workers_estimate": "5018"
   },
   "coverage": {
     "notes": [
@@ -1690,7 +1690,7 @@
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
     "verification_status": "unverified",
-    "source_hash": "059893c2e0dd911c516661bca948725ba4f2525e222a5b6e023f08f30de1c77e",
+    "source_hash": "e2b209e9d5388f2e2bc8cd70b8e499d1c761bc98ff075e07da3e9210f4fb8c28",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

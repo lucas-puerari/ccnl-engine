@@ -7,7 +7,7 @@
 | **Family** | `servizi-persona` |
 | **Tax sector** | `artigianato` |
 | **Last renewal** | 2024-05-20 |
-| **Workers (est.)** | ~95k |
+| **Workers** | 129,883 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

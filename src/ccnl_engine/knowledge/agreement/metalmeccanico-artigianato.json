@@ -61,7 +61,7 @@
       "verification_status": "unverified",
       "effective_from": "2023-01-01"
     },
-    "workers_estimate": "~350k",
+    "workers_estimate": "513858",
     "agreement_date": "2024-11-19",
     "validity": {
       "valid_from": "2023-01-01",
@@ -8474,7 +8474,7 @@
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "884805bd4553dce4851bb25ef25e8269a01b0dd9b1b560c79056f650a38a5e61",
+    "source_hash": "b62feb8e883e3385111a546f9cb7d88f1cbfe8197f4f52c606b4558ccce482e6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

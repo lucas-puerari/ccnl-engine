@@ -67,7 +67,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~17k"
+    "workers_estimate": "16535"
   },
   "coverage": {
     "notes": [
@@ -4680,7 +4680,7 @@
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
     "verification_status": "unverified",
-    "source_hash": "cd81110024a1cc6916a790f1aa6d62299411e3311527821d2405720936d49365",
+    "source_hash": "bc5d8a1e416d12f79a16e758b3302487b30d414990f484fba45faf53ed2259bc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

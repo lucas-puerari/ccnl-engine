@@ -7,7 +7,7 @@
 | **Family** | `tessile-moda` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2025-02-18 |
-| **Workers (est.)** | ~48k |
+| **Workers** | 53,767 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

@@ -53,7 +53,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~84505",
+    "workers_estimate": "94732",
     "agreement_date": "2025-12-17"
   },
   "coverage": {
@@ -6542,7 +6542,7 @@
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "verification_status": "unverified",
     "published_at": "2026-09-12",
-    "source_hash": "86fc41f24bc57147f1a7961ea816b2d01fe98830bf471bf06c83ad07d6ca6aa3",
+    "source_hash": "07cd88383f8fa9708eb05158f41d53b2055909e4e75c1d84850aafff8f307ead",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

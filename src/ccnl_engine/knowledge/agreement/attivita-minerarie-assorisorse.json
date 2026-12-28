@@ -45,7 +45,7 @@
       "verification_status": "verified",
       "effective_from": null
     },
-    "workers_estimate": "~3000"
+    "workers_estimate": "1670"
   },
   "coverage": {
     "notes": [
@@ -3418,7 +3418,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "abbb13251c3b28c7a200845914a85d2d97acbdf529071c8acbbd9e23f9530a44",
+    "source_hash": "598ffb0efa63d585034493df8c6344c8bd81e6cf290ff03f6ec5739871fbfa14",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

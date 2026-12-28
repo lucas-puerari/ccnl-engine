@@ -36,7 +36,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~7k"
+    "workers_estimate": "6753"
   },
   "coverage": {
     "notes": [
@@ -2400,7 +2400,7 @@
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
     "verification_status": "unverified",
-    "source_hash": "fd4b50657ddcadfc7eb09cb78d5e7bb052d53bf2be269045fab4a74c9fc3c53f",
+    "source_hash": "283c0a6f5bf6741aafad3a7a38894638150a622abb6599abf88fce4d500cd71c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

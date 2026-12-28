@@ -43,7 +43,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~30k",
+    "workers_estimate": "6169",
     "public_pension_fund": "ctps"
   },
   "parameters": {
@@ -732,7 +732,7 @@
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
     "verification_status": "unverified",
-    "source_hash": "920dbc65d411ad8555015eb702021432ee6f0b264ec1dcecdebc36f2f4f41551",
+    "source_hash": "0db183512d1a4af3b081393ec9aa18a7425e71628c78e8f384ae883e3a95843e",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

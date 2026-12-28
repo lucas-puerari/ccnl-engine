@@ -59,7 +59,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~90k"
+    "workers_estimate": "112376"
   },
   "coverage": {
     "notes": [
@@ -6327,7 +6327,7 @@
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
     "verification_status": "unverified",
-    "source_hash": "4da40a73645c6a4b7d1966d524f97726a5f72510ccb3ee76ab3a5fc7cd51d363",
+    "source_hash": "5a553913d45fd5245bfcb397858484b7ccccaf0dfb176285adf6e77cdefa33d4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

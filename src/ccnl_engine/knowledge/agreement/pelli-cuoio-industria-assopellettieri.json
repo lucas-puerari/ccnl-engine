@@ -35,7 +35,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~17k"
+    "workers_estimate": "29482"
   },
   "coverage": {
     "notes": [
@@ -2506,7 +2506,7 @@
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
     "verification_status": "unverified",
-    "source_hash": "815b054eefbc1482465c3f5fa1c1a6b76a239ff3dce2105e5cc0a4399a08459b",
+    "source_hash": "18bc6ad19f9d60ae87b386f23488663abc69cdfc672a2dbce10e516809cec67b",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

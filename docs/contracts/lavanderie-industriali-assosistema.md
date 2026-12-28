@@ -7,7 +7,7 @@
 | **Family** | `pulizia-multiservizi` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2026-05-19 |
-| **Workers (est.)** | ~17k |
+| **Workers** | 13,251 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

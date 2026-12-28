@@ -22,7 +22,7 @@
       "valid_from": "2026-01-01",
       "valid_until": "2028-12-31"
     },
-    "workers_estimate": "~28k",
+    "workers_estimate": "28035",
     "sources": [
       {
         "document_id": "kitech-vetro-meccanizzato-categ215",
@@ -20045,7 +20045,7 @@
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
     "verification_status": "unverified",
-    "source_hash": "aae93cd42a4948fe4c9eb05887c19145d1e26a7ab0550a8bc1fb0c2a092d5083"
+    "source_hash": "c9a4b6735a932b610ac47a509ae4b73563e2eeb6ce161402669b47fe852fbc91"
   },
   "work_rules": {
     "parental_hourly": {

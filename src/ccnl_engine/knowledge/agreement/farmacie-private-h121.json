@@ -35,7 +35,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~60k"
+    "workers_estimate": "75221"
   },
   "coverage": {
     "notes": [
@@ -2179,7 +2179,7 @@
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
     "verification_status": "unverified",
-    "source_hash": "27bf83c34856df2e090ae033f8ae0cac2f8c075f068a39bdfa2ed6c9c8fa0eb3",
+    "source_hash": "4b66637ae617b0e986b98b93085f61e485829895bb2ec7abc83fe31b05388353",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

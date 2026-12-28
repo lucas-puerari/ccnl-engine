@@ -71,7 +71,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~120k"
+    "workers_estimate": "111699"
   },
   "coverage": {
     "notes": [
@@ -11598,7 +11598,7 @@
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
     "verification_status": "unverified",
-    "source_hash": "05c1bde89dca232614aa19193b93869f136d4b63606d9105544fc8d142efc7ec",
+    "source_hash": "7acbbf6dd6ad69ba2496d4ce94b83a5ea2ebdc8801b446728162ace97308902d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

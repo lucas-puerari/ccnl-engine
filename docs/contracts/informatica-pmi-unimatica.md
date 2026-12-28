@@ -7,7 +7,7 @@
 | **Family** | `ict-telecomunicazioni` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2025-04-14 |
-| **Workers (est.)** | ~20k |
+| **Workers** | 21,147 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🏁 Production |
 

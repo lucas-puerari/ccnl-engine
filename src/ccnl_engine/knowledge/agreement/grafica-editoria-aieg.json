@@ -45,7 +45,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~70k"
+    "workers_estimate": "65528"
   },
   "coverage": {
     "notes": [
@@ -5457,7 +5457,7 @@
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
     "verification_status": "unverified",
-    "source_hash": "a183f72d14dfc835633ae2a8bb8fb22c514f7aecd68782b30a302163102ee31d",
+    "source_hash": "db90a95876022ef1d5223b69b87b05a2b526143bed731271ee4865ab14aeb32f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

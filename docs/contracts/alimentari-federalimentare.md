@@ -7,7 +7,7 @@
 | **Family** | `alimentare` |
 | **Tax sector** | `industria` |
 | **Last renewal** | 2024-03-01 |
-| **Workers (est.)** | ~145k |
+| **Workers** | 210,296 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🔍 Reviewed |
 

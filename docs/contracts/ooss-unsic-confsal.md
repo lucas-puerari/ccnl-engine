@@ -7,7 +7,7 @@
 | **Family** | `organizzazioni-associative` |
 | **Tax sector** | `terziario` |
 | **Last renewal** | 2023-01-19 |
-| **Workers (est.)** | ~7k |
+| **Workers** | 5,272 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🧪 Exploratory |
 

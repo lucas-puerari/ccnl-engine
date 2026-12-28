@@ -56,7 +56,7 @@
       "verification_status": "unverified",
       "effective_from": "2022-01-01"
     },
-    "workers_estimate": "~13k",
+    "workers_estimate": "8222",
     "public_pension_fund": "cpdel"
   },
   "parameters": {
@@ -543,7 +543,7 @@
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
     "verification_status": "unverified",
-    "source_hash": "094d5e7a1d8a20a1c04da178b93c8f3978824825aabd1c804800431b77ee4ea7",
+    "source_hash": "56b8478c6c26d137277acda20510e4c5195744f13f38a9bf96031702f7e6d21b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

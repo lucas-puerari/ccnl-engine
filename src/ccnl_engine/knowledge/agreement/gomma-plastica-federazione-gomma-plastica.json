@@ -56,7 +56,7 @@
       "verification_status": "unverified",
       "effective_from": null
     },
-    "workers_estimate": "~90k"
+    "workers_estimate": "161320"
   },
   "coverage": {
     "notes": [
@@ -6939,7 +6939,7 @@
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
     "verification_status": "unverified",
-    "source_hash": "791663da91da0a86e9d9283d05a9e73d1aa10d6383cccf21350f6e591633b3bf",
+    "source_hash": "9b3c2cf4038a41135f821b8fbb653360f7304cf204673e42f5de2fd5f6f62dc4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
