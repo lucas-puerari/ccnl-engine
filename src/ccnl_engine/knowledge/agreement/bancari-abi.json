@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "3b8df2a6b000dcde9f19f26ca379a4012e1a6986f006856b7ac226ca536badfb",
+    "source_hash": "841f5351321ba363f715aebee7b34e53d10224151a7f495af5fad2acdc1f51f6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17047,7 +17047,8 @@
               "review_id": "2026-12-28-gpt-6-sol-annual-reduction"
             },
             "transformation": "Credit a 7.4-hour paid workday each year in the ROL bucket, as an annual credit; art. 114 c. 15 defines the 7.4-hour common day. The worker must request time off and fractions cannot be below one hour."
-          }
+          },
+          "minimum_taken_hours": "1"
         },
         {
           "bucket": "ex_festivita",
@@ -24474,6 +24475,28 @@
         ],
         "findings": [
           "The prior entry_pay flag alone did not check the assignment or hire cutoff; the engine now requires the certified role and rejects earlier hires."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-annual-permit-minimum",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Compared the annual reduction minimum to signed art. 108(7), PDF p. 256. Checked at 2026-12-28T19:19:14+01:00.",
+        "checked": [
+          "work_rules.leave_rules",
+          "census.leave_annual_reduction"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "One hour is the smallest usable fraction; a half-hour worth EUR 6.69 at 3A1 is now refused."
         ],
         "outcome": "corrected"
       }

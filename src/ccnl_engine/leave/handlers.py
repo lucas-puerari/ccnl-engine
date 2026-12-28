@@ -15,6 +15,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from ccnl_engine.decision.models import CalculationDecision, CalculationStatus
+from ccnl_engine.errors import InvalidInputError
 from ccnl_engine.event.handlers import EventEffect, _EventHandlerCtx
 
 if TYPE_CHECKING:
@@ -77,9 +78,25 @@ def _handle_leave_taken(event: LeaveTakenEvent, ctx: _EventHandlerCtx) -> EventE
 
     Returns:
         Handler result with the ``leave`` decision only.
+
+    Raises:
+        InvalidInputError: When the requested fraction is below the CCNL minimum.
     """
     terms = ctx.leave
     rules = None if terms is None else terms.rules
+    if rules is not None:
+        for permit in rules.permits:
+            if (
+                event.bucket is permit.bucket
+                and permit.minimum_taken_hours is not None
+                and event.quantity < permit.minimum_taken_hours
+            ):
+                msg = f"{event.bucket} needs {permit.minimum_taken_hours} hours"
+                raise InvalidInputError(
+                    msg,
+                    field="LeaveTakenEvent.quantity",
+                    feature="leave",
+                )
     modelled = (rules is not None and event.bucket in rules.buckets) or (
         terms is not None and not terms.counts(event.bucket)
     )

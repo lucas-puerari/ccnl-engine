@@ -923,10 +923,14 @@
       },
       "discriminant": "annual_reduction",
       "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
-      "calculation": "annual paid day credited as ROL hours; minimum use not enforced",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 108(7), p. 256: reject leave requests below one hour; a half-hour at 3A1 is EUR 6.69 of leave wrongly usable."
+      "calculation": "Annual ROL hours credited; LeaveTakenEvent.quantity must be at least one hour.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_annual_paid_day_is_credited_as_hours",
+        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_a_half_hour_annual_reduction_is_refused",
+        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_one_hour_annual_reduction_keeps_full_monthly_pay"
+      ],
+      "remediation": "Art. 108(7), p. 256: a one-hour fraction preserves EUR 2,742.34 monthly at 3A1; a half-hour is refused (EUR 6.69)."
     },
     {
       "id": "leave_dsa_child_hours",

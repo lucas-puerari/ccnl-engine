@@ -122,6 +122,7 @@ class PermitRules(BaseModel):
             retribuite (assenze facoltative post-partum, aspettativa, ecc.)";
             art. 34 c. 5 D.Lgs. 151/2001 keeps them in "salvo quanto
             diversamente previsto dalla contrattazione collettiva").
+        minimum_taken_hours: Smallest permitted request from this hourly bucket.
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
@@ -139,6 +140,7 @@ class PermitRules(BaseModel):
     apprentice_shares: tuple[_Share, _Share] | None = None
     first_level_hours: Decimal | None = Field(default=None, gt=_ZERO)
     day_hours: Decimal | None = Field(default=None, gt=_ZERO)
+    minimum_taken_hours: Decimal | None = Field(default=None, gt=_ZERO)
     week_absorption: tuple[WeekAbsorption, ...] = ()
     extra_hours: tuple[PermitExtraHours, ...] = ()
     seniority_hours: tuple[SeniorityHours, ...] = ()
