@@ -1484,6 +1484,51 @@
       "requirement_ids": [
         "travel_allowance_ferie_recall"
       ]
+    },
+    {
+      "id": "local_conditions",
+      "variant": "destination_replaces_origin",
+      "clause": "Art. 31 c. 2",
+      "text": 3,
+      "page": 60,
+      "quote": "Il lavoratore trasferito, quando il trasferimento porti come conseguenza l'effettivo cambio di stabile dimora, conserva il trattamento goduto precedentemente, escluse quelle indennità e competenze che siano inerenti alle condizioni locali o alle particolari prestazioni presso lo stabilimento di origine e che non ricorrono nella nuova destinazione. Presso le località di nuova destinazione il lavoratore acquisisce invece quelle indennità e competenze che siano in atto per la generalità dei lavoratori e inerenti alle sue specifiche prestazioni.",
+      "requirement_ids": ["local_conditions_transfer"]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "transfer_refusal_dismissal",
+      "clause": "Art. 31 c. 3",
+      "text": 3,
+      "page": 60,
+      "quote": "Il lavoratore licenziato per la mancata accettazione del trasferimento ha diritto alla indennità di preavviso.",
+      "requirement_ids": ["notice_transfer_refusal"]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "suspension_over_fifteen_days_exit",
+      "clause": "Art. 33 c. 2",
+      "text": 3,
+      "page": 61,
+      "quote": "Rimane ferma, per il lavoratore, la facoltà di richiedere, in caso di sospensione di lavoro che oltrepassi i 15 giorni, salvo eventuale accordo tra le Organizzazioni sindacali periferiche di categoria, per il prolungamento di tale termine, la risoluzione del rapporto di lavoro con diritto a tutte le indennità compreso il preavviso.",
+      "requirement_ids": ["suspension_exit_notice"]
+    },
+    {
+      "id": "workplace_rescue",
+      "variant": "retained_after_normal_hours",
+      "clause": "Art. 38 c. 6",
+      "text": 3,
+      "page": 64,
+      "quote": "I lavoratori, trattenuti oltre il normale orario per prestare la loro opera di assistenza o soccorso, nel caso di infortunio di altri lavoratori, devono essere retribuiti per il tempo trascorso a tale fine nello stabilimento.",
+      "requirement_ids": ["workplace_rescue_hours"]
+    },
+    {
+      "id": "sickness",
+      "variant": "missed_medical_check_and_late_notice",
+      "clause": "Art. 39 cc. 6-7",
+      "text": 3,
+      "page": 65,
+      "quote": "Nel caso di mancato rispetto dei termini indicati al 1° e 2° comma del presente articolo, l'assenza, salvo il caso di giustificato impedimento, sarà considerata ingiustificata ai fini economici e disciplinari. Nel caso di inosservanza degli obblighi di cui al 5° comma del presente articolo il lavoratore decadrà dall'intero trattamento economico per l'intero periodo sino a 10 giorni e nella misura della metà per l'ulteriore periodo, esclusi quelli di ricovero ospedaliero o già accertati da precedente visita di controllo e ferma restando l’azione disciplinare.",
+      "requirement_ids": ["sickness_followup_control"]
     }
   ],
   "exclusions": [
@@ -1614,6 +1659,30 @@
       "page": 15,
       "quote": "1 ora di assemblea aggiuntiva retribuita una",
       "reason": "The parties' campaign and this additional paid hour were limited to 1 July 2019 through 31 December 2022; closed before supported current payroll runs."
+    },
+    {
+      "institute": "mission_documented_expenses",
+      "clause": "Art. 30 c. 1 lett. a-c",
+      "text": 3,
+      "page": 59,
+      "quote": "il rimborso delle spese effettive di viaggio, corrispondenti ai normali mezzi di trasporto; il rimborso delle spese di vitto ed alloggio — nei limiti della normalità — quando la durata del servizio obblighi il lavoratore ad incontrare tali spese; il rimborso delle altre eventuali spese vive necessarie per l'espletamento della missione",
+      "reason": "Analytic refunds of employer-approved documented outlays are expense settlements, not earnings computed from hours or contractual pay; TravelAllowanceEvent expressly excludes analytic refunds. The 30% mission allowance is separately computed."
+    },
+    {
+      "institute": "transfer_documented_expenses",
+      "clause": "Art. 31 c. 4",
+      "text": 3,
+      "page": 60,
+      "quote": "Al lavoratore trasferito deve essere corrisposto il rimborso delle spese di viaggio, di vitto ed eventuale alloggio per sé e per le persone di famiglia che lo seguono nel trasferimento (coniuge, figli, parenti entro il terzo grado ed affini entro il secondo), nonché il rimborso delle spese di trasporto (per gli effetti familiari, mobilia, bagaglio, ecc.) il tutto nei limiti della normalità e previ opportuni accordi da prendersi con l'azienda.",
+      "reason": "Approved family travel, subsistence and shipping invoices are expense settlements, not contractual pay. The separately calculated half/full-month transfer award does not settle these invoices."
+    },
+    {
+      "institute": "requested_transfer_documented_expenses",
+      "clause": "Art. 31 c. 6",
+      "text": 3,
+      "page": 60,
+      "quote": "Al lavoratore che venga trasferito a sua domanda compete solo il rimborso delle spese di viaggio e di trasporto.",
+      "reason": "Worker-requested transfer has no salary allowance; only approved travel and transport invoices are reimbursed outside earnings computation. The transfer allowance rule excludes this event."
     }
   ],
   "perimeter_verified": false,

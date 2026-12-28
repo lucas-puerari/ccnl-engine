@@ -692,6 +692,23 @@
       "remediation": "Signed base Art. 20 c. 2, PDF p. 46: \"Nel caso che l'azienda, per fatto da essa dipendente e al di fuori dei casi di contestazione ritardi di oltre 10 giorni il pagamento, decorreranno di pieno diritto gli interessi nella misura del 5% in più del tasso ufficiale di sconto, con decorrenza dalla scadenza di cui al comma precedente\". The due date is set at each firm and a delay can only be known after the payroll run pays the wages due. Interest is a consequence of an employer breach, not an item of regular payroll. The same clause also says \"inoltre il lavoratore avrà facoltà di risolvere il rapporto di lavoro con diritto alla corresponsione del TFR e della indennità di mancato preavviso\": after a qualifying delay the worker may terminate and claim BOTH TFR and notice indemnity. The indemnity depends on the worker's applicable notice term and wage, and is not included in the monthly interest calculation."
     },
     {
+      "id": "local_conditions_transfer",
+      "institute": "local_conditions",
+      "variant": "destination_replaces_origin",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 31 c. 2"
+      },
+      "discriminant": "employer-stated destination and origin allowances",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "calculation": "individual_elements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_perimeter_remaining_text.py::test_destination_allowance_replaces_origin_allowance"
+      ],
+      "remediation": "Signed base Art. 31 c. 2, PDF p. 60: 'escluse quelle indennità e competenze che siano inerenti alle condizioni locali ... che non ricorrono nella nuova destinazione' and 'acquisisce invece quelle indennità e competenze ... inerenti alle sue specifiche prestazioni'. The employer states the new role and EUR 25 destination element and removes the EUR 40 origin element: EUR 25 instead of EUR 40, a EUR 15 reduction."
+    },
+    {
       "id": "marriage_leave_all",
       "institute": "marriage_leave",
       "variant": "all",
@@ -824,6 +841,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_guard_text.py::test_guard_exclusive_night_adds_five_cents_per_day"
       ],
       "remediation": "An exclusively night guard on 9 or 10 daily hours also qualifies; Art. 11 adds EUR 0.05 per day for 8, 9 and 10-hour schedules."
+    },
+    {
+      "id": "notice_transfer_refusal",
+      "institute": "termination_notice",
+      "variant": "transfer_refusal_dismissal",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 31 c. 3"
+      },
+      "discriminant": "employer-stated dismissal after refused transfer",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_perimeter_remaining_text.py::test_refusal_of_transfer_with_employer_dismissal_pays_notice"
+      ],
+      "remediation": "Signed base Art. 31 c. 3, PDF p. 60: 'Il lavoratore licenziato per la mancata accettazione del trasferimento ha diritto alla indennità di preavviso.' Employer records the refused transfer and dismissal without worked notice; level I pays EUR 1278.59 instead of EUR 0 in the worked exit example."
     },
     {
       "id": "overtime_discontinuous",
@@ -1669,6 +1703,24 @@
       "remediation": "Signed base Art. 2 c. 26, PDF p. 24: \"il periodo di conservazione del posto per malattia e infortunio, non sul lavoro per i lavoratori con contratto a tempo determinato non in prova, è pari a un quarto della durata del contratto, fino a un massimo di 6 mesi di comporto.\" Art. 39 c. 9, PDF pp. 65–66, says «Entro i limiti di conservazione del posto sopra indicati» before specifying sick pay, and c. 8 above sets 6/9/12 months. DECLARED READING for row 34, worker-favourable: «sopra indicati» refers to Art. 39 c. 8, not the shorter fixed-term retention of Art. 2 c. 26; the alternative imports the one-quarter cap into sick pay as well. For a D fixed-term employee after three completed years, a 12-month contract has 3 months' job retention; hypothetical sick day 92 in month four has EUR 55.44 (2/3 of EUR 2,162.08 / 26) under the declared reading versus EUR 0 under the alternative if the employer nevertheless continues the employment after the three-month job-retention limit: EUR 55.44 difference, conditional on continued employment and insurer limits. This is not a right to pay after the actual contract end. The engine does not model this fixed-term branch; employer must state contract and protection facts, no automatic award. The illustrative EUR 55.44 applies only to groups 1 and 2 at exactly 36 completed months of service."
     },
     {
+      "id": "sickness_followup_control",
+      "institute": "sickness",
+      "variant": "missed_medical_check_and_late_notice",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 39 cc. 6-7"
+      },
+      "discriminant": "employer-stated unjustified late notice or failed control, excluding hospital and previously checked days",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_perimeter_remaining_text.py::test_missed_medical_check_reduces_sick_pay_but_spares_hospital_days",
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_perimeter_remaining_text.py::test_late_notification_without_justification_is_unpaid"
+      ],
+      "remediation": "Signed base Art. 39 cc. 6-7, PDF p. 65: 'l’assenza ... sarà considerata ingiustificata ai fini economici' if notification is late without justification; the employer records an unpaid absence rather than a certified sickness day. 'decadrà dall'intero trattamento economico per l'intero periodo sino a 10 giorni e nella misura della metà per l'ulteriore periodo, esclusi quelli di ricovero ospedaliero o già accertati da precedente visita di controllo': employer records the unexcused missed check, hospital interval and earlier verified days; the first ten sick days lose employer pay and later days retain half, insurer benefits remain separate. On the stated January episode employer sick pay falls from EUR 1012.14 to EUR 347.93, including EUR 126.52 kept for two hospital days; one separately reported unjustified absence debits EUR 73.40."
+    },
+    {
       "id": "sickness_impiegati_quadri",
       "institute": "sickness",
       "variant": "impiegati_quadri",
@@ -1821,6 +1873,23 @@
         "tests/knowledge/ccnl_engine/working_time/test_rubber_sunday_rest_text.py::test_ordinary_sunday_with_a_different_weekly_rest"
       ],
       "remediation": "Art. 12's 25% ordinary Sunday rate assumes compensatory rest on another day; coincident weekly rest is a separate condition."
+    },
+    {
+      "id": "suspension_exit_notice",
+      "institute": "termination_notice",
+      "variant": "suspension_over_fifteen_days_exit",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 33 c. 2"
+      },
+      "discriminant": "employer-stated suspension longer than fifteen days and worker-requested qualifying exit",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_perimeter_remaining_text.py::test_worker_requests_exit_after_suspension_over_fifteen_days"
+      ],
+      "remediation": "Signed base Art. 33 c. 2, PDF p. 61: 'sospensione di lavoro che oltrepassi i 15 giorni ... la risoluzione del rapporto di lavoro con diritto a tutte le indennità compreso il preavviso'. Employer confirms the suspension, absence of an extended collective deadline, worker election and a resignation with just cause and notice owed: level I EUR 1278.59 rather than EUR 0."
     },
     {
       "id": "termination_notice_apprentice_initial_level",
@@ -2185,6 +2254,23 @@
         "tests/knowledge/ccnl_engine/absence/test_injury_net_pay_text.py::test_gomma"
       ],
       "remediation": "Recheck art. 38 cc. 4-5 and art. 39 c. 9 at the next renewal"
+    },
+    {
+      "id": "workplace_rescue_hours",
+      "institute": "workplace_rescue",
+      "variant": "retained_after_normal_hours",
+      "source": {
+        "document_id": "ccnl-gomma-plastica-2021-04-12",
+        "section": "Art. 38 c. 6"
+      },
+      "discriminant": "employer-stated time spent assisting an injured colleague after the regular schedule",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.time_supplements",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_rubber_perimeter_remaining_text.py::test_injury_rescue_hour_is_paid_as_reported_overtime"
+      ],
+      "remediation": "Signed base Art. 38 c. 6, PDF p. 64: 'trattenuti oltre il normale orario per prestare la loro opera di assistenza o soccorso ... devono essere retribuiti per il tempo trascorso'. Employer records the time actually spent: one additional weekday hour at level I pays EUR 11.01 instead of EUR 0."
     }
   ]
 }

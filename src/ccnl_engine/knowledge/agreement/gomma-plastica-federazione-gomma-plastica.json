@@ -2942,6 +2942,40 @@
           "Tariff separation preserves EUR 29.99 on an under-minimum 40-hour tariff even alongside a EUR 50 tariff. Estimated long-job advances are offset on final settlement. A EUR 20 merit amount and EUR 10.33 seniority increment remain separate.",
           "The existing one-off amount for justified leave and the delegate paid-time case rely on employer facts; the engine does not automatically infer either qualification or debit a leave balance on a non-termination one-off."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-mission-control",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 30 c. 1 p. 59, Art. 31 cc. 2-4 and 6 p. 60, Art. 33 c. 2 p. 61, Art. 38 c. 6 p. 64 and Art. 39 cc. 6-7 p. 65 with the existing payroll events. Later renewals leave these provisions in force.",
+        "checked": [
+          "census.local_conditions_transfer",
+          "census.notice_transfer_refusal",
+          "census.sickness_followup_control",
+          "census.suspension_exit_notice",
+          "census.workplace_rescue_hours",
+          "census.transfer_allowance_family_single",
+          "census.sickness_impiegati_quadri",
+          "census.sickness_operai"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Analytic expense settlements are distinct from the daily mission allowance and the transfer award, including a move requested by the worker.",
+          "Destination-only local elements, refusal dismissal, requested exit after a qualifying suspension and retained rescue hours require employer-reported facts.",
+          "An unjustified missed medical check removes employer sick pay for the first ten illness days and halves it thereafter while sparing hospital and previously checked days; late sickness notification is reported as an unpaid absence."
+        ]
       }
     ]
   },
@@ -7374,7 +7408,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "b280dc26873ee0a03ce857eabb5518fdf9124fb6bdb7245f0d991348adc81ac7",
+    "source_hash": "38e58b0a52b36a5a4cef37c6f771fbd83256c1ec1bc12cf5bf378141c6e79253",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10326,6 +10360,10 @@
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "daily_divisor_method": "by_26",
+      "owed": {
+        "missed_check_days": 10,
+        "missed_check_share": "0.5"
+      },
       "provenance": {
         "status": "verified",
         "location": {
@@ -10506,6 +10544,10 @@
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
         "daily_divisor_method": "by_26",
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -10601,6 +10643,10 @@
         "carenza_integration_rate": "1",
         "full_pay_integration_rate": "1",
         "daily_divisor_method": "by_26",
+        "owed": {
+          "missed_check_days": 10,
+          "missed_check_share": "0.5"
+        },
         "provenance": {
           "status": "verified",
           "location": {
