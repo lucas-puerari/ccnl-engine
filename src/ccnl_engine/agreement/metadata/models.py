@@ -13,7 +13,6 @@ from ccnl_engine.agreement.metadata.review.models import CCNLReview
 from ccnl_engine.agreement.types import PublicPensionFund, TaxSector
 from ccnl_engine.provenance.ruleset.models import (
     RulesetReadiness,
-    VerificationStatus,
 )
 from ccnl_engine.provenance.source.extraction.models import ExtractionTrace
 from ccnl_engine.provenance.source.models import SourceDocument
@@ -22,20 +21,15 @@ from ccnl_engine.regime.models import EmployerActivity
 
 
 class CCNLVerification(BaseModel):
-    """Review confidence and traceability for a CCNL data file.
+    """Who checked a CCNL data file, and when.
 
     Measures *how trustworthy* the values are, orthogonal to field completeness.
     See :class:`CCNLCoverage` for implementation-completeness flags.
 
     Attributes:
-        confidence: Editorial confidence in the data values — ``verified``,
-            ``unverified``, or ``needs_review``.
-        readiness: Production readiness of the ruleset as a whole —
-            ``exploratory``, ``reviewed``, or ``production``. Separate from
-            ``confidence``: a ruleset can be ``confidence=verified`` for its
-            key values but still ``readiness=exploratory`` if it lacks an
-            owner, reference cases, or an update-policy entry. Defaults to
-            ``exploratory`` for all unclassified rulesets.
+        readiness: Who checked the values, ``draft`` when the file states
+            nothing (see
+            :class:`~ccnl_engine.provenance.ruleset.models.RulesetReadiness`).
         verified_cases: Number of ``verified`` reference cases of the CCNL
             checked against a payslip or an official worked example; the
             schema gate keeps it equal to the cases.
@@ -45,16 +39,15 @@ class CCNLVerification(BaseModel):
         reviews: Review log, oldest first. An entry is appended for each
             review and never rewritten.
         owner: Identifier of the person accountable for keeping the
-            ruleset current; required for ``production`` by the CI
+            ruleset current; required above ``draft`` by the CI
             evidence gate.
         review_due: ISO date by which the next review is due (the update
-            SLA); required for ``production`` by the CI evidence gate.
+            SLA); required above ``draft`` by the CI evidence gate.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    confidence: VerificationStatus = VerificationStatus.UNVERIFIED
-    readiness: RulesetReadiness = RulesetReadiness.EXPLORATORY
+    readiness: RulesetReadiness = RulesetReadiness.DRAFT
     verified_cases: int = 0
     generated_cases: int = 0
     reviews: tuple[CCNLReview, ...] = ()

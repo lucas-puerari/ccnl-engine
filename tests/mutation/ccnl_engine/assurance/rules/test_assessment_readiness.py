@@ -11,10 +11,7 @@ from ccnl_engine.assurance.models import BlockerCode
 from ccnl_engine.assurance.policies import EngineMode
 from ccnl_engine.assurance.rules import NO_TRACKED_READINESS, assess
 from ccnl_engine.capability.results import CapabilityReport
-from ccnl_engine.provenance.ruleset.models import (
-    RulesetReadiness,
-    VerificationStatus,
-)
+from ccnl_engine.provenance.ruleset.models import RulesetReadiness
 from ccnl_engine.provenance.source.rule.models import ProvenanceStatus
 from tests.unit.ccnl_engine.provenance.ruleset.builders import (
     ccnl_ruleset,
@@ -28,7 +25,7 @@ if TYPE_CHECKING:
 _SIMULATION = EngineMode.SIMULATION
 _OPERATIONAL = EngineMode.OPERATIONAL
 _TAX = tax_ruleset("tax/2026/industria")
-_PRODUCTION = ccnl_ruleset(RulesetReadiness.PRODUCTION)
+_AI_VERIFIED = ccnl_ruleset(RulesetReadiness.AI_VERIFIED)
 _PAID = date(2026, 6, 27)
 
 
@@ -55,34 +52,29 @@ def _readiness_details(assurance: ResultAssurance) -> list[str]:
     return [
         b.detail
         for b in assurance.blockers
-        if b.code is BlockerCode.RULESET_NOT_PRODUCTION
+        if b.code is BlockerCode.RULESET_NOT_VERIFIED
     ]
 
 
 @pytest.mark.parametrize("mode", list(EngineMode))
-def test_a_production_ccnl_is_payable_in_both_modes(mode: EngineMode) -> None:
-    """Operational adds nothing when every tracked ruleset is production."""
-    assurance = _clean_run((_PRODUCTION, _TAX), mode)
+@pytest.mark.parametrize(
+    "readiness", [RulesetReadiness.AI_VERIFIED, RulesetReadiness.HUMAN_VERIFIED]
+)
+def test_a_verified_ccnl_is_payable_in_both_modes(
+    mode: EngineMode, readiness: RulesetReadiness
+) -> None:
+    """Both verified levels are payable even in operational mode."""
+    ruleset = ccnl_ruleset(readiness)
+    assurance = _clean_run((ruleset, _TAX), mode)
 
     assert assurance.is_payable
     assert assurance.mode is mode
-    assert assurance.rulesets == (_PRODUCTION, _TAX)
+    assert assurance.rulesets == (ruleset, _TAX)
 
 
-@pytest.mark.parametrize(
-    ("readiness", "confidence"),
-    [
-        (RulesetReadiness.EXPLORATORY, VerificationStatus.UNVERIFIED),
-        (RulesetReadiness.REVIEWED, VerificationStatus.VERIFIED),
-        (RulesetReadiness.REVIEWED, VerificationStatus.UNVERIFIED),
-        (RulesetReadiness.PRODUCTION, VerificationStatus.UNVERIFIED),
-    ],
-)
-def test_a_ccnl_short_of_production_blocks_only_operational(
-    readiness: RulesetReadiness, confidence: VerificationStatus
-) -> None:
-    """Simulation reports the tier; operational blocks on it."""
-    rulesets = (ccnl_ruleset(readiness, confidence, "ccnl/y"), _TAX)
+def test_a_draft_ccnl_blocks_only_operational() -> None:
+    """Simulation reports draft readiness; operational blocks on it."""
+    rulesets = (ccnl_ruleset(RulesetReadiness.DRAFT, ruleset_id="ccnl/y"), _TAX)
 
     simulated = _clean_run(rulesets, _SIMULATION)
     operational = _clean_run(rulesets, _OPERATIONAL)
@@ -97,7 +89,7 @@ def test_a_ccnl_short_of_production_blocks_only_operational(
 
 def test_untracked_rulesets_never_raise_a_readiness_blocker() -> None:
     """Tax readiness is not tracked: only the CCNL tier is enforced."""
-    assurance = _clean_run((_PRODUCTION, _TAX, tax_ruleset("tax/x")), _OPERATIONAL)
+    assurance = _clean_run((_AI_VERIFIED, _TAX, tax_ruleset("tax/x")), _OPERATIONAL)
 
     assert _readiness_details(assurance) == []
 
@@ -114,11 +106,11 @@ def test_operational_fails_closed_without_a_tracked_ruleset() -> None:
 
 def _due(review_due: date | None) -> RulesetAssurance:
     return ccnl_ruleset(
-        RulesetReadiness.PRODUCTION, ruleset_id="ccnl/y", review_due=review_due
+        RulesetReadiness.AI_VERIFIED, ruleset_id="ccnl/y", review_due=review_due
     )
 
 
-def test_a_production_ccnl_past_its_review_date_blocks_operational() -> None:
+def test_a_verified_ccnl_past_its_review_date_blocks_operational() -> None:
     """A review due before the payment date leaves the tier out of date."""
     rulesets = (_due(date(2026, 6, 26)), _TAX)
 
@@ -126,7 +118,7 @@ def test_a_production_ccnl_past_its_review_date_blocks_operational() -> None:
 
     assert not operational.is_payable
     (blocker,) = operational.blockers
-    assert blocker.code is BlockerCode.RULESET_NOT_PRODUCTION
+    assert blocker.code is BlockerCode.RULESET_NOT_VERIFIED
     assert blocker.feature is None
     assert blocker.detail == "ccnl/y"
     assert "2026-06-26" in blocker.remediation
@@ -153,13 +145,13 @@ def test_simulation_ignores_an_overdue_review() -> None:
     assert assurance.is_payable
 
 
-def test_a_ccnl_short_of_production_keeps_its_own_remediation() -> None:
-    """A ruleset already short of production raises one blocker, not two."""
+def test_a_draft_ccnl_keeps_its_own_remediation() -> None:
+    """A draft ruleset raises one blocker even with an overdue review."""
     ruleset = ccnl_ruleset(
-        RulesetReadiness.REVIEWED, ruleset_id="ccnl/y", review_due=date(2026, 1, 31)
+        RulesetReadiness.DRAFT, ruleset_id="ccnl/y", review_due=date(2026, 1, 31)
     )
 
     (blocker,) = _clean_run((ruleset, _TAX), _OPERATIONAL).blockers
 
     assert blocker.detail == "ccnl/y"
-    assert "promote it" in blocker.remediation
+    assert "use a verified contract" in blocker.remediation

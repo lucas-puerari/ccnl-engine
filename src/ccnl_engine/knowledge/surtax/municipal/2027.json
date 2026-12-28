@@ -115946,8 +115946,7 @@
     "effective_until": "2027-12-31",
     "published_at": "2026-12-11",
     "source": "https://www1.finanze.gov.it/finanze2/dipartimentopolitichefiscali/fiscalitalocale/nuova_addcomirpef/download/tabella.htm",
-    "source_hash": "0a315534630e8a9b8ea620ddfa3fd4bd54d11dd1470646384c65a4acfe3cd640",
-    "verification_status": "unverified",
+    "source_hash": "296a37a8fc2a28f76beabaf6d305f3d3a1ff1a5515dcdd0ba11993c94f95913d",
     "source_type": "estimated",
     "provisional": true
   },

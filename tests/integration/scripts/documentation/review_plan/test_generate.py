@@ -13,9 +13,7 @@ from scripts.documentation.review_plan.generate import (
 
 
 def _agreement(slug: str, sector: str, workers_: int, weak: int) -> Agreement:
-    return Agreement(
-        slug, sector, workers_, "exploratory", None, None, False, weak, 0, 0
-    )
+    return Agreement(slug, sector, workers_, "draft", None, None, False, weak, 0, 0)
 
 
 def test_groups_follow_workers_then_weak_rules() -> None:

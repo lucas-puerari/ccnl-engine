@@ -131,8 +131,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "reviews": [
       {
@@ -5022,8 +5021,7 @@
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
-    "verification_status": "unverified",
-    "source_hash": "fed9c975552fc914b3461ab2814f93746561112b1c58cfc802c84f67e13ff9eb",
+    "source_hash": "6ad3b11afaa9c5fe8b3d6e66f20948f6ad233dd8284cf190681842a278551d2b",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },

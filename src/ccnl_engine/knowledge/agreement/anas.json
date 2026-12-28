@@ -83,8 +83,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2399,8 +2398,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "283c0a6f5bf6741aafad3a7a38894638150a622abb6599abf88fce4d500cd71c",
+    "source_hash": "cd3ef73078e8d97b7cebc4404468ac97482de54bfcd000fec1116c97ef86526c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

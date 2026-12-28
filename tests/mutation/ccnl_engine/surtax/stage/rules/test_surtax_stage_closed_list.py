@@ -114,14 +114,14 @@ def _closed(year: int) -> SurtaxRules:
 class _ClosedListRepository(BundledKnowledgeRepository):
     """The bundle, with the 2026 municipal list as if closed.
 
-    Chimica is ``reviewed``; the stub reads it as ``production`` so that
+    Chimica is a draft; the stub reads it as AI verified so that
     only the surtax decides whether the operational run pays.
     """
 
     def load_ccnl(self, ccnl_id: str) -> CCNL:
         ccnl = super().load_ccnl(ccnl_id)
         verification = ccnl.verification.model_copy(
-            update={"readiness": RulesetReadiness.PRODUCTION}
+            update={"readiness": RulesetReadiness.AI_VERIFIED}
         )
         return ccnl.model_copy(update={"verification": verification})
 

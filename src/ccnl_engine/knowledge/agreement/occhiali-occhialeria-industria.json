@@ -82,8 +82,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3688,8 +3687,7 @@
     "effective_from": "2023-05-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
-    "verification_status": "verified",
-    "source_hash": "1c117295a2a832b06da41935a89a6a0580138d83a2466c54af10296ab0cbb00b",
+    "source_hash": "991278c8b4fcf7d8fb4bc5b478acd17449dee6a58b4a11717ef4b97ce6c0d4ce",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

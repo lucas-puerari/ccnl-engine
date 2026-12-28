@@ -131,8 +131,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3278,8 +3277,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "verification_status": "unverified",
-    "source_hash": "bb6ea2969fee9936db4cd52fd9ed872a685d0e3f026e73ccc6bf3e5d27e40671",
+    "source_hash": "c08b5e3d775ad76c29592428ec0689c080fd6de2c7a7da78dfdbe74efa0ba44a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -115,8 +115,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -1689,8 +1688,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
-    "verification_status": "unverified",
-    "source_hash": "e2b209e9d5388f2e2bc8cd70b8e499d1c761bc98ff075e07da3e9210f4fb8c28",
+    "source_hash": "52e7e9a966c08d67d8824b94b949302f6d8a293a6b8f80b11cfecae4d8f03198",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -294,7 +294,6 @@ EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
         "RulesetKind",
         "RulesetReadiness",
         "ValidityWindow",
-        "VerificationStatus",
         "get_ccnl",
         "list_families",
         "search_ccnls",

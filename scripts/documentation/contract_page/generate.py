@@ -42,6 +42,7 @@ from ccnl_engine.capability.loaders import (
 from scripts.documentation.coverage.loaders import (
     IMPLEMENTATION_LEGEND,
     CoverageCells,
+    clauses_modelled,
     coverage_cells,
     latest_catalog_year,
 )
@@ -58,16 +59,10 @@ REPOSITORY_FILE_URL = (
 DATA_DIR = ROOT / "src" / "ccnl_engine" / "knowledge" / "agreement"
 OUT_DIR = ROOT / "docs" / "contracts"
 
-VERIFICATION_BADGE: dict[str, str] = {
-    "verified": "🟢 Verified",
-    "unverified": "🔴 Unverified",
-    "needs_review": "🟡 Needs review",
-}
-
 READINESS_BADGE: dict[str, str] = {
-    "exploratory": "🧪 Exploratory",
-    "reviewed": "🔍 Reviewed",
-    "production": "🏁 Production",
+    "draft": "📝 Draft",
+    "ai_verified": "🤖 Verified by AI",
+    "human_verified": "🧑 Verified by a person",
 }
 
 EXTRACTION_BADGE: dict[str, str] = {
@@ -279,7 +274,7 @@ def _header_section(data: dict[str, Any], ccnl_id: str) -> list[str]:
     )
     ruleset_version = ruleset.get("version") or ruleset.get("id") or "—"
     verification = data.get("verification", {})
-    readiness = verification.get("readiness", "exploratory")
+    readiness = verification.get("readiness", "draft")
     signatories = meta.get("signatories") or []
 
     lines: list[str] = [
@@ -295,6 +290,7 @@ def _header_section(data: dict[str, Any], ccnl_id: str) -> list[str]:
         f"| **Workers** | {workers} |",
         f"| **Ruleset version** | `{ruleset_version}` |",
         f"| **Readiness** | {READINESS_BADGE.get(readiness, readiness)} |",
+        f"| **Clauses modelled** | {clauses_modelled(ccnl_id)} |",
         "",
         "[← Contracts index](index.md)",
         "",
@@ -368,10 +364,10 @@ def _coverage_lines(cells: CoverageCells) -> list[str]:
 
 
 def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
-    """Build the five assurance axes, each with what it says.
+    """Build the assurance axes, each with what it says.
 
-    The axes are independent: an AI-assisted extraction can feed a reviewed
-    ruleset, and verified rules can sit in an exploratory one.
+    The axes are independent: an AI-assisted extraction can feed a
+    verified ruleset, and verified rules can sit in a draft.
 
     Returns:
         Markdown lines, from the section heading to a blank line.
@@ -379,9 +375,7 @@ def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
     verification = data.get("verification", {})
     extraction = data.get("meta", {}).get("extraction") or {}
     method = extraction.get("method") or "—"
-    review = data.get("ruleset", {}).get("verification_status") or "unverified"
-    confidence = verification.get("confidence", "unverified")
-    readiness = verification.get("readiness", "exploratory")
+    readiness = verification.get("readiness", "draft")
     return [
         "## Assurance",
         "",
@@ -392,23 +386,14 @@ def _assurance_lines(data: dict[str, Any], ccnl_id: str) -> list[str]:
             " | How the values were read from the sources |"
         ),
         (
-            f"| **Extraction review** | {VERIFICATION_BADGE.get(review, review)}"
-            " | Whether a person checked the extracted file against its sources |"
-        ),
-        (
             f"| **Rule provenance** | {_provenance_cell(ccnl_id)}"
             " | Payable rules of the file by the evidence behind each value"
             " ([statuses](../trust/provenance.md#provenance-status)) |"
         ),
         (
-            "| **Ruleset confidence** |"
-            f" {VERIFICATION_BADGE.get(confidence, confidence)}"
-            " | The confidence the ruleset declares as a whole |"
-        ),
-        (
             f"| **Readiness** | {READINESS_BADGE.get(readiness, readiness)}"
-            " | Whether runs of this contract can be paid in `operational` mode"
-            " ([tiers](../trust/what-is-verified.md#the-three-tiers)) |"
+            " | Who checked the values; a draft is not paid in `operational` mode"
+            " ([levels](../trust/what-is-verified.md#the-three-levels)) |"
         ),
         "",
     ]

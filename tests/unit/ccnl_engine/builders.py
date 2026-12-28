@@ -125,7 +125,6 @@ TEST_RULESET_VERIFIED: dict[str, Any] = {
     "source": "https://example.com",
     "source_type": "official_primary",
     "source_hash": "e" * 64,
-    "verification_status": "verified",
 }
 
 #: Minimal provenance dict for test fixtures — method "manual", unverified.

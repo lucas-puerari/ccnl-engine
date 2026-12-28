@@ -87,7 +87,6 @@
     ]
   },
   "verification": {
-    "confidence": "needs_review",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3238,8 +3237,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
-    "verification_status": "unverified",
-    "source_hash": "74006e0866bd1e0b05a35df67d0e74ed1c5b8bf79b8c886dc3a71d66917070ed"
+    "source_hash": "9a0c1db1a26d7d552d481d27c328ff63721d7f37072924bee9867c1bbcca0bec"
   },
   "work_rules": {
     "sunday_holidays": {

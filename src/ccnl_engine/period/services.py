@@ -75,7 +75,7 @@ def calculate_period(
         bundle_version: Knowledge-bundle version string to embed in the result.
             ``None`` when called outside a :class:`PayrollEngine` context.
         mode: Payability policy recorded on the result; ``operational``
-            blocks every ruleset short of ``production``.
+            blocks every ``draft`` ruleset.
 
     Returns:
         A :class:`~ccnl_engine.period.results.PeriodResult`

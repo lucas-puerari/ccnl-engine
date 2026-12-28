@@ -1,8 +1,8 @@
 """Simulation and operational modes, and readiness before and after a run.
 
-Both modes compute the same amounts.  ``operational`` adds one
-``ruleset_not_production`` blocker for the CCNL ruleset when it is not
-``production``, and nothing else; ``simulation`` reports readiness without
+Both modes compute the same amounts. ``operational`` adds one
+``ruleset_not_verified`` blocker for a draft CCNL ruleset, and nothing else;
+``simulation`` reports readiness without
 enforcing it.  The readiness a run reports is the one the catalog reports
 before any run.
 """
@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import cast
 
 import pytest
 
@@ -40,9 +41,9 @@ _SIMULATION = PayrollEngine.bundled()
 _OPERATIONAL = PayrollEngine.bundled(mode="operational")
 _EMPLOYER = EmployerProfile(headcount=Headcount(50))
 _METALMECCANICO = "metalmeccanico-federmeccanica"
-#: A reviewed CCNL, not production: operational mode blocks it.
-_REVIEWED = "concia-unic"
-_EMPLOYMENT = Employment(ccnl_id=_REVIEWED, level_code="D2", contract_type=Permanent())
+#: A draft CCNL: operational mode blocks it.
+_DRAFT = "concia-unic"
+_EMPLOYMENT = Employment(ccnl_id=_DRAFT, level_code="D2", contract_type=Permanent())
 
 
 def _june(engine: PayrollEngine) -> PeriodResult:
@@ -69,20 +70,20 @@ def test_default_mode_is_simulation() -> None:
 def test_unknown_mode_is_invalid_input() -> None:
     """A mode typo is rejected when the engine is built, not on a run."""
     with pytest.raises(InvalidInputError, match=r"PayrollEngine\.mode must be one of"):
-        PayrollEngine.bundled(mode="production")  # type: ignore[arg-type]
+        PayrollEngine.bundled(mode=cast("EngineMode", "production"))
 
 
 def test_operational_adds_only_the_readiness_blocker() -> None:
-    """Same amounts; one more blocker, naming the reviewed CCNL ruleset."""
+    """Same amounts; one more blocker, naming the draft CCNL ruleset."""
     simulated, operational = _june(_SIMULATION), _june(_OPERATIONAL)
-    ccnl_id = f"ccnl/{_REVIEWED}"
+    ccnl_id = f"ccnl/{_DRAFT}"
 
     assert operational.period_net == simulated.period_net
     assert operational.period_gross == simulated.period_gross
     assert operational.rulesets == simulated.rulesets
     (extra,) = set(operational.blockers) - set(simulated.blockers)
     assert (extra.code, extra.feature, extra.detail) == (
-        BlockerCode.RULESET_NOT_PRODUCTION,
+        BlockerCode.RULESET_NOT_VERIFIED,
         None,
         ccnl_id,
     )
@@ -94,14 +95,14 @@ def test_operational_adds_only_the_readiness_blocker() -> None:
 
 def test_run_reports_the_readiness_the_catalog_reports() -> None:
     """``inspect_ruleset`` before a run equals the CCNL entry of the run."""
-    inspected = _SIMULATION.inspect_ruleset(_REVIEWED)
+    inspected = _SIMULATION.inspect_ruleset(_DRAFT)
     (ccnl,) = [r for r in _june(_SIMULATION).rulesets if r.kind is RulesetKind.CCNL]
     (summary,) = [
-        s for s in PayrollEngine.bundled().list_contracts() if s.ccnl_id == _REVIEWED
+        s for s in PayrollEngine.bundled().list_contracts() if s.ccnl_id == _DRAFT
     ]
 
     assert ccnl == inspected
-    assert inspected.readiness is summary.readiness is RulesetReadiness.REVIEWED
+    assert inspected.readiness is summary.readiness is RulesetReadiness.DRAFT
     assert inspected.source_hash == inspected.identity.source_hash
     assert _SIMULATION.inspect_ruleset(summary.cnel_code) == inspected
 
@@ -123,7 +124,7 @@ def test_an_operational_year_is_blocked_on_every_run() -> None:
     assert year.assurance.mode is EngineMode.OPERATIONAL
     assert all(r.mode is EngineMode.OPERATIONAL for r in year.period_results)
     assert all(
-        any(b.code is BlockerCode.RULESET_NOT_PRODUCTION for b in r.blockers)
+        any(b.code is BlockerCode.RULESET_NOT_VERIFIED for b in r.blockers)
         for r in year.period_results
     )
     assert not year.is_payable
@@ -138,8 +139,8 @@ def test_the_levels_of_a_contract_are_listed_by_slug_or_cnel_code() -> None:
     )
 
 
-def test_a_reviewed_ccnl_is_payable_only_in_simulation() -> None:
-    """Concia UNIC is reviewed: its explicit D2 year pays in simulation only.
+def test_a_draft_ccnl_is_payable_only_in_simulation() -> None:
+    """Concia UNIC is draft: its explicit D2 year pays in simulation only.
 
     Operational mode adds the one readiness blocker of the CCNL ruleset,
     its only blocker.
@@ -148,20 +149,20 @@ def test_a_reviewed_ccnl_is_payable_only_in_simulation() -> None:
     operational = _OPERATIONAL.calculate_competence_year(competence_year())
 
     readiness = {r.readiness for r in simulated.rulesets if r.kind is RulesetKind.CCNL}
-    assert readiness == {RulesetReadiness.REVIEWED}
+    assert readiness == {RulesetReadiness.DRAFT}
     assert not simulated.blockers
     assert all(r.is_payable for r in simulated.period_results)
     assert not operational.is_net_pay_payable
     assert not operational.is_employer_cost_complete
     assert {(b.code, b.detail) for b in operational.blockers} == {
-        (BlockerCode.RULESET_NOT_PRODUCTION, "ccnl/concia-unic"),
+        (BlockerCode.RULESET_NOT_VERIFIED, "ccnl/concia-unic"),
     }
 
 
-def test_a_production_ccnl_pays_its_net_and_its_employer_cost() -> None:
-    """Metalmeccanico C3 read as production: a fully stated run is payable.
+def test_an_ai_verified_ccnl_pays_its_net_and_employer_cost() -> None:
+    """Metalmeccanico C3 is AI verified: a fully stated run is payable.
 
-    No bundled CCNL is production until it is complete, so the repository
+    This bundled CCNL is draft until it is complete, so the repository
     promotes it.  Its L2 rules (INPS of industria, apprentices, TFR) were
     verified for 2026 and a real payslip (p23) is its reference case.
     mètaSalute and the flexible benefits the employer owes for every worker
@@ -180,7 +181,7 @@ def test_a_production_ccnl_pays_its_net_and_its_employer_cost() -> None:
     result = engine.calculate_period(regular_run(1, employment=employment))
     (ccnl,) = [r for r in result.rulesets if r.kind is RulesetKind.CCNL]
 
-    assert ccnl.readiness is RulesetReadiness.PRODUCTION
+    assert ccnl.readiness is RulesetReadiness.AI_VERIFIED
     assert result.is_net_pay_payable
     assert result.is_employer_cost_complete
     assert result.blockers == ()

@@ -212,8 +212,7 @@
     ]
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "verified_cases": 0,
     "generated_cases": 1,
     "owner": "maintainer",
@@ -3158,8 +3157,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
-    "verification_status": "unverified",
-    "source_hash": "1284e6ba8f20a201f5d569dda3f1fa4a678cba4b8a582ea06550687d5944cb9f",
+    "source_hash": "c5fa4b2e5bdae3a7285b445dce664addfccf8c084e854acdc93f1831cea5e6dc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -86,8 +86,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2178,8 +2177,7 @@
     "effective_from": "2021-11-01",
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
-    "verification_status": "unverified",
-    "source_hash": "4b66637ae617b0e986b98b93085f61e485829895bb2ec7abc83fe31b05388353",
+    "source_hash": "eed46115b2a2a55975aba85c1973226c93dfed7d1fccf2107532ce3ba9da935f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

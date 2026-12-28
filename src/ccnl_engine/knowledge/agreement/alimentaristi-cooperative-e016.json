@@ -86,8 +86,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -4610,8 +4609,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
-    "verification_status": "unverified",
-    "source_hash": "4d497aa8c6e07289f9b362776721dac14637c49e42f028da7e7624fa853f1e88",
+    "source_hash": "76089f2b6affb0ef39a7255e0862e51fdb0e957ea162f0c789187d1e2e913677",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

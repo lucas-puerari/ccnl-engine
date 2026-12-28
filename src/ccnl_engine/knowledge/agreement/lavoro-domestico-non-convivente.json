@@ -3049,8 +3049,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-    "verification_status": "unverified",
-    "source_hash": "b75fec0ce655302fe185e160ca83f496b03f81c7ea24f79d6d49723caab6928a",
+    "source_hash": "7dcd2015b275e7a53e91a5db27d4a3782ab8ba4fbd4ee3a1bb9b72d1a97e5a43",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -4422,8 +4421,7 @@
     }
   },
   "verification": {
-    "confidence": "verified",
-    "readiness": "production",
+    "readiness": "ai_verified",
     "owner": "maintainer",
     "verified_cases": 0,
     "generated_cases": 1,

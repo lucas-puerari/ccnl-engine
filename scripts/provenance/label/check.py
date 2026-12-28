@@ -11,9 +11,9 @@ Two checks back the schema gate of :mod:`scripts.provenance.check`:
   or not, nested or not; a substitute-tax regime records its status in
   ``source_status`` and its location in ``source``.  The loaders apply the
   same rule (``ccnl_engine.bundle.validators``).
-- :func:`readiness_errors`: a ``reviewed`` or ``production`` CCNL claims a
-  review, so its ``confidence`` is ``verified`` and none of the payable
-  rules of its own file is ``assumed`` or ``missing``.
+- :func:`readiness_errors`: an ``ai_verified`` or ``human_verified`` CCNL
+  claims a review, so its log holds one and none of the payable rules of its
+  own file is ``assumed`` or ``missing``.
 
 ``extraction.verification_status: unverified`` is not a reason: it is what
 ``derived`` means, a value read from a cited location without a recorded
@@ -38,8 +38,6 @@ if TYPE_CHECKING:
 
 #: Statuses that claim a located source.
 SOURCED: Final = ("verified", "derived")
-#: Readiness tiers that claim a review.
-CLEARED: Final = ("reviewed", "production")
 _WEAK: Final = ("assumed", "missing")
 _ESTIMATE: Final = re.compile(r"\bestimat(?:e|ed|es|ion)\b", re.IGNORECASE)
 
@@ -184,11 +182,9 @@ def readiness_errors(
         file = path.relative_to(root).as_posix()
         data = json.loads(path.read_text(encoding="utf-8"))
         verification = data.get("verification") or {}
-        readiness = verification.get("readiness", "exploratory")
-        if readiness not in CLEARED:
+        readiness = verification.get("readiness", "draft")
+        if readiness not in payable_rules.CLEARED:
             continue
-        if verification.get("confidence") != "verified":
-            errors.append(f"{file}: {readiness} without confidence 'verified'")
         if not verification.get("reviews"):
             errors.append(
                 f"{file}: {readiness} without an entry in verification.reviews"

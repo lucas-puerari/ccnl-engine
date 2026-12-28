@@ -120,8 +120,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -4679,8 +4678,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
-    "verification_status": "unverified",
-    "source_hash": "bc5d8a1e416d12f79a16e758b3302487b30d414990f484fba45faf53ed2259bc",
+    "source_hash": "8e32852dd57bf08408185313762675ce5af6df4f68751aee93f7bfac339aed77",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

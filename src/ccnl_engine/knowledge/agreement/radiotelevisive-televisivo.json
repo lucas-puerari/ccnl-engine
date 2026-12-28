@@ -91,8 +91,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -2703,8 +2702,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
-    "verification_status": "unverified",
-    "source_hash": "8680311ea0430628693183d198e211a7807d235fa8365c88d6c3c1c379f09ac6"
+    "source_hash": "d951f0c6ac01cac05598831e5a83f68f33f81194a1e4c481e8ac9214d148ab7b"
   },
   "work_rules": {
     "notice": {

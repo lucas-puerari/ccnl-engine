@@ -5685,8 +5685,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "verification_status": "unverified",
-    "source_hash": "9ace0962bd69712456184469b1a4103b48e0d791ef9263b29fdf8940dc2a06e3",
+    "source_hash": "1c33225abef233e5f4629c033b2a5a51c926f8115afa4a719503fc97f7f2b768",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -109,8 +109,7 @@
     ]
   },
   "verification": {
-    "confidence": "unverified",
-    "readiness": "exploratory",
+    "readiness": "draft",
     "verified_cases": 0,
     "reviews": [
       {
@@ -3230,8 +3229,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
-    "verification_status": "unverified",
-    "source_hash": "f263c068cd0454ef96e94c0b306f8901aaa3e36f5b90a1766a2c882dc61475bf",
+    "source_hash": "81d11b2f39b730a814aa19406908d1ac8ece0b29e9a882e1f458c0764462e56b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -53,7 +53,7 @@ class CCNL(BaseModel):
             (D.Lgs. 81/2015 artt. 43 and 45); empty when not modelled.
         coverage: Notes on what the data file models; capability coverage
             derives from the capability registry and these notes.
-        verification: Human-review confidence and traceability metadata.
+        verification: Who checked the values, and the review log.
         work_rules: Work-rules data (overtime, leave, sickness, absence). ``None``
             when no work rules are modelled for this CCNL.
         entry_pay: The entry pay a permanent hire may take
