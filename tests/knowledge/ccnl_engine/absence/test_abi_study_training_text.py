@@ -70,3 +70,20 @@ def test_part_time_training_retains_its_24_paid_hours() -> None:
     assert regular.period_gross == Decimal("1371.17")
     assert regular.unpaid_absence_deduction == 0
     assert withheld.unpaid_absence_deduction == Decimal("40.15")
+
+
+def test_thirteen_extra_training_hours_inside_the_shift_are_paid() -> None:
+    """Art. 80(3)(b), p. 201: 13 of the extra 26 hours are paid.
+
+    At 3A1, three hours inside the normal shift retain EUR 2,742.34;
+    wrongly marking them unpaid would cost 3 x 13.38 = EUR 40.15.
+    The firm verifies the annual 13-hour quota before sending its events.
+    """
+    month = PayrollRun.regular(2026, 3)
+    paid = _run("3A1", month)
+    incorrectly_unpaid = _run(
+        "3A1", month, AbsenceEvent(date(2026, 3, 10), Decimal(3), reason="training")
+    )
+    assert paid.period_gross == Decimal("2742.34")
+    assert paid.unpaid_absence_deduction == 0
+    assert incorrectly_unpaid.unpaid_absence_deduction == Decimal("40.15")

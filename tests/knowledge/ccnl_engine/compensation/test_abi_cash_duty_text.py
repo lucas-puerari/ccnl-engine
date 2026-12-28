@@ -1,0 +1,61 @@
+"""Signed ABI Art. 38 c. 13 p. 97 and Art. 60 c. 12 p. 155."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.period.facts.inputs import PeriodFacts
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+pytestmark = pytest.mark.census("bancari-abi")
+
+
+def _duty(*days: tuple[str, str] | None) -> Decimal:
+    """Return cash risk above the identical noncash payroll run.
+
+    Returns:
+        The extra cash risk for the employer-certified desk days.
+    """
+    facts = PeriodFacts(
+        cash_duty_days=tuple(
+            (Decimal(hours), Decimal(day))
+            for item in days
+            if item is not None
+            for hours, day in (item,)
+        )
+    )
+    plain = commercio_run(ccnl_id="bancari-abi", level_code="3A1", facts=facts)
+    assigned = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        facts=facts,
+        roles=frozenset({"cash_duty_a_busy"}),
+    )
+    return assigned.period_gross - plain.period_gross
+
+
+@pytest.mark.parametrize(
+    ("hours", "expected"),
+    [("1", "1.69"), ("3", "1.69"), ("4", "2.25"), ("7.5", "4.22"), ("0", "0.00")],
+)
+def test_part_time_cash_duty_day(hours: str, expected: str) -> None:
+    """Monthly EUR 126.62 / 30; floor 2/5 = 1.688266... euros.
+
+    One hour: max(1/7.5, 2/5) = 2/5, EUR 1.69.
+    Three hours: 3/7.5 = 2/5, EUR 1.69 exactly at the boundary.
+    Four hours: 4/7.5, EUR 2.25; 7.5 hours: EUR 4.22.
+    No desk work: EUR 0, not the minimum.
+    """
+    assert _duty((hours, "7.5")) == Decimal(expected)
+
+
+def test_no_desk_duty_pays_nothing() -> None:
+    """An explicit empty record means zero, not an inferred full shift."""
+    assert _duty() == Decimal("0.00")
+
+
+def test_each_desk_day_has_its_own_floor() -> None:
+    """One short and one long day pay EUR 1.69 + EUR 2.25 = EUR 3.94."""
+    assert _duty(("1", "7.5"), ("4", "7.5")) == Decimal("3.94")

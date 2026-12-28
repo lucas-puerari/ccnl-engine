@@ -15,13 +15,14 @@ pytestmark = pytest.mark.census("bancari-abi")
 
 @pytest.mark.parametrize(
     ("level", "daily"),
-    [("1e2A", "62.75"), ("3A1", "79.40"), ("QD1", "133.66")],
+    [("1e2A", "62.75"), ("3A1", "79.40"), ("QD1", "133.67")],
 )
 def test_small_city_travel_by_area(level: str, daily: str) -> None:
     """Annex 7 p. 306: one day in a centre under 200,001 inhabitants.
 
-    The printed quadro amount has three decimals, EUR 133.665; its stored
-    two-decimal rounding needs independent review. Other two are exact cents.
+    The printed quadro amount is EUR 133.665. DECLARED READING: round
+    half up to EUR 133.67 per day, EUR 0.01 more than half-even.
+    The other two rates are exact cents.
     """
     trip = TravelAllowanceEvent(
         date(2026, 3, 9),

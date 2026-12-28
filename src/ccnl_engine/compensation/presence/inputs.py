@@ -1,6 +1,54 @@
 """Validation of counted presence days on payroll requests."""
 
+from __future__ import annotations
+
+from decimal import Decimal
+
 from ccnl_engine.errors import InvalidInputError
+
+_LONGEST_MONTH = 31
+
+
+def _valid_day(day: object) -> bool:
+    """Tell a pair of desk hours and scheduled hours from anything else.
+
+    Returns:
+        Whether the hours at the desk are within the positive hours of the day.
+    """
+    if not isinstance(day, tuple) or len(day) != 2:
+        return False
+    hours, duration = day
+    return (
+        isinstance(hours, Decimal)
+        and isinstance(duration, Decimal)
+        and hours.is_finite()
+        and duration.is_finite()
+        and 0 <= hours <= duration
+        and duration > 0
+    )
+
+
+def validate_duty_days(
+    days: tuple[tuple[Decimal, Decimal], ...] | None, *, owner: str
+) -> None:
+    """Reject impossible employer-certified daily cash-desk durations.
+
+    Raises:
+        InvalidInputError: When a day has nonpositive hours or an invalid duration.
+    """
+    if days is None:
+        return
+    if (
+        not isinstance(days, tuple)
+        or len(days) > _LONGEST_MONTH
+        or not all(_valid_day(day) for day in days)
+    ):
+        msg = f"{owner}.cash_duty_days must contain at most 31 valid daily durations"
+        raise InvalidInputError(
+            msg,
+            field=f"{owner}.cash_duty_days",
+            feature="presence_allowances",
+        )
 
 
 def validate_presence_days(

@@ -42,6 +42,8 @@ def add_daily_presence(
     *,
     tabellare: Decimal = Decimal(0),
     week_days: int | None = None,
+    duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None,
+    level: str | None = None,
 ) -> MonthlyPayChain:
     """Add actual daily earnings to an already-prorated regular pay chain.
 
@@ -62,7 +64,7 @@ def add_daily_presence(
     earnings = []
     groups: set[str] = set()
     for rule in rules:
-        if not rule.applies(roles) or not rule.rate.applies_on(as_of):
+        if not _eligible(rule, roles, as_of, level):
             continue
         group = rule.exclusive_group
         if group is not None:
@@ -70,7 +72,7 @@ def add_daily_presence(
                 msg = f"incompatible daily presence roles in {group}"
                 raise InvalidInputError(msg, feature="presence_allowances")
             groups.add(group)
-        paid = _paid_days(rule, as_of, work_days, site_days, ferie_days)
+        paid = _paid_fraction(rule, as_of, work_days, site_days, ferie_days, duty_days)
         if paid is None:
             continue
         allowance = Allowance(
@@ -88,6 +90,60 @@ def add_daily_presence(
             day = money(day)
         earnings.append((allowance, money(day * paid)))
     return replace(chain, allowances=(*chain.allowances, *earnings))
+
+
+def _eligible(
+    rule: DailyPresenceAllowance, roles: frozenset[str], day: date, level: str | None
+) -> bool:
+    """Check role, validity and eligible grade for a daily earning.
+
+    Returns:
+        Whether the allowance can be paid to this worker on this day.
+    """
+    return (
+        rule.applies(roles)
+        and rule.rate.applies_on(day)
+        and (rule.eligible_levels is None or level in rule.eligible_levels)
+    )
+
+
+def _paid_fraction(
+    rule: DailyPresenceAllowance,
+    day: date,
+    work_days: int | None,
+    site_days: int | None,
+    ferie_days: Decimal,
+    duty_days: tuple[tuple[Decimal, Decimal], ...] | None,
+) -> Decimal | None:
+    """Choose ordinary attendance or the employer-certified desk-day shares.
+
+    Returns:
+        Qualifying days or their fractions, or ``None`` for unknown facts.
+    """
+    if rule.duty_floor is not None:
+        return _duty_share(rule, duty_days)
+    return _paid_days(rule, day, work_days, site_days, ferie_days)
+
+
+def _duty_share(
+    rule: DailyPresenceAllowance,
+    days: tuple[tuple[Decimal, Decimal], ...] | None,
+) -> Decimal | None:
+    """Sum the floored fraction of each employer-certified cash-desk day.
+
+    Returns:
+        The aggregate share, or ``None`` if the employer has not stated days.
+    """
+    if days is None or rule.duty_floor is None:
+        return None
+    return sum(
+        (
+            max(hours / duration, rule.duty_floor)
+            for hours, duration in days
+            if hours > 0
+        ),
+        Decimal(0),
+    )
 
 
 def _paid_days(

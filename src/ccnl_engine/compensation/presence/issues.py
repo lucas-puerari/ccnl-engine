@@ -4,11 +4,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.presence.models import DailyPresenceAllowance
 from ccnl_engine.compensation.presence.rules import rates_of
 from ccnl_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
     from ccnl_engine.period.context.services import RunContext
+
+
+def _matches(rule: DailyPresenceAllowance, kind: str) -> bool:
+    """Select duty-only or ordinary presence allowances for a fact kind.
+
+    Returns:
+        Whether this allowance needs the corresponding day fact.
+    """
+    if kind == "duty":
+        return rule.duty_floor is not None
+    return rule.duty_floor is None and rule.day_kind == kind
 
 
 def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
@@ -28,9 +40,14 @@ def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         for rule in rates_of(ctx.contract.ccnl.parameters, request.employment_period)
         if rule.applies(request.roles)
         and rule.rate.applies_on(ctx.contract.tctx.competence)
+        and (
+            rule.eligible_levels is None
+            or ctx.contract.level.code in rule.eligible_levels
+        )
     )
     missing = (
         ("presence_days", "work") if request.presence_days is None else None,
+        ("cash_duty_days", "duty") if request.cash_duty_days is None else None,
         (
             ("site_presence_days", "site")
             if request.site_presence_days is None
@@ -43,7 +60,7 @@ def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
             capability="base_salary",
             message=(
                 f"daily presence allowances "
-                f"({', '.join(r.code for r in active if r.day_kind == kind)}) "
+                f"({', '.join(r.code for r in active if _matches(r, kind))}) "
                 f"need the number of qualifying {kind} days in the month; "
                 f"state PeriodFacts.{name} (zero if none)"
             ),
@@ -53,5 +70,5 @@ def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         for item in missing
         if item is not None
         for name, kind in (item,)
-        if any(r.day_kind == kind for r in active)
+        if any(_matches(r, kind) for r in active)
     )

@@ -39,15 +39,17 @@
       "institute": "annual_leave",
       "variant": "first_year_disabled",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 58 commi 2–3, disabled worker first-year minimum"
+        "document_id": "cnel-221747",
+        "section": "Art. 60 cc. 2-3, signed PDF p. 153"
       },
       "discriminant": "first_year_disabled",
-      "rule": "ccnl/bancari-abi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.first_year_disabled_minimum",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply disability first-year leave minimum 12 days for first-half or 6 for second-half hire in professional areas; QD direct hires have 20/12-day first-year minimum; test category and hire cohort."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_disabled_first_year_minimum_by_hire_semester[3A1-hired0-months0-minimum0]"
+      ],
+      "remediation": "Art. 60(2-3), pp. 153-154: first-year disabled role ensures area 12/6 or quadro 20/12 days by hire semester."
     },
     {
       "id": "annual_leave_part_time_current_rate",
@@ -109,11 +111,13 @@
         "section": "Art. 60 c. 13, signed PDF p. 155"
       },
       "discriminant": "sickness_absence",
-      "rule": "ccnl/bancari-abi:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.ferie_accrual.sickness_after_six_months",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed Art. 60 c. 13, signed PDF p. 155: \"la riduzione di cui sopra non si applica se l’assenza non supera i sei mesi\". Account for sickness exceptions in leave accrual. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_sickness_accrual_text.py::test_sickness_six_months"
+      ],
+      "remediation": "Art. 60(13), p. 155: six protected whole sick months, then one twelfth removed each whole month; all twelve remove the first six in December. Missing past history is noticed, not guessed."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -147,7 +151,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 91 legacy 1999-restructuring_1999-60-False]"
       ],
-      "remediation": "Signed Art. 91 note, signed PDF p. 224: \"l’assegno ad personam derivante dalla ristrutturazione tabellare ex art. 66 del contratto collettivo nazionale 11 luglio 1999 è computabile ai fini dell’eventuale ex premio di rendimento, del trattamento di fine rapporto\". Transformation: IndividualElement monthly=60 preserves a stated historical personal amount; extra-month and TFR flags default on. The amount and eligibility come from employer records, not an invented 1999 table. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 91 note: EUR 60 stated personal pay is tested; its use in the former performance bonus is not."
     },
     {
       "id": "base_salary_2023_una_tantum",
@@ -214,15 +218,19 @@
       "institute": "base_salary",
       "variant": "complementary_post_2012",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 3 comma 2"
+        "document_id": "cnel-221747",
+        "section": "Art. 3 c. 2, signed PDF pp. 11-12"
       },
       "discriminant": "complementary_post_2012",
-      "rule": "ccnl/bancari-abi:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 20% reduction to eligible complementary activity hires after 19 January 2012; test eligibility and amount."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#entry_pay",
+      "calculation": "Permanent.entry_pay requires role complementary_activity and a hire after 19 January 2012; 80% of tabular pay.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_complementary_entry_text.py::test_a_new_complementary_hire_has_eighty_percent_of_the_table",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_complementary_entry_text.py::test_a_hire_without_the_assignment_cannot_take_the_reduced_table",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_complementary_entry_text.py::test_a_pre_cutoff_hire_cannot_take_the_reduced_table"
+      ],
+      "remediation": "Art. 3(2), pp. 11-12: employer certifies the complementary activity; a 3A1 hire earns EUR 548.47 less per month only with both inputs."
     },
     {
       "id": "base_salary_conversion_ad_personam_absorbable",
@@ -239,7 +247,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[appendix 1 conversion-converted_excess-50-True]"
       ],
-      "remediation": "Signed Appendix 1, signed PDF p. 334: \"L’eventuale maggiore retribuzione già percepita dal lavoratore, rispetto al trattamento determinato come suesposto, verrà mantenuta come “assegno ad personam”\". Transformation: IndividualElement monthly=50, absorbable=True pays the employer-reconciled conversion excess. Later absorption by seniority steps/advancements is not established by this scenario. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Appendix 1: IndividualElement monthly=50, absorbable=True pays the employer-reconciled conversion excess."
     },
     {
       "id": "base_salary_criminal_case_detention",
@@ -273,7 +281,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_substitute_receives_the_higher_table_during_the_assignment"
       ],
-      "remediation": "Signed art. 106 c. 3, PDF p. 252: \"deve essere corrisposto per il periodo della sostituzione ... l’assegno contrattuale inerente al livello superiore\". Seven April weekdays at 3A1 instead of 1e2A add EUR 83.64. This row covers pay during an expressly assigned substitution only; automatic level vesting under c. 1-2 is not established by this scenario."
+      "remediation": "Art. 106(3): seven April weekdays add EUR 83.64; vesting after the statutory period is not tested."
     },
     {
       "id": "base_salary_hourly_divisor",
@@ -307,7 +315,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
       ],
-      "remediation": "Signed Art. 4 c. 1, signed PDF p. 13: \"mantengono il trattamento economico percepito all’atto del passaggio secondo le intese previste dal Protocollo stesso\". Transformation: IndividualElement monthly=90 preserves the employer-stated protected excess above the national table. Four-year alignment and maximum ceiling are employer-agreement eligibility restrictions, not inferred. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 4 c. 1: IndividualElement monthly=90 preserves the employer-stated protected excess above the national table."
     },
     {
       "id": "base_salary_legacy_2a3",
@@ -324,7 +332,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 100 legacy 2A3-integration_2019-75-False]"
       ],
-      "remediation": "Signed Art. 100 c. 3, signed PDF p. 243: \"“Integrazione stipendio ex ccnl 2019”, non riassorbibile in caso di futuri incrementi retributivi\". Transformation: IndividualElement monthly=75, absorbable=False preserves the employer-recorded difference; it is not guessed from a missing old table. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 100 c. 3: IndividualElement monthly=75, absorbable=False preserves the employer-recorded difference; it is not guessed from a missing old table."
     },
     {
       "id": "base_salary_multiperiod_exit_balance",
@@ -335,11 +343,13 @@
         "section": "Art. 113 c. 8, signed PDF p. 268"
       },
       "discriminant": "multiperiod_exit_balance",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.hourly_base_method",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 113 c. 8, p. 268: \"un compenso pari alla paga oraria per il numero delle ore eccedenti\". Pay hours over the normal average at termination; no payroll settlement yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_rows_text.py::test_multiperiod_exit_excess_at_plain_hourly_rate"
+      ],
+      "remediation": "Art. 113(8), p. 268: caller-stated excess hours at transfer or exit are paid at one times the hourly rate."
     },
     {
       "id": "base_salary_nine_levels_2026",
@@ -397,30 +407,34 @@
       "institute": "base_salary",
       "variant": "promotion_absorbable_personal",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 103 comma 5, previous higher pay preserved after grade promotion"
+        "document_id": "cnel-221747",
+        "section": "Art. 107 c. 5, signed PDF p. 254"
       },
       "discriminant": "promotion_absorbable_personal",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "Employment.individual_elements (IndividualElement.monthly, absorbable=True, as_of); employer states vested balance",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve employee pay exceeding new promotion grade as personal allowance, absorbing only against later steps or grade progressions; test promotion pay floor independently of sector conversion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_personal_text.py::test_a_promotion_preserves_the_previously_earned_personal_amount"
+      ],
+      "remediation": "Employer states EUR 60.44 retained balance after EUR 599.56 promotion; future absorption by seniority steps is not computed."
     },
     {
       "id": "base_salary_substitute_quadri",
       "institute": "base_salary",
       "variant": "substitute_quadri",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 92 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 92 c. 3, signed PDF p. 225"
       },
       "discriminant": "substitute_quadri",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay higher-level substitution allowance until permanent appointment or return. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_quadro_substitute_receives_the_assigned_qd3_rate"
+      ],
+      "remediation": "Art. 92(3), p. 225: employer states assignment dates; seven weekdays at QD3 add EUR 137.26 to QD2; six-month permanence untested."
     },
     {
       "id": "base_salary_temporary_higher_area",
@@ -454,7 +468,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[appendix 1 transition-transition_excess-65-True]"
       ],
-      "remediation": "Signed Appendix 1, signed PDF p. 334: \"assorbibile con successivi scatti di anzianità e/o avanzamenti\". Transformation: IndividualElement monthly=65, absorbable=True pays the employer-stated transition excess. The separate seniority-step/advancement absorption limitation remains declared. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Appendix 1: IndividualElement monthly=65, absorbable=True pays the employer-stated transition excess."
     },
     {
       "id": "blind_switchboard_five_days",
@@ -510,7 +524,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[last positive rating after long sickness-500]"
       ],
-      "remediation": "Signed Art. 84 c. 4, signed PDF p. 211: \"si fa riferimento - agli effetti degli automatismi, del premio aziendale, dell’ex premio di rendimento e del premio variabile di risultato - all’ultimo giudizio conseguito\". Transformation: BonusEvent pays the employer-approved EUR 500 after applying the last available rating; other legacy automatics require their own rule. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 84 c. 4: BonusEvent pays the employer-approved EUR 500 after applying the last available rating; other legacy automatics require their own rule."
     },
     {
       "id": "bonus_pdr_agency_workers",
@@ -527,7 +541,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 37 agency worker negotiated award-300-productivity_bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 92: Art. 37 c. 2: \"Parti aziendali definiscono i criteri e le modalità per la\". PeriodFacts.events BonusEvent(kind=\"productivity_bonus\") pays the caller-supplied EUR 300; the national text fixes no amount or eligibility for the agency worker."
+      "remediation": "Art. 37(2): EUR 300 BonusEvent is paid; company-defined agency worker eligibility is not verified."
     },
     {
       "id": "bonus_pdr_company",
@@ -544,7 +558,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 52 negotiated company award-500-productivity_bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 130: Art. 52 c. 1: \"Il premio aziendale viene erogato alle condizioni\". The caller supplies the amount payable under that second-level agreement using PeriodFacts.events BonusEvent(kind=\"productivity_bonus\"); the scenario pays EUR 500. Art. 52 cc. 6, 8-10 company result, probation, TFR election, absences and negative rating remain company-side eligibility facts; this scenario does not validate them."
+      "remediation": "Art. 52(1): EUR 500 BonusEvent is paid; company results and probation exclusions are not checked."
     },
     {
       "id": "bonus_pdr_detached",
@@ -561,7 +575,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_a_detached_worker_receives_both_company_awards"
       ],
-      "remediation": "Signed coordinated text PDF p. 45: Art. 21 c. 2: \"corrisposto il premio aziendale tempo per tempo erogato\". Two PeriodFacts.events BonusEvent inputs pay caller-declared EUR 500 + EUR 120; sending/receiving company eligibility is determined outside national payroll."
+      "remediation": "Art. 21(2): EUR 500 and EUR 120 are paid as separate BonusEvents; qualifying detachment is employer-certified."
     },
     {
       "id": "bonus_pdr_negative_company_result",
@@ -578,7 +592,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[negative ordinary result-0]"
       ],
-      "remediation": "Signed Art. 52 c. 6, signed PDF p. 131: \"Le imprese che presentino un risultato delle attività ordinarie negativo\". Transformation: BonusEvent is omitted when the employer reports a negative ordinary result; extraordinary valuation adjustments and the company result are determined by the employer. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 52(6): a negative company result bars a bonus; the engine does not check the company accounts."
     },
     {
       "id": "bonus_pdr_negative_rating",
@@ -595,7 +609,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_employer_supplies_the_award_after_its_eligibility_decision[negative professional rating-0]"
       ],
-      "remediation": "Signed Art. 84 c. 5, signed PDF p. 211: \"non vengono erogati in caso di giudizio di sintesi negativo\". Transformation: The employer omits BonusEvent after its negative professional rating; this scenario tests no award, not the rating procedure. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 84 c. 5: The employer omits BonusEvent after its negative professional rating; this scenario tests no award, not the rating procedure."
     },
     {
       "id": "bonus_pdr_receiving_company_incentive",
@@ -612,7 +626,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_a_detached_worker_receives_both_company_awards"
       ],
-      "remediation": "Signed coordinated text PDF p. 45: Art. 21 c. 2: \"incentivante dell'impresa distaccataria che ne\". The second PeriodFacts.events BonusEvent pays the company-stated EUR 120 in addition to the EUR 500 sending-company award; no national recipient amount exists."
+      "remediation": "Art. 21(2): EUR 120 is paid alongside EUR 500; the receiving company determines the incentive."
     },
     {
       "id": "bonus_pdr_variable_result",
@@ -629,7 +643,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 56 alternative negotiated result-420-productivity_bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 137: Art. 56 c. 1: \"unico premio variabile di risultato da determinare sulla\". One PeriodFacts.events BonusEvent(kind=\"productivity_bonus\") pays the caller-stated EUR 420 instead of two awards. The caller must not send the replaced awards."
+      "remediation": "Art. 56(1): EUR 420 BonusEvent is paid; the firm must not send superseded bonuses."
     },
     {
       "id": "company_supplement_ex_performance",
@@ -646,7 +660,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_the_agreed_monthly_element_is_paid[ex_premio_rendimento-75]"
       ],
-      "remediation": "Signed coordinated text PDF p. 126: Art. 50 c. 6: \"“ex premio di rendimento”:\". Employment.individual_elements IndividualElement(code=\"ex_premio_rendimento\") pays the actual preserved EUR 75 monthly stated by the caller. The scenario uses a declared pre-1999 hire; negative rating and historic cohort must be checked by the employer before supplying the element."
+      "remediation": "Art. 50(6): EUR 75 IndividualElement is paid; pre-1999 cohort and rating require employer records."
     },
     {
       "id": "company_supplement_precrisis",
@@ -663,22 +677,22 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_company_precrisis_reduction_uses_the_agreed_smaller_share"
       ],
-      "remediation": "Signed coordinated text PDF p. 56: Art. 29: \"sull'eventuale quota aziendale del premio di rendimento\". Employment.individual_elements IndividualElement(code=\"precrisis_company_share\") pays the negotiated remaining share of EUR 40 instead of EUR 75, EUR 35 less; the national agreement fixes no reduction amount."
+      "remediation": "Art. 29: EUR 40 IndividualElement replaces EUR 75; EUR 35 reduction is stated by employer agreement."
     },
     {
       "id": "contract_expiry_allowance_three_months_inflation",
       "institute": "contract_expiry_allowance",
       "variant": "three_months_inflation",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 364"
+        "document_id": "cnel-221747",
+        "section": "Arts. 7(5), 8(1), signed PDF pp. 18, 20"
       },
       "discriminant": "three_months_inflation",
-      "rule": "ccnl/bancari-abi:contract_expiry_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "contract_expiry_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm current applicability and implement 30% forecast inflation after three months. Collect a variant-specific test."
+      "remediation": "Arts. 7-8 pp. 18,20: '30% del tasso di inflazione previsto'; signed texts give no forecast or proof of procedural condition. Do not guess."
     },
     {
       "id": "disability_allowance_dependent_child",
@@ -710,7 +724,7 @@
       "calculation": "disciplinary_fine",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 49 c. 1, signed PDF p. 123: \"I provvedimenti disciplinari applicabili, in relazione alla gravità o recidività della mancanza o al grado della colpa valutato tenendo conto delle circostanze di fatto, sono: a) il rimprovero verbale; b) il rimprovero scritto; c) la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni; d) il licenziamento per notevole inadempimento degli obblighi contrattuali del prestatore di lavoro (giustificato motivo); e) il licenziamento per una mancanza così grave da non consentire la prosecuzione anche provvisoria del rapporto (giusta causa).\". The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed. The unpaid suspension remains open until its ten-day limit is computed."
+      "remediation": "Art. 49 c. 1: The exhaustive disciplinary sanctions do not include a pecuniary fine, so no work_rules.fine_caps amount is owed."
     },
     {
       "id": "disciplinary_suspension_unpaid",
@@ -727,22 +741,24 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_a_disciplinary_suspension_withholds_one_day"
       ],
-      "remediation": "Signed art. 49 c. 1(c), p. 123: \"la sospensione dal servizio e dal trattamento economico per un periodo non superiore a 10 giorni\". AbsenceEvent.reason disciplinary_suspension and no_pay_due withholds the day at the common hourly rate. The ten-day statutory cap is not validated by the engine; caller must state a lawful sanction."
+      "remediation": "Art. 49 c. 1: AbsenceEvent.reason disciplinary_suspension and no_pay_due withholds the day at the common hourly rate."
     },
     {
       "id": "domestic_violence_leave_accrual",
       "institute": "domestic_violence_leave",
       "variant": "accrual",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 13"
+        "document_id": "cnel-221747",
+        "section": "Appendice n. 13, signed PDF p. 411"
       },
       "discriminant": "accrual",
       "rule": "ccnl/bancari-abi:domestic_violence_leave",
       "calculation": "domestic_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain full seniority, leave, thirteenth, TFR and company bonus accrual during certified violence leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_protected_violence_days_keep_ferie_and_tfr"
+      ],
+      "remediation": "Appendix 13, p. 411: statutory protected days keep leave, seniority and TFR accrual; employer supplies company award amount."
     },
     {
       "id": "education_bonus_degrees",
@@ -772,56 +788,60 @@
         "section": "Art. 31 declaration, signed PDF p. 65"
       },
       "discriminant": "no_second_level",
-      "rule": "ccnl/bancari-abi:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[ABI_GUARANTEE]",
       "calculation": "equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 31 declaration, signed PDF p. 65: \"in 258,00 euro annui la misura dell'elemento di garanzia retributiva\". Implement and test EUR 258 yearly for a worker without second-level agreement or other collective pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_equalisation_text.py::test_annual_guarantee_without_collective_pay"
+      ],
+      "remediation": "Art. 31, p. 65: “258,00 euro annui” is paid as twelve EUR 21.50 instalments when the employer certifies no collective pay."
     },
     {
       "id": "equalisation_element_post_expiry",
       "institute": "equalisation_element",
       "variant": "post_expiry",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 8"
+        "document_id": "cnel-221747",
+        "section": "Art. 8 c. 1, signed PDF p. 20"
       },
       "discriminant": "post_expiry",
-      "rule": "ccnl/bancari-abi:equalisation_element",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "equalisation_element",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement contingent post-expiry payment from third month at 30% forecast inflation times stipendio, stop at renewal effective date; test."
+      "remediation": "Art. 8 p. 20: '30% del tasso di inflazione previsto'; forecast and art. 7(5) condition are not supplied by signed texts. No amount inferred."
     },
     {
       "id": "family_leave_violence_four_months",
       "institute": "family_leave",
       "variant": "violence_four_months",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 394"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed p. 410"
       },
       "discriminant": "violence_four_months",
-      "rule": "ccnl/bancari-abi:family_leave",
-      "calculation": "family_leave",
-      "state": "absent",
+      "rule": "not_applicable",
+      "calculation": "No fourth paid month under the signed agreement.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement four-month violence leave ceiling, statutory indemnity and accrual. Collect a variant-specific test."
+      "remediation": "Appendix 13, p. 410: \"della durata massima di tre mesi\"; a fourth month is not granted by the signed CCNL."
     },
     {
       "id": "family_leave_violence_hourly",
       "institute": "family_leave",
       "variant": "violence_hourly",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Appendix 13, hourly and daily violence leave"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed PDF pp. 409-411"
       },
       "discriminant": "violence_hourly",
-      "rule": "ccnl/bancari-abi:family_leave",
-      "calculation": "family_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow certified violence leave by the hour or day for full-time and part-time workers, with applicable statutory indemnity and four-month current ceiling; test hours, days and part-time."
+      "rule": "src/ccnl_engine/absence/insured/violence/handlers.py#_handle_gender_violence_leave",
+      "calculation": "GenderViolenceLeaveEvent.hours pays a share of the statutory indemnity; employer certifies protected leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_violence_accrual_text.py::test_hourly_protected_leave_pays_half_a_statutory_day"
+      ],
+      "remediation": "Appendix 13: half-day indemnity EUR 49.03 tested; accumulation to the three-month maximum and notice of five days remain untested."
     },
     {
       "id": "foc_employer_grants",
@@ -836,7 +856,7 @@
       "calculation": "foc_grant",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35 c. 9, signed PDF p. 71: 'Fondo direttamente all'impresa interessata, al supera-'. The line continues 'mento del periodo di prova da parte della lavoratrice/lavoratore assunto.' The signed rule makes the employer, not the employee, the beneficiary of EUR 3,500-4,500 per year and the additional employer grants in cc. 10-11, 21. These are not payroll pay items. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76. Do not confuse these grants with the employee incentive of art. 55."
+      "remediation": "Art. 35(9), p. 71: \"Fondo direttamente all’impresa interessata\"; grant is to the firm, not employee wages."
     },
     {
       "id": "foc_post_employment_support",
@@ -851,22 +871,22 @@
       "calculation": "foc_support",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35 c. 16, signed PDF p. 74: 'il F.O.C. eroga ai soggetti stessi le seguenti prestazioni:' and '€ 2.000 lordi mensili', '€ 2.500 lordi mensili', '€ 3.000 lordi mensili' (three distinct salary bands). Paid directly by the fund to a former worker who has exhausted emergency support, not by an employer on a current payroll; no employer pay item. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 35(16), p. 74: \"il F.O.C. eroga ai soggetti stessi le seguenti prestazioni\"; fund pays after employment, not payroll."
     },
     {
       "id": "health_fund_qd3_qd4",
       "institute": "health_fund",
       "variant": "qd3_qd4",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 71"
+        "document_id": "cnel-221747",
+        "section": "Art. 71 cc. 1, 3-4, signed PDF p. 185"
       },
       "discriminant": "qd3_qd4",
-      "rule": "ccnl/bancari-abi:health_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.25",
       "calculation": "health_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Contribute annual EUR 361.52 for QD3/QD4 health assistance unless equivalent benefit. Add variant-specific test."
+      "remediation": "Art. 71 p. 185: '€ 361,52 per ciascun interessato in servizio'; employer assistance expenditure, not cash salary or TFR."
     },
     {
       "id": "holiday_pay_sunday_coincidence",
@@ -877,11 +897,14 @@
         "section": "Art. 59 c. 4, signed PDF p. 152"
       },
       "discriminant": "sunday_coincidence",
-      "rule": "ccnl/bancari-abi:holiday_pay",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sunday_holidays",
       "calculation": "holiday_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 59 c. 4, PDF p. 152: \"l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.\" Compute one additional paid day for the three listed holidays on Sunday unless the worker agrees to bank equivalent days. At 3A1, the common 1/360 annual daily amount is EUR 99.03. Do not treat 4 October as a listed holiday."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_sunday_holiday_text.py::test_april_25_on_sunday_pays_a_day_unless_banked_by_agreement",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_sunday_holiday_text.py::test_ordinary_month_not_paid_a_sunday_holiday_without_a_coincidence"
+      ],
+      "remediation": "EUR 99.03 at 3A1 on 25 April 2027; PeriodFacts.holidays_as_permit banks it by agreement. 1 May and 2 June Sunday dates untested."
     },
     {
       "id": "incentive_bonus_company",
@@ -898,7 +921,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplied_award_enters_the_period[art. 55 company incentive-120-bonus]"
       ],
-      "remediation": "Signed coordinated text PDF p. 135: Art. 55 cc. 1-2: \"L'impresa può prevedere l'istituzione di premi\". PeriodFacts.events BonusEvent pays the employer-stated EUR 120 once eligibility and date are determined by the employer."
+      "remediation": "Art. 55(1-2): EUR 120 BonusEvent pays the company award; company determines eligibility."
     },
     {
       "id": "leave_annual_reduction",
@@ -909,26 +932,30 @@
         "section": "Art. 108 comma 7"
       },
       "discriminant": "annual_reduction",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant annual one paid worktime-reduction day and bank hour options. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
+      "calculation": "Annual ROL hours credited; LeaveTakenEvent.quantity must be at least one hour.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_annual_paid_day_is_credited_as_hours",
+        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_a_half_hour_annual_reduction_is_refused",
+        "tests/knowledge/ccnl_engine/leave/test_abi_annual_reduction_text.py::test_one_hour_annual_reduction_keeps_full_monthly_pay"
+      ],
+      "remediation": "Art. 108(7), p. 256: a one-hour fraction preserves EUR 2,742.34 monthly at 3A1; a half-hour is refused (EUR 6.69)."
     },
     {
       "id": "leave_dsa_child_hours",
       "institute": "leave",
       "variant": "dsa_child_hours",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 4 accordo 31 marzo 2015"
+        "document_id": "cnel-221747",
+        "section": "Appendix 4, art. 5, signed pp. 358-359"
       },
       "discriminant": "dsa_child_hours",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
+      "rule": "not_applicable",
+      "calculation": "Only scheduling of employer-granted DSA leave, not a national monetary entitlement.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Account for hourly DSA child leave max 5 days annually, if granted by employer; test."
+      "remediation": "Appendix 4, p. 358: \"le imprese sono invitate a valutare\"; p. 359 allows hourly use only if granted, with no national wage entitlement."
     },
     {
       "id": "leave_ex_holidays",
@@ -939,11 +966,17 @@
         "section": "Art. 61"
       },
       "discriminant": "ex_holidays",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute former-holiday paid leave accrual and FOC contribution. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permits",
+      "calculation": "Credit a scheduled, fully paid abolished holiday only; through 2026 skip the first eligible day of each quadro's year.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_a_quadro_loses_the_first_qualifying_day_through_2026",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_the_quadro_reduction_ends_after_2026",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_a_quadro_whose_first_date_was_unpaid_loses_the_next_eligible_day",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_an_unpaid_abolished_day_is_not_credited",
+        "tests/knowledge/ccnl_engine/leave/test_abi_ex_holidays_text.py::test_an_abolished_date_outside_the_ordinary_week_is_not_credited"
+      ],
+      "remediation": "Art. 61(1),(5) pp. 156-157: 2026 QD3 earns 22.2 hours on four eligible dates; a nonworking or unpaid date earns zero."
     },
     {
       "id": "leave_ex_holidays_unused",
@@ -954,11 +987,13 @@
         "section": "Art. 61 c. 3, signed PDF p. 156"
       },
       "discriminant": "ex_holidays_unused",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 61 c. 3, signed PDF p. 156: \"viene liquidata la corrispondente retribuzione sulla base dell’ultima mensilità percepita nell’anno di competenza secondo il comune criterio (1/360 della retribuzione annua per ogni giornata), entro la fine di febbraio dell’anno successivo.\". Pay unused ex-holiday permits by February at 1/360 annual salary per day. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.permit_deadline",
+      "calculation": "February settlement currently uses February pay, not December pay",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_ex_holiday_uses_december_pay_at_february_deadline"
+      ],
+      "remediation": "Art. 61(3), p. 156: unused day paid in February at last December monthly salary times 13/360."
     },
     {
       "id": "leave_family_hospital",
@@ -983,29 +1018,29 @@
       "variant": "foc_contribution",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 35 c. 6, signed PDF p. 70"
+        "section": "Art. 35 cc. 5-6, signed PDF p. 70"
       },
       "discriminant": "foc_contribution",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 35 c. 6, signed PDF p. 70: \"rinuncia per gli appartenenti alle aree professionali a 7 ore e 30 minuti delle 23 ore di riduzione d’orario\". Deduct 7.5 hours of annual reduction for area workers and one former holiday for quadri through March 2026."
+      "remediation": "Art. 35(5), p. 70: “fino al 31 marzo 2026, salvo proroga concordata dalle Parti”; last contribution 31 March 2026; no signed extension."
     },
     {
       "id": "leave_gender_violence_four_months",
       "institute": "leave",
       "variant": "gender_violence_four_months",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 63"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed p. 410"
       },
       "discriminant": "gender_violence_four_months",
-      "rule": "ccnl/bancari-abi:leave",
-      "calculation": "leave",
-      "state": "absent",
+      "rule": "not_applicable",
+      "calculation": "No fourth paid month under the signed agreement.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Support four months gender-violence leave and statutory wage effects. Add variant-specific test."
+      "remediation": "Appendix 13, p. 410: \"della durata massima di tre mesi\"; art. 63 is a declaration, not a fourth paid month."
     },
     {
       "id": "leave_learning_disorder",
@@ -1033,11 +1068,13 @@
         "section": "Art. 64 c. 6, signed PDF p. 168"
       },
       "discriminant": "marriage",
-      "rule": "ccnl/bancari-abi:leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.marriage_leave",
       "calculation": "leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 64 c. 6, PDF p. 168: \"In occasione del matrimonio viene concesso un congedo straordinario retribuito di 15 giorni consecutivi di calendario non computabili come ferie.\" A 9-23 March 2026 marriage leave covers 15 calendar days but 11 scheduled weekdays. No marriage-specific paid-leave rule or duration validation exists. Do not equate omission of an absence event with computation of paid marriage leave; an ordinary unpaid absence over those eleven days deducts EUR 99.03 * 11 = EUR 1,089.33 after daily rounding."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_marriage_text.py::test_fifteen_consecutive_calendar_days_of_marriage_keep_the_salary"
+      ],
+      "remediation": "March 2-16 pays EUR 2742.34 at 3A1; consecutive-day and first-day eligibility constraints beyond this 15-day example are not tested."
     },
     {
       "id": "leave_paternity_seven_days",
@@ -1078,15 +1115,15 @@
       "institute": "leave",
       "variant": "time_bank",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 65"
+        "document_id": "cnel-221747",
+        "section": "Art. 65 cc. 3-10, signed PDF pp. 170-171"
       },
       "discriminant": "time_bank",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement donated leave balance and paid recipient permits, expire at year end. Add variant-specific test."
+      "remediation": "Art. 65(6-8), pp. 170-171: \"limiti individuali di fruizione definiti negli accordi aziendali e di gruppo\"; \"non possono in nessun caso dar luogo a monetizzazione alcuna\"."
     },
     {
       "id": "legal_costs_work_related_advance",
@@ -1176,39 +1213,41 @@
       "discriminant": "legacy_mensa",
       "rule": "ccnl/bancari-abi:meal_voucher",
       "calculation": "meal_voucher",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 9.92 annually in 13th to eligible 1999 cohort. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_the_legacy_canteen_difference_is_paid_at_the_thirteenth_date"
+      ],
+      "remediation": "BonusEvent.amount=9.92 is employer-stated for eligible QD1/2 and areas; employer verifies service on 11 July 1999."
     },
     {
       "id": "meal_voucher_smart_hub",
       "institute": "meal_voucher",
       "variant": "smart_hub",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 40"
+        "document_id": "cnel-221747",
+        "section": "Art. 40, signed PDF p. 110"
       },
       "discriminant": "smart_hub",
-      "rule": "ccnl/bancari-abi:meal_voucher",
-      "calculation": "meal_voucher",
-      "state": "absent",
+      "rule": "Art. 40, signed PDF p. 110: noncash meal voucher; no wage transfer",
+      "calculation": "not_applicable: the employer issues a meal voucher, not cash pay",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Recognise meal voucher for smart work at alternate office/hub only; test."
+      "remediation": "Art. 40 p. 110: ‘il buono pasto viene riconosciuto ... presso altra sede/hub aziendale’; this is a voucher, not payroll cash."
     },
     {
       "id": "meal_voucher_smart_work_hub",
       "institute": "meal_voucher",
       "variant": "smart_work_hub",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 40, lavoro agile, trattamento economico"
+        "document_id": "cnel-221747",
+        "section": "Art. 40, signed PDF p. 110"
       },
       "discriminant": "smart_work_hub",
-      "rule": "ccnl/bancari-abi:meal_voucher",
-      "calculation": "meal_voucher",
-      "state": "absent",
+      "rule": "Art. 40, signed PDF p. 110: noncash meal voucher; no wage transfer",
+      "calculation": "not_applicable: the employer issues a meal voucher, not cash pay",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Condition meal voucher on working at a different company site/hub during smart work; reconcile other smart-work eligibility with local agreements and test."
+      "remediation": "Art. 40 p. 110: ‘il buono pasto viene riconosciuto ... presso altra sede/hub aziendale’; this is a voucher, not payroll cash."
     },
     {
       "id": "meal_voucher_standard",
@@ -1216,14 +1255,14 @@
       "variant": "standard",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 54 c. 1, signed PDF p. 134"
+        "section": "Art. 54 cc. 1-3, signed PDF p. 134"
       },
       "discriminant": "standard",
-      "rule": "ccnl/bancari-abi:meal_voucher",
-      "calculation": "meal_voucher",
-      "state": "absent",
+      "rule": "Art. 54, signed PDF p. 134: noncash meal voucher; no wage transfer",
+      "calculation": "not_applicable: the employer issues a meal voucher, not cash pay",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 54 c. 1, signed PDF p. 134: \"un buono giornaliero per la consumazione del pasto di € 4,00.\". Add EUR 4 meal voucher per qualifying shift with QD3/QD4 and mission exceptions; collect test."
+      "remediation": "Art. 54 p. 134: ‘un buono giornaliero per la consumazione del pasto di € 4,00’; voucher, not cash pay; QD3/4 excluded."
     },
     {
       "id": "military_recall_seniority_and_suspension",
@@ -1234,11 +1273,13 @@
         "section": "Art. 68 cc. 1-2, signed PDF p. 178"
       },
       "discriminant": "seniority_and_suspension",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.military_recall",
+      "rule": "ccnl/bancari-abi:military_recall",
       "calculation": "military_recall",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 68 cc. 1-2, PDF p. 178: \"La chiamata alle armi per adempiere agli obbli-\nghi di leva e il richiamo alle armi non risolvono il rapporto\ndi lavoro, ma lo sospendono a tutti gli effetti fino alla\ndata di effettiva ripresa del servizio.\" \"I periodi di cui sopra vengono computati ai fini\ndegli scatti di anzianità, nonché della maturazione degli\nscaglioni previsti per la determinazione dei trattamenti\ndi ferie, di malattia e di preavviso.\" Count the recalled period for scatti and SERVICE BANDS determining ferie, sickness and notice, NOT for accrual of ferie days or extra-month quotas: service otherwise suspends. The signed CCNL does not identify who pays or advances any statutory recall indemnity. Do not invent a payer or set insured_absence.military_recall without a source; statutory payer and default worker category must be independently verified. The two monthly sums in c. 6 concern conscription, not recall."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_rows_text.py::test_recall_suspends_pay_but_not_seniority"
+      ],
+      "remediation": "Art. 68(1-2), p. 178: a caller-stated unpaid recall suspends wages while the unchanged service date continues seniority."
     },
     {
       "id": "night_work_annex_night_shift",
@@ -1273,9 +1314,10 @@
       "calculation": "night_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[overnight]"
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[overnight]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_night_longer_than_eight_and_a_half_hours_is_not_a_guard_turn[abi_overnight]"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Art. 117(11,15), p. 277: each guard turn is limited to 8.5 hours; companion rest and other duties still require employer certification."
     },
     {
       "id": "night_work_auxiliary_security",
@@ -1291,39 +1333,45 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-extra]",
-        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-normal]"
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_unified_area_overnight_duties[security-normal]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_night_longer_than_eight_and_a_half_hours_is_not_a_guard_turn[abi_watch_extra]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_night_longer_than_eight_and_a_half_hours_is_not_a_guard_turn[abi_watch_normal]"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Art. 117(11,15), p. 277: each guard turn is limited to 8.5 hours; companion rest and other duties still require employer certification."
     },
     {
       "id": "night_work_guard_monthly_2015_legacy",
       "institute": "night_work",
       "variant": "guard_monthly_2015_legacy",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "2015 ABI Art. 91 comma 3, imported in 2023 coordinated appendix"
+        "document_id": "cnel-221747",
+        "section": "Art. 117 c. 1, signed PDF p. 276; annex 3, p. 298"
       },
       "discriminant": "guard_monthly_2015_legacy",
-      "rule": "ccnl/bancari-abi:night_work",
-      "calculation": "night_work",
-      "state": "absent",
+      "rule": "Art. 117(1) refers to the unsigned 2015 occupational classifications; annex 3 sets current per-night amounts.",
+      "calculation": "No separate 2015 monthly amount in either signed text. Any personal historical amount is stated by the employer.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Establish whether the imported monthly guardian allowance survives unified-area classification and reconcile its missing explicit monthly rate with Annex 3 per-duty security amounts EUR 24.52/14.71. Implement if applicable and test eligible guards versus substitute guards; do not infer a rate."
+      "remediation": "Art. 117(1), PDF p. 276: 'di cui all‘art. 91 del ccnl 31 marzo 2015'; classification only; no signed 2015 monthly amount."
     },
     {
       "id": "night_work_guard_substitute",
       "institute": "night_work",
       "variant": "guard_substitute",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 117 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 117 cc. 13-16, signed PDF p. 277; annex 3, p. 298"
       },
       "discriminant": "guard_substitute",
-      "rule": "ccnl/bancari-abi:night_work",
-      "calculation": "night_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Annex 3 substitute-night-guard fixed allowance and next-day compensatory rest, distinct from general shift allowance; test role and shift."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "NightShiftEvent.service selects the actual substitute duty's printed per-night rate.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_substitute_guard_text.py::test_a_substitute_guard_is_paid_the_actual_night_duty[abi_overnight-18.42]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_substitute_guard_text.py::test_a_substitute_guard_is_paid_the_actual_night_duty[abi_watch_extra-24.52]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_substitute_guard_text.py::test_a_substitute_guard_is_paid_the_actual_night_duty[abi_watch_normal-14.71]"
+      ],
+      "remediation": "Art. 117(13-16): employer certifies temporary substitution; eight-and-a-half-hour limit and next-day rest are not checked."
     },
     {
       "id": "night_work_night_shift",
@@ -1374,41 +1422,48 @@
         "section": "Art. 44 c. 2, signed PDF p. 116"
       },
       "discriminant": "standby",
-      "rule": "ccnl/bancari-abi:on_call",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.standby_rules",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 44 c. 2, signed PDF p. 116: \"€ 30,68 ragguagliate ad una reperibilità per 24 ore, con un minimo di € 13,95\". Compute 30.68 per 24h with 13.95 floor; no test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_a_full_day_of_availability_has_its_own_pay",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_short_availability_has_its_minimum[1-13.95]"
+      ],
+      "remediation": "Art. 44(2), p. 116: EUR 13.95 floor for short availability; transport on an intervention requires documented EUR expenses."
     },
     {
       "id": "overtime_bank_first_50",
       "institute": "overtime",
       "variant": "bank_first_50",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 114 commi 2-3"
+        "document_id": "cnel-221747",
+        "section": "Art. 114 cc. 2-3, signed PDF p. 269"
       },
       "discriminant": "bank_first_50",
-      "rule": "ccnl/bancari-abi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_flex_hours",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bank first 50 additional hours for recovery, except optional higher-premium payment. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_first_fifty_hours_go_to_rest_without_cash"
+      ],
+      "remediation": "Art. 114(2-3), p. 269: first 50 weekday hours banked without cash; worker states yearly preceding hours, EUR 669.12 base for 50 at 3A1."
     },
     {
       "id": "overtime_final_50_paid",
       "institute": "overtime",
       "variant": "final_50_paid",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 114 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 114 cc. 4-5, signed PDF p. 269"
       },
       "discriminant": "final_50_paid",
-      "rule": "ccnl/bancari-abi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_cash_after_hours",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay final 50 overtime hours rather than bank them; account for first 50 mandatory bank hours and next 50 optional hours; add boundary tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_overtime_yearly_bank_text.py::test_final_fifty_hours_are_paid_and_cannot_be_banked"
+      ],
+      "remediation": "Art. 114(4-5), p. 269: hours 101-150 paid, not banked; 50 weekday hours at 3A1 earn EUR 836.41 at 25%."
     },
     {
       "id": "overtime_night_55",
@@ -1449,15 +1504,19 @@
       "institute": "overtime",
       "variant": "on_call_intervention",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 44"
+        "document_id": "cnel-221747",
+        "section": "Art. 44 c. 2, signed PDF p. 116"
       },
       "discriminant": "on_call_intervention",
-      "rule": "ccnl/bancari-abi:overtime",
-      "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay area-staff on-call intervention at overtime rate with EUR 18.42 floor; test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.separate_work",
+      "calculation": "SeparateWorkEvent(kind=on_call_on_site, time=day/saturday/rest/holiday/night/night_holiday): hourly base times overtime tier, at least EUR 18.42 per intervention; quadro excluded",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_each_on_site_intervention_observes_its_cash_floor[1-day-18.42]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_each_on_site_intervention_observes_its_cash_floor[2-day-33.46]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_a_quadro_does_not_receive_a_separate_intervention_payment"
+      ],
+      "remediation": "Art. 44(2), p. 116: EUR 18.42 floor per on-site call; transport reimbursement requires documented EUR expenses; self-managed QD time is excluded."
     },
     {
       "id": "overtime_quadri_self_managed",
@@ -1580,7 +1639,7 @@
       "calculation": "part_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed art. 36 c. 4, PDF p. 86: \"il rapporto non può avere durata inferiore a 25 ore\" This restricts the hours agreed when an apprenticeship is formed; it sets no separate wage or employer contribution. The caller states contracted hours; payroll does not form the contract."
+      "remediation": "Art. 36 c. 4: This restricts the hours agreed when an apprenticeship is formed; it sets no separate wage or employer contribution."
     },
     {
       "id": "part_time_areas_weekly_limits",
@@ -1595,7 +1654,7 @@
       "calculation": "part_time",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed art. 38 c. 16(a), PDF p. 98: \"può essere compresa tra le 15 e le 32\". This constrains the agreed work schedule, not the pay per hour or an additional wage. The caller states agreed working hours; the same paragraph excepts certain tasks and vertical weeks. Payroll does not form the work schedule."
+      "remediation": "Art. 38 c. 16: This constrains the agreed work schedule, not the pay per hour or an additional wage."
     },
     {
       "id": "part_time_prorated_pay",
@@ -1636,30 +1695,35 @@
       "institute": "pension_fund",
       "variant": "previbank_residual",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 29"
+        "document_id": "cnel-221747",
+        "section": "Previdenza complementare declaration, signed PDF p. 58"
       },
       "discriminant": "previbank_residual",
-      "rule": "ccnl/bancari-abi:pension_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.26",
       "calculation": "pension_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model residual Previbank enrolment and applicable employer contributions from plan; test."
+      "remediation": "Declaration p. 58: 'cui possano aderire'; voluntary Previbank designation sets no contribution or fee rate in the signed texts."
     },
     {
       "id": "promotion_minimum_qd3_annual_3000",
       "institute": "promotion_minimum",
       "variant": "qd3_annual_3000",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 90 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 94 c. 3, signed PDF p. 227"
       },
       "discriminant": "qd3_annual_3000",
-      "rule": "ccnl/bancari-abi:promotion_minimum",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes",
       "calculation": "promotion_minimum",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Guarantee annual EUR 3000 rise for post-2007 promotion to QD3, with absorbable differential. Add an exact collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_minimum_annual_increase_and_next_minimum_absorption",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_no_element_when_the_table_already_exceeds_three_thousand",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_promotion_shortfall_at_the_cent_boundary",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step"
+      ],
+      "remediation": "Employer states prior pay and the remaining ex intesa 8 dicembre 2007 balance as an absorbable IndividualElement, with as_of at promotion. Divide the EUR 3,000 annual guarantee by 13; if the annual difference already reaches EUR 3,000 state no element. At a QD3 scatto absorb only EUR 109.61 - EUR 49.54 = EUR 60.07, the difference from QD2, not the whole QD3 step; employer states the updated balance. Future minimo increases absorb the balance automatically."
     },
     {
       "id": "relocation_allowance_area_family",
@@ -1670,11 +1734,14 @@
         "section": "Art. 119 comma 5"
       },
       "discriminant": "area_family",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay family relocation per diem 15-30 days plus 60% per dependent. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[family-minimum]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_a_moving_partner_is_paid_at_the_stated_family_diaria"
+      ],
+      "remediation": "TravelAllowanceEvent.dependent_children or daily_amount states family; employer checks 15-30 days and actual moving household."
     },
     {
       "id": "relocation_allowance_area_rent_difference",
@@ -1685,11 +1752,13 @@
         "section": "Art. 119 commi 6-7"
       },
       "discriminant": "area_rent_difference",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "ccnl/bancari-abi:BonusEvent.amount (employer-stated)",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay rent differential for five years reducing from third year. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_documented_first_year_rent_difference_is_stated_by_employer"
+      ],
+      "remediation": "BonusEvent.amount=300 first-year: employer checks leases and reduces pro rata from year 3; year-3 reduction untested."
     },
     {
       "id": "relocation_allowance_area_settlement_diaria",
@@ -1700,11 +1769,14 @@
         "section": "Art. 115 comma 5"
       },
       "discriminant": "area_settlement_diaria",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 3-day minimum solo or 15-30 days with family, plus 60% per moving dependant. Add an exact collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[solo-minimum]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[family-two-dependants]"
+      ],
+      "remediation": "TravelAllowanceEvent.days states 3 or 30; the min 3/15 and usual max 30 are employer-checked, not enforced."
     },
     {
       "id": "relocation_allowance_area_single",
@@ -1715,11 +1787,13 @@
         "section": "Art. 119 comma 5"
       },
       "discriminant": "area_single",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay relocation per diem minimum three days plus reimburse moving expenses. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[solo-minimum]"
+      ],
+      "remediation": "TravelAllowanceEvent.days=3 pays EUR 238.20; employer certifies move and actual days beyond the 3-day minimum."
     },
     {
       "id": "relocation_allowance_areas_post_termination",
@@ -1741,15 +1815,18 @@
       "institute": "relocation_allowance",
       "variant": "quadri_family",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 97 comma 9"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_family",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay four/five reference months for family move, plus travel and allowance. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_quadri_post_termination",
@@ -1771,15 +1848,20 @@
       "institute": "relocation_allowance",
       "variant": "quadri_salary_percentage",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 93 comma 10, QD relocation reference monthly salary"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_salary_percentage",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate QD transfer lump base at QD1/2 85.09% stipendio, QD3/QD4 89% stipendio plus eligible 86.96% legacy personal component and increments excluding restructuring amount; test grades."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-far]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_quadri_settlement_diaria",
@@ -1790,11 +1872,14 @@
         "section": "2019 Art. 93 comma 4, QD move settlement and family per diem"
       },
       "discriminant": "quadri_settlement_diaria",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance.by_category.quadro",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay Annex 7 daily settlement allowance up to normally 60 days for solo QD / 120 days with dependants, plus 60% daily allowance per relocated dependant for moving time; test dates and category."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-settlement]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]"
+      ],
+      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; the annual cap and separated move days are not enforced."
     },
     {
       "id": "relocation_allowance_quadri_short_notice",
@@ -1805,41 +1890,51 @@
         "section": "Art. 93 comma 3"
       },
       "discriminant": "quadri_short_notice",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "ccnl/bancari-abi:BonusEvent.amount (employer-stated)",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay daily mission allowance for each day of missing 30/45-day transfer notice. Add an exact collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_missing_quadri_transfer_notice_pays_the_daily_allowance[10-1470.30]"
+      ],
+      "remediation": "BonusEvent.amount=1470.30 for ten missing QD calendar days; employer checks required 30/45-day notice and city."
     },
     {
       "id": "relocation_allowance_quadri_single",
       "institute": "relocation_allowance",
       "variant": "quadri_single",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 97 comma 9"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_single",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 1.5/two reference months for single move at distance threshold. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_quadri_single_or_family_lump",
       "institute": "relocation_allowance",
       "variant": "quadri_single_or_family_lump",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 93 comma 9"
+        "document_id": "cnel-221747",
+        "section": "Art. 97 cc. 9-10, signed PDF pp. 235-236"
       },
       "discriminant": "quadri_single_or_family_lump",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay QD transfer lump 1.5/2 monthly pay solo or 4/5 with family, distance >100 km determines higher amount. Add collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[solo-far]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-near]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_quadro_move_lump_text.py::test_the_employer_stated_quadro_move_lump[family-far]"
+      ],
+      "remediation": "BonusEvent amount is employer-stated; distance >100 km, moving family, next-month personal elements and expenses are not checked."
     },
     {
       "id": "relocation_allowance_short_notice_quadri",
@@ -1850,11 +1945,13 @@
         "section": "Art. 97 comma 3"
       },
       "discriminant": "short_notice_quadri",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "ccnl/bancari-abi:BonusEvent.amount (employer-stated)",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay per diem for missing days of 30/45-day required transfer warning. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_missing_quadri_transfer_notice_pays_the_daily_allowance[15-2205.45]"
+      ],
+      "remediation": "BonusEvent.amount=2205.45 for 15 missing QD days; employer checks family status and the 30/45-day minimum."
     },
     {
       "id": "risk_allowance_absence_over_month",
@@ -1949,15 +2046,23 @@
       "institute": "risk_allowance",
       "variant": "part_time",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 38 comma 13"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 cc. 12-13, signed PDF p. 97"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/bancari-abi:risk_allowance",
-      "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate risk allowance by actual exposure with minimum 2/5 daily amount. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.daily_presence_allowances[CASH_*_DUTY]",
+      "calculation": "per employer-certified cash-desk day: monthly cash allowance / 30 x max(desk hours / scheduled day hours, 2/5), zero if no cash duty",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[1-1.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[3-1.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[4-2.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-4.22]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[0-0.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
+      ],
+      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay."
     },
     {
       "id": "role_allowance_company_key_role",
@@ -1974,37 +2079,40 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_the_agreed_monthly_element_is_paid[company_key_role-120]"
       ],
-      "remediation": "Signed coordinated text PDF p. 224: Art. 91 c. 6: \"organizzazione, nonché i relativi nuovi ruoli chiave cor-\". Employment.individual_elements IndividualElement(code=\"company_key_role\") pays the stated EUR 120 monthly company role allowance; assignment and any retained allowance under c. 7 are separate eligibility facts."
+      "remediation": "Art. 91(6): EUR 120 IndividualElement pays the assigned key role; assignment is employer-certified."
     },
     {
       "id": "role_allowance_qd3_pre_2008_legacy",
       "institute": "role_allowance",
       "variant": "qd3_pre_2008_legacy",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 90 transitory rule, pre-2008 QD2 to QD3 promotion"
+        "document_id": "cnel-221747",
+        "section": "Art. 94 transitory rule, signed PDF p. 228"
       },
       "discriminant": "qd3_pre_2008_legacy",
-      "rule": "ccnl/bancari-abi:role_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "role_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Obtain 2005 CCNL Art. 76(3), identify QD2-to-QD3 promotions through 31 Dec 2007 and calculate preserved 1999 agreement allowance separately from post-2007 EUR 3000 minimum; test cohort."
+      "remediation": "Art. 94 p. 228: 'resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'; 2005 art. 76(3) is absent; caller states vested amount."
     },
     {
       "id": "role_allowance_qd3_promotion",
       "institute": "role_allowance",
       "variant": "qd3_promotion",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 94 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 94 c. 3, signed PDF p. 227"
       },
       "discriminant": "qd3_promotion",
-      "rule": "ccnl/bancari-abi:role_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes",
       "calculation": "role_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Guarantee annual EUR 3000 rise when promoting QD2 to QD3, absorbable. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_minimum_annual_increase_and_next_minimum_absorption",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_qd3_step_absorbs_only_the_difference_from_the_qd2_step"
+      ],
+      "remediation": "Employer states the ex intesa 8 dicembre 2007 allowance as an absorbable IndividualElement; no automatic role allowance or prior-pay inference. At a QD3 scatto employer reduces it by the difference EUR 109.61 - EUR 49.54 = EUR 60.07 against the QD2 scatto only; later minimi absorb it through as_of."
     },
     {
       "id": "role_allowance_retained_quadri",
@@ -2021,7 +2129,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 91 withdrawn key role-retained_key_role-120-True]"
       ],
-      "remediation": "Signed Art. 91 c. 7, signed PDF p. 224: \"in caso di revoca dell’incarico cui è correlata l‘indennità stessa, un importo corrispondente sotto forma di assegno ad personam riassorbibile\". Transformation: IndividualElement monthly=120 absorbable=True records the former role allowance after the employer verifies twelve months and revocation. Absorption against national minimum changes is automatic; absorption against scatti remains untested. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 91 c. 7: IndividualElement monthly=120 absorbable=True records the former role allowance after the employer verifies twelve months and revocation."
     },
     {
       "id": "saturday_work_day_guard_flat",
@@ -2036,9 +2144,10 @@
       "calculation": "saturday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[saturday-guard]"
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_the_daytime_duty_allowances[saturday-guard]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_annex_three_duties_text.py::test_a_long_saturday_guard_turn_is_refused"
       ],
-      "remediation": "Employer states qualifying duty through event.service and one actual turn via shifts=1; the test does not check the schedule or companion time-bank credit."
+      "remediation": "Art. 117(11,15), p. 277: each guard turn is limited to 8.5 hours; companion rest and other duties still require employer certification."
     },
     {
       "id": "saturday_work_tourist_branch",
@@ -2049,11 +2158,13 @@
         "section": "Art. 108 comma 8"
       },
       "discriminant": "tourist_branch",
-      "rule": "ccnl/bancari-abi:saturday_work",
-      "calculation": "saturday_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay Annex 3 Saturday premium for tourist/commercial branches. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.supplement_bands",
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_tourist_saturday_text.py::test_a_tourist_branch_consultant_working_on_saturday"
+      ],
+      "remediation": "Art. 108(8): the employer certifies tourist-branch assignment; the EUR 18.42 scenario does not test the prohibition on stacking shift pay."
     },
     {
       "id": "scholarship_dependent_student",
@@ -2104,9 +2215,11 @@
       "discriminant": "abi_1994_automatismi",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute inherited ABI automatic grade/allowance by pre/post-1994 cohort, level and promotion absorption; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_lire_allowance",
@@ -2119,9 +2232,11 @@
       "discriminant": "abi_1994_lire_allowance",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute preserved category-specific lire legacy allowance amounts and conversion/absorption for eligible employees; test each eligible cohort."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_pre_cohort",
@@ -2134,9 +2249,11 @@
       "discriminant": "abi_1994_pre_cohort",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply surviving 1994 ABI cohort-specific automatic promotion or equivalent monthly allowance, including absorption; add legacy cohort regression tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_rating_requirement",
@@ -2149,9 +2266,11 @@
       "discriminant": "abi_1994_rating_requirement",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Enforce three-year rating qualification, voluntary unpaid absence exclusion, and effective month for ABI 1994 automatic benefits; test qualifying/nonqualifying cases."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_abi_1994_ten_year_allowance",
@@ -2164,9 +2283,11 @@
       "discriminant": "abi_1994_ten_year_allowance",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate protected ABI 1994 10-year allowance for 3rd area levels 2/3 and legacy conditions; test historical qualifying cohort and absorption."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_acri_annual_differences",
@@ -2179,9 +2300,11 @@
       "discriminant": "acri_annual_differences",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply grandfathered ACRI annual differences of EUR 154.10 vice-head, 149.70 subalterni, 61.64 operai, 70.44 other ausiliari in thirteenth month to workers in service at 11 July 1999; add cohort and profile tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_the_four_printed_acri_annual_differences_are_paid_once[154.10]"
+      ],
+      "remediation": "BonusEvent.amount is employer-stated after checking the pre-11 July 1999 ACRI category; the four printed annual rates are tested."
     },
     {
       "id": "seniority_acri_ausiliari_legacy",
@@ -2194,9 +2317,11 @@
       "discriminant": "acri_ausiliari_legacy",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute inherited ACRI auxiliary worker 7/14 year allowances and historic conversion, cohort eligibility and promotions; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_acri_impiegati_legacy",
@@ -2209,9 +2334,11 @@
       "discriminant": "acri_impiegati_legacy",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute grandfathered ACRI impiegati 1994 legacy automatic promotions and 14-month tenure allowance, with cohort and qualification; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_acri_subalterni_legacy",
@@ -2224,9 +2351,11 @@
       "discriminant": "acri_subalterni_legacy",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute grandfathered ACRI subalterni 7/14 year allowances, promotions and absorption by company rules; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_legacy_inputs_text.py::test_a_preserved_1994_automatic_amount_is_stated_by_the_employer"
+      ],
+      "remediation": "IndividualElement.monthly is employer-stated: 1994 vesting, cohort, evaluation and prior absorption are not in the signed 2025 text."
     },
     {
       "id": "seniority_apprentice_half",
@@ -2239,9 +2368,11 @@
       "discriminant": "apprentice_half",
       "rule": "ccnl/bancari-abi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 5, signed PDF p. 86: \"limitatamente alla metà, per la maturazione degli scatti di anzianità e degli automatismi\". At conversion, count half apprentice service toward steps; no test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_apprentice_credit_text.py::test_half_of_a_completed_apprenticeship_counts_towards_the_first_step"
+      ],
+      "remediation": "Art. 36(5), p. 86: SeniorityFact.apprenticeship_months 36 adds 18 to 30 regular months and EUR 49.54; fraction-of-month credit untested."
     },
     {
       "id": "seniority_increments_annex_table",
@@ -2299,15 +2430,19 @@
       "institute": "seniority_increments",
       "variant": "on_promotion",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 107"
+        "document_id": "cnel-221747",
+        "section": "Art. 107 cc. 1-5, signed PDF pp. 253-254"
       },
       "discriminant": "on_promotion",
-      "rule": "ccnl/bancari-abi:seniority_increments",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Transfer increments across grades preserving count or nearest amount. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_first_paragraph_keeps_the_number_at_new_rates",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[3-1-4714.10-4714.10-207.61]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]"
+      ],
+      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto."
     },
     {
       "id": "seniority_increments_quadri",
@@ -2348,15 +2483,17 @@
       "institute": "seniority",
       "variant": "transition_credit",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 1"
+        "document_id": "cnel-221747",
+        "section": "Appendix 1, signed PDF p. 334"
       },
       "discriminant": "transition_credit",
-      "rule": "ccnl/bancari-abi:seniority",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.seniority_increments",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Credit full tenure in transitioning companies for increments, sickness and leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_abi_transition_text.py::test_original_hire_date_counts_before_the_company_adopts_abi"
+      ],
+      "remediation": "Appendix 1, p. 334: employer supplies original hire date and transition agreement; EUR 49.54 step passes; leave and sickness tenure untested."
     },
     {
       "id": "shift_work_annex_daytime",
@@ -2420,11 +2557,13 @@
         "section": "Art. 36 comma 6"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/bancari-abi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up apprentice sickness/injury to full pay for 6 months continuous or 8 months aggregate. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_apprentice_sickness_text.py::test_an_apprentice_keeps_full_pay_for_six_months"
+      ],
+      "remediation": "Art. 36(6), p. 86: eight-month aggregate sickness option and pay on injury remain untested; six-month single illness is paid."
     },
     {
       "id": "sickness_dialysis_days_excluded",
@@ -2516,30 +2655,34 @@
       "institute": "sickness",
       "variant": "statutory_last_episode",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 chiarimento"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 3, signed PDF p. 172"
       },
       "discriminant": "statutory_last_episode",
-      "rule": "ccnl/bancari-abi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules.last_period_minimum",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply statutory minimum to last sickness episode even in aggregate comporto. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_last_illness_text.py::test_last_episode_keeps_the_statutory_minimum_after_rolling_comporto"
+      ],
+      "remediation": "Art. 66(3), p. 172: 30 full and 60 half-pay days at under 10 years pass; a real multi-episode ledger remains untested."
     },
     {
       "id": "sickness_unpaid_extension",
       "institute": "sickness",
       "variant": "unpaid_extension",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 66 comma 12"
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 12, signed PDF p. 174"
       },
       "discriminant": "unpaid_extension",
-      "rule": "ccnl/bancari-abi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model post-comporto unpaid absence, five-year 12-month aggregate and 24-month oncology exception; test separately from family leave."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_last_illness_text.py::test_a_month_of_requested_post_comporto_leave_has_no_wages"
+      ],
+      "remediation": "Art. 66(12), p. 174: firm certifies the request, 8-month spell, 12 months in five years and 24-month oncology cap; not enforced."
     },
     {
       "id": "solidarity_contribution_ten_euro_2023",
@@ -2550,11 +2693,13 @@
         "section": "Renewal art. 22 cc. 2-3, signed PDF p. 46"
       },
       "discriminant": "ten_euro_2023",
-      "rule": "ccnl/bancari-abi:solidarity_contribution",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.health_funds",
       "calculation": "solidarity_contribution",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed renewal art. 22 cc. 2-3, PDF p. 46: \"a far tempo dall'anno 2023, il contributo dei dipendenti è fissato nella misura di 10 (dieci) euro annui da trattenere sull'importo della tredicesima mensilità\"; \"salvo diversa volontà che la lavoratrice/lavoratore potrà manifestare in ogni momento tramite specifica comunicazione.\" Deduct EUR 10 at the thirteenth by default until the worker communicates opt-out; the employer matches EUR 10 per contributing employee. Still absent: optional worker instruction, withholding at the thirteenth and employer matching calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_prosolidar_text.py::test_annual_match_is_withheld_only_in_december_unless_worker_opts_out"
+      ],
+      "remediation": "Renewal art. 22(2-3), p. 46: EUR 10 withheld in the December payroll paying the thirteenth; EUR 10 employer match, with explicit worker opt-out."
     },
     {
       "id": "solidarity_fund_employee_contribution",
@@ -2579,14 +2724,16 @@
       "variant": "employer_additional_contribution",
       "source": {
         "document_id": "cnel-173022",
-        "section": "Art. 6 Finanziamento c. 1, signed renewal PDF p. 14"
+        "section": "Renewal art. 6 c. 1(b), signed PDF p. 14"
       },
       "discriminant": "employer_additional_contribution",
-      "rule": "ccnl/bancari-abi:solidarity_fund",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.solidarity_fund",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed renewal art. 6 c. 1, PDF p. 14: \"un contributo addizionale, a carico del datore di lavoro, in caso di fruizione delle prestazioni di cui all'art. 5, comma 1, lettera a) punto 2 nella misura non inferiore all'1,5%\". Calculate employer additional minimum 1.5% on lost wages on qualifying suspension, confirm actual decree and collect a test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_additional_fund_text.py::test_qualifying_suspension_contribution_uses_lost_wages_not_salary"
+      ],
+      "remediation": "Renewal art. 6(1)(b), p. 14: a certified qualifying suspension supplies lost wages; the employer pays 1.5%, EUR 15 per EUR 1,000 lost."
     },
     {
       "id": "solidarity_fund_employer_ordinary_contribution",
@@ -2631,9 +2778,11 @@
       "discriminant": "generational_part_time",
       "rule": "ccnl/bancari-abi:solidarity_fund",
       "calculation": "solidarity_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pass through FOC supplement of 25% of earnings lost under intergenerational part-time for at most 36 months; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_generational_bridge_text.py::test_approved_half_time_generational_bridge_enters_gross"
+      ],
+      "remediation": "BonusEvent.amount=342.79 at 3A1 half-time: employer verifies FOC approval, pension cutoff and 36-month maximum before sending the event."
     },
     {
       "id": "study_leave_annual_20_hours",
@@ -2712,11 +2861,13 @@
         "section": "Art. 117 comma 12"
       },
       "discriminant": "guard_rest_30",
-      "rule": "ccnl/bancari-abi:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 30% hourly premium plus compensatory rest for eligible day guards on their weekly rest day; test separate from ordinary rest-day premiums."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_day_guard_rest_day_receives_thirty_percent_and_compensatory_rest"
+      ],
+      "remediation": "Art. 117(12): the employer certifies daytime-guardian duty and actually granted compensatory rest; these facts are not checked."
     },
     {
       "id": "sunday_holiday_holiday_30",
@@ -2761,11 +2912,13 @@
         "section": "Art. 115 comma 6"
       },
       "discriminant": "semiholiday_extra_30",
-      "rule": "ccnl/bancari-abi:sunday_holiday",
-      "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay extra semiholiday work beyond 5 hours at hourly +30% for guardians/shift staff. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_guard_rest_semiholiday_text.py::test_guard_extra_semiholiday_hours_are_paid_at_thirty_percent"
+      ],
+      "remediation": "Art. 115(6): employer certifies semiholiday and guardian or shift role; hours before the event must be stated and five-hour limit is not validated."
     },
     {
       "id": "sunday_holiday_sunday_nonrest_20",
@@ -2789,15 +2942,15 @@
       "institute": "supplementary_pension",
       "variant": "generational_extra",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 2"
+        "document_id": "cnel-221747",
+        "section": "Appendix 2, signed PDF p. 336"
       },
       "discriminant": "generational_extra",
       "rule": "ccnl/bancari-abi:supplementary_pension",
-      "calculation": "supplementary_pension",
-      "state": "absent",
+      "calculation": "Enterprise pension uplift only if separately adopted; no national employer deduction or payment is due.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Conditional enterprise agreement 1% employer supplementary pension uplift for eligible cohort; require company agreement input and test."
+      "remediation": "Appendix 2, p. 336: \"Le Parti nazionali invitano le Fonti istitutive aziendali\"; an invitation, not a binding national 1% uplift."
     },
     {
       "id": "temporary_assignment_quadri_level_pay",
@@ -2814,7 +2967,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_abi_substitution_text.py::test_a_quadro_substitute_receives_the_assigned_qd3_rate"
       ],
-      "remediation": "Signed Art. 106 cc. 1-3, signed PDF p. 252: \"deve essere corrisposto per il periodo della sostituzione, fino all’attribuzione del livello o al rientro dell’assente\". Transformation: Caller-supplied MonthSegment QD3 pays seven April weekdays at the higher table, EUR 137.26 above QD2. Vesting after five or six months is not inferred by this short assignment. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76."
+      "remediation": "Art. 106 cc. 1-3: Caller-supplied MonthSegment QD3 pays seven April weekdays at the higher table, EUR 137.26 above QD2."
     },
     {
       "id": "termination_bonus_justified_employee",
@@ -2825,41 +2978,44 @@
         "section": "Art. 88 c. 4, signed PDF p. 217"
       },
       "discriminant": "justified_employee",
-      "rule": "ccnl/bancari-abi:termination_bonus",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed Art. 88 c. 4, PDF p. 217: \"con anzianità fino a 10 anni di effettivo servizio 4\". Four monthly salaries up to ten years, six after, plus employer-scale notice indemnity when the worker resigns with just cause; unimplemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[up-to-ten-years]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_justified_resignation_text.py::test_justified_worker_resignation_adds_the_signed_months[over-ten-years]"
+      ],
+      "remediation": "Employer states BonusEvent amount; notice indemnity in addition, eligibility and ten-year service boundary are not checked by this test."
     },
     {
       "id": "termination_notice_acri_1994_three_months",
       "institute": "termination_notice",
       "variant": "acri_1994_three_months",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "1994 ACRI art. 132"
+        "document_id": "cnel-221747",
+        "section": "Art. 87 c. 6, signed PDF p. 216"
       },
       "discriminant": "acri_1994_three_months",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Preserve ACRI 1994 three-month notice and death substitution for qualifying legacy workers; test cohort and event."
+      "remediation": "Art. 87(6) p. 216: 'continueranno a trovare applicazione' gli artt. 132 e 89; old text absent, employer must settle legacy notice."
     },
     {
       "id": "termination_notice_acri_1995_funzionari",
       "institute": "termination_notice",
       "variant": "acri_1995_funzionari",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "1995 ACRI art. 89"
+        "document_id": "cnel-221747",
+        "section": "Art. 87 c. 6, signed PDF p. 216"
       },
       "discriminant": "acri_1995_funzionari",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Preserve four-month ACRI 1995 notice for eligible funzionari and death substitution; test cohort and event."
+      "remediation": "Art. 87(6) p. 216: 'continueranno a trovare applicazione' gli artt. 132 e 89; old text absent, employer must settle legacy notice."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -2870,26 +3026,31 @@
         "section": "Art. 36 c. 8, signed PDF p. 90"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice.apprentice_end_months",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 8, signed PDF p. 90: \"un preavviso di un mese, da riconoscersi tramite la corrispondente indennità sostitutiva\". Employer termination at apprenticeship end owes one month indemnity; no test yet."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_rows_text.py::test_employer_apprentice_end_owes_one_month"
+      ],
+      "remediation": "Art. 36(8), p. 90: employer withdrawal at training end pays one month instead of worked notice."
     },
     {
       "id": "termination_notice_death",
       "institute": "termination_notice",
       "variant": "death",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 87 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 87(5) p. 216; annex 6(4) p. 305"
       },
       "discriminant": "death",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay survivors substitute notice and salary through death month. Add variant-specific test."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "death notice from area, service and improved_company_pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_survivors_notice_by_area_service_and_improved_pension[QD3-4-False-5]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary"
+      ],
+      "remediation": "Art. 87(5), annex 6(4): recheck half-month QD steps beyond six years and improved-pension status on renewal."
     },
     {
       "id": "termination_notice_employer",
@@ -2924,75 +3085,88 @@
       "institute": "termination_notice",
       "variant": "employer_death",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 6 comma 4"
+        "document_id": "cnel-221747",
+        "section": "Art. 87(5) p. 216; annex 6(4) p. 305"
       },
       "discriminant": "employer_death",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute death-related notice compensation by level, tenure and improved pension provision."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "death notice from area, service and improved_company_pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_survivors_notice_by_area_service_and_improved_pension[QD3-4-False-5]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_death_notice_text.py::test_a_death_pays_survivors_three_months_in_addition_to_monthly_salary"
+      ],
+      "remediation": "Art. 87(5), annex 6(4): recheck half-month QD steps beyond six years and improved-pension status on renewal."
     },
     {
       "id": "termination_notice_employer_disability",
       "institute": "termination_notice",
       "variant": "employer_disability",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 6 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 86(a) p. 215; annex 6(1) p. 302"
       },
       "discriminant": "employer_disability",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute disability termination notice by area and tenure (2–8 monthly payments)."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "notice band by incapacity dismissal_ground and maximum/partial improved company pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_disability_notice_text.py::test_incapacity_notice_by_area_service_and_company_pension[3A1-8-partial-3]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_disability_notice_text.py::test_incapacity_without_company_pension_owes_two_months"
+      ],
+      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years."
     },
     {
       "id": "termination_notice_employer_pension",
       "institute": "termination_notice",
       "variant": "employer_pension",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 6 comma 1"
+        "document_id": "cnel-221747",
+        "section": "Art. 86(b) p. 215; annex 6(2) p. 303"
       },
       "discriminant": "employer_pension",
-      "rule": "ccnl/bancari-abi:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute notice for pension-eligible termination by level, improved pension provision and tenure."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
+      "calculation": "notice band by retirement dismissal_ground and improved_company_pension role",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_pension_notice_text.py::test_retirement_notice_depends_on_area_tenure_and_improved_pension[QD3-12-False-6]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_pension_notice_text.py::test_retirement_without_improved_pension_pays_four_months"
+      ],
+      "remediation": "Annex 6(2): retirement eligibility and improved company pension are certified by employer; revisit the 5/10-year boundaries on renewal."
     },
     {
       "id": "termination_notice_esodo_difference",
       "institute": "termination_notice",
       "variant": "esodo_difference",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 10 art. 10 comma 13"
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 10 cc. 12-14, signed PDF pp. 330-331"
       },
       "discriminant": "esodo_difference",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute employer lump sum excess of forgone notice over bridge allowance when worker waives notice; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_fund_waiver_difference_text.py::test_employer_stated_notice_excess_over_fund_allowances"
+      ],
+      "remediation": "Employer states BonusEvent for positive excess only; written waiver, total fund allowances and foregone notice are not checked."
     },
     {
       "id": "termination_notice_fund_waiver_difference",
       "institute": "termination_notice",
       "variant": "fund_waiver_difference",
       "source": {
-        "document_id": "accordo-rinnovo-abi-2023",
-        "section": "Art. 6 Fondo art. 10 comma 13"
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 10 cc. 12-14, signed PDF pp. 330-331"
       },
       "discriminant": "fund_waiver_difference",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate employer-paid positive difference between foregone notice indemnity and total extraordinary fund allowances when waiver is signed; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_fund_waiver_difference_text.py::test_employer_stated_notice_excess_over_fund_allowances"
+      ],
+      "remediation": "Employer states BonusEvent for positive excess only; written waiver, total fund allowances and foregone notice are not checked."
     },
     {
       "id": "termination_notice_legacy_workers",
@@ -3005,24 +3179,26 @@
       "discriminant": "legacy_workers",
       "rule": "ccnl/bancari-abi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Compare inherited 2015 notice for former first area/operative profiles against current annex6 and art100 transition; test."
+      "remediation": "Art. 87(6), PDF p. 216: \"in servizio alla data del 1° novembre 1999\"; 1994/1995 ACRI tables absent; employer states preserved personal terms for 2026."
     },
     {
       "id": "termination_notice_maternity_resignation_month_end",
       "institute": "termination_notice",
       "variant": "maternity_resignation_month_end",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 84 comma 3, resignation in dismissal-protected period"
+        "document_id": "cnel-221747",
+        "section": "Art. 88 c. 3, signed PDF p. 218"
       },
       "discriminant": "maternity_resignation_month_end",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice.protected_resignation_month_end",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "When the employee resigns in maternity dismissal-protected period on medical certification, pay through calendar month-end, separately from ordinary one-month resignation notice; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_rows_text.py::test_certified_protected_resignation_pays_to_month_end"
+      ],
+      "remediation": "Art. 88(3), p. 218: certified protected resignation pays the salary remaining to the calendar month end."
     },
     {
       "id": "termination_notice_paid_job_search",
@@ -3082,30 +3258,30 @@
       "institute": "termination_tfr",
       "variant": "acri_full_historical_basis",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 90 comma 5"
+        "document_id": "cnel-221747",
+        "section": "Art. 90 c. 5, signed PDF pp. 219-220"
       },
       "discriminant": "acri_full_historical_basis",
-      "rule": "ccnl/bancari-abi:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Obtain and implement complete 1994 ACRI Art. 45 TFR base for staff employed by 1 November 1999, not only transport and risk allowances; test grandfathered cohorts."
+      "remediation": "Art. 90(5) pp. 219-220: 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 1994 text absent, caller settles."
     },
     {
       "id": "termination_tfr_acri_transport_risk",
       "institute": "termination_tfr",
       "variant": "acri_transport_risk",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "1994 ACRI art. 45"
+        "document_id": "cnel-221747",
+        "section": "Art. 90 c. 5, signed PDF pp. 219-220"
       },
       "discriminant": "acri_transport_risk",
-      "rule": "ccnl/bancari-abi:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Include inherited ACRI transport contribution and risk indemnity in TFR where grandfathered; test."
+      "remediation": "Art. 90(5) pp. 219-220: 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 1994 base absent, caller settles."
     },
     {
       "id": "termination_tfr_areas",
@@ -3118,84 +3294,98 @@
       "discriminant": "areas",
       "rule": "ccnl/bancari-abi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate TFR on listed area-staff compensation, excluding expenses and exceptional pay. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_tfr_basis_text.py::test_the_ordinary_2026_tfr_base_is_the_full_monthly_stipendio[3A1-2742.34-189.43]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_tfr_basis_text.py::test_continuous_pay_enters_the_tfr[3A1]"
+      ],
+      "remediation": "Art. 90(2), p. 219: EUR 135 continuous pay is tested; individually excluded expenses and each listed allowance are not yet checked."
     },
     {
       "id": "termination_tfr_full_base_from_july_2023",
       "institute": "termination_tfr",
       "variant": "full_base_from_july_2023",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 21"
+        "document_id": "cnel-221747",
+        "section": "Art. 90 transitory rule, signed PDF p. 220"
       },
       "discriminant": "full_base_from_july_2023",
-      "rule": "ccnl/bancari-abi:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Stop temporary limited TFR base after June 2023; compute full contractual base from July 2023 and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_tfr_basis_text.py::test_the_ordinary_2026_tfr_base_is_the_full_monthly_stipendio[3A1-2742.34-189.43]"
+      ],
+      "remediation": "2023 July-November retroactive TFR recalculation remains untested; March 2026 3A1 accrues EUR 189.43."
     },
     {
       "id": "termination_tfr_pension_contributions_excluded",
       "institute": "termination_tfr",
       "variant": "pension_contributions_excluded",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 5"
+        "document_id": "cnel-221747",
+        "section": "Appendice n. 5, signed PDF p. 362"
       },
       "discriminant": "pension_contributions_excluded",
       "rule": "ccnl/bancari-abi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude employer pension contributions from TFR base and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_pension_exclusion_text.py::test_employer_pension_funding_does_not_increase_the_tfr_base"
+      ],
+      "remediation": "Appendix 5, p. 362: \"escludere dalla base di calcolo del TFR i contributi versati dalle imprese\"; employer-only fund event leaves TFR unchanged."
     },
     {
       "id": "termination_tfr_quadri",
       "institute": "termination_tfr",
       "variant": "quadri",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 90 comma 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 90 cc. 3-4, signed PDF p. 219"
       },
       "discriminant": "quadri",
-      "rule": "ccnl/bancari-abi:termination_tfr",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels.base_salary",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate quadri TFR on all continuous pay elements including risk allowance. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_tfr_basis_text.py::test_the_ordinary_2026_tfr_base_is_the_full_monthly_stipendio[QD3-4396.88-303.70]",
+        "tests/knowledge/ccnl_engine/termination/test_abi_tfr_basis_text.py::test_continuous_pay_enters_the_tfr[QD3]"
+      ],
+      "remediation": "QD3 risk indemnity and real expense reimbursements are not tested; EUR 4,396.88 stipendio accrues EUR 303.70 TFR in March 2026."
     },
     {
       "id": "termination_tfr_violence_leave_accrual",
       "institute": "termination_tfr",
       "variant": "violence_leave_accrual",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 388"
+        "document_id": "cnel-221747",
+        "section": "Appendix 13, signed PDF p. 411"
       },
       "discriminant": "violence_leave_accrual",
       "rule": "ccnl/bancari-abi:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue TFR, leave, thirteenth and bonus during violence leave. Collect a variant-specific test."
+      "calculation": "The protected absence keeps the EUR 2742.34 monthly TFR base; deduct 0.5% only on the actual EUR 2247 employer IVS base.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_violence_accrual_text.py::test_five_certified_days_preserve_the_ordinary_tfr_quota"
+      ],
+      "remediation": "Appendix 13 p. 411: five protected days give EUR 191.90, not EUR 189.43, because actual employer IVS drops by EUR 495."
     },
     {
       "id": "thirteenth_month_acri_1999_components",
       "institute": "thirteenth_month",
       "variant": "acri_1999_components",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 50 comma 4, ACRI legacy percentage and flat daily allowances"
+        "document_id": "cnel-221747",
+        "section": "Art. 51 c. 4, signed PDF p. 129"
       },
       "discriminant": "acri_1999_components",
-      "rule": "ccnl/bancari-abi:thirteenth_month",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.commission_levels",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "For ACRI employees in service on 1 November 1999 include last-twelve-month average percentage pay and 40% of flat periodic mission allowances in thirteenth pay; add cohort/amount tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_acri_thirteenth_text.py::test_legacy_percentage_and_flat_mission_join_only_eligible_thirteenth"
+      ],
+      "remediation": "Art. 51(4), p. 129: certified 1999 ACRI cohort takes the December-to-November percentage average plus 40% of flat monthly missions in the thirteenth."
     },
     {
       "id": "thirteenth_month_all",
@@ -3236,30 +3426,32 @@
       "institute": "time_bank",
       "variant": "exit_absence_cashout",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 110 comma 10, banked hours upon prolonged absence or termination"
+        "document_id": "cnel-221747",
+        "section": "Art. 114 c. 10, signed PDF p. 270"
       },
       "discriminant": "exit_absence_cashout",
       "rule": "ccnl/bancari-abi:time_bank",
       "calculation": "time_bank",
-      "state": "absent",
+      "state": "implemented",
       "scenarios": [],
-      "remediation": "Pay overtime compensation for accrued unclaimed banked hours on termination or permit the worker to elect cash after qualifying prolonged absence; test both paths and expiration thresholds."
+      "remediation": "Art. 114(10), p. 270: unspent hours pay at the overtime rate on exit or certified elective prolonged absence."
     },
     {
       "id": "time_bank_part_time_supplementary_choice",
       "institute": "time_bank",
       "variant": "part_time_supplementary_choice",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 37(2)(e), optional supplementary-hour recovery"
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 16(e), signed PDF p. 99"
       },
       "discriminant": "part_time_supplementary_choice",
-      "rule": "ccnl/bancari-abi:time_bank",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bank_share",
       "calculation": "time_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Offer part-time staff recovery time in lieu of supplementary-hour cash pay, crediting equivalent hours to time bank; test worker election and no double pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_time_bank_choice_text.py::test_worker_election_replaces_supplementary_cash_with_two_hours_rest"
+      ],
+      "remediation": "Art. 38(16)(e), pp. 99-100: two supplementary hours elected for rest bank two hours and pay EUR 0 instead of EUR 26.76."
     },
     {
       "id": "training_paid_hours",
@@ -3306,9 +3498,11 @@
       "discriminant": "extra_thirteen_hours",
       "rule": "ccnl/bancari-abi:training_pay",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed Art. 80 c. 3, PDF p. 201: \"un ulteriore “pacchetto” di 26 ore annuali, di cui 13 retribuite {8 fino al 31 dicembre 2023)\". The 2024+ 26-hour package has 13 paid hours during work and 13 unpaid hours outside normal working time; the paid half still needs a wage-preservation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_study_training_text.py::test_thirteen_extra_training_hours_inside_the_shift_are_paid"
+      ],
+      "remediation": "Art. 80(3), p. 201: EUR 40.15 for 3 hours is retained; firm verifies the 13-hour annual cap; 13 unpaid hours outside shifts are not tested."
     },
     {
       "id": "training_pay_part_time_excess_hours",
@@ -3340,7 +3534,7 @@
       "calculation": "training",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed art. 80 c. 3, PDF p. 201: \"le residue 13 non retribuite (18 fino al 31 dicembre 2023), da svolgere fuori dal normale orario di lavoro\". These unpaid training hours are expressly outside the ordinary schedule: they neither add wages nor deduct an ordinary scheduled hour; no payroll calculation is applicable. The separate 13 paid training hours during the schedule remain open under training_pay_extra_thirteen_hours."
+      "remediation": "Art. 80(3), p. 201: 13 training hours outside the schedule are unpaid; no ordinary wages are deducted."
     },
     {
       "id": "transport_allowance_city_over_200000",
@@ -3386,11 +3580,14 @@
         "section": "Art. 78 comma 6"
       },
       "discriminant": "extended_areas",
-      "rule": "ccnl/bancari-abi:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance.long_mission_discount",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reduce extended assignment per diem 15% from day 31 for area personnel. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_extended_mission_text.py::test_extended_mission_discounts_only_after_written_notice[1e2A-62.75-53.34]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_extended_mission_text.py::test_extended_mission_discounts_only_after_written_notice[3A1-79.40-67.49]"
+      ],
+      "remediation": "Art. 78(6-7): 15% computed; TravelAllowanceEvent.mission_over_month is caller-certified. Day 31/46 and written notice are not checked."
     },
     {
       "id": "travel_allowance_extended_quadri",
@@ -3401,11 +3598,13 @@
         "section": "Art. 78 comma 7"
       },
       "discriminant": "extended_quadri",
-      "rule": "ccnl/bancari-abi:travel_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance.long_mission_discount",
       "calculation": "travel_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reduce quadri per diem after long mission and required written notice. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_extended_mission_text.py::test_extended_mission_discounts_only_after_written_notice[QD1-133.67-113.62]"
+      ],
+      "remediation": "Art. 78(6-7): 15% computed; TravelAllowanceEvent.mission_over_month is caller-certified. Day 31/46 and written notice are not checked."
     },
     {
       "id": "travel_allowance_foreign",
@@ -3438,9 +3637,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[3A1-79.40]",
-        "tests/knowledge/ccnl_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[QD1-133.66]"
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[QD1-133.67]"
       ],
-      "remediation": "Annex 7 p. 306: EUR 79.40 third area; QD EUR 133.665 printed vs stored EUR 133.66; location and art. 78 restrictions require caller facts."
+      "remediation": "Annex 7 p. 306: QD EUR 133.665 rounds half-up to EUR 133.67 (EUR 0.01/day over half-even); employer states larger-town rate."
     },
     {
       "id": "travel_allowance_italy_city_level",
@@ -3465,15 +3664,15 @@
       "institute": "travel_allowance",
       "variant": "legacy_first_area",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "2015 ABI allegato 7"
+        "document_id": "cnel-221747",
+        "section": "Art. 100 norma di raccordo cc. 1, 5, signed PDF p. 243"
       },
       "discriminant": "legacy_first_area",
       "rule": "ccnl/bancari-abi:travel_allowance",
       "calculation": "travel_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Determine whether pre-2020 first-area grandfathering retains city-class EUR 58.88–76.53; add eligibility and tests if applicable."
+      "remediation": "Art. 100(1,5), pp. 243-244: \"a far tempo dal 1°gennaio 2020, di unificare la 1a e la 2a area professionale\"; first-area classification last possible 31 December 2019. Only former 2a area level 3 retains old annex 7."
     },
     {
       "id": "underground_allowance_annex_amount",
@@ -3589,15 +3788,15 @@
       "institute": "wage_bridge",
       "variant": "expired_ccnl",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "Art. 8"
+        "document_id": "cnel-221747",
+        "section": "Arts. 7 c. 5 and 8 c. 1, signed PDF pp. 18, 20"
       },
       "discriminant": "expired_ccnl",
-      "rule": "ccnl/bancari-abi:wage_bridge",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#coverage.notes.22",
       "calculation": "wage_bridge",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Determine whether no renewal after March 2026 triggers 30% projected inflation on salary after three months; implement conditional bridge and cease on renewal; test."
+      "remediation": "Arts. 7-8 pp. 18, 20: 'è condizionata l'applicazione del meccanismo'; no signed forecast or confirmation of conditions. No guessed bridge."
     },
     {
       "id": "wage_bridge_generational_25",
@@ -3610,9 +3809,11 @@
       "discriminant": "generational_25",
       "rule": "ccnl/bancari-abi:wage_bridge",
       "calculation": "wage_bridge",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 35 c. 28, signed PDF p. 77: \"tramite il datore di lavoro, alla lavoratrice/lavoratore interessato da una riduzione dell’orario di lavoro, un importo pari al 25% della retribuzione persa\". Compute the FOC-backed 25% of lost pay during an eligible generational reduced schedule, up to 36 months."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_abi_generational_bridge_text.py::test_approved_half_time_generational_bridge_enters_gross"
+      ],
+      "remediation": "BonusEvent.amount=342.79 at 3A1 half-time: employer verifies FOC approval, pension cutoff and 36-month maximum before sending the event."
     },
     {
       "id": "wage_deduction_cash_deficit",
@@ -3623,11 +3824,11 @@
         "section": "Art. 43 c. 4, signed PDF p. 115"
       },
       "discriminant": "cash_deficit",
-      "rule": "ccnl/bancari-abi:wage_deduction",
-      "calculation": "wage_deduction",
-      "state": "absent",
+      "rule": "Art. 43 c. 4, signed PDF p. 115: reimbursement after a hearing, not a payroll deduction",
+      "calculation": "not_applicable: a separate reimbursement assessed by the firm after hearing the worker",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Signed art. 43 c. 4, PDF p. 115: 'Le deficienze di cassa devono essere rimborsate nel termine stabilito dall'impresa che, ciopo aver sentito Vinteressato, valuta i singoli casi' (OCR of the signed page). Requires evidence of an actual deficit, an employee hearing and an employer-set deadline; do not make an automatic deduction. No amount is specified by the national text."
+      "remediation": "Art. 43(4) p. 115: ‘devono essere rimborsate nel termine stabilito dall'impresa che, dopo aver sentito l'interessato’; no wage deduction."
     },
     {
       "id": "worker_category_complementary_post_1999",
@@ -3724,15 +3925,17 @@
       "institute": "working_time",
       "variant": "complementary_post_2012",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Art. 3"
+        "document_id": "cnel-221747",
+        "section": "Art. 3 c. 2, signed PDF p. 11"
       },
       "discriminant": "complementary_post_2012",
       "rule": "ccnl/bancari-abi:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement complementary employee 39h30 weekly schedule and annual reduction accrual; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_complementary_weekly_text.py::test_weekly_credit"
+      ],
+      "remediation": "Art. 3 c. 2, pp. 11-12: employer-certified reassigned complementary staff earn 2.5 ROL hours per week worked, in addition to the ordinary 7.4 annual hours; four weeks add 10 hours (EUR 133.82 at 3A1)."
     },
     {
       "id": "working_time_multiperiod",
@@ -3761,10 +3964,10 @@
       },
       "discriminant": "part_time_semifestive",
       "rule": "ccnl/bancari-abi:working_time",
-      "calculation": "working_time",
-      "state": "absent",
+      "calculation": "Only the agreed part-time shift end and five-hour attendance limit change. The employer schedules the shift; no additional pay or wage rate is due.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Prorate part-time semifestive hour reduction against full-time staff, preserve contracted entry time and cap daily work at five hours; test paid scheduling boundaries."
+      "remediation": "Art. 37(2)(a), p. 94: \"la durata della prestazione lavorativa non può eccedere le 5 ore nella giornata.\" Scheduling cap only; no extra pay."
     },
     {
       "id": "working_time_special_36h",
@@ -3775,11 +3978,13 @@
         "section": "Art. 108 comma 5"
       },
       "discriminant": "special_36h",
-      "rule": "ccnl/bancari-abi:working_time",
-      "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Set 36h for shifts, Sunday, 4x9, 6x6 or Mon afternoon-Sat morning. Add variant-specific test."
+      "rule": "src/ccnl_engine/employment/fact/inputs.py#WeeklyHours",
+      "calculation": "Employer states art. 108(5) 36-hour full-time schedule using Employment.weekly_hours and full_time_weekly_hours. OvertimeEvent.weekly_hours_before is 36 for the first extra hour; no schedule-specific allowance.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_special_36h_text.py::test_special_week_still_pays_the_full_stipendio_and_a_weekday_extra_hour"
+      ],
+      "remediation": "Art. 108(5-6), p. 255: 4 x 9 full-time and first extra hour tested; qualifying shift and Sunday schedules require employer certification."
     },
     {
       "id": "working_time_standard_37h",

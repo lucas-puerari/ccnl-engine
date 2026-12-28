@@ -36,6 +36,8 @@ class CommissionFacts:
             injury, maternity and gender-violence leave, the paid permits, the
             holidays on a Sunday and the residual leave; every institute of an
             operatore di vendita (protocol art. 15).
+        flat_mission_monthly: Monthly equivalent of flat mission payments
+            (ABI art. 51 c. 4, for the cohort in service in November 1999).
         year_average: Average of the current year, or of the shorter service:
             the tredicesima (art. 224).
         leave_amount: Commissions due for the ferie taken in the run, whole
@@ -51,6 +53,7 @@ class CommissionFacts:
 
     fixed_part: Decimal | None = None
     twelve_month_average: Decimal | None = None
+    flat_mission_monthly: Decimal | None = None
     year_average: Decimal | None = None
     leave_amount: Decimal | None = None
     notice_average: Decimal | None = None
