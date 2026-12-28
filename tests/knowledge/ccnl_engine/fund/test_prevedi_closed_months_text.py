@@ -131,7 +131,7 @@ def test_the_fourth_month_reads_the_hours_of_the_closed_runs() -> None:
     stated = _run(5, opening, earlier=(Decimal(160), Decimal(150), Decimal(168)))
     assert stated.period_net == may.period_net
     assert _contribution(stated) == Decimal(50)
-    assert may.closing_state.accrual.closed_months == ()
+    assert {m.ordinary_hours for m in may.closing_state.accrual.closed_months} == {None}
 
 
 def test_the_hours_the_caller_states_win_zero_included() -> None:
@@ -178,16 +178,19 @@ def test_a_hire_within_a_month_keeps_the_short_month_too() -> None:
 
 
 def test_only_a_wait_keeps_months() -> None:
-    """None for who paid the fund before, was hired earlier, or no clause."""
+    """No hours for who paid the fund before, was hired earlier, or no clause.
+
+    The month stays for the yearly overtime limit alone.
+    """
     kept = [
-        _chain(range(2, 3), **change).accrual.closed_months
+        [m.ordinary_hours for m in _chain(range(2, 3), **change).accrual.closed_months]
         for change in (
             {"before": True},
             {"hired": date(2025, 9, 30)},
             {"ccnl": "edilizia-pmi-confapi-aniem"},
         )
     ]
-    assert kept == [(), (), ()]
+    assert kept == [[None], [None], [None]]
 
 
 def test_an_adjustment_keeps_the_months_as_they_are() -> None:

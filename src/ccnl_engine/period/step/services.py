@@ -72,6 +72,7 @@ from ccnl_engine.sickness.month.validators import (
 )
 from ccnl_engine.variable_pay.commission.history.services import average_decisions
 from ccnl_engine.working_time.hourly.services import hourly_terms
+from ccnl_engine.working_time.overtime.year.services import year_hours_decisions
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -256,6 +257,7 @@ def run_decisions(
         + ivs_decision
         + accrual_decisions(ctx)
         + average_decisions(ctx)
+        + year_hours_decisions(ctx)
         + percentage_decisions(ctx)
         + contract_decisions_for_run(ctx, seniority_decision(ctx, run_seniority(ctx)))
         + ((pension,) if pension is not None else ())

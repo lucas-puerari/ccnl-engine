@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 
 from ccnl_engine.balance.competence.models import EmploymentAccrualState
-from ccnl_engine.balance.competence.month.models import ClosedMonth
+from ccnl_engine.balance.competence.month.models import ClosedMonth, ExtraHours
 from ccnl_engine.errors import InvalidInputError
 
 _MAY, _JUNE = date(2026, 5, 1), date(2026, 6, 1)
@@ -42,3 +42,20 @@ def test_the_state_wants_distinct_months_in_order(months: tuple[date, ...]) -> N
     assert caught.value.field == "EmploymentAccrualState.closed_months"
     ordered = tuple(sorted(set(closed), key=lambda m: m.month))
     assert EmploymentAccrualState(closed_months=ordered).closed_months == ordered
+
+
+@pytest.mark.parametrize("name", ["overtime", "weekday", "supplementary", "elastic"])
+def test_the_extra_hours_are_not_negative(name: str) -> None:
+    """The error names the hours."""
+    with pytest.raises(InvalidInputError) as caught:
+        ExtraHours(**{name: Decimal(-1)})
+    assert caught.value.field == f"ExtraHours.{name}"
+    assert caught.value.feature == "accrual_state"
+
+
+def test_the_extra_hours_of_a_month_have_their_type() -> None:
+    """A plain number is refused."""
+    with pytest.raises(InvalidInputError) as caught:
+        ClosedMonth(_MAY, extra_hours=Decimal(3))  # type: ignore[arg-type]
+    assert caught.value.field == "ClosedMonth.extra_hours"
+    assert caught.value.feature == "accrual_state"
