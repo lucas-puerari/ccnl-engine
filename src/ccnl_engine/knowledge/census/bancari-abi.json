@@ -11,11 +11,13 @@
         "section": "Art. 60 c. 2, signed PDF p. 153"
       },
       "discriminant": "areas",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules_by_level.3A4",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Signed art. 60 c. 2, PDF p. 153: \"22 giorni per le lavoratrici/lavoratori inquadrati nella 39 area professionale, 4° livello retributivo\". 3A4 still gets 20 rather than 22 days after the year of hire; no invented caller role may stand in for the existing level_code."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_ferie_text.py::test_area_3a4_earns_two_more_days_after_the_hire_year"
+      ],
+      "remediation": "First-year 3A4 and the calendar-year transition remain untested; after ten years the 3A4 rate is 25 days, not 22."
     },
     {
       "id": "annual_leave_employer_recall_expenses",
