@@ -3048,30 +3048,34 @@
       "institute": "termination_notice",
       "variant": "esodo_difference",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Allegato 10 art. 10 comma 13"
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 10 cc. 12-14, signed PDF pp. 330-331"
       },
       "discriminant": "esodo_difference",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute employer lump sum excess of forgone notice over bridge allowance when worker waives notice; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_fund_waiver_difference_text.py::test_employer_stated_notice_excess_over_fund_allowances"
+      ],
+      "remediation": "Employer states BonusEvent for positive excess only; written waiver, total fund allowances and foregone notice are not checked."
     },
     {
       "id": "termination_notice_fund_waiver_difference",
       "institute": "termination_notice",
       "variant": "fund_waiver_difference",
       "source": {
-        "document_id": "accordo-rinnovo-abi-2023",
-        "section": "Art. 6 Fondo art. 10 comma 13"
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 10 cc. 12-14, signed PDF pp. 330-331"
       },
       "discriminant": "fund_waiver_difference",
-      "rule": "ccnl/bancari-abi:termination_notice",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate employer-paid positive difference between foregone notice indemnity and total extraordinary fund allowances when waiver is signed; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_fund_waiver_difference_text.py::test_employer_stated_notice_excess_over_fund_allowances"
+      ],
+      "remediation": "Employer states BonusEvent for positive excess only; written waiver, total fund allowances and foregone notice are not checked."
     },
     {
       "id": "termination_notice_legacy_workers",
