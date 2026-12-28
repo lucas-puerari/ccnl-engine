@@ -42,6 +42,17 @@ def test_manual_dismissal_for_just_cause_has_no_notice_indemnity() -> None:
     assert decision(ordinary, "notice_indemnity_due").amount == Decimal("1776.35")
 
 
+def test_stone_dismissal_for_just_cause_has_no_notice_indemnity() -> None:
+    """The employer attests serious misconduct: zero instead of EUR 1861.94."""
+    worker = Leaver(
+        _ID, "5", date(2026, 1, 1), WorkerCategory.OPERAIO, subsector="lapidei"
+    )
+    for_cause = terminate(worker, date(2026, 3, 10), just_cause=True)
+    ordinary = terminate(worker, date(2026, 3, 10))
+    assert decision(for_cause, "notice_not_owed").amount == Decimal(0)
+    assert decision(ordinary, "notice_indemnity_due").amount == Decimal("1861.94")
+
+
 def test_wood_paid_notice_does_not_extend_tfr_service() -> None:
     """The April indemnity does not add April to the March TFR service."""
     worker = Leaver(

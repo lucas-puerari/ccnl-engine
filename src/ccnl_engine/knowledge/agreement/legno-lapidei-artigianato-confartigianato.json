@@ -3037,6 +3037,39 @@
           "The employer attests earned variable pay and serious misconduct before the run; an immediate dismissal for just cause owes no notice.",
           "The later stone notice text already excludes paid notice from TFR service; historical balances and in-kind equipment do not add current payroll wages."
         ]
+      },
+      {
+        "id": "2026-12-29-ai-wood-stone-perimeter-clauses",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2014 CCNL arts. 98-99 PDF pp. 73-74; 2024 renewal art. 99 p. 6; 2024 signed tables art. 44 pp. 2-3",
+        "checked": [
+          "census.termination_notice_stone_just_cause",
+          "census.una_tantum_2024",
+          "census.base_salary_wood_artisan_second_tranche_2025"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/cannata/LAPIDEI/2014_CcnlLegnoLapideiArtigiani.pdf",
+            "sha256": "d5b66672860a63bf6e51adacccf6030ea09ddabaa88fc036f08bbb3bfcbbd6ef"
+          },
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf",
+            "sha256": "823685b781c3906627f36b0812aa1b45cc1b0117c99f08236fedc6c27c30ed46"
+          },
+          {
+            "url": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
+            "sha256": "522008411b77b6454a180000f2fe5e49672a0054bcf50c13eaac4f8d66bea462"
+          }
+        ],
+        "findings": [
+          "Stone immediate dismissal on employer-attested grave misconduct pays no notice indemnity.",
+          "The later stone notice text does not repeat the recipient's waiver; paid notice does not add TFR service.",
+          "An employer-confirmed advance now reduces the 2024 one-off; the artisan wood January 2025 minima already match the signed table."
+        ]
       }
     ]
   },
@@ -4198,7 +4231,7 @@
             "section": "Nuovo art. 44 Salario Minimo Contrattuale Nazionale",
             "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 130 euro. L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024."
           },
-          "transformation": "EUR 130 is two EUR 65 payments in April and May 2024; apprentices receive 70%, EUR 45.50 each. Reduce for caller-stated military service, part-time and agreed work suspension. DECLARED READING: the 2022 renewal expires at the end of 2022, so the vacancy starts January 2023 and ends February 2024; any worked fraction counts as one month. One month earns EUR 4.64 of an installment. The signed 15 March tables p. 2 say the payment is excluded from TFR (OCR reads \"thin.\"); the engine excludes EUR 130 from the TFR base, equivalent to EUR 9.63 of TFR at a full-time level if included. The tables also direct payment on resignation or dismissal; advance a remaining installment on exit. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 130.00 at a full level; the run has no one-off prior-payment input.",
+          "transformation": "EUR 130 is two EUR 65 payments in April and May 2024; apprentices receive 70%, EUR 45.50 each. Reduce for caller-stated military service, part-time and agreed work suspension. DECLARED READING: the 2022 renewal expires at the end of 2022, so the vacancy starts January 2023 and ends February 2024; any worked fraction counts as one month. One month earns EUR 4.64 of an installment. The signed 15 March tables p. 2 say the payment is excluded from TFR (OCR reads \"thin.\"); the engine excludes EUR 130 from the TFR base, equivalent to EUR 9.63 of TFR at a full-time level if included. The tables also direct payment on resignation or dismissal; advance a remaining installment on exit. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An employer-confirmed advance is deducted up to the amount owed using Employment.una_tantum_advance, an optional input; EUR 25 reduces one EUR 65 installment to EUR 40, or EUR 130 paid on exit to EUR 105. The signed tables p. 2 end payment of future-contractual-improvement advances with March 2024 wages.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -10342,7 +10375,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "269c4f92faed91c87c92d4f70cc658d7d1d816b8d202ee8a8e9d33be5a2f3ce2",
+    "source_hash": "ec6a390b507d57e3913ec8cdbdd55b1bc88dcdb38f36655983699881c2e26b7d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

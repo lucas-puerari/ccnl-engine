@@ -454,6 +454,24 @@
       "remediation": "Art. 44, signed 15 March 2024 PMI stone table p. 12: October 2026 level 5 EUR 1,729.71 + EUR 46 = EUR 1,775.71; the October payroll case now pays EUR 1,775.71, alongside January and October table checks."
     },
     {
+      "id": "base_salary_wood_artisan_second_tranche_2025",
+      "institute": "base_salary",
+      "variant": "wood_artisan_second_tranche_2025",
+      "source": {
+        "document_id": "ccnl-legno-lapidei-artigianato-verbale-integrativo-tabelle-2024-03-15",
+        "section": "Nuovo art. 44, imprese artigiane legno, PDF p. 3"
+      },
+      "discriminant": "wood_artisan_second_tranche_2025",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#levels[*].base_salary",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_wood_artisan_second_tranche[AS-2108.37-2176.39]",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_early_tranches_text.py::test_wood_artisan_second_tranche[D-1549.71-1599.71]"
+      ],
+      "remediation": "Signed 15 March 2024 tables p. 3: 'D 1549,71 50 1599,71' and 'AS 2108,37 68,02 2176,39'. Artisan wood D increases from EUR 1,549.71 on 31 December 2024 to EUR 1,599.71 on 1 January 2025; AS increases from EUR 2,108.37 to EUR 2,176.39. All eight grades use the dated minimum."
+    },
+    {
       "id": "base_salary_wood_d_january_2026",
       "institute": "base_salary",
       "variant": "wood_d_january_2026",
@@ -2529,6 +2547,23 @@
       "remediation": "2024 art. 99 p. 6 says '15 giorni lavorativi': level 7 counts fifteen working days, skipping the national holiday on 6 April 2026; notice from 4 April ends 27 April rather than 24 April. The engine counts the stated five-day week and national holidays."
     },
     {
+      "id": "termination_notice_stone_just_cause",
+      "institute": "termination_notice",
+      "variant": "stone_just_cause",
+      "source": {
+        "document_id": "tps-www-filleacgil-net-images-cannata-lapidei-2014-ccnllegnolapideiartigiani-pdf",
+        "section": "Art. 98(1), PDF pp. 73-74"
+      },
+      "discriminant": "stone_just_cause",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_wood_stone_exit_clauses_text.py::test_stone_dismissal_for_just_cause_has_no_notice_indemnity"
+      ],
+      "remediation": "Art. 98(1) pp. 73-74: 'con la perdita dell'indennità di preavviso' for grave misconduct. The employer attests just cause on the dismissal event; stone operaio grade 5 receives EUR 0 instead of EUR 1,861.94 in March 2026."
+    },
+    {
       "id": "termination_notice_stone_office_start",
       "institute": "termination_notice",
       "variant": "stone_office_start",
@@ -3022,9 +3057,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_wood_and_stone",
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_reductions_and_apprentice_dates"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_one_off_reductions_and_apprentice_dates",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_una_tantum_text.py::test_2024_advance_offsets_one_off_and_exit_keeps_entitlement"
       ],
-      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" An advance the firm already paid is for the caller to deduct: up to 130.00 at a full level; no one-off-specific prior-payment input exists. 2024 art. 44 p. 7: \"L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate.\" The employer states covered months lost to these causes: seven of fourteen months lost reduce a EUR 65 installment to EUR 32.50."
+      "remediation": "2024 renewal art. 44 PDF p. 7: \"L'importo \"una tantum\" di cui sopra verrà erogato in due soluzioni di pari importo: la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.\" EUR 65 each, apprentice EUR 45.50. Engine excludes the EUR 130 from TFR; hypothetical EUR 9.63 if included. 2024 art. 44: \"Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza.\" Signed 15 March 2024 tables p. 2 repeat the instruction to deduct previously paid advances from the one-off up to the amount owed. The employer states EUR 25 already advanced through Employment.una_tantum_advance: April EUR 65 becomes EUR 40, while an April exit accelerates both installments, EUR 130 becoming EUR 105. The advances stop being paid in March 2024; no advance is inferred when none is stated. 2024 art. 44 p. 7: \"L'importo di \"una tantum\" sarà inoltre ridotto proporzionalmente per i casi di servizio militare, part-time, sospensioni per mancanza di lavoro concordate.\" The employer states covered months lost to these causes: seven of fourteen months lost reduce a EUR 65 installment to EUR 32.50."
     },
     {
       "id": "union_dues_delegated_2022",

@@ -207,6 +207,15 @@
     },
     {
       "id": "base_salary",
+      "variant": "wood_artisan_second_tranche_2025",
+      "clause": "Nuovo art. 44, artigiane legno",
+      "text": 2,
+      "page": 3,
+      "quote": "D 1549,71 50 1599,71",
+      "requirement_ids": ["base_salary_wood_artisan_second_tranche_2025"]
+    },
+    {
+      "id": "base_salary",
       "variant": "wood_d_january_2026",
       "clause": "Art. 44, tabella imprese artigiane legno",
       "text": 2,
@@ -911,6 +920,15 @@
     },
     {
       "id": "termination_notice",
+      "variant": "stone_just_cause",
+      "clause": "Art. 98(1)",
+      "text": 0,
+      "page": 73,
+      "quote": "Il licenziamento con immediata risoluzione del rapporto di lavoro può essere inflitto, con la perdita dell'indennità di preavviso",
+      "requirement_ids": ["termination_notice_stone_just_cause"]
+    },
+    {
+      "id": "termination_notice",
       "variant": "wood_impiegati",
       "clause": "Art. 86",
       "text": 0,
@@ -1516,6 +1534,33 @@
       "requirement_ids": [
         "una_tantum_2024"
       ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2024_tfr_exclusion",
+      "clause": "Nuovo art. 44",
+      "text": 2,
+      "page": 2,
+      "quote": "L'una tantum\" è esclusa dalla base di calcolo del thin.",
+      "requirement_ids": ["una_tantum_2024"]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2024_advance",
+      "clause": "Nuovo art. 44",
+      "text": 2,
+      "page": 2,
+      "quote": "Pertanto, tali importi dovranno essere detratti dalla stessa \"una tantum\" fino a concorrenza. In considerazione di quanto sopra tali importi cessano di essere corrisposti con la retribuzione relativa al mese marzo 2024.",
+      "requirement_ids": ["una_tantum_2024"]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2024_exit",
+      "clause": "Nuovo art. 44",
+      "text": 2,
+      "page": 2,
+      "quote": "L'importo di una tantum verrà riconosciuto al lavoratore anche în caso di dimissioni o licenziamento.",
+      "requirement_ids": ["una_tantum_2024"]
     },
     {
       "id": "probation_exit",
@@ -2411,6 +2456,14 @@
       "page": 73,
       "quote": "Art. 97 Provvedimenti disciplinari",
       "reason": "Sanctions and disciplinary procedure, not remuneration owed."
+    },
+    {
+      "institute": "stone_notice_recipient_waiver_superseded",
+      "clause": "Art. 99(3)",
+      "text": 0,
+      "page": 74,
+      "quote": "E' in facoltà della parte che riceve la disdetta di troncare il rapporto, sia all'inizio che nel corso del preavviso, senza che da ciò derivi alcun obbligo di indennizzo per il periodo di preavviso non compiuto.",
+      "reason": "The later signed 2024 art. 99 p. 6 replaces stone notice without this waiver. The 2014 sentence grants no separate indemnity under the later notice terms."
     },
     {
       "institute": "y2014_old_notice_stone",

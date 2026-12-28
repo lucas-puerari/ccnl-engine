@@ -260,7 +260,7 @@ def una_tantum_events(
         met.append(una)
         pay = _whole if una.whole_in_service else _installment
         advance = getattr(request, "una_tantum_advance", None)
-        remaining = advance if una.covers_from.year == 2019 and advance else _ZERO
+        remaining = advance if advance is not None else _ZERO
         for base in amounts:
             installment = pay(request, una, run, base)
             if remaining:

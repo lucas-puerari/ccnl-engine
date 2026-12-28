@@ -14,6 +14,26 @@ _ID = "legno-lapidei-artigianato-confartigianato"
 
 
 @pytest.mark.parametrize(
+    ("grade", "march", "january"),
+    [
+        ("AS", "2108.37", "2176.39"),
+        ("A", "1965.19", "2028.59"),
+        ("B", "1796.32", "1854.28"),
+        ("CS", "1718.25", "1773.69"),
+        ("C", "1639.40", "1692.29"),
+        ("D", "1549.71", "1599.71"),
+        ("E", "1467.59", "1514.94"),
+        ("F", "1378.91", "1423.40"),
+    ],
+)
+def test_wood_artisan_second_tranche(grade: str, march: str, january: str) -> None:
+    """The signed January 2025 minima include the second artisan tranche."""
+    salary = load_ccnl(_ID).level_by_code(grade).base_salary
+    assert salary.value_at(date(2024, 12, 31)) == Decimal(march)
+    assert salary.value_at(date(2025, 1, 1)) == Decimal(january)
+
+
+@pytest.mark.parametrize(
     ("grade", "sector", "prior", "march", "january"),
     [
         ("5", "lapidei", "1573.71", "1628.71", "1678.71"),

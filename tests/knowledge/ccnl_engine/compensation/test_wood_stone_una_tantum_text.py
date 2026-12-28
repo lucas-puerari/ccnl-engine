@@ -137,6 +137,22 @@ def test_2024_one_off_reductions_and_apprentice_dates() -> None:
     assert _paid(2024, 4, "lapidei", "5", reduced_months=Decimal(7)) == Decimal("32.50")
 
 
+def test_2024_advance_offsets_one_off_and_exit_keeps_entitlement() -> None:
+    """The employer confirms EUR 25 paid early; dismissal retains the balance."""
+    assert _paid(2024, 4, "legno", "D", advance=None) == Decimal(65)
+    assert _paid(2024, 4, "legno", "D", advance=Decimal(25)) == Decimal(40)
+    assert _paid(2024, 3, "legno", "D", advance=Decimal(25)) == Decimal(0)
+    assert _paid(
+        2024,
+        4,
+        "legno",
+        "D",
+        ended=date(2024, 4, 20),
+        kind=RunKind.TERMINATION,
+        advance=Decimal(25),
+    ) == Decimal(105)
+
+
 def test_2018_and_2022_one_off_on_exit() -> None:
     """Both Art. 44 clauses pay the future EUR 75 to a worker who leaves."""
     assert _paid(
