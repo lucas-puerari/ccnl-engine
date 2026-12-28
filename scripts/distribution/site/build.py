@@ -33,7 +33,7 @@ if TYPE_CHECKING:
 
 DEMO: Final = Path(__file__).resolve().parents[3] / "demo"
 #: Files of ``demo/`` the site serves; ``smoke.mjs`` is a check, not a page.
-_SERVED: Final = ("*.html", "*.js", "*.css", "*.py", "*.json", "*.pdf", "*.svg")
+_SERVED: Final = ("*.html", "*.js", "*.css", "*.py", "*.json", "*.svg")
 #: Suffixes the placeholders are replaced in.
 _TEMPLATED: Final = frozenset({".html", ".js"})
 #: Files served from ``vendor/<name>/``, by their package in ``node_modules``.
