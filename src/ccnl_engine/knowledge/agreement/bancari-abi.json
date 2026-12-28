@@ -2297,7 +2297,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "d9b743feaf86f2c226382c1b849f8651e4f879dc242b5faf3e0b3867fd64c886",
+    "source_hash": "eda9176083b7fdfcdaf4c5f17a7c05d736a1924e926adba3712071e70cae6623",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7058,6 +7058,27 @@
           "Five 1.5-hour periods form one 7.5-hour day, withholding EUR 100.37 at level 3A1. Complementary contracts use an eight-hour day, not supported as a second configured day_hours."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-unpaid-family",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.unpaid_leave_personal_family"
+        ],
+        "scope": "Compared approved unpaid family/personal leave art. 64(3) PDF p. 168 to passed deductions at 2026-12-28T14:41:09+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Caller supplies an approved AbsenceEvent with no_pay_due. At 3A1 one day loses EUR 99.03, one hour EUR 13.38, full March EUR 2,742.34; the one-year cap remains unchecked."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

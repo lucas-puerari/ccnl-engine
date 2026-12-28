@@ -3521,11 +3521,15 @@
         "section": "Art. 64 c. 3, signed PDF p. 168"
       },
       "discriminant": "personal_family",
-      "rule": "ccnl/bancari-abi:unpaid_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed art. 64 c. 3, PDF p. 168: \"una aspettativa non retribuita per motivi di studio, familiari e personali [...] fino ad un massimo di un anno utilizzabile anche in modo frazionato, di massima in non più di due periodi\". One approved unpaid day withholds EUR 99.03 at 3A1; a complete March withholds all EUR 2,742.34 (test_abi_unpaid_hours_text.py). The twelve-month aggregate and normally two-period cap and accrual effects remain unenforced. Not implemented."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_one_day_of_approved_unpaid_family_leave",
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_an_unpaid_personal_leave_hour_loses_only_the_common_hour",
+        "tests/knowledge/ccnl_engine/absence/test_abi_unpaid_hours_text.py::test_a_whole_month_of_unpaid_family_leave_loses_the_whole_salary"
+      ],
+      "remediation": "Approved day costs EUR 99.03, hour EUR 13.38, March EUR 2742.34 at 3A1. Caller supplies AbsenceEvent; one-year/two-period cap not validated."
     },
     {
       "id": "wage_bridge_expired_ccnl",
