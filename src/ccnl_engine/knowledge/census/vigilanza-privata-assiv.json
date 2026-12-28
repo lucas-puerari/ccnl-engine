@@ -1805,11 +1805,15 @@
         "section": "2023 Previdenza Integrativa"
       },
       "discriminant": "voluntary",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Signed 2023 p. 29: voluntary Fon.Te. or Previdenza Cooperativa enrolment triggers 0.50% each of the TFR base, 3.45% or 6.91% diverted TFR, and an initial EUR 11.88 employer plus EUR 3.62 worker fee. No voluntary contribution without enrolment. Implement pension-fund rules and a payroll test; no member election or 3.45/6.91 choice can be presumed.",
+      "rule": "src/ccnl_engine/knowledge/agreement/vigilanza-privata-assiv.json#parameters.employer_funds",
+      "calculation": "PensionFundEnrolment chooses the fund, enrolment date, worker rate and TFR share; both 0.5% TFR-base contributions and the first fee.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/fund/test_assiv_pension_text.py::test_enrolled_worker_pays_both_shares_and_joining_fee[FONTE]",
+        "tests/knowledge/ccnl_engine/fund/test_assiv_pension_text.py::test_enrolled_worker_pays_both_shares_and_joining_fee[PREVIDENZA_COOPERATIVA]",
+        "tests/knowledge/ccnl_engine/fund/test_assiv_pension_text.py::test_no_election_does_not_infer_a_worker_contribution"
+      ],
+      "remediation": "The caller supplies 3.45% or 6.91% TFR transfer in PensionFundEnrolment; enrolment fee and 0.5% rates have no stated end date.",
       "origin": "text",
       "links": {
         "limitations": [],

@@ -2258,6 +2258,27 @@
           "The 1982-1989 accrual is an historical balance, not a 2026 wage rule."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-130547-assiv-pension",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Voluntary complementary pension rates and joining fee, signed renewal PDF p. 29",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cnel.it/Archivio-Contratti",
+            "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+          }
+        ],
+        "findings": [
+          "Each enrolled worker owes 0.5% on the TFR base from each side; first enrolment adds the printed fixed fee. No voluntary contribution is inferred without enrolment."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3072,7 +3093,199 @@
           "review_id": "2026-12-27-assiv-escort-hours"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "FONTE",
+        "description": "FONTE complementary pension fund (2023 pension article)",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-06-01",
+              "valid_until": null,
+              "value": "0.005"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2023-06-01",
+              "valid_until": null,
+              "value": "0.005"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+              "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+              "kind": "altro",
+              "url": "https://www.cnel.it/Archivio-Contratti",
+              "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+            },
+            "page": "29",
+            "section": "Art. ... Previdenza Integrativa",
+            "quote": "- 0,50% della retribuzione utile per il computo del TFR a carico del lavoratore;\n\n- 0,50% della retribuzione utile per il computo del TFR a carico del datore di lavoro;\n\n- 3,45% o 6,91% della retribuzione utile per il calcolo del TFR, prelevato dal TFR maturando dal momento\ndell'iscrizione al fondo (come previsto dal D.Lgs. 252 del 2005 e s. m. i.);\n\n- una quota una tantum, non utile ai fini pensionistici, da versarsi all'atto dell’iscrizione, pari a euro 15,50\ndi cui euro 11,88 a carico dell'azienda e euro 3,62 a carico del lavoratore."
+          },
+          "transformation": "0.5% each side of TFR eligible pay, conditional on voluntary membership; the enrolment supplies TFR transfer choice.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T13:05:47.454007+01:00",
+            "effective_from": "2023-06-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T13:05:47.454007+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-130547-assiv-pension"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+                "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+                "kind": "altro",
+                "url": "https://www.cnel.it/Archivio-Contratti",
+                "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+              },
+              "page": "29",
+              "section": "Art. ... Previdenza Integrativa, joining fee",
+              "quote": "- una quota una tantum, non utile ai fini pensionistici, da versarsi all’atto dell’iscrizione, pari a euro 15,50\ndi cui euro 11,88 a carico dell’azienda e euro 3,62 a carico del lavoratore."
+            },
+            "transformation": "Once upon joining: employer EUR 11.88, worker EUR 3.62.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T13:05:47.454007+01:00",
+              "effective_from": "2023-06-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T13:05:47.454007+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-130547-assiv-pension"
+            }
+          }
+        }
+      },
+      {
+        "code": "PREVIDENZA_COOPERATIVA",
+        "description": "PREVIDENZA_COOPERATIVA complementary pension fund (2023 pension article)",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-06-01",
+              "valid_until": null,
+              "value": "0.005"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2023-06-01",
+              "valid_until": null,
+              "value": "0.005"
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+              "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+              "kind": "altro",
+              "url": "https://www.cnel.it/Archivio-Contratti",
+              "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+            },
+            "page": "29",
+            "section": "Art. ... Previdenza Integrativa",
+            "quote": "- 0,50% della retribuzione utile per il computo del TFR a carico del lavoratore;\n\n- 0,50% della retribuzione utile per il computo del TFR a carico del datore di lavoro;\n\n- 3,45% o 6,91% della retribuzione utile per il calcolo del TFR, prelevato dal TFR maturando dal momento\ndell'iscrizione al fondo (come previsto dal D.Lgs. 252 del 2005 e s. m. i.);\n\n- una quota una tantum, non utile ai fini pensionistici, da versarsi all'atto dell’iscrizione, pari a euro 15,50\ndi cui euro 11,88 a carico dell'azienda e euro 3,62 a carico del lavoratore."
+          },
+          "transformation": "0.5% each side of TFR eligible pay, conditional on voluntary membership; the enrolment supplies TFR transfer choice.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T13:05:47.454007+01:00",
+            "effective_from": "2023-06-01",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T13:05:47.454007+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-130547-assiv-pension"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "11.88"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2023-06-01",
+                "valid_until": null,
+                "value": "3.62"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+                "title": "Renewal 30 May 2023, replacement articles, CNEL 229029",
+                "kind": "altro",
+                "url": "https://www.cnel.it/Archivio-Contratti",
+                "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e"
+              },
+              "page": "29",
+              "section": "Art. ... Previdenza Integrativa, joining fee",
+              "quote": "- una quota una tantum, non utile ai fini pensionistici, da versarsi all’atto dell’iscrizione, pari a euro 15,50\ndi cui euro 11,88 a carico dell’azienda e euro 3,62 a carico del lavoratore."
+            },
+            "transformation": "Once upon joining: employer EUR 11.88, worker EUR 3.62.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T13:05:47.454007+01:00",
+              "effective_from": "2023-06-01",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T13:05:47.454007+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-130547-assiv-pension"
+            }
+          }
+        }
+      }
+    ]
   },
   "levels": [
     {
@@ -4685,7 +4898,7 @@
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
     "verification_status": "unverified",
-    "source_hash": "e9a62c3ece627afe491f521c3df5b829e58db4fe37c9d5c91a0a9afcc2ee7c7c",
+    "source_hash": "f3a96e471cdfebb46061be0493d532442356531a3a95bffb1871443d90cd71ed",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
