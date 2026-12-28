@@ -28,8 +28,12 @@ def test_a_calendar_day_of_approved_unpaid_study_leave() -> None:
     """
     day = date(2026, 3, 10)
     unpaid = AbsenceEvent(
-        day, Decimal("7.4"), end_date=day, working_days=1,
-        no_pay_due=True, reason="unpaid_study_leave",
+        day,
+        Decimal("7.4"),
+        end_date=day,
+        working_days=1,
+        no_pay_due=True,
+        reason="unpaid_study_leave",
     )
     result = _run("3A1", PayrollRun.regular(2026, 3), unpaid)
     assert result.unpaid_absence_deduction == Decimal("99.03")

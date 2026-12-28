@@ -46,4 +46,4 @@ def test_seven_paternity_days_are_within_the_statutory_paid_days() -> None:
     result = _run("3A1", PayrollRun.regular(2026, 3), PaternityLeaveEvent(days))
     decisions = [d for d in result.decisions if d.capability == "paternity_leave"]
     assert len(decisions) == 1
-    assert decisions[0].inputs["indemnity"] > 0
+    assert Decimal(str(decisions[0].inputs["indemnity"])) > 0

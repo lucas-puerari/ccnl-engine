@@ -38,8 +38,13 @@ def test_approved_paid_absence_retains_the_whole_month(reason: str) -> None:
     """
     day = date(2026, 3, 12)
     unpaid = AbsenceEvent(
-        day, Decimal("7.4"), end_date=day, working_days=1,
-        no_pay_due=True, suspends_accrual=False, reason=reason,
+        day,
+        Decimal("7.4"),
+        end_date=day,
+        working_days=1,
+        no_pay_due=True,
+        suspends_accrual=False,
+        reason=reason,
     )
     month = PayrollRun.regular(2026, 3)
     # AbsenceEvent is explicitly UNPAID. Approved paid time keeps the salary
