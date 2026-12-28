@@ -11,8 +11,9 @@ together can be checked against each other.
 Source: ISTAT, Elenco dei codici e delle denominazioni delle unità
 territoriali (Elenco-comuni-italiani.csv, retrieved 2026-12-11, sha256
 57eaf945182fc64fa05f80f1a5fb2a84cff55ebde2af6e3947a731776e7809e0), columns
-"Sigla automobilistica" and "Denominazione Regione": 107 provinces, the
-same set as the MEF list of 2026.
+"Sigla automobilistica" and "Denominazione Regione": 107 provinces.  The MEF
+list of 2026 retrieved on 28 December 2026 also names the provinces Sardinia
+instituted again (L.R. 12 April 2021 n. 7): ``OT``, ``OG`` and ``VS``.
 """
 
 from __future__ import annotations
@@ -91,7 +92,9 @@ PROVINCE_REGIONS: Mapping[str, str] = MappingProxyType({
     "NA": "IT-72",
     "NO": "IT-21",
     "NU": "IT-88",
+    "OG": "IT-88",
     "OR": "IT-88",
+    "OT": "IT-88",
     "PA": "IT-82",
     "PC": "IT-45",
     "PD": "IT-34",
@@ -136,6 +139,7 @@ PROVINCE_REGIONS: Mapping[str, str] = MappingProxyType({
     "VE": "IT-34",
     "VI": "IT-34",
     "VR": "IT-34",
+    "VS": "IT-88",
     "VT": "IT-62",
     "VV": "IT-78",
 })
