@@ -190,8 +190,15 @@ def test_percentage_decisions_name_their_clause() -> None:
         d.reason_code: d for d in result.decisions if ".percentages[" in d.rule
     }
 
-    assert decisions["hourly_percentage_paid"].amount == Decimal("78.18")
+    riposi = decisions["hourly_percentage_paid"]
+    assert riposi.amount == Decimal("78.18")
+    assert riposi.inputs["base"] == Decimal("1579.49")
+    assert riposi.inputs["rate"] == Decimal("0.0495")
+    assert riposi.inputs["base_allowances"] != "none"
     accrued = decisions["cassa_edile_accrued"]
+    assert accrued.inputs["base"] == Decimal("1579.49")
+    assert accrued.inputs["rate"] == Decimal("0.185")
+    assert accrued.inputs["net_rate"] == Decimal("0.142")
     assert accrued.inputs["accrual"] == Decimal("224.29")
     assert accrued.rule == "ccnl/edilizia-ance:hourly_pay.percentages[CASSA_EDILE]"
     assert accrued.source is not None
