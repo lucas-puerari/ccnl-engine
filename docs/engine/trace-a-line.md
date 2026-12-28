@@ -46,9 +46,28 @@ decision of the wrong total, then open the rule it names in the table
 above. If a total has no decision, inspect its ledger entries and the
 `run_events` or `run_amounts` breakpoint for that total.
 
-This example continues with `result` from [the first payroll example](index.md#entry-point-payrollengine):
+For example, select the seniority decision of a regular run:
 
 ```python
+from datetime import date
+
+from ccnl_engine import (
+    EmployerProfile, Employment, Headcount, PayrollEngine, PayrollRun, PeriodInput,
+)
+from ccnl_engine.inputs import Permanent
+
+engine = PayrollEngine.bundled()
+result = engine.calculate_period(
+    PeriodInput(
+        run=PayrollRun.regular(year=2026, month=1),
+        payment_date=date(2026, 1, 28),
+        employment=Employment(
+            ccnl_id="metalmeccanico-federmeccanica", level_code="C3",
+            contract_type=Permanent(),
+        ),
+        employer=EmployerProfile(headcount=Headcount(50)),
+    )
+)
 matches = [d for d in result.decisions if d.capability == "seniority"]
 for decision in matches:
     print(decision.rule, decision.inputs)
