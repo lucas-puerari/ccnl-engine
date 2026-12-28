@@ -3858,10 +3858,10 @@
       },
       "discriminant": "part_time_semifestive",
       "rule": "ccnl/bancari-abi:working_time",
-      "calculation": "working_time",
-      "state": "absent",
+      "calculation": "Only the agreed part-time shift end and five-hour attendance limit change. The employer schedules the shift; no additional pay or wage rate is due.",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Prorate part-time semifestive hour reduction against full-time staff, preserve contracted entry time and cap daily work at five hours; test paid scheduling boundaries."
+      "remediation": "Art. 37(2)(a), p. 94: \"la durata della prestazione lavorativa non può eccedere le 5 ore nella giornata.\" Scheduling cap only; no extra pay."
     },
     {
       "id": "working_time_special_36h",
@@ -3872,11 +3872,13 @@
         "section": "Art. 108 comma 5"
       },
       "discriminant": "special_36h",
-      "rule": "ccnl/bancari-abi:working_time",
-      "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Set 36h for shifts, Sunday, 4x9, 6x6 or Mon afternoon-Sat morning. Add variant-specific test."
+      "rule": "src/ccnl_engine/employment/fact/inputs.py#WeeklyHours",
+      "calculation": "Employer states art. 108(5) 36-hour full-time schedule using Employment.weekly_hours and full_time_weekly_hours. OvertimeEvent.weekly_hours_before is 36 for the first extra hour; no schedule-specific allowance.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_special_36h_text.py::test_special_week_still_pays_the_full_stipendio_and_a_weekday_extra_hour"
+      ],
+      "remediation": "Art. 108(5-6), p. 255: 4 x 9 full-time and first extra hour tested; qualifying shift and Sunday schedules require employer certification."
     },
     {
       "id": "working_time_standard_37h",
