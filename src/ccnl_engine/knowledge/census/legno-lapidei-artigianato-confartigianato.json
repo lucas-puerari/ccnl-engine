@@ -30,9 +30,11 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py::test_ferie_160_hours_at_hire_and_after_five_years"
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py::test_ferie_160_hours_at_hire_and_after_five_years",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py::test_ferie_caller_counts_holiday_outside_charged_days[4-16]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py::test_ferie_caller_counts_holiday_outside_charged_days[5-15]"
       ],
-      "remediation": "Art. 41 excludes listed holidays falling during leave from the 160 hours and extends the leave period accordingly; the test only checks annual entitlement."
+      "remediation": "Art. 41 p. 37: 'non sono computabili come ferie'; the engine consumes caller-declared working leave days, not a calendar interval. Four days around 1 May consume four days; declaring five consumes five. A dated holiday inside a leave interval is not excluded automatically."
     },
     {
       "id": "annual_leave_termination_accrual",
@@ -49,9 +51,11 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_and_rol_left_at_resignation_are_paid",
         "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[16-125.65]",
-        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[17-0]"
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_month_credit_requires_more_than_fifteen_days[17-0]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_paid_on_dismissal_at_fifteen_day_boundary[15-0]",
+        "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py::test_ferie_paid_on_dismissal_at_fifteen_day_boundary[16-125.65]"
       ],
-      "remediation": "Art. 41 also requires proportional leave on dismissal; the settlement test exercises resignation and the January 15-day boundary only."
+      "remediation": "Art. 41 p. 37: 'licenziamento o dimissioni' pays accrued twelfths; 'frazione di mese superiore ai 15 giorni' counts as a month. The engine pays EUR 0 for 15 January days and EUR 125.65 for 16 on termination at wood D, regardless of the caller's termination reason."
     },
     {
       "id": "apprenticeship_suspension_end_2018",
@@ -481,7 +485,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_wood_stone_digital_training_text.py::test_paid_digital_training_keeps_month_whole"
       ],
-      "remediation": "Art. 61, 2022 renewal PDF p. 6: \"A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l'orario di lavoro.\" Paid hours remain in monthly gross; 2026 illustration only, 2022 minimum unavailable."
+      "remediation": "Art. 61, 2022 p. 6: '8 ore di formazione ... durante l'orario di lavoro' by 31 December 2022. Monthly gross stays whole when the caller does not report unpaid absence; the 2026 wood D illustration preserves EUR 75.39 for eight hours. A 2022 minimum is not available in the supplied tables."
     },
     {
       "id": "disciplinary_fine_lapidei_three_hours",
@@ -496,9 +500,10 @@
       "calculation": "disciplinary_fine",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[lapidei-5-29.63]"
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_fine_stops_at_three_hours_of_base_salary[lapidei-5-29.63]",
+        "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py::test_stone_fine_below_three_hour_ceiling_takes_proposed_amount"
       ],
-      "remediation": "Art. 97 also caps suspension at three days; the stone fine test covers only a EUR 50 proposed fine against the three-hour cap."
+      "remediation": "Art. 97 p. 73: 'multa fino all'importo di tre quote orarie della retribuzione base'; the engine withholds EUR 20 when proposed and limits EUR 50 to EUR 29.63 at stone level 5. The separate suspension ceiling belongs to the suspension clause."
     },
     {
       "id": "disciplinary_fine_legno_three_hours",
@@ -530,9 +535,10 @@
       "calculation": "unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[lapidei-5-operaio-3-198.31]"
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[lapidei-5-operaio-3-198.31]",
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_no_declared_disciplinary_suspension_withholds_nothing[lapidei-5-operaio]"
       ],
-      "remediation": "Art. 97 allows at most three days of suspension; the test supplies exactly three and does not check rejection of a fourth day."
+      "remediation": "Art. 97 p. 73: 'fino ad un massimo di tre giorni'; the engine deducts EUR 198.31 for three caller-authorised stone days and zero without a declared suspension. It does not verify authorisation or reject a fourth declared day; that ceiling is left to the caller."
     },
     {
       "id": "disciplinary_suspension_wood_impiegato_five_days",
@@ -547,9 +553,10 @@
       "calculation": "unpaid_absence",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-impiegato-5-315.33]"
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_disciplinary_suspension_withholds_only_the_authorised_days[legno-D-impiegato-5-315.33]",
+        "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py::test_no_declared_disciplinary_suspension_withholds_nothing[legno-D-impiegato]"
       ],
-      "remediation": "Art. 85 sets a five-day ceiling for office suspension; the test does not exercise a proposed sixth day."
+      "remediation": "Art. 85 p. 68: 'periodo non superiore a 5 giorni'; the engine deducts EUR 315.33 for five caller-authorised wood office days and zero without an event. It does not verify authorisation or reject a sixth declared day; that ceiling is left to the caller."
     },
     {
       "id": "disciplinary_suspension_wood_operaio_three_days",
@@ -583,7 +590,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_trainee_text.py::test_six_month_trainee_minimum[lapidei-5]"
       ],
-      "remediation": "2014 art. 59 PDF p. 62: \"I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.\" Only caller-confirmed art. 22 hires receive the 10% reduction for six months; lapidei level 5 only."
+      "remediation": "Art. 59 p. 62: 'per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%'. At stone level 5 the engine uses EUR 1,465.84 for an attested hire through month six and EUR 1,628.71 afterward or without the caller's attestation (March 2024 table)."
     },
     {
       "id": "entry_pay_lapidei_reinsertion_2018",
@@ -600,7 +607,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_reinsertion_text.py::test_reinsertion_sector_ladder[lapidei]"
       ],
-      "remediation": "2018 renewal PDF p. 20: \"Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\" Caller attests the reinsertion contract; only the lapidei ladder is used."
+      "remediation": "2018 renewal p. 20: 'prima metà ... due livelli inferiore' and 'seconda metà ... un livello inferiore'. At stone final level 3, the engine uses EUR 1,628.71 then EUR 1,692.42 for the attested 24 months; without attestation or afterward it uses EUR 1,804.69 (March 2024 table)."
     },
     {
       "id": "entry_pay_legno_art22_trainee",
@@ -617,7 +624,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_trainee_text.py::test_six_month_trainee_minimum[legno-D]"
       ],
-      "remediation": "2014 art. 59 PDF p. 62: \"I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.\" Only caller-confirmed art. 22 hires receive the 10% reduction for six months; legno level D only."
+      "remediation": "Art. 59 p. 62: 'per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%'. At wood level D the engine uses EUR 1,394.74 for an attested hire through month six and EUR 1,549.71 afterward or without the caller's attestation (March 2024 table)."
     },
     {
       "id": "entry_pay_legno_reinsertion_2018",
@@ -634,7 +641,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_wood_stone_reinsertion_text.py::test_reinsertion_sector_ladder[legno]"
       ],
-      "remediation": "2018 renewal PDF p. 20: \"Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.\" Caller attests the reinsertion contract; only the legno ladder is used."
+      "remediation": "2018 renewal p. 20: 'prima metà ... due livelli inferiore' and 'seconda metà ... un livello inferiore'. At wood final level B, the engine uses EUR 1,639.40 then EUR 1,718.25 for the attested 24 months; without attestation or afterward it uses EUR 1,796.32 (March 2024 table)."
     },
     {
       "id": "flexibility_stone_88_hours",
@@ -752,7 +759,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_wood_stone_sanarti_text.py::test_unspecified_sanarti_enrolment_is_incomplete_not_free"
       ],
-      "remediation": "The caller must distinguish SAN.ARTI. enrollment from nonenrollment: Art. 18 charges EUR 10.42 for 12 pays or EUR 25 for 13 pays."
+      "remediation": "Art. 18 pp. 18-19: '10,42 euro mensili per 12 mensilità' for enrolment, or '25€ lordi mensili per 13 mensilità' for non-enrolment. The engine reports an incomplete choice if the caller does not state enrolment; stated non-enrolment adds EUR 25 gross and enrolment costs the employer EUR 10.42."
     },
     {
       "id": "holiday_pay_abolished_november_fourth",

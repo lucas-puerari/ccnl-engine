@@ -2406,6 +2406,36 @@
           "census.sickness_wood_impiegati",
           "census.sickness_stone_impiegati"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-eleven-clause-settlement",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:37:46 +0100 compared the eleven complete amended census rows and the complete changed test files with the supplied 2014 arts. 18, 41, 59, 85, 97, 2018 reinsertion p. 20 and 2022 art. 61 p. 6.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "Leave holidays require caller-supplied chargeable days; suspension ceilings require caller-authorised days. Termination, fine and entry-pay boundaries are illustrated by signed text and March 2024 tables."
+        ],
+        "checked": [
+          "census.annual_leave_standard_160_hours",
+          "census.annual_leave_termination_accrual",
+          "census.digital_training_paid_2022",
+          "census.disciplinary_fine_lapidei_three_hours",
+          "census.disciplinary_suspension_stone_three_days",
+          "census.disciplinary_suspension_wood_impiegato_five_days",
+          "census.entry_pay_lapidei_art22_trainee",
+          "census.entry_pay_lapidei_reinsertion_2018",
+          "census.entry_pay_legno_art22_trainee",
+          "census.entry_pay_legno_reinsertion_2018",
+          "census.health_fund_sanarti_unstated",
+          "tests/knowledge/ccnl_engine/leave/test_wood_stone_ferie_text.py",
+          "tests/knowledge/ccnl_engine/leave/test_wood_stone_termination_text.py",
+          "tests/knowledge/ccnl_engine/absence/test_wood_stone_suspension_text.py",
+          "tests/knowledge/ccnl_engine/personal_withholding/test_wood_stone_fine_text.py"
+        ]
       }
     ]
   },
@@ -9684,7 +9714,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "7423204dc96902f857112e6a652a438685cbe2048b591d0d1b468b169cca1fe8",
+    "source_hash": "84e90b99d8fc3e642e6ea43d80e8c357f645823dd40c602ee8f2d84f589056ee",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
