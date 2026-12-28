@@ -184,7 +184,7 @@
       },
       {
         "kind": "info",
-        "text": "Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: the minimum two-fifths daily rate for a short assignment is not enforced; at EUR 126.62 monthly the signed clause does not state a daily divisor, so its euro size cannot be established from the signed texts alone."
+        "text": "Signed coordinated art. 38 cc. 12-13, PDF p. 97, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.' Transformation: half of the EUR 126.62 monthly cash allowance is EUR 63.31 for an 18.5/37-hour worker with a certified continuing cash role. DECLARED READING: Art. 60 c. 12, p. 155 states 1/360 of annual pay per day; twelve monthly allowances give 1/30 of monthly cash risk per day, with a 2/5 minimum when the employer certifies positive desk hours."
       }
     ]
   },
@@ -633,6 +633,1664 @@
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-28T15:27:12.718981+01:00",
             "review_id": "2026-12-28-gpt-6-sol-blind-switchboard"
+          }
+        }
+      },
+      {
+        "code": "CASH_A_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_A_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "126.62"
+            }
+          ]
+        },
+        "role": "cash_duty_a_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_A_BUSY_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_A_BUSY_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "151.94"
+            }
+          ]
+        },
+        "role": "cash_duty_a_busy_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_A_BUSY_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_A_BUSY_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "169.67"
+            }
+          ]
+        },
+        "role": "cash_duty_a_busy_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_A_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_A_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "94.95"
+            }
+          ]
+        },
+        "role": "cash_duty_a_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_A_OTHER_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_A_OTHER_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "113.94"
+            }
+          ]
+        },
+        "role": "cash_duty_a_other_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_A_OTHER_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_A_OTHER_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "127.23"
+            }
+          ]
+        },
+        "role": "cash_duty_a_other_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_C_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_C_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "90.24"
+            }
+          ]
+        },
+        "role": "cash_duty_c_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_C_BUSY_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_C_BUSY_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "108.29"
+            }
+          ]
+        },
+        "role": "cash_duty_c_busy_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_C_BUSY_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_C_BUSY_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "120.92"
+            }
+          ]
+        },
+        "role": "cash_duty_c_busy_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_C_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_C_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "67.67"
+            }
+          ]
+        },
+        "role": "cash_duty_c_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_C_OTHER_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_C_OTHER_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "81.20"
+            }
+          ]
+        },
+        "role": "cash_duty_c_other_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_C_OTHER_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_C_OTHER_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "90.68"
+            }
+          ]
+        },
+        "role": "cash_duty_c_other_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_D_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_D_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "64.21"
+            }
+          ]
+        },
+        "role": "cash_duty_d_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_D_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_D_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "48.11"
+            }
+          ]
+        },
+        "role": "cash_duty_d_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_F_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_F_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "55.06"
+            }
+          ]
+        },
+        "role": "cash_duty_f_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_F_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_F_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "41.31"
+            }
+          ]
+        },
+        "role": "cash_duty_f_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_G_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_G_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "48.60"
+            }
+          ]
+        },
+        "role": "cash_duty_g_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_G_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_G_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "36.38"
+            }
+          ]
+        },
+        "role": "cash_duty_g_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD4",
+          "QD3",
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_B_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_B_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "126.62"
+            }
+          ]
+        },
+        "role": "cash_duty_b_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_B_BUSY_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_B_BUSY_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "151.94"
+            }
+          ]
+        },
+        "role": "cash_duty_b_busy_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_B_BUSY_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_B_BUSY_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "169.67"
+            }
+          ]
+        },
+        "role": "cash_duty_b_busy_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_B_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_B_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "94.95"
+            }
+          ]
+        },
+        "role": "cash_duty_b_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_B_OTHER_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_B_OTHER_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "113.94"
+            }
+          ]
+        },
+        "role": "cash_duty_b_other_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_B_OTHER_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_B_OTHER_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "127.23"
+            }
+          ]
+        },
+        "role": "cash_duty_b_other_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_E_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_E_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "62.52"
+            }
+          ]
+        },
+        "role": "cash_duty_e_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_E_BUSY_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_E_BUSY_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "75.02"
+            }
+          ]
+        },
+        "role": "cash_duty_e_busy_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_E_BUSY_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_E_BUSY_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "83.78"
+            }
+          ]
+        },
+        "role": "cash_duty_e_busy_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_E_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_E_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "46.85"
+            }
+          ]
+        },
+        "role": "cash_duty_e_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_E_OTHER_OVER5_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_E_OTHER_OVER5",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "56.22"
+            }
+          ]
+        },
+        "role": "cash_duty_e_other_over5",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_E_OTHER_OVER6_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_E_OTHER_OVER6",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "62.78"
+            }
+          ]
+        },
+        "role": "cash_duty_e_other_over6",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "QD2",
+          "QD1",
+          "3A4",
+          "3A3",
+          "3A2",
+          "3A1"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_H_BUSY_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_H_BUSY",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "36.38"
+            }
+          ]
+        },
+        "role": "cash_duty_h_busy",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "1e2A"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
+          }
+        }
+      },
+      {
+        "code": "CASH_H_OTHER_DUTY",
+        "description": "Part-time cash desk daily risk allowance, CASH_H_OTHER",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "27.23"
+            }
+          ]
+        },
+        "role": "cash_duty_h_other",
+        "uncommon_role": true,
+        "exclusive_group": "cash_duty_profile",
+        "duty_floor": "0.4",
+        "daily_divisor": 30,
+        "eligible_levels": [
+          "1e2A"
+        ],
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "97",
+            "section": "Art. 38 c. 13",
+            "quote": "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa."
+          },
+          "transformation": "DECLARED READING: Art. 60 c. 12, signed PDF p. 155: \"1/360 della retribuzione annua per ogni giornata\". Twelve monthly allowances over 360 give 1/30 of the monthly allowance daily. An employer states each cash-desk day as desk hours and scheduled hours; pay monthly allowance / 30 times max(desk hours / scheduled hours, 2/5) for each day with positive desk hours. A zero-hour day pays zero; missing employer facts block the conditional pay. For EUR 126.62 monthly, one or three hours in 7.5 pay EUR 1.69, four hours EUR 2.25, a whole day EUR 4.22. Distinct short-duty roles avoid duplicating a continuing monthly cash role.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-28T22:22:45.752220+01:00",
+            "verification_status": "verified",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T22:22:45.752220+01:00",
+            "review_id": "2026-12-28-gpt-6-sol-cash-duty-floor"
           }
         }
       }
@@ -15849,7 +17507,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "37409c43d57041e7f11f5441d54a1289e2b39833f7a7883798292d1a241b0a52",
+    "source_hash": "fd163a7ec4acf8db62927e973bcf681639f48621a2047502f8076ba62df3cf27",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -26611,6 +28269,42 @@
         "findings": [
           "il periodo di ferie spettante viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza. Nel caso di assenza per malattia, la riduzione di cui sopra non si applica se l'assenza non supera i sei mesi; in caso di assenza superiore la riduzione non si applica per i primi sei mesi, salvo che l'assenza duri l'intero anno",
           "Six whole sick months retain 20/12 days each at 3A1; the seventh loses 20/12 days, EUR 165.05 at 3A1; twelve full months yield zero days after the December clawback."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-cash-duty-floor",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared complete changed paths with signed Art. 38 c. 13 p. 97 and Art. 60 c. 12 p. 155 at 2026-12-28T22:25:37+01:00.",
+        "checked": [
+          "src/ccnl_engine/knowledge/agreement/bancari-abi.json",
+          "src/ccnl_engine/knowledge/census/bancari-abi.json",
+          "src/ccnl_engine/knowledge/manifest.json",
+          "src/ccnl_engine/compensation/presence/models.py",
+          "src/ccnl_engine/compensation/presence/rules.py",
+          "src/ccnl_engine/compensation/presence/inputs.py",
+          "src/ccnl_engine/compensation/presence/issues.py",
+          "src/ccnl_engine/period/facts/inputs.py",
+          "src/ccnl_engine/period/requests.py",
+          "src/ccnl_engine/period/inputs.py",
+          "src/ccnl_engine/period/request/validators.py",
+          "src/ccnl_engine/period/context/request/services.py",
+          "src/ccnl_engine/default/request/period_facts.py",
+          "tests/integration/ccnl_engine/default/builders.py",
+          "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "la stessa gli viene corrisposta in proporzione alla durata dell'adibizione, con un minimo parî a 2/5 del valore giornaliero dell'indennità stessa.",
+          "1/360 della retribuzione annua per ogni giornata. EUR 126.62 / 30 = EUR 4.220666...; floor EUR 1.69; four of 7.5 hours EUR 2.25."
         ],
         "outcome": "confirmed"
       }

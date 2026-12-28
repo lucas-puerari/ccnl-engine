@@ -1102,6 +1102,30 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
             CONCIA_D2, replace(CONCIA_D2, pension_fund=None), "pension_fund"
         ),
     ),
+    "PeriodFacts.cash_duty_days": (
+        DefaultCase(
+            replace(
+                _january(
+                    replace(
+                        CONCIA_D2,
+                        ccnl_id="bancari-abi",
+                        level_code="3A1",
+                        roles=frozenset({"cash_duty_a_busy"}),
+                    )
+                ),
+                facts=replace(FACTS, cash_duty_days=((Decimal(1), Decimal("7.5")),)),
+            ),
+            _january(
+                replace(
+                    CONCIA_D2,
+                    ccnl_id="bancari-abi",
+                    level_code="3A1",
+                    roles=frozenset({"cash_duty_a_busy"}),
+                )
+            ),
+            "cash_duty_days",
+        ),
+    ),
     "PeriodFacts.service_percentage_pay": (
         DefaultCase(
             _service_percentage(Decimal(2000)),

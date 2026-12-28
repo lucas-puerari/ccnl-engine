@@ -240,6 +240,14 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "paid by the hour below the monthly bound is undetermined; zero "
         "states no days present",
     ),
+    "PeriodFacts.cash_duty_days": requires_fact(
+        "base_salary",
+        "facts.cash_duty_days",
+        _PERIOD_REPORTED,
+        "unknown employer-certified cash-desk hours per day: an active ABI "
+        "part-time duty role reports a missing_fact cash_duty_days blocker; "
+        "an empty tuple states no cash-desk days",
+    ),
     "PeriodFacts.site_presence_days": requires_fact(
         "base_salary",
         "facts.site_presence_days",

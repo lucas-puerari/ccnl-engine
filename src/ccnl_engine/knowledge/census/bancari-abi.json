@@ -2048,11 +2048,19 @@
         "section": "Art. 38 cc. 12-13, signed PDF p. 97"
       },
       "discriminant": "part_time",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[CASH_*]",
-      "calculation": "monthly part-time cash allowance is prorated; short-duty minimum is not enforced",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 38(13), p. 97: up to EUR 126.62/month; no daily cash-duty facts or 2/5 daily floor; signed text does not state a daily divisor."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#parameters.daily_presence_allowances[CASH_*_DUTY]",
+      "calculation": "per employer-certified cash-desk day: monthly cash allowance / 30 x max(desk hours / scheduled day hours, 2/5), zero if no cash duty",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[1-1.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[3-1.69]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[4-2.25]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[7.5-4.22]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_part_time_cash_duty_day[0-0.00]",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_each_desk_day_has_its_own_floor",
+        "tests/knowledge/ccnl_engine/compensation/test_abi_cash_duty_text.py::test_no_desk_duty_pays_nothing"
+      ],
+      "remediation": "Signed Art. 38 c. 13, p. 97: daily floor 2/5; Art. 60 c. 12, p. 155: 1/360 annual gives 1/30 monthly. Employer supplies daily desk hours and scheduled hours; a separate duty role prevents monthly double pay."
     },
     {
       "id": "role_allowance_company_key_role",
