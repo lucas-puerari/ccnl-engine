@@ -397,15 +397,17 @@
       "institute": "base_salary",
       "variant": "promotion_absorbable_personal",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "2019 Art. 103 comma 5, previous higher pay preserved after grade promotion"
+        "document_id": "cnel-221747",
+        "section": "Art. 107 c. 5, signed PDF p. 254"
       },
       "discriminant": "promotion_absorbable_personal",
-      "rule": "ccnl/bancari-abi:base_salary",
+      "rule": "Employment.individual_elements (IndividualElement.monthly, absorbable=True, as_of); employer states vested balance",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Preserve employee pay exceeding new promotion grade as personal allowance, absorbing only against later steps or grade progressions; test promotion pay floor independently of sector conversion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_abi_promotion_personal_text.py::test_a_promotion_preserves_the_previously_earned_personal_amount"
+      ],
+      "remediation": "Employer states EUR 60.44 retained balance after EUR 599.56 promotion; future absorption by seniority steps is not computed."
     },
     {
       "id": "base_salary_substitute_quadri",
