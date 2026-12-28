@@ -140,7 +140,88 @@ def _resignation(
     return effect
 
 
-def _handle_notice_indemnity(  # noqa: PLR0911
+def _protected_resignation(
+    event: NoticeIndemnityEvent,
+    ctx: _EventHandlerCtx,
+    terms: NoticeTerms,
+    cause: TerminationCause,
+    ended: date,
+    inputs: Inputs,
+) -> EventEffect | None:
+    """Settle a certified protected resignation at the end of the month.
+
+    Returns:
+        The settlement when the clause applies, otherwise ``None``.
+    """
+    if not (
+        cause is TerminationCause.RESIGNATION
+        and terms.protected_parent
+        and terms.rules is not None
+        and terms.rules.protected_resignation_month_end
+        and event.protected_resignation_certified
+    ):
+        return None
+    days = 30 - min(ended.day, 30)
+    last = ended.replace(day=monthrange(ended.year, ended.month)[1])
+    inputs |= {
+        "notice_last_day": last.isoformat(),
+        "unworked_days": str(days),
+        "monthly_pay": terms.monthly,
+    }
+    amount = money(terms.monthly * Decimal(days) / Decimal(30))
+    if days:
+        return post(amount, terms, inputs, ctx, (), tfr=True)
+    return EventEffect(decisions=[decided(terms, "notice_worked", _ZERO, inputs)])
+
+
+def _owed_notice(
+    event: NoticeIndemnityEvent,
+    ctx: _EventHandlerCtx,
+    terms: NoticeTerms,
+    stated: tuple[TerminationCause, bool | None],
+    ended: date,
+    inputs: Inputs,
+) -> EventEffect:
+    """Settle a notice period or its resignation alternative.
+
+    Returns:
+        The effect of the unworked period, or the applicable alternative.
+    """
+    cause, just_cause = stated
+    found = (
+        intermittent_notice(event, terms, stated, inputs, ctx)
+        or ownership_change_effect(event, terms, ended, cause, ctx)
+        or owed_period(event, terms, (cause, just_cause), ended)
+    )
+    if found is None:
+        return _resignation(event, terms, inputs, ended, cause)
+    if isinstance(found, EventEffect):
+        return found
+    period, months = found
+    rules, band = present(terms.rules), period.band
+    unworked = period.unworked_days(ended)
+    pays = period_months(period, terms.week_days)
+    monthly = terms.monthly_with_ratei
+    inputs |= {
+        "months_of_service": str(months),
+        "notice_first_day": period.first_day.isoformat(),
+        "notice_last_day": period.last_day.isoformat(),
+        "notice_days": str(period.days),
+        "unworked_days": str(unworked),
+        "indemnity_months": pays,
+        "monthly_pay": monthly,
+    }
+    if not unworked:
+        effect = EventEffect(decisions=[decided(terms, "notice_worked", _ZERO, inputs)])
+    else:
+        amount = money(monthly * pays * unworked / Decimal(period.counted))
+        effect = post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
+        effect.issues = protected_reading(terms, amount)
+    effect.issues = [*effect.issues, *week_issues(band, terms)]
+    return effect
+
+
+def _handle_notice_indemnity(
     event: NoticeIndemnityEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
     """Pay the indemnity of the notice not given, when the employer owes it.
@@ -163,7 +244,7 @@ def _handle_notice_indemnity(  # noqa: PLR0911
     stated = _cause(terms)
     if isinstance(stated, EventEffect):
         return stated
-    cause, just_cause = stated
+    cause, _ = stated
     inputs: Inputs = {
         "cause": cause.value,
         "just_cause": str(terms.just_cause).lower(),
@@ -172,55 +253,10 @@ def _handle_notice_indemnity(  # noqa: PLR0911
     }
     if terms.protected_parent and cause is TerminationCause.RESIGNATION:
         inputs["protected_period"] = "true"
-    if (
-        cause is TerminationCause.RESIGNATION
-        and terms.protected_parent
-        and terms.rules is not None
-        and terms.rules.protected_resignation_month_end
-        and event.protected_resignation_certified
-    ):
-        days = 30 - min(ended.day, 30)
-        last = ended.replace(day=monthrange(ended.year, ended.month)[1])
-        inputs |= {
-            "notice_last_day": last.isoformat(),
-            "unworked_days": str(days),
-            "monthly_pay": terms.monthly,
-        }
-        amount = money(terms.monthly * Decimal(days) / Decimal(30))
-        if days:
-            return post(amount, terms, inputs, ctx, (), tfr=True)
-        return EventEffect(decisions=[decided(terms, "notice_worked", _ZERO, inputs)])
+    protected = _protected_resignation(event, ctx, terms, cause, ended, inputs)
+    if protected is not None:
+        return protected
     nil = nil_reason(event, terms, cause)
     if nil is not None:
         return EventEffect(decisions=[decided(terms, nil, _ZERO, inputs)])
-    found = (
-        intermittent_notice(event, terms, stated, inputs, ctx)
-        or ownership_change_effect(event, terms, ended, cause, ctx)
-        or owed_period(event, terms, (cause, just_cause), ended)
-    )
-    if found is None:
-        return _resignation(event, terms, inputs, ended, cause)
-    if isinstance(found, EventEffect):
-        return found
-    period, months = found
-    rules, band = present(terms.rules), period.band  # a period has a CCNL notice
-    unworked = period.unworked_days(ended)
-    pays = period_months(period, terms.week_days)
-    monthly = terms.monthly_with_ratei
-    inputs |= {
-        "months_of_service": str(months),
-        "notice_first_day": period.first_day.isoformat(),
-        "notice_last_day": period.last_day.isoformat(),
-        "notice_days": str(period.days),
-        "unworked_days": str(unworked),
-        "indemnity_months": pays,
-        "monthly_pay": monthly,
-    }
-    if not unworked:
-        effect = EventEffect(decisions=[decided(terms, "notice_worked", _ZERO, inputs)])
-    else:
-        amount = money(monthly * pays * unworked / Decimal(period.counted))
-        effect = post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
-        effect.issues = protected_reading(terms, amount)
-    effect.issues = [*effect.issues, *week_issues(band, terms)]
-    return effect
+    return _owed_notice(event, ctx, terms, stated, ended, inputs)
