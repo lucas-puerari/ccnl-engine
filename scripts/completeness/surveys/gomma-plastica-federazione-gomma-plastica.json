@@ -376,6 +376,15 @@
     },
     {
       "id": "maternity_leave",
+      "variant": "contractual_accrual",
+      "clause": "Art. 40 c. 4",
+      "text": 3,
+      "page": 68,
+      "quote": "Le assenze dal lavoro per gravidanza e puerperio, fermo restando quanto disposto dal 4° comma dell'articolo 9, sono computate agli effetti di tutti gli istituti contrattuali entro il limite massimo di mesi 10.",
+      "requirement_ids": ["maternity_leave_contractual_accrual"]
+    },
+    {
+      "id": "maternity_leave",
       "variant": "thirteenth_integration",
       "clause": "Art. 40 Chiarimento a verbale",
       "text": 0,
@@ -904,6 +913,15 @@
     },
     {
       "id": "sickness",
+      "variant": "four_month_restart",
+      "clause": "Art. 39 c. 10",
+      "text": 3,
+      "page": 66,
+      "quote": "Il trattamento economico di cui al precedente comma ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia.",
+      "requirement_ids": ["sickness_four_month_restart"]
+    },
+    {
+      "id": "sickness",
       "variant": "fixed_term_comporto",
       "clause": "Art. 2 c. 26",
       "text": 0,
@@ -912,6 +930,15 @@
       "requirement_ids": [
         "sickness_fixed_term_comporto"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "notice_period",
+      "clause": "Art. 39 c. 12",
+      "text": 3,
+      "page": 66,
+      "quote": "Il lavoratore posto in preavviso di licenziamento usufruirà del trattamento sopra indicato fino alla scadenza del preavviso stesso.",
+      "requirement_ids": ["sickness_notice_period"]
     },
     {
       "id": "sickness",
@@ -926,6 +953,15 @@
     },
     {
       "id": "sickness",
+      "variant": "contractual_accrual",
+      "clause": "Art. 39 c. 15",
+      "text": 3,
+      "page": 66,
+      "quote": "Le assenze dal lavoro per malattia od infortunio, fermo restando quanto disposto dal 4° comma dell'articolo 9, sono computate agli effetti di tutti gli istituti contrattuali entro i limiti della conservazione del posto contrattualmente previsti.",
+      "requirement_ids": ["sickness_contractual_accrual"]
+    },
+    {
+      "id": "sickness",
       "variant": "operai",
       "clause": "Art. 39 c. 9",
       "text": 3,
@@ -934,6 +970,15 @@
       "requirement_ids": [
         "sickness_operai"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "maternity_interruption",
+      "clause": "Art. 40 c. 5",
+      "text": 3,
+      "page": 68,
+      "quote": "Ove durante il periodo di interruzione del servizio per gravidanza o per puerperio intervenga una malattia, si applicheranno le disposizioni di cui all'art. 39 del presente contratto a partire dal giorno in cui si manifesta la malattia stessa e sempre che dette disposizioni risultino più favorevoli alla lavoratrice.",
+      "requirement_ids": ["sickness_maternity_interruption"]
     },
     {
       "id": "sickness",
@@ -956,6 +1001,15 @@
       "requirement_ids": [
         "sickness_serious_lifesaving"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_unpaid_leave",
+      "clause": "Art. 39 c. 16",
+      "text": 3,
+      "page": 66,
+      "quote": "durante il quale non decorrerà retribuzione né si avrà decorrenza di anzianità a nessun effetto.",
+      "requirement_ids": ["sickness_serious_unpaid_leave"]
     },
     {
       "id": "sickness",
@@ -1532,6 +1586,14 @@
     }
   ],
   "exclusions": [
+    {
+      "institute": "rlssa_training_program",
+      "clause": "Art. 41 par. A cc. 13-14",
+      "text": 3,
+      "page": 71,
+      "quote": "avranno la durata di 8 ore annue.",
+      "reason": "Training curriculum and annual instruction duration are employer and union duties, not a payroll amount or an additional paid-hours allowance."
+    },
     {
       "institute": "relazioni_industriali",
       "clause": "Titolo I, Osservatorio nazionale",

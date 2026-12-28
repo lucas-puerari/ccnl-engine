@@ -724,6 +724,18 @@
       "remediation": "Signed base Art. 36, PDF p. 63: \"in caso di matrimonio, compete al lavoratore, non in prova, un periodo di congedo, con decorrenza della retribuzione (calcolata con riferimento agli elementi di cui all'art. 19, comma 2), pari a 15 giorni consecutivi, computati escludendo i giorni festivi.\" Paid leave days of a monthly-paid worker, not an additional monthly allowance; external INPS entitlement is offset under the following paragraph."
     },
     {
+      "id": "maternity_leave_contractual_accrual",
+      "institute": "maternity_leave",
+      "variant": "contractual_accrual",
+      "source": {"document_id": "ccnl-gomma-plastica-2021-04-12", "section": "Art. 40 c. 4"},
+      "discriminant": "employer-reported pregnancy and puerperium leave up to ten months",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.leave_rules",
+      "calculation": "leave accrual",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_rubber_perimeter_clauses_text.py::test_sickness_and_maternity_preserve_contractual_leave"],
+      "remediation": "Signed base Art. 40 c. 4, PDF p. 68: 'sono computate agli effetti di tutti gli istituti contrattuali entro il limite massimo di mesi 10'. One January month of maternity preserves 20/12 = 1.6667 ferie days and 52/12 = 4.3333 ROL hours, instead of zero uncredited hours or days; employer supplies the dates and observes the ten-month limit. Art. 9 c. 4 remains applicable."
+    },
+    {
       "id": "maternity_leave_first_five_months",
       "institute": "maternity_leave",
       "variant": "first_five_months",
@@ -1688,6 +1700,18 @@
       "remediation": "Art. 39 counts sickness episodes cumulatively over a rolling 36-month window, rather than restarting bands for each episode."
     },
     {
+      "id": "sickness_contractual_accrual",
+      "institute": "sickness",
+      "variant": "contractual_accrual",
+      "source": {"document_id": "ccnl-gomma-plastica-2021-04-12", "section": "Art. 39 c. 15"},
+      "discriminant": "employer-reported certified sickness or injury inside job-retention period",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.leave_rules",
+      "calculation": "leave accrual",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_rubber_perimeter_clauses_text.py::test_sickness_and_maternity_preserve_contractual_leave"],
+      "remediation": "Signed base Art. 39 c. 15, PDF p. 66: 'sono computate agli effetti di tutti gli istituti contrattuali entro i limiti della conservazione del posto'. An employer-reported five-day January illness retains 20/12 = 1.6667 ferie days and 52/12 = 4.3333 ROL hours, against zero if the month were treated as wholly uncredited. Art. 9 c. 4 remains applicable."
+    },
+    {
       "id": "sickness_fixed_term_comporto",
       "institute": "sickness",
       "variant": "fixed_term_comporto",
@@ -1721,6 +1745,18 @@
       "remediation": "Signed base Art. 39 cc. 6-7, PDF p. 65: 'l’assenza ... sarà considerata ingiustificata ai fini economici' if notification is late without justification; the employer records an unpaid absence rather than a certified sickness day. 'decadrà dall'intero trattamento economico per l'intero periodo sino a 10 giorni e nella misura della metà per l'ulteriore periodo, esclusi quelli di ricovero ospedaliero o già accertati da precedente visita di controllo': employer records the unexcused missed check, hospital interval and earlier verified days; the first ten sick days lose employer pay and later days retain half, insurer benefits remain separate. On the stated January episode employer sick pay falls from EUR 1012.14 to EUR 347.93, including EUR 126.52 kept for two hospital days; one separately reported unjustified absence debits EUR 73.40."
     },
     {
+      "id": "sickness_four_month_restart",
+      "institute": "sickness",
+      "variant": "four_month_restart",
+      "source": {"document_id": "ccnl-gomma-plastica-2021-04-12", "section": "Art. 39 c. 10"},
+      "discriminant": "employer-reported gap without illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules_by_category",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_rubber_perimeter_clauses_text.py::test_four_month_sickness_gap_restores_full_pay"],
+      "remediation": "Signed base Art. 39 c. 10, PDF p. 66: 'ricomincia ex novo in caso di malattia intervenuta dopo un periodo di 4 mesi senza alcuna assenza per malattia'. After an illness ending 1 April and 122 clean days, the 2 August group-one day restarts at full EUR 83.16 for D rather than the reduced EUR 55.44, a EUR 27.72 difference. The existing model converts four months to 122 calendar days."
+    },
+    {
       "id": "sickness_impiegati_quadri",
       "institute": "sickness",
       "variant": "impiegati_quadri",
@@ -1736,6 +1772,30 @@
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_groups_one_two_full_then_two_thirds_then_half"
       ],
       "remediation": "Signed 2020 Art. 39 cc. 7 and 9, pp. 65-66: employer treatment for Groups 1 and 2 excludes probation and CIG, and a breach of control duties forfeits all economic treatment for up to ten days and half thereafter except hospital days and days already checked. The employer must record these facts, without blocking an ordinary run when unknown; Art. 39 clarification 3 p. 67 also integrates insurer benefits with respect to the thirteenth month. Full pay precedes two-thirds and then half within retention; for level D the illustrative 1/26 daily minimum yields EUR 83.16, EUR 55.44 and EUR 41.58 respectively."
+    },
+    {
+      "id": "sickness_maternity_interruption",
+      "institute": "sickness",
+      "variant": "maternity_interruption",
+      "source": {"document_id": "ccnl-gomma-plastica-2021-04-12", "section": "Art. 40 c. 5"},
+      "discriminant": "employer-reported onset of illness within maternity leave and comparison of treatments",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
+      "calculation": "sickness or maternity from the reported illness day",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_rubber_perimeter_clauses_text.py::test_illness_after_maternity_is_paid_under_the_better_rule"],
+      "remediation": "Signed base Art. 40 c. 5, PDF p. 68: 'a partire dal giorno in cui si manifesta la malattia stessa e sempre che dette disposizioni risultino più favorevoli alla lavoratrice'. The employer reports the illness start and selects the favourable treatment rather than overlapping events: on the stated June I scenario the sickness run is EUR 3,204.34 gross against EUR 3,070.16 for the uninterrupted maternity run, EUR 134.18 more. These are whole-run comparisons, not a standalone illness supplement."
+    },
+    {
+      "id": "sickness_notice_period",
+      "institute": "sickness",
+      "variant": "notice_period",
+      "source": {"document_id": "ccnl-gomma-plastica-2021-04-12", "section": "Art. 39 c. 12"},
+      "discriminant": "employer-stated dismissal notice end and certified sickness episode",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.sickness_rules",
+      "calculation": "sickness until employer-reported employment end",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_rubber_perimeter_clauses_text.py::test_dismissal_notice_keeps_sickness_pay_until_exit"],
+      "remediation": "Signed base Art. 39 c. 12, PDF p. 66: 'fino alla scadenza del preavviso stesso'. The employer states dismissal and the notice expiry; a January I illness ending on the stated 31 January employment end yields EUR 3,417.03 gross including the employer's termination amounts, not an extension of sickness past the employment end. No extra allowance is awarded merely for being in notice."
     },
     {
       "id": "sickness_operai",
@@ -1787,6 +1847,18 @@
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_disability_and_certified_lifesaving_therapy"
       ],
       "remediation": "Excluded lifesaving therapy days require public or affiliated health-service certification; Art. 39 caps that exclusion at 100% of comporto."
+    },
+    {
+      "id": "sickness_serious_unpaid_leave",
+      "institute": "sickness",
+      "variant": "serious_unpaid_leave",
+      "source": {"document_id": "ccnl-gomma-plastica-2021-04-12", "section": "Art. 39 c. 16"},
+      "discriminant": "employer-approved written request before retention expires after continuous serious illness",
+      "rule": "src/ccnl_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.absence_rules",
+      "calculation": "unpaid absence and suspended accrual",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/absence/test_rubber_perimeter_clauses_text.py::test_requested_unpaid_leave_suspends_pay_and_accrual"],
+      "remediation": "Signed base Art. 39 c. 16, PDF p. 66: 'durante il quale non decorrerà retribuzione né si avrà decorrenza di anzianità a nessun effetto'. The employer verifies continuous serious illness, the timely written request and the ten-month limit, and reports approved unpaid days; a whole January I leave deducts EUR 1,644.73 and earns zero ferie, ROL and thirteenth accrual instead of the ordinary 1.6667 ferie days and 4.3333 ROL hours. The neutral comporto interval was already described in sickness_rolling_36_months."
     },
     {
       "id": "sickness_thirteenth_integration",

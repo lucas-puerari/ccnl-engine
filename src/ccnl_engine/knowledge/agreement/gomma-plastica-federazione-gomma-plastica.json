@@ -2976,6 +2976,38 @@
           "Destination-only local elements, refusal dismissal, requested exit after a qualifying suspension and retained rescue hours require employer-reported facts.",
           "An unjustified missed medical check removes employer sick pay for the first ten illness days and halves it thereafter while sparing hospital and previously checked days; late sickness notification is reported as an unpaid absence."
         ]
+      },
+      {
+        "id": "2026-12-28-ai-rubber-absence-perimeter",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed base Art. 39 cc. 10, 12-13, 15-16 pp. 66-67, Art. 40 cc. 4-5 p. 68 and Art. 41 par. A cc. 13-14 p. 71; later renewals leave these provisions in force.",
+        "checked": [
+          "census.maternity_leave_contractual_accrual",
+          "census.sickness_contractual_accrual",
+          "census.sickness_four_month_restart",
+          "census.sickness_maternity_interruption",
+          "census.sickness_notice_period",
+          "census.sickness_serious_unpaid_leave"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://pub-44429b7b330a431e94aea589bd6b8bed.r2.dev/B371/138012.pdf",
+            "sha256": "2ec73cf8b46366b973eb3e1a6f5067071f6c070208969fd55a0c5183f61120d4"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf",
+            "sha256": "0e54790bc83d376f16dd3c6b568837212ff24b1e29e4f8407fdd981f65c8f316"
+          }
+        ],
+        "findings": [
+          "Sickness restarts after the clean interval and credited sickness and maternity retain contractual leave accrual within their stated limits.",
+          "The employer supplies notice expiry, serious-illness unpaid leave and the maternity-interrupting illness; the exit indemnities and neutral leave were already recorded under other institutes.",
+          "RLSSA training curriculum and duration do not prescribe an additional payroll payment."
+        ]
       }
     ]
   },
@@ -7408,7 +7440,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "38e58b0a52b36a5a4cef37c6f771fbd83256c1ec1bc12cf5bf378141c6e79253",
+    "source_hash": "b45d7ac148adc6fd56e68c6b72e0e6ddc7a9bbadd11c5b9851acf9285c8b6d15",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
