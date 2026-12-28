@@ -48,12 +48,26 @@ pytestmark = pytest.mark.census("tessile-smi")
         ("8", "prof_L6_L8", 15, "2318.50"),
     ],
     ids=[
-        "four-first", "four-second", "four-final",
-        "five-first", "five-second", "five-final",
-        "three-first", "three-second", "two-second",
-        "two-super-first", "two-super-second",
-        "three-super-first", "three-super-second", "three-super-final",
-        "six-first", "six-second", "seven-first", "seven-second", "eight-first", "eight-second",
+        "four-first",
+        "four-second",
+        "four-final",
+        "five-first",
+        "five-second",
+        "five-final",
+        "three-first",
+        "three-second",
+        "two-second",
+        "two-super-first",
+        "two-super-second",
+        "three-super-first",
+        "three-super-second",
+        "three-super-final",
+        "six-first",
+        "six-second",
+        "seven-first",
+        "seven-second",
+        "eight-first",
+        "eight-second",
     ],
 )
 def test_professional_apprentice_reaches_the_printed_level(
@@ -76,6 +90,10 @@ def test_professional_apprentice_reaches_the_printed_level(
     )
     result = regular_period(employment=employment, year=2026, month=3)
     assert sum(
-        (item.amount for item in result.pay_items if item.item_id.startswith("base_salary")),
+        (
+            item.amount
+            for item in result.pay_items
+            if item.item_id.startswith("base_salary")
+        ),
         Decimal(0),
     ) == Decimal(expected)
