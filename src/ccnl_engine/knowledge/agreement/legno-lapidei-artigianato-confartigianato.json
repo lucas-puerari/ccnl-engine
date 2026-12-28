@@ -2543,6 +2543,34 @@
           "parameters.net_cap_after_training",
           "coverage.notes.9"
         ]
+      },
+      {
+        "id": "2026-12-28-ai-wood-stone-qualification-flexibility",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2018 renewal art. 56(8), (15), (16), (20) pp. 7, 9-10 and wood art. 30 p. 11: qualification credit, partial gratuity, apprenticeship notice, confirmed service and flexible scheduling/pay.",
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+            "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6"
+          }
+        ],
+        "findings": [
+          "The employer certifies qualification credit, the agreed apprenticeship notice interval and prior service after confirmation; the existing payroll inputs price these cases. Half-year service earns six twelfths of the apprentice Christmas gratuity.",
+          "Wood flexible programme premiums already use the 2018 tiers. Weekly and annual scheduling limits and equivalent rest are employer programme duties; ordinary pay remains constant across peaks and recovery."
+        ],
+        "checked": [
+          "census.apprenticeship_qualification_progression_2018",
+          "census.thirteenth_month_apprentice_partial_2018",
+          "census.termination_notice_apprentice_2018",
+          "census.seniority_confirmed_apprentice_service_2018",
+          "census.flexibility_wood_constant_base_2018",
+          "work_rules.time_supplements.overtime_bands",
+          "parameters.additional_months"
+        ]
       }
     ]
   },
@@ -9847,7 +9875,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "7f748e205ff42575621fa72bfa969a68c90a0f37cb6903594d106bd628063e89",
+    "source_hash": "8eb0f94ad134886454a9905e79ffc4b47635f7b05e1f369da90f83d3018dd8c3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -160,6 +160,18 @@
       "remediation": "The employer documents the title relevant to the duties and moves the agreed end six months earlier: Art. 56(6) p. 5: \"Agli apprendisti in possesso di titolo di studio post-obbligo, o di attestato di qualifica professionale, attinenti le mansioni per le quali viene assunto con contratto di apprendistato, la durata è ridotta di sei mesi.\"; wood E at completion rises from EUR 1475.18 to EUR 1496.18 with the net ceiling."
     },
     {
+      "id": "apprenticeship_qualification_progression_2018",
+      "institute": "apprenticeship",
+      "variant": "qualification_progression_2018",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "Art. 56(8)"},
+      "discriminant": "qualification_progression_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/employment/test_wood_stone_perimeter_text.py::test_qualification_service_advances_pay_band"],
+      "remediation": "Art. 56(8) p. 7: 'Il periodo di apprendistato per la qualifica o il diploma professionale è ritenuto utile ai fini délla determinazione della progressione retributiva dell’apprendista.' The employer certifies the prior qualification months in Apprentice.months_elapsed: wood D advances from EUR 1147.80 to EUR 1229.78."
+    },
+    {
       "id": "apprenticeship_suspension_end_2018",
       "institute": "apprenticeship",
       "variant": "suspension_end_2018",
@@ -778,6 +790,18 @@
         "tests/knowledge/ccnl_engine/working_time/test_wood_stone_flex_2018_text.py::test_wood_flexibility_tiers"
       ],
       "remediation": "2018 renewal art. 30 PDF p. 11, Per le ore prestate oltre l'orario contrattuale verrà corrisposta la maggiorazione del 10%, da calcolarsi sulla retribuzione di fatto da liquidare nei periodi di superamento dei medesimi, per un massimo di 104 ore nell'anno; per le ore di flessibilità eccedenti le ottanta e fino al massimo delle novantasei ore verrà riconosciuta una maggiorazione del 15%; per le ore di flessibilità eccedenti le novantasei e fino ad un massimo di centoquattro, verrà riconosciuta una maggiorazione del 18%. The cumulative flexible programme hours are provided on the event; annual 104 hour limit is caller-checked."
+    },
+    {
+      "id": "flexibility_wood_constant_base_2018",
+      "institute": "flexibility",
+      "variant": "wood_constant_base_2018",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "Art. 30"},
+      "discriminant": "wood_constant_base_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#work_rules.time_supplements",
+      "calculation": "flexibility",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/employment/test_wood_stone_perimeter_text.py::test_flexible_hours_leave_base_unchanged"],
+      "remediation": "Art. 30 p. 11: '| lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale.' Wood D base stays EUR 1639.71 in both periods; the eight peak hours add only EUR 7.54 premium. The employer records recovery within the agreed programme."
     },
     {
       "id": "hardship_allowance_stone_region",
@@ -1500,6 +1524,18 @@
       "remediation": "Art. 86 p. 69 and 2024 Art. 99 p. 6 set notice by category and sector. The caller states just cause: at stone level 5 the engine credits EUR 1,861.94 for just-cause resignation, versus EUR 1,861.94 owed by the worker without that declaration."
     },
     {
+      "id": "seniority_confirmed_apprentice_service_2018",
+      "institute": "seniority",
+      "variant": "confirmed_apprentice_service_2018",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "Art. 56(20)"},
+      "discriminant": "confirmed_apprentice_service_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.termination_notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/employment/test_wood_stone_perimeter_text.py::test_confirmed_service_counts_for_notice"],
+      "remediation": "Art. 56(20) p. 10: 'Al lavoratore che venga confermato in servizio, il periodo di apprendistato verrà computato nell'anzianità di servizio, oltre che ai fini degli istituti previsti dalla legge, anche da quelli introdotti e disciplinati dal presente c.c.n.l., ad esclusione degli aumenti periodici di anzianità.' Employer states the full service period after confirmation; wood D office notice with six years including training pays EUR 2717.98, versus EUR 1791.84 with only two attested years. Periodic increases remain separately attested."
+    },
+    {
       "id": "seniority_apprentice_from_2025",
       "institute": "seniority",
       "variant": "apprentice_from_2025",
@@ -1874,6 +1910,18 @@
       "remediation": "2018 renewal Art. 56(7) PDF p. 6: \"| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.\" Calendar months advance Apprentice.months_elapsed even across a sixty-day suspension. Wood D at twelve months pays EUR 1,229.78, EUR 81.98 more than at eleven. The separate extension of the contract end is not closed by this progression scenario."
     },
     {
+      "id": "termination_notice_apprentice_2018",
+      "institute": "termination_notice",
+      "variant": "apprentice_2018",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "Art. 56(16)"},
+      "discriminant": "apprentice_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#apprenticeship",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/employment/test_wood_stone_perimeter_text.py::test_apprentice_notice_keeps_apprentice_rate"],
+      "remediation": "Art. 56(16) p. 9: 'Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato; in caso di malattia insorta durante il periodo di preavviso, il rapporto prosegue fino al termine del preavviso stesso.' Employer states the agreed end and notice period and retains Apprentice during notice: wood D pays EUR 1229.78 rather than EUR 1639.71 until it ends."
+    },
+    {
       "id": "termination_notice_stone_all",
       "institute": "termination_notice",
       "variant": "stone_all",
@@ -1992,6 +2040,18 @@
         "tests/integration/ccnl_engine/catalog/loaders/test_data_contracts_a_4.py::TestLoadLegnoLapideiArtigianatoConfartigianato::test_legno_lapidei_artigianato_confartigianato_additional_months"
       ],
       "remediation": "13 total months, one additional monthly wage; explicit collected test."
+    },
+    {
+      "id": "thirteenth_month_apprentice_partial_2018",
+      "institute": "thirteenth_month",
+      "variant": "apprentice_partial_2018",
+      "source": {"document_id": "cnel-84966-legno-lapidei-2018", "section": "Art. 56(15)"},
+      "discriminant": "apprentice_partial_2018",
+      "rule": "src/ccnl_engine/knowledge/agreement/legno-lapidei-artigianato-confartigianato.json#parameters.additional_months",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/employment/test_wood_stone_perimeter_text.py::test_apprentice_partial_year_gratuity"],
+      "remediation": "Art. 56(15) p. 9: 'Nel caso di inizio o cessazione del rapporto di lavoro durante il corso dell'anno, l'apprendista ha diritto a tanti dodicesimi della gratifica natalizia per quanti mesi di servizio prestati presso l'impresa.' Employer supplies the hire or end date; six months of EUR 1172.30 yield EUR 586.15."
     },
     {
       "id": "time_bank_stone_individual",

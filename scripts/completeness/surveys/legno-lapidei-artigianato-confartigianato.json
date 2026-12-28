@@ -1590,6 +1590,51 @@
       "requirement_ids": [
         "apprenticeship_qualification_reduction_2018"
       ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "qualification_progression_2018",
+      "clause": "Art. 56(8)",
+      "text": 6,
+      "page": 7,
+      "quote": "Il periodo di apprendistato per la qualifica o il diploma professionale è ritenuto utile ai fini délla determinazione della progressione retributiva dell’apprendista.",
+      "requirement_ids": ["apprenticeship_qualification_progression_2018"]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "apprentice_partial_2018",
+      "clause": "Art. 56(15)",
+      "text": 6,
+      "page": 9,
+      "quote": "Nel caso di inizio o cessazione del rapporto di lavoro durante il corso dell'anno, l'apprendista ha diritto a tanti dodicesimi della gratifica natalizia per quanti mesi di servizio prestati presso l'impresa.",
+      "requirement_ids": ["thirteenth_month_apprentice_partial_2018"]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "apprentice_2018",
+      "clause": "Art. 56(16)",
+      "text": 6,
+      "page": 9,
+      "quote": "Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato; in caso di malattia insorta durante il periodo di preavviso, il rapporto prosegue fino al termine del preavviso stesso.",
+      "requirement_ids": ["termination_notice_apprentice_2018"]
+    },
+    {
+      "id": "seniority",
+      "variant": "confirmed_apprentice_service_2018",
+      "clause": "Art. 56(20)",
+      "text": 6,
+      "page": 10,
+      "quote": "Al lavoratore che venga confermato in servizio, il periodo di apprendistato verrà computato nell'anzianità di servizio, oltre che ai fini degli istituti previsti dalla legge, anche da quelli introdotti e disciplinati dal presente c.c.n.l., ad esclusione degli aumenti periodici di anzianità.",
+      "requirement_ids": ["seniority_confirmed_apprentice_service_2018"]
+    },
+    {
+      "id": "flexibility",
+      "variant": "wood_constant_base_2018",
+      "clause": "Art. 30",
+      "text": 6,
+      "page": 11,
+      "quote": "| lavoratori interessati percepiranno la retribuzione relativa all'orario contrattuale settimanale sia nei periodi di superamento che in quelli di corrispondente riduzione dell'orario contrattuale.",
+      "requirement_ids": ["flexibility_wood_constant_base_2018"]
     }
   ],
   "exclusions": [
@@ -1840,6 +1885,22 @@
       "page": 8,
       "quote": "Per garantire un’idonea formazione tecnico-professionale all’apprendista, le parti concordano che l'impresa dovrà erogare, durante il periodo di apprendistato, 80 ore medie annue di formazione, ivi compresa la formazione in sicurezza prevista dall’Accordo Stato-Regioni del 21 dicembre 2011.",
       "reason": "Employer training delivery obligation: eighty annual hours include safety training; the annual average does not itself specify a distinct payslip amount."
+    },
+    {
+      "institute": "flexibility",
+      "clause": "Art. 30 weekly and annual ceiling",
+      "text": 6,
+      "page": 11,
+      "quote": "Per far fronte alle variazioni di intensità dell'attività lavorativa dell'azienda o di parti di essa, l'azienda potrà realizzare diversi regimi di orario in particolari periodi, con il superamento dell'orario contrattuale sino al limite delle 48 ore settimanali, per un massimo di 104 ore nell'anno.",
+      "reason": "Employer scheduling limit, not a separately payable wage; employer attests the weekly and annual programme position when reporting flexible hours."
+    },
+    {
+      "institute": "flexibility",
+      "clause": "Art. 30 compensatory rest",
+      "text": 6,
+      "page": 11,
+      "quote": "A fronte del superamento dell'orario contrattuale corrisponderà, di norma entro un periodo di dodici mesi ed in periodi di minore intensità produttiva, una pari entità di riposi compensativi.",
+      "reason": "Employer schedules and tracks equivalent recovery within twelve months; recovery has no separate cash payment, and ordinary salary remains payable."
     }
   ],
   "perimeter_verified": false,
