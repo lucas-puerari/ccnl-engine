@@ -46,6 +46,14 @@ def test_stone_overnight_daily_allowance() -> None:
     assert _daily("5", mission_hours=Decimal(25)) == Decimal("13.22")
 
 
+def test_stone_exactly_24_hours_has_no_discomfort_allowance() -> None:
+    """Art. 48 bis p. 47: only a mission exceeding 24 hours pays the 20%."""
+    assert _daily("5", mission_hours=Decimal(24), travel_hours=Decimal(0)) == Decimal(0)
+    assert _daily("5", mission_hours=Decimal(25), travel_hours=Decimal(0)) == Decimal(
+        "13.22"
+    )
+
+
 def test_stone_travel_hours_are_tfr_pay_but_the_daily_allowance_is_not() -> None:
     """Art. 48 bis: only the 20% allowance is excluded from TFR.
 

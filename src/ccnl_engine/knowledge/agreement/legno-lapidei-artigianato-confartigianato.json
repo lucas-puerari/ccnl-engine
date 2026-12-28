@@ -2385,6 +2385,25 @@
           "census.seniority_stone_other_post_2025",
           "census.death_notice_heirs"
         ]
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-tables-travel-boundaries",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 2026-12-28 20:25:40 CET compared the complete changed census rows against the signed 15 March 2024 tables pp. 4, 12 and 2014 art. 48 and art. 48 bis pp. 46-47.",
+        "outcome": "corrected",
+        "sources": [],
+        "findings": [
+          "October 2026 payroll pays the signed wood artisan and stone PMI minima; stone travel at exactly 24 hours pays no discomfort allowance, and wood long assignments use the already tested 15% rate."
+        ],
+        "checked": [
+          "census.base_salary_stone_pmi_2026",
+          "census.base_salary_wood_other_levels_2026",
+          "census.travel_allowance_stone_overnight",
+          "census.travel_allowance_wood_overnight"
+        ]
       }
     ]
   },
@@ -9663,7 +9682,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "80dfe5e7f5d4ac29bdfc83eff7872d137d0ed8364016c3ed19946e03e73f42b8",
+    "source_hash": "b8530a56744fbd5974cafbd34af60e984fe0f507241b941789d21e4b5138c7f5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

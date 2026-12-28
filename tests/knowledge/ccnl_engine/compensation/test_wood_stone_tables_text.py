@@ -99,6 +99,21 @@ def test_stone_pmi_2026() -> None:
     )
 
 
+def test_stone_pmi_october_2026_payroll() -> None:
+    """Art. 44, signed PMI stone table p. 12: 1,729.71 + 46 = 1,775.71."""
+    result = commercio_run(
+        month=10,
+        ccnl_id=_ID,
+        level_code="5",
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="lapidei_pmi"),
+    )
+    assert any(
+        i.item_id.startswith("base_salary") and i.amount == Decimal("1775.71")
+        for i in result.pay_items
+    )
+
+
 def test_wood_pmi_2026() -> None:
     """The signed wood PMI tables pp. 8-9, unlike artisan level D."""
     agreement = load_ccnl(_ID)
@@ -125,6 +140,21 @@ def test_wood_pmi_2026() -> None:
 def test_wood_october_2026() -> None:
     """All eight wood grades at the October boundary, p. 4."""
     assert _actual(date(2026, 10, 1), _WOOD) == _printed(1, _WOOD)
+
+
+def test_wood_artisan_october_2026_payroll() -> None:
+    """Art. 44, signed artisan wood table p. 4: 1,639.71 + 35 = 1,674.71."""
+    result = commercio_run(
+        month=10,
+        ccnl_id=_ID,
+        level_code="D",
+        category=WorkerCategory.OPERAIO,
+        employer=EmployerProfile(headcount=Headcount(20), subsector="legno"),
+    )
+    assert any(
+        i.item_id.startswith("base_salary") and i.amount == Decimal("1674.71")
+        for i in result.pay_items
+    )
 
 
 def test_wood_other_levels_2026() -> None:

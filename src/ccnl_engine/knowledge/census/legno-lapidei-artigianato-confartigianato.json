@@ -240,9 +240,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_pmi_2026"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_pmi_2026",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_stone_pmi_october_2026_payroll"
       ],
-      "remediation": "At the next renewal compare Art. 44's stone PMI level 5 October 2026 minimum of EUR 1775.71; the test uses only January and October 2026."
+      "remediation": "Art. 44, signed 15 March 2024 PMI stone table p. 12: October 2026 level 5 EUR 1,729.71 + EUR 46 = EUR 1,775.71; the October payroll case now pays EUR 1,775.71, alongside January and October table checks."
     },
     {
       "id": "base_salary_wood_d_january_2026",
@@ -291,9 +292,10 @@
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_other_levels_2026"
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_other_levels_2026",
+        "tests/knowledge/ccnl_engine/compensation/test_wood_stone_tables_text.py::test_wood_artisan_october_2026_payroll"
       ],
-      "remediation": "The wood artisan test checks 1 January 2026; Art. 44 also raises level D from EUR 1639.71 to EUR 1674.71 on 1 October."
+      "remediation": "Art. 44, signed 15 March 2024 artisan wood table p. 4: level D rises EUR 1,639.71 + EUR 35 = EUR 1,674.71 in October 2026; the October payroll case pays EUR 1,674.71 and table checks cover all levels at both 2026 tranches."
     },
     {
       "id": "base_salary_wood_pmi_2026",
@@ -1912,9 +1914,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_overnight_daily_allowance"
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_overnight_daily_allowance",
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_stone_exactly_24_hours_has_no_discomfort_allowance"
       ],
-      "remediation": "Art. 48 bis pays 20% daily only when a mission exceeds 24 hours; test 25 hours but not exactly 24, and keep expense refunds separate."
+      "remediation": "2014 art. 48 bis PDF p. 47: the 20% daily discomfort allowance applies only after 24 hours; at exactly 24 hours it is EUR 0, at 25 hours it is EUR 13.22 for stone 5 January 2026 (EUR 1,718.71 / 26 x 20%); documented expense refunds are separate."
     },
     {
       "id": "travel_allowance_wood_day",
@@ -1946,9 +1949,10 @@
       "calculation": "travel_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_overnight_daily_allowance"
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_overnight_daily_allowance",
+        "tests/knowledge/ccnl_engine/variable_pay/test_wood_stone_travel_text.py::test_wood_long_overnight_daily_allowance"
       ],
-      "remediation": "Art. 48(B) reduces the overnight daily allowance from 20% to 15% after a month away; the test checks only the initial daily amount."
+      "remediation": "2014 art. 48(B) PDF p. 46: wood D January 2026 pays EUR 12.61 per overnight day (EUR 1,639.71 / 26 x 20%) until the month-away threshold and EUR 9.46 thereafter (15%); both cases are covered."
     },
     {
       "id": "una_tantum_2018",
