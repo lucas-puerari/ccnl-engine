@@ -2822,7 +2822,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement one paid day per Previmoda delegate meeting; collect variant-specific test."
+      "remediation": "EUR 71.28 per meeting day at level 3 (1853.17 / 26); missing paid delegate-day event and mandate/meeting validation."
     },
     {
       "id": "union_leave_rsu_121_to_200",
@@ -2837,7 +2837,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement RSU paid hours 121–200 person units with 55/45 allocation; collect variant-specific test."
+      "remediation": "EUR 514.17 per month at level 3 for six delegates (48 h at 1853.17 / 173); missing headcount-based 55/45 hour allocation and event cap."
     },
     {
       "id": "union_leave_rsu_16_to_120",
@@ -2852,7 +2852,7 @@
       "calculation": "union_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement RSU paid hours 16–120 person units with contractual 55/45 split; collect variant-specific test."
+      "remediation": "EUR 89.27 per month at level 3 for 100 staff (100 contractual h/year x 1853.17 / 173 / 12); missing headcount-based 55/45 allocation and paid event cap."
     },
     {
       "id": "wage_deduction_damages_10",
@@ -2936,9 +2936,11 @@
       "discriminant": "apprentice_training_10",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 10 percent employer training hours and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/apprenticeship/test_textile_smi_training_text.py::test_employer_training_is_ten_percent_of_destination_pay"
+      ],
+      "remediation": "PDF p. 45: \"Per le ore di formazione a carico del datore di lavoro ... 10%\"; dual hours pay employer training at 10% of destination base."
     },
     {
       "id": "worker_category_assistants_equal_impiegati",
@@ -2951,9 +2953,11 @@
       "discriminant": "assistants_equal_impiegati",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement assistants equal L5 clerical treatment and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_classification_text.py::test_assistant_earns_level_five"
+      ],
+      "remediation": "PDF p. 117: \"parificazione di trattamento economico e normativo con gli impiegati di 5° livello\"; assistant role selects level 5 pay."
     },
     {
       "id": "worker_category_cotton_weaving_18_month",
@@ -2981,9 +2985,11 @@
       "discriminant": "cutter_18_month",
       "rule": "ccnl/tessile-smi:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement automatic cutter level 4 after 18 months level 3 and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_classification_text.py::test_cutter_after_eighteen_months"
+      ],
+      "remediation": "PDF p. 119: \"dopo 18 mesi di permanenza al terzo livello\"; role and level-start date select promoted pay."
     },
     {
       "id": "worker_category_felt_battuto_12_month",

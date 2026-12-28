@@ -3822,7 +3822,39 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "traditional_cutter",
+          "to": "4",
+          "from_day": "2022-01-31",
+          "after_months": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "119",
+              "section": "Capitolo VII livello 4",
+              "quote": "Addetto al taglio tradizionale su tessuto unito e/o a righe e/o a quadri (dopo 18 mesi di permanenza al terzo livello)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:37:07.904561+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:37:07.904561+01:00",
+              "verification_status": "verified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "3S",
@@ -4842,7 +4874,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "role_transitions": [
+        {
+          "role": "textile_assistant",
+          "to": "5",
+          "from_day": "2022-01-31",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+                "kind": "associazione",
+                "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "117",
+              "section": "Capitolo VII livello 5",
+              "quote": "Assistente: fermo restando l’appartenenza degli assistenti tessili alla categoria degli intermedi, viene ad essere riconosciuta la parificazione di trattamento economico e normativo con gli impiegati di 5° livello"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:37:07.904561+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T22:37:07.904561+01:00",
+              "verification_status": "verified"
+            }
+          }
+        }
+      ]
     },
     {
       "code": "5",
@@ -8915,7 +8978,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "2afb4dc3c0135a8070a94282c8fa37a77f83123e9272813cb832d22c8fa988b0",
+    "source_hash": "d0b15c2a0afe79690e15e90608d29820da19cfa283728510523e3546e3fccbdc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16628,7 +16691,151 @@
           "Art. 79 p. 88: permanent employee past probation who dies before five years leaves a deemed five-year TFR and notice indemnity only to eligible spouse or dependent cohabiting minor children."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28T223707.904561_0100-union-permits",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T22:37:07.904561+01:00: union-permits clauses",
+        "independence": "same_process",
+        "checked": [
+          "census.union_leave_previmoda_assembly_day",
+          "census.union_leave_rsu_121_to_200",
+          "census.union_leave_rsu_16_to_120"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "PDF pp. 209-210, 219: the RSU paid-hour allocation requires employer headcount and organizational assignment; Previmoda pays one meeting day during the elected mandate. No event records those facts."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28T223707.904561_0100-dual-training",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T22:37:07.904561+01:00: dual-training clauses",
+        "independence": "same_process",
+        "checked": [
+          "apprenticeship",
+          "census.worker_category_apprentice_training_10"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "PDF p. 45: the school hours are unpaid and employer training is paid at 10% of destination pay; actual work follows the 60/70/80/90% yearly scale."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28T223707.904561_0100-classification",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T22:37:07.904561+01:00: classification clauses",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "census.worker_category_assistants_equal_impiegati",
+          "census.worker_category_cutter_18_month"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "PDF pp. 117, 119: textile assistants receive level 5 clerical pay; traditional cutters pass from level 3 to level 4 after 18 completed months.",
+          "Renewal PDF p. 37: from January 2026 the ERN is EUR 1853.17 at level 3, 1938.95 at level 4, and 2037.96 at level 5."
+        ],
+        "outcome": "corrected"
       }
     ]
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "qualifica_diploma_hours",
+      "programme": "first_level",
+      "destination_levels": [
+        "1",
+        "2",
+        "2S",
+        "3",
+        "3S",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": "0.60"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": "0.70"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "work_rate": "0.80"
+        },
+        {
+          "months_from": 36,
+          "work_rate": "0.90"
+        }
+      ],
+      "work_elements": [
+        "base"
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "company_training_elements": [
+        "base"
+      ],
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), testo integrale coordinato del 31 gennaio 2022 (CNEL D014, 187819)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "45",
+          "section": "Art. 31 A - Inquadramento e retribuzione",
+          "quote": "Per le ore di formazione svolte nelle istituzioni formative il datore di lavoro è esonerato da ogni obbligo retributivo. Per le ore di formazione a carico del datore di lavoro è riconosciuta all’apprendista una retribuzione pari al 10% di quella del lavoratore inquadrato nella qualifica da conseguire."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T22:37:07.904561+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T22:37:07.904561+01:00",
+          "verification_status": "verified"
+        }
+      }
+    }
+  ]
 }

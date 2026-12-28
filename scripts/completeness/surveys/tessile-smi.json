@@ -1811,9 +1811,9 @@
     {
       "id": "union_leave",
       "variant": "rsu_121_to_200",
-      "clause": "Allegati A–C",
+      "clause": "Allegato C",
       "text": 0,
-      "page": 208,
+      "page": 209,
       "quote": "moltiplicando le 8 ore mensili di permesso per 12 mesi",
       "requirement_ids": [
         "union_leave_rsu_121_to_200"
@@ -1822,9 +1822,9 @@
     {
       "id": "union_leave",
       "variant": "rsu_16_to_120",
-      "clause": "Allegati A–C",
+      "clause": "Allegato C",
       "text": 0,
-      "page": 208,
+      "page": 209,
       "quote": "un’ora l’anno per dipendente",
       "requirement_ids": [
         "union_leave_rsu_16_to_120"
