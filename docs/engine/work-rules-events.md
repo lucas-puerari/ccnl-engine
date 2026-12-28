@@ -1,5 +1,7 @@
 # Absence and termination events
 
+Use these event rules to price leave and termination. For example, a maternity episode is passed to each regular run it touches.
+
 ## Other events
 
 ### Maternity and paternity leave
@@ -30,7 +32,7 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   before, with the `missing_fact` blocker on `paternity_base_pay` without
   it; the base of an operaio and of a month not worked in full falls under
   the open engine limitation `paternity_daily_base`;
-#### Parental leave and hourly parental leave
+#### Parental leave
 
 Pass the leave span and child birth date; hourly leave also needs the hours
 taken. The run deducts the absence and pays the applicable INPS share.
@@ -72,34 +74,43 @@ taken. The run deducts the absence and pays the applicable INPS share.
   limitation `parental_extra_month_share` (the INPS base already holds its
   daily rateo); a month on leave takes no INPS minimum base, its days
   covered by figurative contributions (art. 35 cc. 1-2). The bundle holds no CCNL treatment of the leave: the run is
-  `provisional` with `insured_absence_ccnl_not_modelled`. Leave by the hour
-  (art. 32 c. 1-ter, `HourlyParentalLeaveEvent`) takes half the average
-  daily hours the event states on each day, two such days a day of leave
-  (INPS circ. 152/2015 par. 2.2): the hours are deducted at the CCNL hourly
-  base as an unpaid absence and each day is paid half the daily indemnity
-  at its rate. A national CCNL rule on the hours of a day of leave
-  prevails (art. 32 c. 1-bis): `work_rules.parental_hourly` records it, or
-  records that the CCNL sets none (the criterion applies, INPS circ.
-  152/2015: it applies without a bargaining that regulates the leave
-  "compiutamente"). Hours of its own (`day_hours`, from `effective_from`,
-  scaled by the part-time ratio when `part_time_scaled`) make each day the
-  share its hours are of a day of leave (ARAN: 6 hours); the shares must
-  make whole days, and a day that falls in two days of leave takes each
-  one's rate for its part. A CCNL that regulates the ways of the leave
-  by the hour without setting its hours (`regulated`, e.g. Federmeccanica:
-  blocks of 2 or 4 hours) is outside art. 32 c. 1-ter, which applies "In
-  caso di mancata regolamentazione [...] delle modalità di fruizione": a
-  day of leave is the average daily hours (INPS circ. 152/2015 par. 2.2),
-  with no half-day rule and no ban on cumulation. The run records the open
-  limitation `parental_hourly_ccnl_rule` while the CCNL has no record. A company or territorial agreement is a fact of the employer
-  (`local_hourly_agreement`): unstated, the run is incomplete with the
-  missing fact; stated true, it is incomplete with
-  `parental_hourly_agreement_unmodelled`, the agreement's rules not being
-  held. Under the criterion (recorded CCNL that neither regulates the
-  leave nor sets its hours, no local agreement) a day of leave by the hour that is also a day of nursing
-  rest (artt. 39-40) is rejected; the hours of artt. 33 c. 2 and 42 c. 1
-  have no event of their own.
-  Adoption is not modelled;
+  `provisional` with `insured_absence_ccnl_not_modelled`.
+  Adoption is not modelled.
+
+#### Hourly parental leave
+
+Pass `HourlyParentalLeaveEvent` with `hours`, `child_born_on`, `taken`
+and `average_daily_hours`. The run deducts the hours and pays their share
+of the indemnity.
+
+Leave by the hour
+(art. 32 c. 1-ter, `HourlyParentalLeaveEvent`) takes half the average
+daily hours the event states on each day, two such days a day of leave
+(INPS circ. 152/2015 par. 2.2): the hours are deducted at the CCNL hourly
+base as an unpaid absence and each day is paid half the daily indemnity
+at its rate. A national CCNL rule on the hours of a day of leave
+prevails (art. 32 c. 1-bis): `work_rules.parental_hourly` records it, or
+records that the CCNL sets none (the criterion applies, INPS circ.
+152/2015: it applies without a bargaining that regulates the leave
+"compiutamente"). Hours of its own (`day_hours`, from `effective_from`,
+scaled by the part-time ratio when `part_time_scaled`) make each day the
+share its hours are of a day of leave (ARAN: 6 hours); the shares must
+make whole days, and a day that falls in two days of leave takes each
+one's rate for its part. A CCNL that regulates the ways of the leave
+by the hour without setting its hours (`regulated`, e.g. Federmeccanica:
+blocks of 2 or 4 hours) is outside art. 32 c. 1-ter, which applies "In
+caso di mancata regolamentazione [...] delle modalità di fruizione": a
+day of leave is the average daily hours (INPS circ. 152/2015 par. 2.2),
+with no half-day rule and no ban on cumulation. The run records the open
+limitation `parental_hourly_ccnl_rule` while the CCNL has no record. A company or territorial agreement is a fact of the employer
+(`local_hourly_agreement`): unstated, the run is incomplete with the
+missing fact; stated true, it is incomplete with
+`parental_hourly_agreement_unmodelled`, the agreement's rules not being
+held. Under the criterion (recorded CCNL that neither regulates the
+leave nor sets its hours, no local agreement) a day of leave by the hour that is also a day of nursing
+rest (artt. 39-40) is rejected; the hours of artt. 33 c. 2 and 42 c. 1
+have no event of their own.
+
 #### Statutory permits
 
 Pass the permit days or hours and its kind. The result separates the
