@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "87bd25f1433a7e1ba325656c430421424ebaee4557c7021c59846e41e43a5a6b",
+    "source_hash": "dea2ee3aceaeb1f1a070b625fe2a47aa601f0b15db30f6af5c3d957e0d435cca",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -24656,7 +24656,7 @@
         "reviewer_kind": "ai",
         "independence": "same_process",
         "date": "2026-12-28",
-        "scope": "Compared ex-holiday eligibility and quadro reduction with signed art. 61(1,5), PDF pp. 156-157. Checked at 2026-12-28T19:36:00+01:00.",
+        "scope": "Compared ex-holiday eligibility and quadro reduction with signed art. 61(1,5), PDF pp. 156-157. Checked at 2026-12-28T19:31:56+01:00.",
         "checked": [
           "census.leave_ex_holidays"
         ],
