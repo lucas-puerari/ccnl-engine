@@ -149,6 +149,14 @@
       {
         "kind": "source",
         "text": "Art. 78(8), signed coordinated PDF p. 197, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"AI personale inviato in missione all’estero, spetta, nel caso di superamento dei 5 giorni di missione nel mese [...] una diaria non inferiore alla metà di quella prevista dal presente contratto.\" Annex 7 signed PDF p. 306: \"200.000 133,665 79,40 62,75\". Transformation: after five foreign mission days in a calendar month, caller submits only eligible days in TravelAllowanceEvent.days, sets abroad=True and daily_amount no lower than half the eligible domestic rate. At 3A1 in a small city, EUR 79.40 / 2 = EUR 39.70 on the sixth day. The employer determines eligible day count, reimbursed costs and any higher contractual rate. No allowance is automatically due for the first five days."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 90, signed coordinated PDF pp. 219-220, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Per i quadri direttivi: - stipendio; - tutti gli emolumenti costitutivi del trattamento economico aventi carattere continuativo'; 'La base di calcolo di cui all'art. 86, comma 6, del ccnl 19 dicembre 2019 trova applicazione sino al 30 giugno 2023.' Annex 2 p. 296: 'QD 3° Livello 4.396,88'; '3a Area 1° Livello 2.742,34'. Transformation: use full March 2026 monthly stipendio for ordinary TFR, 1/13.5 less 0.5 percent statutory contribution; QD3 accrues EUR 303.70, 3A1 EUR 189.43. Employer-stated continuous pay is additionally TFR-relevant. Expense exclusion is still open because an excluded EUR 60 individual element incorrectly reduces TFR by EUR 0.30."
+      },
+      {
+        "kind": "info",
+        "text": "WARNING, DECLARED READING: Signed coordinated arts. 7(5) and 8(1-2), PDF pp. 18, 20, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'Al rispetto dei tempi e delle procedure definite è condizionata l'applicazione del meccanismo di cui all'art. 8 che segue'; 'dopo 3 mesi dalla data di scadenza del contratto verrà corrisposto ... un apposito elemento della retribuzione pari al 30% del tasso di inflazione previsto applicato alla voce stipendio'. Transformation: expiry is 31 March 2026; if the art. 7 condition is met, the earliest payable month is July 2026, ending on renewal's effective date. The signed texts supply neither the projected inflation rate nor confirmation of art. 7 compliance. No euro amount is determinable from the supplied texts (at 3A1, each 1% of forecast rate would mean 2742.34 x 0.30 x 0.01 = EUR 8.23 a month). Do not assume a zero statutory entitlement: the conditional bridge remains a manual payroll input until a verified forecast and eligibility are supplied."
       }
     ]
   },
@@ -15311,7 +15319,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "75446a6c491c34a47874d4e997e6b3188533da30bc43a231ad7f41c9b12b40da",
+    "source_hash": "67b64be97d6830058f9ebdd425ba30478bc01eac664498ba67bc141458b592bd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20380,6 +20388,53 @@
           "Foreign per diem starts only past day five of the calendar month. Caller counts qualifying days and supplies the actual rate: 3A1 small-city floor EUR 39.70 per eligible day."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-tfr-ordinary-base",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "levels.base_salary",
+          "coverage.notes.21",
+          "census.termination_tfr_full_base_from_july_2023",
+          "census.termination_tfr_quadri"
+        ],
+        "scope": "Compared signed coordinated art. 90 pp. 219-220 and annex 2 p. 296 on 2026-12-28T15:40:16+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Art. 90 p. 220: 'trova applicazione sino al 30 giugno 2023'; art. 90 p. 219: 'Per i quadri direttivi: - stipendio; - tutti gli emolumenti costitutivi del trattamento economico aventi carattere continuativo'. March 2026 3A1 TFR accrual EUR 189.43; QD3 EUR 303.70. Expense reimbursement entered as an IndividualElement with tfr_relevant=False incorrectly reduces TFR by EUR 0.30 at EUR 60, so area expense exclusion stays open."
+        ],
+        "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-expiry-forecast",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "coverage.notes.22",
+          "census.equalisation_element_post_expiry",
+          "census.wage_bridge_expired_ccnl"
+        ],
+        "scope": "Compared signed coordinated arts. 7-8 pp. 18, 20 on 2026-12-28T15:45:26+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Forecast inflation and art. 7(5) procedural compliance are not given by signed texts. Conditional earliest payment July 2026; EUR 8.23 monthly at 3A1 per one percentage point of employer-verified forecast; amount remains uncomputable without it."
+        ],
+        "outcome": "flagged"
       }
     ]
   }
