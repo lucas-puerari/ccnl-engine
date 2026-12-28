@@ -264,7 +264,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 13 ter, pp. 5-6: EUR 120 a year of welfare from 2027, credited in August to who is in service on 31 July, past the probation, with three months of service in the year for a fixed term, in proportion for a part time. The engine names the credit on the August run and never adds it to the payslip or to the TFR.",
+        "text": "Art. 13 ter, pp. 5-6: EUR 120 a year of welfare from 2027, credited in August to who is in service on 31 July, past the probation, with three months of service in the year for a fixed term, in proportion for a part time. Workers on unpaid and unindemnified leave on 31 July receive EUR 0, not EUR 120. The engine names the credit on the August run and never adds it to the payslip or to the TFR.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -277,9 +277,9 @@
             },
             "page": "5-6",
             "section": "Art. 13 ter",
-            "quote": "una quota pari a euro 120 annui per ciascun lavoratore a decorrere dall’anno 2027"
+            "quote": "Sono esclusi i lavoratori e le lavoratrici che, alla medesima data, si trovino in aspettativa non retribuita né indennizzata."
           },
-          "transformation": "Art. 13 ter, pp. 5-6: EUR 120 a year of welfare from 2027, credited in August to who is in service on 31 July, past the probation, with three months of service in the year for a fixed term, in proportion for a part time. The engine names the credit on the August run and never adds it to the payslip or to the TFR.",
+          "transformation": "Art. 13 ter, pp. 5-6: EUR 120 credited in August from 2027; unpaid and unindemnified leave on 31 July excludes the entire EUR 120. The caller states the leave; do not add the credit to pay or TFR.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -324,7 +324,7 @@
       },
       {
         "kind": "info",
-        "text": "Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. A certified-disability role alone is not proof of direct attribution. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "text": "Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. From 4 December 2026 art. 120 c. 2 also protects for 270 days a serious chronic, degenerative or worsening illness needing documented continuous or life-saving therapy (a), an illness certified under the safeguard clause (b), and certified intensive-support disability without direct attribution (c): the caller marks these with SicknessEpisode.serious_illness. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days, which need direct attribution; job protection is for workers not on probation (non in prova). Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -335,11 +335,11 @@
               "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
               "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
             },
-            "page": "15",
-            "section": "Arts. 120-121",
-            "quote": "L’integrazione a carico del datore di lavoro con le modalità suddette è prevista esclusivamente per un periodo massimo di 270 giorni e di 300 giorni per i casi di cui all’art. 120, comma 3."
+            "page": "14-15",
+            "section": "Art. 120 c. 1-3; art. 121",
+            "quote": "Durante la malattia i lavoratori e le lavoratrici non in prova hanno diritto alla conservazione del posto [...] Il periodo di comporto di cui al precedente capoverso sarà elevato di ulteriori 90 (novanta) giorni nei casi di: [...] c) disabilità con necessità di sostegno intensivo, accertata ai sensi dell’articolo 3, comma 3, della legge 5 febbraio 1992, n. 104"
           },
-          "transformation": "The certified direct-attribution episode input enables distinct 360 protected and 300 employer-paid limits from signature; the ordinary limit remains without certification.",
+          "transformation": "From signing, serious_illness flags the documented cases of art. 120 c. 2 (270 days); certified intensive-support disability without direct attribution is one such case. Direct attribution and certification alone extend protection to 360 days and employer pay through day 300. Job protection is for workers not on probation.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -355,7 +355,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 149, p. 18: \"comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro\"; \"un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento\". The index publication day is external and not specified in the contract. Old termination-day interest trigger must not be used as if it were the new trigger. Without a stated publication date, flag the unsettled late-interest calculation as a notice, not an ordinary run blocker.",
+        "text": "Art. 149, p. 18: \"comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro\"; \"un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento\". The index publication day is external and not specified in the contract. Old termination-day interest trigger must not be used as if it were the new trigger. From 4 December 2026 interest is due only if the delay is not attributable to the worker ('non imputabili al lavoratore'). Without a stated publication date, flag the unsettled late-interest calculation as a notice, not an ordinary run blocker.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -368,9 +368,9 @@
             },
             "page": "18",
             "section": "Art. 149",
-            "quote": "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro."
+            "quote": "In caso di ritardo dovuto a cause non imputabili al lavoratore, sarà corrisposto dalla scadenza di cui al precedente comma un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento"
           },
-          "transformation": "Implement the ISTAT publication-day input and compute the 30-day late-payment deadline from it, while preserving the previous deadline before signature.",
+          "transformation": "From signing, interest runs after the 30-day ISTAT publication deadline only if the delay was not attributable to the worker. Before signing preserve the old deadline; the caller must state the publication date and responsibility for delay.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -385,7 +385,7 @@
       },
       {
         "kind": "info",
-        "text": "Paid leave from signing: three working days for bereavement through the third degree of kinship or affinity, within seven days and for up to two events per calendar year. Art. 109 confirms the two paid working days before an exam; paid assemblies gain one annual hour for prevention and Annex C has 12 annual paid hours. These paid days/hours leave the monthly salary whole; the run does not enforce their caps. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
+        "text": "Paid leave from signing: three working days for bereavement through the third degree of kinship or affinity, within seven days and for up to two events per calendar year. Art. 109 confirms that the exam days as well as the two working days before an exam are paid; from 4 December 2026 paid assemblies gain one annual hour for prevention and Annex C has 12 annual paid hours in units normally employing more than 15 people, even for meetings outside working hours. These paid days/hours leave monthly salary whole for absences during working hours; the run does not enforce the caps or add pay for a meeting outside working hours. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
         "provenance": {
           "status": "verified",
           "location": {
@@ -4203,7 +4203,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "b8ff7400b44b2beadd96686091c9637e4f3944246e435389dda1444a60e57537",
+    "source_hash": "0b7e384ec2e51fda064884c0b17f46d52d50defd18bc547deeb47d06759a2391",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5490,7 +5490,7 @@
                 "section": "Arts. 120-121, comporto and sick pay",
                 "quote": "Nei casi di assenze per malattia direttamente riconducibili alla condizione di disabilità del lavoratore con necessità di sostegno intensivo [...] il periodo di conservazione del posto è elevato fino a complessivi 360 (180 più 90 più 90) giorni [...] per il periodo aggiuntivo di comporto di 90 giorni, successivo a quello di 180 giorni di cui all’art. 120, c.1, il datore di lavoro dovrà effettuare un’integrazione tale da raggiungere il 100% della retribuzione di fatto. L’integrazione a carico del datore di lavoro con le modalità suddette è prevista esclusivamente per un periodo massimo di 270 giorni e di 300 giorni per i casi di cui all’art. 120, comma 3."
               },
-              "transformation": "From signature day the added 90 serious-illness days 181-270 reach 100%; the older 70% on days 241-270 remains before signature. For an episode with certification both of intensive-support disability and direct attribution of the illness, the 365-day window and single-episode job protection reach 360 days; the employer target is 100% through day 300 only and zero employer top-up on days 301-360. The insurer's own payment is not suppressed. A generic certified-disability role alone does not qualify.",
+              "transformation": "From signature day the added 90 serious-illness days 181-270 reach 100%; the older 70% on days 241-270 remains before signature. For an episode with certification both of intensive-support disability and direct attribution of the illness, the 365-day window and single-episode job protection reach 360 days; the employer target is 100% through day 300 only and zero employer top-up on days 301-360. The insurer's own payment is not suppressed. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days; from signature certified intensive-support disability without direct attribution still reaches 270 protected and paid days under art. 120 c. 2 letter c, as do the documented cases in letters a and b (caller states SicknessEpisode.serious_illness). Job protection requires non in prova.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -5635,7 +5635,7 @@
             "section": "Articolo 113, Congedo di maternità/paternità",
             "quote": "Per gli eventi verificatisi a partire dal 1° gennaio 2025 l'indennità di maternità corrisposta dall'INPS per i periodi previsti dall'art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 90% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l'indennità economica dell'INPS non raggiunga un importo superiore."
           },
-          "transformation": "90% of the gross monthly pay for the whole compulsory leave, less the whole INPS indemnity of the month. The text does not say whether the ratei of the 13th and 14th inside the indemnity count: they do, a decision of the maintainer of 2026-12-24 for every CCNL that is silent. INPS so gives 93.3% of the pay in a month of 30 days (80% x 14/12) and nothing is due; the employer tops up the month of 28 days, or a base lowered by an incomplete month before the leave. The other reading, the ratei left out, would add 10% of the pay in a month of 30 days. The father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The holiday of the leave is art. 110 c. 8.",
+          "transformation": "90% of the gross monthly pay for the whole compulsory leave, less the whole INPS indemnity of the month. The text does not say whether the ratei of the 13th and 14th inside the indemnity count: they do, a decision of the maintainer of 2026-12-24 for every CCNL that is silent. Before 4 December 2026, INPS gives 93.3% of the pay in a 30-day month (80% x 14/12), so nothing is due under the old 90% target. From 4 December 2026 the target is 100% (art. 113, p. 13), so with the ratei counted the employer owes about 6.7%: EUR 118.02 for level 3 on EUR 1,770.37 and INPS EUR 1,652.35. The employer also tops up a month of 28 days, or a base lowered by an incomplete month before the leave. The other reading, the ratei left out, would add 10% of the pay in a month of 30 days. The father in the place of the mother has 'le stesse modalità e integrazioni sopra previste per la madre'. The holiday of the leave is art. 110 c. 8.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
@@ -7499,7 +7499,7 @@
         ],
         "findings": [
           "Not modelled before: from 1 January 2025 the employer brings the INPS indemnity up to 90% of the gross monthly pay, unless INPS gives more.",
-          "The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. INPS then gives 93.3% of the pay in a month of 30 days and nothing is due; a month of 28 days is topped up (50.56 EUR at level 3 with two scatti).",
+          "The text does not say whether the ratei of the 13th and 14th inside the INPS indemnity count. Decision of the maintainer, 2026-12-24: where a CCNL is silent the whole indemnity is set against the top-up. Before 4 December 2026 INPS then gives 93.3% of pay in a 30-day month and nothing is due under the old 90% rule; from 4 December the 100% target means about 6.7%, EUR 118.02 at level 3 (EUR 1,770.37 minus EUR 1,652.35), is due. A month of 28 days is topped up (50.56 EUR at level 3 with two scatti under the old rule).",
           "The other reading, the ratei left out, would add 10% of the pay in a month of 30 days without a holiday, 159.54 EUR at level 4, and 154.23 in June 2026, where 2 June has a top-up of its own."
         ]
       },
@@ -8385,6 +8385,25 @@
         ],
         "findings": [
           "Sunday overtime takes 30% from signing; night Sunday overtime takes one premium, not two. Earlier rest-day band remains unchanged."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-corrected-notes",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:27 CET compared redacted pages 3, 5-6, 12-15, 18-19 with revised notes and census rows; p. 5 and p. 14 final lines are cut; continuations were read in the OCR and confirmed on pp. 6 and 15.",
+        "checked": [],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "From signing maternity reaches 100%, sick workers not on probation retain protection, art. 120 c. 2 has three qualifying routes, and art. 149 interest requires delay not attributable to the worker. Welfare exclusion is checked on 31 July; assembly rights require units with more than 15 staff."
         ]
       }
     ],

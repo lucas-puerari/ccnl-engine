@@ -1704,7 +1704,7 @@
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Paid days remain in monthly salary; caller checks entitlement.",
+      "remediation": "From 4 December 2026 arts. 102 and 109 (p. 13) pay exam days and the two working days before; Annex C art. 10 (p. 19) grants 12 annual paid assembly hours only in units normally employing more than 15 people, including meetings outside working hours. Absences during working hours remain in monthly salary; caller checks entitlement and separate pay for outside-hours assemblies.",
       "links": {}
     },
     {
@@ -1720,7 +1720,7 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": ["tests/knowledge/ccnl_engine/sickness/test_studi_renewal_disability_text.py::test_protected_and_paid_limits"],
-      "remediation": "Recheck the signed clause on source changes."
+      "remediation": "Arts. 120-121, pp. 14-15: protection is for workers non in prova. Certified intensive-support disability without directly attributable illness reaches 270 days under art. 120 c. 2 c); only directly attributable illness reaches 360 days of protection and 300 of pay. Recheck the signed clause on source changes."
     },
     {
       "id": "renewal_eeg_june",
@@ -1773,7 +1773,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/fund/test_studi_renewal_funds_text.py::test_contributions_and_in_pay_alternative[2027-1-31-63]"
       ],
-      "remediation": "Dated amounts checked against the scan.",
+      "remediation": "Art. 13, p. 3: one enrolment is due for several part-time jobs under this CCNL; monthly contributions are full for part-time workers. Dated amounts checked against the scan.",
       "links": {}
     },
     {
@@ -1946,7 +1946,7 @@
       "calculation": "tfr",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 149, p. 18: \"non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo [...] relativo al mese di cessazione\". The date of the external publication is not printed; no interest due date can be computed without it.",
+      "remediation": "Art. 149, p. 18: \"In caso di ritardo dovuto a cause non imputabili al lavoratore\" and \"non oltre 30 giorni dalla pubblicazione\". Interest is due only for a delay not attributable to the worker, from that deadline. The external publication date is not printed; no interest due date can be computed without it.",
       "links": {}
     },
     {
@@ -1964,7 +1964,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_welfare_text.py::test_first_august_and_exclusions"
       ],
-      "remediation": "Recheck the signed clause on source changes."
+      "remediation": "Art. 13 ter c. 4, pp. 5-6: on 31 July unpaid and unindemnified leave excludes the worker from the whole EUR 120; August credit is EUR 0. Recheck the signed clause on source changes."
     },
     {
       "id": "safety_fund_not_applicable_with_internal_rls",
