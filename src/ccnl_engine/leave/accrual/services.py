@@ -20,7 +20,7 @@ from ccnl_engine.leave.accrual.abolished.rules import festivities_served
 from ccnl_engine.leave.accrual.absence.services import month_absences
 from ccnl_engine.leave.accrual.models import AccrualFacts
 from ccnl_engine.leave.accrual.patron import patron_permit_day
-from ccnl_engine.leave.accrual.rules import month_service
+from ccnl_engine.leave.accrual.rules import month_service, worked_weeks
 from ccnl_engine.leave.accrual.sickness.services import leave_cut
 from ccnl_engine.leave.hours.services import month_ratio
 from ccnl_engine.seniority.services import seniority_months_at
@@ -158,6 +158,9 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
         part_time_ratio=ratio,
         hours_ratio=None if rules.period_hours is None else ratio,
         vertical_week_ratio=_vertical_ratio(request),
+        worked_weeks=worked_weeks(
+            month.year, month.month, period, off | cut.permits, _week_hours(request)
+        ),
         full_time_week=None if week is None else week.value,
         subsector=request.employer.subsector,
         qualifying_shifts=request.qualifying_shifts,

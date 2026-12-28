@@ -104,6 +104,8 @@ class AccrualFacts:
             ``None`` under a CCNL that does not pay them at it.
         vertical_week_ratio: Working days in the part-time week divided by
             those in the full-time week, ``None`` for horizontal schedules.
+        worked_weeks: Weeks ending in this month with a served working day,
+            from the employment period and the known whole-day absences.
     """
 
     year: int
@@ -138,6 +140,7 @@ class AccrualFacts:
     week_days: int = 5
     hours_ratio: Decimal | None = None
     vertical_week_ratio: Decimal | None = None
+    worked_weeks: int = 0
 
     @property
     def last_day(self) -> date:

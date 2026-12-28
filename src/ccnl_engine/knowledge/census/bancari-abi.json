@@ -3921,9 +3921,11 @@
       "discriminant": "complementary_post_2012",
       "rule": "ccnl/bancari-abi:working_time",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 3(2), pp. 11-12: EUR 133.82 at 3A1 for four worked weeks; 2h30 credit per worked week on reassignment is not computed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_abi_complementary_weekly_text.py::test_weekly_credit"
+      ],
+      "remediation": "Art. 3 c. 2, pp. 11-12: employer-certified reassigned complementary staff earn 2.5 ROL hours per week worked, in addition to the ordinary 7.4 annual hours; four weeks add 10 hours (EUR 133.82 at 3A1)."
     },
     {
       "id": "working_time_multiperiod",

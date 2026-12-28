@@ -22,6 +22,7 @@ __all__ = [
     "PermitRules",
     "SeniorityHours",
     "WeekAbsorption",
+    "WorkedWeekHours",
 ]
 
 _ZERO = Decimal(0)
@@ -50,6 +51,22 @@ class PermitHours(BaseModel):
     hours: Decimal = Field(ge=_ZERO)
     headcount_above: int | None = Field(default=None, ge=1)
     subsectors: tuple[str, ...] = ()
+
+
+class WorkedWeekHours(BaseModel):
+    """Extra permit hours per worked week for a stated assignment.
+
+    Attributes:
+        role: Employer-stated assignment required for the weekly credit.
+        hours: Permit hours earned for each week with at least one worked day.
+        provenance: Signed source of the weekly credit.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    role: str = Field(min_length=1)
+    hours: Decimal = Field(gt=_ZERO)
+    provenance: RuleProvenance | None = None
 
 
 class PermitRules(BaseModel):
@@ -130,6 +147,8 @@ class PermitRules(BaseModel):
         excluded_roles: Roles (``Employment.roles``) whose holders accrue
             none of the hours (Chimica art. 13 A: the reductions go to the
             "lavoratori giornalieri e turnisti non a ciclo continuo").
+        worked_week_hours: Additional hours per worked week for a role
+            certified by the employer, independent of the annual credit.
         provenance: Source of the hours.
     """
 
@@ -157,6 +176,7 @@ class PermitRules(BaseModel):
     unpaid_days_unserved: bool = False
     parental_leave_unserved: bool = False
     excluded_roles: tuple[str, ...] = ()
+    worked_week_hours: WorkedWeekHours | None = None
     provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")

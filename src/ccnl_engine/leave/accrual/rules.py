@@ -40,7 +40,7 @@ if TYPE_CHECKING:
     from ccnl_engine.leave.models import LeaveRules
     from ccnl_engine.leave.permit.models import PermitRules
 
-__all__ = ["accrue_month", "month_service"]
+__all__ = ["accrue_month", "month_service", "worked_weeks"]
 
 _ZERO = Decimal(0)
 _TWELVE = Decimal(12)
@@ -92,6 +92,38 @@ def month_service(
             date(year, month, 1), date(year, month, days), frozenset(), 5
         ),
     )
+
+
+def worked_weeks(
+    year: int,
+    month: int,
+    period: EmploymentPeriod | None,
+    absent: frozenset[date],
+    weekday_hours: tuple[Decimal, ...],
+) -> int:
+    """Count weeks ending this month with at least one worked scheduled day.
+
+    Returns:
+        The number of Sunday-ending weeks with a scheduled day in employment
+        not wholly absent; dates in a preceding month belong to the week
+        ending here. A day worked in part still counts.
+    """
+    last = date(year, month, calendar.monthrange(year, month)[1])
+    end = date(year, month, 1)
+    count = 0
+    while end <= last:
+        if end.weekday() == _SUNDAY:
+            count += any(
+                weekday_hours[(day := end - timedelta(days=offset)).weekday()] > 0
+                and (period is None or period.started_on <= day)
+                and (
+                    period is None or period.ended_on is None or day <= period.ended_on
+                )
+                and day not in absent
+                for offset in range(1, 7)
+            )
+        end += timedelta(days=1)
+    return count
 
 
 def _ferie(
@@ -227,7 +259,28 @@ def _permit(
     if _unknown_extra_hours(permit, facts):
         exact = False
     share, known = ramp_factor(permit, facts, facts.months_since_hire())
-    return (hours + more) * share * ratio * credited, exact and known and sure, summed
+    weekly, weekly_exact = _weekly_permit(permit, facts)
+    return (
+        (hours + more) * share * ratio * credited + weekly,
+        exact and known and sure and weekly_exact,
+        summed,
+    )
+
+
+def _weekly_permit(permit: PermitRules, facts: AccrualFacts) -> tuple[Decimal, bool]:
+    """Return weekly hours as twelfths and assignment certainty.
+
+    Returns:
+        Twelve twelfths per worked week, or zero without the certified role.
+    """
+    weekly = permit.worked_week_hours
+    if weekly is None:
+        return _ZERO, True
+    if facts.roles is None:
+        return _ZERO, False
+    if weekly.role not in facts.roles:
+        return _ZERO, True
+    return weekly.hours * Decimal(facts.worked_weeks) * _TWELVE, True
 
 
 def _abolished_credit(

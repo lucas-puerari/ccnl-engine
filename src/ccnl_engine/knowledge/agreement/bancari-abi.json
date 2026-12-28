@@ -15849,7 +15849,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "bf3309c010c6ca2697dc3e3be8421f4c150946d2363936db2973c9edbfdc1e00",
+    "source_hash": "f8dd276a91ff50bcafdb1a313f4821953ea627fe880fe1d6937a2c63dfcf71a7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17647,7 +17647,36 @@
             },
             "transformation": "Credit a 7.4-hour paid workday each year in the ROL bucket, as an annual credit; art. 114 c. 15 defines the 7.4-hour common day. The worker must request time off and fractions cannot be below one hour."
           },
-          "minimum_taken_hours": "1"
+          "minimum_taken_hours": "1",
+          "worked_week_hours": {
+            "role": "complementary_reassigned",
+            "hours": "2.5",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-221747",
+                  "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                  "published_on": "2025-07-14",
+                  "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+                },
+                "page": "11-12",
+                "section": "Art. 3 c. 2",
+                "quote": "riduzione dell'orario di lavoro di 2 ore e 30 minuti per il numero delle settimane effettivamente lavorate nell'anno"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-28T21:55:37+01:00",
+                "verification_status": "verified",
+                "verified_by": "gpt-6-sol",
+                "verified_at": "2026-12-28T21:55:37+01:00",
+                "review_id": "2026-12-28-gpt-6-sol-complementary-weekly-credit"
+              },
+              "transformation": "Credit 2.5 hours in the ROL balance for each actually worked week ending in the month to staff the employer identifies as complementary_reassigned. A week with one worked scheduled day counts; a wholly absent week does not. DECLARED READING: Sunday closes a week; prior-month absences unknown to the run cannot be inferred."
+            }
+          }
         },
         {
           "bucket": "ex_festivita",
@@ -26454,6 +26483,34 @@
         ],
         "findings": [
           "Employer states prior pay, the promotion scatti and the absorbable balance. The QD3 step absorbs only the difference from the QD2 step."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-complementary-weekly-credit",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Compared signed Art. 3 c. 2, PDF pp. 11-12 and the complete changed paths at 2026-12-28T21:55:37+01:00.",
+        "checked": [
+          "src/ccnl_engine/leave/permit/models.py",
+          "src/ccnl_engine/leave/accrual/models.py",
+          "src/ccnl_engine/leave/accrual/rules.py",
+          "src/ccnl_engine/leave/accrual/services.py",
+          "src/ccnl_engine/knowledge/agreement/bancari-abi.json",
+          "src/ccnl_engine/knowledge/census/bancari-abi.json",
+          "tests/knowledge/ccnl_engine/leave/test_abi_complementary_weekly_text.py",
+          "src/ccnl_engine/knowledge/manifest.json"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A certified reassignment earns 2.5 hours for each week actually worked; ordinary annual ROL remains separate."
         ],
         "outcome": "confirmed"
       }
