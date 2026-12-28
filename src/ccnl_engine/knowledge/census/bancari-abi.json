@@ -2401,11 +2401,13 @@
         "section": "Art. 66 c. 6, signed PDF p. 173"
       },
       "discriminant": "dialysis_days_excluded",
-      "rule": "ccnl/bancari-abi:sickness",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.sickness_rules.excluded_treatment_days",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 66 c. 6, signed PDF p. 173: \"non si terrà conto delle assenze per il tempo strettamente necessario alla lavoratrice/lavoratore per sottoporsi al trattamento di dialisi.\". Still open: add signed-rule computation and payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_abi_comporto_text.py::test_dialysis_days_do_not_exhaust_the_sickness_pay"
+      ],
+      "remediation": "Only ten stated dialysis dates are exercised; the medical necessity and 48-month aggregate counting are caller facts."
     },
     {
       "id": "sickness_oncology",

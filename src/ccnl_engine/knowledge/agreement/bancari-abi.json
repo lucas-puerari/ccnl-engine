@@ -2297,7 +2297,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "4d406817f0c406d2621595c4830140f9f97a635a4ef225fec7d499394b76b747",
+    "source_hash": "c372e7a4d9189af62d831c46681d5647db0d41f00b50570778adb6c4f55f8440",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7006,6 +7006,27 @@
           "Full gross wage is due over the whole maternity period, including early interdiction after 23 November 2023; do not cap at five months."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-dialysis",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.sickness_dialysis_days_excluded"
+        ],
+        "scope": "Compared excluded dialysis dates against signed art. 66 c. 6 PDF p. 173 at 2026-12-28T14:29:29+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Ten medically necessary dialysis days stated by the caller do not consume the 180 paid comporto days; EUR 1,000 remains due on the next ten days at EUR 100/day."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
