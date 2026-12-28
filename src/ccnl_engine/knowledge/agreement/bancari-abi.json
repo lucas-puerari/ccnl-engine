@@ -129,6 +129,14 @@
       {
         "kind": "source",
         "text": "Art. 77(9-10), signed PDF p. 193: \"corrisposta una provvidenza annuale di € 103,29.\" \"non oltre il compimento del ventiseiesimo anno\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent; the first-year advance is deducted from the later award. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 52 c. 9, signed PDF p. 132: \"il premio aziendale viene ridotto di tanti dodicesimi quanti sono i mesi interi di assenza\"; \"la riduzione non si applica per i primi tre mesi\"; \"non si applica peri periodi di assenza per ferie e per congedo di maternità\". Transformation: the employer reports the prorated company-agreed award through BonusEvent; EUR 1,200 minus two monthly twelfths is EUR 1,000. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 38 c. 2(b), signed PDF p. 94: \"la parte eccedente verrà compensata con la paga oraria calcolata secondo i criteri stabiliti all’art. 114 del presente contratto e non si applicheranno i limiti stabiliti ai comma 15 e 16 che seguono.\" Transformation: submit actual induction hours above the individual schedule as supplementary hours without premium; three 3A1 hours cost 3 x 2,742.34 / 204.92 = EUR 40.15. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       }
     ]
   },
@@ -1925,7 +1933,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "ba1ea4e7aa09673a4ebfed938b97c499324b674d86ee412e30a9ebdd38744cbf",
+    "source_hash": "e658a0217384704b5a7e8a392f8ec65e56bd9fa34cf56add4b2b1dd00f6d354f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5769,6 +5777,30 @@
         ],
         "findings": [
           "Four documented worker and dependent awards use the existing BonusEvent. The employer supplies eligibility and the netted second instalment."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-absence-award-induction",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.bonus_pdr_absence",
+          "census.training_pay_part_time_excess_hours",
+          "coverage.notes.16",
+          "coverage.notes.17"
+        ],
+        "scope": "Compared arts. 38 and 52 with bank award and induction scenarios at 2026-12-28T13:20:58.745517+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Absence-adjusted EUR 1,200 pays EUR 1,000 after two absent months; three induction hours pay EUR 40.15. Eligibility and applicable limits remain employer-decided."
         ],
         "outcome": "confirmed"
       }

@@ -470,9 +470,11 @@
       "discriminant": "absence",
       "rule": "ccnl/bancari-abi:bonus_pdr",
       "calculation": "bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate company bonus for absence, exceptions for paid leave first 3 months, holidays and maternity. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_company_awards_text.py::test_the_company_supplies_the_award_after_absence_proration"
+      ],
+      "remediation": "Art. 52(9), p. 132: EUR 1,200 award loses EUR 200 for 2 absent months; employer determines payable award; 12-month rolling validation is not automated."
     },
     {
       "id": "bonus_pdr_absence_last_rating",
@@ -3221,9 +3223,11 @@
       "discriminant": "part_time_excess_hours",
       "rule": "ccnl/bancari-abi:training_pay",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay part-time new-hire induction exceeding individual ordinary daily hours at the standard hourly rate; exclude supplementary-hour caps; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_part_time_induction_text.py::test_induction_past_the_daily_part_time_schedule_pays_normal_hours"
+      ],
+      "remediation": "Art. 38(2)(b), p. 94: 3 extra induction hours pay EUR 40.15; caller identifies induction, general supplementary limit warning may still appear."
     },
     {
       "id": "training_unpaid_hours",
