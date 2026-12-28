@@ -41,11 +41,17 @@ class SeparateWorkTime(StrEnum):
         DAY: Outside the night hours of the clause, on a working day.
         NIGHT: In the night hours of the clause.
         HOLIDAY: On a holiday.
+        SATURDAY: On Saturday.
+        REST: On the weekly rest day.
+        NIGHT_HOLIDAY: At night on a holiday or the weekly rest day.
     """
 
     DAY = "day"
     NIGHT = "night"
     HOLIDAY = "holiday"
+    SATURDAY = "saturday"
+    REST = "rest"
+    NIGHT_HOLIDAY = "night_holiday"
 
 
 @dataclass(frozen=True)

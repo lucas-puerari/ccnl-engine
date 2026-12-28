@@ -1415,7 +1415,7 @@
         "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_a_full_day_of_availability_has_its_own_pay",
         "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_short_availability_has_its_minimum[1-13.95]"
       ],
-      "remediation": "Art. 44(2): EUR 13.95 floor for shorter turns is paid; intervention EUR 18.42 floor remains absent (separate row)."
+      "remediation": "Art. 44(2), p. 116: EUR 13.95 floor for short availability; transport on an intervention requires documented EUR expenses."
     },
     {
       "id": "overtime_bank_first_50",
@@ -1490,11 +1490,15 @@
         "section": "Art. 44 c. 2, signed PDF p. 116"
       },
       "discriminant": "on_call_intervention",
-      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "overtime on intervention is paid, but the per-call minimum is missing",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 44(2), p. 116: enforce EUR 18.42 minimum per call; one weekday hour at 3A1 pays EUR 16.73, EUR 1.69 short."
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.separate_work",
+      "calculation": "SeparateWorkEvent(kind=on_call_on_site, time=day/saturday/rest/holiday/night/night_holiday): hourly base times overtime tier, at least EUR 18.42 per intervention; quadro excluded",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_each_on_site_intervention_observes_its_cash_floor[1-day-18.42]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_each_on_site_intervention_observes_its_cash_floor[2-day-33.46]",
+        "tests/knowledge/ccnl_engine/working_time/test_abi_standby_text.py::test_a_quadro_does_not_receive_a_separate_intervention_payment"
+      ],
+      "remediation": "Art. 44(2), p. 116: EUR 18.42 floor per on-site call; transport reimbursement requires documented EUR expenses; self-managed QD time is excluded."
     },
     {
       "id": "overtime_quadri_self_managed",

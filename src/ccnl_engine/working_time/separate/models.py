@@ -26,6 +26,10 @@ class SeparateWorkRate(BaseModel):
         rate: Premium on the normal hour, paid with the hour.
         minimum_hours: Hours paid at least for one piece of work; ``None``
             when the clause sets no minimum.
+        minimum_amount: Minimum cash paid for each intervention, independent
+            of the worker's hourly rate.
+        levels: Levels entitled to this work's separate payment; ``None``
+            means every level.
         provenance: Source of the clause.
     """
 
@@ -35,6 +39,8 @@ class SeparateWorkRate(BaseModel):
     time: SeparateWorkTime
     rate: TimeSeries
     minimum_hours: Decimal | None = Field(default=None, gt=0)
+    minimum_amount: Decimal | None = Field(default=None, gt=0)
+    levels: tuple[str, ...] | None = None
     provenance: RuleProvenance
 
 

@@ -48,7 +48,9 @@ def _rate(event: SeparateWorkEvent, ctx: _EventHandlerCtx) -> SeparateWorkRate:
     rules = None if ccnl is None or ccnl.work_rules is None else ccnl.work_rules
     clause = None if rules is None else rules.separate_work
     rate = None if clause is None else clause.rate_of(event.kind, event.time)
-    if rate is None:
+    if rate is None or (
+        rate.levels is not None and ctx.hourly.level_code not in rate.levels
+    ):
         msg = f"the CCNL of the run sets no pay for {event.kind} by {event.time}"
         raise MissingRuleError(
             msg,
@@ -74,7 +76,7 @@ def _handle_separate_work(
     with rule_scope(ruleset=ctx.hourly.ruleset, feature=_FEATURE):
         rate = clause.rate.value_at(event.event_date)
     hours = max(event.hours, clause.minimum_hours or _ZERO)
-    amount = money(hours * base.rate * (1 + rate))
+    amount = max(money(hours * base.rate * (1 + rate)), clause.minimum_amount or _ZERO)
     item_id = f"{ctx.evt_id}_{event.kind}"
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     treatment = _treatment_from_resolution(resolution)
@@ -106,6 +108,11 @@ def _handle_separate_work(
             "hours_paid": hours,
             "hourly_base": base.rate,
             "rate": rate,
+            **(
+                {"minimum_amount": clause.minimum_amount}
+                if clause.minimum_amount is not None
+                else {}
+            ),
         },
         source=clause.provenance.location,
     )

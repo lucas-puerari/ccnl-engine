@@ -15382,7 +15382,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "1e904deb4d1fbfa69ab7073a716b0c1fa5f828bdef9f7aceaafc406791603a19",
+    "source_hash": "272d317c13ce3786ad7a5db212237da1d5d6d637768daa1f12bba65929b4bce1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20961,6 +20961,286 @@
           "review_id": "2026-12-28-gpt-6-sol-apprentice-sickness"
         }
       }
+    },
+    "separate_work": {
+      "rates": [
+        {
+          "kind": "on_call_on_site",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116, 271",
+              "section": "Arts. 44 c. 2 and 114 c. 15",
+              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 25% nei giorni feriali"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T19:54:37+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+            },
+            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "saturday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116, 271",
+              "section": "Arts. 44 c. 2 and 114 c. 15",
+              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 30% nel giorno di sabato"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T19:54:37+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+            },
+            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "night",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.55"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116, 271",
+              "section": "Arts. 44 c. 2 and 114 c. 15",
+              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 55% di notte (fra le 22 e le ore 6)"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T19:54:37+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+            },
+            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "night_holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.65"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116, 271",
+              "section": "Arts. 44 c. 2 and 114 c. 15",
+              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; 65% di notte nei giorni destinati a riposo settimanale e nelle festività infrasettimanali"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T19:54:37+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+            },
+            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "holiday",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.30"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116, 273",
+              "section": "Arts. 44 c. 2 and 115 c. 5",
+              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; alla paga oraria, calcolato come all’art. 114, maggiorata del 30%"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T19:54:37+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+            },
+            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        },
+        {
+          "kind": "on_call_on_site",
+          "time": "rest",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "0.25"
+              }
+            ]
+          },
+          "minimum_amount": "18.42",
+          "levels": [
+            "1e2A",
+            "3A1",
+            "3A2",
+            "3A3",
+            "3A4"
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "116, 273",
+              "section": "Arts. 44 c. 2 and 115 c. 3",
+              "quote": "il compenso per lavoro straordinario per la durata dell’intervento medesima, con un minimo di € 18,42; alla paga oraria calcolata come all’art. 114, maggiorata del 25%"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-28T19:54:37+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T19:54:37+01:00",
+              "review_id": "2026-12-28-gpt-6-sol-intervention-floor"
+            },
+            "transformation": "Each separately stated on-site standby intervention pays worked hours at the overtime tier for its time, but no less than EUR 18.42. Only professional-area levels qualify; quadri manage their own time."
+          }
+        }
+      ]
     }
   },
   "verification": {
@@ -24785,6 +25065,28 @@
         ],
         "findings": [
           "A quadro's first qualifying day in 2026 is consumed without credit; later dates accrue 7.4 hours. Unpaid and unscheduled abolished dates accrue nothing. The quadro category had no ex-holiday permit configuration and now carries the signed rule."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-intervention-floor",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "date": "2026-12-28",
+        "scope": "Checked arts. 44(2) p. 116 and 114(15) p. 271 against on-site intervention minimum and rates at 2026-12-28T19:54:37+01:00.",
+        "checked": [
+          "work_rules.separate_work",
+          "census.overtime_on_call_intervention"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "A 3A1 weekday one-hour on-site call pays EUR 18.42, not EUR 16.73. The worker states each intervention and time tier; QD receives no separate compensation."
         ],
         "outcome": "corrected"
       }
