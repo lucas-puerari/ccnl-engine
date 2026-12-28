@@ -99,11 +99,6 @@
         "kind": "info",
         "capability": "disciplinary_suspension",
         "text": "Signed 2022 art. 73, PDF p. 85: \"oppure, nei casi di maggiore gravità o di recidiva, la sospensione dal lavoro per un massimo di tre giorni.\" The existing absence deduction deducts a caller-stated three-day suspension, EUR 252.71 at level 3 in March 2026, using art. 45 monthly working hours. No engine cap rejects four or more caller-stated days; this remains OPEN. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1. Transformation: withhold 24 of the 176 working hours of March, only when the caller identifies the sanction."
-      },
-      {
-        "kind": "info",
-        "capability": "paid_training",
-        "text": "OPEN PAY GAP. Signed 2022 art. 65, PDF p. 81: \"I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite ogni anno.\" Signed p. 80: \"Il monte ore complessivo a disposizione dei lavoratori sarà determinato all’inizio di ogni anno moltiplicando 6 ore per il numero di dipendenti occupati nell’azienda\". Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1. Transformation: paid absence at the ordinary monthly hour, limited by both the annual per-person and employer-wide pools. No agreement-specific budget or paid-training rule is implemented yet."
       }
     ]
   },
@@ -2704,7 +2699,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "183179308f7e960ba0b27d7ea4350817972b8aacef44843cad5cf0463771a29a",
+    "source_hash": "2e6c865c30c95af310dd3ba9ca4a949fc5278af84415398737a1318d728c1523",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4757,6 +4752,39 @@
           "review_id": "2026-12-22-ai-tessile-smi-notice"
         }
       }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 1,
+        "part_time_proportional": false,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "80-81",
+            "section": "Art. 65",
+            "quote": "Il monte ore complessivo a disposizione dei lavoratori sarà determinato all’inizio di ogni anno moltiplicando 6 ore per il numero di dipendenti occupati nell’azienda; il calcolo del monte ore e il suo utilizzo possono essere fatti anche su base biennale, moltiplicando 6 ore per 2 per il numero di dipendenti. Nelle aziende con meno di 25 dipendenti il calcolo del monte ore nonché il suo utilizzo avvengono su base biennale. I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite ogni anno. Le ore di permesso retribuito si intendono coincidenti con l’orario di lavoro."
+          },
+          "transformation": "The individual ceiling is 150 paid hours per calendar year. Use the existing paid study-permit event for eligible continuing-education courses. The caller must verify the separate employer-wide six-hours-per-employee pool (biennial for fewer than 25 employees), enrollment, certificates and simultaneous absence quota; six hours is not an individual ceiling. No part-time proportional reduction is specified.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T16:00:00+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T16:00:00+01:00",
+            "verification_status": "verified",
+            "review_id": "2026-12-28-ai-tessile-training"
+          }
+        }
+      }
     }
   },
   "verification": {
@@ -5746,6 +5774,28 @@
         ],
         "findings": [
           "The signed renewal adds one employer-paid calendar month to the 90 statutory days. Two OCR words are damaged; the number and liability are legible."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-training",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:00:00+01:00 signed 2022 art. 65, PDF pp. 80-81: individual training ceiling and company pool.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.study_permits",
+          "census.paid_training_company_150_hours"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "A worker can take up to 150 paid training hours in the year, contingent on the separate company pool; the existing right-to-study paid-permit mechanism checks only the individual ceiling. One March hour without the permit costs EUR 10.53 at level 3."
         ]
       }
     ]

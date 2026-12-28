@@ -1075,11 +1075,14 @@
         "section": "Art. 65"
       },
       "discriminant": "company_150_hours",
-      "rule": "ccnl/tessile-smi:paid_training",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.study_permits",
       "calculation": "absence",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 65, p. 81: paid study time is limited to 150 hours per person and a company pool of 6 hours per employee per year; no budget rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_training_text.py::test_training_last_hour_is_paid_but_the_next_is_refused",
+        "tests/knowledge/ccnl_engine/leave/test_textile_smi_training_text.py::test_an_hour_without_a_training_permit_is_unpaid"
+      ],
+      "remediation": "Art. 65: 150 individual hours are checked; the separate 6-hour-per-employee company pool and simultaneous 2% limit remain caller-verified."
     },
     {
       "id": "parental_leave_hourly_divisors",
