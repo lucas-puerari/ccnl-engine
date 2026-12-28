@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "b7efc5d796d4735f970e97a41adc4ba93bd7a9f6b1e53ff79f1e0b5409e36476",
+    "source_hash": "8c40960a452b8d1fa8b1c717bc941a1305f8dac66b5ebd0c38ba75ac7b6d51d5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4461,7 +4461,33 @@
             }
           }
         }
-      ]
+      ],
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "tessile-smi-testo-coordinato-2022",
+            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          "page": "57",
+          "section": "Art. 37 - Banca delle ore",
+          "quote": "Ciascun lavoratore potrà far confluire in una banca individuale delle ore le prime 32 ore annue di lavoro straordinario che, su richiesta dell’interessato, saranno recuperate sotto forma di riposi compensativi, fatte salve le relative maggiorazioni che verranno corrisposte con la retribuzione afferente il mese in cui tali prestazioni sono state effettuate."
+        },
+        "transformation": "When banked, pay the full overtime premium of its own tier now, without paying its base hour now. The signed limit is 32 hours in a year; caller must state that the election and cap are satisfied.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6-sol",
+          "extraction_timestamp": "2026-12-28T17:28:01.734227+01:00",
+          "effective_from": "2022-01-31",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-28T17:28:01.734227+01:00",
+          "verification_status": "verified"
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_month_hours",
@@ -4793,7 +4819,36 @@
             }
           }
         }
-      ]
+      ],
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "carry_years": 1,
+        "year_end": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "tessile-smi-testo-coordinato-2022",
+              "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+              "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            },
+            "page": "57",
+            "section": "Art. 37 - Banca delle ore",
+            "quote": "I riposi non fruiti entro il suddetto termine potranno essere monetizzati."
+          },
+          "transformation": "The employee can have unspent hours paid after the following year; carry them for one year and settle the outstanding ordinary-hour value in December of that year.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-12-28T17:28:01.734227+01:00",
+            "effective_from": "2022-01-31",
+            "verified_by": "gpt-6-sol",
+            "verified_at": "2026-12-28T17:28:01.734227+01:00",
+            "verification_status": "verified"
+          }
+        }
+      }
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -7635,6 +7690,30 @@
         ],
         "findings": [
           "The signed text distinguishes ordinary hours through 50 from the further overtime hours; the lodging exception through 72 is not covered by this role."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-overtime-bank",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:28:01.734227+01:00: art. 37 banked overtime premiums and ordinary-hour account.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.time_supplements.overtime_bank_share",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.leave_rules",
+          "census.overtime_time_bank"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Premium is paid immediately at its actual overtime tier; unspent rest can be monetised in the next year. Election, 32-hour cap and maintenance exclusion are not validated by this rule."
         ]
       }
     ]

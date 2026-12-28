@@ -1041,11 +1041,13 @@
         "section": "Art. 37"
       },
       "discriminant": "time_bank",
-      "rule": "ccnl/tessile-smi:overtime",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.banked_overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime premiums and compensatory leave bank and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_bank_text.py::test_two_tiers_keep_their_own_premium_when_banked"
+      ],
+      "remediation": "Art. 37 p. 57: six banked hours and 35%/45% premiums checked; election, 32-hour annual cap and maintenance exclusion need verification."
     },
     {
       "id": "overtime_weekday_tiers",
