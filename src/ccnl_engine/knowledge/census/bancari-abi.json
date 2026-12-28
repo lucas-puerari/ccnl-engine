@@ -2626,9 +2626,11 @@
       "discriminant": "annual_20_hours",
       "rule": "ccnl/bancari-abi:study_leave",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Grant eligible students 20 paid hours yearly in four five-hour workdays, limited to course length plus 2 years secondary or plus 1 university; test limits."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_study_training_text.py::test_approved_study_hours_remain_paid[annual_study_hours]"
+      ],
+      "remediation": "The firm tracks the 20 hours in four five-hour days and course years under Art. 69(4); the test checks one paid day."
     },
     {
       "id": "study_leave_exams_travel_preparation",
@@ -2641,9 +2643,11 @@
       "discriminant": "exams_travel_preparation",
       "rule": "ccnl/bancari-abi:study_leave",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay actual exam day, necessary exam travel outside home locality and one preceding workday per planned university exam once; test student credentials and work schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_study_training_text.py::test_approved_study_hours_remain_paid[exam_travel]"
+      ],
+      "remediation": "The firm verifies qualifying exam travel and preceding workday under Art. 69(2); the test checks five paid hours."
     },
     {
       "id": "study_leave_part_time_proportional",
@@ -2671,9 +2675,11 @@
       "discriminant": "unpaid_30_days",
       "rule": "ccnl/bancari-abi:study_leave",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Permit up to 30 unpaid calendar days once per secondary/university study cycle (max three), no more than two periods per cycle; test unpaid payroll effect."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_study_training_text.py::test_a_calendar_day_of_approved_unpaid_study_leave"
+      ],
+      "remediation": "The test deducts EUR 99.03 for one day; the firm verifies Art. 69(5) 30-calendar-day and three-cycle limits."
     },
     {
       "id": "sunday_holiday_guard_rest_30",
@@ -3259,9 +3265,11 @@
       "discriminant": "paid_part_time_minimum_24h",
       "rule": "ccnl/bancari-abi:training",
       "calculation": "training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep at least 24 paid training hours unprorated for part-time workers, prorate only the other annual hours; test against ordinary part-time training schedule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_study_training_text.py::test_part_time_training_retains_its_24_paid_hours"
+      ],
+      "remediation": "Art. 38(2)(e) preserves 24 paid hours despite half-time; the test checks three scheduled hours, not the annual course ledger."
     },
     {
       "id": "training_pay_extra_thirteen_hours",

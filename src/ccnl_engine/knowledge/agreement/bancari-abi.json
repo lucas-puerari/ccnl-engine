@@ -2297,7 +2297,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "778cbf54cec1b3fceb161f77460954d4e9630f4381ea841be54868df561cd8aa",
+    "source_hash": "b14743561294c17f03725d7df47304ca809a37db9bab36dd7e6d418a6cec709b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7197,6 +7197,30 @@
         ],
         "findings": [
           "Approved union hours leave EUR 2,742.34 intact, unlike a five-hour unpaid deduction of EUR 66.91; the seven paid paternity days are absorbed by the statutory allowance, not added to it."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-study-training",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "census.study_leave_unpaid_30_days",
+          "census.study_leave_exams_travel_preparation",
+          "census.study_leave_annual_20_hours",
+          "census.training_paid_part_time_minimum_24h"
+        ],
+        "scope": "Compared signed arts. 38(2)(e), 69(2),(4-5), pp. 95, 180-181 at 2026-12-28T14:57:52+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "Unpaid study day deducts EUR 99.03; five approved study hours retain EUR 2,742.34; 24 paid training hours are not prorated for half-time workers, with EUR 1,371.17 month retained."
         ],
         "outcome": "confirmed"
       }
