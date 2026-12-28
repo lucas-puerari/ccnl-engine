@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -11,17 +12,30 @@ import pytest
 
 from ccnl_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.element.types import MonthlyPayChain
 from ccnl_engine.compensation.hourly.services import (
     PercentageAmount,
     percentage_decisions,
     percentage_rules,
+    percentage_settlement,
     run_percentages,
     upcoming_percentages,
 )
+from ccnl_engine.compensation.proration.duties.models import LevelPay
 from ccnl_engine.employment.inputs import FixedTerm, Permanent
 from ccnl_engine.errors import MissingRuleError
+from ccnl_engine.pay_item.policies import (
+    ContributionAxis,
+    PolicyContext,
+    PolicyResolver,
+    TaxAxis,
+    TfrAxis,
+)
+from ccnl_engine.pay_item.selection.policies import CompetencePeriod
+from ccnl_engine.period.services import bundled_policies
 from ccnl_engine.run.models import RunKind
+from ccnl_engine.working_time.inputs import OvertimeEvent
 
 if TYPE_CHECKING:
     from ccnl_engine.agreement.facade import CCNL
@@ -150,6 +164,7 @@ def test_upcoming_regular_months_count_only_due_percentages() -> None:
 
     Monthly shares are 78.18, 292.21 and, for railway workers alone, 236.92.
     Two regular payments project 740.78 or 1214.62; none project zero.
+    A contract without hourly percentages projects monetary zero.
     """
     ctx = _context()
     regular = cast(
@@ -178,6 +193,18 @@ def test_upcoming_regular_months_count_only_due_percentages() -> None:
         )
         == 0
     )
+    no_percentages = ctx.contract.ccnl.model_copy(
+        update={
+            "parameters": ctx.contract.ccnl.parameters.model_copy(
+                update={"hourly_pay": None}
+            )
+        }
+    )
+    empty = upcoming_percentages(
+        no_percentages, ctx.chain, _DAY, (regular,), Permanent(), frozenset()
+    )
+    assert empty == Decimal(0)
+    assert isinstance(empty, Decimal)
 
 
 def test_railway_gate_does_not_skip_the_ordinary_percentages() -> None:
@@ -261,3 +288,284 @@ def test_missing_net_rate_identifies_the_clause_and_the_date() -> None:
     assert raised.value.as_of == _DAY
     assert raised.value.feature == "base_salary"
     assert raised.value.ruleset == "edilizia-ance"
+
+
+def test_2027_unversioned_clauses_name_the_competence_year() -> None:
+    """Art. 5 B: 1579.49 x 4.95% = 78.18 on 1 January 2027.
+
+    Without a ruleset, the applicable year's agreement identifies the
+    payment and its provenance, rather than a missing year.
+    """
+    ccnl = load_ccnl("edilizia-ance").model_copy(update={"ruleset": None})
+    ctx = _context(ccnl=ccnl, day=date(2027, 1, 1))
+    riposi = percentage_decisions(ctx)[0]
+    assert riposi.amount == Decimal("78.18")
+    assert riposi.rule_version == "2027"
+    spec = ccnl.parameters.hourly_pay
+    assert spec is not None
+    assert percentage_rules(ctx)[0] == (
+        "ccnl/edilizia-ance:hourly_pay.percentages[RIPOSI_ANNUI]",
+        spec.percentages[0].provenance,
+    )
+
+
+def test_paid_holidays_do_not_reduce_the_percentage_base() -> None:
+    """Art. 5 B and Art. 18: 133 worked plus 40 paid holiday hours.
+
+    On 1579.49 of paid monthly elements, riposi is 78.18 and Cassa
+    is 292.21 gross, not the percentage of 93 worked hours.
+    """
+    ctx = _context(hours="133")
+    cast("SimpleNamespace", ctx.proration.hourly).holiday_hours = Decimal(40)
+    amounts = run_percentages(ctx)
+    assert tuple((a.base, a.rate, a.amount) for a in amounts) == (
+        (_BASE, Decimal("0.0495"), Decimal("78.18")),
+        (_BASE, Decimal("0.185"), Decimal("292.21")),
+    )
+
+
+def test_agricultural_percentage_without_named_allowances() -> None:
+    """Operai agricoli Art. 50: 30.44% of 1000 = 304.40.
+
+    Before three qualifying years Art. 54-bis contributes zero; no
+    allowance is named in the terzo elemento's base.
+    """
+    ccnl = load_ccnl("operai-agricoli-florovivaisti")
+    fixed = ccnl.parameters.fixed_term_pay
+    assert fixed is not None
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"hourly_pay": fixed.hourly_pay}
+            )
+        }
+    )
+    ctx = _context(
+        ccnl=ccnl, day=date(2027, 1, 1), contract_type=FixedTerm(qualifying_years=2)
+    )
+    cast("SimpleNamespace", ctx).chain = MonthlyPayChain(Decimal(1000), Decimal(0), ())
+    decisions = percentage_decisions(ctx)
+    assert len(decisions) == 1
+    decision = decisions[0]
+    assert decision.capability == "base_salary"
+    assert decision.status.value == "final"
+    assert decision.reason_code == "hourly_percentage_paid"
+    assert (
+        decision.rule
+        == "ccnl/operai-agricoli-florovivaisti:hourly_pay.percentages[TERZO_ELEMENTO]"
+    )
+    assert ccnl.ruleset is not None
+    assert decision.rule_version == ccnl.ruleset.version
+    assert decision.amount == Decimal("304.40")
+    assert decision.inputs == {
+        "settlement": "cash",
+        "base": Decimal(1000),
+        "rate": Decimal("0.3044"),
+        "base_allowances": "none",
+    }
+    assert decision.source == fixed.hourly_pay.percentages[0].provenance.location
+    cast("SimpleNamespace", ctx.contract.tctx).payment = date(2027, 1, 1)
+    runtime = cast(
+        "RunContext",
+        SimpleNamespace(
+            **vars(ctx),
+            resolver=bundled_policies(),
+            policy_context=PolicyContext(
+                2027, date(2027, 1, 1), ccnl_id="operai-agricoli-florovivaisti"
+            ),
+            cp=CompetencePeriod(year=2027, month=1),
+            run_id="regular",
+        ),
+    )
+    settlement = percentage_settlement(runtime)
+    assert tuple(item.amount for item in settlement.items) == (Decimal("304.40"),)
+    assert tuple(entry.amount for entry in settlement.entries) == (Decimal("304.40"),)
+    assert (settlement.inps_base, settlement.tfr_base, settlement.irpef_base) == (
+        Decimal("304.40"),
+        Decimal(0),
+        Decimal("304.40"),
+    )
+    assert isinstance(settlement.tfr_base, Decimal)
+    assert settlement.issues == ()
+    assert settlement.renewal_taxed == 0
+    assert settlement.renewal is None
+
+
+def test_overtime_scales_the_paid_hours_including_holidays() -> None:
+    """Operai agricoli Art. 44 and Art. 50: 10 extra on 100 paid hours.
+
+    Of the 100 paid hours, 20 are holidays; the 30.44% terzo elemento
+    of 1000 grows from 304.40 to 334.84 (110 / 100), not 380.50.
+    """
+    ccnl = load_ccnl("operai-agricoli-florovivaisti")
+    fixed = ccnl.parameters.fixed_term_pay
+    assert fixed is not None
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"hourly_pay": fixed.hourly_pay}
+            )
+        }
+    )
+    ctx = _context(
+        ccnl=ccnl,
+        day=date(2027, 1, 1),
+        hours="80",
+        contract_type=FixedTerm(qualifying_years=2),
+    )
+    cast("SimpleNamespace", ctx.proration.hourly).holiday_hours = Decimal(20)
+    cast("SimpleNamespace", ctx.request).events = (
+        OvertimeEvent(date(2027, 1, 1), Decimal(10)),
+    )
+    cast("SimpleNamespace", ctx).chain = MonthlyPayChain(Decimal(1000), Decimal(0), ())
+    assert tuple((a.base, a.rate, a.amount) for a in run_percentages(ctx)) == (
+        (Decimal(1100), Decimal("0.3044"), Decimal("334.84")),
+    )
+
+
+def test_railway_level_hours_include_dated_hourly_elements() -> None:
+    """Art. 21 B: 15% on 173 worked hours, 10 at the higher level.
+
+    On 1579.49 / 173 per hour, plus a named 1.00 hourly element on
+    10 higher-level hours, the base is 1589.49 and 15% is 238.42.
+    """
+    ctx = _context(roles=frozenset({"armamento_ferroviario"}))
+    allowance = Allowance(
+        code="CONTINGENZA",
+        description="Hourly named element",
+        monthly=TimeSeries(
+            periods=(
+                ValidityPeriod(valid_from=_DAY, valid_until=None, value=Decimal(0)),
+            )
+        ),
+        hourly=TimeSeries(
+            periods=(
+                ValidityPeriod(valid_from=_DAY, valid_until=None, value=Decimal(1)),
+            )
+        ),
+    )
+    level = LevelPay(
+        level_code="2",
+        hours=Decimal(10),
+        divisor=Decimal(173),
+        chain=MonthlyPayChain(_BASE, Decimal(0), ((allowance, Decimal(0)),)),
+    )
+    cast("SimpleNamespace", ctx.proration.hourly).levels = (level,)
+    cast("SimpleNamespace", ctx.proration.hourly).level_hours = Decimal(10)
+    rail = run_percentages(ctx)[-1]
+    assert rail.percentage.code == "CANTIERE_FERROVIARIO"
+    assert (
+        rail.base,
+        rail.rate,
+        rail.amount,
+        rail.net_rate,
+        rail.accrual,
+        rail.absorbed,
+    ) == (
+        Decimal("1589.49"),
+        Decimal("0.15"),
+        Decimal("238.42"),
+        None,
+        Decimal(0),
+        Decimal(0),
+    )
+
+
+def test_settlement_posts_gross_and_accrual_to_distinct_bases() -> None:
+    """Art. 5 B, Art. 18 and Art. 33: 78.18 + 292.21 = 370.39.
+
+    Both gross earnings enter INPS, TFR and IRPEF; only the 14.2%
+    Cassa accrual (224.29) is withheld, not deducted from these bases.
+    """
+    ctx = _context()
+    cast("SimpleNamespace", ctx.contract.tctx).payment = _DAY
+    policy_context = PolicyContext(2026, _DAY, ccnl_id="edilizia-ance")
+    runtime = cast(
+        "RunContext",
+        SimpleNamespace(
+            **vars(ctx),
+            resolver=bundled_policies(),
+            policy_context=policy_context,
+            cp=CompetencePeriod(year=2026, month=1),
+            run_id="regular",
+        ),
+    )
+    result = percentage_settlement(runtime)
+    assert tuple(item.amount for item in result.items) == (
+        Decimal("78.18"),
+        Decimal("292.21"),
+        Decimal("224.29"),
+    )
+    assert tuple(entry.amount for entry in result.entries) == (
+        Decimal("78.18"),
+        Decimal("292.21"),
+        Decimal("224.29"),
+    )
+    assert (result.inps_base, result.tfr_base, result.irpef_base) == (
+        Decimal("370.39"),
+        Decimal("370.39"),
+        Decimal("370.39"),
+    )
+    assert result.issues == ()
+    assert result.renewal_taxed == 0
+    assert result.renewal is None
+
+
+@pytest.mark.parametrize("axis", ["contribution", "tfr", "tax"])
+def test_excluded_policy_axis_does_not_add_percentage_to_its_base(axis: str) -> None:
+    """Art. 5 B and Art. 18: 78.18 + 292.21 = 370.39 gross.
+
+    A policy explicitly excluding one base cannot add 370.39 there;
+    the other two bases still receive the full gross.
+    """
+    ctx = _context()
+    cast("SimpleNamespace", ctx.contract.tctx).payment = _DAY
+    policy_context = PolicyContext(2026, _DAY, ccnl_id="edilizia-ance")
+    resolver = bundled_policies()
+    original = resolver.resolve("hourly_percentage_earning", policy_context)
+    assert original is not None
+    if axis == "contribution":
+        excluded = replace(original, contribution=ContributionAxis.EXCLUDED)
+    elif axis == "tfr":
+        excluded = replace(original, tfr=TfrAxis.EXCLUDED)
+    else:
+        excluded = replace(original, tax=TaxAxis.EXEMPT)
+    proxy = cast(
+        "PolicyResolver",
+        SimpleNamespace(
+            resolve=lambda kind, context: (
+                excluded
+                if kind == "hourly_percentage_earning"
+                else resolver.resolve(kind, context)
+            )
+        ),
+    )
+    runtime = cast(
+        "RunContext",
+        SimpleNamespace(
+            **vars(ctx),
+            resolver=proxy,
+            policy_context=policy_context,
+            cp=CompetencePeriod(year=2026, month=1),
+            run_id="regular",
+        ),
+    )
+    result = percentage_settlement(runtime)
+    expected = tuple(
+        Decimal(0) if name == axis else Decimal("370.39")
+        for name in ("contribution", "tfr", "tax")
+    )
+    assert (result.inps_base, result.tfr_base, result.irpef_base) == expected
+    assert tuple(item.amount for item in result.items) == (
+        Decimal("78.18"),
+        Decimal("292.21"),
+        Decimal("224.29"),
+    )
+    assert tuple(entry.amount for entry in result.entries) == (
+        Decimal("78.18"),
+        Decimal("292.21"),
+        Decimal("224.29"),
+    )
+    assert result.issues == ()
+    assert result.renewal_taxed == 0
+    assert result.renewal is None
