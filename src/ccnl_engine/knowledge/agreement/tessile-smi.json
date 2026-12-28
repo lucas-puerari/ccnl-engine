@@ -746,6 +746,50 @@
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
           }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
         }
       ],
       "provenance": {
@@ -981,6 +1025,50 @@
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
           }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1170,6 +1258,50 @@
               "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
+            }
+          }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
         }
@@ -1407,6 +1539,50 @@
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
           }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1596,6 +1772,50 @@
               "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
+            }
+          }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
         }
@@ -1789,6 +2009,50 @@
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
           }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1978,6 +2242,50 @@
               "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
+            }
+          }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
         }
@@ -2171,6 +2479,50 @@
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
           }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2360,6 +2712,50 @@
               "verified_at": "2026-12-28T15:42:07+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-canteen"
+            }
+          }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
             }
           }
         }
@@ -2618,6 +3014,50 @@
               "review_id": "2026-12-28-ai-tessile-canteen"
             }
           }
+        },
+        {
+          "code": "CASH",
+          "description": "Cash handling with financial error liability, 6% of ERN",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "role": "maneggio_denaro",
+          "uncommon_role": true,
+          "percentage_rate": "0.06",
+          "percentage_include_individual": false,
+          "percentage_base_allowances": [],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "108",
+              "section": "Art. 110 - Indennità di cassa per maneggio denaro",
+              "quote": "L’impiegato, la cui normale mansione consiste nel maneggio di denaro per riscossioni e pagamenti con responsabilità per errore anche finanziaria, ha diritto ad una particolare indennità mensile pari al 6 per cento dell’elemento retributivo nazionale."
+            },
+            "transformation": "Pay 6% of the national salary element monthly only when normal work includes cash collection or payment with financial error liability; do not include other allowances in the percentage base.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T16:42:54+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T16:42:54+01:00",
+              "verification_status": "verified",
+              "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2809,7 +3249,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "749066d071a8d0f671fc3360dc18e71a7cd00b43e581153f7da7243c554d623a",
+    "source_hash": "c41f36fd973162e8dddbc168d13d2ed9d1c008a405a212989514e9f593176fb0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6210,6 +6650,28 @@
         ],
         "findings": [
           "Protocol 5 specifies normally forty hours across opening days; art. 36 first overtime tier pays 35%. One hour after forty at level 3 earns EUR 14.46 in March 2026. Retail designation and weekly hours are employer-stated."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-cash",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T16:42:54+01:00: art. 110 cash handling, signed 2022 p. 108.",
+        "independence": "same_process",
+        "checked": [
+          "levels[*].fixed_allowances[CASH]",
+          "census.cash_allowance_impiegati_6_percent"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Six percent of the national element only for a clerk with normal cash liability; the signed text gives no separate percentage of other pay components."
         ]
       }
     ]

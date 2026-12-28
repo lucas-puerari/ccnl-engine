@@ -543,11 +543,13 @@
         "section": "Art. 110"
       },
       "discriminant": "impiegati_6_percent",
-      "rule": "ccnl/tessile-smi:cash_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#levels[*].fixed_allowances[CASH]",
       "calculation": "cash_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 6 percent ERN cashier allowance and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_cash_text.py::test_cash_handling_is_six_percent_of_ern"
+      ],
+      "remediation": "Art. 110: test checks level 3 in March 2026; eligibility requires normal cash responsibility, supplied by employer role."
     },
     {
       "id": "cash_handling_sales_reps_six_percent",
