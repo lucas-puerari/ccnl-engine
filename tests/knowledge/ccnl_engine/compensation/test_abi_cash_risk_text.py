@@ -38,7 +38,9 @@ def test_cash_desk_annex_profiles(
     assert desk.period_gross - ordinary.period_gross == Decimal(expected)
 
 
-@pytest.mark.parametrize(("hours", "expected"), [("over5", "151.94"), ("over6", "169.67")])
+@pytest.mark.parametrize(
+    ("hours", "expected"), [("over5", "151.94"), ("over6", "169.67")]
+)
 def test_long_teller_shift_raises_monthly_cash_risk(hours: str, expected: str) -> None:
     """Annex 5 p. 301: busy desk a above five hours adds 20%, above six 34%.
 
