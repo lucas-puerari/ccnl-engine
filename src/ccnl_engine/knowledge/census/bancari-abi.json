@@ -1521,30 +1521,34 @@
       "institute": "parental_leave",
       "variant": "hour_day_divisor",
       "source": {
-        "document_id": "ccnl-abi-2023-11-23-testo-coordinato-fabi",
-        "section": "Appendice 4 accordo 15 dicembre 2015"
+        "document_id": "cnel-221747",
+        "section": "Appendice 4, signed PDF pp. 360-361"
       },
       "discriminant": "hour_day_divisor",
-      "rule": "ccnl/bancari-abi:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Convert hourly parental leave at 7h30 per day (8h complementary contracts); test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_parental_hour_text.py::test_five_parental_afternoons_make_one_whole_day"
+      ],
+      "remediation": "Ordinary 7.5h/day: five 1.5h afternoons withhold EUR 100.37 at 3A1. Complementary 8h/day is not encoded; caller must state the local agreement."
     },
     {
       "id": "parental_leave_hourly_equivalence",
       "institute": "parental_leave",
       "variant": "hourly_equivalence",
       "source": {
-        "document_id": "ccnl-abi-2019-12-19",
-        "section": "PDF page 307"
+        "document_id": "cnel-221747",
+        "section": "Appendice 4, signed PDF pp. 360-361"
       },
       "discriminant": "hourly_equivalence",
-      "rule": "ccnl/bancari-abi:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hourly leave equivalence including complementary contract and test. Collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_abi_parental_hour_text.py::test_five_parental_afternoons_make_one_whole_day"
+      ],
+      "remediation": "Ordinary 7.5h/day: five 1.5h afternoons withhold EUR 100.37 at 3A1. Complementary 8h/day is not encoded; caller must state the local agreement."
     },
     {
       "id": "part_time_apprentice_min_25h",
