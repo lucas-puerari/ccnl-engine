@@ -115,7 +115,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 60(13), p. 155: six protected months then 20/12 days per full month at 3A1 (EUR 165.05); full-year sickness reverses protection. No annual sick-month counter."
+      "remediation": "Art. 60(13), p. 155: six protected sick months then EUR 165.05 per full month at 3A1; full-year exception needs an annual sick-month counter."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -1119,9 +1119,9 @@
       "discriminant": "time_bank",
       "rule": "ccnl/bancari-abi:leave",
       "calculation": "leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 65, pp. 170-171: a 7.4-hour donated paid permit is about EUR 91.41 at 3A1; no donated pool, recipient entitlement or 31 December expiry."
+      "remediation": "Art. 65(6-8), pp. 170-171: \"limiti individuali di fruizione definiti negli accordi aziendali e di gruppo\"; \"non possono in nessun caso dar luogo a monetizzazione alcuna\"."
     },
     {
       "id": "legal_costs_work_related_advance",
@@ -2043,7 +2043,7 @@
       "calculation": "monthly part-time cash allowance is prorated; short-duty minimum is not enforced",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 38(13), p. 97: up to EUR 126.62/month cash risk; no per-duty-day floor of 2/5; the signed text gives no daily divisor."
+      "remediation": "Art. 38(13), p. 97: up to EUR 126.62/month; no daily cash-duty facts or 2/5 daily floor; signed text does not state a daily divisor."
     },
     {
       "id": "role_allowance_company_key_role",
@@ -3303,9 +3303,11 @@
       "discriminant": "pension_contributions_excluded",
       "rule": "ccnl/bancari-abi:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Appendix 5, p. 362: EUR 100 employer pension funding adds EUR 7.41/month incorrectly if paid as wages; no company fund rate or input for pension-only amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_abi_pension_exclusion_text.py::test_employer_pension_funding_does_not_increase_the_tfr_base"
+      ],
+      "remediation": "Appendix 5, p. 362: \"escludere dalla base di calcolo del TFR i contributi versati dalle imprese\"; employer-only fund event leaves TFR unchanged."
     },
     {
       "id": "termination_tfr_quadri",
