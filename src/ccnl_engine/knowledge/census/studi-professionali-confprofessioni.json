@@ -1984,7 +1984,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement and test the complete signed provision; see the linked coverage limitation.",
+      "remediation": "Implement eligibility after probation as of 31 July, three months of service for fixed-term employees and part-time proportionality.",
       "links": {
         "limitations": [
           "studi-professionali-confprofessioni/studi_welfare_august_2027"
@@ -2210,7 +2210,7 @@
       "id": "studi_disability_comporto_360",
       "institute": "sickness",
       "variant": "all",
-      "discriminant": "applies_when.trigger = outside_input",
+      "discriminant": "applies_when.trigger = run",
       "rule": "For certified serious disability-related illness, protection extends to 360 days but employer sick-pay integration only to 300. The current model protects at most 270; assigning 360 to the same sickness ceiling would improperly pay days 301-360. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.",
       "calculation": "ccnl/studi-professionali-confprofessioni:coverage.notes",
       "state": "absent",
