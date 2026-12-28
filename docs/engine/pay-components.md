@@ -2,7 +2,8 @@
 
 This page covers the employment facts that adjust gross pay beyond the CCNL
 table minimum: part-time scaling, seniority and worker category. It also
-covers bilateral fund contributions, which change net pay and employer cost.
+covers individual elements and TFR. Bilateral funds and contribution options
+are covered in [Employer funds](pay-components-funds.md).
 
 See [Domain: Components](../domain/components.md) for the legal background.
 
@@ -13,10 +14,11 @@ Pass the contracted `weekly_hours` together with the CCNL
 zero, at most 168, with up to two decimal places (`Decimal("37.5")` for 37
 hours 30 minutes; an `int` is rejected). The engine derives the
 part-time fraction from the two and scales the contractual pay by it.
-`weekly_hours` must not exceed `full_time_weekly_hours`. The contracted hours
-alone never count as full time: without `full_time_weekly_hours` the run
-computes the full-time pay and carries a `missing_fact` blocker for it, on
-a domestic CCNL too, where `weekly_hours` also selects the INPS bracket.
+`weekly_hours` must not exceed `full_time_weekly_hours`. For most monthly-paid contracts, pass both `weekly_hours` and
+`full_time_weekly_hours` to establish the part-time ratio. Domestic work
+has contract-specific exceptions: non-live-in defaults to 40 full-time hours,
+and reduced-hours live-in pays a flat amount up to 30 hours. See
+[Domestic work](domestic-work.md#convivente-vs-non-convivente).
 The bracket of up to 24 weekly hours is chosen on the paga oraria effettiva
 (INPS circ. 9/2026): the monthly pay with board and lodging, spread over
 `weekly_hours` x 52 / 12 hours and raised by the tredicesima. The

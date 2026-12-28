@@ -1,9 +1,14 @@
 # Home work (*lavoro a domicilio*)
 
 `parameters.home_work` is the clause of the workers paid by the piecework tariffs
-(L. 877/1973), today that of Area comunicazione artigianato (art. 54). A worker
-with its role, `lavorante_a_domicilio`, states what the tariffs yield in
-`PeriodFacts.home_work`: no tariff is national.
+(L. 877/1973), the bundled Area comunicazione artigianato agreement has this clause in
+art. 54. Set the role `lavorante_a_domicilio` and supply
+`PeriodFacts.home_work=HomeWorkFacts(tariff_pay=..., measured_hours=...)`.
+`tariff_pay` is the gross tariff pay before CCNL percentages. `measured_hours`
+are the tariff's measured hours, not the hours worked. Both are non-negative
+`Decimal` values. If hours are unknown, the run has a `missing_fact` blocker
+unless tariff pay is zero. No tariff is national. See
+[Input reference](../api/inputs.md).
 
 | On 1,000.00 by the tariffs | Item | Amount |
 |---|---|---|
