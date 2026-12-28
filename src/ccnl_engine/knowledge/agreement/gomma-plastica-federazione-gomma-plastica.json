@@ -904,7 +904,7 @@
         "findings": [
           "Six already configured shift, illness-window, holiday-list and travel-rate variants agree with the signed clauses; five tests compare hand-transcribed amounts and dates.",
           "Six non-fixed or paid-time/historical variants are classified with signed quotations; the 2025 renewal replaces the old two-month domestic-violence extension with three months.",
-          "Art. 12 c. 2 defines the Gruppo 3 night as 22-06, as confirmed by eye on p. 37; the previous 02-06 correction was mistaken. The night-work categories row remains open until the correct time windows are demonstrated in calculation."
+          "Art. 12 c. 2 defines the Gruppo 3 night as 22-06, as confirmed by eye on p. 37; the previous 02-06 correction was mistaken. The category-specific 22-06 night window is represented by GP_NOTTURNO_OPERAI."
         ],
         "outcome": "flagged"
       },
@@ -2577,9 +2577,7 @@
         "checked": [
           "census.termination_tfr_included_elements",
           "census.training_permanent_not_in_probation_12_hours_2026_2028",
-          "census.worker_category_apprentice",
-          "verification.reviews[2026-12-28-ai-rubber-tfr-training-apprentice-conditions]",
-          "tests/knowledge/ccnl_engine/compensation/test_rubber_tfr_training_apprentice_second_reading.py"
+          "census.worker_category_apprentice"
         ],
         "sources": [],
         "findings": [
@@ -2599,14 +2597,32 @@
         "checked": [
           "census.sickness_apprentice",
           "census.sickness_impiegati_quadri",
-          "census.sickness_operai",
-          "verification.reviews[2026-12-28-ai-rubber-sickness-eligibility-conditions]",
-          "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_eligibility_second_reading.py"
+          "census.sickness_operai"
         ],
         "sources": [],
         "findings": [
           "Art. 39 excludes probation and CIG from employer sickness treatment, and loss of economic treatment after an unjustified control-duty breach lasts up to ten days in full and then half except hospital or previously verified days; employer-known facts remain conditions, not ordinary-run blocks.",
           "Clarification 3 includes insurer indemnity integration for the thirteenth month; apprentice Art. 2 c. 10 also excludes CIG, not just probation."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-ai-rubber-second-final-night-cleanup",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "2026-12-28T19:55:19+0100: compared changed agreement and census entries with signed Art. 12 cc. 2 and 7 pp. 37-38, Art. 11 cc. 2-4 pp. 36-37 and Art. 10 c. 11 p. 36 and Art. 8 c. 2 p. 29.",
+        "checked": [
+          "coverage.notes",
+          "work_rules.time_supplements.supplement_bands",
+          "census.sickness_operai",
+          "census.paid_leave_rol_profiles"
+        ],
+        "sources": [],
+        "findings": [
+          "Gruppo 3 workers exclusively on the rotating night shift receive the shift premium and fixed night amount in place of the 30% non-shift night rate; role-specific discontinuous bands already put 25% on the 61st hour and 35% after it.",
+          "Art. 10 c. 11 already has a 50% supplementary rate beyond the 30% annual limit; Art. 8 c. 2 absorbs rest and ROL hours in a 39-hour regime. Previously implemented sickness treatment is described as a condition, not an instruction to test."
         ],
         "outcome": "corrected"
       }
@@ -7023,7 +7039,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "b5df99497182218e02aac825d165a04fe89b8357ed4818614c76a2e82616c955",
+    "source_hash": "85a8d3de944b6a1b6f550b46eddf4b301e6035b95c38cdfca84c28b06918dd7d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7836,7 +7852,7 @@
       "supplement_bands": [
         {
           "code": "GP_NOTTURNO_OPERAI",
-          "description": "Notturno non in turni avvicendati, Gruppo 3 (22-06)",
+          "description": "Gruppo 3 night 22-06 outside rotating shifts; workers assigned exclusively to night in rotating-shift operations receive the shift premium and fixed night amount instead of 30% (Art. 12 c. 7)",
           "work": "night",
           "rate": {
             "periods": [

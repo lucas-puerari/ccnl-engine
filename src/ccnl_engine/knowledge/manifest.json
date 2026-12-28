@@ -1105,7 +1105,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gomma-plastica-federazione-gomma-plastica",
       "ruleset_version": "2026.2",
-      "source_hash": "b5df99497182218e02aac825d165a04fe89b8357ed4818614c76a2e82616c955",
+      "source_hash": "85a8d3de944b6a1b6f550b46eddf4b301e6035b95c38cdfca84c28b06918dd7d",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/gomma-plastica-federazione-gomma-plastica.json.gz"
@@ -3698,7 +3698,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b213e8508fbf1f8ffc98a9d9a69117f17ab5fa80e42629238c2d6fe22d5f039e",
+      "source_hash": "a2344068db08d690cc45f97ece82da432a6402aef12f0f0eff1eb61eea48d7e4",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/gomma-plastica-federazione-gomma-plastica.json.gz",

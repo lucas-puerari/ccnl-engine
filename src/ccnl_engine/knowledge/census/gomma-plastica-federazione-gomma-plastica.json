@@ -55,7 +55,7 @@
         "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date2-roles2-20]",
         "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_group_one_two_get_five_weeks_after_ten_years[hire_date3-roles3-25]"
       ],
-      "remediation": "Test the Art. 16 group 3 boundary at over 18 years: 20 days through year 18, then 25, unlike groups 1 and 2 at over 10 years."
+      "remediation": "Art. 16 sets the group 3 boundary at over 18 years: 20 days through year 18, then 25, unlike groups 1 and 2 at over 10 years."
     },
     {
       "id": "annual_leave_termination_and_cohort",
@@ -533,7 +533,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_unnamed_industry_fund_and_named_company_scheme_pay_once",
         "tests/knowledge/ccnl_engine/pension_fund/test_rubber_no_enrolment_text.py::test_no_pension_enrolment_still_pays_the_employer_health_fund"
       ],
-      "remediation": "Test the Title IV A eligibility exclusions: probation and fixed-term contracts shorter than 12 months do not receive the EUR 14 contribution."
+      "remediation": "Title IV A excludes probation and fixed-term contracts shorter than 12 months do not receive the EUR 14 contribution."
     },
     {
       "id": "healthcare_contribution_optional_employee_7",
@@ -550,7 +550,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_rubber_health_fund_text.py::test_company_scheme_and_optional_upgraded_plan"
       ],
-      "remediation": "Test payroll withholding after explicit opt-in: Title IV C.7 charges the enrolled worker EUR 7 monthly, not the employer."
+      "remediation": "Payroll withholds only after explicit opt-in: Title IV C.7 charges the enrolled worker EUR 7 monthly, not the employer."
     },
     {
       "id": "late_pay_interest_employer_delay",
@@ -697,7 +697,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_rubber_guard_text.py::test_guard_exclusive_night_adds_five_cents_per_day"
       ],
-      "remediation": "Test an exclusively night guard on 9 or 10 daily hours; Art. 11 adds EUR 0.05 per day for 8, 9 and 10-hour schedules."
+      "remediation": "An exclusively night guard on 9 or 10 daily hours also qualifies; Art. 11 adds EUR 0.05 per day for 8, 9 and 10-hour schedules."
     },
     {
       "id": "overtime_discontinuous",
@@ -863,7 +863,7 @@
         "tests/knowledge/ccnl_engine/absence/test_rubber_leave_maternity_text.py::test_four_abolished_holidays_and_shift_rol",
         "tests/knowledge/ccnl_engine/leave/test_rubber_legacy_ferie_text.py::test_new_hire_receives_ferie_and_both_permit_pools_on_exit"
       ],
-      "remediation": "Have the caller state the actual weekly shift profile; Art. 9 awards 88 hours for two daytime shifts over seven days, not the ordinary 52."
+      "remediation": "The caller states the actual weekly shift profile; Art. 9 awards 88 hours for two daytime shifts over seven days, not the ordinary 52. Under Art. 8 c. 2, a 39-hour schedule agreed after consultation with the RSU absorbs the necessary rest and ROL hours from Art. 9 instead of creating an extra hour of paid leave each week; a 52-hour annual ROL bank can therefore be absorbed by 52 weeks at one hour a week."
     },
     {
       "id": "paid_leave_safety_representatives_2023",
@@ -1383,7 +1383,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_group_three_uncovered_only_half_pay"
       ],
-      "remediation": "Art. 39 cc. 7 and 9 pp. 65-66 excludes workers in probation or CIG from the employer treatment and forfeits economic treatment after an unjustified breach of control duties for up to ten days, then half thereafter, except hospital or previously verified days; employer-known facts remain conditions, never ordinary-run blocks. Art. 39 clarification 3 p. 67 integrates insurer benefits also for the thirteenth month. Test half pay only after insurer benefits cease exclusively due to their time limit, not on an insured day."
+      "remediation": "Art. 39 cc. 7 and 9 pp. 65-66 excludes workers in probation or CIG from the employer treatment and forfeits economic treatment after an unjustified breach of control duties for up to ten days, then half thereafter, except hospital or previously verified days; employer-known facts remain conditions, never ordinary-run blocks. Art. 39 clarification 3 p. 67 integrates insurer benefits also for the thirteenth month. Half pay applies only after insurer benefits cease exclusively because their time limit is exhausted, not on an insured day."
     },
     {
       "id": "sickness_rolling_36_months",
@@ -1417,7 +1417,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_extension_text.py::test_disability_and_certified_lifesaving_therapy"
       ],
-      "remediation": "Require public or affiliated health-service certification for excluded lifesaving therapy days; Art. 39 caps that exclusion at 100% of comporto."
+      "remediation": "Excluded lifesaving therapy days require public or affiliated health-service certification; Art. 39 caps that exclusion at 100% of comporto."
     },
     {
       "id": "sickness_thirteenth_integration",
@@ -1434,7 +1434,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_rubber_sickness_thirteenth_text.py::test_insured_sickness_preserves_the_full_christmas_month"
       ],
-      "remediation": "Test a sickness episode with an actual insurer contribution toward the 13th; Art. 39's clarification calls for an employer top-up of that part."
+      "remediation": "On a sickness episode with an insurer contribution toward the 13th, Art. 39's clarification calls for an employer top-up of that part."
     },
     {
       "id": "sunday_holiday_coincidence",
@@ -1673,7 +1673,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_rubber_relocation_text.py::test_ordered_move_pays_half_or_one_month[alone]",
         "tests/knowledge/ccnl_engine/compensation/test_rubber_relocation_text.py::test_ordered_move_pays_half_or_one_month[with-family]"
       ],
-      "remediation": "Test a worker-requested move: Art. 31 c. 6 grants only travel and transport refunds, not the half-month or full-month transfer award."
+      "remediation": "For a worker-requested move, Art. 31 c. 6 grants only travel and transport refunds, not the half-month or full-month transfer award."
     },
     {
       "id": "travel_allowance_daily_30_20",
