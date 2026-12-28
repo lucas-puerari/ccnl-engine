@@ -3186,11 +3186,11 @@
         "section": "Art. 35 cc. 30-31, signed PDF p. 78"
       },
       "discriminant": "paid_hours",
-      "rule": "ccnl/bancari-abi:training",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#levels",
       "calculation": "training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 35 cc. 30-31, signed PDF p. 78: \"per le quali è riconosciuta la normale retribuzione\". Test normal wage during qualifying reskilling; EUR 90 per person-day is reimbursement to the employer, not extra worker pay."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/ccnl_engine/working_time/test_abi_retraining_text.py::test_a_month_with_in_shift_retraining_still_pays_the_whole_wage"],
+      "remediation": "Art. 35(30-31), p. 78: PayrollRun.regular pays scheduled training normally, not EUR 90/day extra; test excludes out-of-shift training."
     },
     {
       "id": "training_paid_part_time_minimum_24h",
