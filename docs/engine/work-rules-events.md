@@ -2,7 +2,7 @@
 
 ## Other events
 
-### Maternity leave and work injury
+### Maternity and paternity leave
 
 A `MaternityLeaveEvent` or a `WorkInjuryEvent` is one absence over its
 days, like a sickness episode: pass the same event to every regular run
@@ -30,6 +30,11 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   before, with the `missing_fact` blocker on `paternity_base_pay` without
   it; the base of an operaio and of a month not worked in full falls under
   the open engine limitation `paternity_daily_base`;
+#### Parental leave and hourly parental leave
+
+Pass the leave span and child birth date; hourly leave also needs the hours
+taken. The run deducts the absence and pays the applicable INPS share.
+
 - parental leave (D.Lgs. 151/2001 artt. 32 and 34): each day of the span,
   Saturdays, Sundays and holidays included (also those between two pieces
   with no work resumed in between, which belong to a piece), is deducted
@@ -95,6 +100,11 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   rest (artt. 39-40) is rejected; the hours of artt. 33 c. 2 and 42 c. 1
   have no event of their own.
   Adoption is not modelled;
+#### Statutory permits
+
+Pass the permit days or hours and its kind. The result separates the
+absence deduction from the indemnity.
+
 - permits to assist a disabled person (L. 104/1992 art. 33 c. 3, three
   days a month for each person assisted): the days are deducted at the
   CCNL daily quota and paid back in full as the INPS indemnity (D.Lgs.
@@ -142,6 +152,11 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   open engine limitation `extraordinary_leave_daily_base`. The span accrues
   no leave and no 13th (c. 5-quinquies), and a month on leave takes no INPS
   minimum base (figurative contributions, c. 5-ter);
+#### Weather stops
+
+Pass the stopped days and hours. The run prices the wage guarantee and
+any employer share separately.
+
 - weather stops of a building site (`WeatherStopEvent`, one event a run; CCNL rule
   `weather_stop`, Edilizia ANCE Artt. 8-9), for a worker paid by the hour, whose
   hours of stop are not among those worked. The employer advances the wage
@@ -155,6 +170,11 @@ whose month it touches. The run deducts the days at the CCNL daily quota
   without a published maximum posts nothing (`weather_stop_maximum_unknown`), nor
   does a CCNL without the rule (`weather_stop_not_modelled`). The recovery of an
   advance INPS refuses is not modelled;
+#### Work injuries
+
+Pass the injury date and end date. The result separates the waiting period,
+INAIL indemnity and CCNL top-up.
+
 - work injury (D.P.R. 1124/1965 artt. 68, 73, 116-117): the injury day is
   paid in full and never deducted, the three days after it at the CCNL
   waiting-period rate (60% by law), from the fourth day the INAIL
@@ -317,8 +337,15 @@ The table shows examples, not the list: 125 CCNLs state a notice, each on
 its contract page. A CCNL that states none raises the `incomplete` rule
 issue `notice_rule_missing` on a `NoticeIndemnityEvent`.
 
-`NoticeIndemnityEvent(received_on)`, passed to the run of the month of the last day of
-the employment, pays the indemnity of the notice not worked when the employer owes it,
+#### When to send the event
+
+Send `NoticeIndemnityEvent(received_on=...)` on the last employment month's run.
+Set `EmploymentPeriod.ended_by` and, where needed, `just_cause` to tell the
+engine who owes notice. The CCNL selects the band by level and length of service.
+
+#### Who owes notice
+
+The event pays the indemnity of the notice not worked when the employer owes it,
 by how the employment ends (`EmploymentPeriod.ended_by` and `just_cause`; a
 `missing_fact` when not stated): a dismissal without just cause or a death (art. 2118
 c.c.; a band of its own where the CCNL has one, FISM art. 90), a resignation for just
@@ -354,7 +381,9 @@ categories (Tabacco art. 39: level 3B holds impiegati and operai), those of a ro
 worker does not hold left out (Vetro art. 73: the qualifica speciale), needs the
 category (`Employment.category`); without it the run raises `notice_category_unknown`. A
 band in working days on an unstated week (`Employment.full_time_week_days`) counts six
-days and adds `notice_week_days_assumed` to every outcome, `notice_worked` included. The
+days and adds `notice_week_days_assumed` to every outcome, `notice_worked` included. #### How the amount is measured
+
+The
 band is that of the service on the day of the act; the indemnity is its monthly pays on
 the monthly pay of art. 2121 c.c., times the share of the notice not worked, counted in
 the unit of the band (calendar days, or working days for a band in working days), with
@@ -368,7 +397,9 @@ base di computo del T.f.r." (Cass. 19 January 2023 n. 1581, after Cass. 21216/20
 includes every continuing element: each element of the monthly pay times the payments a
 year that pay it, over twelve. An allowance paid twelve times a year adds no rateo, an
 EDR paid in the 13th and not in the 14th adds one, and the seniority none for an extra
-month it does not enter. It is taxed apart (art. 17 c. 1 lett. a TUIR), net of its
+month it does not enter. #### Tax and contributions
+
+It is taxed apart (art. 17 c. 1 lett. a TUIR), net of its
 employee INPS, at the rate of the TFR settlement of the run (art. 19 c. 2); its INPS is
 no deduction of the ordinary taxable. That INPS is the share of the employee INPS of the
 run in proportion to the indemnity, not a second computation: an indemnity that is all
@@ -574,11 +605,9 @@ absence is refused, the hours and the day of an injury apart.
 
 ### Absences are bounded by the pay of the run
 
-Unpaid absences that deduct more than the monthly pay of the run raise
-`InvalidInputError` before any amount is computed: check the hours and the
-hourly rate. The amounts the engine derives for unpaid absences are already
-[within the pay](#unpaid-absences-and-the-pay-of-the-month). The sick days of `SicknessEpisode` are capped at the monthly
-pay by construction ([Sickness](work-rules.md#sickness)). An `AbsenceEvent` on a day of
+See [Hours of absence](work-rules-absence-hours.md) for daily and hourly
+bounds. Unpaid absences above monthly pay raise `InvalidInputError`.
+The sick days of `SicknessEpisode` are capped at monthly pay by construction ([Sickness](work-rules.md#sickness)). An `AbsenceEvent` on a day of
 an episode raises `InvalidInputError`; on another day of the month one with
 the caller's rate, or in a CCNL that divides the month of a sickness by a quota
 of its own, does not count the days as the sickness does, with

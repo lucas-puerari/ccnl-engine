@@ -2,9 +2,10 @@
 
 Back to [absence and termination events](work-rules-events.md).
 
-A public administration pays maternity, parental leave and permits itself, with ordinary pay (D.Lgs. 151/2001
-art. 2 c. 2): no INPS indemnity. The days are deducted and the share the agreement or the law gives is paid
-back. `work_rules.insured_absence.employer_paid` holds one clause for each leave: maternity, paternity,
+For public employees, the administration pays maternity, parental leave and
+permits rather than claiming an INPS indemnity (D.Lgs. 151/2001 art. 2 c. 2).
+The engine deducts absent days and restores the share paid under the
+applicable law or agreement. `work_rules.insured_absence.employer_paid` holds one clause for each leave: maternity, paternity,
 parental, sickness of a child, violence, L. 104/1992, marriage (fifteen consecutive days) and the ten hours a
 year of L. 106/2025 (whole: our reading; the caller keeps the count of the year). The daily rests of the first
 year are hours of work for the pay (art. 39 c. 2).
