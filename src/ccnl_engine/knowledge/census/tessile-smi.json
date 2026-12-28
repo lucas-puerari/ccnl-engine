@@ -1144,15 +1144,18 @@
       "institute": "parental_leave",
       "variant": "hourly_divisors",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
+        "document_id": "tessile-smi-testo-coordinato-2022",
         "section": "Art. 56"
       },
       "discriminant": "hourly_divisors",
-      "rule": "ccnl/tessile-smi:parental_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 173/156 hourly divisors and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_parental_text.py::test_parental_leave_hour_uses_its_contractual_divisor[forty-hour-week]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_parental_text.py::test_parental_leave_hour_uses_its_contractual_divisor[six-by-six]"
+      ],
+      "remediation": "Art. 56: tests cover 8/12 hourly leave hours at 173/156; the 6, 7 and 10 month equivalences and TFR-only accrual remain open."
     },
     {
       "id": "parental_leave_tfr_only_accrual",

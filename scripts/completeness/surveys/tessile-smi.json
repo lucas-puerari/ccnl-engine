@@ -767,9 +767,9 @@
       "id": "parental_leave",
       "variant": "hourly_divisors",
       "clause": "Art. 56",
-      "text": 1,
-      "page": 18,
-      "quote": "173 ore/mese per l'orario a 40 ore;",
+      "text": 0,
+      "page": 74,
+      "quote": "173 ore/mese per l’orario a 40 ore;",
       "requirement_ids": [
         "parental_leave_hourly_divisors"
       ]

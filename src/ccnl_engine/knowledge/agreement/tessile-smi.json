@@ -3264,7 +3264,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "a67dd7b36e09848178a3d130fdcb1b748a254a2dd9dd7328fd2866ccb7ed5b29",
+    "source_hash": "cba308f9df54779d023a275c674eef3eb5376788a673d3a749935c2fd74587eb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7978,6 +7978,29 @@
         ],
         "findings": [
           "Non sono considerate straordinarie le ore di lavoro prestate tra la 37.a e la 40.a ora settimanale nei regimi di orario basati su turni di 6 ore (6 x 6); tali ore sono retribuite con quote orarie supplementari, determinate con il divisore orario previsto all’art. 45 - 2° comma - del presente contratto. Level 3 four hours earn EUR 47.52, rather than EUR 64.15 at the standard overtime premium."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-parental-hour",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "2026-12-28T17:57:45.533053+01:00: art. 56 signed 2022 PDF pp. 74-75, contractual hourly divisors of parental leave.",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.parental_hourly",
+          "census.parental_leave_hourly_divisors"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "\"173 ore/mese per l’orario a 40 ore; 156 ore/mese per l’orario 6x6.\" A full-time level 3 worker loses EUR 85.70 for eight parental hours at 40h or EUR 142.55 for twelve hours at 6x6. The 1038/936, 1211/1092 and 1730/1560 hours-to-month equivalences are not yet tested.",
+          "Art. 56 PDF p. 75 keeps TFR only during parental leave; a full month at level 3 currently accrues EUR 0.00 rather than the regular EUR 128.00. The separate parental_leave_tfr_only_accrual row remains open."
         ]
       }
     ]
