@@ -50,7 +50,7 @@ _HIRED, _MONTH_END = date(2026, 7, 16), date(2026, 7, 31)
 @pytest.mark.parametrize(
     ("ccnl_id", "level", "sick", "injured"),
     [
-        (_GOMMA, "F", "388.68", "310.94"),
+        (_GOMMA, "F", "395.80", "316.63"),
         (_LAVANDERIE, "B1", "366.79", "293.43"),
         (_CALZATURIERO, "3", "354.61", "283.68"),
         ("tessile-smi", "3", "356.38", "285.10"),
@@ -59,7 +59,10 @@ _HIRED, _MONTH_END = date(2026, 7, 16), date(2026, 7, 31)
 def test_a_week_is_deducted_in_twenty_sixths(
     ccnl_id: str, level: str, sick: str, injured: str
 ) -> None:
-    """2,021.12, 1,907.30, 1,843.95 and 1,853.17: x 5/26 and x 4/26."""
+    """2,058.12, 1,907.30, 1,843.95 and 1,853.17: x 5/26 and x 4/26.
+
+    Gomma adds the 37.00 of Annex 1 to 2,021.12, rounded apart: 388.68 + 7.12.
+    """
     _assert_deducted(ccnl_id, level, sick, injured)
 
 
@@ -98,7 +101,7 @@ def _assert_deducted(ccnl_id: str, level: str, sick: str, injured: str) -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "level", "pay", "week"),
     [
-        (_GOMMA, "F", "1054.50", "439.37"),
+        (_GOMMA, "F", "1073.80", "447.41"),
         (_LAVANDERIE, "B1", "1021.20", "425.50"),
         (_CALZATURIERO, "3", "962.06", "400.86"),
         ("tessile-smi", "3", "966.87", "402.86"),
@@ -111,7 +114,7 @@ def test_part_of_a_month_keeps_its_working_days(
 
     Sick for all of them, the worker is deducted the same 12/23 and no more
     (14/26 would pass the pay); sick from the 20th to the 24th, 5/23 of
-    2,021.12, 1,957.30, 1,843.95 and 1,853.17.
+    2,058.12, 1,957.30, 1,843.95 and 1,853.17.
     """
     employment = Employment(
         ccnl_id=ccnl_id,

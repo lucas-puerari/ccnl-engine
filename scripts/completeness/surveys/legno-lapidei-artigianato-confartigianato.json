@@ -36,6 +36,18 @@
       "sha256": "6e40ca166cb3acb734bc103bf1692e60c4ca97344138d20dba07d66d59b3de30",
       "version": "CCNL 25 marzo 2014, altra riproduzione",
       "signed_on": "2014-03-25"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84966",
+      "sha256": "adf8d8916c4a28883340cb5c4f7b3fb267677026d38ea27763b5d2bbe4bcd5d6",
+      "version": "Renewal 2018",
+      "signed_on": "2018-03-13"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151126",
+      "sha256": "e232b2b55d4cd765d42bb78c7c7623fd690adb0575b051d958e72f12408bdd88",
+      "version": "Renewal 2022",
+      "signed_on": "2022-05-03"
     }
   ],
   "institutes": [
@@ -1017,6 +1029,501 @@
       "requirement_ids": [
         "workplace_injury_wood_and_stone"
       ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "wood_ordinary",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro festivo 40%;",
+      "requirement_ids": [
+        "holiday_work_wood_ordinary"
+      ]
+    },
+    {
+      "id": "holiday_work",
+      "variant": "stone_ordinary",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "- lavoro festivo: 50%",
+      "requirement_ids": [
+        "holiday_work_stone_ordinary"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "wood_41_to_44",
+      "clause": "Art. 27",
+      "text": 0,
+      "page": 31,
+      "quote": "Per ogni ora di lavoro prestata dal lavoratore oltre l'orario settimanale sopra indicato e sino a 44\nore settimanali, in aggiunta alla normale retribuzione, l'azienda corrisponderà, ai soli effetti\ncontrattuali, una maggiorazione del 25% sulla retribuzione, globale di fatto.",
+      "requirement_ids": [
+        "overtime_wood_41_to_44"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "day",
+      "clause": "Art. 72",
+      "text": 0,
+      "page": 65,
+      "quote": "L'assenza, ancorché giustificata e autorizzata, non dà luogo a decorrenza di retribuzione.",
+      "requirement_ids": [
+        "unpaid_absence_day"
+      ]
+    },
+    {
+      "id": "unpaid_absence",
+      "variant": "hour",
+      "clause": "Art. 42; Art. 72",
+      "text": 0,
+      "page": 37,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 174.",
+      "requirement_ids": [
+        "unpaid_absence_hour"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "termination_accrual",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 37,
+      "quote": "In caso di licenziamento o di dimissioni al lavoratore spetterà il pagamento delle ferie in proporzione dei dodicesimi maturati.",
+      "requirement_ids": [
+        "annual_leave_termination_accrual"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "termination_rol",
+      "clause": "Art. 37",
+      "text": 0,
+      "page": 36,
+      "quote": "Tali permessi verranno utilizzati nel corso dell'anno; nel caso essi non siano del tutto o in parie utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo",
+      "requirement_ids": [
+        "paid_leave_termination_rol"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "legno_three_hours",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 70,
+      "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;",
+      "requirement_ids": [
+        "disciplinary_fine_legno_three_hours"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "lapidei_three_hours",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 73,
+      "quote": "c) con la multa fino all'importo di tre quote orarie della retribuzione base;",
+      "requirement_ids": [
+        "disciplinary_fine_lapidei_three_hours"
+      ]
+    },
+    {
+      "id": "military_recall",
+      "variant": "suspended_job",
+      "clause": "Art. 74",
+      "text": 0,
+      "page": 66,
+      "quote": "In caso di chiamata alle armi il rapporto di lavoro rimane sospeso per tutto il periodo ed il lavoratore ha diritto alla conservazione del posto. AI lavoratore, ripresentatosi nei termini di 30 giorni, sarà conservato il posto di lavoro. Per il richiamo alle armi si fa riferimento alle leggi vigenti.",
+      "requirement_ids": [
+        "military_recall_suspended_job"
+      ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "legno_no_notice",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 29,
+      "quote": "Durante il periodo di prova è reciproco il diritto alla risoluzione del rapporto di lavoro senza obbligo di preavviso né di indennità.",
+      "requirement_ids": [
+        "probation_exit_legno_no_notice"
+      ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "lapidei_no_notice",
+      "clause": "Art. 25 bis",
+      "text": 0,
+      "page": 30,
+      "quote": "Non sono ammessi né il prolungamento, né il rinnovo del periodo di prova, nel corsò del quale la risoluzione del rapporto di lavoro può avere luogo in qualsiasi momento, ad iniziativa di ciascuna delle parti, senza preavviso, né indennità.",
+      "requirement_ids": [
+        "probation_exit_lapidei_no_notice"
+      ]
+    },
+    {
+      "id": "ordinary_sunday",
+      "variant": "legno_alternative_rest",
+      "clause": "Art. 29",
+      "text": 0,
+      "page": 32,
+      "quote": "Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana.",
+      "requirement_ids": [
+        "ordinary_sunday_legno_alternative_rest"
+      ]
+    },
+    {
+      "id": "ordinary_sunday",
+      "variant": "lapidei_alternative_rest",
+      "clause": "Art. 29 bis",
+      "text": 0,
+      "page": 32,
+      "quote": "Non si considera festivo il lavoro prestato di domenica dai lavoratori che godono del riposo compensativo in altro giorno della settimana.",
+      "requirement_ids": [
+        "ordinary_sunday_lapidei_alternative_rest"
+      ]
+    },
+    {
+      "id": "health_fund",
+      "variant": "sanarti_unstated",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 18,
+      "quote": "pari a 25€ lordi mensili per 13 mensilità cosi come previsto dal presente CCNL.",
+      "requirement_ids": [
+        "health_fund_sanarti_unstated"
+      ]
+    },
+    {
+      "id": "supplementary_pension",
+      "variant": "without_enrolment",
+      "clause": "Art. 77",
+      "text": 0,
+      "page": 66,
+      "quote": "La contribuzione al Fondo con riferimento alla retribuzione tabellare è così determinata:",
+      "requirement_ids": [
+        "supplementary_pension_without_enrolment"
+      ]
+    },
+    {
+      "id": "death_notice",
+      "variant": "heirs_both_sectors",
+      "clause": "Art. 81",
+      "text": 0,
+      "page": 68,
+      "quote": "In caso di morte le indennità di preavviso e di t.f.r. saranno corrisposte in base alle disposizioni dell'art. 2122 del codice civile.",
+      "requirement_ids": [
+        "death_notice_heirs"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "resignation_just_cause",
+      "clause": "Art. 86",
+      "text": 0,
+      "page": 69,
+      "quote": "La parte che risolve il rapporto di lavoro senza l'osservanza dei predetti termini di preavviso deve corrispondere all'altra una indennità pari all'importo della retribuzione per il periodo di mancato preavviso.",
+      "requirement_ids": [
+        "resignation_just_cause_notice"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "rehabilitation_both_sectors",
+      "clause": "Arts. 62, 69 bis",
+      "text": 0,
+      "page": 64,
+      "quote": "L'aspettativa di cui al presente articolo non comporta alcun costo diretto, indiretto e differito per l'impresa e non sarà ritenuto utile ai fini di alcun trattamento contrattuale e di legge.",
+      "requirement_ids": [
+        "unpaid_leave_rehabilitation"
+      ]
+    },
+    {
+      "id": "renewal_minimum",
+      "variant": "year_2024_pre_tranche",
+      "clause": "Nuovo Art. 44, retr. tabellare",
+      "text": 2,
+      "page": 3,
+      "quote": "D 1494,71 55 1549,71",
+      "requirement_ids": [
+        "renewal_2024_pre_tranche_minima"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "stone_personal_family",
+      "clause": "Arts. 67 and 69 bis",
+      "text": 0,
+      "page": 65,
+      "quote": "I periodi di aspettativa di cui agli articoli 67 e 68 non sono retribuiti e non devono comportare alcun onere per l’azienda, incluso il trattamento di fine rapporto.",
+      "requirement_ids": [
+        "unpaid_leave_stone_personal_family"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "wood_operaio_three_days",
+      "clause": "Art. 89",
+      "text": 0,
+      "page": 70,
+      "quote": "con la sospensione dal lavoro e dalla retribuzione fino ad un massimo di tre giorni;",
+      "requirement_ids": [
+        "disciplinary_suspension_wood_operaio_three_days"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "wood_impiegato_five_days",
+      "clause": "Art. 85",
+      "text": 0,
+      "page": 68,
+      "quote": "sospensione dal lavoro, o dalla retribuzione e dal lavoro, per un periodo non superiore a 5 giorni;",
+      "requirement_ids": [
+        "disciplinary_suspension_wood_impiegato_five_days"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "stone_three_days",
+      "clause": "Art. 97",
+      "text": 0,
+      "page": 73,
+      "quote": "con la sospensione dal lavoro e dalla retribuzione fino ad un massimo di tre giorni;",
+      "requirement_ids": [
+        "disciplinary_suspension_stone_three_days"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "education_both_sectors",
+      "clause": "Art. 60",
+      "text": 0,
+      "page": 63,
+      "quote": "Durante il congedo il dipendente ha diritto alla sola conservazione del posto.",
+      "requirement_ids": [
+        "unpaid_leave_education_both_sectors"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "family_rehabilitation_both_sectors",
+      "clause": "Arts. 62, 68 and 69 bis",
+      "text": 0,
+      "page": 64,
+      "quote": "L’aspettativa di cui al presente articolo non comporta alcun costo diretto, indiretto e differito per l’impresa e non sarà ritenuto utile ai fini di alcun trattamento contrattuale e di legge.",
+      "requirement_ids": [
+        "unpaid_leave_family_rehabilitation"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "wood_permanent",
+      "clause": "Art. 48",
+      "text": 0,
+      "page": 46,
+      "quote": "AI lavoratore comandato a prestare la sua opera fuori dal luogo ove normalmente svolge la sua attività compete:",
+      "requirement_ids": [
+        "relocation_wood_permanent"
+      ]
+    },
+    {
+      "id": "relocation",
+      "variant": "stone_permanent",
+      "clause": "Art. 48 bis",
+      "text": 0,
+      "page": 46,
+      "quote": "I lavoratori che per ragioni di lavoro siano inviati fuori dei limiti del comune in cui ha sede l'impresa avranno diritto al rimborso delle spese di viaggio, vitto e alloggio",
+      "requirement_ids": [
+        "relocation_stone_permanent"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2018",
+      "clause": "Art. 44",
+      "text": 6,
+      "page": 26,
+      "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150.00 euro.",
+      "requirement_ids": [
+        "una_tantum_2018"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2022",
+      "clause": "Art. 44",
+      "text": 7,
+      "page": 7,
+      "quote": "Ad integrale copertura del periodo di carenza contrattuale, ai soli lavoratori in forza alla data di sottoscrizione del presente accordo verrà corrisposto un importo forfetario \"una tantum\" suddivisibile in quote mensili, o frazioni, in relazione alla durata del rapporto nel periodo interessato, pari a 150 euro.",
+      "requirement_ids": [
+        "una_tantum_2022"
+      ]
+    },
+    {
+      "id": "una_tantum",
+      "variant": "year_2024",
+      "clause": "Nuovo art. 44",
+      "text": 1,
+      "page": 7,
+      "quote": "interessato, pari a 130 euro.",
+      "requirement_ids": [
+        "una_tantum_2024"
+      ]
+    },
+    {
+      "id": "probation_exit",
+      "variant": "wood_impiegato_later",
+      "clause": "Art. 25",
+      "text": 0,
+      "page": 30,
+      "quote": "In tutti gli altri casi l'azienda è tenuta a corrispondere la retribuzione fino alla metà o alla fine del mese in corso, a seconda che il licenziamento o le dimissioni avvengano entro la prima o entro la seconda quindicina del mese stesso.",
+      "requirement_ids": [
+        "probation_exit_legno_impiegato_later"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "wood_rol_january_settlement",
+      "clause": "Arts. 34 and 37",
+      "text": 0,
+      "page": 36,
+      "quote": "Tali permessi verranno utilizzati nel corso dell'anno; nel caso essi non siano del tutto o in parie utilizzati saranno direttamente retribuiti al lavoratore entro il 31 gennaio dell'anno successivo oppure gestiti secondo quanto previsto dall'art 34",
+      "requirement_ids": [
+        "paid_leave_wood_rol_january_settlement"
+      ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "legno_art22_trainee",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 62,
+      "quote": "I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.",
+      "requirement_ids": [
+        "entry_pay_legno_art22_trainee"
+      ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "lapidei_art22_trainee",
+      "clause": "Art. 59",
+      "text": 0,
+      "page": 62,
+      "quote": "I lavoratori assunti ai sensi dell' art. 22 della legge 56/87 saranno inquadrati nella categoria D nel Settore Legno e nel Livello V° nel Settore Lapidei. Gli stessi percepiranno per un periodo di 6 mesi una retribuzione tabellare mensile ridotta del 10%.",
+      "requirement_ids": [
+        "entry_pay_lapidei_art22_trainee"
+      ]
+    },
+    {
+      "id": "union_renewal_fee",
+      "variant": "y2014",
+      "clause": "Art. 13",
+      "text": 0,
+      "page": 14,
+      "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2014",
+      "requirement_ids": [
+        "y2014_union_renewal_fee"
+      ]
+    },
+    {
+      "id": "union_renewal_fee",
+      "variant": "y2018",
+      "clause": "Art. 13",
+      "text": 6,
+      "page": 25,
+      "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018",
+      "requirement_ids": [
+        "y2018_union_renewal_fee"
+      ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "legno_reinsertion_2018",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.",
+      "requirement_ids": [
+        "entry_pay_legno_reinsertion_2018"
+      ]
+    },
+    {
+      "id": "entry_pay",
+      "variant": "lapidei_reinsertion_2018",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "Durante i primi 24 mesi l'inquadramento retributivo sarà così determinato:\n- prima metà del periodo: due livelli inferiore rispetto al livello di inquadramento finale spettante\nper le mansioni per il cui svolgimento e formazione è stato stipulato il contratto;\n- seconda metà del periodo: un livello inferiore rispetto al livello di inquadramento finale\nspettante per le mansioni per il cui svolgimento e formazione è stato stipulato il contratto.",
+      "requirement_ids": [
+        "entry_pay_lapidei_reinsertion_2018"
+      ]
+    },
+    {
+      "id": "union_dues",
+      "variant": "delegated_2022",
+      "clause": "Art. 12 - Delega sindacale",
+      "text": 7,
+      "page": 6,
+      "quote": "La delega dovrà specificare le generalità del lavoratore, l’indicazione dell’organizzazione sindacale cui l’azienda dovrà versare il contributo nonché la misura dello stesso che è commisurato all’1% di paga basa e contingenza in vigore al 1° Gennaio di ogni anno.",
+      "requirement_ids": [
+        "union_dues_delegated_2022"
+      ]
+    },
+    {
+      "id": "prior_service",
+      "variant": "year_2018",
+      "clause": "Art. 56(5)",
+      "text": 6,
+      "page": 5,
+      "quote": "Il periodo di apprendistato professionalizzante iniziato presso altri datori di lavoro deve essere computato per intero nella nuova azienda, sempre che riguardi le stesse mansioni e l'interruzione tra i due periodi non sia superiore ai 12 mesi.",
+      "requirement_ids": [
+        "prior_service_2018"
+      ]
+    },
+    {
+      "id": "suspension_progression",
+      "variant": "year_2018",
+      "clause": "Art. 56(7)",
+      "text": 6,
+      "page": 6,
+      "quote": "| periodi di sospensione sono ritenuti utili ai fini della determinazione della progressione retributiva dell’apprendista.",
+      "requirement_ids": [
+        "suspension_progression_2018"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "suspension_end_2018",
+      "clause": "Art. 56(7)",
+      "text": 6,
+      "page": 6,
+      "quote": "Ai fini del calcolo di tale periodo saranno presi in considerazione cumulativamente più periodi di sospensione, indipendentemente dalla causa, di durata superiore ai 15 giorni di calendario.",
+      "requirement_ids": [
+        "apprenticeship_suspension_end_2018"
+      ]
+    },
+    {
+      "id": "digital_training",
+      "variant": "paid_2022",
+      "clause": "Art. 61",
+      "text": 7,
+      "page": 6,
+      "quote": "A tal riguardo saranno riconosciute a ciascun lavoratore 8 ore di formazione da esercitare entro la\nscadenza del c.c.n.l. {31 dicembre 2022) per percorsi di alfabetizzazione digitale da effettuare\ndurante l'orario di lavoro.",
+      "requirement_ids": [
+        "digital_training_paid_2022"
+      ]
+    },
+    {
+      "id": "reinsertion_sickness",
+      "variant": "year_70_days_2018",
+      "clause": "New reinsertion article",
+      "text": 6,
+      "page": 20,
+      "quote": "E’ previsto per il lavoratore assunto con tale contratto un periodo di conservazione del posto di lavoro pari\na giorni 70, da computarsi per sommatoria nel caso di più periodi di malattia. Nell'ambito di detto periodo\nl'azienda erogherà un trattamento economico eguale a quello spettante per i dipendenti di eguale qualifica\n(operai e impiegati).",
+      "requirement_ids": [
+        "reinsertion_sickness_70_days_2018"
+      ]
     }
   ],
   "exclusions": [
@@ -1237,22 +1744,6 @@
       "reason": "Payslip display procedure; actual contribution obligations separately inventoried."
     },
     {
-      "institute": "y2024_lump_sum",
-      "clause": "Nuovo art. 44",
-      "text": 1,
-      "page": 7,
-      "quote": "la prima con la retribuzione del mese di aprile 2024, la seconda con la retribuzione del mese di maggio 2024.",
-      "reason": "Both 2024 lump-sum instalments already paid before 2026."
-    },
-    {
-      "institute": "y2024_lump_sum_detail",
-      "clause": "Nuovo art. 44",
-      "text": 2,
-      "page": 2,
-      "quote": "L'una tantum\" è esclusa dalla base di calcolo del t.f.r.",
-      "reason": "2024-only lump sum, expired for 2026-27."
-    },
-    {
       "institute": "duplicate_tables",
       "clause": "pp. 1-12",
       "text": 4,
@@ -1267,8 +1758,16 @@
       "page": 1,
       "quote": "CONTRATTO COLLETTIVO",
       "reason": "Alternate signed reproduction of same 2014 agreement, corresponding payable clauses cited from searchable text 0."
+    },
+    {
+      "institute": "y2018_union_renewal_fee",
+      "clause": "Art. 13",
+      "text": 6,
+      "page": 25,
+      "quote": "le aziende effettueranno una ritenuta di Euro 25 sulla retribuzione del mese di giugno 2018",
+      "reason": "One-time June 2018 payroll deduction, not due in current payroll; union members and workers who opted out were exempt."
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "Cannot certify: signed CCNL 3 May 2022 governing clauses not included or reviewed; 2018 and earlier agreements and the 27 January 2011 Fon.Te. pension agreement also require verification (Art. 77)."
+  "perimeter_reason": "Cannot certify a full page-by-page audit of all signed texts or regional agreements; the 2022 renewal is present but its clauses still require complete review."
 }

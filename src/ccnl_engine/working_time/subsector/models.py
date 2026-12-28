@@ -19,13 +19,17 @@ from ccnl_engine.agreement.validity.rules import TimeSeries
 from ccnl_engine.compensation.accrual_rule.models import ExtraMonthAccrualRule
 from ccnl_engine.compensation.allowance.models import Allowance
 from ccnl_engine.compensation.entry.models import EntryPay
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
+from ccnl_engine.compensation.home_work.models import HomeWorkRules
+from ccnl_engine.compensation.probation_exit.models import ProbationExitPay
 from ccnl_engine.compensation.sunday_holiday.models import SundayHolidayPay
 from ccnl_engine.employment.category.models import WorkerCategory
 from ccnl_engine.leave.flexibility.models import FlexibilityPermits
 from ccnl_engine.leave.models import LeaveRules
 from ccnl_engine.personal_withholding.fine.models import FineCap
 from ccnl_engine.provenance.source.rule.models import RuleProvenance
+from ccnl_engine.seniority.definitions import PromotionRepricing
 from ccnl_engine.sickness.integration.models import SicknessRules
 from ccnl_engine.termination.notice.models import NoticeRules
 from ccnl_engine.variable_pay.commission.models import (
@@ -45,6 +49,7 @@ class SubsectorRules(BaseModel):
     """The rules of a sub-sector that replace the CCNL's.
 
     Attributes:
+        home_work: Home worker tariffs of this sub-sector alone.
         sickness_rules: Sickness rules of the sub-sector, ``None`` to keep
             the CCNL's.
         sickness_rules_by_category: Sickness rules of the workers of a
@@ -125,8 +130,15 @@ class SubsectorRules(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
+    # Stone art. 45 bis reprices old steps on promotion; wood art. 45 keeps them.
+    seniority_on_promotion: PromotionRepricing | None = None
+    home_work: HomeWorkRules | None = None
+    hardship: HardshipAllowances | None = None
     sickness_rules: SicknessRules | None = None
     sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
+        default_factory=dict
+    )
+    apprentice_sickness_rules_by_category: dict[WorkerCategory, SicknessRules] = Field(
         default_factory=dict
     )
     injury_rules_by_category: dict[WorkerCategory, InjuryRules] = Field(
@@ -143,6 +155,7 @@ class SubsectorRules(BaseModel):
         default_factory=dict
     )
     notice: NoticeRules | None = None
+    probation_exit: ProbationExitPay | None = None
     additional_months: TimeSeries | None = None
     accrual_rule: ExtraMonthAccrualRule | None = None
     standby_rules: StandbyRules | None = None

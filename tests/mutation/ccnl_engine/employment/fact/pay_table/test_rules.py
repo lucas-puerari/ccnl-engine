@@ -28,6 +28,7 @@ def _ctx(
     subsector: str | None = None,
     *,
     general: TimeSeries | None = None,
+    defaulted_subsector: bool = False,
     **tables: TimeSeries,
 ) -> RunContext:
     level = SimpleNamespace(
@@ -36,6 +37,7 @@ def _ctx(
     return cast(
         "RunContext",
         SimpleNamespace(
+            defaulted_subsector=defaulted_subsector,
             request=SimpleNamespace(employer=SimpleNamespace(subsector=subsector)),
             contract=SimpleNamespace(
                 level=level, tctx=SimpleNamespace(competence=date(2026, 9, 1))
@@ -61,6 +63,17 @@ def test_the_notice_names_the_sub_sectors_of_another_amount() -> None:
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.fact == "subsector"
     assert not issue.blocks
+
+
+def test_inferred_material_warns_about_the_craft_table() -> None:
+    """An inferred material still requires an explicit PMI declaration."""
+    issue = pay_table_issue(
+        _ctx("lapidei", defaulted_subsector=True, lapidei_pmi=_series("1711"))
+    )
+    assert issue is not None
+    assert not issue.blocks
+    assert "craft table for its material" in issue.message
+    assert "legno_pmi or lapidei_pmi" in issue.message
 
 
 @pytest.mark.parametrize(

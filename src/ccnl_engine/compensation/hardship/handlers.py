@@ -57,7 +57,9 @@ def _rules(
     """
     ccnl, chain = ctx.hourly.ccnl, ctx.hourly.chain
     spec = None if ccnl is None else ccnl.parameters.hourly_pay
-    rules = None if spec is None else spec.hardship
+    rules = None if ccnl is None else ccnl.parameters.hardship
+    if rules is None and spec is not None:
+        rules = spec.hardship
     if ccnl is None or rules is None or chain is None:
         msg = "HardshipWorkEvent: the CCNL of the run pays no hardship percentage"
         raise InvalidInputError(msg, field="HardshipWorkEvent", feature=_FEATURE)
@@ -110,11 +112,12 @@ def _handle_hardship_work(
         )
         total += amount
         tfr += amount if part.item.tfr_relevant else _ZERO
+    rule_path = "hardship" if ccnl.parameters.hardship else "hourly_pay.hardship"
     decision = CalculationDecision(
         capability=_FEATURE,
         status=CalculationStatus.FINAL,
         reason_code=HARDSHIP_PAID,
-        rule=f"{terms.ruleset}:hourly_pay.hardship",
+        rule=f"{terms.ruleset}:{rule_path}",
         rule_version=terms.version,
         amount=total,
         inputs={

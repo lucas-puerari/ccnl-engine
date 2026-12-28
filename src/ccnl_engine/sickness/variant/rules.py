@@ -90,7 +90,13 @@ def with_sickness_in_force(
         work.sickness_rules_by_category,
         work.sickness_rules_by_level,
     )
-    every = (rules, apprentice, *by_category.values(), *by_level.values())
+    every = (
+        rules,
+        apprentice,
+        *by_category.values(),
+        *by_level.values(),
+        *work.apprentice_sickness_rules_by_category.values(),
+    )
     if not any(r.changes for r in every if r is not None):
         return ccnl
     day = date(
@@ -107,6 +113,10 @@ def with_sickness_in_force(
             k: r.in_force(day) for k, r in by_category.items()
         },
         "sickness_rules_by_level": {k: r.in_force(day) for k, r in by_level.items()},
+        "apprentice_sickness_rules_by_category": {
+            k: r.in_force(day)
+            for k, r in work.apprentice_sickness_rules_by_category.items()
+        },
     }
     return ccnl.model_copy(update={"work_rules": work.model_copy(update=update)})
 
@@ -150,7 +160,7 @@ def with_sickness_variant(
         return ccnl
     rules = None if level_code is None else work.sickness_rules_by_level.get(level_code)
     if rules is None and isinstance(contract_type, Apprentice):
-        rules = _apprentice_rules(ccnl, work, contract_type)
+        rules = _apprentice_rules(ccnl, work, contract_type, category)
     if rules is None and category is not None:
         rules = work.sickness_rules_by_category.get(category)
         if rules is not None and rules.permanent_only:
@@ -163,7 +173,10 @@ def with_sickness_variant(
 
 
 def _apprentice_rules(
-    ccnl: CCNL, work: CCNLWorkRules, apprentice: Apprentice
+    ccnl: CCNL,
+    work: CCNLWorkRules,
+    apprentice: Apprentice,
+    category: WorkerCategory | None,
 ) -> SicknessRules | None:
     """Return the sickness rules of the track the apprentice names.
 
@@ -177,6 +190,8 @@ def _apprentice_rules(
     )
     if qualified and work.sickness_rules is not None:
         return work.sickness_rules.model_copy(update={"apprentices_excluded": False})
+    if category is not None and category in work.apprentice_sickness_rules_by_category:
+        return work.apprentice_sickness_rules_by_category[category]
     return work.apprentice_sickness_rules
 
 

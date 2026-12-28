@@ -27,7 +27,7 @@ from ccnl_engine.sickness.cumulation.year.cap import year_capped
 from ccnl_engine.sickness.cumulation.year.count import count_day
 from ccnl_engine.sickness.cumulation.year.history.rules import history_reach
 from ccnl_engine.sickness.cumulation.year.minimum import last_period
-from ccnl_engine.sickness.cumulation.year.serious import serious_rate
+from ccnl_engine.sickness.cumulation.year.serious import certified_limit, serious_rate
 from ccnl_engine.sickness.cumulation.year.vertical.rules import vertical_beyond
 from ccnl_engine.sickness.day.episode_extension import (
     disability_limit,
@@ -151,9 +151,9 @@ class YearTreatment:
     def limit(self) -> int:
         """Comporto of one illness: of the seniority band, if the CCNL has bands."""
         band = self.band
-        ordinary = (
-            self.limit_of(band) if band is not None else self.rules.max_duration_days
-        )
+        plain = certified_limit(self.episode, self.rules)
+        plain = plain or self.rules.max_duration_days
+        ordinary = plain if band is None else self.limit_of(band)
         return disability_limit(
             ordinary, self.worker.disabled, self.rules.disabled_comporto_days
         )
@@ -165,6 +165,9 @@ class YearTreatment:
             The qualifying limit, otherwise the ordinary limit.
         """
         kind = self.episode.serious_illness_kind
+        certified = certified_limit(self.episode, self.rules)
+        if certified is not None:
+            return certified
         if band.oncological_comporto_days is None:  # Studi: the stated illness
             serious = bool(self.episode.serious_illness)
         elif kind is SeriousIllnessKind.ONCOLOGICAL:  # ABI c. 5
