@@ -54,6 +54,4 @@ def test_sickness_in_probation_has_no_employer_waiting_pay() -> None:
             date(2026, 3, 1), probation_until=date(2026, 3, 31)
         ),
     )
-    assert not [
-        i for i in result.pay_items if i.item_id.endswith(("_crnz", "_intg"))
-    ]
+    assert not [i for i in result.pay_items if i.item_id.endswith(("_crnz", "_intg"))]
