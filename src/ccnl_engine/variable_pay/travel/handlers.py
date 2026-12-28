@@ -253,7 +253,7 @@ def _handle_travel_allowance(
         else TravelAllowanceAssessment(paid, *_tax(ctx), daily)
     )
     gross, taxable = assessment.gross, assessment.taxable
-    tfr_base, tfr = tfr_part(event, ctx.ccnl_travel, gross, taxable)
+    tfr_base, tfr = tfr_part(event, ctx.ccnl_travel, gross, taxable, hours_pay)
     night = _ZERO if ctx.ccnl_travel is None else ctx.ccnl_travel.night(event)
     wage += trip_overtime(event, ctx.ccnl_travel, gross)
     wage += host_supplement(event, ctx.ccnl_travel, daily)

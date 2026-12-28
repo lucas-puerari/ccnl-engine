@@ -186,7 +186,8 @@ def run_leave(ctx: RunContext, bank_pay_change: Decimal) -> RunLeave:
         facts = accrual_facts(ctx, rules)
         account = accrue_month(account, rules, facts)
         notices = operaio_service_notice(rules, facts)
-        account = accrue_banked(account, rules, ctx.request.events)
+        bands = CCNLOvertimeBands.of(ctx.contract.ccnl, ctx.cp.year)
+        account = accrue_banked(account, rules, ctx.request.events, bands)
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)

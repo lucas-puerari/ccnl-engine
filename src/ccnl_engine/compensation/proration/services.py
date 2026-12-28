@@ -245,8 +245,15 @@ def _table_proration(
     absence: Rule = (f"{name}:work_rules.absence_rules", provenance)
     source = None if provenance is None else provenance.location
     period, roles = request.employment_period, request.roles
+    employer = getattr(request, "employer", None)
+    sector = work_rules.subsector_rules.get(getattr(employer, "subsector", None) or "")
+    probation = (
+        sector.probation_exit
+        if sector is not None and sector.probation_exit is not None
+        else work_rules.probation_exit
+    )
     exit_pay = owed_clause(
-        _exit_clause(work_rules.probation_exit, request),
+        _exit_clause(probation, request),
         period,
         span[1],
         request.level_code,

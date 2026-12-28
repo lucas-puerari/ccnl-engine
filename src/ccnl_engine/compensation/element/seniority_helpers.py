@@ -67,4 +67,10 @@ def _reprices_on_promotion(ccnl: CCNL, category: WorkerCategory | None) -> bool:
         ``category``; a CCNL without the clause reprices them at once.
     """
     rule = ccnl.parameters.seniority_increments.on_promotion
-    return rule is not None and rule.keeps_matured(category)
+    return rule is not None and (
+        rule.keeps_matured(category)
+        or (
+            rule.at_current_rate
+            and (rule.categories is None or category in rule.categories)
+        )
+    )

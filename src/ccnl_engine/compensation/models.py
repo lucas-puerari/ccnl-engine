@@ -1,5 +1,7 @@
 """Compensation, allowance, and level models for CCNL contracts."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Self
@@ -21,6 +23,7 @@ from ccnl_engine.compensation.entry.models import (
 )
 from ccnl_engine.compensation.equalisation.models import EqualisationElement
 from ccnl_engine.compensation.fixed_term.models import FixedTermPay
+from ccnl_engine.compensation.hardship.models import HardshipAllowances
 from ccnl_engine.compensation.holiday_bonus.models import HolidayBonus
 from ccnl_engine.compensation.home_work.models import HomeWorkRules
 from ccnl_engine.compensation.hourly.models import HourlyPay
@@ -148,6 +151,7 @@ class CCNLParameters(BaseModel):
     solidarity_fund: SolidarityFund | None = None
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
+    hardship: HardshipAllowances | None = None
     service_percentage: ServicePercentage | None = None
     home_work: HomeWorkRules | None = None
     fixed_term_pay: FixedTermPay | None = None
@@ -229,6 +233,7 @@ class Level(BaseModel):
         reparametrised_on: Day the level takes a lower parametro, the worker
             keeping the difference as assegno ad personam; ``None`` for never.
         base_salary_by_subsector, subsectors: Sub-sector pay and eligibility.
+        default_subsector: Level material if unstated; otherwise absent.
         absent_subsectors: Sub-sectors whose table does not print the level,
             a run of theirs rejected (Tessile-moda artigianato, July 2024).
         base_salary_by_cohort, class_tables: Hired-worker or seniority-class tables.
@@ -265,6 +270,7 @@ class Level(BaseModel):
     base_salary_by_cohort: tuple[CohortSalary, ...] = ()
     class_tables: tuple[ClassTable, ...] = ()
     subsectors: tuple[str, ...] = ()
+    default_subsector: str | None = None
     absent_subsectors: tuple[str, ...] = ()
     fixed_allowances: tuple[Allowance, ...] = Field(default=())
     category: WorkerCategory | None = None
