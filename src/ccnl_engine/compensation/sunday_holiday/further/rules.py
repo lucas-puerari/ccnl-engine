@@ -200,7 +200,7 @@ def _in_ferie(ctx: RunContext, clause: SundayHolidayPay) -> _Found:
                 for holiday in calendar.holidays:
                     if holiday.on(day.year) == day and holiday.day in clause.holidays:
                         found[day] = holiday.day
-            if day.weekday() != SUNDAY and not calendar.is_holiday(day):
+            if _worked_weekday(ctx, day) and not calendar.is_holiday(day):
                 left -= 1
             day += _DAY
     return [(code, day) for day, code in found.items()]

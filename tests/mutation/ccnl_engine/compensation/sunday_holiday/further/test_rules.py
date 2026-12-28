@@ -147,6 +147,16 @@ def test_ferie_holiday_is_paid_only_inside_the_span_and_once() -> None:
     )
 
 
+def test_a_holiday_in_ferie_follows_the_five_or_six_day_week() -> None:
+    """Two days from Good Friday reach Easter Monday only on a five-day week."""
+    clause = _clause(holidays=("easter_monday",), paid_in_ferie=True)
+    leave = _ferie(date(2026, 4, 3), "2")
+    assert _further(_ctx(4, leave, clause=clause, full_time_week_days=5)) == [
+        ("easter_monday", date(2026, 4, 6))
+    ]
+    assert _further(_ctx(4, leave, clause=clause, full_time_week_days=6)) == []
+
+
 def _sick(first: date, last: date) -> SicknessEpisode:
     return SicknessEpisode("s", first, last)
 
