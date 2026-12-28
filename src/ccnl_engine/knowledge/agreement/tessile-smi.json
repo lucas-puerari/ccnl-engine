@@ -109,6 +109,11 @@
         "kind": "info",
         "capability": "disciplinary_suspension",
         "text": "Signed 2022 art. 73, PDF p. 85: \"oppure, nei casi di maggiore gravità o di recidiva, la sospensione dal lavoro per un massimo di tre giorni.\" The existing absence deduction deducts a caller-stated three-day suspension, EUR 252.71 at level 3 in March 2026, using art. 45 monthly working hours. No engine cap rejects four or more caller-stated days; this remains OPEN. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1. Transformation: withhold 24 of the 176 working hours of March, only when the caller identifies the sanction."
+      },
+      {
+        "kind": "info",
+        "capability": "paid_training",
+        "text": "OPEN PAY GAP. Signed 2022 art. 65, PDF p. 81: \"I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite ogni anno.\" Signed p. 80: \"Il monte ore complessivo a disposizione dei lavoratori sarà determinato all’inizio di ogni anno moltiplicando 6 ore per il numero di dipendenti occupati nell’azienda\". Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1. Transformation: paid absence at the ordinary monthly hour, limited by both the annual per-person and employer-wide pools. No agreement-specific budget or paid-training rule is implemented yet."
       }
     ]
   },
@@ -2126,7 +2131,7 @@
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
     "verification_status": "unverified",
-    "source_hash": "6a0236f4fe743365196ebc196455fc4e42a77705882436690abd954c6ca17181",
+    "source_hash": "3f97fcdecde05d182aca1147b2b1bf9ebf854e71f902364007bde3d746aeff60",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4562,6 +4567,27 @@
         "findings": [
           "Art. 73: \"la sospensione dal lavoro per un massimo di tre giorni\". For three caller-stated days, art. 45 monthly hours give EUR 252.71; the engine does not enforce the three-day ceiling.",
           "The previously verified two-hour fine test remains unchanged; its remediation no longer says suspension has no scenario."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-tessile-audit-training",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "scope": "15:06 CET. Page audit 2022 pp. 81-120 revealed the training-pool omission; checked the new census row and exact signed limits on pp. 80-81.",
+        "independence": "same_process",
+        "checked": [
+          "census.paid_training_company_150_hours"
+        ],
+        "outcome": "flagged",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 65: \"I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite ogni anno.\" The employer pool is six hours per employee a year. No rule enforces either pool; census remains absent."
         ]
       }
     ]

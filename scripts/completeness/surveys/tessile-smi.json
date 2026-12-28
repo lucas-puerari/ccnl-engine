@@ -742,6 +742,17 @@
       ]
     },
     {
+      "id": "paid_training",
+      "variant": "company_150_hours",
+      "clause": "Art. 65",
+      "text": 0,
+      "page": 81,
+      "quote": "I permessi retribuiti potranno essere richiesti per un massimo di 150 ore pro-capite ogni anno.",
+      "requirement_ids": [
+        "paid_training_company_150_hours"
+      ]
+    },
+    {
       "id": "parental_leave",
       "variant": "hourly_divisors",
       "clause": "Art. 56",

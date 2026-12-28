@@ -34,6 +34,7 @@ def test_first_day_through_recovery_is_covered() -> None:
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_inail")
     ] == [Decimal("278.51")]
-    assert [item.amount for item in result.pay_items if item.item_id.endswith("_intg")][
-        0
-    ] > 0
+    assert (
+        next(item.amount for item in result.pay_items if item.item_id.endswith("_intg"))
+        > 0
+    )

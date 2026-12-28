@@ -1037,6 +1037,21 @@
       "remediation": "Implement silk finishing specialised pay protection during suspension; collect variant-specific test."
     },
     {
+      "id": "paid_training_company_150_hours",
+      "institute": "paid_training",
+      "variant": "company_150_hours",
+      "source": {
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Art. 65"
+      },
+      "discriminant": "company_150_hours",
+      "rule": "ccnl/tessile-smi:paid_training",
+      "calculation": "absence",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 65, p. 81: paid study time is limited to 150 hours per person and a company pool of 6 hours per employee per year; no budget rule."
+    },
+    {
       "id": "parental_leave_hourly_divisors",
       "institute": "parental_leave",
       "variant": "hourly_divisors",
