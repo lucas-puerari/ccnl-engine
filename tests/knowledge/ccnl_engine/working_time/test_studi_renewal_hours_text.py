@@ -62,7 +62,9 @@ def test_weekday_overtime_on_either_side_of_signature() -> None:
 def test_sunday_overtime_includes_night_without_stacking() -> None:
     """Sunday overtime first receives art. 95's single 30% at signing."""
     for kind in (OvertimeKind.SUNDAY, OvertimeKind.NIGHT_SUNDAY):
-        assert _run(OvertimeEvent(date(2026, 12, 6), Decimal(1), kind=kind)) == Decimal("13.54")
+        assert _run(OvertimeEvent(date(2026, 12, 6), Decimal(1), kind=kind)) == Decimal(
+            "13.54"
+        )
 
 
 def test_ordinary_night_and_sunday_start_at_signature() -> None:

@@ -479,7 +479,7 @@
           "section": "Art. 3 bis, commi 2-6",
           "quote": "Per i lavoratori e le lavoratrici assunti o cessati nel corso del periodo è riproporzionato in dodicesimi, considerando come mese intero le frazioni pari o superiori a 15 giorni."
         },
-        "transformation": "Pay the level amount in June from 2029 for months June through May, count 15-day fractions, scale for part time, and offset economic second-level treatments only. Pay the accrued share on termination before June as a declared reading of the clause on leavers; exclude it from TFR and other pay bases.",
+        "transformation": "Pay the level amount in June from 2029 for months June through May, count 15-day fractions, scale for part time, and offset economic second-level treatments only. DECLARED READING: on termination before June settle the June-May reference ending this May; on termination from June through December settle June of this year through the last day worked, assigned to next June's payment year. Thus from June 2028 the 2029 first-payment condition already holds: a level 3 worker leaving 31 October 2028 receives 5/12 of EUR 90, EUR 37.50. The regular June run pays only the preceding twelve months; no month is paid twice. Offset second-level economic treatment on exactly these months; exclude from TFR and other pay bases.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -4203,7 +4203,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "0b7e384ec2e51fda064884c0b17f46d52d50defd18bc547deeb47d06759a2391",
+    "source_hash": "3c6b06d12da39dc856373b9600a7878e67679c74fe3911d822a1e1dfcbee3248",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4475,7 +4475,33 @@
           "applies_to_kinds": [
             "sunday",
             "night_sunday"
-          ]
+          ],
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "studi-professionali-renewal-2026-12-04",
+                "title": "Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026",
+                "kind": "associazione",
+                "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+                "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+              },
+              "page": "12",
+              "section": "Art. 95; art. 95 bis c. 3",
+              "quote": "30% (trenta per cento) per le ore di lavoro straordinario prestate nei giorni festivi e nelle domeniche [...] in caso di concorso si applica il trattamento di misura più elevata."
+            },
+            "transformation": "From 4 December 2026 apply one 30% premium to Sunday overtime, including night Sunday, never stack it with the ordinary Sunday or night supplement.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T20:24:13+01:00",
+              "verification_status": "verified",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-28T20:24:13+01:00",
+              "effective_from": "2026-12-04",
+              "review_id": "2026-12-28-ai-studi-sunday-overtime"
+            }
+          }
         },
         {
           "code": "OT_NOTTURNO_FESTIVO",
@@ -8375,7 +8401,9 @@
         "reviewer_kind": "ai",
         "independence": "same_process",
         "scope": "At 20:24 CET compared redacted p. 12 arts. 95 and 95 bis against the new Sunday overtime band; 4 December transition on p. 20.",
-        "checked": [],
+        "checked": [
+          "work_rules.time_supplements.overtime_bands[OT_DOMENICA_2026]"
+        ],
         "outcome": "confirmed",
         "sources": [
           {
@@ -8394,7 +8422,12 @@
         "reviewer_kind": "ai",
         "independence": "same_process",
         "scope": "At 20:27 CET compared redacted pages 3, 5-6, 12-15, 18-19 with revised notes and census rows; p. 5 and p. 14 final lines are cut; continuations were read in the OCR and confirmed on pp. 6 and 15.",
-        "checked": [],
+        "checked": [
+          "coverage.notes.29",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "coverage.notes.33"
+        ],
         "outcome": "confirmed",
         "sources": [
           {
@@ -8404,6 +8437,27 @@
         ],
         "findings": [
           "From signing maternity reaches 100%, sick workers not on probation retain protection, art. 120 c. 2 has three qualifying routes, and art. 149 interest requires delay not attributable to the worker. Welfare exclusion is checked on 31 July; assembly rights require units with more than 15 staff."
+        ]
+      },
+      {
+        "id": "2026-12-28-ai-studi-eeg-leavers",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "At 20:31 CET compared redacted pages 1-2 art. 3 bis cc. 2-6 against the June-May window, partial months, offsets and first payment year; payment at termination remains a declared reading. Page 1 final lines are cut on the image; read their continuation in the OCR and confirmed on page 2.",
+        "checked": [
+          "parameters.equalisation_element"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "The clause prorates leavers by twelfths with 15-day fractions; June 2028 to May 2029 is the first reference period. A June-to-December leaver settles this year's June onward, not the previous period again."
         ]
       }
     ],

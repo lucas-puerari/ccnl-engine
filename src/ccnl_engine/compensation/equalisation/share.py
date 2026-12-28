@@ -10,11 +10,13 @@ employment of that year less the unpaid absence days over its days.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from ccnl_engine.compensation.equalisation.reference.rules import reference_window
 from ccnl_engine.compensation.una_tantum.rules import _months
+from ccnl_engine.run.models import RunKind
 
 if TYPE_CHECKING:
     from ccnl_engine.compensation.equalisation.models import EqualisationElement
@@ -27,7 +29,11 @@ _MONTHS = Decimal(12)
 _ZERO = Decimal(0)
 
 
-def served(element: EqualisationElement, request: PeriodCalculationRequest) -> Decimal:
+def served(
+    element: EqualisationElement,
+    request: PeriodCalculationRequest,
+    kind: RunKind = RunKind.REGULAR,
+) -> Decimal:
     """Return the share of the reference year served, nought when not owed.
 
     Returns:
@@ -48,16 +54,9 @@ def served(element: EqualisationElement, request: PeriodCalculationRequest) -> D
         and period.ended_on < january
     ):
         return _ZERO
-    reference = year - element.reference_year_before
-    first = max(
-        period.started_on, date(reference, element.reference_from_month or 1, 1)
-    )
-    last = (
-        date(year, element.paid_in_month or request.period_id.month, 1)
-        - timedelta(days=1)
-        if element.reference_from_month is not None
-        else date(reference, 12, 31)
-    )
+    reference_first, last, _ = reference_window(element, request, kind)
+    reference = reference_first.year
+    first = max(period.started_on, reference_first)
     if (
         not element.reference_year_before or element.reference_from_month is not None
     ) and period.ended_on is not None:

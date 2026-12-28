@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from ccnl_engine.catalog.loaders import load_ccnl
+from ccnl_engine.compensation.equalisation.reference.rules import reference_window
 from ccnl_engine.compensation.equalisation.rules import equalisation_outcome
 from ccnl_engine.compensation.equalisation.share import served
 from ccnl_engine.inputs import EmploymentPeriod, WeeklyHours
@@ -26,7 +27,7 @@ _ELEMENT = cast("EqualisationElement", _CCNL.parameters.equalisation_element)
 
 
 def _request(
-    start: date, end: date | None = None, month: int = 6
+    start: date, end: date | None = None, month: int = 6, year: int = 2029
 ) -> PeriodCalculationRequest:
     """Set all EEG facts without altering any other contract.
 
@@ -37,7 +38,7 @@ def _request(
         "PeriodCalculationRequest",
         SimpleNamespace(
             prior_year=PriorYearTaxFacts(),
-            period_id=PeriodId(2029, month),
+            period_id=PeriodId(year, month),
             level_code="3",
             employment_period=EmploymentPeriod(start, end),
             individual_elements=(),
@@ -63,6 +64,44 @@ def _request(
 def test_fourteen_fifteen_and_may_june(start: date, share: Decimal) -> None:
     """June 16 and May 17 yield 15 days; June 17 and May 18 yield 14."""
     assert served(_ELEMENT, _request(start)) == share
+
+
+def test_next_reference_year_and_exact_day_cutoffs() -> None:
+    """The June 2028 leaver earns 1/12 of 90 at day 15, zero at day 14."""
+    for year, month, day, expected in (
+        (2028, 6, 14, ()),
+        (2028, 6, 15, (Decimal("7.50"),)),
+        (2028, 10, 31, (Decimal("37.50"),)),
+        (2029, 6, 1, ()),
+        (2029, 6, 14, ()),
+        (2029, 6, 15, (Decimal("7.50"),)),
+        (2029, 12, 31, (Decimal("52.50"),)),
+    ):
+        end = date(year, month, day)
+        req = _request(date(2028, 6, 1), end, month, year)
+        outcome = equalisation_outcome(req, _CCNL, RunKind.TERMINATION)
+        assert tuple(e.amount for e in outcome.events) == expected
+
+
+def test_june_run_then_termination_keeps_reference_windows_apart() -> None:
+    """June 2029 regular pays 90; departure on June 15 adds only 7.50."""
+    req = _request(date(2028, 6, 1), date(2029, 6, 15))
+    assert reference_window(_ELEMENT, req, RunKind.REGULAR) == (
+        date(2028, 6, 1),
+        date(2029, 5, 31),
+        2029,
+    )
+    assert reference_window(_ELEMENT, req, RunKind.TERMINATION) == (
+        date(2029, 6, 1),
+        date(2029, 6, 15),
+        2030,
+    )
+    assert [
+        e.amount for e in equalisation_outcome(req, _CCNL, RunKind.REGULAR).events
+    ] == [Decimal(90)]
+    assert [
+        e.amount for e in equalisation_outcome(req, _CCNL, RunKind.TERMINATION).events
+    ] == [Decimal("7.50")]
 
 
 def test_termination_in_the_reference_period() -> None:
