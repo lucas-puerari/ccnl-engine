@@ -21,23 +21,38 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 _WHEEL = "ccnl_engine-9.8.7-py3-none-any.whl"
+_SANS = "@fontsource-variable/ibm-plex-sans"
+_MONO = "@fontsource/ibm-plex-mono"
+_PACKAGED = (
+    "pdfjs-dist/build/pdf.min.mjs",
+    "pdfjs-dist/build/pdf.worker.min.mjs",
+    "pdfjs-dist/LICENSE",
+    "daisyui/daisyui.css",
+    "daisyui/LICENSE",
+    f"{_SANS}/files/ibm-plex-sans-latin-wght-normal.woff2",
+    f"{_SANS}/files/ibm-plex-sans-latin-wght-italic.woff2",
+    f"{_SANS}/LICENSE",
+    f"{_MONO}/files/ibm-plex-mono-latin-400-normal.woff2",
+    f"{_MONO}/files/ibm-plex-mono-latin-500-normal.woff2",
+    f"{_MONO}/LICENSE",
+)
 
 
 @pytest.fixture
 def inputs(tmp_path: Path) -> tuple[Path, Path]:
-    """Write a stand-in wheel and pdf.js.
+    """Write a stand-in wheel and stand-in packages.
 
     Returns:
-        The directory of the wheel and that of pdf.js.
+        The directory of the wheel and the ``node_modules`` one.
     """
     wheels = tmp_path / "packages"
-    pdfjs = tmp_path / "pdfjs"
+    modules = tmp_path / "node_modules"
     wheels.mkdir()
-    pdfjs.mkdir()
     (wheels / _WHEEL).write_bytes(b"wheel")
-    for name in ("pdf.min.mjs", "pdf.worker.min.mjs"):
-        (pdfjs / name).write_text(name, encoding="utf-8")
-    return wheels, pdfjs
+    for name in _PACKAGED:
+        (modules / name).parent.mkdir(parents=True, exist_ok=True)
+        (modules / name).write_text(name, encoding="utf-8")
+    return wheels, modules
 
 
 def test_every_local_asset_a_page_names_is_served(
@@ -57,7 +72,11 @@ def test_every_local_asset_a_page_names_is_served(
             named |= set(re.findall(r'(?:src|href)="(?!https?:|#|\.\./)([^"]+)"', text))
         else:
             named |= set(re.findall(r'"(\./[\w./-]+(?:\?build=\w+)?)"', text))
-    named = {re.sub(r"[?#].*", "", name) for name in named}
+    style = (out / "style.css").read_text(encoding="utf-8")
+    fonts = set(re.findall(r'url\("([^"]+)"\)', style))
+    assert len(fonts) == 4
+    named = {re.sub(r"[?#].*", "", name) for name in named | fonts}
+    assert "vendor/daisyui/daisyui.css" in named
     assert {"style.css", "./app.py", "./lists.json", "./sample-payslip.pdf"} <= named
     assert f"./wheels/abc123/{_WHEEL}" in named
     for name in named - {"./"}:
@@ -88,9 +107,9 @@ def test_an_earlier_site_is_replaced(inputs: tuple[Path, Path], tmp_path: Path) 
     out = tmp_path / "site"
     out.mkdir()
     (out / "old.html").write_text("old", encoding="utf-8")
-    wheels, pdfjs = inputs
+    wheels, modules = inputs
     main([
-        *("--wheels", str(wheels), "--pdfjs", str(pdfjs)),
+        *("--wheels", str(wheels), "--modules", str(modules)),
         *("--build", "local", "--out", str(out)),
     ])
     assert not (out / "old.html").exists()
@@ -102,29 +121,29 @@ def test_exactly_one_wheel_is_needed(
     inputs: tuple[Path, Path], tmp_path: Path, wheels_found: int
 ) -> None:
     """No wheel or two: the page could not tell which one to load."""
-    wheels, pdfjs = inputs
+    wheels, modules = inputs
     if wheels_found:
         (wheels / "ccnl_engine-1.0.0-py3-none-any.whl").write_bytes(b"old")
     else:
         (wheels / _WHEEL).unlink()
     with pytest.raises(SiteError, match=f"found {wheels_found}"):
-        assemble(wheels, pdfjs, "local", tmp_path / "site")
+        assemble(wheels, modules, "local", tmp_path / "site")
 
 
-def test_a_missing_pdfjs_and_an_unsafe_build_name_are_refused(
+def test_a_missing_package_and_an_unsafe_build_name_are_refused(
     inputs: tuple[Path, Path], tmp_path: Path
 ) -> None:
     """Nothing is written, and the command line reports the reason."""
-    wheels, pdfjs = inputs
+    wheels, modules = inputs
     out = tmp_path / "site"
     with pytest.raises(SiteError, match="build name"):
-        assemble(wheels, pdfjs, "../x", out)
-    (pdfjs / "pdf.min.mjs").unlink()
-    with pytest.raises(SiteError, match=r"pdf\.min\.mjs"):
-        assemble(wheels, pdfjs, "local", out)
+        assemble(wheels, modules, "../x", out)
+    (modules / "daisyui" / "daisyui.css").unlink()
+    with pytest.raises(SiteError, match=r"missing daisyui/daisyui\.css$"):
+        assemble(wheels, modules, "local", out)
     with pytest.raises(SystemExit):
         main([
-            *("--wheels", str(wheels), "--pdfjs", str(pdfjs)),
+            *("--wheels", str(wheels), "--modules", str(modules)),
             *("--build", "local", "--out", str(out)),
         ])
     assert not out.exists()
