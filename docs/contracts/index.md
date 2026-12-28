@@ -158,7 +158,7 @@ draft whose values nobody checked again.
 | 25 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | 368,373 | — | ⚠️ | base_salary | 173 / 24 / 0 / 0 | 78 of 78 | 🤖 |
 | 26 | F012 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | edilizia | 366,342 | 2025 | ⚠️ | inps_employer | 60 / 10 / 0 / 0 | 302 of 302 | 🤖 |
 | 27 | F012 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | edilizia | 366,342 | — | ✅ | — | 103 / 22 / 0 / 0 | 89 of 89 | 🤖 |
-| 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317,554 | — | ✅ | — | 59 / 35 / 0 / 0 | 149 of 149 | 🤖 |
+| 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317,554 | — | ✅ | — | 60 / 35 / 0 / 0 | 151 of 151 | 🤖 |
 | 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291,295 | 2023 | ⚠️ | base_salary, sunday_holiday | 401 / 2 / 0 / 0 | 130 of 233 | 📝 |
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215,950 | — | ⚠️ | base_salary | 429 / 3 / 0 / 0 | 157 of 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210,296 | — | ✅ | — | 290 / 10 / 0 / 0 | 40 of 331 | 📝 |

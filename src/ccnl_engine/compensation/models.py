@@ -113,6 +113,8 @@ class CCNLParameters(BaseModel):
     other than the accrual in the INPS base (L. 153/1969 art. 12 c. 6: 15%), on the
     provincial fund rates and ``BilateralFundEvent``; ``None`` without a Cassa Edile.
     ``welfare_credit``: yearly welfare, noticed by the run (Autoscuole art. 51).
+    ``minimum_not_absorbed_from``: the increases of the minimo from this day on
+    do not reduce an absorbable individual element (Studi art. 141 bis c. 1).
     ``task_allowances``: tasks of a building; ``provincial_pay``: a provincial pay.
     """
 
@@ -165,6 +167,7 @@ class CCNLParameters(BaseModel):
     una_tantum: tuple[UnaTantum, ...] = ()
     task_allowances: TaskAllowances | None = None
     welfare_credit: WelfareCredit | None = None
+    minimum_not_absorbed_from: date | None = None
     provincial_pay: ProvincialPay | None = None
     equalisation_element: EqualisationElement | None = None
     equalisation_elements: tuple[EqualisationElement, ...] = ()

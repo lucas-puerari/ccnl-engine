@@ -443,6 +443,10 @@
             "review_id": "2026-12-28-ai-studi-sickness"
           }
         }
+      },
+      {
+        "kind": "info",
+        "text": "DECLARED READING, art. 141 bis c. 1, p. 16: 'Il TEM non può essere oggetto di compensazione, sostituzione o assorbimento con altri istituti retributivi né con strumenti di welfare'. The TEM is made of the minimi tabellari, with the contingenza and the EDR inside, 'e del valore medio degli scatti di anzianità': the increases of the minimi from 4 December 2026 on (first tranche 1 March 2027) add to an absorbable superminimo and do not reduce it; at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. The increases before that day keep absorbing. The other reading lets the superminimo shrink, because the individual agreement says so and the TEM itself is not cut. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19."
       }
     ]
   },
@@ -1401,7 +1405,8 @@
           "review_id": "2026-12-24-ai-studi-professionali-confprofessioni-fourteenth-accrual"
         }
       }
-    }
+    },
+    "minimum_not_absorbed_from": "2026-12-04"
   },
   "levels": [
     {
@@ -4208,7 +4213,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "305ed73c9cebfca2948923c434eaf33bb2e5bfab15d3cba9129dca1154b0ff55",
+    "source_hash": "310747c0a4d188cc15f00d9d007c7f3e3af3d88aa802a6de82d90ca0ad2d9b5a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5854,7 +5859,7 @@
                 "section": "Art. 113, maternity leave top-up; transitional paragraph 2",
                 "quote": "Per gli eventi verificatisi a partire dalla data di stipula del presente accordo l’indennità di maternità corrisposta dall’INPS per i periodi previsti dall’art. 16 d.lgs. n. 151/2001 verrà integrata dal datore di lavoro in modo da raggiungere il 100% della retribuzione mensile lorda cui la lavoratrice avrebbe avuto diritto in caso di normale svolgimento del rapporto, salvo che l’indennità economica dell’INPS non raggiunga un importo superiore. [...] Le modifiche agli articoli 95 e 113 e all’Allegato C si applicano, rispettivamente, alle prestazioni di lavoro straordinario effettuate, ai periodi di congedo di maternità fruiti e alle assemblee svolte a decorrere dalla medesima data."
               },
-              "transformation": "DECLARED READING in favour of the worker: paragraph 2 on page 20 is the transitional rule and dates the leave periods taken, including those of a leave begun earlier, despite 'eventi verificatisi' on page 13. From signing day each leave day targets 100% rather than 90% of gross ordinary pay; subtract the whole INPS indemnity including the twelfths of the thirteenth and fourteenth months. At level 3 on EUR 1,770.37 and INPS EUR 1,652.35, a full month begun before signing gains EUR 118.02 compared with 90%.",
+              "transformation": "DECLARED READING in favour of the worker: paragraph 2 on page 20 is the transitional rule and dates the leave periods taken, including those of a leave begun earlier, despite 'eventi verificatisi' on page 13. From signing day each leave day targets 100% rather than 90% of gross ordinary pay; subtract the whole INPS indemnity including the twelfths of the thirteenth and fourteenth months. At level 3 on EUR 1,770.37 and INPS EUR 1,652.35, a full month from January 2027 on gains EUR 118.02 compared with 90%, also in a leave begun before the signing; the first three days of December 2026 stay at 90%.",
               "extraction": {
                 "method": "ai",
                 "model": "gpt-6-sol",
@@ -8539,6 +8544,30 @@
         ]
       },
       {
+        "id": "2026-12-28-ai-studi-no-absorption",
+        "date": "2026-12-28",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "Art. 141 bis c. 1, p. 16, found by the clause-by-clause check of the whole text; the pointers of two census rows corrected.",
+        "checked": [
+          "parameters.minimum_not_absorbed_from",
+          "coverage.notes.35",
+          "census.renewal_minimum_not_absorbed",
+          "census.renewal_tfr_istat_deadline"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "The tranches of the renewal reduced an absorbable superminimo: at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. They add to it, a reading in favour of the worker."
+        ]
+      },
+      {
         "id": "2026-12-28-ai-studi-corrected-notes",
         "date": "2026-12-28",
         "reviewer": "gpt-6-sol",
@@ -8581,6 +8610,91 @@
         ],
         "findings": [
           "The clause prorates leavers by twelfths with 15-day fractions; June 2028 to May 2029 is the first reference period. A June-to-December leaver settles this year's June onward, not the previous period again."
+        ]
+      },
+      {
+        "id": "2026-12-28-claude-sonnet-studi-renewal",
+        "date": "2026-12-28",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The values and notes of the renewal of 4 December 2026 compared with its 21 pages in four groups, the later ones on what was rewritten after the earlier; then every article of the text against the clause list. The list is of the names of the statements, fixed before each reading. The older rules (before 4 December 2026) are not on these pages and were not read here. Entry written at 20:59.",
+        "independence": "separate_model",
+        "checked": [
+          "census.renewal_bereavement_assembly",
+          "census.renewal_disability_protection",
+          "census.renewal_eeg_june",
+          "census.renewal_first_third_apprentices",
+          "census.renewal_funds_2027",
+          "census.renewal_ipca_unknown",
+          "census.renewal_maternity_full",
+          "census.renewal_minimi_2027_2028",
+          "census.renewal_nonpayment_63",
+          "census.renewal_ordinary_night",
+          "census.renewal_ordinary_sunday",
+          "census.renewal_overtime_weekday",
+          "census.renewal_sick_extra_ninety",
+          "census.renewal_tfr_istat_deadline",
+          "census.renewal_welfare_august",
+          "coverage.notes.27",
+          "coverage.notes.28",
+          "coverage.notes.29",
+          "coverage.notes.30",
+          "coverage.notes.31",
+          "coverage.notes.32",
+          "coverage.notes.33",
+          "coverage.notes.34",
+          "levels.base_salary",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "parameters.renewals",
+          "parameters.welfare_credit",
+          "work_rules.insured_absence.maternity",
+          "work_rules.sickness_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "apprenticeship",
+          "dual_apprenticeship",
+          "work_rules.time_supplements.overtime_bands[OT_DOMENICA_2026]",
+          "work_rules.time_supplements.overtime_bands[OT_NOTTURNO_DOMENICA_2026]",
+          "census.renewal_overtime_sunday",
+          "parameters.minimum_not_absorbed_from",
+          "coverage.notes.35",
+          "census.renewal_minimum_not_absorbed",
+          "work_rules.insured_absence.maternity.integration_rate_changes"
+        ],
+        "rechecks": [
+          "2026-12-28-ai-studi-minimi",
+          "2026-12-28-ai-studi-funds",
+          "2026-12-28-ai-studi-overtime",
+          "2026-12-28-ai-studi-ordinary-premiums",
+          "2026-12-28-ai-studi-sickness",
+          "2026-12-28-ai-studi-maternity",
+          "2026-12-28-ai-studi-ipca",
+          "2026-12-28-ai-studi-open-clauses",
+          "2026-12-28-ai-studi-census",
+          "2026-12-28-ai-studi-second-round",
+          "2026-12-28-ai-studi-eeg",
+          "2026-12-28-ai-studi-welfare",
+          "2026-12-28-ai-studi-disability-final",
+          "2026-12-28-ai-studi-sunday-overtime",
+          "2026-12-28-ai-studi-night-sunday",
+          "2026-12-28-ai-studi-no-absorption",
+          "2026-12-28-ai-studi-corrected-notes",
+          "2026-12-28-ai-studi-eeg-leavers"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf",
+            "sha256": "173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19"
+          }
+        ],
+        "findings": [
+          "CONTRADICTED, corrected after the reading: the maternity note still said nothing is due after the INPS indemnity (true under the 90% target; at 100% EUR 118.02 a month at level 3); the night overtime note still left the ordinary night work to the second level; the note on the absorption called the TEM the minimo alone, and its words now follow p. 16.",
+          "INCOMPLETE, corrected after the reading: the 30% of overtime covers Sundays as well as holidays; the 270 days cover the three letters of art. 120 c. 2; unpaid leave on 31 July excludes the welfare; the protection is for who is past the probation; the interest on a late TFR needs a delay not due to the worker; the assemblies are for units above 15 employees.",
+          "POINT RAISED, corrected: who left from June to December received no share of the guarantee element (EUR 52.50 at level 3 on 31 December).",
+          "CHOICE, the reading stays declared: night overtime on a Sunday at 50%; increases not absorbed by a superminimo; leave days dated from the signing; the insurer's twelfths of the extra months counted in the maternity indemnity, the other way being better for the worker; the calendar year of the sickness count as 365 rolling days; the 15% of the training hours on the pay of the phase.",
+          "NOT READ: a few words at the foot of p. 20 and the number of a law in art. 144; the 90% row of Table 4 was read on the OCR alone."
         ]
       }
     ],

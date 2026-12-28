@@ -1831,6 +1831,24 @@
       "links": {}
     },
     {
+      "id": "renewal_minimum_not_absorbed",
+      "institute": "base_salary",
+      "variant": "superminimo_keeps_the_increase",
+      "source": {
+        "document_id": "studi-professionali-renewal-2026-12-04",
+        "section": "Art. 141 bis c. 1"
+      },
+      "discriminant": "competence date, event date and employment facts",
+      "rule": "parameters.minimum_not_absorbed_from",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_studi_renewal_superminimo_text.py::test_the_new_tranches_leave_the_superminimo_whole[new-tranche]"
+      ],
+      "remediation": "Art. 141 bis c. 1, p. 16: 'non può essere oggetto di ... assorbimento con altri istituti retributivi': an absorbable superminimo keeps its amount through the tranches from March 2027 (EUR 70.35 a month at level 3). Declared reading.",
+      "links": {}
+    },
+    {
       "id": "renewal_nonpayment_63",
       "institute": "bilateral_funds",
       "variant": "non_adherent",

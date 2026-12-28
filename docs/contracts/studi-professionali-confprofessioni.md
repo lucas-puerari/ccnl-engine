@@ -10,7 +10,7 @@
 | **Workers** | 317,554 |
 | **Ruleset version** | `2026.2` |
 | **Readiness** | 🤖 Verified by AI |
-| **Clauses modelled** | 149 of 149 |
+| **Clauses modelled** | 151 of 151 |
 
 [← Contracts index](index.md)
 
@@ -41,7 +41,7 @@ Derived from the capability registry. The scenario features and the ones outside
 | Axis | Value | What it says |
 |---|---|---|
 | **Extraction method** | 🤖 AI-assisted | How the values were read from the sources |
-| **Rule provenance** | 59 verified / 35 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
+| **Rule provenance** | 60 verified / 35 derived / 0 assumed / 0 missing | Payable rules of the file by the evidence behind each value ([statuses](../trust/provenance.md#provenance-status)) |
 | **Readiness** | 🤖 Verified by AI | Who checked the values; a draft is not paid in `operational` mode ([levels](../trust/what-is-verified.md#the-three-levels)) |
 
 ## Freshness
@@ -127,8 +127,11 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-28 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
+| 2026-12-28 | claude-sonnet-5-6 (ai) | corrected |
 
 ??? note "Review 2026-10-13: claude-opus-5-5"
     **Scope:** Every payable rule of the file read again in the CCNL of 16 February 2024 (integrale definitivo, 78 pages) and in its April 2026 testo ufficiale for Allegato B, with the D.I. of 21 May 2024 and the INPS circulars for the solidarity fund.
@@ -557,6 +560,16 @@ formativo e dell’anzianità di servizio.
 
     - Sunday overtime takes 30% from signing; night Sunday overtime takes one premium, not two. Earlier rest-day band remains unchanged.
 
+??? note "Review 2026-12-28: claude-opus-5-6"
+    **Scope:** Night overtime on a Sunday moved from 30% to the 50% of the festive night, after the second reading showed the text open; the notes of the maternity ratei and of the serious illnesses reworded.
+
+    - Art. 95 names 'giorni festivi' and 'domeniche' side by side and leaves the 50% of the 'notturno festivo' as it was: EUR 15.62 an hour at level 3 on a Sunday night, EUR 13.54 under the other reading.
+
+??? note "Review 2026-12-28: claude-opus-5-6"
+    **Scope:** Art. 141 bis c. 1, p. 16, found by the clause-by-clause check of the whole text; the pointers of two census rows corrected.
+
+    - The tranches of the renewal reduced an absorbable superminimo: at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. They add to it, a reading in favour of the worker.
+
 ??? note "Review 2026-12-28: gpt-6-sol"
     **Scope:** At 20:27 CET compared redacted pages 3, 5-6, 12-15, 18-19 with revised notes and census rows; p. 5 and p. 14 final lines are cut; continuations were read in the OCR and confirmed on pp. 6 and 15.
 
@@ -566,6 +579,15 @@ formativo e dell’anzianità di servizio.
     **Scope:** At 20:31 CET compared redacted pages 1-2 art. 3 bis cc. 2-6 against the June-May window, partial months, offsets and first payment year; payment at termination remains a declared reading. Page 1 final lines are cut on the image; read their continuation in the OCR and confirmed on page 2.
 
     - The clause prorates leavers by twelfths with 15-day fractions; June 2028 to May 2029 is the first reference period. A June-to-December leaver settles this year's June onward, not the previous period again.
+
+??? note "Review 2026-12-28: claude-sonnet-5-6"
+    **Scope:** The values and notes of the renewal of 4 December 2026 compared with its 21 pages in four groups, the later ones on what was rewritten after the earlier; then every article of the text against the clause list. The list is of the names of the statements, fixed before each reading. The older rules (before 4 December 2026) are not on these pages and were not read here. Entry written at 20:59.
+
+    - CONTRADICTED, corrected after the reading: the maternity note still said nothing is due after the INPS indemnity (true under the 90% target; at 100% EUR 118.02 a month at level 3); the night overtime note still left the ordinary night work to the second level; the note on the absorption called the TEM the minimo alone, and its words now follow p. 16.
+    - INCOMPLETE, corrected after the reading: the 30% of overtime covers Sundays as well as holidays; the 270 days cover the three letters of art. 120 c. 2; unpaid leave on 31 July excludes the welfare; the protection is for who is past the probation; the interest on a late TFR needs a delay not due to the worker; the assemblies are for units above 15 employees.
+    - POINT RAISED, corrected: who left from June to December received no share of the guarantee element (EUR 52.50 at level 3 on 31 December).
+    - CHOICE, the reading stays declared: night overtime on a Sunday at 50%; increases not absorbed by a superminimo; leave days dated from the signing; the insurer's twelfths of the extra months counted in the maternity indemnity, the other way being better for the worker; the calendar year of the sickness count as 365 rolling days; the 15% of the training hours on the pay of the phase.
+    - NOT READ: a few words at the foot of p. 20 and the number of a law in art. 144; the 90% row of Table 4 was read on the OCR alone.
 
 ## Salary table
 
@@ -742,13 +764,15 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     Art. 3 bis, pp. 1-2: the elemento economico di garanzia of EUR 100, 90 or 80 by level is paid in June from 2029 for the months from June to May, a part of a month of 15 days or more counting whole, in proportion for a part time, less the second-level pay of the same months.
     
-    Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. From 4 December 2026 art. 120 c. 2 also protects for 270 days a serious chronic, degenerative or worsening illness needing documented continuous or life-saving therapy (a), an illness certified under the safeguard clause (b), and certified intensive-support disability without direct attribution (c): the caller marks these with SicknessEpisode.serious_illness. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days, which need direct attribution; job protection is for workers not on probation (non in prova). Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
+    Certified illness directly attributable to an intensive-support disability keeps the job for 360 days, with employer integration to 100% only through day 300; days 301-360 have no employer top-up. From 4 December 2026 art. 120 c. 2 also protects for 270 days the listed illnesses, transplants and any other illness of particular gravity ('anche di natura cronica, degenerativa o ingravescente') needing documented continuous or life-saving therapy (a), an illness certified under the safeguard clause (b), and certified intensive-support disability without direct attribution (c): the caller marks these with SicknessEpisode.serious_illness. A generic certified-disability role alone does not qualify for the 360 protected or 300 paid days, which need direct attribution; job protection is for workers not on probation (non in prova). Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
     
     Art. 149, p. 18: "comunque non oltre 30 giorni dalla pubblicazione, da parte dell’ISTAT, dell’indice dei prezzi al consumo per le famiglie di operai e impiegati relativo al mese di cessazione del rapporto di lavoro"; "un interesse del 2% (due per cento) superiore al tasso ufficiale di riferimento". The index publication day is external and not specified in the contract. Old termination-day interest trigger must not be used as if it were the new trigger. From 4 December 2026 interest is due only if the delay is not attributable to the worker ('non imputabili al lavoratore'). Without a stated publication date, flag the unsettled late-interest calculation as a notice, not an ordinary run blocker.
     
     Paid leave from signing: three working days for bereavement through the third degree of kinship or affinity, within seven days and for up to two events per calendar year. Art. 109 confirms that the exam days as well as the two working days before an exam are paid; from 4 December 2026 paid assemblies gain one annual hour for prevention and Annex C has 12 annual paid hours in units normally employing more than 15 people, even for meetings outside working hours. These paid days/hours leave monthly salary whole for absences during working hours; the run does not enforce the caps or add pay for a meeting outside working hours. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
     
     The old 70% serious-illness band applies through 3 December 2026 and the 100% band from signing day. The month rule keeps earlier dated serious bands for each sick day. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
+    
+    DECLARED READING, art. 141 bis c. 1, p. 16: 'Il TEM non può essere oggetto di compensazione, sostituzione o assorbimento con altri istituti retributivi né con strumenti di welfare'. The TEM is made of the minimi tabellari, with the contingenza and the EDR inside, 'e del valore medio degli scatti di anzianità': the increases of the minimi from 4 December 2026 on (first tranche 1 March 2027) add to an absorbable superminimo and do not reduce it; at level 3 EUR 70.35 a month from March 2027, EUR 201.00 at the end. The increases before that day keep absorbing. The other reading lets the superminimo shrink, because the individual agreement says so and the TEM itself is not cut. Source: https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf sha256 173f934ef310769c4e87e050f3aec648534266de08d313febefbf22f93f20b19.
     
 
 ## Raw data

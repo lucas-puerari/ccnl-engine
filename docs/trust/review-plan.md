@@ -8,7 +8,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 
 | Group | CCNLs | Workers | Weak | Derived | Verified | Aggregator | Anchor |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 697 | 2980 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 326 | 424 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1264 | 4581 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
@@ -32,7 +32,7 @@ Groups are ordered by the workers they cover, then by their weak (`assumed` or `
 | [`cooperative-sociali`](../contracts/cooperative-sociali.md) | 370 134 | ai_verified | 0 | 59 | 80 | party or official | maintainer | 2027-01-31 |
 | [`multiservizi-anip`](../contracts/multiservizi-anip.md) | 368 373 | draft | 0 | 16 | 143 | party or official | none | none |
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | 368 373 | ai_verified | 0 | 24 | 173 | party or official | maintainer | 2027-04-30 |
-| [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | ai_verified | 0 | 35 | 59 | party or official | maintainer | 2027-04-30 |
+| [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | ai_verified | 0 | 35 | 60 | party or official | maintainer | 2027-04-30 |
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | ai_verified | 0 | 11 | 110 | party or official | maintainer | 2027-04-01 |
 | [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (anchor) | 146 397 | draft | 0 | 2 | 73 | party or official | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | ai_verified | 0 | 1 | 71 | party or official | maintainer | 2027-02-28 |

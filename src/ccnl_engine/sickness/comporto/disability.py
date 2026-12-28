@@ -108,3 +108,31 @@ class DisabilityExtension(BaseModel):
         return [b for b in self.bands if b.seniority_months_from <= months][
             -1
         ].extra_days
+
+    def protected_on(self, day: date, *, certified: bool) -> int:
+        """Return the days a certified episode keeps the job for on ``day``.
+
+        Returns:
+            ``protected_days``; zero without them, for an episode not
+            ``certified`` and before ``valid_from``.
+        """
+        if not certified or day < self.valid_from:
+            return 0
+        return self.protected_days or 0
+
+    def certified_share(self, count: int, ordinary: int) -> Decimal | None:
+        """Return the integration target of a day of a certified episode.
+
+        Args:
+            count: Number of the day among those the comporto counts.
+            ordinary: Last day of the ordinary comporto.
+
+        Returns:
+            ``rate`` to the last paid day, zero to the last protected one;
+            ``None`` for a day the ordinary comporto covers or past both.
+        """
+        if self.paid_days is None or self.protected_days is None:
+            return None
+        if not ordinary < count <= self.protected_days:
+            return None
+        return self.rate if count <= self.paid_days else Decimal(0)

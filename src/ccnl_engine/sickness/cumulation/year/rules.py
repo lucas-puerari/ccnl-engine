@@ -283,45 +283,17 @@ class YearTreatment:
             window), and its rates, none past the integration cap of the year.
         """
         count = count_day(self, index, day, self.chain)
-        window = self.window
-        rule = self.rules.disability_extension
-        qualified = (
-            rule is not None
-            and rule.protected_days is not None
-            and self.episode.intensive_support_disability_illness is True
-            and day >= rule.valid_from
-        )
-        protected = rule.protected_days if qualified and rule is not None else None
-        limit = max(self.limit, protected) if protected is not None else self.limit
-        beyond = count > limit
-        if window is not None:
-            most = self.limit_of(window)
-            if protected is not None:
-                most = max(most, protected)
-            summed = self.window_days(window, day) > most
-            # One number over the days counted back: the window alone ends the
-            # job, not the relapses of an illness spread over a longer time.
-            alone = window.window_days is not None and most == limit
-            beyond = summed or (beyond and not alone)
+        beyond = self._beyond(day, count)
         serious = event_rate(self, index, day)
         serious = serious_rate(self, day, count) if serious is None else serious
-        paid_count = self.window_days(window, day) if window is not None else count
-        ordinary = self.limit_of(window) if window is not None else self.limit
-        employer_unpaid = False
-        if (
-            protected is not None
-            and rule is not None
-            and rule.paid_days is not None
-            and ordinary < paid_count <= protected
-        ):
-            employer_unpaid = paid_count > rule.paid_days
-            serious = Decimal(0) if employer_unpaid else rule.rate
+        certified = self._certified_share(day, count)
+        serious = serious if certified is None else certified
         vertical = vertical_beyond(self, day)
         treatment = CcnlDay(
             beyond_comporto=beyond if vertical is None else vertical,
             rate=self.target_rate(index) if serious is None else serious,
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
-            employer_unpaid=employer_unpaid,
+            employer_unpaid=certified is not None and not certified,
         )
         last = last_period(self.rules, self._months, index, treatment)
         if self.rules.excluded_treatment_days and day in (
@@ -330,6 +302,36 @@ class YearTreatment:
             return last  # a treatment day is out of the days of the year too
         episodes = (*self.earlier, self.episode)
         return year_capped(self.rules, lambda: self.year_days(day), last, episodes, day)
+
+    def _protected(self, day: date) -> int:
+        rule = self.rules.disability_extension
+        certified = self.episode.intensive_support_disability_illness is True
+        return 0 if rule is None else rule.protected_on(day, certified=certified)
+
+    def _beyond(self, day: date, count: int) -> bool:
+        """Return whether ``day``, the ``count``-th, is past a comporto.
+
+        Returns:
+            One number over the days counted back: the window alone ends the
+            job, not the relapses of an illness spread over a longer time.
+        """
+        window, protected = self.window, self._protected(day)
+        limit = max(self.limit, protected)
+        if window is None:
+            return count > limit
+        most = max(self.limit_of(window), protected)
+        alone = window.window_days is not None and most == limit
+        return self.window_days(window, day) > most or (count > limit and not alone)
+
+    def _certified_share(self, day: date, count: int) -> Decimal | None:
+        rule, window = self.rules.disability_extension, self.window
+        if rule is None or not self._protected(day):
+            return None
+        if window is None:
+            return rule.certified_share(count, self.limit)
+        return rule.certified_share(
+            self.window_days(window, day), self.limit_of(window)
+        )
 
     @cached_property
     def chain(self) -> tuple[SicknessEpisode, ...]:
