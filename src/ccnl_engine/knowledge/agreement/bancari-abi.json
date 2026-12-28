@@ -161,6 +161,10 @@
       {
         "kind": "info",
         "text": "WARNING, preserved legacy claims are not zero: signed coordinated art. 87(6) p. 216, art. 90(5) pp. 219-220 and art. 94 transitory rule p. 228, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: 'continueranno a trovare applicazione, limitatamente alle lavoratrici/lavoratori in servizio alla data del 1° novembre 1999, i corrispondenti trattamenti previsti dagli artt. 132 e 89'; 'continua ad applicarsi, in luogo del presente articolo, l'art. 45 del predetto ccnl'; 'Per i passaggi dal 2° al 3° livello ... avvenuti fino al 31 dicembre 2007, resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'. Transformation: these cohorts' old notice, TFR basis and vested promotion amount must be stated and settled by the employer under the predecessor agreement; the signed current text does not print their amounts or the old TFR component list. The ordinary 2026 notice/TFR calculation is not a substitute for this legacy settlement."
+      },
+      {
+        "kind": "info",
+        "text": "Signed coordinated art. 97(3) PDF p. 233 and art. 119(6-7) p. 281, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747, sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76: \"il quadro direttivo beneficerà di un’erogazione commisurata a tante diarie per quanti sono i residui giorni di preavviso non fruito\"; \"Alla lavoratrice/lavoratore trasferito spetta inoltre un contributo pari alla differenza tra l’ultimo canone di locazione ... ed il primo canone di locazione ... che l’interessato pagherà in quella nuova\". Transformation: employer states QD short-notice payable BonusEvent.amount after determining missing calendar days and the destination rate; first-year positive rent difference is another BonusEvent.amount after checking documented leases. For 10 missing days at EUR 147.03 QD daily the payment is EUR 1470.30; EUR 1500 minus EUR 1200 rent pays EUR 300 in an eligible first-year month. Neither five-year expiry/third-year prorating nor residence and housing eligibility is mechanically enforced."
       }
     ]
   },
@@ -15323,7 +15327,7 @@
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
     "verification_status": "unverified",
-    "source_hash": "79e0bb3961db48a60decb8e0644c5b11ebb90448b721ff8998bc56c4e0c60221",
+    "source_hash": "e0adc924a2b2ea94fbce71a4ea75cfe06eaaec85ceedf101cada68bcf869db98",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17191,11 +17195,11 @@
             "published_on": "2025-07-14",
             "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
           },
-          "page": "306",
-          "section": "Allegato n. 7, Missioni e diarie, centri fino a 200.000",
-          "quote": "200.000 133,665 79,40 62,75"
+          "page": "281, 306",
+          "section": "Art. 119 c. 5(1)-(2); annex 7",
+          "quote": "la diaria nella misura prevista nell’allegato n. 7 per il tempo strettamente necessario al trasloco con un minimo di 3 giorni. la diaria nella misura prevista nell’allegato n. 7 per il tempo strettamente necessario per la sistemazione nella nuova residenza con un minimo di 15 giorni ed un massimo normalmente di 30 giorni, più tante diarie — nella misura del 60% - quante sono le persone di famiglia trasferite 200.000 133,665 79,40 62,75"
         },
-        "transformation": "Annex 7 p. 306: in towns up to 200,000 inhabitants the daily third-area allowance is EUR 79.40, unified-area EUR 62.75 and quadro EUR 133.665 (stored as EUR 133.66 pending rounding). The caller must state the agreed daily amount for larger towns and conditions in art. 78; no unconditional payment is owed without a mission event.",
+        "transformation": "Annex 7 p. 306: in towns up to 200,000 inhabitants the daily third-area allowance is EUR 79.40, unified-area EUR 62.75 and quadro EUR 133.665 (stored as EUR 133.66 pending rounding). The caller must state the agreed daily amount for larger towns and conditions in art. 78; no unconditional payment is owed without a mission event. For a relocation, the employer states actual days (minimum three if alone, minimum fifteen and normally maximum thirty with family), the moving dependants and eligible residence change; each family member adds 60% of the daily annex 7 allowance. The caller must enforce the min/max since this daily rule cannot infer duration. For small-town 3A1, three days pay EUR 238.20, fifteen with one dependant pay EUR 1905.60.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -17229,7 +17233,8 @@
             "impiegato"
           ]
         }
-      }
+      },
+      "relocation_child_share": "0.6"
     },
     "notice": {
       "bands": [
@@ -20605,6 +20610,34 @@
           "25 April 2027 on Sunday pays EUR 99.03 extra at 3A1 unless employer and worker agree to an alternative paid day. Prior on_rest_day=false with hourly-based daily method paid zero. The signed list is only 25 April, 1 May and 2 June."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-28-gpt-6-sol-relocation",
+        "date": "2026-12-28",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "checked": [
+          "work_rules.travel_allowance",
+          "coverage.notes.24",
+          "census.relocation_allowance_area_family",
+          "census.relocation_allowance_area_settlement_diaria",
+          "census.relocation_allowance_area_single",
+          "census.relocation_allowance_area_rent_difference",
+          "census.relocation_allowance_quadri_short_notice",
+          "census.relocation_allowance_short_notice_quadri"
+        ],
+        "scope": "Compared signed coordinated arts. 97(3), 119(5-7) and annex 7, PDF pp. 233, 280-281, 306 on 2026-12-28T16:05:46+01:00.",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+            "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+          }
+        ],
+        "findings": [
+          "3A1 alone 3 x EUR 79.40 = EUR 238.20; with one moving child fifteen days x EUR 79.40 x 1.6 = EUR 1905.60. Employer states eligible days and non-child family members via TravelAllowanceEvent.daily_amount. QD1 ten unserved notice days at the printed EUR 147.03 town rate pay EUR 1470.30 through BonusEvent.amount. First-year documented rent EUR 1500 minus EUR 1200 pays EUR 300 through BonusEvent.amount. Limits and residence documentation remain employer-certified."
+        ],
+        "outcome": "flagged"
       }
     ]
   }

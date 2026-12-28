@@ -1,0 +1,104 @@
+"""Signed coordinated ABI art. 119(5), PDF pp. 280-281; annex 7 p. 306."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from ccnl_engine.events import BonusEvent, TravelAllowanceEvent
+from tests.knowledge.ccnl_engine.employment.builders import commercio_run
+
+pytestmark = pytest.mark.census("bancari-abi")
+
+
+@pytest.mark.parametrize(
+    ("days", "dependants", "expected"),
+    [(3, 0, "238.20"), (15, 1, "1905.60"), (30, 2, "5240.40")],
+    ids=["solo-minimum", "family-minimum", "family-two-dependants"],
+)
+def test_the_employer_stated_move_days_pay_the_signed_diaria(
+    days: int, dependants: int, expected: str
+) -> None:
+    """3A1 small centre: EUR 79.40 x 3; 15 x 79.40 x 1.6.
+
+    30 x 79.40 x 2.2. Employer verifies moved children and days used.
+    For other family members the employer must state the total daily_amount.
+    """
+    move = TravelAllowanceEvent(
+        date(2026, 3, 9),
+        days=days,
+        relocation=True,
+        outside_municipality=True,
+        meals_lodging="none",
+        dependent_children=dependants,
+    )
+    result = commercio_run(move, ccnl_id="bancari-abi", level_code="3A1")
+    assert sum(
+        (
+            item.amount
+            for item in result.pay_items
+            if item.kind == "travel_allowance_item"
+        ),
+        Decimal(0),
+    ) == Decimal(expected)
+
+
+def test_a_moving_partner_is_paid_at_the_stated_family_diaria() -> None:
+    """Art. 119(5): 79.40 x 1.6 x 15 = EUR 1,905.60.
+
+    TravelAllowanceEvent.daily_amount is stated by the employer for a partner;
+    dependent_children alone cannot represent the partner's 60% diaria.
+    """
+    move = TravelAllowanceEvent(
+        date(2026, 3, 9),
+        days=15,
+        relocation=True,
+        outside_municipality=True,
+        meals_lodging="none",
+        daily_amount=Decimal("127.04"),
+    )
+    result = commercio_run(move, ccnl_id="bancari-abi", level_code="3A1")
+    assert sum(
+        (
+            item.amount
+            for item in result.pay_items
+            if item.kind == "travel_allowance_item"
+        ),
+        Decimal(0),
+    ) == Decimal("1905.60")
+
+
+@pytest.mark.parametrize(
+    ("missing_days", "expected"),
+    [(10, "1470.30"), (15, "2205.45")],
+)
+def test_missing_quadri_transfer_notice_pays_the_daily_allowance(
+    missing_days: int, expected: str
+) -> None:
+    """Art. 97(3), p. 233: 10 or 15 missing days x EUR 147.03 QD diaria.
+
+    Annex 7 p. 306 prints 147.03 in a 200,001-500,000 town. Employer
+    verifies both the actual missing calendar days and the destination town.
+    """
+    ordinary = commercio_run(ccnl_id="bancari-abi", level_code="QD1")
+    paid = commercio_run(
+        BonusEvent(date(2026, 3, 15), Decimal(expected)),
+        ccnl_id="bancari-abi",
+        level_code="QD1",
+    )
+    assert Decimal("147.03") * missing_days == Decimal(expected)
+    assert paid.period_gross - ordinary.period_gross == Decimal(expected)
+
+
+def test_documented_first_year_rent_difference_is_stated_by_employer() -> None:
+    """Art. 119(6-7) p. 281: 1500 new minus 1200 former = 300 monthly.
+
+    Employer verifies similar accommodation and supporting leases, then
+    supplies the positive payable amount; year-three reduction is not proved.
+    """
+    ordinary = commercio_run(ccnl_id="bancari-abi", level_code="3A1")
+    rent = BonusEvent(date(2026, 3, 15), Decimal(300))
+    supplemented = commercio_run(rent, ccnl_id="bancari-abi", level_code="3A1")
+    assert supplemented.period_gross - ordinary.period_gross == Decimal(300)

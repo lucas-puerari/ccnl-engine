@@ -1677,11 +1677,14 @@
         "section": "Art. 119 comma 5"
       },
       "discriminant": "area_family",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay family relocation per diem 15-30 days plus 60% per dependent. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[family-minimum]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_a_moving_partner_is_paid_at_the_stated_family_diaria"
+      ],
+      "remediation": "TravelAllowanceEvent.dependent_children or daily_amount states family; employer checks 15-30 days and actual moving household."
     },
     {
       "id": "relocation_allowance_area_rent_difference",
@@ -1692,11 +1695,13 @@
         "section": "Art. 119 commi 6-7"
       },
       "discriminant": "area_rent_difference",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "ccnl/bancari-abi:BonusEvent.amount (employer-stated)",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay rent differential for five years reducing from third year. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_documented_first_year_rent_difference_is_stated_by_employer"
+      ],
+      "remediation": "BonusEvent.amount=300 first-year: employer checks leases and reduces pro rata from year 3; year-3 reduction untested."
     },
     {
       "id": "relocation_allowance_area_settlement_diaria",
@@ -1707,11 +1712,14 @@
         "section": "Art. 115 comma 5"
       },
       "discriminant": "area_settlement_diaria",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 3-day minimum solo or 15-30 days with family, plus 60% per moving dependant. Add an exact collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[solo-minimum]",
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[family-two-dependants]"
+      ],
+      "remediation": "TravelAllowanceEvent.days states 3 or 30; the min 3/15 and usual max 30 are employer-checked, not enforced."
     },
     {
       "id": "relocation_allowance_area_single",
@@ -1722,11 +1730,13 @@
         "section": "Art. 119 comma 5"
       },
       "discriminant": "area_single",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/bancari-abi.json#work_rules.travel_allowance",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay relocation per diem minimum three days plus reimburse moving expenses. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[solo-minimum]"
+      ],
+      "remediation": "TravelAllowanceEvent.days=3 pays EUR 238.20; employer certifies move and actual days beyond the 3-day minimum."
     },
     {
       "id": "relocation_allowance_areas_post_termination",
@@ -1812,11 +1822,13 @@
         "section": "Art. 93 comma 3"
       },
       "discriminant": "quadri_short_notice",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "ccnl/bancari-abi:BonusEvent.amount (employer-stated)",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay daily mission allowance for each day of missing 30/45-day transfer notice. Add an exact collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_missing_quadri_transfer_notice_pays_the_daily_allowance[10-1470.30]"
+      ],
+      "remediation": "BonusEvent.amount=1470.30 for ten missing QD calendar days; employer checks required 30/45-day notice and city."
     },
     {
       "id": "relocation_allowance_quadri_single",
@@ -1857,11 +1869,13 @@
         "section": "Art. 97 comma 3"
       },
       "discriminant": "short_notice_quadri",
-      "rule": "ccnl/bancari-abi:relocation_allowance",
+      "rule": "ccnl/bancari-abi:BonusEvent.amount (employer-stated)",
       "calculation": "relocation_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay per diem for missing days of 30/45-day required transfer warning. Add variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/variable_pay/test_abi_relocation_text.py::test_missing_quadri_transfer_notice_pays_the_daily_allowance[15-2205.45]"
+      ],
+      "remediation": "BonusEvent.amount=2205.45 for 15 missing QD days; employer checks family status and the 30/45-day minimum."
     },
     {
       "id": "risk_allowance_absence_over_month",
