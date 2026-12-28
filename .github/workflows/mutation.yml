@@ -122,7 +122,7 @@ jobs:
           retention-days: 90
 
   # A pull request runs every mutant of the modules it changes, dealt in turn
-  # among up to six shards; one job then puts their results together, refuses
+  # among up to twelve shards; one job then puts their results together, refuses
   # a mutant that did not run exactly once, and scores each module.
   mutation-diff-select:
     name: Select the changed modules
@@ -195,6 +195,8 @@ jobs:
         run: |
           GLOBS=$(uv run python scripts/quality/mutation/check.py \
             --changed-since "origin/$BASE_REF" --shard "$SHARD" --print-globs)
+          uv run python scripts/quality/mutation/check.py \
+            --changed-since "origin/$BASE_REF" --narrow-config
           uv run mutmut run $GLOBS
 
       - name: Gather the results of its modules
