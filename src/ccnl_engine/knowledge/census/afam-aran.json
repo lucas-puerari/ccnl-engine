@@ -196,9 +196,11 @@
       "discriminant": "afam_all_levels_2025_2027",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "2025-2027 D2 values are encoded monthly plus seniority differences; reconcile each annual amount (including rounding) and add collected AFAM 2026/2027 level/band tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_d2_first_and_last_bands[0-2026-OPERATORE-18285.99-18620.19-23601.35-24032.63]"
+      ],
+      "remediation": "Art. 16 p. 11 and D2 pp. 29-30, \"Nuova retribuzione tabellare annua\": pays the twelve-month salary and service-band difference."
     },
     {
       "id": "base_salary_afam_lab_technicians",
@@ -211,9 +213,11 @@
       "discriminant": "afam_lab_technicians",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 163."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_specialists_receive_the_corresponding_staff_salary[tecnico_laboratorio-FUNZIONARIO-23515.01]"
+      ],
+      "remediation": "Art. 163(1,3) p. 193, \"Area dei Funzionari\" and \"stesso trattamento ... economico\": pays functionary tabellare."
     },
     {
       "id": "base_salary_afam_life_models",
@@ -226,9 +230,11 @@
       "discriminant": "afam_life_models",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 162."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_specialists_receive_the_corresponding_staff_salary[modello_vivente-ASSISTENTE-20382.19]"
+      ],
+      "remediation": "Art. 162(1,2) p. 192, \"Area degli Assistenti\" and \"stesso trattamento ... economico\": pays assistant tabellare."
     },
     {
       "id": "base_salary_afam_staff_2021",
@@ -241,9 +247,9 @@
       "discriminant": "afam_staff_2021",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B4."
+      "remediation": "Tabella B4 pp. 241-242, \"Nuova retribuzione tabellare annua\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_staff_equalisation_embedded",
@@ -256,9 +262,9 @@
       "discriminant": "afam_staff_equalisation_embedded",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C4."
+      "remediation": "Tabella C4 pp. 247-248, \"Conglobamento dell'Elemento perequativo nello stipendio tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_staff_historical",
@@ -271,9 +277,9 @@
       "discriminant": "afam_staff_historical",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella A4."
+      "remediation": "Tabella A4 pp. 234-235, \"Incrementi mensili della retribuzione tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_teachers_2021",
@@ -286,9 +292,9 @@
       "discriminant": "afam_teachers_2021",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella B4."
+      "remediation": "Tabella B4 pp. 241-242, \"Nuova retribuzione tabellare annua\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_teachers_equalisation_embedded",
@@ -301,9 +307,9 @@
       "discriminant": "afam_teachers_equalisation_embedded",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella C4."
+      "remediation": "Tabella C4 pp. 247-248, \"Conglobamento dell'Elemento perequativo nello stipendio tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_afam_teachers_historical",
@@ -316,9 +322,9 @@
       "discriminant": "afam_teachers_historical",
       "rule": "ccnl/afam-aran:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Tabella A4."
+      "remediation": "Tabella A4 pp. 234-235, \"Incrementi mensili della retribuzione tabellare\": replaced by 2025-2027 D2 effective 1 January 2025; no computed month uses the historical table."
     },
     {
       "id": "base_salary_researcher_2024",
@@ -346,9 +352,11 @@
       "discriminant": "afam_local",
       "rule": "ccnl/afam-aran:bonus",
       "calculation": "bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 149."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_afam_base_salary_text.py::test_institutional_accessory_compensation_is_a_caller_fact"
+      ],
+      "remediation": "Art. 149(3)(b1-b2) p. 176, \"fondo d’istituto\" and \"compensi accessori\": pays the institutional amount supplied as an individual element."
     },
     {
       "id": "child_sickness_leave_thirty_days_each_age_year",
