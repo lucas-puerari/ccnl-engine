@@ -1647,9 +1647,11 @@
       "discriminant": "school_ata_recovery_cashout",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_school_ata_recovery_cashout established in the school-only bundle/engine. Implement Art. 54 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_ata_unrecovered_authorized_hours_paid_in_cash"
+      ],
+      "remediation": "Art. 54 cc. 3-5 p. 55: \"le stesse devono comunque essere retribuite\"; approved, unrecovered ATA hours pay at E1.7 EUR 15.95/hour."
     },
     {
       "id": "overtime_school_teacher_activity_rates",
@@ -1662,9 +1664,13 @@
       "discriminant": "school_teacher_activity_rates",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate encodes 55.00/38.50/19.25 EUR/hour (teacher activities); engine reads this field. Verify every applicable cell against Tabella E1.6, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for overtime_school_teacher_activity_rates; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
+      ],
+      "remediation": "Tabella E1.6 p. 255: \"€ 55,00\" for recovery, EUR 38.50 for teaching and EUR 19.25 for non-teaching; the activity selects the hourly band."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1694,9 +1700,11 @@
       "discriminant": "teacher_excess_hours",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_teacher_excess_hours established in the school-only bundle/engine. Implement Art. 45 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]"
+      ],
+      "remediation": "Art. 45 p. 65: \"ore eccedenti d’insegnamento\" retain existing rules; approved additional teaching pays EUR 38.50/hour under E1.6."
     },
     {
       "id": "overtime_teacher_extra_activities",
@@ -1709,9 +1717,13 @@
       "discriminant": "teacher_extra_activities",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_teacher_extra_activities established in the school-only bundle/engine. Implement Art. 43 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
+      ],
+      "remediation": "Art. 43 c. 12 p. 63: \"retribuite, purché autorizzate\"; approved hours beyond obligations use E1.6 activity bands."
     },
     {
       "id": "overtime_teacher_rates",
@@ -1724,9 +1736,13 @@
       "discriminant": "teacher_rates",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.time_supplements.overtime_bands[9:12].rate encodes 55.00/38.50/19.25 EUR/hour (teacher activities); engine reads this field. Verify every applicable cell against Art. 80, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for overtime_teacher_rates; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[corso_recupero-110.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[insegnamento_aggiuntivo-77.00]",
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_authorized_teacher_activities_from_table_e16[non_insegnamento_aggiuntivo-38.50]"
+      ],
+      "remediation": "Art. 80 c. 1 p. 94: \"nuovi valori orari di cui all’allegata tabella E1.6\"; three teacher activity rates apply from 2024."
     },
     {
       "id": "overtime_teacher_sports",
@@ -1739,9 +1755,11 @@
       "discriminant": "teacher_sports",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_teacher_sports established in the school-only bundle/engine. Implement Art. 78 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_school_sports_project_amount_supplied_by_school"
+      ],
+      "remediation": "Art. 78 c. 7(b) p. 92: \"avviamento alla pratica sportiva\"; the school-approved project lump sum is paid as a caller award (2007 Art. 87 c. 2 p. 76)."
     },
     {
       "id": "overtime_teacher_substitute",
@@ -1754,9 +1772,11 @@
       "discriminant": "teacher_substitute",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_teacher_substitute established in the school-only bundle/engine. Implement Art. 78 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_substitute_award_paid_from_school_fund"
+      ],
+      "remediation": "Art. 78 c. 7(e) p. 92: \"sostituzione dei colleghi assenti\"; the approved school-fund award is paid from the caller event, without assuming a rate."
     },
     {
       "id": "overtime_teacher_tutor_training",
@@ -1769,9 +1789,11 @@
       "discriminant": "teacher_tutor_training",
       "rule": "ccnl/istruzione-ricerca-aran:overtime",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for overtime_teacher_tutor_training established in the school-only bundle/engine. Implement Art. 43 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/working_time/test_istruzione_school_overtime_clauses_text.py::test_tutor_training_lump_sum_supplied_by_school"
+      ],
+      "remediation": "2007 Art. 43 c. 4 pp. 45-46: \"anche con modalità forfetaria\"; an agreed tutor lump sum is paid from the caller award."
     },
     {
       "id": "paid_leave_overseas_bereavement_site_full",
@@ -1786,7 +1808,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_leave_overseas_bereavement_site_full established in the school-only bundle/engine. Implement Art. 124 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "2007 Art. 124 p. 104: \"per intero\"; up to EUR assigned personal allowance/month at stake. Overseas allowance and bereavement linkage are absent."
     },
     {
       "id": "paid_leave_overseas_personal_site_half",
@@ -1801,7 +1823,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for paid_leave_overseas_personal_site_half established in the school-only bundle/engine. Implement Art. 124 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "2007 Art. 124 p. 104: \"misura del 50%\"; up to EUR half assigned personal allowance/month at stake. Overseas allowance leave proration is absent."
     },
     {
       "id": "paid_leave_school_abroad_site_allowance",
