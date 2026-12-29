@@ -12,6 +12,7 @@ from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.compensation.sunday_holiday.coincidence import patron_day
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.category.models import WorkerCategory
+from ccnl_engine.employment.rest_day.models import RestDays
 from ccnl_engine.period.repositories import BundledKnowledgeRepository
 from ccnl_engine.period.services import (
     bundled_policies,
@@ -69,5 +70,5 @@ def test_patron_day_triggers(patron: str, expected: date | None) -> None:
     assert clause is not None
     holidays = BundledKnowledgeRepository().load_national_holidays().holidays
     dated = [(h, h.on(2026)) for h in holidays]
-    got = patron_day(clause.sunday_holidays, patron, 2026, dated, rest_day=6)
+    got = patron_day(clause.sunday_holidays, patron, 2026, dated, rest_day=RestDays(6))
     assert got == expected
