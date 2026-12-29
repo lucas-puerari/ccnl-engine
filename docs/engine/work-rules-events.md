@@ -91,7 +91,7 @@ Altre condizioni della fascia:
 | `tfr_base` | Determina se l'indennità entra nel TFR, prevalendo sul valore CCNL (Metalmeccanico artigianato art. 67: solo impiegati). |
 | `apprentice_end_days`, `apprentice_end_by_level` | Alla fine dell'apprendistato il preavviso inizia il giorno dopo la formazione: durata espressa dal CCNL oppure fascia ordinaria del livello (allegato ANCE). |
 | `fixed_term_resignation`, `within_term` | Per dimissioni anticipate da un tempo determinato, limita il debito alla scadenza (Alimentari PMI art. 58); senza `FixedTerm.term_ends_on` compare `notice_term_unknown`. |
-| `fixed_term_contract_notice` | Il preavviso del contratto a termine usa `EmploymentPeriod.hired_on` e `FixedTerm.term_ends_on` per contare i giorni pattuiti; se manca la scadenza compare `notice_contract_end_unknown`. |
+| `fixed_term_contract_notice` | Il preavviso del contratto a termine usa `EmploymentPeriod.started_on` e `FixedTerm.term_ends_on` per contare i giorni pattuiti; se manca una delle due date compare `notice_contract_start_unknown` o `notice_contract_end_unknown`. |
 
 Sono esempi: 125 CCNL hanno regole nelle rispettive pagine. Senza regola, `NoticeIndemnityEvent` genera `incomplete` con `notice_rule_missing`.
 

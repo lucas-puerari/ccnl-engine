@@ -23,6 +23,6 @@ Il congedo straordinario è fissato dalla legge e non richiede una clausola. L'u
 
 Le giornate all'80% o al 30% si calcolano sulla paga fissa. Se `parental_base_pay` è maggiore, `public_leave_statutory_floor` mostra la possibile differenza dell'indennità di legge. Senza clausola il motore non registra paga e segnala `incomplete` con `public_leave_clause_unread`: accade per congedo parentale e malattia del figlio nelle Forze di polizia.
 
-Per il congedo parentale a ore, `parental_hourly.daily_quota_hours` valorizza ogni giorno convenzionale con la quota giornaliera quando il contratto stabilisce sei ore per giorno, senza usare il rateo della tredicesima dello straordinario.
+Per il congedo parentale a ore, `parental_hourly.daily_quota_hours` trattiene la quota giornaliera (un trentesimo del mese) per la parte di giornata non lavorata, invece della paga oraria dello straordinario. Le sei ore per giorno del contratto servono solo a contare i giorni di congedo usati.
 
 Per le ore di congedo serve la base oraria contrattuale. Se sono pagate interamente, non cambiano la paga mensile: anche senza base verificata il periodo resta pagabile, non registra una voce, avvisa con `public_leave_hours_paid_whole` e indica `hours_not_priced` anziché un importo. Le ore pagate solo in parte o non pagate bloccano il periodo (`parental_hours_underived` e casi analoghi).
