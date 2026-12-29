@@ -3908,7 +3908,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
-    "source_hash": "56671ddab9aab0772ddf5577b5814ce27f7528b11997d4ae99d5e2a8d47ff3cd",
+    "source_hash": "106aae34168af6d61a16847b98e46066cbf471ffd5890d1643bf27decf83649a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -5509,7 +5509,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "A note to the article on maternity (p. 101) only commits the parties to set the ways of the leave by the hour, its hourly base and the hours of a day: 'le Parti si impegnano nell’ambito dell’Osservatorio'. The renewal of 8 April 2025 sets none, so the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.slc-cgil.it/images/20210309-CCNL_CONFAPI_UNIGEC_UNIMATICA.pdf, sha256 6bbe76bde0c25e44094fcc648466fa38812a877349d9a9115aff15ba35e01d21; https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350, sha256 e32edc8edbce7451657dddb85b01ff15b35e5569961a16acc85c98486ea2d83d)."

@@ -1796,7 +1796,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "3633583bf2468b6fd88279a1594b82df43b80b88165ffab2b9e95ffc49a6d305",
+    "source_hash": "2705b9a61e351cde1f3882b078150632c165a36637504c8467dd763daba5ba0b",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2394,7 +2394,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://slp-cisl.it/wp-content/uploads/2023/11/2023.11.14-verbale-di-accordo-Agenzie-di-recapito-private-FISE.pdf, sha256 785ee3c31d65ddd27413b5950f4267476204f9b4a823601b904e0a245b7c6b50; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/87908, sha256 72c2356a4f04865282782f7e4af30c7c5edc87b12fb2a6f5c2c01102906ba9ae; https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/43, sha256 aaec9fe6e382a0a0c1ae7988384c34e66d6696bf2d79d21d157dbb133d8a70d5)."

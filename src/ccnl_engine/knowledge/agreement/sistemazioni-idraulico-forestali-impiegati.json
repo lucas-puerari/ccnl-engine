@@ -1768,7 +1768,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/?c=9",
     "published_at": "2026-09-11",
-    "source_hash": "eb9863f841ddf01df373ce2713e3c25b4947e0d8c20c929c543217d2ef60f9c2",
+    "source_hash": "071459c22726b6a5e913c28577c860af11038b617e874b8af88d7369174f6e5c",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2282,7 +2282,7 @@
             "sha256": "6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e"
           },
           "page": "2",
-          "section": "par. 2.1",
+          "section": "par. 1",
           "quote": "in assenza di una contrattazione collettiva che disciplini compiutamente il congedo parentale su base oraria, i genitori lavoratori dipendenti possono fruire del congedo parentale ad ore in misura pari alla metà dell’orario medio giornaliero"
         },
         "transformation": "The CCNL text read sets no rule on the parental leave by the hour, nor the hours of a day of leave: the general criterion of art. 32 c. 1-ter D.Lgs. 151/2001 applies (documents read: https://www.flai.it/wp-content/uploads/2018/11/CCNL_idraulico-forestale-Accordo-di_rinnovo_2025.pdf, sha256 d4349690b91ccd63f4d49dc573fbbe6a9aa04fa52e0f7a5efb60045d7f0b77d4; https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf, sha256 fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461)."

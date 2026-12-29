@@ -198,7 +198,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     TERMINATION NOTICE (art. 49 of the coordinated text of 2014, as amended in 2020): operai 6, 8, 12 calendar days up to 5, 10, over 10 years, from any day; qualifiche speciali (role qualifica_speciale) and impiegati, from the next 16th or 1st, cat. D 1, 1.5, 2 months, C 1.5, 2.5, 3, B-A 3, 4, 5, below 5, 10, over 10 years; the same for resignation; indemnity in the TFR base.
     
-    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own, and no apprentice amount is modelled. The engine pays no increment during the apprenticeship (provisional); the run is affected when the apprentice has matured increments the level pays. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
+    APPRENTICE SENIORITY: the CCNL text read for this ruleset does not state whether apprentices accrue the level seniority increments or an amount of their own. The apprentices accrue the seniority increments of their level like the qualified workers: the apprentice is an employee without a term (D.Lgs. 81/2015 art. 41 c. 1) and the texts read rule no amount of their own (maintainer decision of 2026-12-05, parameters.seniority_increments.apprentice_level_amount).
     
 
 ## Dati

@@ -104,7 +104,8 @@ REQUEST_DEFAULTS: Mapping[str, FieldDefault] = {
         "unless its opening state is stated; a service a fund or a sickness asks "
         "is named by pension_fund_service_unknown or sickness_service_unknown, "
         "an allowance of the staff in service on a day (FISM art. 46) by "
-        "allowance_hire_date_unknown",
+        "allowance_hire_date_unknown, an elemento perequativo by "
+        "equalisation_service_unknown",
     ),
     "Employment.weekly_hours": requires_fact(
         "base_salary",
