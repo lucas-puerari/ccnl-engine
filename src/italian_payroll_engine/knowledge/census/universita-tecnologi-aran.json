@@ -13,9 +13,9 @@
       "discriminant": "full_day_five_or_six_days",
       "rule": "giornata lavorativa si considera corrispondente all’orario convenzionale di cui al",
       "calculation": "absence_rules",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 5, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(5): \"l’incidenza delle assenze pari all’intera giornata lavorativa si considera corrispondente all’orario convenzionale\". Attendance debt credit, not a payroll entitlement or withholding."
     },
     {
       "id": "annual_leave_cashout_exception",
@@ -723,9 +723,9 @@
       "discriminant": "annual_cap_and_deadline",
       "rule": "entro un limite annuale di 158 ore entro il termine",
       "calculation": "compensatory_rest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(2)(b): \"entro un limite annuale di 158 ore entro il termine massimo di quattro mesi dell’anno successivo\". Rest scheduling, not cash pay or withholding."
     },
     {
       "id": "compensatory_rest_full_day",
@@ -738,9 +738,9 @@
       "discriminant": "full_day",
       "rule": "riposi possono essere fruiti anche nella forma di assenze compensative giornaliere;",
       "calculation": "compensatory_rest",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(2)(b): \"i predetti riposi possono essere fruiti anche nella forma di assenze compensative giornaliere\". Whole-day attendance credit, no cash amount."
     },
     {
       "id": "disciplinary_deduction_fines_and_suspension",
@@ -753,9 +753,11 @@
       "discriminant": "fines_and_suspension",
       "rule": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 24 c. 1 c, Art. 25 cc. 3-5, PDF p. 34, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_discipline_text.py::test_four_hour_fine_ceiling_and_caller_imposed_suspension"
+      ],
+      "remediation": "Sequence art. 2 PDF p. 4 adopts university legal sanctions, not university pay. 2024 arts. 24-25 PDF pp. 34-37: a caller-imposed fine of four tabellare hours is EUR 73.80 at 2,878.15 / 156; two unpaid days are EUR 191.88 at 2,878.15 / 30. The sanction is a caller fact; do not pay an area allowance."
     },
     {
       "id": "exam_leave_university",
@@ -768,9 +770,9 @@
       "discriminant": "university",
       "rule": "giorni otto all'anno",
       "calculation": "exam_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 97, PDF p. 116, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 art. 97(1)(a),(4), PDF pp. 116-117: eight days of exam leave with \"l’intera retribuzione\"; the sequence art. 2 PDF p. 4 keeps the legal leave but no university-area allowances. The monthly EUR 2,878.15 remains paid; no additional exam amount is due."
     },
     {
       "id": "holiday_leave_suppressed_days",
@@ -800,9 +802,11 @@
       "discriminant": "unrecovered_hours",
       "rule": "mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
       "calculation": "leave_recovery",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 100 c. 3, PDF p. 119, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unrecovered_text.py::test_two_unrecovered_hours_reduce_tabellare"
+      ],
+      "remediation": "2024 art. 100(3), PDF p. 119: \"proporzionale decurtazione della retribuzione\" when hours are not recovered by the following month; two hours at 2,878.15 / 156 cost EUR 36.90. The caller reports the unrecovered hours as an absence."
     },
     {
       "id": "maternity_leave_full",
@@ -971,22 +975,22 @@
       "calculation": "overtime",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 3(2)(d) confers no overtime cash premium; Art. 3(2)(b) separately grants compensatory rest."
+      "remediation": "Sequence art. 3(2)(d), PDF p. 5: \"senza che ciò comporti alcun diritto a recuperi o compensi, salvo quanto previsto alla precedente lettera b)\". No overtime cash premium: EUR 0 before/after. The exception of up to 158h of compensatory rest is a separate time-credit row, not an overtime allowance."
     },
     {
       "id": "paid_assembly_all",
       "institute": "paid_assembly",
       "variant": "all",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 16"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 82 c. 2"
       },
       "discriminant": "all",
-      "rule": "per n. 12 ore annue pro capite senza decurtazione della retribuzione.",
+      "rule": "12 ore annue retribuite pro-capite",
       "calculation": "paid_assembly",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 16, PDF p. 14, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 art. 82(2), PDF p. 100, supersedes the older art. 16: \"12 ore annue retribuite pro-capite\". Under sequence art. 2 PDF p. 4, the monthly tabellare continues paid; no assembly premium is due. EUR 2,878.15 remains EUR 2,878.15."
     },
     {
       "id": "paid_leave_family_events",
@@ -1267,7 +1271,7 @@
       "calculation": "work_hours",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "160 outside-duty hours are scheduling, not paid by this national sequence."
+      "remediation": "Sequence art. 3(2)(c), PDF p. 5: \"fino a 160 ore annue al di fuori dell’orario di lavoro\" for professional enrichment. No national remuneration is specified; EUR 0 before/after; time outside duty is not an overtime-pay item."
     },
     {
       "id": "protected_leave_law_104",
@@ -1329,9 +1333,11 @@
       "discriminant": "acquittal",
       "rule": "Il    dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel    periodo di licenziamento",
       "calculation": "reinstatement_backpay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 28 c. 4, PDF p. 43, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_reinstatement_text.py::test_unpaid_month_reconciled_by_university"
+      ],
+      "remediation": "2024 art. 28(4) p. 43: \"tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento\" excluding presence-related pay; the university reconciles past pay and a dated ArrearsEvent settles one unpaid month of EUR 2,878.15."
     },
     {
       "id": "salary_protection_offset_by_future_increases",
@@ -1474,15 +1480,17 @@
       "institute": "short_leave",
       "variant": "unrecovered",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 34 c. 3"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 100 c. 3"
       },
       "discriminant": "unrecovered",
-      "rule": "la retribuzione viene proporzionalmente decurtata.",
+      "rule": "in caso di mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
       "calculation": "short_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 34 c. 3, PDF p. 27, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unrecovered_text.py::test_two_unrecovered_hours_reduce_tabellare"
+      ],
+      "remediation": "2024 art. 100(3), PDF p. 119 expressly abrogates older art. 34; two unrecovered hours cost EUR 36.90 at the sequence March 2026 entry tabellare 2,878.15 / 156."
     },
     {
       "id": "sickness_extended_unpaid",
@@ -1627,9 +1635,11 @@
       "discriminant": "short",
       "rule": "le relative trattenute sulle retribuzioni sono limitate alla effettiva durata della astensione dal lavoro.",
       "calculation": "strike_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 17, PDF p. 14, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_strike_text.py::test_two_strike_hours_deduct_only_the_hours"
+      ],
+      "remediation": "2008 art. 17 PDF p. 14: a short strike withholds only the actual hours; two hours at 2,878.15 / 156 = EUR 36.90; no university-area premium."
     },
     {
       "id": "study_leave_paid_hours",
@@ -1657,9 +1667,11 @@
       "discriminant": "acquittal_settlement",
       "rule": "verrà conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 27 c. 8, PDF p. 42, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_acquittal_settlement_is_not_a_second_full_salary"
+      ],
+      "remediation": "2024 art. 27(8), PDF p. 42: after acquittal, the authority settles the difference between sequence salary EUR 2,878.15 and the already-paid EUR 1,439.08 indemnity: EUR 1,439.07, excluding presence-linked pay. An ArrearsEvent carries the caller-stated net balance."
     },
     {
       "id": "suspension_pay_criminal_case",
@@ -1672,9 +1684,11 @@
       "discriminant": "criminal_case",
       "rule": "pari al 50% dello stipendio tabellare",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 50% of the sequence tabellare; do not add an obsolete university-area allowance or seniority item."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_half_of_sequence_table_during_criminal_case"
+      ],
+      "remediation": "2024 art. 27(7), PDF p. 42: half the sequence tabellare is EUR 1,439.08 of EUR 2,878.15 from March 2026; no area allowance or RIA is attached to this profile."
     },
     {
       "id": "suspension_pay_custody",
@@ -1687,9 +1701,11 @@
       "discriminant": "custody",
       "rule": "con privazione della retribuzione per la durata dello stato di",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 27 c. 1, PDF p. 41, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_criminal_suspension_text.py::test_custody_still_receives_half_table_indemnity"
+      ],
+      "remediation": "2024 art. 27(1),(7) PDF pp. 41-42: custody removes ordinary salary but art. 27(7) grants half-table indemnity, EUR 1,439.08 of sequence EUR 2,878.15 in March 2026. The caller reports the custody suspension with the same criminal suspension event; no RIA is assumed."
     },
     {
       "id": "suspension_pay_disciplinary_pending",
@@ -1702,9 +1718,9 @@
       "discriminant": "disciplinary_pending",
       "rule": "con conservazione della retribuzione.",
       "calculation": "suspension_pay",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 26 c. 1, PDF p. 40, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2024 art. 26(1) PDF p. 40: precautionary removal up to 30 days is \"con conservazione della retribuzione\". Entry-band fixed monthly tabellare remains EUR 2,878.15, without extra pay or a change to the monthly payroll; this is not a disciplinary sanction yet."
     },
     {
       "id": "suspension_pay_pretrial_converted_to_discipline",
@@ -1717,9 +1733,11 @@
       "discriminant": "pretrial_converted_to_discipline",
       "rule": "restando la privazione della retribuzione relativa ai giorni complessivi di",
       "calculation": "suspension_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 26 c. 2, PDF p. 40, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_converted_suspension_text.py::test_two_converted_days_withheld_in_sanction_month"
+      ],
+      "remediation": "2024 art. 26(2) p. 40: \"privazione della retribuzione relativa ai giorni complessivi di sospensione irrogati\". University-stated sanction days are an unpaid AbsenceEvent in the sanction month: 2 x EUR 2,878.15 / 30 = EUR 191.88 withheld, EUR 2,686.27 remaining."
     },
     {
       "id": "termination_leaver_accrued_salary",
@@ -1749,9 +1767,11 @@
       "discriminant": "death",
       "rule": "l'Amministrazione corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 42 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_two_months_for_dismissal_and_death"
+      ],
+      "remediation": "2008 art. 42(3) PDF p. 32 pays eligible survivors the two-month substitute notice, EUR 6,235.99 at 2,878.15 x (13/12) x 2, no university-area allowance."
     },
     {
       "id": "termination_notice_dismissal",
@@ -1764,9 +1784,11 @@
       "discriminant": "dismissal",
       "rule": "anni di servizio                         mesi di preavviso",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 cc. 1, 3-4, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_two_months_for_dismissal_and_death"
+      ],
+      "remediation": "2008 art. 43(1),(4) PDF p. 32: up to five years, two months; at sequence tabellare 2,878.15 plus thirteenth rateo the substitute indemnity is EUR 6,235.99."
     },
     {
       "id": "termination_notice_missing_period_indemnity",
@@ -1779,9 +1801,11 @@
       "discriminant": "missing_period_indemnity",
       "rule": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 c. 4, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_resignation_half_length_and_missing_notice"
+      ],
+      "remediation": "2008 art. 43(4) PDF p. 32: failure to serve notice owes the other party the unserved pay; a new worker resigning without the one-month notice owes EUR 3,118.00, including thirteenth rateo."
     },
     {
       "id": "termination_notice_resignation",
@@ -1794,9 +1818,11 @@
       "discriminant": "resignation",
       "rule": "In caso di dimissioni i termini di preavviso sono ridotti della metà.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 c. 2, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_resignation_half_length_and_missing_notice"
+      ],
+      "remediation": "2008 art. 43(2) PDF p. 32 halves the two, three, four month dismissal terms to one, one-and-a-half, two; the one-month entry-band notice is EUR 3,118.00."
     },
     {
       "id": "termination_notice_retirement_age",
@@ -1809,9 +1835,11 @@
       "discriminant": "retirement_age",
       "rule": "preavviso o di erogare la corrispondente indennità sostitutiva",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 42 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "not_applicable",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_no_notice_text.py::test_ended_employment_without_notice_event_pays_no_notice"
+      ],
+      "remediation": "2008 art. 42(3) p. 32: \"senza obbligo per l’Amministrazione di dare il preavviso o di erogare la corrispondente indennità sostitutiva\". Automatic age-limit retirement owes no notice; without a caller notice event none is paid."
     },
     {
       "id": "termination_notice_sequence_salary",
@@ -1824,9 +1852,11 @@
       "discriminant": "sequence_salary",
       "rule": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use sequence tabellare at exit as notice salary, with no university area allowances and no duplication of calculated notice."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_two_months_for_dismissal_and_death"
+      ],
+      "remediation": "Sequence art. 2 PDF p. 4 reserves all economic treatment to the sequence: two months of entry-band 2,878.15 plus thirteenth rateo = EUR 6,235.99 notice; no university-area allowances, and no second notice payment."
     },
     {
       "id": "termination_notice_sickness_incapacity",
@@ -1839,9 +1869,11 @@
       "discriminant": "sickness_incapacity",
       "rule": "corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 35 c. 4, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_incapacity_exit_owes_substitute_notice"
+      ],
+      "remediation": "2008 art. 35(4) PDF p. 28: incapacity after comporto owes substitute notice; for under five years EUR 6,235.99 at the sequence March 2026 entry band."
     },
     {
       "id": "termination_notice_start_dates",
@@ -1854,9 +1886,11 @@
       "discriminant": "start_dates",
       "rule": "I termini di preavviso decorrono dal primo giorno o dal giorno 16 di ciascun mese.",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 43 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_notice_text.py::test_notice_starts_on_first_or_sixteenth"
+      ],
+      "remediation": "2008 art. 43(3) PDF p. 32: notice given 10 March starts 16 March and two months end 15 May; in the example the missing notice is EUR 6,235.99, not a calendar-day shortcut."
     },
     {
       "id": "termination_technologists_b1_leaver_pension",
@@ -1963,15 +1997,17 @@
       "institute": "union_dues",
       "variant": "delegated",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 13"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 83 cc. 1-4"
       },
       "discriminant": "delegated",
-      "rule": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni dei dipendenti",
+      "rule": "La delega ha effetto dal primo giorno del mese successivo a quello del rilascio.",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 13, PDF p. 13, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_union_dues_text.py::test_delegated_dues_from_regular_net"
+      ],
+      "remediation": "2024 art. 83(1)-(4) PDF p. 101 expressly abrogates older art. 13. The caller reports the union-set EUR 19.82 monthly share and effective delegation; regular net falls by EUR 19.82, with no change to sequence gross."
     },
     {
       "id": "union_leave_pay_retention",
@@ -1984,9 +2020,9 @@
       "discriminant": "pay_retention",
       "rule": "compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario",
       "calculation": "union_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 15, PDF p. 13, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "2008 art. 15(1) PDF p. 13: \"compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario e di quelli collegati all’effettivo svolgimento delle prestazioni.\" With sequence art. 2 PDF p. 4, monthly entry salary EUR 2,878.15 remains EUR 2,878.15; no separate paid leave allowance arises."
     },
     {
       "id": "unpaid_leave_other_employment",
@@ -1999,9 +2035,11 @@
       "discriminant": "other_employment",
       "rule": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di    una diversa attività lavorativa.",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 103 c. 2, PDF p. 122, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unpaid_leave_text.py::test_two_days_of_approved_unpaid_leave[other_employment]"
+      ],
+      "remediation": "2024 art. 103(2) PDF p. 122: \"aspettativa senza assegni\" for other employment; two caller-approved days of sequence EUR 2,878.15 / 30 deduct EUR 191.88."
     },
     {
       "id": "unpaid_leave_spouse_abroad",
@@ -2014,9 +2052,11 @@
       "discriminant": "spouse_abroad",
       "rule": "può chiedere un’aspettativa senza assegni",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 33, PDF p. 27, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unpaid_leave_text.py::test_two_days_of_approved_unpaid_leave[spouse_abroad]"
+      ],
+      "remediation": "2008 art. 33(1) PDF p. 27: \"aspettativa senza assegni\" for spouse abroad; two approved days at EUR 2,878.15 / 30 deduct EUR 191.88."
     },
     {
       "id": "unpaid_leave_unreturned_from_leave",
@@ -2029,9 +2069,11 @@
       "discriminant": "unreturned_from_leave",
       "rule": "senza diritto ad alcuna indennità sostitutiva di preavviso",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 38 c. 3, PDF p. 29, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "not_applicable",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_tecnologi_no_notice_text.py::test_ended_employment_without_notice_event_pays_no_notice"
+      ],
+      "remediation": "2008 art. 38(3) p. 29: \"senza diritto ad alcuna indennità sostitutiva di preavviso\" on unexcused failure to return. No notice event is passed, so no substitute notice is paid."
     },
     {
       "id": "work_hours_five_or_six_days",
@@ -2044,9 +2086,9 @@
       "discriminant": "five_or_six_days",
       "rule": "sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore.",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 1, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(1): \"articolato su cinque o sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore\". Scheduling convention, no pay change."
     },
     {
       "id": "work_hours_flexible_self_scheduling",
@@ -2059,9 +2101,9 @@
       "discriminant": "flexible_self_scheduling",
       "rule": "autonoma determinazione del proprio tempo di lavoro nell’ambito dell’orario di",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 a, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Sequence art. 3(2)(a), PDF p. 5: \"autonoma determinazione del proprio tempo di lavoro nell’ambito dell’orario di servizio\". Scheduling within the assigned facility is not an extra payroll payment; salary stays EUR 2,878.15. No national allowance or pay reduction attaches to self-scheduling."
     },
     {
       "id": "work_hours_forty_eight_hour_six_month_average",
@@ -2074,9 +2116,9 @@
       "discriminant": "forty_eight_hour_six_month_average",
       "rule": "per il calcolo della durata media di quarantotto ore settimanali, è elevato a 6 mesi.",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 3, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Sequence art. 3(3), PDF p. 5: the reference period for the 48-hour weekly maximum under D.Lgs. 66/2003 is extended from four to six months. This is a health/scheduling limit, not a premium or payroll deduction; EUR 0 before/after, no university overtime rate."
     },
     {
       "id": "work_hours_four_month_average",
@@ -2089,9 +2131,9 @@
       "discriminant": "four_month_average",
       "rule": "l’orario di lavoro di cui al comma 1 è rilevato come media del quadrimestre",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(2)(b): \"l’orario di lavoro di cui al comma 1 è rilevato come media del quadrimestre\". Attendance averaging, not a monthly payroll item."
     },
     {
       "id": "work_hours_twenty_hour_deficit",
@@ -2104,9 +2146,9 @@
       "discriminant": "twenty_hour_deficit",
       "rule": "il numero di ore in difetto non può essere superiore a 20 e tali ore sono",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Art. 3(2)(b): \"il numero di ore in difetto non può essere superiore a 20 e tali ore sono recuperate nel successivo quadrimestre\". Attendance recovery, not a payroll debt."
     },
     {
       "id": "work_hours_weekly",
@@ -2119,9 +2161,11 @@
       "discriminant": "weekly",
       "rule": "L’orario di lavoro dei tecnologi è di 36 ore settimanali",
       "calculation": "work_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 3 c. 1, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_tecnologi_week_text.py::test_normal_week_proportions_entry_salary"
+      ],
+      "remediation": "Sequence art. 3(1) PDF p. 5: \"36 ore settimanali\". normal_week and the existing 156-hour divisor are set from the sequence; caller-declared 18/36 hours prorate EUR 2,878.15 to EUR 1,439.08. The caller must state the 36-hour full-time reference for part time; it is not inferred automatically for public employees."
     },
     {
       "id": "workplace_injury_full_pay",
@@ -2151,9 +2195,11 @@
       "discriminant": "service_cause",
       "rule": "l'intera retribuzione di cui all'art. 35",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 39 c. 2, PDF p. 30, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_tecnologi_service_cause_text.py::test_recognized_service_illness_retains_sequence_base"
+      ],
+      "remediation": "2008 art. 39(2) PDF p. 30: recognized service-caused sickness retains full fundamental pay through the protected period. 2027 entry tabellare is EUR 3,076.87, versus EUR 2,769.18 at ordinary 90% after nine months. No university-area accessory exists and first-ten-day statutory accessory deduction has a zero base."
     }
   ]
 }
