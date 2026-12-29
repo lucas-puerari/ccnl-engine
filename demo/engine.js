@@ -64,10 +64,10 @@ function painted() {
 }
 
 // Start a page that calculates: prepare() before the engine is there,
-// ready() once it answers, onLanguage() as in startPage().
-async function startTool({ prepare = () => {}, ready, onLanguage }) {
+// ready() once it answers.
+async function startTool({ prepare = () => {}, ready }) {
   prepare();
-  await startPage(onLanguage);
+  await startPage();
   document.getElementById("engine-retry").addEventListener("click", () => location.reload());
   try {
     await loadEngine();

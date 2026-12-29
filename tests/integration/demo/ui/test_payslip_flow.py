@@ -46,11 +46,6 @@ def test_a_change_clears_the_comparison(flow: dict[str, Any]) -> None:
     assert flow["new_file"] == {"shown": False, "status": "payslip.scan"}
 
 
-def test_another_language_keeps_the_corrections(flow: dict[str, Any]) -> None:
-    """Only the texts are redrawn."""
-    assert flow["language"] == {"fields_kept": True, "shown": True}
-
-
 @pytest.mark.parametrize("outcome", ["success", "error", "scan"])
 def test_a_reading_overtaken_by_a_later_file_changes_nothing(
     flow: dict[str, Any], outcome: str

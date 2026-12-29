@@ -60,7 +60,7 @@ class TestDemoDefaultYear:
         old_now.year = 2020
         with patch.object(demo_app, "datetime") as mock_dt:
             mock_dt.now.return_value = old_now
-            with pytest.raises(RuntimeError, match="No bundled tax year"):
+            with pytest.raises(RuntimeError, match="Nessun anno fiscale disponibile"):
                 demo_app._latest_bundled_year()
 
     def test_list_regioni_returns_all_regions(self, demo_app: types.ModuleType) -> None:

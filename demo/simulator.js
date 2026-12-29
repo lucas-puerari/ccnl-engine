@@ -268,8 +268,7 @@ function renderTier() {
 // Level descriptions come from the CCNL data, often in English: the Italian
 // interface shows the level code only.
 function levelLabel(level) {
-  const label = _lang === "it" ? t("form.level.option", { code: level.code })
-    : `${level.code}: ${level.description}`;
+  const label = t("form.level.option", { code: level.code });
   return level.months ? `${label} ${t("form.level.partial", { months: monthNames(level.months) })}` : label;
 }
 
@@ -277,27 +276,20 @@ function monthNames(months) {
   return months.map(m => monthName(m).toLowerCase()).join(", ");
 }
 
-// An empty choice that follows the language of the page.
+// The translated empty choice for a select.
 function placeholderOption(key) {
   return `<option value="" data-i18n="${key}">${esc(t(key))}</option>`;
 }
 
 // The levels of the CCNL chosen, as load_ccnl_levels lists them.
-let _levels = [];
-
-function relabelLevels() {
-  const options = document.getElementById("sel-level").options;
-  _levels.forEach((level, i) => { options[i + 1].textContent = levelLabel(level); });
-}
-
 function refreshLevels(levelSel, ccnlId) {
   const current = levelSel.value;
   levelSel.innerHTML = placeholderOption("form.level.placeholder");
   levelSel.disabled = !ccnlId;
-  _levels = ccnlId ? py("load_ccnl_levels", ccnlId) : [];
+  const levels = ccnlId ? py("load_ccnl_levels", ccnlId) : [];
   _levelSubsectors = {};
   _levelCategory = {};
-  for (const level of _levels) {
+  for (const level of levels) {
     const opt = document.createElement("option");
     opt.value = level.code;
     opt.textContent = levelLabel(level);
@@ -818,15 +810,6 @@ function prepareSimulator() {
   makeCombobox("combo-ccnl-wrap", "sel-ccnl", "form.ccnl.placeholder");
   makeCombobox("combo-regione-wrap", "sel-regione", "form.regione.placeholder");
   makeCombobox("combo-comune-wrap", "sel-comune", "form.comune.placeholder");
-}
-
-// Redraw what this script wrote, without touching what the visitor chose.
-function redrawSimulator() {
-  for (const combo of Object.values(_combos)) combo.refresh();
-  relabelLevels();
-  renderTier();
-  if (_pyodide) refreshWorkProvince(selectedCcnl());
-  if (_lastResult) renderResult(_lastResult, _lastExample);
 }
 
 async function readySimulator() {
