@@ -1052,11 +1052,9 @@
       "discriminant": "ata_four_hour_fine",
       "rule": "src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.fine_caps",
       "calculation": "disciplinary_deduction",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_awards_fine_text.py::test_ata_fine_capped_at_four_hours"
-      ],
-      "remediation": "Art. 24 c. 1 lett. c p. 32 (2024): \"massimo di quattro ore di retribuzione\"; the ATA fine is capped and withheld from net."
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Art. 24 c. 1 lett. c p. 32 (2024): \"massimo di quattro ore di retribuzione\"; up to four hours, about EUR 39 for a collaborator in 2026. No signed clause gives the divisor of the hour, so the engine does not apply the cap."
     },
     {
       "id": "exam_leave_school",

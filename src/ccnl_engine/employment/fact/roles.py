@@ -132,16 +132,17 @@ def fixed_term_appointment_issue(ctx: RunContext) -> CalculationIssue | None:
     if not missing:
         return None
     names = ", ".join(sorted(a.code for a in missing))
+    roles = ", ".join(sorted({str(a.fixed_term_role) for a in missing}))
     return CalculationIssue(
         code="fixed_term_appointment_allowance",
         capability="base_salary",
         message=(
-            f"{names} requires the school_annual_or_june_appointment role on a "
-            "fixed-term appointment: CCNL Scuola 2006-2009 art. 82 c. 5 "
-            "restricts CIA to annual vacancies and appointments through June; "
-            "no CIA is paid without that appointment"
+            f"the agreement pays {names} on a fixed term only to some "
+            f"appointments: state the role ({roles}) in Employment.roles, "
+            "without it nothing is paid"
         ),
         status=CalculationStatus.PROVISIONAL,
+        source=missing[0].provenance.location if missing[0].provenance else None,
         fact=ROLES_FACT,
     )
 
