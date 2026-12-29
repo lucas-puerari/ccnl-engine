@@ -485,7 +485,7 @@
             "section": "Art. 12 F - Elemento di garanzia retributiva",
             "quote": "Tale importo annuo, pari a 300 euro lordi, uguale per tutti i lavoratori, sarà erogato con la retribuzione dei mesi di gennaio di ogni anno"
           },
-          "transformation": "Pay EUR 300 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements.",
+          "transformation": "Pay EUR 300 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements. A crisis-company agreement may suspend, reduce or defer this payment; the employer states its terms (2022 p. 17; renewal p. 4).",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -523,7 +523,7 @@
           "section": "Art. 12 F - Elemento di garanzia retributiva",
           "quote": "Con decorrenza dal 1° gennaio 2025 l'importo dell’E.G.R. è elevato a 350,00 euro lordi annui, con corresponsione da gennaio 2026."
         },
-        "transformation": "Pay EUR 350 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements.",
+        "transformation": "Pay EUR 350 with January payroll to workers employed on January 1 without company bargaining, prorate prior-year months served (a fraction over 15 days counts), reduce by pay above CCNL, prorate for part time. Inclusive of TFR and all indirect elements. A crisis-company agreement may suspend, reduce or defer this payment; the employer states its terms (2022 p. 17; renewal p. 4).",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -686,7 +686,7 @@
             "section": "Protocollo 12",
             "quote": "a decorrere dall'anno 2026 viene istituito un contributo annuale per addetto a tempo indeterminato in forza alla data del 1° gennaio di ogni anno pari a 6,00 euro, di cui 5,00 euro a carico dell'azienda e 1,00 euro a carico del lavoratore"
           },
-          "transformation": "Employer names the bilateral fund; annual EUR 5 employer and EUR 1 worker shares are charged in January to permanent staff employed on 1 January.",
+          "transformation": "Employer names the bilateral fund; annual EUR 5 employer and EUR 1 worker shares are charged in January to permanent staff employed on 1 January. Renewal p. 39 also provides a separate EUR 6 one-off employer cost for permanent staff in force on 1 January 2025; payment timing is reserved to the founding agreement, not a 2026 payroll run. The annual 2026 charge in January is a declared reading, not a stated payment date.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -13332,7 +13332,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "71802671d9e9c26289b1dfb713563eead2e7413131c5c442bdabe94e10dd2049",
+    "source_hash": "bd0c317dbcc402e17a8f3d93bf66017989cc08e6691cd74d71074e6d4a5ebfab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16399,7 +16399,7 @@
             "section": "Art. 60 - Congedo matrimoniale",
             "quote": "in caso di matrimonio, compete al lavoratore non in prova un periodo di congedo di 15 giorni consecutivi con decorrenza della retribuzione. Per la determinazione della stessa si fa riferimento a quanto disposto dall’art. 44 del presente contratto. Gli elementi del punto 2.2 si prendono in considerazione se corrisposti mensilmente e comunque fatte salve diverse pattuizioni aziendali. Per gli operai e gli intermedi il trattamento economico complessivo di cui sopra sarà commisurato al 100% della retribuzione netta, e sarà corrisposto dall’azienda con deduzione di tutte le somme che il lavoratore ha diritto di riscuotere da parte dell’INPS; il trattamento è subordinato al riconoscimento del diritto da parte dell’istituto stesso."
           },
-          "transformation": "The month remains paid during 15 consecutive calendar days for a worker not in probation. For operai and intermedi offset the INPS allowance against the employer top-up to the normal net remuneration; an impiegato retains regular monthly pay.",
+          "transformation": "The month remains paid during 15 consecutive calendar days for a worker not in probation. For operai and intermedi offset the INPS allowance against the employer top-up to the normal net remuneration; an impiegato retains regular monthly pay. Declaration for clothing and buttons: for impiegati already in force on 27 July 1995, 15 paid working days instead of 15 consecutive calendar days (2022 p. 77); the employer states the eligible days.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
@@ -17649,7 +17649,7 @@
           "section": "Artt. 48-49 - Trasferte e trasferimenti",
           "quote": "Ai lavoratori occasionalmente inviati in trasferta le ore di viaggio eccedenti l’orario normale di\nlavoro verranno retribuite con il 100% dell’Elemento Retributivo Nazionale. Sono esclusi da detto\ntrattamento i lavoratori che non sono soggetti alla limitazione dell’orario di lavoro.\n  Detto trattamento non è cumulabile con quanto comunque concesso allo stesso titolo aziendalmente\no individualmente.\n  In occasione delle trasferte all’estero, l’azienda provvede ad un’adeguata copertura assicurativa\ncontro i rischi derivanti dall’esercizio dell’attività professionale.\nART. 49 - TRASFERIMENTI\n   Il lavoratore trasferito per comprovate ragioni tecniche, organizzative o produttive, conserva il\ntrattamento economico goduto precedentemente, escluse quelle indennità e competenze che siano\ninerenti alle condizioni locali o alle particolari prestazioni svolte nella località di origine e che non\nricorrono nella nuova destinazione.\n   Al lavoratore trasferito deve essere corrisposto il rimborso delle spese sostenute durante il viaggio\nper trasporto, vitto ed eventuale alloggio per sè e per le persone di famiglia, nonchè il rimborso delle\nspese di trasporto per gli effetti familiari (mobili, bagagli, ecc.) previ opportuni accordi da prendersi\ncon l’azienda.\n   È dovuta inoltre un’indennità di trasferimento commisurata a mezza mensilità della retribuzione,\nper la cui determinazione si fa riferimento all’art. 44 per i lavoratori senza familiari a carico, ovvero\nad una mensilità di retribuzione, determinata con gli stessi criteri, per i lavoratori aventi familiari a\ncarico con lui conviventi e semprechè questi li seguano nel trasferimento.\nIl lavoratore già trasferito dalla sede ove aveva residenza ad altra sede, qualora entro 5 anni dal suo trasferimento venga licenziato o si renda dimissionario per giusta causa, ha diritto all’intera indennità che gli sarebbe spettata a norma del presente articolo in caso di trasferimento nella primitiva sede. Tale diritto è però subordinato all’effettivo rientro del lavoratore alla sede di originaria assunzione entro e non oltre i sei mesi dalla data di risoluzione del rapporto."
         },
-        "transformation": "Art. 48 pays travel hours outside ordinary hours at 100% of ERN / 173, excluding seniority, function and meal allowances; hours within the normal schedule are already in monthly pay. Art. 49 grants half a month without dependent family and one month with cohabiting dependants who move along; transfer on the worker request is excluded, and documented travel and lodging costs are separately reimbursed. The event states whether the qualifying transfer occurred; the normal month excludes local-only allowances. On return to the original workplace after dismissal or just-cause resignation within five years of relocation, pay the same half or whole monthly relocation allowance, provided the worker actually returns within six months; the caller must attest both dates and the termination reason. At level 3 in March 2026 this is EUR 926.59 alone or EUR 1,853.17 with accompanying dependent family. Other destinations have a capped reimbursement; no automatic destination cost comparison is calculated.",
+        "transformation": "Art. 48 pays travel hours outside ordinary hours at 100% of ERN / 173, excluding seniority, function and meal allowances; hours within the normal schedule are already in monthly pay. Art. 49 grants half a month without dependent family and one month with cohabiting dependants who move along; transfer on the worker request is excluded, and documented travel and lodging costs are separately reimbursed. The event states whether the qualifying transfer occurred; the normal month excludes local-only allowances. On return to the original workplace after dismissal or just-cause resignation within five years of relocation, pay the same half or whole monthly relocation allowance, provided the worker actually returns within six months; the caller must attest both dates and the termination reason. At level 3 in March 2026 this is EUR 926.59 alone or EUR 1,853.17 with accompanying dependent family. Other destinations have a capped reimbursement; no automatic destination cost comparison is calculated. Art. 48 p. 69 excludes travel-hour remuneration for workers not subject to limits of working time, and bars cumulation with company or individual treatment of the same kind; the employer states only qualifying hours.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -23908,6 +23908,38 @@
         "findings": [
           "Annual EUR 200 is due in 2024, 2025 and 2026, never in the TFR; employer confirms the unpaid-leave fact.",
           "Economic subdivisions 2S and 3S receive respectively the 2 and 3 awards and finishing supplement; employer states company superminimi."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-b7-b10",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "b7-b10: marriage leave, CIG sickness, employer-stated exclusions and annex citations, 2022 pp. 17, 69, 77-78, 191, 199-206, 216-220; renewal pp. 4, 13, 39.",
+        "checked": [
+          "work_rules.insured_absence.marriage_leave",
+          "work_rules.sickness_rules",
+          "work_rules.travel_allowance",
+          "parameters.equalisation_element",
+          "parameters.health_funds",
+          "census.tessile-smi"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          },
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "Old cohort retains 15 working days of marriage leave; only whole-unit zero-hour CIG eliminates the sick-pay top-up.",
+          "Employer declares prior medical notice, crisis agreements, flexible scheduling requests, work-time exemptions and full TFR eligibility. One-off EUR 6 EBM is not a recurring 2026 charge.",
+          "Home workers are Annex A, sales representatives Annex B, and the optional PdR model Protocollo 8."
         ],
         "outcome": "corrected"
       }

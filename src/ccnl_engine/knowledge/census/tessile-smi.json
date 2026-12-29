@@ -356,7 +356,7 @@
       "variant": "sales_reps_commission_average",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato B, p. 206"
       },
       "discriminant": "sales_reps_commission_average",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -373,7 +373,7 @@
       "variant": "sales_reps_four_holidays",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato B, p. 203"
       },
       "discriminant": "sales_reps_four_holidays",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -382,7 +382,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_rest_days"
       ],
-      "remediation": "PDF p. 203, “4 giornate di riposo”: four eight-hour former-holiday days accrue in the ex_festivita bucket."
+      "remediation": "PDF p. 203, “4 giornate di riposo”: four eight-hour former-holiday days accrue in the ex_festivita bucket. Allegato B applies to travelling sales staff, not home workers."
     },
     {
       "id": "annual_leave_sales_reps_seven_reduction_days",
@@ -390,7 +390,7 @@
       "variant": "sales_reps_seven_reduction_days",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato B, p. 203"
       },
       "discriminant": "sales_reps_seven_reduction_days",
       "rule": "ccnl/tessile-smi:annual_leave",
@@ -399,7 +399,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/variable_pay/test_textile_smi_sales_reps_text.py::test_sales_representative_rest_days"
       ],
-      "remediation": "PDF p. 203, “ridotta di 7 giornate annue”: seven eight-hour days accrue in the rol bucket."
+      "remediation": "PDF p. 203, “ridotta di 7 giornate annue”: seven eight-hour days accrue in the rol bucket. Allegato B applies to travelling sales staff, not home workers."
     },
     {
       "id": "base_salary_indirect_pay_basis",
@@ -537,7 +537,7 @@
       "variant": "moda_2026",
       "source": {
         "document_id": "tessile-smi-src-58c099d2",
-        "section": "Protocollo 12"
+        "section": "Protocollo 12, p. 39"
       },
       "discriminant": "moda_2026",
       "rule": "ccnl/tessile-smi:bilateral_fund",
@@ -546,7 +546,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_moda_leave_telework_text.py::test_annual_bilateral_fund"
       ],
-      "remediation": "2024 Protocollo 12 p. 39: EUR 5 employer plus EUR 1 employee yearly for permanent staff in force on 1 January; charged in January."
+      "remediation": "Annual EUR 5 employer plus EUR 1 worker from 2026 is separate from the EUR 6 one-off employer cost for permanent workers in force on 1 January 2025. The latter is outside 2026 runs; its payment date is left to the founding agreement, not fixed in January."
     },
     {
       "id": "board_lodging_no_canteen_034",
@@ -572,7 +572,7 @@
       "variant": "sales_reps_actual_expenses",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegato A, art. 6"
+        "section": "Allegato B, pp. 205-206"
       },
       "discriminant": "sales_reps_actual_expenses",
       "rule": "ccnl/tessile-smi:board_lodging",
@@ -602,7 +602,7 @@
       "variant": "company_model_part_time",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Protocollo 8, model agreement, p. 191"
       },
       "discriminant": "company_model_part_time",
       "rule": "ccnl/tessile-smi:bonus_pdr",
@@ -617,7 +617,7 @@
       "variant": "company_model_prorata",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Protocollo 8, model agreement, p. 191"
       },
       "discriminant": "company_model_prorata",
       "rule": "ccnl/tessile-smi:bonus_pdr",
@@ -650,7 +650,7 @@
       "variant": "sales_reps_six_percent",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato B, p. 204"
       },
       "discriminant": "sales_reps_six_percent",
       "rule": "ccnl/tessile-smi:cash_handling",
@@ -718,7 +718,7 @@
       "variant": "company",
       "source": {
         "document_id": "tessile-smi-src-58c099d2",
-        "section": "Art. 12 F"
+        "section": "Art. 12 F, p. 4"
       },
       "discriminant": "no company agreement or extra pay; 2026+",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.equalisation_element",
@@ -728,7 +728,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_equalisation_text.py::test_january_guarantee_has_the_signed_amount[0-350.00]",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_equalisation_text.py::test_january_guarantee_has_the_signed_amount[150-200.00]"
       ],
-      "remediation": "2025 EUR 300 not run end-to-end: tax sector 2025 unavailable; 2026 EUR 350 and EUR 200 after EUR 150 excess tested."
+      "remediation": "January 2026 pays EUR 350 at full entitlement, or EUR 200 after EUR 150 excess pay; a crisis employer may suspend, reduce or defer it by company agreement and states the agreed amount. Declared reading: absent an agreement the ordinary EGR is due."
     },
     {
       "id": "expense_reimbursement_home_worker_materials",
@@ -751,7 +751,7 @@
       "variant": "home_worker_two_percent",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Allegato A, pp. 199-201"
       },
       "discriminant": "home_worker_two_percent",
       "rule": "ccnl/tessile-smi:expense_reimbursement",
@@ -768,7 +768,7 @@
       "variant": "sales_reps_car_damage",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato B, p. 206"
       },
       "discriminant": "sales_reps_car_damage",
       "rule": "ccnl/tessile-smi:expense_reimbursement",
@@ -886,7 +886,7 @@
       "variant": "all",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 60"
+        "section": "Art. 60, p. 77"
       },
       "discriminant": "all",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.insured_absence.marriage_leave",
@@ -894,9 +894,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_fifteen_paid_days_for_an_impiegato",
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_an_operaio_has_the_seven_day_inps_offset"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_an_operaio_has_the_seven_day_inps_offset",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_marriage_text.py::test_clothing_clerk_old_cohort_can_state_fifteen_working_days"
       ],
-      "remediation": "Art. 60 limits leave to 15 consecutive days outside probation; scenarios do not exercise day 16, eligibility or intermedi."
+      "remediation": "Art. 60 keeps the monthly EUR 1,853.17 at level 3 during marriage leave. Declared reading: the employer states 15 working days instead of 15 consecutive days for clothing/buttons clerks employed on 27 July 1995; no extra monthly pay is inferred."
     },
     {
       "id": "maternity_impiegati_100_net",
@@ -972,7 +973,7 @@
       "variant": "home_worker",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, pp. 200-201"
       },
       "discriminant": "home_worker",
       "rule": "ccnl/tessile-smi:night_work",
@@ -1394,7 +1395,7 @@
       "variant": "home_worker_22_percent",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Allegato A, pp. 199-201"
       },
       "discriminant": "home_worker_22_percent",
       "rule": "ccnl/tessile-smi:piecework",
@@ -1411,7 +1412,7 @@
       "variant": "home_worker_expense_divisor_480",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Allegato A, pp. 199-201"
       },
       "discriminant": "home_worker_expense_divisor_480",
       "rule": "ccnl/tessile-smi:piecework",
@@ -1428,7 +1429,7 @@
       "variant": "home_worker_minute_rate",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Allegato A, pp. 199-201"
       },
       "discriminant": "home_worker_minute_rate",
       "rule": "ccnl/tessile-smi:piecework",
@@ -1611,7 +1612,7 @@
       "variant": "sales_reps_closed_deals",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato B, p. 206"
       },
       "discriminant": "sales_reps_closed_deals",
       "rule": "ccnl/tessile-smi:sales_commission",
@@ -1800,8 +1801,8 @@
       "institute": "sickness",
       "variant": "cassa_integrazione",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
-        "section": "Art. 62 D"
+        "document_id": "tessile-smi-testo-coordinato-2022",
+        "section": "Allegato G, pp. 216-217"
       },
       "discriminant": "cassa_integrazione",
       "rule": "ccnl/tessile-smi:sickness",
@@ -1813,7 +1814,7 @@
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-reduced]",
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-reduced]"
       ],
-      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
+      "remediation": "Only a whole zero-hour CIG unit/group of the sick worker receives no company top-up (EUR 0); otherwise ordinary sickness pay continues, capped at the stated net CIG coverage where applicable (EUR 110.49 gross on EUR 100 net). The employer states the unit and coverage."
     },
     {
       "id": "sickness_clerk_cig_full_suspension",
@@ -1821,7 +1822,7 @@
       "variant": "clerk_cig_full_suspension",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Allegato G, p. 217"
       },
       "discriminant": "clerk_cig_full_suspension",
       "rule": "ccnl/tessile-smi:sickness",
@@ -1830,7 +1831,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[impiegato-suspended]"
       ],
-      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
+      "remediation": "For a whole zero-hour CIG unit/group the clerk gets EUR 0 company top-up; in other cases ordinary sickness continues, including 50% after four months, within the stated net CIG coverage."
     },
     {
       "id": "sickness_clerk_cig_reduced_hours",
@@ -1838,7 +1839,7 @@
       "variant": "clerk_cig_reduced_hours",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Allegato G, p. 217"
       },
       "discriminant": "clerk_cig_reduced_hours",
       "rule": "ccnl/tessile-smi:sickness",
@@ -1847,7 +1848,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_sickness_clerk_cig_reduced_hours"
       ],
-      "remediation": "Allegato G p. 217: “nei limiti della copertura della CIG” for reduced-hours clerks and intermedi, with the supplied net CIG ceiling."
+      "remediation": "Planned working hours retain ordinary sickness pay; only planned CIG hours are capped at stated net CIG coverage. EUR 90.51 net produces EUR 100.00 gross in the test."
     },
     {
       "id": "sickness_comporto_13_month",
@@ -1962,7 +1963,7 @@
       "variant": "home_worker_half_percent",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Allegato A, pp. 199-201"
       },
       "discriminant": "home_worker_half_percent",
       "rule": "ccnl/tessile-smi:sickness",
@@ -1979,7 +1980,7 @@
       "variant": "hospitalised_worker_cig",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Allegato G, pp. 216-218"
       },
       "discriminant": "hospitalised_worker_cig",
       "rule": "ccnl/tessile-smi:sickness",
@@ -2140,7 +2141,7 @@
       "variant": "unattended_medical_check",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 62 A"
+        "section": "Art. 62 A, p. 78"
       },
       "discriminant": "unattended_medical_check",
       "rule": "ccnl/tessile-smi:sickness",
@@ -2149,7 +2150,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_missed_medical_check_ends_employer_sick_pay"
       ],
-      "remediation": "Art. 62 A, p. 78: who is not found at home for the medical check loses the pay of the employer from the day of the check to the end of the absence. Level 4, three days of illness, check missed on the second: EUR 74.58 instead of 223.73."
+      "remediation": "A missed check loses employer pay from the visit day only if absence from home was not notified beforehand. Declared reading: the employer does not state a notified visit as missed; level 4 retains EUR 223.73 rather than EUR 74.58 for three days."
     },
     {
       "id": "sickness_worker_cig_full_suspension",
@@ -2157,7 +2158,7 @@
       "variant": "worker_cig_full_suspension",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Allegato G, p. 216"
       },
       "discriminant": "worker_cig_full_suspension",
       "rule": "ccnl/tessile-smi:sickness",
@@ -2166,7 +2167,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_cig_sickness_text.py::test_sick_pay_cannot_exceed_wage_guarantee[operaio-suspended]"
       ],
-      "remediation": "Art. 62 D: zero CIG net gives EUR 0 employer top-up; reduced hours at EUR 100 net give EUR 110.49 gross, but split-hour cases remain untested."
+      "remediation": "Only whole zero-hour CIG for the worker’s unit/group means EUR 0 company top-up; otherwise ordinary sickness treatment continues within the stated net CIG ceiling (EUR 110.49 gross for EUR 100 net)."
     },
     {
       "id": "sickness_worker_cig_reduced_hours",
@@ -2174,7 +2175,7 @@
       "variant": "worker_cig_reduced_hours",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Allegato G, pp. 216-217"
       },
       "discriminant": "worker_cig_reduced_hours",
       "rule": "ccnl/tessile-smi:sickness",
@@ -2183,7 +2184,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_textile_smi_six_rows_text.py::test_worker_reduced_hours_cig_caps_only_reduced_hours"
       ],
-      "remediation": "Annex G, pp. 216-217: ill during CIG with reduced hours: the hours planned as work keep the ordinary sickness treatment, those in CIG are capped at the net CIG pay the employer states. Level 4, example of three waiting days: EUR 182.30."
+      "remediation": "Planned work retains ordinary sickness treatment; only planned CIG hours are capped at stated net coverage. Level 4 three-day example pays EUR 182.30 rather than EUR 223.73."
     },
     {
       "id": "special_allowance_utilitari_volanti_10_22",
@@ -2284,7 +2285,7 @@
       "variant": "home_worker",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, pp. 200-201"
       },
       "discriminant": "home_worker",
       "rule": "ccnl/tessile-smi:sunday_holiday",
@@ -2408,7 +2409,7 @@
       "variant": "full_tfr_even_no_ern",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Previmoda, punto 3, p. 220"
       },
       "discriminant": "full_tfr_even_no_ern",
       "rule": "ccnl/tessile-smi:supplementary_pension",
@@ -2417,7 +2418,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/pension_fund/test_textile_smi_annex_pension_text.py::test_solidarity_lost_pay_goes_to_fund_without_ern_contributions"
       ],
-      "remediation": "PDF p. 220: \"il TFR va comunque versato al Fondo anche in assenza del contributo sull’ERN\"; EUR 100 transfers on EUR 1,350 lost pay."
+      "remediation": "Only a worker first employed after 28 April 1993 or who elected 100% TFR transfers all TFR without ERN contributions: EUR 100 on EUR 1,350 lost pay. The employer states that eligibility."
     },
     {
       "id": "supplementary_pension_home_worker_post_1993",
@@ -2425,7 +2426,7 @@
       "variant": "home_worker_post_1993",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, pp. 200-201"
       },
       "discriminant": "home_worker_post_1993",
       "rule": "ccnl/tessile-smi:supplementary_pension",
@@ -2442,7 +2443,7 @@
       "variant": "home_worker_pre_1993",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, pp. 200-201"
       },
       "discriminant": "home_worker_pre_1993",
       "rule": "ccnl/tessile-smi:supplementary_pension",
@@ -2459,7 +2460,7 @@
       "variant": "life_insurance_point_two",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Previmoda, pp. 219-221"
       },
       "discriminant": "life_insurance_point_two",
       "rule": "",
@@ -2474,7 +2475,7 @@
       "variant": "maternity_five_months",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Previmoda, pp. 219-221"
       },
       "discriminant": "maternity_five_months",
       "rule": "ccnl/tessile-smi:supplementary_pension",
@@ -2508,7 +2509,7 @@
       "variant": "standard_2_percent_employer",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati F–L"
+        "section": "Previmoda, pp. 219-221"
       },
       "discriminant": "standard_2_percent_employer",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.employer_funds",
@@ -2720,7 +2721,7 @@
       "variant": "home_worker_seven_point_four",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "section": "Allegato A, pp. 199-201"
       },
       "discriminant": "home_worker_seven_point_four",
       "rule": "ccnl/tessile-smi:termination_tfr",
@@ -2892,7 +2893,7 @@
       "variant": "excess_travel_hours",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 48"
+        "section": "Art. 48, p. 69"
       },
       "discriminant": "excess_travel_hours",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.travel_allowance",
@@ -2902,7 +2903,7 @@
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_four_travel_hours_outside_normal_hours[worker]",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_travel_text.py::test_four_travel_hours_outside_normal_hours[quadro]"
       ],
-      "remediation": "Art. 48 pays four extra travel hours at ERN / 173; scenarios do not cover a transfer inside the municipality or agreement offset."
+      "remediation": "Four extra travel hours pay EUR 42.85 at level 3 only for a worker subject to working-time limits; the employer does not state these hours for exempt workers. Company pay for the same title is not cumulative."
     },
     {
       "id": "union_contributions_membership",
@@ -2927,7 +2928,7 @@
       "variant": "home_worker_16_hours",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato A, pp. 200-201"
       },
       "discriminant": "home_worker_16_hours",
       "rule": "ccnl/tessile-smi:union_leave",
@@ -2961,7 +2962,7 @@
       "variant": "rsu_121_to_200",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato C, pp. 208-212"
       },
       "discriminant": "rsu_121_to_200",
       "rule": "ccnl/tessile-smi:union_leave",
@@ -2978,7 +2979,7 @@
       "variant": "rsu_16_to_120",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegati A–C"
+        "section": "Allegato C, pp. 208-212"
       },
       "discriminant": "rsu_16_to_120",
       "rule": "ccnl/tessile-smi:union_leave",
@@ -3065,8 +3066,8 @@
       "institute": "welfare_ltc",
       "variant": "employer_2_eur_monthly",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Protocollo 12 / Allegato A"
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 80, p. 25"
       },
       "discriminant": "employer_2_eur_monthly",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.health_funds",
@@ -3798,8 +3799,8 @@
       "institute": "working_time",
       "variant": "flex_ordinary_12_15",
       "source": {
-        "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Art. 34"
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Art. 34, p. 13"
       },
       "discriminant": "flex_ordinary_12_15",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.time_supplements.overtime_bands",
@@ -3808,7 +3809,7 @@
       "scenarios": [
         "tests/knowledge/ccnl_engine/working_time/test_textile_smi_flexibility_text.py::test_the_first_48_hours_and_the_next_hours"
       ],
-      "remediation": "Art. 34: test crosses the 48th hour; 104-hour annual limit and twelve-month rest are not enforced."
+      "remediation": "The 15% premium on hours past 48 is not due when the worker requested the schedule change: EUR 0 rather than EUR 6.43 on four level 3 hours. The employer states the request; otherwise the usual premium applies."
     },
     {
       "id": "working_time_flex_urgent_21",
@@ -4027,7 +4028,7 @@
       "variant": "sales_reps_extra_insurance",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Allegato A, Art. 12 - Rischio macchina, assicurazione aggiuntiva"
+        "section": "Allegato B, pp. 205-206"
       },
       "discriminant": "sales_reps_extra_insurance",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#coverage.notes",
