@@ -29,6 +29,9 @@ it with the rest of the suite. A test that kills mutants of one of those
 modules goes there; a new module entering `source_paths` brings its tests
 with it. Where a unit and a wiring or oracle test of one module would share a
 name, the second takes the suffix `_wiring` or `_oracle`.
+A mutant meets first the tests in the folder that mirrors its module, and the
+others only when they all pass (`scripts/quality/mutation/run.py`): a test next
+to the module it checks makes the campaign faster.
 `make mutation MODULE='ccnl_engine.fund.health.rules.*'` runs mutmut on one
 module at low priority with `MUTATION_WORKERS` (2) children, then checks the
 scores of the modules the glob matches, without touching

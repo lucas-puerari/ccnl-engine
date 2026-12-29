@@ -7,6 +7,7 @@ import json
 from scripts.documentation.validation_matrix.demo import _scenario, comparisons, render
 from scripts.documentation.validation_matrix.generate import DEMO, matrix
 from scripts.provenance.reference_case.check import AXES
+from scripts.provenance.validation_packet.check import PACKETS_DIR
 
 
 def test_a_provider_scenario_lists_its_totals_by_outcome() -> None:
@@ -15,7 +16,9 @@ def test_a_provider_scenario_lists_its_totals_by_outcome() -> None:
     (march,) = [s for s in found["scenarios"] if s["scenario"] == "ordinary_month"]
 
     assert (march["level"], march["period"]) == ("C3", "2026-03")
-    assert march["provider"].startswith("PagheOpen")
+    packet = PACKETS_DIR / "metalmeccanico-federmeccanica_ordinary_month.json"
+    stated = json.loads(packet.read_text(encoding="utf-8"))["versions"]["provider"]
+    assert march["provider"] == stated
     assert set(march["matched"]) == {
         "base_salary",
         "gross",

@@ -121,11 +121,35 @@ def excluded_days(
             for d in episode.excluded_comporto_days or ()
             if first <= d <= last
         )
-    # Only the days up to the maximum are read: a long illness counts its
-    # window again for every day of every month.
-    serious = (d for d in _serious_days(ordered, first, last, other) if d not in left)
+    spans = _serious_spans(ordered, first, last, other)
+    if not left:
+        # A long illness counts its window again for every day of every month:
+        # measure its stretch, not each day of it.
+        return _measured(spans, other.serious_max_days, days)
+    serious = (d for start, end in spans for d in _days(start, end) if d not in left)
     left.update(list(islice(serious, other.serious_max_days)))
     return _counted(left, days)
+
+
+def _measured(
+    spans: list[tuple[date, date]],
+    maximum: int,
+    days: Callable[[date, date], int] | None,
+) -> int:
+    """Return the first ``maximum`` days of ``spans``, those ``days`` counts.
+
+    Returns:
+        The same number as one day at a time, a stretch at a time.
+    """
+    found = 0
+    for start, end in spans:
+        taken = min((end - start).days + 1, maximum)
+        if taken <= 0:
+            continue
+        maximum -= taken
+        final = start + timedelta(days=taken - 1)
+        found += taken if days is None else days(start, final)
+    return found
 
 
 def _counted(left: set[date], days: Callable[[date, date], int] | None) -> int:
@@ -141,19 +165,24 @@ def _stay_days(episodes: list[SicknessEpisode], first: date, last: date) -> list
     ]
 
 
-def _serious_days(
+def _serious_spans(
     episodes: list[SicknessEpisode], first: date, last: date, other: CountExclusions
-) -> Iterator[date]:
+) -> list[tuple[date, date]]:
+    """Return the days of the long serious episodes from ``first`` to ``last``.
+
+    Returns:
+        One stretch an episode, in date order; the episodes of a history never
+        overlap.  A stretch outside the interval ends before it starts.
+    """
     after = other.serious_after_days
     if after is None:
-        return iter(())
-    return (
-        d
+        return []
+    return [
+        (max(episode.started_on, first), min(episode.ended_on, last))
         for episode in episodes
         if (other.any_illness or episode.serious_illness)
         and (episode.ended_on - episode.started_on).days + 1 > after
-        for d in _days(max(episode.started_on, first), min(episode.ended_on, last))
-    )
+    ]
 
 
 def _days(start: date, end: date) -> Iterator[date]:

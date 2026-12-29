@@ -6,7 +6,7 @@ the episodes of a grave pathology longer than a month; each day once.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from pydantic import ValidationError
@@ -148,3 +148,41 @@ def test_therapies_in_full_are_therapies_left_out() -> None:
 
     with pytest.raises(ValidationError, match="therapy_in_full needs therapy_days"):
         CountExclusions.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "calendar", "working"),
+    [
+        pytest.param(_FIRST, _LAST, 90, 65, id="the-maximum-inside-the-third"),
+        pytest.param(date(2025, 3, 1), date(2025, 4, 10), 41, 29, id="cut-both-ends"),
+        pytest.param(date(2025, 4, 25), date(2025, 6, 9), 11, 7, id="over-a-gap"),
+        pytest.param(date(2026, 1, 1), _LAST, 0, 0, id="after-them-all"),
+    ],
+)
+def test_long_illnesses_are_measured_by_stretch(
+    first: date, last: date, calendar: int, working: int
+) -> None:
+    """The first 90 days of three long illnesses, as one day at a time counts them.
+
+    10 February to 20 March is 39 days, 21 March to 30 April 41, 5 June to 31
+    July 57: 80 days and 10 of the third, 58 weekdays and 7.  The 20 days of
+    August are too few.  Over the gap: 25 to 30 April and 5 to 9 June, 6 + 5 days,
+    4 + 3 weekdays.
+    """
+    episodes = [
+        _episode(date(2025, 6, 5), date(2025, 7, 31), serious=True),
+        _episode(date(2025, 2, 10), date(2025, 3, 20), serious=True),
+        _episode(date(2025, 3, 21), date(2025, 4, 30), serious=True),
+        _episode(date(2025, 8, 1), date(2025, 8, 20), serious=True),
+    ]
+
+    def weekdays(start: date, end: date) -> int:
+        days = (start + timedelta(days=n) for n in range((end - start).days + 1))
+        return sum(day.weekday() < 5 for day in days)
+
+    found = excluded_days(episodes, first, last, hospital=True, other=_OTHER)
+    counted = excluded_days(
+        episodes, first, last, hospital=True, other=_OTHER, days=weekdays
+    )
+
+    assert (found, counted) == (calendar, working)

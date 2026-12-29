@@ -52,7 +52,7 @@ MUTATION_ENV := OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 LOW_PRIORITY := $(if $(shell command -v taskpolicy),taskpolicy -b) nice -n 19
 
 mutation:
-	$(MUTATION_ENV) $(LOW_PRIORITY) uv run mutmut run \
+	$(MUTATION_ENV) $(LOW_PRIORITY) uv run python scripts/quality/mutation/run.py run \
 		--max-children $(MUTATION_WORKERS) $(if $(MODULE),'$(MODULE)')
 	uv run python scripts/quality/mutation/check.py --min-score 93.0 \
 		$(if $(MODULE),--modules '$(MODULE)')

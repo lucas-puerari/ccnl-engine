@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -41,8 +42,12 @@ class PlanAccrualDays:
     hours: tuple[tuple[date, Decimal], ...] = ()
 
 
+@lru_cache(maxsize=512)
 def absence_days(first: date, last: date) -> frozenset[date]:
     """Return every calendar day from ``first`` to ``last`` inclusive.
+
+    The ratei of a year ask for the same months hundreds of times: the last
+    ranges are kept.
 
     Returns:
         The days of the range, empty when ``last`` precedes ``first``.

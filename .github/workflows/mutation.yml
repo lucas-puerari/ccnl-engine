@@ -25,6 +25,11 @@ concurrency:
 permissions:
   contents: read
 
+# The lines the tests cover, measured through sys.monitoring: the same lines
+# in less time.
+env:
+  COVERAGE_CORE: sysmon
+
 jobs:
   # The whole campaign takes longer than the six hours a job may run: the
   # mutants are dealt in turn among twenty shards, then one job puts their
@@ -68,7 +73,7 @@ jobs:
           # Without CI set: there pytest prints the whole difference of a failed
           # comparison, up to 50 minutes for two contracts, of a mutant already
           # caught.
-          CI="" uv run mutmut run $GLOBS
+          CI="" uv run python scripts/quality/mutation/run.py run $GLOBS
 
       - name: Gather the results of its modules
         env:
@@ -203,7 +208,7 @@ jobs:
           # Without CI set: there pytest prints the whole difference of a failed
           # comparison, up to 50 minutes for two contracts, of a mutant already
           # caught.
-          CI="" uv run mutmut run $GLOBS
+          CI="" uv run python scripts/quality/mutation/run.py run $GLOBS
 
       - name: Gather the results of its modules
         env:

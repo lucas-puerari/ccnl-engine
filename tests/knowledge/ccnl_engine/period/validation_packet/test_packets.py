@@ -43,6 +43,7 @@ from tests.knowledge.ccnl_engine.period.validation_packet.runner import (
     compute,
     compute_result,
     rewrite,
+    values,
 )
 
 if TYPE_CHECKING:
@@ -99,7 +100,7 @@ _NO_PENSION_FUND = frozenset({
 })
 _CARE_HOMES = "istituzioni-servizi-socio-assistenziali-anaste"
 _CATERING = "pubblici-esercizi-fipe-angem-ristorazione-collettiva"
-#: A second run of a scenario: PagheOpen on its own pay table and INPS row.
+#: A second run of a scenario: the provider on its own pay table and INPS row.
 _EXTRA = {
     "portieri-fabbricati-confedilizia_ordinary_month_assistant",
     "portieri-fabbricati-confedilizia_ordinary_month_office",
@@ -122,6 +123,16 @@ _EXTRA = {
     "terziario-confesercenti_ordinary_month_own_table",
     "turismo-federalberghi_ordinary_month_own_table",
 }
+#: Facts the inputs of a packet can state: none may block its run.
+_STATEABLE = frozenset({
+    "seniority",
+    "opening_state",
+    "facts.family_composition",
+    "sector",
+    "contractual_funds",
+    "tfr_fund",
+    "provincial_pay_element",
+})
 _PACKETS: dict[str, dict[str, Any]] = {
     path.stem: json.loads(path.read_text(encoding="utf-8"))
     for path in sorted(FOLDER.glob("*.json"))
@@ -135,7 +146,7 @@ def test_every_verified_ccnl_has_a_packet_for_every_scenario() -> None:
     assert all(p["inputs"]["scenario"] in k for k, p in _PACKETS.items())
 
 
-#: PagheOpen computes every total of domestic work; the cost is its sum.
+#: A provider computes every total of domestic work; the cost is its sum.
 _DOMESTIC = tuple(c for c in _PILOTS if c.startswith("lavoro-domestico"))
 _PROVIDED = {
     **{f"{ccnl}_ordinary_month": tuple(READER_OF) for ccnl in _DOMESTIC},
@@ -455,10 +466,17 @@ def test_the_engine_reproduces_the_provisional_values(name: str) -> None:
 
     A change of the engine that moves a value fails here; when the change
     is meant, rewrite the packets with the runner and its ``--reason``.
+
+    D1: a packet blocks only on what the engine does not compute yet.  The
+    inputs state every fact of ``_STATEABLE``; what still blocks a packet is
+    a limitation or an issue of the engine.
     """
     packet = _PACKETS[name]
     outputs = packet["outputs"]
-    found = compute(packet["inputs"], [o["output"] for o in outputs])
+    result = compute_result(packet["inputs"])
+    found = values(result, [o["output"] for o in outputs])
+
+    assert not {b.detail for b in result.blockers} & _STATEABLE
 
     for output in outputs:
         gap = abs(found[output["output"]] - Decimal(output["value"]))
@@ -484,21 +502,6 @@ def test_the_packets_cover_every_verified_ccnl() -> None:
     }
     assert verified
     assert verified <= set(_PILOTS)
-
-
-def test_no_packet_misses_a_fact_its_inputs_can_state() -> None:
-    """D1: a packet blocks only on what the engine does not compute yet.
-
-    The inputs state seniority, the family, the sector, the funds, the
-    provincial element, the TFR fund and the opening of the year; what
-    still blocks a packet is a limitation or an issue of the engine.
-    """
-    stateable = {"seniority", "opening_state", "facts.family_composition", "sector"}
-    stateable |= {"contractual_funds", "tfr_fund", "provincial_pay_element"}
-    for name, packet in _PACKETS.items():
-        found = compute_result(packet["inputs"])
-        missing = {b.detail for b in found.blockers} & stateable
-        assert not missing, (name, missing)
 
 
 @pytest.mark.parametrize("rate", ["12.50", "0", "not_applicable"])
