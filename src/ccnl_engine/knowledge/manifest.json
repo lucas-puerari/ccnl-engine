@@ -5058,7 +5058,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1216dc53a4d183053d95fc322007af22e3a760ae5fd467ca42e4843e3c8b77d6",
+      "source_hash": "884fc8c48accebda22f6d20e5f12891908a0f51f0122895ed2fe271b869e1e0a",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/universita-aran.json.gz",

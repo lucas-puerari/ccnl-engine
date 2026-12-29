@@ -1486,9 +1486,11 @@
       "discriminant": "differential_funzionari",
       "rule": "Annual differential €1.550, up to five awards, over thirteen instalments (art. 86).",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model seniority_differential_funzionari in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
+      ],
+      "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
     },
     {
       "id": "seniority_differential_operatori",
@@ -1501,9 +1503,11 @@
       "discriminant": "differential_operatori",
       "rule": "Annual differential €1.200, up to five awards, over thirteen instalments (art. 86).",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model seniority_differential_operatori in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_selected_operatori_awards_are_paid_in_thirteen_instalments"
+      ],
+      "remediation": "2024 art. 86(1), p. 101: \"differenziali stipendiali\" are caller-awarded individual pay in thirteen instalments; Annex G, p. 221 is an illegible image, so its figures are unverified."
     },
     {
       "id": "seniority_ria_acquired",
@@ -1516,9 +1520,11 @@
       "discriminant": "ria_acquired",
       "rule": "retribuzione individuale di anzianità ove acquisita",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model seniority_ria_acquired in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_retained_ria_survives_area_progression"
+      ],
+      "remediation": "2008 art. 83, p. 60: \"retribuzione individuale di anzianità ove acquisita\" is paid as a retained individual element."
     },
     {
       "id": "seniority_university_differentials_table",
@@ -1531,9 +1537,11 @@
       "discriminant": "university_differentials_table",
       "rule": "ccnl/universita-aran:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Allegato G."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_selected_funzionari_awards_are_paid_in_thirteen_instalments"
+      ],
+      "remediation": "2024 Annex G, p. 221 and art. 86(1), p. 101: \"differenziali stipendiali\" awarded by the employer are paid on thirteen instalments; image figures cannot be verified."
     },
     {
       "id": "seniority_university_fixed_term_service",
@@ -1546,9 +1554,9 @@
       "discriminant": "university_fixed_term_service",
       "rule": "ccnl/universita-aran:seniority",
       "calculation": "seniority",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 105."
+      "remediation": "2024 art. 105(7), p. 126: \"concorrono a determinare l’anzianità lavorativa eventualmente richiesta\"; no independent payroll amount is owed for past fixed-term service."
     },
     {
       "id": "seniority_university_hospital_transfer",
@@ -1561,9 +1569,11 @@
       "discriminant": "university_hospital_transfer",
       "rule": "ccnl/universita-aran:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 120."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_hospital_transfer_keeps_acquired_differential"
+      ],
+      "remediation": "2024 art. 120(4), p. 141: \"conserva i differenziali stipendiali acquisiti\"; the employer states the retained award as individual pay."
     },
     {
       "id": "seniority_university_ria_transfer",
@@ -1576,9 +1586,11 @@
       "discriminant": "university_ria_transfer",
       "rule": "ccnl/universita-aran:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 89."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_retained_ria_survives_area_progression"
+      ],
+      "remediation": "2024 art. 89(2), p. 106: \"conserva, inoltre, la retribuzione individuale di anzianità\"; the individual element remains paid across the promotion."
     },
     {
       "id": "shift_allowance_university_areas",
@@ -1591,9 +1603,11 @@
       "discriminant": "university_areas",
       "rule": "al lavoro in turno, a particolari o gravose articolazioni dell’orario di",
       "calculation": "shift_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model shift_allowance_university_areas in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/seniority/test_universita_retained_awards_text.py::test_locally_agreed_shift_payment"
+      ],
+      "remediation": "2024 art. 120(2)(c), p. 140: \"al lavoro in turno\" is financed by the local fund; the employer-reported amount is paid as a bonus event."
     },
     {
       "id": "short_leave_unrecovered",
@@ -1606,9 +1620,11 @@
       "discriminant": "unrecovered",
       "rule": "la retribuzione viene proporzionalmente decurtata.",
       "calculation": "short_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model short_leave_unrecovered in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_universita_open_leave_text.py::test_unrecovered_two_hours_reduce_pay_by_the_hourly_wage"
+      ],
+      "remediation": "2008 art. 34(3), p. 27: \"la retribuzione viene proporzionalmente decurtata\"; unrecovered hours reduce pay via an absence event."
     },
     {
       "id": "sickness_extended_unpaid",
@@ -1702,9 +1718,9 @@
       "discriminant": "donation",
       "rule": "Voluntary donation of leave above four weeks, four suppressed holidays, or banked hours.",
       "calculation": "solidarity_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model solidarity_leave_donation in the universita-aran bundle and engine (no clause-specific value/path identified); collect a contract-specific test."
+      "remediation": "2024 art. 96(1), p. 113: \"Su base volontaria ed a titolo gratuito\"; donating accrued leave owes no additional payroll amount or wage transfer."
     },
     {
       "id": "strike_deduction_short",
