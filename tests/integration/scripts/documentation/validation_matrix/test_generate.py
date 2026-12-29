@@ -290,7 +290,7 @@ def test_the_limits_of_a_provider_output_stand_beside_their_text(
 
 
 def test_an_explained_difference_is_no_independent_match() -> None:
-    """Turismo: the TFR matches the provider, a payslip the base; the rest is explained."""
+    """Turismo: the TFR matches the provider, a payslip the base."""
     row = matrix()["turismo-federalberghi"]
 
     assert row.explained == {
