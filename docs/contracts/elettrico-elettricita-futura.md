@@ -34,6 +34,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **CS** | 1.822,69 € | 1.862,64 € | 1.905,67 € | +43,03 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=CS&shown=1822.69+from+2026-04-01%3B+1862.64+from+2027-04-01%3B+1905.67+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 | **C1** | 1.649,61 € | 1.685,77 € | 1.724,71 € | +38,94 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=C1&shown=1649.61+from+2026-04-01%3B+1685.77+from+2027-04-01%3B+1724.71+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Ipotesi di Accordo 11 febbraio 2025 per il rinnovo del CCNL 18 luglio 2022 per i lavoratori addetti al settore elettrico (CNEL K051, deposito 216334, signed scan)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334), p. 37.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

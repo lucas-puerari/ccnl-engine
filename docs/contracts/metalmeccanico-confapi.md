@@ -26,6 +26,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **2** | 1.811,11 € | 1.847,40 € | 1.891,75 € | +44,35 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=2&shown=1811.11+from+2026-06-01%3B+1847.40+from+2027-06-01%3B+1891.75+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.639,96 € | 1.672,82 € | 1.712,98 € | +40,16 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=1&shown=1639.96+from+2026-06-01%3B+1672.82+from+2027-06-01%3B+1712.98+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Unionmeccanica-Confapi 2025-2028, Roma 4 giugno 2026 (signed; ratified 23 July 2026)](https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf), p. 5.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

@@ -29,6 +29,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.934,30 € | 1.980,76 € | +46,46 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=2&shown=1934.30+from+2025-07-01%3B+1980.76+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.740,34 € | 1.782,14 € | +41,80 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gas+e+Acqua+%E2%80%94+Utilitalia%2FProxigas%2FAnfida%2FAssogas&level=1&shown=1740.34+from+2025-07-01%3B+1782.14+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [gas-acqua-utilitalia: filctem-2025.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf), p. 36; [gas-acqua-utilitalia: 2025-renewal.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/gas_acqua/250508_GASACQUA_RINNOVO%20CCNL%20%202025-2027.pdf), p. 36.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

@@ -25,6 +25,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.272,94 € | 1.360,69 € | +87,75 € | 527,49 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=2&shown=1272.94+from+2025-04-01%3B+1360.69+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
 | **1** | 1.087,99 € | 1.162,99 € | +75,00 € | 523,79 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+PMI+CONFAPI+ANIEM&level=1&shown=1087.99+from+2025-04-01%3B+1162.99+from+2027-03-01&details=contract+page%2C+rules+2025.1) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Contratto collettivo nazionale di lavoro lavoratori della piccola e media industria delle costruzioni edilizie e affini, 15 aprile 2025](https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf), p. 32, 35, 187; [CCNL Edilizia CONFAPI ANIEM, testo armonizzato del rinnovo 15 aprile 2025 (FILLEA CGIL)](https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf), p. 188.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

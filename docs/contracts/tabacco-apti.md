@@ -30,6 +30,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.155,65 € | 1.203,78 € | 1.242,28 € | +38,50 € | 516,85 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=5&shown=1155.65+from+2026-01-01%3B+1203.78+from+2027-01-01%3B+1242.28+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.033,88 € | 1.079,45 € | 1.115,90 € | +36,45 € | 515,36 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=6&shown=1033.88+from+2026-01-01%3B+1079.45+from+2027-01-01%3B+1115.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Accordo di rinnovo del CCNL per i dipendenti delle imprese di prima trasformazione del tabacco sciolto 2025-2028, 2 luglio 2025 (scansione firmata, copia UILA)](https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf), p. 13.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

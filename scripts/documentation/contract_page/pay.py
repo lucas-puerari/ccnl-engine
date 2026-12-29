@@ -167,6 +167,11 @@ def _minimum_table(contract: _Contract, tables: dict[str, Periods]) -> list[str]
         f"|---|{'---:|' * (len(header) - 1)}---|",
         *rows,
         "",
+        *(
+            ["La paga base del mese è il minimo più contingenza ed EDR.", ""]
+            if fixed
+            else []
+        ),
     ]
 
 

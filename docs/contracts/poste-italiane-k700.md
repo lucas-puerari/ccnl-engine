@@ -27,6 +27,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **E** | 1.207,94 € | 1.252,20 € | 1.287,61 € | +35,41 € | 524,86 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=E&shown=1207.94+from+2026-09-01%3B+1252.20+from+2027-09-01%3B+1287.61+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.081,01 € | 1.121,83 € | 1.154,49 € | +32,66 € | 517,03 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Poste+Italiane+S.p.A.+%28personale+non+dirigente%29&level=F&shown=1081.01+from+2026-09-01%3B+1121.83+from+2027-09-01%3B+1154.49+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [poste-italiane-k700: CCNL-Posteitaliane-Uilposte2024.pdf](https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf), p. 177.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

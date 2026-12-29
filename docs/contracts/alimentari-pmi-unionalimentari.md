@@ -36,6 +36,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **7** | 1.325,19 € | 1.381,39 € | 1.437,59 € | +56,20 € | 527,36 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=7&shown=1325.19+from+2026-01-01%3B+1381.39+from+2027-04-01%3B+1437.59+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **8** | 1.204,72 € | 1.255,81 € | 1.306,90 € | +51,09 € | 525,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=8&shown=1204.72+from+2026-01-01%3B+1255.81+from+2027-04-01%3B+1306.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf), p. 145; [CCNL Alimentari PMI Unionalimentari Confapi, verbale di accordo di rinnovo 28 maggio 2025 (con rettifica 6 giugno 2025)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-Unionalimentari-Confapi-Verbale-di-rettifica-28-06-25.pdf), p. 26.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

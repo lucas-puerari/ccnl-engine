@@ -30,6 +30,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 769,21 € | 779,21 € | +10,00 € | 524,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+di+Pulizia+e+Servizi+Integrati%2FMultiservizi+%28ANIP-Confindustria%29&level=2&shown=769.21+from+2024-07-01%3B+779.21+from+2025-07-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 705,70 € | 714,87 € | +9,17 € | 523,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+di+Pulizia+e+Servizi+Integrati%2FMultiservizi+%28ANIP-Confindustria%29&level=1&shown=705.70+from+2024-07-01%3B+714.87+from+2025-07-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [ANIP-signed renewal of 8 June 2021, fifth tranche (CNEL K511, deposit 139292)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292), p. 34.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

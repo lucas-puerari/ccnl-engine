@@ -28,6 +28,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **6** | 1.245,53 € | 1.303,46 € | 1.377,94 € | +74,48 € | 514,67 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=6&shown=1245.53+from+2025-10-01%3B+1303.46+from+2027-03-01%3B+1377.94+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.038,00 € | 1.086,28 € | 1.148,35 € | +62,07 € | 511,21 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=7&shown=1038.00+from+2025-10-01%3B+1086.28+from+2027-03-01%3B+1148.35+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [funivie-anef: tabelle retributive (coordinated.pdf)](https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf), p. 49.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

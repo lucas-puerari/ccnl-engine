@@ -24,6 +24,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 12 all'anno.
 | **2** | 1.307,31 € | 1.365,81 € | +58,50 € | 526,76 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=2&shown=1307.31+from+2026-03-01%3B+1365.81+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.117,36 € | 1.167,36 € | +50,00 € | 523,20 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=1&shown=1117.36+from+2026-03-01%3B+1167.36+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)](https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf), p. 1.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

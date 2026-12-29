@@ -32,6 +32,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **AQ1** | 1.451,47 € | 1.497,04 € | +45,57 € | 525,82 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AQ1&shown=1451.47+from+2026-10-01%3B+1497.04+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 | **AE1** | 1.260,61 € | 1.299,90 € | +39,29 € | 523,57 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cemento%2C+Calce+e+Gesso+%E2%80%94+Industria+%28Federbeton%29&level=AE1&shown=1260.61+from+2026-10-01%3B+1299.90+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [cemento-calce-gesso-industria: tabelle retributive (agreement.pdf)](https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf), p. 134; [cemento-stampa-ccnl-2025-no-ugl-pdf](https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf).
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

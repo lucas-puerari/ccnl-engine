@@ -27,6 +27,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 889,21 € | 919,21 € | 939,21 € | 964,21 € | 984,21 € | 994,21 € | +10,00 € | 524,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+di+Pulizia+e+Servizi+Integrati%2FMultiservizi+%28Legacoop%2C+Confcooperative%2C+AGCI%2C+Unionservizi+Confapi%29&level=2&shown=889.21+from+2026-10-01%3B+919.21+from+2027-05-01%3B+939.21+from+2027-12-01%3B+964.21+from+2028-07-01%3B+984.21+from+2028-10-01%3B+994.21+from+2029-03-01&details=contract+page%2C+rules+2026.1) |
 | **1** | 815,79 € | 843,31 € | 861,66 € | 884,60 € | 902,95 € | 912,12 € | +9,17 € | 523,04 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+di+Pulizia+e+Servizi+Integrati%2FMultiservizi+%28Legacoop%2C+Confcooperative%2C+AGCI%2C+Unionservizi+Confapi%29&level=1&shown=815.79+from+2026-10-01%3B+843.31+from+2027-05-01%3B+861.66+from+2027-12-01%3B+884.60+from+2028-07-01%3B+902.95+from+2028-10-01%3B+912.12+from+2029-03-01&details=contract+page%2C+rules+2026.1) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Accordo integrativo 6 agosto 2025 all'accordo di rinnovo del 13 giugno 2025, tabelle retributive (CNEL K511, deposito 234752, scansione firmata)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/234752), p. 4.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

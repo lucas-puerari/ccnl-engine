@@ -28,6 +28,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.297,72 € | 1.354,72 € | +57,00 € | 526,96 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=2&shown=1297.72+from+2026-03-01%3B+1354.72+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
 | **1** | 1.135,21 € | 1.185,21 € | +50,00 € | 524,06 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=1&shown=1135.21+from+2026-03-01%3B+1185.21+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657); [CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate](https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf), p. 33; [edilizia-cooperative-ancpl: accordo2025.pdf](https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf), p. 33.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

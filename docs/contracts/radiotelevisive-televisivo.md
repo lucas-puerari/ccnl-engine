@@ -29,6 +29,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **2** | 969,61 € | 1.018,97 € | 1.046,74 € | +27,77 € | 513,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Televisivo+Multimediale&level=2&shown=969.61+from+2026-01-01%3B+1018.97+from+2027-06-01%3B+1046.74+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 835,62 € | 878,18 € | 902,11 € | +23,93 € | 510,61 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Radiotelevisivo+%E2%80%94+Settore+Televisivo+Multimediale&level=1&shown=835.62+from+2026-01-01%3B+878.18+from+2027-06-01%3B+902.11+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Confindustria Radio Televisioni, tabelle del rinnovo del CCNL per le imprese radiotelevisive private (ipotesi 3 novembre 2025, sciolta l'8 gennaio 2026)](https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf), p. 1.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

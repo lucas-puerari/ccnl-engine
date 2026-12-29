@@ -28,6 +28,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.325,21 € | 1.356,52 € | +31,31 € | 527,98 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=5&shown=1325.21+from+2026-01-01%3B+1356.52+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.204,74 € | 1.233,20 € | +28,46 € | 525,64 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+alimentare+%28Federalimentare%29&level=6&shown=1204.74+from+2026-01-01%3B+1233.20+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf), p. 116.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

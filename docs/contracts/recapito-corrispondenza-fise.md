@@ -28,6 +28,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.418,01 € | 1.446,71 € | +28,70 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=5&shown=1418.01+from+2025-07-01%3B+1446.71+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.333,83 € | 1.359,91 € | +26,08 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Recapito+Corrispondenza+%28FISE-ARE%29&level=6&shown=1333.83+from+2025-07-01%3B+1359.91+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [recapito-corrispondenza-fise: accordo-fise-2023-11-14-slp.pdf](https://slp-cisl.it/wp-content/uploads/2023/11/2023.11.14-verbale-di-accordo-Agenzie-di-recapito-private-FISE.pdf), p. 14.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

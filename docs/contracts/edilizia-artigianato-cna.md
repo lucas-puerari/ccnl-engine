@@ -26,6 +26,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.280,15 € | 1.320,40 € | 1.358,35 € | +37,95 € | 525,60 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+e+Affini+Artigianato&level=2&shown=1280.15+from+2026-01-01%3B+1320.40+from+2027-01-01%3B+1358.35+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.097,30 € | 1.132,30 € | 1.165,30 € | +33,00 € | 522,91 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+e+Affini+Artigianato&level=1&shown=1097.30+from+2026-01-01%3B+1132.30+from+2027-01-01%3B+1165.30+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [edilizia-artigianato-cna: tabelle retributive (feneal-2025.pdf)](https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf), p. 156.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

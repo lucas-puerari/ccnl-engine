@@ -29,6 +29,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 863,01 € | 522,40 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=5&shown=863.01+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 775,49 € | 519,44 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Private+-+Farmacie+rurali+sussidiate&level=6&shown=775.49+from+2021-11-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL Dipendenti delle Farmacie Private 7 settembre 2021 (testo con le Tabelle A, B e C)](https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf), p. 67.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

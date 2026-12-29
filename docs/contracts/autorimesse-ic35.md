@@ -31,6 +31,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **C3** | 1.348,94 € | 1.398,49 € | 1.448,04 € | +49,55 € | 526,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C3&shown=1348.94+from+2026-10-01%3B+1398.49+from+2027-03-01%3B+1448.04+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 | **C4** | 1.053,85 € | 1.092,56 € | 1.131,27 € | +38,71 € | 521,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autorimesse%2C+Noleggio+Automezzi+e+Parcheggi+%28ANIASA%29&level=C4&shown=1053.85+from+2026-10-01%3B+1092.56+from+2027-03-01%3B+1131.27+from+2027-11-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [autorimesse-ic35: renewal-2025.pdf](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/verbale_accordo_ccnl_09_dicembre_2025.pdf), p. 20.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

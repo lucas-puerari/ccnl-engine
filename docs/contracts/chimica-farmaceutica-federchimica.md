@@ -43,6 +43,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **E4** | 1.905,04 € | 1.947,04 € | 1.959,04 € | +12,00 € | 19,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=E4&shown=1905.04+from+2026-07-01%3B+1947.04+from+2027-07-01%3B+1959.04+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.821,46 € | 1.861,46 € | 1.873,46 € | +12,00 € | 18,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=F&shown=1821.46+from+2026-07-01%3B+1861.46+from+2027-07-01%3B+1873.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 ??? note "Minimi del settore: abrasivi"
     | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
     |---|---:|---:|---:|---|

@@ -28,6 +28,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **E** | 1.445,11 € | 1.514,52 € | +69,41 € | 525,14 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=E&shown=1445.11+from+2026-07-01%3B+1514.52+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.231,41 € | 1.290,23 € | +58,82 € | 522,71 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=F&shown=1231.41+from+2026-07-01%3B+1290.23+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [lapidei-industria: renew2025.pdf](https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf), p. 2; [lapidei-industria](https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria).
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

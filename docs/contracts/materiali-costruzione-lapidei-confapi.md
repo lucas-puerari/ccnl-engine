@@ -28,6 +28,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **7** | 1.917,53 € | 1.995,62 € | 2.021,65 € | +26,03 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=7&shown=1917.53+from+2026-10-01%3B+1995.62+from+2027-03-01%3B+2021.65+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 | **8** | 1.701,38 € | 1.767,55 € | 1.789,61 € | +22,06 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=8&shown=1701.38+from+2026-10-01%3B+1767.55+from+2027-03-01%3B+1789.61+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata](https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf), p. 20.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

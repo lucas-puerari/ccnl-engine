@@ -23,6 +23,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 938,41 € | 1.061,82 € | +123,41 € | 450,16 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=2&shown=938.41+from+2022-02-01%3B+1061.82+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
 | **1** | 788,61 € | 892,31 € | +103,70 € | 447,89 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=1&shown=788.61+from+2022-02-01%3B+892.31+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)](https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf), p. 8.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

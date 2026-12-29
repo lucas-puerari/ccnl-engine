@@ -31,6 +31,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **C3** | 1.051,27 € | 1.144,55 € | +93,28 € | 526,00 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Noleggio+Autobus+con+Conducente+%28ANAV%29&level=C3&shown=1051.27+from+2025-07-01%3B+1144.55+from+2026-08-01&details=contract+page%2C+rules+1.0.0) |
 | **C4** | 841,03 € | 915,65 € | +74,62 € | 521,77 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Noleggio+Autobus+con+Conducente+%28ANAV%29&level=C4&shown=841.03+from+2025-07-01%3B+915.65+from+2026-08-01&details=contract+page%2C+rules+1.0.0) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Accordo nazionale di rinnovo del CCNL noleggio autobus con conducente, 23 maggio 2025 (scansione firmata, copia ANAV)](https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf), p. 1-2.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

@@ -31,6 +31,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **C1** | 1.802,17 € | 1.861,46 € | 1.916,19 € | 1.970,92 € | +54,73 € | 519,97 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=C1&shown=1802.17+from+2026-08-01%3B+1861.46+from+2027-01-01%3B+1916.19+from+2027-08-01%3B+1970.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **D** | 1.334,92 € | 1.378,84 € | 1.419,38 € | 1.459,92 € | +40,54 € | 514,29 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autostrade+e+Trafori+Concessionari&level=D&shown=1334.92+from+2026-08-01%3B+1378.84+from+2027-01-01%3B+1419.38+from+2027-08-01%3B+1459.92+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [contratto-collettivo-autostrade-trafori](https://www.aiscat.it/contratto-collettivo-autostrade-trafori).
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

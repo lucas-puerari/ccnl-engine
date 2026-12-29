@@ -31,6 +31,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **E3** | 1.750,79 € | 1.783,71 € | +32,92 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=E3&shown=1750.79+from+2025-01-01%3B+1783.71+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
 | **F1** | 1.658,53 € | 1.689,30 € | +30,77 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+conciaria+%28UNIC%29&level=F1&shown=1658.53+from+2025-01-01%3B+1689.30+from+2026-01-01&details=contract+page%2C+rules+2026.1) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL Concia Industria UNIC — rinnovo 07/03/2024](https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf), p. 14.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

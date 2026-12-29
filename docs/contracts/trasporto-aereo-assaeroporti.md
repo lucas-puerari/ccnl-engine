@@ -32,6 +32,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **8** | 978,98 € | 1.014,78 € | +35,80 € | 546,19 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=8&shown=978.98+from+2026-07-01%3B+1014.78+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **9** | 776,97 € | 805,38 € | +28,41 € | 537,06 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=9&shown=776.97+from+2026-07-01%3B+805.38+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf), p. 38.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

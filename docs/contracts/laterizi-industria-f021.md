@@ -29,6 +29,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **E** | 1.326,05 € | 1.373,37 € | 1.377,67 € | +4,30 € | 524,37 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=E&shown=1326.05+from+2026-07-01%3B+1373.37+from+2027-07-01%3B+1377.67+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.134,43 € | 1.174,87 € | 1.178,55 € | +3,68 € | 522,07 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Laterizi+e+Manufatti+Cementizi+-+Industria&level=F&shown=1134.43+from+2026-07-01%3B+1174.87+from+2027-07-01%3B+1178.55+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Ipotesi di accordo di rinnovo CCNL Laterizi e manufatti cementizi, 31 ottobre 2025 (1 ottobre 2025 - 30 settembre 2028)](https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LATERIZI/Ipotesi_di_Accordo_Rinnovo_CCNL_Laterizi_e_manufatti_31.10.2025.pdf), p. 9.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

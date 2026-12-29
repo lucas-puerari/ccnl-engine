@@ -27,6 +27,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **4** | 1.381,24 € | 1.409,19 € | +27,95 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=4&shown=1381.24+from+2025-01-01%3B+1409.19+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.300,28 € | 1.325,69 € | +25,41 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=5&shown=1300.28+from+2025-01-01%3B+1325.69+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [servizi-postali-appalto-fise: tabelle retributive (ccnl-servizi-postali-versione-stampa-250624.pdf)](https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf), p. 84.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

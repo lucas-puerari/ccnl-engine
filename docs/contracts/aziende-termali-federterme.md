@@ -26,6 +26,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 971,64 € | 1.002,82 € | +31,18 € | 523,64 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=5&shown=971.64+from+2026-06-01%3B+1002.82+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
 | **6** | 852,62 € | 879,97 € | +27,35 € | 521,21 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=6&shown=852.62+from+2026-06-01%3B+879.97+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Contratto collettivo nazionale di lavoro per i lavoratori dipendenti delle aziende termali - Codice CNEL K461 - 8 ottobre 2024](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf), p. 69.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

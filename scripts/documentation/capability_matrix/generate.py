@@ -209,7 +209,10 @@ def build_page(year: int) -> str:
         "",
         *capability_rows(catalog, count_by_capability(rules)),
         "",
-        "For contract-by-contract rows, see the [contracts index](register/index.md#tabella).",
+        (
+            "For contract-by-contract rows, see the"
+            " [contracts index](register/index.md#tabella)."
+        ),
     ]
     return "\n".join(lines) + "\n"
 

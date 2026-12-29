@@ -29,6 +29,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.147,80 € | 1.183,91 € | +36,11 € | 522,18 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=5&shown=1147.80+from+2026-11-01%3B+1183.91+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 882,93 € | 910,71 € | +27,78 € | 517,25 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Distribuzione+Cooperativa+%28ANCC-Coop+%2F+Confcooperative+Consumo%29&level=6&shown=882.93+from+2026-11-01%3B+910.71+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Ipotesi di accordo 29 marzo 2024 di rinnovo del CCNL per i dipendenti da imprese della distribuzione cooperativa, signed scan (CNEL H016, deposito 183889)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889), p. 70.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

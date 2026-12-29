@@ -28,6 +28,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **VI** | 1.048,33 € | 1.080,77 € | +32,44 € | 519,76 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=VI&shown=1048.33+from+2026-11-01%3B+1080.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 | **VII** | 897,53 € | 925,31 € | +27,78 € | 517,51 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario+Distribuzione+e+Servizi+%E2%80%94+Confesercenti&level=VII&shown=897.53+from+2026-11-01%3B+925.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [Accordo integrativo 28 marzo 2024 al CCNL Terziario, Distribuzione e Servizi del 22 marzo 2024 (Confesercenti, Filcams, Fisascat, Uiltucs), tabelle retributive 2023-2027, CNEL 20279 (scansione firmata)](https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2024//20279.pdf), p. 3.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

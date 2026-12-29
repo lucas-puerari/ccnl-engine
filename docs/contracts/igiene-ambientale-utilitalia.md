@@ -37,6 +37,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **D2s** | 1.663,25 € | 1.692,03 € | 1.724,01 € | 1.755,99 € | +31,98 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2s&shown=1663.25+from+2026-10-01%3B+1692.03+from+2027-01-01%3B+1724.01+from+2027-08-01%3B+1755.99+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.439,36 € | 1.464,27 € | 1.491,95 € | 1.519,63 € | +27,68 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2&shown=1439.36+from+2026-10-01%3B+1464.27+from+2027-01-01%3B+1491.95+from+2027-08-01%3B+1519.63+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 97.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

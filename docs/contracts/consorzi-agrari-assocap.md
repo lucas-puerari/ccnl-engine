@@ -29,6 +29,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.233,03 € | 1.268,27 € | +35,24 € | 524,41 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=5&shown=1233.03+from+2026-01-01%3B+1268.27+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.070,87 € | 1.101,48 € | +30,61 € | 521,73 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+Agrari+%28ASSOCAP-FLAI-FAI-UILA%29&level=6&shown=1070.87+from+2026-01-01%3B+1101.48+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL Consorzi agrari 2024-2027, 12 dicembre 2023](https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf), p. 47.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)

@@ -36,6 +36,8 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **AE2** | 1.540,24 € | 1.574,87 € | +34,63 € | 525,12 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE2&shown=1540.24+from+2026-09-01%3B+1574.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **AE1** | 1.301,59 € | 1.330,69 € | +29,10 € | 522,49 € | [Segnala](https://github.com/lucas-puerari/ccnl-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE1&shown=1301.59+from+2026-09-01%3B+1330.69+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
+La paga base del mese è il minimo più contingenza ed EDR.
+
 **Fonte dei minimi:** [CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf), p. 52-53.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
