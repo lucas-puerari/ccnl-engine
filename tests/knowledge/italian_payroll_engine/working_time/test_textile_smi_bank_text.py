@@ -36,7 +36,13 @@ pytestmark = pytest.mark.census("tessile-smi")
 
 
 def test_two_tiers_keep_their_own_premium_when_banked() -> None:
-    """The second tier must not inherit the 35% rate of the first."""
+    """2022 p. 56: the first five weekly hours earn 35%, later hours
+    45%. Renewal p. 12 requires a written bank election. One earlier
+    hour in the week precedes these six, so four hours at 35% and two
+    at 45% pay 4 x 1853.17 / 173 x .35 = 15.00 plus
+    2 x 1853.17 / 173 x .45 = 9.64; without that earlier hour
+    five at 35% and one at 45% would pay 23.57.
+    """
     result = regular_period(
         ccnl_id="tessile-smi",
         level_code="3",

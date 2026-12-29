@@ -931,7 +931,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_textile_smi_last_five_text.py::test_repealed_sixth_month_is_not_automatic"
       ],
-      "remediation": "The 2022 note 2 of arts. 102/112 ended on 31 December 2024 and is not reprinted on renewal p. 34. From 2025 the sixth-month 27% bonus is EUR 0.00 instead of EUR 500.36 at level 3."
+      "remediation": "The 2022 note 2 of arts. 102/112 ended on 31 December 2024 and is not reprinted on renewal p. 34. From 2025 the sixth-month 27% bonus is EUR 0.00 instead of EUR 500.36 at level 3. 2022 p. 109 restricts the old 27% to workers already employed on 1 July 1995 in their sixth month of maternity absence. A 2025 level-3 illustration would be 1798.45 x 27% = EUR 485.58, not EUR 500.36 (the latter uses 2026 ERN); both become EUR 0 after abrogation."
     },
     {
       "id": "maternity_intermedi_cohort_1995_27",
@@ -1161,7 +1161,7 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_bank_text.py::test_annual_bank_limit",
         "tests/knowledge/italian_payroll_engine/working_time/test_textile_smi_bank_text.py::test_part_time_supplementary_hours_pay_premium_and_bank_base"
       ],
-      "remediation": "Declared reading: the first 40 overtime hours per year (also supplementary part-time hours) enter the bank; a 41st banked hour is rejected. At level 3, six banked weekday hours pay EUR 24.64 of premiums now (4 × EUR 1,853.17 / 173 × 35% = EUR 15.00, plus 2 × EUR 1,853.17 / 173 × 45% = EUR 9.64); the base hours are saved. Four part-time supplementary hours pay EUR 10.28 now and save four ordinary hours."
+      "remediation": "Declared reading: the first 40 overtime hours per year (also supplementary part-time hours) enter the bank; a 41st banked hour is rejected. At level 3, six banked weekday hours pay EUR 24.64 of premiums now (4 × EUR 1,853.17 / 173 × 35% = EUR 15.00, plus 2 × EUR 1,853.17 / 173 × 45% = EUR 9.64); the base hours are saved. Four part-time supplementary hours pay EUR 10.28 now and save four ordinary hours. Renewal p. 12 requires the worker’s written bank election; 2022 p. 56 has five weekly overtime hours at 35% and later ones at 45%. The EUR 24.64 example assumes one prior overtime hour in the same week: four at 35% then two at 45%; with no prior hour the six banked hours would instead pay EUR 23.57 (five at 35%, one at 45%)."
     },
     {
       "id": "overtime_time_bank_settlement",
@@ -1567,7 +1567,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_destination_collective_superminimo_is_employer_stated"
       ],
-      "remediation": "T 173-174 and 70: the 2S full award is EUR 778.82 / 12 = EUR 64.90 and the 3S award EUR 848.02 / 12 = EUR 70.67, also for prior recipients on hiring. Employer states destination-company collective superminimi; monthly instalments are a declared reading."
+      "remediation": "T 173-174 and 70: the 2S full award is EUR 778.82 / 12 = EUR 64.90 and the 3S award EUR 848.02 / 12 = EUR 70.67, also for prior recipients on hiring. Employer states destination-company collective superminimi; monthly instalments are a declared reading. 2022 pp. 173-174: full award at hire requires prior receipt; without prior receipt, months 1-12 pay 0%, 13-18 20%, 19-24 40%, 25-30 60%, 31-36 80%, and 37 onward 100%."
     },
     {
       "id": "production_bonus_silk_legacy",
@@ -1604,7 +1604,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_super_awards_text.py::test_destination_collective_superminimo_is_employer_stated"
       ],
-      "remediation": "T 174-175 and 70: 2S receives level 2 EUR 778.82 / 12 = EUR 64.90 at full award, 3S receives level 3 EUR 848.02 / 12 = EUR 70.67; new hires take tenure tiers. Destination-company collective superminimi are employer-stated; monthly instalments are a declared reading."
+      "remediation": "T 174-175 and 70: 2S receives level 2 EUR 778.82 / 12 = EUR 64.90 at full award, 3S receives level 3 EUR 848.02 / 12 = EUR 70.67; new hires take tenure tiers. Destination-company collective superminimi are employer-stated; monthly instalments are a declared reading. 2022 pp. 174-175: prior recipients receive the full award from hiring; only workers without prior receipt follow the tiers: months 1-12 0%, 13-18 20%, 19-24 40%, 25-30 60%, 31-36 80%, 37 onward 100%."
     },
     {
       "id": "sales_commission_sales_reps_closed_deals",
@@ -3287,7 +3287,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_active_duties_add_minimum_gap_above_four_steps[None-85.78]",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_active_duties_add_minimum_gap_above_four_steps[hours1-42.89]"
       ],
-      "remediation": "T pp. 69-70: temporary duties add the minimum gap, EUR 85.78 monthly at level 3 doing level 4, over the whole own pay. Declared reading: the permanent passage is after three months; the five-month experiment ended on 31 March 2024. The employer must state the promotion."
+      "remediation": "T pp. 69-70: temporary duties add the minimum gap, EUR 85.78 monthly at level 3 doing level 4, over the whole own pay. Declared reading: the permanent passage is after three months; the five-month experiment ended on 31 March 2024. The employer must state the promotion. 2022 p. 69 requires comprovate esigenze di ordine tecnico and measures the pay gap on ERN plus collective company elements; the EUR 85.78 example assumes no company elements. The text awards the higher level after the applicable tenure without requiring an employer statement."
     },
     {
       "id": "worker_category_hunting_12_month",
@@ -3654,7 +3654,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_retention_rule_only_when_a_positive_line_is_due",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_replacement_retention_text.py::test_second_completed_replacement_takes_the_latest_difference"
       ],
-      "remediation": "T p. 70: after six months replacing an absent worker the run keeps half the positive ERN gap, EUR 42.89 monthly for level 3 returning from level 4, but zero after promotion. The employer must state any collective company elements separately."
+      "remediation": "T p. 70: after six months replacing an absent worker the run keeps half the positive ERN gap, EUR 42.89 monthly for level 3 returning from level 4, but zero after promotion. The employer must state any collective company elements separately. 2022 p. 70 requires replacement of an absent worker with the right to retain the job and return to the previous duties; the 50% difference also includes collective company elements, if any."
     },
     {
       "id": "worker_category_retail_store_roles",
