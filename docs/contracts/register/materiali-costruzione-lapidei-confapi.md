@@ -50,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2026-11-25 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-29 |
 | **Ultimo aumento noto** | 2027-10-01 |
 
 ## Storia dei controlli
@@ -75,6 +75,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-10-17: claude-opus-5-5"
     **Ambito:** The minimi of the eight Lapidei levels against the testo definitivo of 9 September 2025.
@@ -189,6 +190,12 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     - Art. 24 (PDF p. 91, page image) divides "gli elementi mensilizzati della retribuzione" by 174. The quota of an absence took the base of the overtime premiums (art. 19, PDF p. 82), which lists its elements and has no EDR. It now holds every monthly element.
     - Level 5 with five increments, one day in March 2026: 94.70 before, 95.18 now.
 
+??? note "Controllo 2026-12-29: claude-opus-5-6"
+    **Ambito:** The parental leave clause of the renewal of 25 November 2026 in force from 1 January 2027.
+
+    - Art. 52 (PDF p. 12, page image): from 1 January 2027 the indemnity of the law is topped up to 100% for up to six months, the months at 80% included. The file kept the 50% for three months, on the 30% only.
+    - Ten days at 30% on a daily base of 86.67 in January 2027: top-up 173.33 before, 606.67 now.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -256,7 +263,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     PARENTAL TOP-UP, DAILY QUOTA: art. 52 (PDF p. 151) tops up the 30% indemnity to 50%; the days of the leave are deducted and paid with the daily quota of the absences, the monthly pay over 26, by maintainer decision of 2026-12-06, following the decision of 2026-12-05 for Legno-lapidei artigianato (the daily pay is the monthly pay over 26).
     
-    RENEWAL OF 2026, PARENTAL TOP-UP (art. 52, p. 12): 'A far data dal 01/01/2027 [...] l'indennità prevista dalla legge è integrata fino al 100% della retribuzione stessa per un periodo non superiore a sei mesi'. The file holds one top-up clause, the 50% for three months: a parental leave of 2027 is topped up too little until the engine takes a second clause by date.
+    RENEWAL OF 2026, PARENTAL TOP-UP (art. 52, p. 12): from 1 January 2027 the indemnity of the law is topped up to 100% 'per un periodo non superiore a sei mesi', 'esclusi i periodi in cui è prevista dalla legge un'indennità pari al 100%': the 80% months qualify, a month the law pays nothing does not, and a single parent (art. 32 c. 1 c) stays out, the clause naming letters a) and b) only. The text does not say whether the days topped up at 50% before 2027 use up the six months: the run counts them, which can leave out only a parent under the income limit who takes more than six months. The 8 hours a month of permits to make up within the next month (same page, trial from 1 January 2027) do not change the pay and are not an input.
     
     RENEWAL OF 2026, NOT MODELLED (sha256 fd12fd85...): welfare of 100.00 in April 2027 and April 2028 for who is in force that month, whole for part-timers, no sum of the payslip (p. 21); 100.00 of the employer to Fondapi for a first hiring or a first enrolment in 2027 (p. 22); from 1 January 2028 the new amounts of the scatti, for those matured from then, and Fondapi at 2.50% (pp. 6-7, 10); the hours of flexibility not compensated within 12 months of the end of the year, paid with the overtime premium less the one already paid (art. 17, p. 4); the meeting of May 2027 on the IPCA-NEI (p. 22). The minimo of October 2026 may be paid with the pay of November 'in caso di difficoltà operative', with every item it moves (p. 21): the engine pays it in October.
     

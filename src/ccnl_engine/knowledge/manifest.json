@@ -1445,7 +1445,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/materiali-costruzione-lapidei-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "fa5869c03b20bd1cf40ffa89dc2a0a914bf1536c148e6ce6de10d9b136071505",
+      "source_hash": "8f4179cbae420c8598e6eedbf25ea13184d51e564bccd234f4fa165dbac18432",
       "source_type": "contracting_party",
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "agreement/materiali-costruzione-lapidei-confapi.json.gz"
@@ -4098,7 +4098,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "dd17e07d6e2b84eb45bd82c41e4f4f0e4f3b0f96a0a3772c3d44ac306d446714",
+      "source_hash": "dcac5a23517d5fc74c63ed57f276883c868ef616f6574f1398877e80d2a6ea9f",
       "source_type": null,
       "owner": "ccnl-engine maintainers",
       "wheel_resource": "census/materiali-costruzione-lapidei-confapi.json.gz",

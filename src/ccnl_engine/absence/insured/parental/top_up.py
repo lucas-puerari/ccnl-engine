@@ -30,12 +30,20 @@ _MONTH_DAYS = 30
 
 
 class ParentalRateStep(BaseModel):
-    """The rate of a top-up on the days from ``valid_from``."""
+    """The terms of a top-up on the days from ``valid_from``.
+
+    ``max_days`` and ``only_standard_rate`` replace those of the rule when
+    stated; the days topped up before count toward the new cap.
+    ``provenance`` is stated when another text than the rule's sets the step.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     valid_from: date
     rate: Annotated[Decimal, Field(gt=Decimal(0), le=Decimal(1))]
+    max_days: int | None = Field(None, ge=1)
+    only_standard_rate: bool | None = None
+    provenance: RuleProvenance | None = None
 
 
 class ParentalTopUp(BaseModel):
@@ -48,7 +56,10 @@ class ParentalTopUp(BaseModel):
     the daily base of INPS, which holds the ratei of the extra months.
     ``later_rates`` replace ``rate`` on the days from their dates, in date
     order, under the same ``max_days`` (Unionchimica art. 46: 50% from 1
-    January 2024, 60% "Dal 1°marzo 2026").
+    January 2024, 60% "Dal 1°marzo 2026") unless the step sets its own
+    (Materiali da costruzione PMI art. 52: 100% for six months from 1
+    January 2027).  A leave of ``only_standard_rate`` is one of art. 32 c. 1
+    a) and b): a single parent, of letter c), takes no step either.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -71,14 +82,44 @@ class ParentalTopUp(BaseModel):
             raise ValueError(msg)
         return self
 
+    def _step_on(self, day: date) -> ParentalRateStep | None:
+        steps = (s for s in reversed(self.later_rates) if s.valid_from <= day)
+        return next(steps, None)
+
     def rate_on(self, day: date) -> Decimal:
         """Return the rate of the top-up on ``day``.
 
         Returns:
             The rate of the last step in force, ``rate`` before the first.
         """
-        steps = (s.rate for s in reversed(self.later_rates) if s.valid_from <= day)
-        return next(steps, self.rate)
+        step = self._step_on(day)
+        return self.rate if step is None else step.rate
+
+    def max_days_on(self, day: date) -> int:
+        """Return the days of the child the top-up covers, as of ``day``.
+
+        Returns:
+            The cap of the last step in force, ``max_days`` without its own.
+        """
+        step = self._step_on(day)
+        if step is None or step.max_days is None:
+            return self.max_days
+        return step.max_days
+
+    def covers(self, day: date, rate: Decimal | None, standard: Decimal) -> bool:
+        """Return whether the clause tops up a day INPS pays at ``rate``.
+
+        Returns:
+            True from ``valid_from`` on an indemnified day, at the standard
+            rate only where the terms of the day say so.
+        """
+        if rate is None or (self.valid_from is not None and day < self.valid_from):
+            return False
+        step = self._step_on(day)
+        only = self.only_standard_rate
+        if step is not None and step.only_standard_rate is not None:
+            only = step.only_standard_rate
+        return not only or rate == standard
 
     def due(
         self, day: date, insurer_rate: Decimal, daily: Decimal, pay: MonthPay
