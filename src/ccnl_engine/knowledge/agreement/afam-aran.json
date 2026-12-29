@@ -6077,7 +6077,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "50c36aec56b5fa8c461566adc2a902035fa7912bcaa357659565f9c151908fdc",
+    "source_hash": "134fc39ae6ead70cedf73de4cb6bdf24f5f4431de5f34b0aec99a597b50d3f7b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6121,32 +6121,130 @@
         }
       ],
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "document_id": "ccnl-afam-2002-2005",
+            "title": "CCNL AFAM 16 febbraio 2005",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+            "published_on": "2005-02-16",
+            "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
           },
-          "page": "23",
-          "section": "Art. 13 cc. 2-4 (ferie)",
-          "quote": "I dipendenti neo-assunti nella scuola hanno diritto a 30 giorni lavorativi di ferie"
+          "page": "8",
+          "section": "Art. 9 cc. 2-5",
+          "quote": "La durata delle ferie è di 32 giorni lavorativi"
         },
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
           "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "verified",
-          "effective_from": "2007-11-29",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-12T08:24:13Z",
-          "review_id": "2026-10-12-ai"
+          "verification_status": "unverified",
+          "effective_from": "2005-02-16"
         },
-        "transformation": "32 days (c. 2), 30 for the first 3 years of service (cc. 3-4: 'Dopo 3 anni di servizio, a qualsiasi titolo prestato'). The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
-      }
+        "transformation": "On a six-day schedule 30 days for a new hire, 32 after three years. Art. 6 of the AFAM CCNL of 4 August 2010 (p. 5) replaces c. 5, removing the technical/administrative exception on five days."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 5,
+          "annual_days": "26",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "26"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "28"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-afam-2002-2005",
+                "title": "CCNL AFAM 16 febbraio 2005",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                "published_on": "2005-02-16",
+                "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+              },
+              "page": "8",
+              "section": "Art. 9 c. 5 (amended by the AFAM CCNL of 4 August 2010, Art. 6, p. 5)",
+              "quote": "sono ridotti, rispettivamente, a 28 e 26"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-12T08:24:13Z",
+              "verification_status": "unverified",
+              "effective_from": "2005-02-16"
+            },
+            "transformation": "Five scheduled days: 26 days at entry, 28 after three years for all AFAM staff including technical/administrative staff; the 2010 signed amendment deletes the exception."
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-afam-2002-2005",
+              "title": "CCNL AFAM 16 febbraio 2005",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+              "published_on": "2005-02-16",
+              "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+            },
+            "page": "8",
+            "section": "Art. 9 c. 6",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-10-12T08:24:13Z",
+            "verification_status": "unverified",
+            "effective_from": "2005-02-16"
+          },
+          "transformation": "Ferie prorated by twelfths in hire and termination years; a fraction exceeding fifteen days credits a month."
+        }
+      },
+      "permits": [
+        {
+          "bucket": "giornate_permesso",
+          "annual_hours": [
+            {
+              "hours": "4"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-afam-2002-2005",
+                "title": "CCNL AFAM 16 febbraio 2005",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                "published_on": "2005-02-16",
+                "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+              },
+              "page": "8",
+              "section": "Art. 9 c. 6",
+              "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-5",
+              "extraction_timestamp": "2026-10-12T08:24:13Z",
+              "verification_status": "unverified",
+              "effective_from": "2005-02-16"
+            },
+            "transformation": "Four separate paid rest days in the academic year; tracked apart from ferie as day-valued giornate_permesso."
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",

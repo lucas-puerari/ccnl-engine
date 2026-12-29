@@ -11,11 +11,13 @@
         "section": "Art. 164"
       },
       "discriminant": "afam_accompanists",
-      "rule": "ccnl/afam-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 164."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[accompagnatore-FUNZIONARIO-26]"
+      ],
+      "remediation": "Art. 164 p. 194, \"Le ferie, proporzionali all’orario di lavoro\": accompanists receive the functionary leave and paid monthly wage."
     },
     {
       "id": "annual_leave_afam_lab_technicians",
@@ -26,11 +28,13 @@
         "section": "Art. 163"
       },
       "discriminant": "afam_lab_technicians",
-      "rule": "ccnl/afam-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 163."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[tecnico_laboratorio-FUNZIONARIO-26]"
+      ],
+      "remediation": "Art. 163 p. 193, \"Le ferie, proporzionali all’orario di lavoro\": lab technicians receive functionary leave and paid monthly wage."
     },
     {
       "id": "annual_leave_afam_life_models",
@@ -41,11 +45,13 @@
         "section": "Art. 162"
       },
       "discriminant": "afam_life_models",
-      "rule": "ccnl/afam-aran:annual_leave",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 162."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[modello_vivente-ASSISTENTE-26]"
+      ],
+      "remediation": "Art. 162 p. 192, \"I giorni di ferie, proporzionali all’orario di lavoro\": life models receive assistant leave and paid monthly wage."
     },
     {
       "id": "annual_leave_five_day_teaching_26_28",
@@ -56,11 +62,14 @@
         "section": "Art. 9(5)"
       },
       "discriminant": "five_day_teaching_26_28",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules (26/28 missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle has only 30/32; add AFAM teaching five-day 26/28 by service/profile and a collected AFAM test; verify the 2010 replacement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_five_day_leave_for_every_afam_profile[docente-DOCENTE_PRIMA_FASCIA-26]",
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_seniority_and_workweek_set_five_or_six_day_leave[started2-5-28]"
+      ],
+      "remediation": "2005 Art. 9(5) p. 8, \"28 e 26\", as amended by 2010 Art. 6 p. 5: five-day staff receive 26/28 by service."
     },
     {
       "id": "annual_leave_five_day_technical_admin_30_32",
@@ -71,11 +80,11 @@
         "section": "Art. 9(2)-(5)"
       },
       "discriminant": "five_day_technical_admin_30_32",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "30/32 matches the technical/administrative exception numerically, but no profile selector exists; add collected AFAM five-day technical/admin test and verify the 2010 replacement."
+      "remediation": "2005 Art. 9(5) p. 8, \"tranne che per il personale tecnico e amministrativo\", was replaced by 2010 Art. 6 p. 5 (\"il sabato è considerato non lavorativo\") on 4 August 2010; last possible day 3 August 2010."
     },
     {
       "id": "annual_leave_four_additional_rest_days",
@@ -86,11 +95,13 @@
         "section": "Art. 9(6)"
       },
       "discriminant": "four_additional_rest_days",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules (four separate days missing)",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a separate annual bank of four additional rest days and a collected AFAM test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_taken_ferie_and_separate_rest_keep_normal_monthly_pay"
+      ],
+      "remediation": "2005 Art. 9(6) p. 8, \"4 giornate di riposo\": four separate paid day-valued rest days accrue apart from ferie."
     },
     {
       "id": "annual_leave_normal_pay_and_pro_rata",
@@ -101,11 +112,14 @@
         "section": "Art. 9"
       },
       "discriminant": "normal_pay_and_pro_rata",
-      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules.entitlement_tiers",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Leave accrual uses these tiers and salary from levels, but the normal-pay/pro-rata rule needs a collected AFAM partial-year paid-leave test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_taken_ferie_and_separate_rest_keep_normal_monthly_pay",
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_fifteen_days_do_not_accrue_but_sixteen_do"
+      ],
+      "remediation": "2005 Art. 9(1),(6) p. 8, \"normale retribuzione\" and \"proporzione dei dodicesimi\": leave keeps normal monthly salary; fractions over 15 days accrue."
     },
     {
       "id": "ata_allowance_afam",
@@ -116,11 +130,13 @@
         "section": "Art. 173"
       },
       "discriminant": "afam",
-      "rule": "ccnl/afam-aran:ata_allowance",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].fixed_allowances",
       "calculation": "ata_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 173."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_assistant_cia_and_half_time_pay"
+      ],
+      "remediation": "2019-2021 Art. 173(1)(c) p. 202, \"compenso individuale accessorio\": monthly CIA follows the assistant amount and part-time share."
     },
     {
       "id": "base_salary_administrative_2024",
@@ -148,9 +164,9 @@
       "discriminant": "afam_2024_2025_baseline",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods; parameters.seniority_increments.tiers",
       "calculation": "base_salary",
-      "state": "unverified",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2024/2025 baseline is encoded as monthly first-band salary and step differences; reconcile every AFAM D2 band and add collected AFAM baseline/date tests."
+      "remediation": "2022-2024 Tabella D2 pp. 61-62, \"Dal 1.1.2024\", was replaced by the 2025-2027 Tabella D2 p. 29 (\"Dal 1.1.2025\", then \"Dal 1.1.2026\"); no 2024/2025 public-sector month is computable, replaced 1 January 2026."
     },
     {
       "id": "base_salary_afam_accompanists",
@@ -161,11 +177,13 @@
         "section": "Art. 164"
       },
       "discriminant": "afam_accompanists",
-      "rule": "ccnl/afam-aran:base_salary",
+      "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 164."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/leave/test_afam_leave_and_pay_text.py::test_afam_specialists_receive_the_corresponding_technical_salary[accompagnatore-FUNZIONARIO-1959.58]"
+      ],
+      "remediation": "Art. 164(3) p. 193, \"lo stesso trattamento giuridico ed economico\": accompanists receive the functionary D2 salary."
     },
     {
       "id": "base_salary_afam_all_levels_2025_2027",
