@@ -1,5 +1,1566 @@
 {
   "schema_version": 1,
   "ccnl_id": "universita-tecnologi-aran",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_hour_credit_full_day_five_or_six_days",
+      "institute": "absence_rules",
+      "variant": "full_day_five_or_six_days",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 5"
+      },
+      "discriminant": "full_day_five_or_six_days",
+      "rule": "giornata lavorativa si considera corrispondente all’orario convenzionale di cui al",
+      "calculation": "absence_rules",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 5, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_cashout_exception",
+      "institute": "annual_leave",
+      "variant": "cashout_exception",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 c. 15 e dichiarazione n. 7"
+      },
+      "discriminant": "cashout_exception",
+      "rule": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 95 c. 15 e dichiarazione n. 7, PDF p. 61, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_full_time",
+      "institute": "annual_leave",
+      "variant": "full_time",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 cc. 1-2"
+      },
+      "discriminant": "full_time",
+      "rule": "La durata delle ferie è di 32 giorni lavorativi",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 95 cc. 1-2, PDF p. 113, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_new_hire_five_days",
+      "institute": "annual_leave",
+      "variant": "new_hire_five_days",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 cc. 3-5"
+      },
+      "discriminant": "new_hire_five_days",
+      "rule": "a 28 e 26, comprensivi delle due giornate",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 95 cc. 3-5, PDF p. 113, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_no_cashout",
+      "institute": "annual_leave",
+      "variant": "no_cashout",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 c. 9"
+      },
+      "discriminant": "no_cashout",
+      "rule": "la mancata fruizione non dà luogo alla",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 95 c. 9, PDF p. 114, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_normal_pay",
+      "institute": "annual_leave",
+      "variant": "normal_pay",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 c. 1"
+      },
+      "discriminant": "normal_pay",
+      "rule": "Durante tale periodo al dipendente spetta la normale retribuzione",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Full-pay leave leaves the monthly salary unchanged; verify a leave event when the engine has one, otherwise mark not applicable with these words."
+    },
+    {
+      "id": "annual_leave_probation_termination",
+      "institute": "annual_leave",
+      "variant": "probation_termination",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 94 c. 9"
+      },
+      "discriminant": "probation_termination",
+      "rule": "compresi i ratei della tredicesima mensilità.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 94 c. 9, PDF p. 81, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_sickness_accrual",
+      "institute": "annual_leave",
+      "variant": "sickness_accrual",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 c. 14"
+      },
+      "discriminant": "sickness_accrual",
+      "rule": "Le assenze per malattia non riducono il periodo di ferie spettanti",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 95 c. 14, PDF p. 114, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_university_prorated",
+      "institute": "annual_leave",
+      "variant": "university_prorated",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 95 c. 7"
+      },
+      "discriminant": "university_prorated",
+      "rule": "superiore a quindici giorni è considerata a tutti gli effetti come mese intero.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 95 c. 7, PDF p. 113, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "annual_leave_vertical_part_time",
+      "institute": "annual_leave",
+      "variant": "vertical_part_time",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 9"
+      },
+      "discriminant": "vertical_part_time",
+      "rule": "I lavoratori a tempo parziale    verticale hanno diritto ad un numero di giorni di ferie proporzionato",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 109 c. 9, PDF p. 133, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "base_salary_0_a_5_2026_02_25",
+      "institute": "base_salary",
+      "variant": "band_0_a_5_2026_02_25",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Tabella A"
+      },
+      "discriminant": "band_0_a_5_2026_02_25",
+      "rule": "33.000,00",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use signed Table A: 33.000,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+    },
+    {
+      "id": "base_salary_12_a_17_2026_02_25",
+      "institute": "base_salary",
+      "variant": "band_12_a_17_2026_02_25",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Tabella A"
+      },
+      "discriminant": "band_12_a_17_2026_02_25",
+      "rule": "40.880,00",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use signed Table A: 40.880,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+    },
+    {
+      "id": "base_salary_18_a_23_2026_02_25",
+      "institute": "base_salary",
+      "variant": "band_18_a_23_2026_02_25",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Tabella A"
+      },
+      "discriminant": "band_18_a_23_2026_02_25",
+      "rule": "44.820,00",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use signed Table A: 44.820,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+    },
+    {
+      "id": "base_salary_24_a_30_2026_02_25",
+      "institute": "base_salary",
+      "variant": "band_24_a_30_2026_02_25",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Tabella A"
+      },
+      "discriminant": "band_24_a_30_2026_02_25",
+      "rule": "48.760,00",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use signed Table A: 48.760,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+    },
+    {
+      "id": "base_salary_31_in_poi_2026_02_25",
+      "institute": "base_salary",
+      "variant": "band_31_in_poi_2026_02_25",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Tabella A"
+      },
+      "discriminant": "band_31_in_poi_2026_02_25",
+      "rule": "52.700,00",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use signed Table A: 52.700,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+    },
+    {
+      "id": "base_salary_6_a_11_2026_02_25",
+      "institute": "base_salary",
+      "variant": "band_6_a_11_2026_02_25",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Tabella A"
+      },
+      "discriminant": "band_6_a_11_2026_02_25",
+      "rule": "36.940,00",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use signed Table A: 36.940,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+    },
+    {
+      "id": "child_sickness_under_three",
+      "institute": "child_sickness",
+      "variant": "under_three",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 31 c. 5"
+      },
+      "discriminant": "under_three",
+      "rule": "sono riconosciuti trenta giorni per ciascun anno",
+      "calculation": "child_sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 31 c. 5, PDF p. 25, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "compensatory_rest_annual_cap_and_deadline",
+      "institute": "compensatory_rest",
+      "variant": "annual_cap_and_deadline",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 2 b"
+      },
+      "discriminant": "annual_cap_and_deadline",
+      "rule": "entro un limite annuale di 158 ore entro il termine",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "compensatory_rest_full_day",
+      "institute": "compensatory_rest",
+      "variant": "full_day",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 2 b"
+      },
+      "discriminant": "full_day",
+      "rule": "riposi possono essere fruiti anche nella forma di assenze compensative giornaliere;",
+      "calculation": "compensatory_rest",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "disciplinary_deduction_fines_and_suspension",
+      "institute": "disciplinary_deduction",
+      "variant": "fines_and_suspension",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 24 c. 1 c, Art. 25 cc. 3-5"
+      },
+      "discriminant": "fines_and_suspension",
+      "rule": "multa di importo variabile fino ad un massimo di quattro ore di retribuzione;",
+      "calculation": "disciplinary_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 24 c. 1 c, Art. 25 cc. 3-5, PDF p. 34, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "exam_leave_university",
+      "institute": "exam_leave",
+      "variant": "university",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 97"
+      },
+      "discriminant": "university",
+      "rule": "giorni otto all'anno",
+      "calculation": "exam_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 97, PDF p. 116, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "holiday_leave_suppressed_days",
+      "institute": "holiday_leave",
+      "variant": "suppressed_days",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 28 c. 6"
+      },
+      "discriminant": "suppressed_days",
+      "rule": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare",
+      "calculation": "holiday_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 28 c. 6, PDF p. 23, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "leave_recovery_unrecovered_hours",
+      "institute": "leave_recovery",
+      "variant": "unrecovered_hours",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 100 c. 3"
+      },
+      "discriminant": "unrecovered_hours",
+      "rule": "mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
+      "calculation": "leave_recovery",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 100 c. 3, PDF p. 119, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "maternity_leave_full",
+      "institute": "maternity_leave",
+      "variant": "full",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 31 c. 2"
+      },
+      "discriminant": "full",
+      "rule": "spetta l’intera retribuzione fissa mensile",
+      "calculation": "maternity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 31 c. 2, PDF p. 25, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "meal_voucher_agile",
+      "institute": "meal_voucher",
+      "variant": "agile",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2025-2027",
+        "section": "Art. 3"
+      },
+      "discriminant": "agile",
+      "rule": "le ore di lavoro convenzionali della giornata di lavoro",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only if the employer provides meal vouchers to this profile: adoption and value are employer facts, not a technologist allowance."
+    },
+    {
+      "id": "meal_voucher_eligibility",
+      "institute": "meal_voucher",
+      "variant": "eligibility",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 60 c. 2"
+      },
+      "discriminant": "eligibility",
+      "rule": "nel caso di orario di lavoro settimanale articolato su cinque giorni",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only where the employer adopts vouchers, apply the five-day or eight-hour shift and meal-break conditions, not an automatic salary allowance."
+    },
+    {
+      "id": "meal_voucher_employee_contribution",
+      "institute": "meal_voucher",
+      "variant": "employee_contribution",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 60 c. 1"
+      },
+      "discriminant": "employee_contribution",
+      "rule": "E’ dovuto il contributo di 1/3 da parte del personale",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For an adopted meal voucher or canteen, deduct the one-third employee contribution only when the Art. 60(1) conditions hold; do not assume an employer meal cost."
+    },
+    {
+      "id": "meal_voucher_employer_adopted",
+      "institute": "meal_voucher",
+      "variant": "employer_adopted",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 60 cc. 2, 7"
+      },
+      "discriminant": "employer_adopted",
+      "rule": "in misura pari ad almeno sette euro",
+      "calculation": "meal_voucher",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Only where the employer decides to provide meal vouchers, apply Art. 60(2) eligibility and the contractual minimum of seven euro in Art. 60(7); employer decides actual voucher value."
+    },
+    {
+      "id": "medical_visit_leave_daily_accessory_reduction",
+      "institute": "medical_visit_leave",
+      "variant": "daily_accessory_reduction",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 101 c. 6"
+      },
+      "discriminant": "daily_accessory_reduction",
+      "rule": "il trattamento economico accessorio",
+      "calculation": "medical_visit_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Daily visit: deduct applicable accessory premium for the first ten days under Art. 71 D.L. 112/2008, never the monthly tabellare."
+    },
+    {
+      "id": "medical_visit_leave_hourly",
+      "institute": "medical_visit_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 101 cc. 1-2"
+      },
+      "discriminant": "hourly",
+      "rule": "nella misura massima di 18 ore annuali, comprensive anche",
+      "calculation": "medical_visit_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 101 cc. 1-2, PDF p. 119, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "medical_visit_leave_hourly_day_conversion",
+      "institute": "medical_visit_leave",
+      "variant": "hourly_day_conversion",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 101 c. 4"
+      },
+      "discriminant": "hourly_day_conversion",
+      "rule": "sei ore di permesso fruite su base",
+      "calculation": "medical_visit_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 101 c. 4, PDF p. 87, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "medical_visit_leave_hourly_no_accessory_cut",
+      "institute": "medical_visit_leave",
+      "variant": "hourly_no_accessory_cut",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 101 c. 3 b"
+      },
+      "discriminant": "hourly_no_accessory_cut",
+      "rule": "non sono assoggettati alla decurtazione del trattamento economico",
+      "calculation": "medical_visit_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 101 c. 3 b, PDF p. 87, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "overtime_no_extra_pay_except_rest",
+      "institute": "overtime",
+      "variant": "no_extra_pay_except_rest",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 2 d"
+      },
+      "discriminant": "no_extra_pay_except_rest",
+      "rule": "senza che ciò comporti alcun diritto a recuperi o compensi, salvo quanto previsto alla",
+      "calculation": "overtime",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 3(2)(d) confers no overtime cash premium; Art. 3(2)(b) separately grants compensatory rest."
+    },
+    {
+      "id": "paid_assembly_all",
+      "institute": "paid_assembly",
+      "variant": "all",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 16"
+      },
+      "discriminant": "all",
+      "rule": "per n. 12 ore annue pro capite senza decurtazione della retribuzione.",
+      "calculation": "paid_assembly",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 16, PDF p. 14, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "paid_leave_family_events",
+      "institute": "paid_leave",
+      "variant": "family_events",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 97 c. 1"
+      },
+      "discriminant": "family_events",
+      "rule": "giorni tre per evento da fruire entro 7 giorni lavorativi dal decesso.",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 97 c. 1, PDF p. 116, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "paid_leave_marriage",
+      "institute": "paid_leave",
+      "variant": "marriage",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 97 c. 2"
+      },
+      "discriminant": "marriage",
+      "rule": "permesso di 15 giorni consecutivi in occasione",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 97 c. 2, PDF p. 116, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "paid_leave_personal_full_day",
+      "institute": "paid_leave",
+      "variant": "personal_full_day",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 98 c. 2 e"
+      },
+      "discriminant": "personal_full_day",
+      "rule": "disposizione del dipendente è convenzionalmente pari a sei ore",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 98 c. 2 e, PDF p. 117, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "paid_leave_personal_hours",
+      "institute": "paid_leave",
+      "variant": "personal_hours",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 98 cc. 1-4"
+      },
+      "discriminant": "personal_hours",
+      "rule": "18 ore di permesso retribuito nell'anno",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 98 cc. 1-4, PDF p. 85, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "parental_leave_first_thirty_days",
+      "institute": "parental_leave",
+      "variant": "first_thirty_days",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 31 c. 4"
+      },
+      "discriminant": "first_thirty_days",
+      "rule": "i primi trenta giorni, computati complessivamente per entrambi i genitori",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 31 c. 4, PDF p. 25, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "parental_leave_hourly",
+      "institute": "parental_leave",
+      "variant": "hourly",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 102 c. 2 (Art. 31 c. 13)"
+      },
+      "discriminant": "hourly",
+      "rule": "6 ore di congedo",
+      "calculation": "parental_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 102 c. 2 (Art. 31 c. 13), PDF p. 122, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "part_time_bonus_local_nonproration",
+      "institute": "part_time",
+      "variant": "bonus_local_nonproration",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 11"
+      },
+      "discriminant": "bonus_local_nonproration",
+      "rule": "frazionata o non direttamente proporzionale al regime orario adottato",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The local performance/project amount is employer-set; pass it as a caller bonus event, not an automatic proration."
+    },
+    {
+      "id": "part_time_fixed_pay_proration",
+      "institute": "part_time",
+      "variant": "fixed_pay_proration",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 10"
+      },
+      "discriminant": "fixed_pay_proration",
+      "rule": "Il trattamento economico del personale con rapporto di lavoro a tempo parziale è",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 109 c. 10, PDF p. 134, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "part_time_leave_maternity_full_period",
+      "institute": "part_time",
+      "variant": "leave_maternity_full_period",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 9"
+      },
+      "discriminant": "leave_maternity_full_period",
+      "rule": "è comunque riconosciuto per intero il periodo di congedo di maternità e paternità",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 109 c. 9, PDF p. 134, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "part_time_leave_vertical_proportion",
+      "institute": "part_time",
+      "variant": "leave_vertical_proportion",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 9"
+      },
+      "discriminant": "leave_vertical_proportion",
+      "rule": "verticale hanno diritto ad un numero di giorni di ferie proporzionato",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 109 c. 9, PDF p. 133, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "part_time_notice_actual_periods",
+      "institute": "part_time",
+      "variant": "notice_actual_periods",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 109 c. 9"
+      },
+      "discriminant": "notice_actual_periods",
+      "rule": "previsti per il periodo di prova e per il preavviso che vanno calcolati",
+      "calculation": "part_time",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 109 c. 9, PDF p. 134, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "pay_components_base_and_performance_only",
+      "institute": "pay_components",
+      "variant": "base_and_performance_only",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 4"
+      },
+      "discriminant": "base_and_performance_only",
+      "rule": "a) stipendio tabellare di cui all’allegata Tabella A;",
+      "calculation": "pay_components",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 4, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "pension_fund_perseo_sirio",
+      "institute": "pension_fund",
+      "variant": "perseo_sirio",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 94 c. 3"
+      },
+      "discriminant": "perseo_sirio",
+      "rule": "Il Fondo pensione viene finanziato ai sensi dell'art. 11 del predetto Accordo quadro",
+      "calculation": "pension_fund",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Enrollment and applicable rates are employee facts; no rate is specified here."
+    },
+    {
+      "id": "performance_bonus_organization_and_individual",
+      "institute": "performance_bonus",
+      "variant": "organization_and_individual",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 4 b, Art. 5"
+      },
+      "discriminant": "organization_and_individual",
+      "rule": "b) premi correlati alla performance organizzativa ed individuale.",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "University regulations and funding determine the amount; show the actual performance or third-party payment as a caller event."
+    },
+    {
+      "id": "performance_bonus_other_statutory_resources",
+      "institute": "performance_bonus",
+      "variant": "other_statutory_resources",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 5 b"
+      },
+      "discriminant": "other_statutory_resources",
+      "rule": "eventuali ulteriori risorse derivanti da specifiche disposizioni di legge.",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "University regulations and funding determine the amount; show the actual performance or third-party payment as a caller event."
+    },
+    {
+      "id": "performance_bonus_third_party_receipts",
+      "institute": "performance_bonus",
+      "variant": "third_party_receipts",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 5 a"
+      },
+      "discriminant": "third_party_receipts",
+      "rule": "derivanti dall’applicazione dell’art. 43 della legge n. 449/1997",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "University regulations and funding determine the amount; show the actual performance or third-party payment as a caller event."
+    },
+    {
+      "id": "professional_enrichment_outside_hours_cap",
+      "institute": "work_hours",
+      "variant": "outside_hours_cap",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 2 c"
+      },
+      "discriminant": "outside_hours_cap",
+      "rule": "il personale può impiegare fino a 160 ore annue al di fuori dell’orario di lavoro",
+      "calculation": "work_hours",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "160 outside-duty hours are scheduling, not paid by this national sequence."
+    },
+    {
+      "id": "protected_leave_law_104",
+      "institute": "protected_leave",
+      "variant": "law_104",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 99 c. 1"
+      },
+      "discriminant": "law_104",
+      "rule": "nel limite massimo di 18 ore mensili.",
+      "calculation": "protected_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 99 c. 1, PDF p. 86, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "protected_leave_violence_120_days",
+      "institute": "protected_leave",
+      "variant": "violence_120_days",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 17 cc. 1-5"
+      },
+      "discriminant": "violence_120_days",
+      "rule": "per un periodo massimo di    congedo di 120 giorni lavorativi",
+      "calculation": "protected_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 17 cc. 1-5, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "rehabilitation_leave_paid",
+      "institute": "rehabilitation_leave",
+      "variant": "paid",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 40 c. 1 b"
+      },
+      "discriminant": "paid",
+      "rule": "concessione dei permessi giornalieri orari retribuiti, nel limite massimo di due ore",
+      "calculation": "rehabilitation_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 40 c. 1 b, PDF p. 30, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "reinstatement_backpay_acquittal",
+      "institute": "reinstatement_backpay",
+      "variant": "acquittal",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 28 c. 4"
+      },
+      "discriminant": "acquittal",
+      "rule": "Il    dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel    periodo di licenziamento",
+      "calculation": "reinstatement_backpay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 28 c. 4, PDF p. 43, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "salary_protection_offset_by_future_increases",
+      "institute": "ad_personam",
+      "variant": "offset_by_future_increases",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 7 c. 2"
+      },
+      "discriminant": "offset_by_future_increases",
+      "rule": "è riassorbito con i successivi incrementi stipendiali, inclusi quelli conseguenti al passaggio alle posizioni stipendiali",
+      "calculation": "ad_personam",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the caller-provided previous pay including matured differentials; compute and then absorb the protected personal allowance on subsequent tabellare increases."
+    },
+    {
+      "id": "salary_protection_reserved_competition_personal_allowance",
+      "institute": "ad_personam",
+      "variant": "reserved_competition_personal_allowance",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 7 c. 1"
+      },
+      "discriminant": "reserved_competition_personal_allowance",
+      "rule": "mantiene, a titolo di assegno ad personam riassorbibile, la differenza tra lo",
+      "calculation": "ad_personam",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the caller-provided previous pay including matured differentials; compute and then absorb the protected personal allowance on subsequent tabellare increases."
+    },
+    {
+      "id": "salary_step_conditional_positive_evaluation",
+      "institute": "salary_step",
+      "variant": "conditional_positive_evaluation",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 6 cc. 1-2"
+      },
+      "discriminant": "conditional_positive_evaluation",
+      "rule": "sulla base dell’accertata valutazione positiva dell’attività effettivamente svolta.",
+      "calculation": "salary_step",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 6 cc. 1-2, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "salary_step_january_after_december_evaluation",
+      "institute": "salary_step",
+      "variant": "january_after_december_evaluation",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 6 c. 3"
+      },
+      "discriminant": "january_after_december_evaluation",
+      "rule": "posizione stipendiale superiore decorre dal 1° gennaio dell’anno",
+      "calculation": "salary_step",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 6 c. 3, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "salary_step_negative_review_one_year",
+      "institute": "salary_step",
+      "variant": "negative_review_one_year",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 6 c. 4"
+      },
+      "discriminant": "negative_review_one_year",
+      "rule": "alla maturazione di un ulteriore anno di attività.",
+      "calculation": "salary_step",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 6 c. 4, PDF p. 7, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "salary_step_six_bands_five_steps",
+      "institute": "salary_step",
+      "variant": "six_bands_five_steps",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 6 c. 2 / Tabella A"
+      },
+      "discriminant": "six_bands_five_steps",
+      "rule": "Il passaggio tra una posizione stipendiale e l’altra potrà essere acquisito",
+      "calculation": "salary_step",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Six band thresholds are 0, 6, 12, 18, 24 and 31 years; apply only on positive December evaluation, effective the following January."
+    },
+    {
+      "id": "salary_step_suspension_over_five_days",
+      "institute": "salary_step",
+      "variant": "suspension_over_five_days",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 6 c. 5 a"
+      },
+      "discriminant": "suspension_over_five_days",
+      "rule": "di due anni di ritardo in caso di sanzione disciplinare di sospensione dal servizio",
+      "calculation": "salary_step",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 6 c. 5 a, PDF p. 7, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "salary_step_suspension_up_to_five_days",
+      "institute": "salary_step",
+      "variant": "suspension_up_to_five_days",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 6 c. 5 b"
+      },
+      "discriminant": "suspension_up_to_five_days",
+      "rule": "un anno di ritardo in caso di sanzione disciplinare di sospensione dal servizio",
+      "calculation": "salary_step",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 6 c. 5 b, PDF p. 7, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "short_leave_unrecovered",
+      "institute": "short_leave",
+      "variant": "unrecovered",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 34 c. 3"
+      },
+      "discriminant": "unrecovered",
+      "rule": "la retribuzione viene proporzionalmente decurtata.",
+      "calculation": "short_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 34 c. 3, PDF p. 27, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "sickness_extended_unpaid",
+      "institute": "sickness",
+      "variant": "extended_unpaid",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 2"
+      },
+      "discriminant": "extended_unpaid",
+      "rule": "per casi particolarmente gravi, di assentarsi per un ulteriore periodo di 18 mesi, senza diritto ad alcun trattamento retributivo.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 35 c. 2, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "sickness_first_ten_days_accessory",
+      "institute": "sickness",
+      "variant": "first_ten_days_accessory",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 101 c. 6"
+      },
+      "discriminant": "first_ten_days_accessory",
+      "rule": "primi dieci giorni di ogni periodo di assenza per malattia.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude only accessory pay during the first ten sickness days by Art. 71 D.L. 112/2008; preserve fundamental tabellare."
+    },
+    {
+      "id": "sickness_full_reduced_bands",
+      "institute": "sickness",
+      "variant": "full_reduced_bands",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 cc. 1, 8"
+      },
+      "discriminant": "full_reduced_bands",
+      "rule": "a) per i primi 9 mesi di assenza, il trattamento economico fondamentale di cui all’art.83;",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "9 months at 100%, 3 at 90%, 6 at 50% of fundamental tabellare; the first ten days lose only accessory pay under Art. 71 D.L. 112/2008, never tabellare twice."
+    },
+    {
+      "id": "sickness_incapacity_lower_duties_protection",
+      "institute": "sickness",
+      "variant": "incapacity_lower_duties_protection",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 5"
+      },
+      "discriminant": "incapacity_lower_duties_protection",
+      "rule": "integrata da un assegno ad personam pari alla differenza di retribuzione",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 35 c. 5, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "sickness_probation",
+      "institute": "sickness",
+      "variant": "probation",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 94 cc. 3, 5"
+      },
+      "discriminant": "probation",
+      "rule": "Il periodo di prova è sospeso in caso di assenza per malattia.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 94 cc. 3, 5, PDF p. 112, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "sickness_serious_therapy",
+      "institute": "sickness",
+      "variant": "serious_therapy",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 14"
+      },
+      "discriminant": "serious_therapy",
+      "rule": "Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione.",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 35 c. 14, PDF p. 29, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "sickness_service_accrual",
+      "institute": "sickness",
+      "variant": "service_accrual",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 6"
+      },
+      "discriminant": "service_accrual",
+      "rule": "interrompono la maturazione dell'anzianità di servizio",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 35 c. 6, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "solidarity_leave_donation",
+      "institute": "solidarity_leave",
+      "variant": "donation",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 96 cc. 1-9"
+      },
+      "discriminant": "donation",
+      "rule": "Su base volontaria ed a titolo gratuito",
+      "calculation": "solidarity_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 96 cc. 1-9, PDF p. 115, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "strike_deduction_short",
+      "institute": "strike_deduction",
+      "variant": "short",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 17"
+      },
+      "discriminant": "short",
+      "rule": "le relative trattenute sulle retribuzioni sono limitate alla effettiva durata della astensione dal lavoro.",
+      "calculation": "strike_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 17, PDF p. 14, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "study_leave_paid_hours",
+      "institute": "study_leave",
+      "variant": "paid_hours",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 32 c. 8"
+      },
+      "discriminant": "paid_hours",
+      "rule": "permessi straordinari retribuiti, nella misura massima di 150 ore",
+      "calculation": "study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 32 c. 8, PDF p. 26, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "suspension_pay_acquittal_settlement",
+      "institute": "suspension_pay",
+      "variant": "acquittal_settlement",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 27 c. 8"
+      },
+      "discriminant": "acquittal_settlement",
+      "rule": "verrà conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 27 c. 8, PDF p. 42, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "suspension_pay_criminal_case",
+      "institute": "suspension_pay",
+      "variant": "criminal_case",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 27 cc. 7-9"
+      },
+      "discriminant": "criminal_case",
+      "rule": "pari al 50% dello stipendio tabellare",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay 50% of the sequence tabellare; do not add an obsolete university-area allowance or seniority item."
+    },
+    {
+      "id": "suspension_pay_custody",
+      "institute": "suspension_pay",
+      "variant": "custody",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 27 c. 1"
+      },
+      "discriminant": "custody",
+      "rule": "con privazione della retribuzione per la durata dello stato di",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 27 c. 1, PDF p. 41, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "suspension_pay_disciplinary_pending",
+      "institute": "suspension_pay",
+      "variant": "disciplinary_pending",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 26 c. 1"
+      },
+      "discriminant": "disciplinary_pending",
+      "rule": "con conservazione della retribuzione.",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 26 c. 1, PDF p. 40, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "suspension_pay_pretrial_converted_to_discipline",
+      "institute": "suspension_pay",
+      "variant": "pretrial_converted_to_discipline",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 26 c. 2"
+      },
+      "discriminant": "pretrial_converted_to_discipline",
+      "rule": "restando la privazione della retribuzione relativa ai giorni complessivi di",
+      "calculation": "suspension_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 26 c. 2, PDF p. 40, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_leaver_accrued_salary",
+      "institute": "termination_pay",
+      "variant": "accrued_salary",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 1 c. 3"
+      },
+      "discriminant": "accrued_salary",
+      "rule": "Gli effetti della presente sequenza contrattuale decorrono dal giorno successivo alla",
+      "calculation": "termination_pay",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accrue sequence salary from 25 February 2026 up to exit; do not apply university-area raises."
+    },
+    {
+      "id": "termination_notice_death",
+      "institute": "termination_notice",
+      "variant": "death",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 42 c. 3"
+      },
+      "discriminant": "death",
+      "rule": "l'Amministrazione corrisponde agli aventi diritto l'indennità sostitutiva del preavviso",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 42 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_notice_dismissal",
+      "institute": "termination_notice",
+      "variant": "dismissal",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 43 cc. 1, 3-4"
+      },
+      "discriminant": "dismissal",
+      "rule": "anni di servizio                         mesi di preavviso",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 43 cc. 1, 3-4, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_notice_missing_period_indemnity",
+      "institute": "termination_notice",
+      "variant": "missing_period_indemnity",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 43 c. 4"
+      },
+      "discriminant": "missing_period_indemnity",
+      "rule": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 43 c. 4, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_notice_resignation",
+      "institute": "termination_notice",
+      "variant": "resignation",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 43 c. 2"
+      },
+      "discriminant": "resignation",
+      "rule": "In caso di dimissioni i termini di preavviso sono ridotti della metà.",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 43 c. 2, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_notice_retirement_age",
+      "institute": "termination_notice",
+      "variant": "retirement_age",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 42 c. 3"
+      },
+      "discriminant": "retirement_age",
+      "rule": "preavviso o di erogare la corrispondente indennità sostitutiva",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 42 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_notice_sequence_salary",
+      "institute": "termination_notice",
+      "variant": "sequence_salary",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 43 c. 4"
+      },
+      "discriminant": "sequence_salary",
+      "rule": "un’indennità pari all'importo della retribuzione per il periodo di mancato",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use sequence tabellare at exit as notice salary, with no university area allowances and no duplication of calculated notice."
+    },
+    {
+      "id": "termination_notice_sickness_incapacity",
+      "institute": "termination_notice",
+      "variant": "sickness_incapacity",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 35 c. 4"
+      },
+      "discriminant": "sickness_incapacity",
+      "rule": "corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 35 c. 4, PDF p. 28, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_notice_start_dates",
+      "institute": "termination_notice",
+      "variant": "start_dates",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 43 c. 3"
+      },
+      "discriminant": "start_dates",
+      "rule": "I termini di preavviso decorrono dal primo giorno o dal giorno 16 di ciascun mese.",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 43 c. 3, PDF p. 32, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "termination_tfr_tfs_salary_base",
+      "institute": "termination_tfr",
+      "variant": "tfs_salary_base",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 84 c. 4"
+      },
+      "discriminant": "tfs_salary_base",
+      "rule": "Agli effetti del trattamento di fine servizio e di fine rapporto,",
+      "calculation": "termination_tfr",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Choose TFR or TFS for the employee. Accrue the actual sequence salary at exit, without duplicating severance already computed by the engine."
+    },
+    {
+      "id": "thirteenth_month_probation_termination",
+      "institute": "thirteenth_month",
+      "variant": "probation_termination",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 20 c. 9"
+      },
+      "discriminant": "probation_termination",
+      "rule": "compresi i ratei della tredicesima mensilità;",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 20 c. 9, PDF p. 17, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "thirteenth_month_tabellare",
+      "institute": "thirteenth_month",
+      "variant": "tabellare",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Tabella A"
+      },
+      "discriminant": "tabellare",
+      "rule": "Valori in Euro per 12 mensilità cui aggiungere la 13^ mensilità",
+      "calculation": "thirteenth_month",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Tabella A, PDF p. 9, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "union_dues_delegated",
+      "institute": "union_dues",
+      "variant": "delegated",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 13"
+      },
+      "discriminant": "delegated",
+      "rule": "Le trattenute devono essere operate dalle singole amministrazioni sulle retribuzioni dei dipendenti",
+      "calculation": "union_dues",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 13, PDF p. 13, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "union_leave_pay_retention",
+      "institute": "union_leave",
+      "variant": "pay_retention",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 15"
+      },
+      "discriminant": "pay_retention",
+      "rule": "compete il trattamento economico complessivo, con esclusione dei compensi per il lavoro straordinario",
+      "calculation": "union_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 15, PDF p. 13, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "unpaid_leave_other_employment",
+      "institute": "unpaid_leave",
+      "variant": "other_employment",
+      "source": {
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 103 c. 2"
+      },
+      "discriminant": "other_employment",
+      "rule": "possono essere collocati in aspettativa senza assegni per realizzare l’esperienza di    una diversa attività lavorativa.",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 103 c. 2, PDF p. 122, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "unpaid_leave_spouse_abroad",
+      "institute": "unpaid_leave",
+      "variant": "spouse_abroad",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 33"
+      },
+      "discriminant": "spouse_abroad",
+      "rule": "può chiedere un’aspettativa senza assegni",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 33, PDF p. 27, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "unpaid_leave_unreturned_from_leave",
+      "institute": "unpaid_leave",
+      "variant": "unreturned_from_leave",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 38 c. 3"
+      },
+      "discriminant": "unreturned_from_leave",
+      "rule": "senza diritto ad alcuna indennità sostitutiva di preavviso",
+      "calculation": "unpaid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 38 c. 3, PDF p. 29, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "work_hours_five_or_six_days",
+      "institute": "work_hours",
+      "variant": "five_or_six_days",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 1"
+      },
+      "discriminant": "five_or_six_days",
+      "rule": "sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore.",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 1, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "work_hours_flexible_self_scheduling",
+      "institute": "work_hours",
+      "variant": "flexible_self_scheduling",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 2 a"
+      },
+      "discriminant": "flexible_self_scheduling",
+      "rule": "autonoma determinazione del proprio tempo di lavoro nell’ambito dell’orario di",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 2 a, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "work_hours_forty_eight_hour_six_month_average",
+      "institute": "work_hours",
+      "variant": "forty_eight_hour_six_month_average",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 3"
+      },
+      "discriminant": "forty_eight_hour_six_month_average",
+      "rule": "per il calcolo della durata media di quarantotto ore settimanali, è elevato a 6 mesi.",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 3, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "work_hours_four_month_average",
+      "institute": "work_hours",
+      "variant": "four_month_average",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 2 b"
+      },
+      "discriminant": "four_month_average",
+      "rule": "l’orario di lavoro di cui al comma 1 è rilevato come media del quadrimestre",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "work_hours_twenty_hour_deficit",
+      "institute": "work_hours",
+      "variant": "twenty_hour_deficit",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 2 b"
+      },
+      "discriminant": "twenty_hour_deficit",
+      "rule": "il numero di ore in difetto non può essere superiore a 20 e tali ore sono",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "work_hours_weekly",
+      "institute": "work_hours",
+      "variant": "weekly",
+      "source": {
+        "document_id": "sequenza-tecnologi-2026-02-24",
+        "section": "Art. 3 c. 1"
+      },
+      "discriminant": "weekly",
+      "rule": "L’orario di lavoro dei tecnologi è di 36 ore settimanali",
+      "calculation": "work_hours",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 3 c. 1, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "workplace_injury_full_pay",
+      "institute": "workplace_injury",
+      "variant": "full_pay",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 39 c. 1"
+      },
+      "discriminant": "full_pay",
+      "rule": "In tali periodi al dipendente spetta l'intera retribuzione",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 39 c. 1, PDF p. 30, for permanent university technologists; verify with a hand-calculated text test."
+    },
+    {
+      "id": "workplace_injury_service_cause",
+      "institute": "workplace_injury",
+      "variant": "service_cause",
+      "source": {
+        "document_id": "ccnl-universita-2006-2009",
+        "section": "Art. 39 c. 2"
+      },
+      "discriminant": "service_cause",
+      "rule": "l'intera retribuzione di cui all'art. 35",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Model Art. 39 c. 2, PDF p. 30, for permanent university technologists; verify with a hand-calculated text test."
+    }
+  ]
 }
