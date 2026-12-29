@@ -1,4 +1,4 @@
-"""Technologist family leave: sequence Art. 2 p. 2, 2024 Arts. 17, 97, 99, 102.
+"""Technologist family leave: sequence Art. 2 p. 4, 2024 Arts. 17, 97, 99, 102.
 
 Sequence tabular EUR 2,878.15 in March 2026; no area allowances apply.
 """
@@ -8,6 +8,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     GenderViolenceLeaveEvent,
@@ -17,8 +18,8 @@ from italian_payroll_engine.events import (
     ParentalLeaveEvent,
     ParentalLeaveTaken,
 )
-from tests.knowledge.italian_payroll_engine.absence.test_tecnologi_paid_leaves_text import (
-    _run,
+from tests.knowledge.italian_payroll_engine.absence import (
+    test_tecnologi_paid_leaves_text as paid,
 )
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
@@ -26,14 +27,14 @@ _BORN = date(2025, 6, 1)
 _WEEK = tuple(date(2026, 3, n) for n in range(2, 7))
 
 
-def _unchanged(event: object) -> None:
-    worked, leave = _run(), _run(event)
+def _unchanged(event: WorkEvent) -> None:
+    worked, leave = paid._run(), paid._run(event)
     assert worked.period_gross == Decimal("2878.15")
     assert leave.period_gross - leave.unpaid_absence_deduction == worked.period_gross
 
 
 def test_marriage() -> None:
-    """2024 Art. 97(2,4), pp. 114-115: 15 consecutive paid days."""
+    """2024 Art. 97(2,4), pp. 116-117: 15 consecutive paid days."""
     _unchanged(
         DisabilityPermitEvent(
             tuple(date(2026, 3, 7) + timedelta(days=n) for n in range(15)),
@@ -43,7 +44,7 @@ def test_marriage() -> None:
 
 
 def test_parental() -> None:
-    """2024 Art. 102(1), pp. 119-120: five days within thirty are paid whole.
+    """2024 Art. 102(1), pp. 121-122: five days within thirty are paid whole.
 
     Five days after thirty lose 20% * (2878.15 / 30 * 5) = EUR 95.94.
     """
@@ -59,12 +60,12 @@ def test_parental() -> None:
         )
 
     _unchanged(leave(25))
-    reduced = _run(leave(30))
+    reduced = paid._run(leave(30))
     assert reduced.period_gross - reduced.unpaid_absence_deduction == Decimal("2782.21")
 
 
 def test_hourly_parental() -> None:
-    """2024 Art. 102(2), p. 120: two blocks of three hours equal one paid day."""
+    """2024 Art. 102(2), p. 122: two blocks of three hours equal one paid day."""
     _unchanged(
         HourlyParentalLeaveEvent(
             (LeaveHours(_WEEK[0], Decimal(3)), LeaveHours(_WEEK[1], Decimal(3))),
@@ -79,7 +80,7 @@ def test_hourly_parental() -> None:
 
 
 def test_law_104() -> None:
-    """2024 Art. 99(1), p. 116: three days or eighteen hours per month."""
+    """2024 Art. 99(1), p. 118: three days or eighteen hours per month."""
     _unchanged(DisabilityPermitEvent(_WEEK[:3]))
     _unchanged(DisabilityPermitEvent((), hours=(LeaveHours(_WEEK[0], Decimal(3)),)))
 

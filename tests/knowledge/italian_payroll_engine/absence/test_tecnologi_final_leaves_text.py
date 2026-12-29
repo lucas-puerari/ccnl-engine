@@ -1,6 +1,6 @@
 """Technologist injury and lower-duty protection: 2008 Arts. 35(5), 39(1).
 
-Art. 2 of the 2026 sequence (PDF p. 2) gives university legal treatment,
+Art. 2 of the 2026 sequence (PDF p. 4) gives university legal treatment,
 not university accessory pay. Its March 2026 band 0-5 salary is EUR 2,878.15.
 """
 
@@ -9,18 +9,20 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import WorkInjuryEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     IndividualElement,
     WorkerCategory,
 )
+from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
-def _run(*events: object, element: Decimal | None = None):
+def _run(*events: WorkEvent, element: Decimal | None = None) -> PeriodResult:
     return commercio_run(
         *events,
         ccnl_id="universita-tecnologi-aran",

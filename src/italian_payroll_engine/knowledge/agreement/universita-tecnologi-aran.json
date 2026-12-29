@@ -840,7 +840,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "a13d9682e18b0edbb0631c98633d6ea545041470f781e4a5806ecb8f5dbcbaf1",
+    "source_hash": "685ab3e0a6f98f52fa2ef5883d0c0f198aa0ec67e1de3f2dbc886273c16a5ede",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -893,11 +893,11 @@
             "published_on": "2024-01-18",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "111",
+          "page": "113",
           "section": "Art. 95 cc. 2-5",
           "quote": "i giorni di ferie spettanti ai sensi dei commi 2e 3 sono ridotti, rispettivamente, a 28 e 26"
         },
-        "transformation": "Art. 2 of the 2026 sequence, p. 2, extends university legal treatment; five-day entitlement, no university pay items. Vertical part-time days follow 2024 Art. 109(9), p. 131: proportional to working days."
+        "transformation": "Art. 2 of the 2026 sequence, p. 2, extends university legal treatment; five-day entitlement, no university pay items. Vertical part-time days follow 2024 Art. 109(9), p. 133: proportional to working days."
       },
       "week_days_annual_days": [
         {
@@ -924,11 +924,11 @@
                 "published_on": "2024-01-18",
                 "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
               },
-              "page": "111",
+              "page": "113",
               "section": "Art. 95 cc. 2-4",
               "quote": "La durata delle ferie è di 32 giorni lavorativi"
             },
-            "transformation": "Six-day entitlement under the legal treatment granted by sequence Art. 2, p. 2."
+            "transformation": "Six-day entitlement under the legal treatment granted by sequence Art. 2, p. 4."
           },
           "permit_hours": [
             {
@@ -945,7 +945,7 @@
                     "published_on": "2024-01-18",
                     "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
                   },
-                  "page": "111",
+                  "page": "113",
                   "section": "Art. 95 c. 6",
                   "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
                 },
@@ -968,7 +968,7 @@
               "published_on": "2024-01-18",
               "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
             },
-            "page": "111",
+            "page": "113",
             "section": "Art. 95 c. 7",
             "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
           },
@@ -990,7 +990,7 @@
               "published_on": "2024-01-18",
               "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
             },
-            "page": "112-113",
+            "page": "114-115",
             "section": "Art. 95 cc. 9, 15 and joint declaration 7",
             "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro"
           },
@@ -1018,11 +1018,11 @@
                 "published_on": "2024-01-18",
                 "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
               },
-              "page": "111",
+              "page": "113",
               "section": "Art. 95 c. 6",
               "quote": "A tutti i dipendenti sono altresì attribuite 4 giornate di riposo da fruire nell’anno solare"
             },
-            "transformation": "Four days at 36/5 hours = 28.8 hours each year; sequence Art. 2, PDF p. 2 extends legal treatment, not university pay."
+            "transformation": "Four days at 36/5 hours = 28.8 hours each year; sequence Art. 2, PDF p. 4 extends legal treatment, not university pay."
           }
         }
       ]
@@ -1104,7 +1104,7 @@
             "published_on": "2024-01-18",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "117-118",
+          "page": "119-120",
           "section": "Art. 101 cc. 1, 3(b), 4, 6",
           "quote": "fruibili su base sia giornaliera che oraria, nella misura massima di 18 ore annuali"
         },
@@ -1126,11 +1126,11 @@
             "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
             "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
           },
-          "page": "120",
+          "page": "122",
           "section": "Art. 102 c. 2 (new Art. 31 c. 13)",
           "quote": "Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno."
         },
-        "transformation": "2024 Art. 102, PDF pp. 119-120; sequence Art. 2 p. 2 extends legal treatment to technologists, pay exclusively from sequence."
+        "transformation": "2024 Art. 102, PDF pp. 121-122; sequence Art. 2 p. 2 extends legal treatment to technologists, pay exclusively from sequence."
       }
     },
     "sunday_holidays": {
@@ -1617,7 +1617,7 @@
             "section": "Art. 39 c. 1",
             "quote": "In tali periodi al dipendente spetta l'intera retribuzione di cui all’art. 35, comma 8, lett. a)."
           },
-          "transformation": "Art. 39(1) refers to full fundamental pay under Art. 35(8a). Sequence Art. 2, PDF p. 2 sets only tabular plus locally funded performance; no university area allowances are owed. No separate INAIL payment is advanced on this state payroll."
+          "transformation": "Art. 39(1) refers to full fundamental pay under Art. 35(8a). Sequence Art. 2, PDF p. 4 sets only tabular plus locally funded performance; no university area allowances are owed. No separate INAIL payment is advanced on this state payroll."
         },
         "excluded": [],
         "inail_indemnity": false

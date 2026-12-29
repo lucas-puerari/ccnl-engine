@@ -1,4 +1,4 @@
-"""Technologist leave: sequence Art. 2, PDF p. 2; 2024 Art. 95, pp. 111-113.
+"""Technologist leave: sequence Art. 2, PDF p. 4; 2024 Art. 95, pp. 113-115.
 
 The sequence alone fixes pay: EUR 2,878.15 per month from 1 March 2026.
 The 2024 university leave provisions govern legal entitlement, not salary.
@@ -16,6 +16,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import LeaveTakenEvent, SicknessEpisode
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -28,6 +29,7 @@ from italian_payroll_engine.inputs import (
     WorkPattern,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
@@ -39,9 +41,9 @@ def _run(
     *,
     eligible: bool | None = None,
     end: bool = False,
-    events: tuple[object, ...] = (),
+    events: tuple[WorkEvent, ...] = (),
     pattern: WorkPattern | None = None,
-):
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
@@ -116,7 +118,7 @@ def test_certified_termination_cashout() -> None:
 
 
 def test_paid_leave_preserves_sequence_salary() -> None:
-    """2024 Art. 95(1), p. 111: one paid day leaves EUR 2,878.15 intact."""
+    """2024 Art. 95(1), p. 113: one paid day leaves EUR 2,878.15 intact."""
     hired = date(2022, 1, 1)
     ordinary = _run(hired)
     taken = _run(
@@ -131,7 +133,7 @@ def test_paid_leave_preserves_sequence_salary() -> None:
 
 
 def test_sickness_preserves_leave_accrual() -> None:
-    """2024 Art. 95(14), p. 112: five sick days do not reduce 28/12."""
+    """2024 Art. 95(14), p. 114: five sick days do not reduce 28/12."""
     result = _run(
         date(2020, 1, 1),
         events=(SicknessEpisode("sick", date(2026, 3, 2), date(2026, 3, 6)),),
@@ -143,7 +145,7 @@ def test_sickness_preserves_leave_accrual() -> None:
 
 
 def test_fifteen_day_boundary() -> None:
-    """2024 Art. 95(7), p. 111: March 16-31 = 16 days, 17-31 = 15."""
+    """2024 Art. 95(7), p. 113: March 16-31 = 16 days, 17-31 = 15."""
     assert (
         _run(date(2026, 3, 16))
         .closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026)
@@ -159,7 +161,7 @@ def test_fifteen_day_boundary() -> None:
 
 
 def test_vertical_week_leave() -> None:
-    """2024 Art. 109(9), p. 131: 28 days * 3 / 5 / 12 = 1.4 days."""
+    """2024 Art. 109(9), p. 133: 28 days * 3 / 5 / 12 = 1.4 days."""
     pattern = WorkPattern(
         weekday_hours=(
             Decimal(8),

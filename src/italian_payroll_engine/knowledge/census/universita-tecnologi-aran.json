@@ -32,7 +32,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_certified_termination_cashout"
       ],
-      "remediation": "2024 Art. 95(15), declaration 7, pp. 112-113; only certified impossibility pays sequence salary / 30 per accrued day."
+      "remediation": "2024 Art. 95(15), declaration 7, pp. 114-115; only certified impossibility pays sequence salary / 30 per accrued day."
     },
     {
       "id": "annual_leave_full_time",
@@ -47,9 +47,9 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_six_and_five_day_entitlements"
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_six_and_five_day_entitlements[hired0-6-32]"
       ],
-      "remediation": "2024 Art. 95(2), p. 111, and sequence Art. 2, p. 2: six-day 32/12; five-day 28/12."
+      "remediation": "2024 Art. 95(2), p. 113, and sequence Art. 2, p. 113: six-day 32/12; five-day 28/12."
     },
     {
       "id": "annual_leave_new_hire_five_days",
@@ -64,9 +64,9 @@
       "calculation": "annual_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_six_and_five_day_entitlements"
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_six_and_five_day_entitlements[hired3-5-26]"
       ],
-      "remediation": "2024 Art. 95(3-5), p. 111: first-three-year five-day 26/12; six-day 30/12."
+      "remediation": "2024 Art. 95(3-5), p. 113: first-three-year five-day 26/12; six-day 30/12."
     },
     {
       "id": "annual_leave_no_cashout",
@@ -83,7 +83,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_certified_termination_cashout"
       ],
-      "remediation": "2024 Art. 95(9,15), p. 112: no payment in ordinary leave; exceptional certified termination cashout only."
+      "remediation": "2024 Art. 95(9,15), p. 114: no payment in ordinary leave; exceptional certified termination cashout only."
     },
     {
       "id": "annual_leave_normal_pay",
@@ -100,7 +100,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_paid_leave_preserves_sequence_salary"
       ],
-      "remediation": "2024 Art. 95(1), p. 111: normal remuneration during ferie; taking leave does not change the monthly sequence salary."
+      "remediation": "2024 Art. 95(1), p. 113: normal remuneration during ferie; taking leave does not change the monthly sequence salary."
     },
     {
       "id": "annual_leave_probation_termination",
@@ -115,7 +115,7 @@
       "calculation": "annual_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2024 Art. 94(9), p. 110: \"la retribuzione viene corrisposta fino all’ultimo giorno di effettivo servizio, compresi i ratei della tredicesima mensilità\"; no automatic probation leave cashout, only certified Art. 95(15) exception. No additional amount due."
+      "remediation": "2024 Art. 94(9), p. 112: \"la retribuzione viene corrisposta fino all’ultimo giorno di effettivo servizio, compresi i ratei della tredicesima mensilità\"; no automatic probation leave cashout, only certified Art. 95(15) exception. No additional amount due."
     },
     {
       "id": "annual_leave_sickness_accrual",
@@ -132,7 +132,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_sickness_preserves_leave_accrual"
       ],
-      "remediation": "2024 Art. 95(14), p. 112: sickness does not reduce annual leave days."
+      "remediation": "2024 Art. 95(14), p. 114: sickness does not reduce annual leave days."
     },
     {
       "id": "annual_leave_university_prorated",
@@ -149,7 +149,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_fifteen_day_boundary"
       ],
-      "remediation": "2024 Art. 95(7), p. 111: only a fraction of a month exceeding fifteen days counts as a month."
+      "remediation": "2024 Art. 95(7), p. 113: only a fraction of a month exceeding fifteen days counts as a month."
     },
     {
       "id": "annual_leave_vertical_part_time",
@@ -166,7 +166,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_leave_text.py::test_vertical_week_leave"
       ],
-      "remediation": "2024 Art. 109(9), p. 131: vertical leave accrues proportional to worked days, not university pay."
+      "remediation": "2024 Art. 109(9), p. 133: vertical leave accrues proportional to worked days, not university pay."
     },
     {
       "id": "base_salary_0_a_5_2026_02_25",
@@ -459,7 +459,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
       ],
-      "remediation": "2024 Art. 101(6), p. 118: daily accessory deduction is EUR 0 because the sequence pays no guaranteed accessory item."
+      "remediation": "2024 Art. 101(6), p. 120: daily accessory deduction is EUR 0 because the sequence pays no guaranteed accessory item."
     },
     {
       "id": "medical_visit_leave_hourly",
@@ -476,7 +476,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
       ],
-      "remediation": "2024 Art. 101(1-2), p. 117: 18-hour cap, hourly leave does not change sequence salary."
+      "remediation": "2024 Art. 101(1-2), p. 119: 18-hour cap, hourly leave does not change sequence salary."
     },
     {
       "id": "medical_visit_leave_hourly_day_conversion",
@@ -493,7 +493,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
       ],
-      "remediation": "2024 Art. 101(4), p. 118: six hourly visit hours equal one sickness day; no wage deduction."
+      "remediation": "2024 Art. 101(4), p. 120: six hourly visit hours equal one sickness day; no wage deduction."
     },
     {
       "id": "medical_visit_leave_hourly_no_accessory_cut",
@@ -510,7 +510,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_paid_leaves_text.py::test_medical_visits"
       ],
-      "remediation": "2024 Art. 101(3b), p. 118: hourly visits do not lose accessory pay; no guaranteed accessory item exists in the sequence."
+      "remediation": "2024 Art. 101(3b), p. 120: hourly visits do not lose accessory pay; no guaranteed accessory item exists in the sequence."
     },
     {
       "id": "overtime_no_extra_pay_except_rest",
@@ -555,7 +555,7 @@
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2024 Art. 97(1,4), PDF p. 114-115: \"l’intera retribuzione\"; full-pay leave for a monthly-paid employee leaves sequence salary unchanged, and the engine has no dedicated family/personal/rehabilitation leave event. No extra payroll payment (EUR 0)."
+      "remediation": "2024 Art. 97(1,4), PDF p. 116-117: \"l’intera retribuzione\"; full-pay leave for a monthly-paid employee leaves sequence salary unchanged, and the engine has no dedicated family/personal/rehabilitation leave event. No extra payroll payment (EUR 0)."
     },
     {
       "id": "paid_leave_marriage",
@@ -572,7 +572,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_family_text.py::test_marriage"
       ],
-      "remediation": "2024 Art. 97(2,4), pp. 114-115: 15 consecutive days paid whole at the sequence salary."
+      "remediation": "2024 Art. 97(2,4), pp. 116-117: 15 consecutive days paid whole at the sequence salary."
     },
     {
       "id": "paid_leave_personal_full_day",
@@ -587,7 +587,7 @@
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2024 Art. 98(2e,3), PDF p. 115: \"l’intera retribuzione\"; full-pay leave for a monthly-paid employee leaves sequence salary unchanged, and the engine has no dedicated family/personal/rehabilitation leave event. No extra payroll payment (EUR 0)."
+      "remediation": "2024 Art. 98(2e,3), PDF p. 117: \"l’intera retribuzione\"; full-pay leave for a monthly-paid employee leaves sequence salary unchanged, and the engine has no dedicated family/personal/rehabilitation leave event. No extra payroll payment (EUR 0)."
     },
     {
       "id": "paid_leave_personal_hours",
@@ -602,7 +602,7 @@
       "calculation": "paid_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2024 Art. 98(1,3), PDF p. 115: \"18 ore di permesso retribuito\"; full-pay leave for a monthly-paid employee leaves sequence salary unchanged, and the engine has no dedicated family/personal/rehabilitation leave event. No extra payroll payment (EUR 0)."
+      "remediation": "2024 Art. 98(1,3), PDF p. 117: \"18 ore di permesso retribuito\"; full-pay leave for a monthly-paid employee leaves sequence salary unchanged, and the engine has no dedicated family/personal/rehabilitation leave event. No extra payroll payment (EUR 0)."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -619,7 +619,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_family_text.py::test_parental"
       ],
-      "remediation": "2024 Art. 102(1), pp. 119-120: first thirty parental days paid whole, 31st loses 20%."
+      "remediation": "2024 Art. 102(1), pp. 121-122: first thirty parental days paid whole, 31st loses 20%."
     },
     {
       "id": "parental_leave_hourly",
@@ -636,7 +636,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_family_text.py::test_hourly_parental"
       ],
-      "remediation": "2024 Art. 102(2), p. 120: six hours equal one leave day, first thirty days paid whole."
+      "remediation": "2024 Art. 102(2), p. 122: six hours equal one leave day, first thirty days paid whole."
     },
     {
       "id": "part_time_bonus_local_nonproration",
@@ -818,7 +818,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_tecnologi_family_text.py::test_law_104"
       ],
-      "remediation": "2024 Art. 99(1), p. 116: three paid days per month or eighteen hours, sequence salary preserved."
+      "remediation": "2024 Art. 99(1), p. 118: three paid days per month or eighteen hours, sequence salary preserved."
     },
     {
       "id": "protected_leave_violence_120_days",
@@ -1132,7 +1132,7 @@
       "calculation": "solidarity_leave",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "2024 Art. 96(1), PDF p. 113: \"Su base volontaria ed a titolo gratuito\". Donation transfers leave, never pay to the donor; there is no cash-out or extra wage. Additional payroll amount EUR 0."
+      "remediation": "2024 Art. 96(1), PDF p. 115: \"Su base volontaria ed a titolo gratuito\". Donation transfers leave, never pay to the donor; there is no cash-out or extra wage. Additional payroll amount EUR 0."
     },
     {
       "id": "strike_deduction_short",

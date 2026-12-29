@@ -1,5 +1,6 @@
-"""Technologist paid leave: sequence Art. 2 p. 2 and 2008 Art. 31 p. 25;
-2024 Arts. 95, 101 pp. 111, 117-118. Only the sequence fixes salary.
+"""Technologist paid leave: sequence Art. 2 p. 4 and 2008 Art. 31 p. 25.
+
+2024 Arts. 95, 101 pp. 113, 119-120. Only the sequence fixes salary.
 """
 
 from datetime import date
@@ -14,6 +15,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.event.types import WorkEvent
 from italian_payroll_engine.events import (
     AbsenceEvent,
     LeaveTakenEvent,
@@ -29,12 +31,13 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
-def _run(*events: object, week: int = 5):
+def _run(*events: WorkEvent, week: int = 5) -> PeriodResult:
     hired = date(2022, 1, 1)  # Four years in band 0-5: EUR 2,878.15 in March 2026.
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
@@ -58,7 +61,7 @@ def _run(*events: object, week: int = 5):
 
 
 def test_four_suppressed_holiday_days() -> None:
-    """2024 Art. 95(6) p. 111: 4 * (36/5) / 12 = 2.4 hours monthly.
+    """2024 Art. 95(6) p. 113: 4 * (36/5) / 12 = 2.4 hours monthly.
 
     On six days 4 * 6 / 12 = 2 hours monthly, with no pay supplement.
     """
@@ -91,7 +94,7 @@ def test_maternity_leave() -> None:
 def test_child_sickness() -> None:
     """2008 Art. 31(5) p. 25: first 30 days paid, 31st loses 2878.15/30 * 5 = 479.69."""
 
-    def child(previous: int):
+    def child(previous: int) -> AbsenceEvent:
         return AbsenceEvent(
             date(2026, 3, 2),
             Decimal(36),
@@ -116,7 +119,7 @@ def test_child_sickness() -> None:
 
 
 def test_medical_visits() -> None:
-    """2024 Art. 101 pp. 117-118: 18 hours, six hourly hours = a sick day.
+    """2024 Art. 101 pp. 119-120: 18 hours, six hourly hours = a sick day.
 
     Daily visit: 2878.15/30 = 95.94 off and 95.94 back. Sequence
     has no standard accessory item; its first-ten-day cut is EUR 0.

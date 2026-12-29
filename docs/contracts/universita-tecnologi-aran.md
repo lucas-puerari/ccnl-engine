@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 2 su 104 |
+| **Clausole con risposta** | 37 su 104 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -70,61 +70,61 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Riposo compensativo (2 clausole) | Art. 3 c. 2 b | non ancora calcolata |
     | Straordinario | Art. 3 c. 2 d | non cambia la busta paga |
 
-??? note "Ferie, permessi e congedi: 31 clausole, 0 calcolate"
+??? note "Ferie, permessi e congedi: 31 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | non ancora calcolata |
     | Aspettativa non retribuita | Art. 33 | non ancora calcolata |
     | Aspettativa non retribuita | Art. 38 c. 3 | non ancora calcolata |
-    | Congedo per disintossicazione | Art. 40 c. 1 b | non ancora calcolata |
-    | Ferie | Art. 109 c. 9 | non ancora calcolata |
-    | Ferie | Art. 94 c. 9 | non ancora calcolata |
-    | Ferie | Art. 95 c. 1 | non ancora calcolata |
-    | Ferie | Art. 95 c. 14 | non ancora calcolata |
-    | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | non ancora calcolata |
-    | Ferie | Art. 95 c. 7 | non ancora calcolata |
-    | Ferie | Art. 95 c. 9 | non ancora calcolata |
-    | Ferie | Art. 95 cc. 1-2 | non ancora calcolata |
-    | Ferie | Art. 95 cc. 3-5 | non ancora calcolata |
-    | Ferie e permessi solidali | Art. 96 cc. 1-9 | non ancora calcolata |
+    | Congedo per disintossicazione | Art. 40 c. 1 b | non cambia la busta paga |
+    | Ferie | Art. 109 c. 9 | calcolata |
+    | Ferie | Art. 94 c. 9 | non cambia la busta paga |
+    | Ferie | Art. 95 c. 1 | calcolata |
+    | Ferie | Art. 95 c. 14 | calcolata |
+    | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
+    | Ferie | Art. 95 c. 7 | calcolata |
+    | Ferie | Art. 95 c. 9 | calcolata |
+    | Ferie | Art. 95 cc. 1-2 | calcolata |
+    | Ferie | Art. 95 cc. 3-5 | calcolata |
+    | Ferie e permessi solidali | Art. 96 cc. 1-9 | non cambia la busta paga |
     | Permessi brevi | Art. 34 c. 3 | non ancora calcolata |
     | Permessi per esami | Art. 97 | non ancora calcolata |
-    | Permessi per festività soppresse | Art. 28 c. 6 | non ancora calcolata |
-    | Permessi per motivi tutelati | Art. 17 cc. 1-5 | non ancora calcolata |
-    | Permessi per motivi tutelati | Art. 99 c. 1 | non ancora calcolata |
-    | Permessi per studio | Art. 32 c. 8 | non ancora calcolata |
-    | Permessi per visite mediche | Art. 101 c. 3 b | non ancora calcolata |
-    | Permessi per visite mediche | Art. 101 c. 4 | non ancora calcolata |
-    | Permessi per visite mediche | Art. 101 c. 6 | non ancora calcolata |
-    | Permessi per visite mediche | Art. 101 cc. 1-2 | non ancora calcolata |
-    | Permessi retribuiti | Art. 97 c. 1 | non ancora calcolata |
-    | Permessi retribuiti | Art. 97 c. 2 | non ancora calcolata |
-    | Permessi retribuiti | Art. 98 c. 2 e | non ancora calcolata |
-    | Permessi retribuiti | Art. 98 cc. 1-4 | non ancora calcolata |
+    | Permessi per festività soppresse | Art. 28 c. 6 | calcolata |
+    | Permessi per motivi tutelati | Art. 17 cc. 1-5 | calcolata |
+    | Permessi per motivi tutelati | Art. 99 c. 1 | calcolata |
+    | Permessi per studio | Art. 32 c. 8 | non cambia la busta paga |
+    | Permessi per visite mediche | Art. 101 c. 3 b | calcolata |
+    | Permessi per visite mediche | Art. 101 c. 4 | calcolata |
+    | Permessi per visite mediche | Art. 101 c. 6 | calcolata |
+    | Permessi per visite mediche | Art. 101 cc. 1-2 | calcolata |
+    | Permessi retribuiti | Art. 97 c. 1 | non cambia la busta paga |
+    | Permessi retribuiti | Art. 97 c. 2 | calcolata |
+    | Permessi retribuiti | Art. 98 c. 2 e | non cambia la busta paga |
+    | Permessi retribuiti | Art. 98 cc. 1-4 | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 15 | non ancora calcolata |
     | Recupero dei permessi | Art. 100 c. 3 | non ancora calcolata |
     | Trattenuta per assenze non retribuite | Art. 3 c. 5 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 0 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 39 c. 1 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 39 c. 1 | calcolata |
     | Infortunio sul lavoro | Art. 39 c. 2 | non ancora calcolata |
-    | Malattia | Art. 101 c. 6 | non ancora calcolata |
-    | Malattia | Art. 35 c. 14 | non ancora calcolata |
-    | Malattia | Art. 35 c. 2 | non ancora calcolata |
-    | Malattia | Art. 35 c. 5 | non ancora calcolata |
-    | Malattia | Art. 35 c. 6 | non ancora calcolata |
-    | Malattia | Art. 35 cc. 1, 8 | non ancora calcolata |
-    | Malattia | Art. 94 cc. 3, 5 | non ancora calcolata |
+    | Malattia | Art. 101 c. 6 | calcolata |
+    | Malattia | Art. 35 c. 14 | calcolata |
+    | Malattia | Art. 35 c. 2 | calcolata |
+    | Malattia | Art. 35 c. 5 | calcolata |
+    | Malattia | Art. 35 c. 6 | non cambia la busta paga |
+    | Malattia | Art. 35 cc. 1, 8 | calcolata |
+    | Malattia | Art. 94 cc. 3, 5 | calcolata |
 
-??? note "Maternità, paternità e famiglia: 4 clausole, 0 calcolate"
+??? note "Maternità, paternità e famiglia: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Congedo di maternità | Art. 31 c. 2 | non ancora calcolata |
-    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | non ancora calcolata |
-    | Congedo parentale | Art. 31 c. 4 | non ancora calcolata |
-    | Congedo per malattia del figlio | Art. 31 c. 5 | non ancora calcolata |
+    | Congedo di maternità | Art. 31 c. 2 | calcolata |
+    | Congedo parentale | Art. 102 c. 2 (Art. 31 c. 13) | calcolata |
+    | Congedo parentale | Art. 31 c. 4 | calcolata |
+    | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
 ??? note "Part-time e contratti a termine: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
