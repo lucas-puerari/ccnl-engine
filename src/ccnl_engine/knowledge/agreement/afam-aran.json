@@ -6077,7 +6077,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "4bf5fde3b7faa21f83922479b21611b90533b044413c1ef25de90df96b0caa5c",
+    "source_hash": "50c36aec56b5fa8c461566adc2a902035fa7912bcaa357659565f9c151908fdc",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6172,31 +6172,55 @@
               }
             ]
           }
-        ]
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "therapy_in_full": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-afam-2002-2005",
+                "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+                "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+              },
+              "page": "11",
+              "section": "Art. 11(9)",
+              "quote": "oltre ai giorni di ricovero ospedaliero o di day hospital anche quelli di assenza dovuti alle terapie certificate. Pertanto per i giorni anzidetti di assenza spetta l'intera retribuzione."
+            },
+            "transformation": "The caller identifies the certified therapy days in excluded_comporto_days; those days are outside both sick pay and comporto counts and paid in full."
+          }
+        }
       },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009-aran",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
+            "document_id": "ccnl-afam-2002-2005",
+            "title": "CCNL AFAM 2002-2005, 16 febbraio 2005",
             "kind": "amministrazione",
-            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d"
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
+            "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
           },
-          "page": "27-28",
-          "section": "Art. 17 cc. 1, 8 (assenze per malattia)",
-          "quote": "b) 90% della retribuzione di cui alla lett. a) per i successivi 3 mesi di assenza;"
+          "page": "10-11",
+          "section": "Art. 11(1), (8)-(9)",
+          "quote": "intera retribuzione fissa mensile, con esclusione di ogni altro compenso accessorio, comunque denominato, per i primi nove mesi di assenza."
         },
-        "extraction": {
-          "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:24:13Z",
-          "verification_status": "unverified",
-          "effective_from": "2007-11-29"
-        },
-        "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. The cut of the accessory pay of the first 10 days (D.L. 112/2008 art. 71 c. 1) is not modelled."
+        "transformation": "Over the preceding three years the 18-month comporto has 270 days at 100%, 90 at 90% and 180 at 50%; qualified certified therapies are left out and paid in full. Fixed accessory allowances are excluded from sick pay, including the first ten days under art. 71 D.L. 112/2008."
+      },
+      "owed": {
+        "excluded": [
+          "CIA",
+          "RPR_0",
+          "RPR_15",
+          "RPR_28",
+          "RET_POSIZIONE",
+          "RPD_0",
+          "RPD_15",
+          "RPD_28"
+        ]
       }
     },
     "notice": {

@@ -839,9 +839,9 @@
       "discriminant": "administrative_seniority_and_suspension",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#parameters.seniority_increments.tiers; levels[*].base_salary.periods",
       "calculation": "salary_step",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Seniority step amounts/cadence computed, but administrative suspension exclusions are not represented; collect AFAM step tests and implement/test suspension effects before promotion."
+      "remediation": "Art. 157(3), p. 189: a suspension delays the assistant step by 1 or 2 years; EUR 36.96/month lacks a sanction-dependent eligibility date."
     },
     {
       "id": "salary_step_teacher_suspension_two_year_delay",
@@ -856,7 +856,7 @@
       "calculation": "salary_step",
       "state": "absent",
       "scenarios": [],
-      "remediation": "General steps do not encode two-year delay after 11-day–six-month teacher suspension; implement delayed eligibility and excluded seniority days, collect AFAM test."
+      "remediation": "Art. 101(8), p. 131: a teacher suspension defers progression two years; EUR 90.56/month lacks a sanction-dependent eligibility date."
     },
     {
       "id": "sickness_afam_probation",
@@ -869,9 +869,11 @@
       "discriminant": "afam_probation",
       "rule": "ccnl/afam-aran:sickness",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 167."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_afam_sickness_text.py::test_permanent_tiers_and_probation[361-50]"
+      ],
+      "remediation": "Art. 167(4), p. 196: \"stesso trattamento economico previsto per i dipendenti non in prova\"; the 9/3/6 rates run during probation."
     },
     {
       "id": "sickness_fixed_term_first_month_full_next_two_half",
@@ -886,7 +888,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Permanent 9/3/6 rates do not encode fixed-term first month 100%, next two 50%; add contract-specific rates and AFAM test."
+      "remediation": "Art. 13(3)-(4), pp. 12-13: EUR 849.26/month at 50% is at stake; sick pay must restart each academic year, unlike rolling term bands."
     },
     {
       "id": "sickness_permanent_9_3_6_month_tiers",
@@ -899,9 +901,11 @@
       "discriminant": "permanent_9_3_6_month_tiers",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation.bands[0]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270 full, next 90 at .9, then 180 at .5 and 540 comporto encoded; reconcile exact boundaries and 3-year window and collect AFAM 9/3/6 tier tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_afam_sickness_text.py::test_permanent_tiers_and_probation[270-100]"
+      ],
+      "remediation": "Art. 11(8), p. 11: \"primi nove mesi\", \"successivi 3 mesi\", \"ulteriori 6 mesi\"; 270/90/180 days are settled over three years."
     },
     {
       "id": "sickness_serious_pathology_full_pay",
@@ -914,9 +918,11 @@
       "discriminant": "serious_pathology_full_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#work_rules.sickness_rules.cumulation (serious pathology exclusions missing)",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Engine supports serious_illness/excluded_comporto_days, but bundle supplies no exclusion cap or full-pay pathology override; add both and collected AFAM pathology test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_afam_sickness_text.py::test_certified_therapy_keeps_full_pay"
+      ],
+      "remediation": "Art. 11(9), p. 11: \"spetta l'intera retribuzione\"; caller-stated certified therapy days are paid in full outside both counts."
     },
     {
       "id": "suspension_indemnity_criminal_pending",
@@ -931,7 +937,7 @@
       "calculation": "suspension_indemnity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add 50% tabellare plus eligible family/seniority allowances during criminal suspension and post-acquittal reconciliation; collect AFAM test."
+      "remediation": "Art. 27(7)-(9), pp. 39-40: EUR 849.26/month of assistant tabellare is at stake; 50% tabellare-only indemnity and reconciliation are missing."
     },
     {
       "id": "teacher_allowance_afam",
@@ -959,9 +965,11 @@
       "discriminant": "afam",
       "rule": "ccnl/afam-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 16."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_afam_tfr_text.py::test_cessation_uses_only_the_salary_matured_at_that_date"
+      ],
+      "remediation": "Art. 16, p. 11: \"con le decorrenze ivi stabilite\"; the 2026-27 tabellare is in the TFR wage already accrued by the engine."
     },
     {
       "id": "termination_tfr_afam_2024",
@@ -974,9 +982,9 @@
       "discriminant": "afam_2024",
       "rule": "ccnl/afam-aran:termination_tfr",
       "calculation": "termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Clause found while reading the school texts, not computed yet: Art. 31."
+      "remediation": "Art. 31, p. 43: \"con decorrenza dall’1/1/2024\"; Tabella D2 2025-2027, p. 32: \"Dal 1.1.2025\" replaces it on 1 January 2025. No computed month uses the older table."
     },
     {
       "id": "termination_tfr_salary_increase_at_cessation",
@@ -989,9 +997,11 @@
       "discriminant": "salary_increase_at_cessation",
       "rule": "src/ccnl_engine/knowledge/agreement/afam-aran.json#levels[*].base_salary.periods; work_rules.notice.tfr_base (null)",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Termination-date tabellare periods exist and severance engine calculates end-of-service pay, but Art. 17(2) selection needs a collected AFAM cessation-before/after-increase test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/severance/test_afam_tfr_text.py::test_cessation_uses_only_the_salary_matured_at_that_date"
+      ],
+      "remediation": "Art. 17(2), p. 11: \"solo gli aumenti maturati alla data di cessazione\" enter the TFR wage; no second grant is added."
     },
     {
       "id": "thirteenth_month_afam_probation_exit",
