@@ -1491,16 +1491,19 @@
       "variant": "photogravure_new_hire",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII p. 176"
       },
       "discriminant": "photogravure_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_new_hire_progression[hired3-expected3]"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_new_hire_progression[hired3-expected3]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_full_award_by_level[3-917.37-76.45]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_full_award_by_level[5-1164.72-97.06]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_previous_award_paid_on_hiring[3-917.37-76.45]"
       ],
-      "remediation": "Chapter VIII, photogravure, p. 176: who is hired after 1 July 2004 without the award gets a share of the yearly table by months of service: nothing for six months, 20% from the 7th, 40% from the 13th, 60% from the 25th, 100% from the 31st. Months 19 to 24 are not printed: 40% goes on, declared reading. Level 2: EUR 863.88 a year, 71.99 a month at 100%."
+      "remediation": "T 176: award at level 3 is EUR 917.37 / 12 = EUR 76.45 monthly, level 4 EUR 1,016.69 / 12 = EUR 84.72, level 5 EUR 1,164.72 / 12 = EUR 97.06, and level 6 EUR 1,329.29 / 12 = EUR 110.77. New hires without the award receive 0/20/40/60/100% by service; months 19-24 continue at 40%, declared reading. Hires already awarded receive the full level amount from day one; destination-company collective superminimi, if present, must be supplied by the employer. Monthly instalments are a declared reading."
     },
     {
       "id": "production_bonus_silk_finishing_legacy",
@@ -1855,16 +1858,17 @@
       "variant": "cotton_finishing_printers",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII p. 171-172; renewal art. 62 D p. 20"
       },
       "discriminant": "cotton_finishing_printers",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_finishing_printer]"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_finishing_printer]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_finishing_printer]"
       ],
-      "remediation": "Capitolo VIII, p. 171-172: FINIMENTO COTONIERO - Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
+      "remediation": "T 171-172/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
     },
     {
       "id": "sickness_cotton_machine_printers",
@@ -1872,16 +1876,17 @@
       "variant": "cotton_machine_printers",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII p. 171; renewal art. 62 D p. 20"
       },
       "discriminant": "cotton_machine_printers",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_machine_printer]"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_machine_printer]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_machine_printer]"
       ],
-      "remediation": "Capitolo VIII, p. 171: Stampatori a macchina receives two thirds for the first three sick days; role-selected waiting pay."
+      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
     },
     {
       "id": "sickness_cotton_spinning_assistants",
@@ -1889,16 +1894,17 @@
       "variant": "cotton_spinning_assistants",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII p. 171; renewal art. 62 D p. 20"
       },
       "discriminant": "cotton_spinning_assistants",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules_by_role",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_spinning_assistant]"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_waiting_pay[cotton_spinning_assistant]",
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_cotton_clauses_text.py::test_cotton_better_waiting_rate[second_ends0-second_expected0-cotton_spinning_assistant]"
       ],
-      "remediation": "Capitolo VIII, p. 171: Coadiutori di assistenti di filatura receives two thirds for the first three sick days; role-selected waiting pay."
+      "remediation": "T 171/R 20: better rate is EUR 213.83 for a first short illness and EUR 142.55 for days 1-3 of a second short illness at level 3; a long second illness pays EUR 213.82 for those days. Declared reading."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -2083,7 +2089,7 @@
       "variant": "silk_finishing_superspecialists",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII p. 172; renewal art. 62 D p. 20"
       },
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:sickness",
@@ -2091,9 +2097,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_waiting_days",
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_ends_after_day_180"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_sickness_continues_after_day_180"
       ],
-      "remediation": "Chapter VIII p. 172: \"dal 1° al 180° giorno\" net 100% of normal pay, insurer indemnity deducted for the stated silk specialist role."
+      "remediation": "T 172 and R 20: pay 100% net on days 1-180 and general operai 50% thereafter to the end of job protection; eight days in March give EUR 285.11 rather than EUR 0. Declared reading in favour of the worker."
     },
     {
       "id": "sickness_unattended_medical_check",
@@ -3934,7 +3940,7 @@
       "variant": "silk_finishing_superspecialists",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Art. 61 p. 77; Capitolo VIII p. 172"
       },
       "discriminant": "silk_finishing_superspecialists",
       "rule": "ccnl/tessile-smi:workplace_injury",
@@ -3942,9 +3948,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_injury_net_top_up",
-        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_injury_top_up_ends_after_day_180"
+        "tests/knowledge/ccnl_engine/absence/test_textile_smi_silk_specialist_text.py::test_specialist_injury_top_up_after_day_180"
       ],
-      "remediation": "Chapter VIII p. 172: \"malattia e infortunio\" insurer top-up to net 100% on absence days 1-180 for the stated silk specialist role."
+      "remediation": "T 172 and art. 61 T 77: employer targets 100% net through clinical recovery, including after day 180. Declared reading; INAIL EUR 580.23 already covers the March example so employer top-up is EUR 0 there."
     }
   ]
 }
