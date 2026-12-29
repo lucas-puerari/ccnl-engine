@@ -1113,9 +1113,11 @@
       "discriminant": "base_and_performance_only",
       "rule": "a) stipendio tabellare di cui all’allegata Tabella A;",
       "calculation": "pay_components",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 4, PDF p. 6, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_performance_text.py::test_tabular_only_until_university_awards_performance"
+      ],
+      "remediation": "Sequence arts. 4-5, PDF p. 6: only technologist tabellare plus performance from third-party receipts and specific statutory resources. The university sets both awards; the caller reports each bonus event, never an area accessory allowance. Current tabellare comes from 2026 B2 PDF p. 22."
     },
     {
       "id": "pension_fund_perseo_sirio",
@@ -1143,9 +1145,11 @@
       "discriminant": "organization_and_individual",
       "rule": "b) premi correlati alla performance organizzativa ed individuale.",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "University regulations and funding determine the amount; show the actual performance or third-party payment as a caller event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_performance_text.py::test_tabular_only_until_university_awards_performance"
+      ],
+      "remediation": "Sequence arts. 4-5, PDF p. 6: only technologist tabellare plus performance from third-party receipts and specific statutory resources. The university sets both awards; the caller reports each bonus event, never an area accessory allowance. Current tabellare comes from 2026 B2 PDF p. 22."
     },
     {
       "id": "performance_bonus_other_statutory_resources",
@@ -1158,9 +1162,11 @@
       "discriminant": "other_statutory_resources",
       "rule": "eventuali ulteriori risorse derivanti da specifiche disposizioni di legge.",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "University regulations and funding determine the amount; show the actual performance or third-party payment as a caller event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_performance_text.py::test_tabular_only_until_university_awards_performance"
+      ],
+      "remediation": "Sequence arts. 4-5, PDF p. 6: only technologist tabellare plus performance from third-party receipts and specific statutory resources. The university sets both awards; the caller reports each bonus event, never an area accessory allowance. Current tabellare comes from 2026 B2 PDF p. 22."
     },
     {
       "id": "performance_bonus_third_party_receipts",
@@ -1173,9 +1179,11 @@
       "discriminant": "third_party_receipts",
       "rule": "derivanti dall’applicazione dell’art. 43 della legge n. 449/1997",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "University regulations and funding determine the amount; show the actual performance or third-party payment as a caller event."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_performance_text.py::test_tabular_only_until_university_awards_performance"
+      ],
+      "remediation": "Sequence arts. 4-5, PDF p. 6: only technologist tabellare plus performance from third-party receipts and specific statutory resources. The university sets both awards; the caller reports each bonus event, never an area accessory allowance. Current tabellare comes from 2026 B2 PDF p. 22."
     },
     {
       "id": "professional_enrichment_outside_hours_cap",

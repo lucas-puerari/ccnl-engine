@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 34 su 128 |
+| **Clausole con risposta** | 38 su 128 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -27,7 +27,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 38 clausole, 24 calcolate"
+??? note "Paga base: 38 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 7 c. 1 | non ancora calcolata |
@@ -40,7 +40,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione durante la sospensione | Art. 27 c. 1 | non ancora calcolata |
     | Retribuzione durante la sospensione | Art. 27 c. 8 | non ancora calcolata |
     | Retribuzione durante la sospensione | Art. 27 cc. 7-9 | non ancora calcolata |
-    | Voci della retribuzione | Art. 4 | non ancora calcolata |
+    | Voci della retribuzione | Art. 4 | calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -52,12 +52,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 6 c. 5 b | non ancora calcolata |
     | Scatti di anzianità | Art. 6 cc. 1-2 | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 5 clausole, 0 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Premio di risultato | Art. 4 b, Art. 5 | non ancora calcolata |
-    | Premio di risultato | Art. 5 a | non ancora calcolata |
-    | Premio di risultato | Art. 5 b | non ancora calcolata |
+    | Premio di risultato | Art. 4 b, Art. 5 | calcolata |
+    | Premio di risultato | Art. 5 a | calcolata |
+    | Premio di risultato | Art. 5 b | calcolata |
     | Tredicesima | Art. 20 c. 9 | non ancora calcolata |
     | Tredicesima | Tabella A | non ancora calcolata |
 
