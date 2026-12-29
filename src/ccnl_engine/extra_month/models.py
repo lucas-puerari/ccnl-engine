@@ -31,11 +31,12 @@ import calendar
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
+from functools import lru_cache
 from typing import TYPE_CHECKING
 
 from ccnl_engine.compensation.models import AccrualComparison
 from ccnl_engine.extra_month.cumulated.rules import cumulated_rateos
-from ccnl_engine.extra_month.days import twenty_sixths, week_days
+from ccnl_engine.extra_month.days import absence_days, twenty_sixths, week_days
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -274,23 +275,26 @@ def _month_start(first: date) -> date:
     return first.replace(day=1)
 
 
+@lru_cache(maxsize=512)
 def _month_spans(
     window: AccrualWindow, ended_on: date | None
-) -> Iterator[tuple[date, date, int]]:
-    """Yield the employed span and the length of each month of ``window``.
+) -> tuple[tuple[date, date, int], ...]:
+    """Return the employed span and the length of each month of ``window``.
 
-    Yields:
+    Returns:
         ``(first day, last day, calendar days of the month)`` for the 12
         months; the last day precedes the first for a month not employed.
     """
+    spans: list[tuple[date, date, int]] = []
     last_day = window.end if ended_on is None else min(window.end, ended_on)
     year, month = window.nominal_start.year, window.nominal_start.month
     for _ in range(_MONTHS_PER_WINDOW):
         length = calendar.monthrange(year, month)[1]
         first = max(date(year, month, 1), window.start)
         last = min(date(year, month, length), last_day)
-        yield first, last, length
+        spans.append((first, last, length))
         year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return tuple(spans)
 
 
 def _month_days(
@@ -333,7 +337,7 @@ def _accruing_days(first: date, last: date, excluded: frozenset[date]) -> int:
     if last < first:
         return 0
     span = (last - first).days + 1
-    return span - sum(1 for d in excluded if first <= d <= last)
+    return span - len(excluded & absence_days(first, last)) if excluded else span
 
 
 DEFAULT_MONTH_ACCRUAL_RULE = MonthAccrualRule()

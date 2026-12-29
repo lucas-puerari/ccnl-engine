@@ -107,7 +107,15 @@ def compute(inputs: dict[str, Any], outputs: list[str]) -> dict[str, Decimal]:
     Returns:
         The value of each output, rounded to the cent.
     """
-    result = compute_result(inputs)
+    return values(compute_result(inputs), outputs)
+
+
+def values(result: PeriodResult, outputs: list[str]) -> dict[str, Decimal]:
+    """Return each output of a computed run.
+
+    Returns:
+        The value of each output, rounded to the cent.
+    """
     return {
         output: _READERS[READER_OF[output]](result).quantize(_CENT)
         for output in outputs
@@ -134,14 +142,14 @@ def rewrite(folder: Path, *, reason: str, today: date) -> list[str]:
         packet = json.loads(path.read_text(encoding="utf-8"))
         if packet["artifact"]["kind"] != "engine_provisional":
             continue
-        values = compute(packet["inputs"], [o["output"] for o in packet["outputs"]])
+        found = compute(packet["inputs"], [o["output"] for o in packet["outputs"]])
         moved = [
-            o for o in packet["outputs"] if Decimal(o["value"]) != values[o["output"]]
+            o for o in packet["outputs"] if Decimal(o["value"]) != found[o["output"]]
         ]
         if not moved:
             continue
         for output in moved:
-            output["value"] = str(values[output["output"]])
+            output["value"] = str(found[output["output"]])
         packet["review"].update(
             date=today.isoformat(),
             review_by=(today + timedelta(days=_REVIEW_DAYS)).isoformat(),
