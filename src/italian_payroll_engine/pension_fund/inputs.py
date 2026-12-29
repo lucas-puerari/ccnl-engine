@@ -68,7 +68,9 @@ class PensionFundEnrolment:
         seniority_to_fund: Whether the worker opted to convert the
             seniority increments into fund contributions, read only by a
             fund with a ``seniority_conversion`` (Previambiente art. 65
-            lett. A) bis): not unless stated.
+            lett. A) bis).  ``None``, not stated: not converted, unless the
+            fund makes it the rule for the worker's hiring (Elettrici: hired
+            from 2020, where ``False`` states the option for the increments).
         extra_deduction: The deduction above the annual cap the worker
             states for the tax year (D.Lgs. 252/2005 art. 8 c. 6: a worker
             first employed after its coming into force deducts, in the
@@ -104,7 +106,7 @@ class PensionFundEnrolment:
     young_member: bool | None = None
     support_contract: bool | None = None
     conventional_base: Decimal | None = None
-    seniority_to_fund: bool = False
+    seniority_to_fund: bool | None = None
     seniority_converted_on: date | None = None
     extra_deduction: Decimal | None = None
     enrolled_on: date | None = None
@@ -150,14 +152,9 @@ class PensionFundEnrolment:
             minimum=_ZERO,
             optional=True,
         )
-        for name in ("young_member", "support_contract"):
+        for name in ("young_member", "support_contract", "seniority_to_fund"):
             if (value := getattr(self, name)) is not None:
                 require_bool(value, f"{owner}.{name}", feature=PENSION_FEATURE)
-        require_bool(
-            self.seniority_to_fund,
-            f"{owner}.seniority_to_fund",
-            feature=PENSION_FEATURE,
-        )
         if self.seniority_converted_on is not None:
             require_date(
                 self.seniority_converted_on,

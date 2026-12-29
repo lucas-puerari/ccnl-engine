@@ -1984,11 +1984,13 @@
         "section": "Art.46"
       },
       "discriminant": "annual_level_table",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_contribution/annual_level_table per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.employer_funds",
+      "calculation": "pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_elettrico_funds_text.py::test_each_level_has_its_amount[BS-19.18]"
+      ],
+      "remediation": "Recheck the amounts at the next renewal."
     },
     {
       "id": "pension_contribution_appendix_121_percent",
@@ -2089,11 +2091,13 @@
         "section": "Art.46"
       },
       "discriminant": "base_20_monthly",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_contribution/base_20_monthly per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.employer_funds",
+      "calculation": "pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_elettrico_funds_text.py::test_the_fixed_amount_of_2025[fopen]"
+      ],
+      "remediation": "Recheck the amounts at the next renewal."
     },
     {
       "id": "pension_contribution_post_2020_yearly",
@@ -2104,11 +2108,13 @@
         "section": "Art.46"
       },
       "discriminant": "post_2020_yearly",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_contribution/post_2020_yearly per Art.46, including eligibility and amount; collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.employer_funds",
+      "calculation": "pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_elettrico_funds_text.py::test_hired_in_2022_four_years_to_the_fund"
+      ],
+      "remediation": "Recheck the amounts at the next renewal."
     },
     {
       "id": "pension_contribution_seniority_substitute",
@@ -2119,11 +2125,13 @@
         "section": "Art. 39"
       },
       "discriminant": "seniority_substitute",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension accrual option by hiring cohort."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.employer_funds",
+      "calculation": "pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_elettrico_funds_text.py::test_hired_before_2020_adds_four_years_at_most[2027]"
+      ],
+      "remediation": "Recheck the amounts at the next renewal."
     },
     {
       "id": "pension_contribution_years_2026_2027",
@@ -2134,11 +2142,14 @@
         "section": "Art. 38"
       },
       "discriminant": "years_2026_2027",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add EUR 3 / EUR 4 employer monthly contributions over 14 months."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.employer_funds",
+      "calculation": "pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_elettrico_funds_text.py::test_the_fixed_amount_by_year[2026]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_elettrico_funds_text.py::test_the_fixed_amount_by_year[2027]"
+      ],
+      "remediation": "Recheck the amounts at the next renewal."
     },
     {
       "id": "probation_fixed_term",
@@ -2239,11 +2250,13 @@
         "section": "Art. 39"
       },
       "discriminant": "post_2020_opt_in",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Honor opt-in/out between increments and pension contribution."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#parameters.employer_funds",
+      "calculation": "pension_fund_contribution",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_elettrico_funds_text.py::test_the_option_for_the_increments_keeps_them_in_the_pay"
+      ],
+      "remediation": "Recheck the amounts at the next renewal."
     },
     {
       "id": "shift_allowance_appendix_rotating_four_percent",

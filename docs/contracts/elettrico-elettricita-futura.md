@@ -8,8 +8,8 @@
 | **Codice CNEL** | K051 |
 | **Ultimo rinnovo** | 11 febbraio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 5 su 246 |
-| **Ultimo controllo** | 24 dicembre 2026 |
+| **Clausole con risposta** | 11 su 246 |
+| **Ultimo controllo** | 29 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -112,12 +112,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Arts.14-15 | non ancora calcolata |
     | Minimo tabellare | Arts.34-38 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 6 clausole, 2 calcolate"
+??? note "Scatti e premi di anzianità: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Art. 16 | non ancora calcolata |
+    | Scatti di anzianità | Art. 39 | calcolata |
     | Scatti di anzianità (2 clausole) | Art. 39 | calcolata, lettura da confermare |
-    | Scatti di anzianità | Art. 39 | non ancora calcolata |
     | Scatti di anzianità | Arts.38-39 | non ancora calcolata |
     | Scatti di anzianità | Arts.39-41 | non ancora calcolata |
 
@@ -240,16 +240,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Vitto e alloggio | Art. 16 | non ancora calcolata |
     | Vitto e alloggio | Art. 43 | non ancora calcolata |
 
-??? note "Fondi, previdenza e welfare: 19 clausole, 0 calcolate"
+??? note "Fondi, previdenza e welfare: 19 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assicurazione sulla vita | Art.51 | non ancora calcolata |
     | Assicurazione sulla vita | Arts.50-51 | non ancora calcolata |
     | Assicurazione sulla vita | Lettera polizza 2017 | non ancora calcolata |
-    | Contributi alla previdenza complementare | Art. 38 | non ancora calcolata |
-    | Contributi alla previdenza complementare | Art. 39 | non ancora calcolata |
+    | Contributi alla previdenza complementare | Art. 38 | calcolata |
+    | Contributi alla previdenza complementare | Art. 39 | calcolata |
     | Contributi alla previdenza complementare | Art.38 protocol | non ancora calcolata |
-    | Contributi alla previdenza complementare (7 clausole) | Art.46 | non ancora calcolata |
+    | Contributi alla previdenza complementare (3 clausole) | Art.46 | calcolata |
+    | Contributi alla previdenza complementare (4 clausole) | Art.46 | non ancora calcolata |
     | Contributi alla previdenza complementare | Arts.39-41 | non ancora calcolata |
     | Contributo sanitario | Art. 38 | non ancora calcolata |
     | Contributo sanitario | Art.38 protocol | non ancora calcolata |

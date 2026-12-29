@@ -40,6 +40,7 @@ from italian_payroll_engine.pension_fund.enrolment.fee.services import (
     fee_inputs,
     with_fee,
 )
+from italian_payroll_engine.pension_fund.enrolment.fixed.services import fixed_share
 from italian_payroll_engine.pension_fund.enrolment.rules import check_tfr_only
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.pension_fund.rules import (
@@ -76,7 +77,8 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
     share of the month the run pays (:func:`paid_share`).  A worker who
     converted the seniority increments adds their amount, whole, to the
     fixed amount of an enrolled worker; one who confers the TFR alone owes
-    no contribution of either side and no fixed amount (``tfr_only``).
+    no contribution of either side and no fixed amount (``tfr_only``), save
+    the increments a fund converts by rule (``hired_from``).
 
     Args:
         ctx: Context of the run.
@@ -111,14 +113,16 @@ def pension_terms(ctx: RunContext, event_pay: Decimal) -> PensionFundTerms | Non
         terms = _paid_part(terms, paid_share(ctx, event_pay))
     terms = beside_compulsory(ctx, with_fee(ctx, enrolment, terms))
     converted = converted_seniority(ctx)
-    if converted:
-        terms = replace(terms, enrolled_monthly=terms.enrolled_monthly + converted)
     if not enrolment.tfr_only:
-        return terms
+        fixed = terms.enrolled_monthly + converted
+        return replace(terms, enrolled_monthly=fixed_share(ctx, terms.fund, fixed))
+    rule = terms.fund.seniority_conversion
+    by_rule = rule is not None and rule.hired_from is not None
+    fixed = fixed_share(ctx, terms.fund, converted) if by_rule else _ZERO
     return replace(
         terms,
         employer_rate=_ZERO,
-        enrolled_monthly=_ZERO,
+        enrolled_monthly=fixed,
         young_member_unknown=False,
         pre_1996_unknown=False,
         erc_unknown=False,
