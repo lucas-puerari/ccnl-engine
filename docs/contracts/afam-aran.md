@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 63 su 70 |
+| **Clausole con risposta** | 64 su 70 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -129,10 +129,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Part-time | Art. 42 | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Multa disciplinare | Art. 101(3) | non ancora calcolata |
+    | Multa disciplinare | Art. 101(3) | calcolata |
 
 ??? note "Fine del rapporto e TFR: 4 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

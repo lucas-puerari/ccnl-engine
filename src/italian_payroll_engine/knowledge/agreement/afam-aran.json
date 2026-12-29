@@ -6149,7 +6149,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "8f9e86b26c933e4a11a0884f9f463d604b2b94fa5640c4ee2d37307a2b64a7e5",
+    "source_hash": "895af2da38897bbe7876b029b801188fd727e661c17671ff281b0b35492b7608",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6915,7 +6915,32 @@
           }
         ]
       }
-    }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "DOCENTE_PRIMA_FASCIA"
+        ],
+        "hours": "4",
+        "derived_annual_hours": "324",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2016-2018",
+              "title": "CCNL Istruzione e Ricerca 2016-2018",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/02/CCNL-Istruzione-e-Ricerca-del-19_4_2018-firmato-SNALS-il-06_9_2018.pdf",
+              "sha256": "01412bd8eb7ce17d029392c4aee131609c8379b9cbe50c1ffe53d9c3e4846cfc"
+            },
+            "page": "128",
+            "section": "Art. 101 c. 3",
+            "quote": "multa di importo pari a quattro ore di retribuzione"
+          },
+          "transformation": "For the fine only, divide monthly pay by 324 annual teaching hours / 12, pursuant to CCNL AFAM 4 August 2010 art. 12 p. 8. This does not set an hourly divisor for other pay."
+        }
+      }
+    ]
   },
   "verification": {
     "readiness": "draft",
