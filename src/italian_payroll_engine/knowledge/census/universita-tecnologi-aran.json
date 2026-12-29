@@ -956,15 +956,17 @@
       "institute": "short_leave",
       "variant": "unrecovered",
       "source": {
-        "document_id": "ccnl-universita-2006-2009",
-        "section": "Art. 34 c. 3"
+        "document_id": "ccnl-istruzione-ricerca-2019-2021",
+        "section": "Art. 100 c. 3"
       },
       "discriminant": "unrecovered",
-      "rule": "la retribuzione viene proporzionalmente decurtata.",
+      "rule": "in caso di mancato recupero, si determina la proporzionale decurtazione della retribuzione.",
       "calculation": "short_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 34 c. 3, PDF p. 27, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_tecnologi_unrecovered_text.py::test_two_unrecovered_hours_reduce_tabellare"
+      ],
+      "remediation": "2024 art. 100(3), PDF p. 119 expressly abrogates older art. 34; two unrecovered hours cost EUR 36.90 at the sequence March 2026 entry tabellare 2,878.15 / 156."
     },
     {
       "id": "sickness_extended_unpaid",
@@ -1097,9 +1099,11 @@
       "discriminant": "short",
       "rule": "le relative trattenute sulle retribuzioni sono limitate alla effettiva durata della astensione dal lavoro.",
       "calculation": "strike_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 17, PDF p. 14, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_strike_text.py::test_two_strike_hours_deduct_only_the_hours"
+      ],
+      "remediation": "2008 art. 17 PDF p. 14: a short strike withholds only the actual hours; two hours at 2,878.15 / 156 = EUR 36.90; no university-area premium."
     },
     {
       "id": "study_leave_paid_hours",
