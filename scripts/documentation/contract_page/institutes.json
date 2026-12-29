@@ -5,7 +5,7 @@
   },
   "abolished_holidays": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Festività soppresse"
   },
   "absence": {
     "topic": "Ferie, permessi e congedi",
@@ -289,7 +289,7 @@
   },
   "bilateral_alternative": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Alternativa al fondo bilaterale"
   },
   "bilateral_contribution": {
     "topic": "Fondi, previdenza e welfare",
@@ -305,11 +305,11 @@
   },
   "bilateral_funds": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Fondi bilaterali"
   },
   "bilateral_income_support": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Sostegno al reddito bilaterale"
   },
   "bilateral_welfare": {
     "topic": "Fondi, previdenza e welfare",
@@ -509,7 +509,7 @@
   },
   "childcare_breaks": {
     "topic": "Maternità, paternità e famiglia",
-    "label": "Voce del contratto"
+    "label": "Pause per cura dei figli"
   },
   "childcare_leave": {
     "topic": "Maternità, paternità e famiglia",
@@ -761,7 +761,7 @@
   },
   "damage_withholding": {
     "topic": "Trattenute, sindacato e sanzioni",
-    "label": "Voce del contratto"
+    "label": "Trattenuta per danni"
   },
   "damages": {
     "topic": "Altro",
@@ -849,7 +849,7 @@
   },
   "disciplinary_reinstatement": {
     "topic": "Trattenute, sindacato e sanzioni",
-    "label": "Voce del contratto"
+    "label": "Reintegro dopo sanzione"
   },
   "disciplinary_suspension": {
     "topic": "Trattenute, sindacato e sanzioni",
@@ -857,7 +857,7 @@
   },
   "disciplinary_withholding": {
     "topic": "Trattenute, sindacato e sanzioni",
-    "label": "Voce del contratto"
+    "label": "Trattenuta disciplinare"
   },
   "discipline_deduction": {
     "topic": "Trattenute, sindacato e sanzioni",
@@ -897,7 +897,7 @@
   },
   "downtime": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sospensione del lavoro"
   },
   "dpi_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -953,15 +953,15 @@
   },
   "effective_date": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Data di decorrenza"
   },
   "elastic_clause": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Clausola elastica"
   },
   "elastic_clauses": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Clausole elastiche"
   },
   "elastic_hours": {
     "topic": "Orario, straordinari e turni",
@@ -1041,7 +1041,7 @@
   },
   "ep_position": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Indennità di posizione"
   },
   "ep_result": {
     "topic": "Altro",
@@ -1053,7 +1053,7 @@
   },
   "eq_position": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Indennità di posizione"
   },
   "eq_result": {
     "topic": "Altro",
@@ -1069,7 +1069,7 @@
   },
   "erc": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Elemento retributivo contrattuale"
   },
   "evening_work": {
     "topic": "Altro",
@@ -1077,11 +1077,11 @@
   },
   "evr": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Elemento variabile della retribuzione"
   },
   "ex_holidays": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Ex festività"
   },
   "exam_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1093,7 +1093,7 @@
   },
   "exclusivity": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Esclusività"
   },
   "exclusivity_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1229,7 +1229,7 @@
   },
   "flexibility": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Flessibilità oraria"
   },
   "flexibility_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1241,7 +1241,7 @@
   },
   "flexibility_discomfort": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Disagio da flessibilità"
   },
   "flexibility_hour_tiers": {
     "topic": "Altro",
@@ -1249,7 +1249,7 @@
   },
   "flexibility_timely": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Preavviso per flessibilità"
   },
   "flexible_clause_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1277,19 +1277,19 @@
   },
   "fnape_regional_rates": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Aliquote regionali del fondo"
   },
   "foc_grant": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Contributo del fondo"
   },
   "foc_support": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sostegno del fondo"
   },
   "force_majeure": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Forza maggiore"
   },
   "foreign_language_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1329,7 +1329,7 @@
   },
   "guaranteed_employment": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Garanzia occupazionale"
   },
   "guard_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1337,7 +1337,7 @@
   },
   "hardship": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Disagio lavorativo"
   },
   "hardship_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1345,7 +1345,7 @@
   },
   "hardship_location": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Disagio della sede"
   },
   "harmful_work": {
     "topic": "Altro",
@@ -1421,7 +1421,7 @@
   },
   "healthcare_contributions": {
     "topic": "Fondi, previdenza e welfare",
-    "label": "Voce del contratto"
+    "label": "Contributi sanitari"
   },
   "healthcare_fund": {
     "topic": "Fondi, previdenza e welfare",
@@ -1437,7 +1437,7 @@
   },
   "higher_duties": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Mansioni superiori"
   },
   "holiday_bonus": {
     "topic": "Domeniche e festività",
@@ -1481,11 +1481,11 @@
   },
   "homework": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Lavoro a domicilio"
   },
   "homeworking_expenses": {
     "topic": "Indennità, trasferte e rimborsi",
-    "label": "Voce del contratto"
+    "label": "Spese di lavoro a domicilio"
   },
   "hotel_injury": {
     "topic": "Malattia e infortunio",
@@ -1513,7 +1513,7 @@
   },
   "housing": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Alloggio"
   },
   "housing_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1521,7 +1521,7 @@
   },
   "housing_support": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sostegno per l'alloggio"
   },
   "hygiene_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1541,11 +1541,11 @@
   },
   "income_support": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sostegno al reddito"
   },
   "inconvenient_workplace": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sede disagiata"
   },
   "individual_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1605,7 +1605,7 @@
   },
   "integrative_treatment": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Trattamento integrativo"
   },
   "interest_late_pay": {
     "topic": "Paga base",
@@ -1613,11 +1613,11 @@
   },
   "interim_assignment": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Incarico temporaneo"
   },
   "intermittent_availability": {
     "topic": "Part-time e contratti a termine",
-    "label": "Voce del contratto"
+    "label": "Disponibilità intermittente"
   },
   "intermittent_work": {
     "topic": "Part-time e contratti a termine",
@@ -1637,27 +1637,27 @@
   },
   "interruption_wages": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Paga per interruzione"
   },
   "interruptions": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Interruzioni di lavoro"
   },
   "intramural_proceeds": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Compensi intramurari"
   },
   "intramural_support": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sostegno attività intramuraria"
   },
   "invention_compensation": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Compenso per invenzione"
   },
   "inventory_deductions": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Trattenute di inventario"
   },
   "irpef": {
     "topic": "Contributi e imposte",
@@ -1665,11 +1665,11 @@
   },
   "job_protection": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Tutela del posto"
   },
   "job_sharing": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Lavoro ripartito"
   },
   "job_sharing_pay": {
     "topic": "Paga base",
@@ -1681,7 +1681,7 @@
   },
   "judicial_police": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Polizia giudiziaria"
   },
   "judicial_police_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1713,11 +1713,11 @@
   },
   "late_wages": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Stipendi in ritardo"
   },
   "late_wages_interest": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Interessi sugli stipendi arretrati"
   },
   "laundry_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1801,11 +1801,11 @@
   },
   "licence_loss": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Perdita della patente"
   },
   "licence_renewal": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Rinnovo della patente"
   },
   "license_reimbursement": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1941,7 +1941,7 @@
   },
   "mileage": {
     "topic": "Indennità, trasferte e rimborsi",
-    "label": "Voce del contratto"
+    "label": "Rimborso chilometrico"
   },
   "mileage_reimbursement": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -1953,7 +1953,7 @@
   },
   "military_callup": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Richiamo alle armi"
   },
   "military_leave": {
     "topic": "Ferie, permessi e congedi",
@@ -1961,7 +1961,7 @@
   },
   "military_recall": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Richiamo militare"
   },
   "military_recall_pay": {
     "topic": "Paga base",
@@ -2001,7 +2001,7 @@
   },
   "mixed_duties": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Mansioni miste"
   },
   "mobility_incentive": {
     "topic": "Altro",
@@ -2097,7 +2097,7 @@
   },
   "nursing_breaks": {
     "topic": "Maternità, paternità e famiglia",
-    "label": "Voce del contratto"
+    "label": "Pause per allattamento"
   },
   "nursing_leave": {
     "topic": "Maternità, paternità e famiglia",
@@ -2105,7 +2105,7 @@
   },
   "nursing_rests": {
     "topic": "Maternità, paternità e famiglia",
-    "label": "Voce del contratto"
+    "label": "Riposi per allattamento"
   },
   "occupation_incentive_contribution": {
     "topic": "Contributi e imposte",
@@ -2133,7 +2133,7 @@
   },
   "office_holidays": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Festività in ufficio"
   },
   "office_late_pay_interest": {
     "topic": "Paga base",
@@ -2153,7 +2153,7 @@
   },
   "office_outside_zone": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Servizio fuori zona"
   },
   "office_overtime": {
     "topic": "Orario, straordinari e turni",
@@ -2193,7 +2193,7 @@
   },
   "on_call": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Reperibilità"
   },
   "on_call_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2229,7 +2229,7 @@
   },
   "organizational_position": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Posizione organizzativa"
   },
   "otd_longevity_element": {
     "topic": "Scatti e premi di anzianità",
@@ -2237,7 +2237,7 @@
   },
   "outside_zone": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Fuori zona"
   },
   "outsourced_hotel_cleaning_pay": {
     "topic": "Paga base",
@@ -2429,7 +2429,7 @@
   },
   "park_guard": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Custodia del parco"
   },
   "part_time": {
     "topic": "Altro",
@@ -2453,7 +2453,7 @@
   },
   "parttime_elastic_2020": {
     "topic": "Part-time e contratti a termine",
-    "label": "Voce del contratto"
+    "label": "Flessibilità del tempo parziale"
   },
   "parttime_supplementary_2020": {
     "topic": "Part-time e contratti a termine",
@@ -2501,7 +2501,7 @@
   },
   "payroll_deductions": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Trattenute in busta paga"
   },
   "penitentiary_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2557,11 +2557,11 @@
   },
   "personal_withholdings": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Trattenute personali"
   },
   "piecework": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Lavoro a cottimo"
   },
   "police_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2569,7 +2569,7 @@
   },
   "police_function": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Funzioni di polizia"
   },
   "police_judicial_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2577,11 +2577,11 @@
   },
   "polling_duty": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Servizio al seggio"
   },
   "position": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Posizione"
   },
   "position_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2601,7 +2601,7 @@
   },
   "position_safeguard": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Tutela della posizione"
   },
   "pre_retirement": {
     "topic": "Fine del rapporto e TFR",
@@ -2657,7 +2657,7 @@
   },
   "prevedi_initial_fees": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Quote iniziali Prevedi"
   },
   "prevedi_mutual_contribution": {
     "topic": "Contributi e imposte",
@@ -2669,7 +2669,7 @@
   },
   "prevedi_voluntary_contributions": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Contributi volontari Prevedi"
   },
   "preventive_health_screening": {
     "topic": "Altro",
@@ -2777,7 +2777,7 @@
   },
   "quadri_protection": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Tutele per i quadri"
   },
   "quadro_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2817,15 +2817,15 @@
   },
   "radiation_risk": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Rischio radiazioni"
   },
   "radiological_risk": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Rischio radiologico"
   },
   "radiology_risk": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Rischio radiologico"
   },
   "rail_site_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2833,7 +2833,7 @@
   },
   "rail_team_leader": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Caposquadra ferroviario"
   },
   "recovery_hours": {
     "topic": "Orario, straordinari e turni",
@@ -2853,7 +2853,7 @@
   },
   "regional_allowances": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Indennità regionali"
   },
   "regional_transfer_contributions": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2861,7 +2861,7 @@
   },
   "regional_variation": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Variazione regionale"
   },
   "rehabilitation_leave": {
     "topic": "Ferie, permessi e congedi",
@@ -2877,7 +2877,7 @@
   },
   "reimbursements": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Rimborsi"
   },
   "reinsertion_other_pay": {
     "topic": "Paga base",
@@ -2889,19 +2889,19 @@
   },
   "reinstatement_backpay": {
     "topic": "Fine del rapporto e TFR",
-    "label": "Voce del contratto"
+    "label": "Arretrati dopo reintegro"
   },
   "reinstatement_compensation": {
     "topic": "Fine del rapporto e TFR",
-    "label": "Voce del contratto"
+    "label": "Indennizzo dopo reintegro"
   },
   "reinstatement_settlement": {
     "topic": "Fine del rapporto e TFR",
-    "label": "Voce del contratto"
+    "label": "Accordo sul reintegro"
   },
   "relocation": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Trasferimento di sede"
   },
   "relocation_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2909,7 +2909,7 @@
   },
   "remote_site_lodging": {
     "topic": "Indennità, trasferte e rimborsi",
-    "label": "Voce del contratto"
+    "label": "Alloggio in sede isolata"
   },
   "remote_work": {
     "topic": "Altro",
@@ -2921,7 +2921,7 @@
   },
   "reperibility": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Reperibilità"
   },
   "research_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -2945,7 +2945,7 @@
   },
   "researcher_ivp": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Indennità del ricercatore"
   },
   "researcher_progression": {
     "topic": "Altro",
@@ -3097,11 +3097,11 @@
   },
   "schedule_flexibility": {
     "topic": "Orario, straordinari e turni",
-    "label": "Voce del contratto"
+    "label": "Flessibilità dell'orario"
   },
   "scholarship": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Borsa di studio"
   },
   "school_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3169,11 +3169,11 @@
   },
   "secretary_fees": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Compensi di segreteria"
   },
   "secretary_shared_office": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Segreteria condivisa"
   },
   "sector_element": {
     "topic": "Altro",
@@ -3301,7 +3301,7 @@
   },
   "snow_removal": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sgombero neve"
   },
   "social_contributions": {
     "topic": "Altro",
@@ -3337,7 +3337,7 @@
   },
   "somma_esente": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Somma esente"
   },
   "special_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3345,7 +3345,7 @@
   },
   "special_allowances": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Indennità speciali"
   },
   "special_bonus": {
     "topic": "Tredicesima, quattordicesima e premi",
@@ -3361,7 +3361,7 @@
   },
   "special_responsibility": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Responsabilità speciale"
   },
   "special_supplement": {
     "topic": "Altro",
@@ -3381,7 +3381,7 @@
   },
   "specificity": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Specificità"
   },
   "specificity_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3393,11 +3393,11 @@
   },
   "standby": {
     "topic": "Orario, straordinari e turni",
-    "label": "Voce del contratto"
+    "label": "Reperibilità"
   },
   "steel": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Lavoro nell'acciaio"
   },
   "stoppage_pay": {
     "topic": "Paga base",
@@ -3417,7 +3417,7 @@
   },
   "sub_sector": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Sottosettore"
   },
   "subsistence_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3445,7 +3445,7 @@
   },
   "superminimum": {
     "topic": "Paga base",
-    "label": "Voce del contratto"
+    "label": "Superminimo"
   },
   "supervisory_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3541,7 +3541,7 @@
   },
   "team_leader": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Caposquadra"
   },
   "technical_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3553,19 +3553,19 @@
   },
   "telework": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Telelavoro"
   },
   "telework_cost": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Costo del telelavoro"
   },
   "telework_costs": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Costi del telelavoro"
   },
   "telework_equipment": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Attrezzatura per telelavoro"
   },
   "telework_expense_2020": {
     "topic": "Altro",
@@ -3573,7 +3573,7 @@
   },
   "telework_expenses": {
     "topic": "Indennità, trasferte e rimborsi",
-    "label": "Voce del contratto"
+    "label": "Spese di telelavoro"
   },
   "telework_same_pay_and_onsite_2020": {
     "topic": "Paga base",
@@ -3589,7 +3589,7 @@
   },
   "temporary_assignment": {
     "topic": "Part-time e contratti a termine",
-    "label": "Voce del contratto"
+    "label": "Incarico temporaneo"
   },
   "temporary_work": {
     "topic": "Part-time e contratti a termine",
@@ -3657,11 +3657,11 @@
   },
   "territorial_allowances": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Indennità territoriali"
   },
   "territorial_mobility": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Mobilità territoriale"
   },
   "territorial_supplement": {
     "topic": "Altro",
@@ -3709,7 +3709,7 @@
   },
   "traffic_fines": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Multe stradali"
   },
   "trained_worker_adaptation": {
     "topic": "Altro",
@@ -3817,7 +3817,7 @@
   },
   "trattamento_integrativo": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Trattamento integrativo"
   },
   "travel": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3869,11 +3869,11 @@
   },
   "ulteriore_detrazione_lavoro": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Detrazione aggiuntiva da lavoro"
   },
   "una_tantum": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Somma una tantum"
   },
   "underground_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -3885,11 +3885,11 @@
   },
   "uniform": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Uniforme"
   },
   "uniform_cost_share": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Quota per uniforme"
   },
   "union_assembly": {
     "topic": "Trattenute, sindacato e sanzioni",
@@ -4061,7 +4061,7 @@
   },
   "vehicle_damage": {
     "topic": "Trattenute, sindacato e sanzioni",
-    "label": "Voce del contratto"
+    "label": "Danno al veicolo"
   },
   "vehicle_reimbursement": {
     "topic": "Indennità, trasferte e rimborsi",
@@ -4213,7 +4213,7 @@
   },
   "witness_expenses": {
     "topic": "Indennità, trasferte e rimborsi",
-    "label": "Voce del contratto"
+    "label": "Spese per testimonianza"
   },
   "work_clothes": {
     "topic": "Altro",
@@ -4277,11 +4277,11 @@
   },
   "workplace_interruption": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Interruzione sul lavoro"
   },
   "workplace_rescue": {
     "topic": "Altro",
-    "label": "Voce del contratto"
+    "label": "Soccorso sul lavoro"
   },
   "zone_allowance": {
     "topic": "Indennità, trasferte e rimborsi",
