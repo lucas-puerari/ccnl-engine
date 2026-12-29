@@ -6,7 +6,7 @@
 | Lavoratori | 6.427 |
 |---|---|
 | **Codice CNEL** | G211 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 23 gennaio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 10 su 71 |
 | **Ultimo controllo** | 23 dicembre 2026 |

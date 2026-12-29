@@ -17,6 +17,7 @@
       "Fisascat-CISL",
       "Uiltucs-UIL"
     ],
+    "agreement_date": "2026-12-04",
     "sources": [
       {
         "document_id": "confprofessioni-eu-wp-content-uploads-2025-11-ccnl-studi-2024-integrale-definiti",
@@ -4213,7 +4214,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "310747c0a4d188cc15f00d9d007c7f3e3af3d88aa802a6de82d90ca0ad2d9b5a",
+    "source_hash": "51696cd2eb2c53347f8999815c24dbb1a3c4070a56eb441390d6a90acae664f0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

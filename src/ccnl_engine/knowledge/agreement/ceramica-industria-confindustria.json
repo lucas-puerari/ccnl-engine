@@ -19,6 +19,7 @@
       "FEMCA-CISL",
       "UILTEC-UIL"
     ],
+    "agreement_date": "2024-07-22",
     "sources": [
       {
         "document_id": "filctemcgil-it-images-download-contratti-ceramica_piastrelle-240722_ceramiche_ri",
@@ -3041,7 +3042,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "694eb3c35a7aab5d2c099312b34309a022b8a40d2a61606b5f83a30da8389bb1",
+    "source_hash": "33410b12fe2a2b1ff6c59544cc6d9986fba68a8d6d101ef16ca2b819fa00680d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

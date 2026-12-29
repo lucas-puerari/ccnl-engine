@@ -6,7 +6,7 @@
 | Lavoratori | 22.667 |
 |---|---|
 | **Codice CNEL** | F041 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 10 luglio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 22 su 149 |
 | **Ultimo controllo** | 23 dicembre 2026 |

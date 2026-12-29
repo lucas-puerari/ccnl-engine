@@ -20,6 +20,7 @@
       "Filca-Cisl",
       "Feneal-Uil"
     ],
+    "agreement_date": "2025-02-21",
     "sources": [
       {
         "document_id": "ance-it-wp-content-uploads-allegati-tabella_nuovi_minimi_orari-_ccnl_2025-pdf",
@@ -5647,7 +5648,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "af3a384fed2770c49013dd86ec444b790aeae314f9b0956ce71f8c5b47adc909",
+    "source_hash": "92d43b265c9114f72983f4cf6a5ccf223b6d92585ba4e2c7c911f962d2c018b0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

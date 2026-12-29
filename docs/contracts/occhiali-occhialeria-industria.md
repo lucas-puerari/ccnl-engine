@@ -6,7 +6,7 @@
 | Lavoratori | 20.640 |
 |---|---|
 | **Codice CNEL** | D271 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 30 gennaio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 9 su 59 |
 | **Ultimo controllo** | 23 dicembre 2026 |

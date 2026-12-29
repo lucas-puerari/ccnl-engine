@@ -22,6 +22,7 @@
       "FLAEI-CISL",
       "UILTEC-UIL"
     ],
+    "agreement_date": "2025-02-11",
     "sources": [
       {
         "document_id": "contratticcnl-it-elettrico-tabelle-retributive",
@@ -3605,7 +3606,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
-    "source_hash": "07d12843cca58407fbfbe8b9b13fcf21067e49a4e68a6aba6dd9b660fea62f27",
+    "source_hash": "f314019184d016480346fa8138728f15895882a505e7a850e1dc361468ec3567",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

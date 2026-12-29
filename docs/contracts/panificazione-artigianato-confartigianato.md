@@ -6,7 +6,7 @@
 | Lavoratori | 116.360 |
 |---|---|
 | **Codice CNEL** | E015 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | da leggere |
 | **Ultimo controllo** | 23 dicembre 2026 |

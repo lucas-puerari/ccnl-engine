@@ -6,7 +6,7 @@
 | Lavoratori | 368.373 |
 |---|---|
 | **Codice CNEL** | K511 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 8 giugno 2021 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 78 su 81 |
 | **Ultimo controllo** | 25 dicembre 2026 |

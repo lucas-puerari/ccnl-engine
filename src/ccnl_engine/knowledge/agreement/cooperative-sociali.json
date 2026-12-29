@@ -21,6 +21,7 @@
       "CISL-FPS",
       "UIL-FPL"
     ],
+    "agreement_date": "2024-01-26",
     "sources": [
       {
         "document_id": "ccnl-cooperative-sociali-2023-2025-legacoop",
@@ -7387,7 +7388,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf",
-    "source_hash": "506a4b7746903c88617ab69828c7e1e1f0e3c1233957ff7ed5721c30f997ceab",
+    "source_hash": "55dee65e6b9cf0c61db190bcb958002deede9e9e8c42c1b4ff04a45218ad254a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

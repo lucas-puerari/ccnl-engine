@@ -6,7 +6,7 @@
 | Lavoratori | 13.145 |
 |---|---|
 | **Codice CNEL** | C016 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 17 giugno 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 24 su 225 |
 | **Ultimo controllo** | 23 dicembre 2026 |

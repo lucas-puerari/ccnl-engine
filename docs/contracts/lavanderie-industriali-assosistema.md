@@ -6,7 +6,7 @@
 | Lavoratori | 13.251 |
 |---|---|
 | **Codice CNEL** | D0L1 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 19 maggio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 12 su 179 |
 | **Ultimo controllo** | 23 dicembre 2026 |

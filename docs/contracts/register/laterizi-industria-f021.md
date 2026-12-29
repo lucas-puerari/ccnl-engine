@@ -6,7 +6,7 @@
 | **Settore** | industria |
 | **Famiglia** | `materiali-estrattive` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2022-05-31 |
+| **Ultimo rinnovo** | 2025-10-31 |
 | **Lavoratori** | 16.535 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2022-05-31 |
+| **Ultimo rinnovo** | 2025-10-31 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2028-07-01 |
 

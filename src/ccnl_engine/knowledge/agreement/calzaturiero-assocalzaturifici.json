@@ -17,6 +17,7 @@
       "FEMCA-CISL",
       "UILTEC-UIL"
     ],
+    "agreement_date": "2024-07-17",
     "sources": [
       {
         "document_id": "consulenza-it-contenuti-news-news-9409-calzaturieri-industria-e-minimi-retributi",
@@ -2062,7 +2063,7 @@
     "effective_from": "2024-08-01",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
-    "source_hash": "821254f8bd0f1ee29056f1244144e1f926dc3c1d6a3f4a72139a4404d85fce56",
+    "source_hash": "fcd7c456a2035e87303f43cbaa4eb908a251d58530c1ea378c55edb9cf4454cc",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

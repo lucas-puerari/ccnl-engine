@@ -6,7 +6,7 @@
 | Lavoratori | 19.318 |
 |---|---|
 | **Codice CNEL** | B101 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 7 marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 9 su 147 |
 | **Ultimo controllo** | 23 dicembre 2026 |

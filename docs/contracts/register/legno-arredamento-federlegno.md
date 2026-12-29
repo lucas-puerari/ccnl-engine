@@ -6,7 +6,7 @@
 | **Settore** | industria |
 | **Famiglia** | `legno-arredamento` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2023-06-20 |
+| **Ultimo rinnovo** | 2026-09-03 |
 | **Lavoratori** | 112.376 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -49,7 +49,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2023-06-20 |
+| **Ultimo rinnovo** | 2026-09-03 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2027-01-01 |
 

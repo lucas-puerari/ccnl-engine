@@ -23,6 +23,7 @@
       "Fistel-CISL",
       "Uilcom-UIL"
     ],
+    "agreement_date": "2025-04-08",
     "sources": [
       {
         "document_id": "unimatica-rinnovo-2025-cnel-216350",
@@ -3907,7 +3908,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350",
-    "source_hash": "af26a4f08c97c3d0c81b85bc56919fcb215ece26805bf4e59d17245773a1e1b8",
+    "source_hash": "106aae34168af6d61a16847b98e46066cbf471ffd5890d1643bf27decf83649a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

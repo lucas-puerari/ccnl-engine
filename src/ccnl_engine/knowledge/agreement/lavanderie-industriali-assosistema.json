@@ -19,6 +19,7 @@
       "Femca-CISL",
       "Uiltec-UIL"
     ],
+    "agreement_date": "2026-05-19",
     "sources": [
       {
         "document_id": "assosistema-it-11527-2",
@@ -5010,7 +5011,7 @@
     "effective_from": "2026-05-01",
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
-    "source_hash": "365f68df0f9334be49b766e434d3de5ceb240b50c99d37a0cfb09b4707f2b302",
+    "source_hash": "2b4398125b3363cd19b7409c4abf92521b5bdc2e3b957065d3a409aa5d7f29f4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

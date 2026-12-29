@@ -17,6 +17,7 @@
       "Filca-Cisl",
       "Fillea-Cgil"
     ],
+    "agreement_date": "2026-09-03",
     "sources": [
       {
         "document_id": "direzionelavoro-it-wp-content-uploads-2023-07-legno-industria-cnel-f051-pdf",
@@ -6325,7 +6326,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "55982f20af6b0e8e7fbd3a6b835bf96f5b67f335ebb4ad534e8bde21106b5610",
+    "source_hash": "553cff62abe3e34927ef5718e8a5227cc9925dfe8068e0fafe9d5d854d5a3883",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

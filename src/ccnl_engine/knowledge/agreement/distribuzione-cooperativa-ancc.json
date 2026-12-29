@@ -19,6 +19,7 @@
       "Fisascat-CISL",
       "Uiltucs-UIL"
     ],
+    "agreement_date": "2024-03-29",
     "sources": [
       {
         "document_id": "kitech-it-retribuzione-stipendio-ccnl-aspx-codicecateg-h016",
@@ -3664,7 +3665,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "5f48e9776268e9cb24401bbace950e2f3cac27a8a6aae8b4e47aeb526a4f5a3e",
+    "source_hash": "985792283a81221a469f95f9312d69cca742871ca9b74b6df4915908dee7f419",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

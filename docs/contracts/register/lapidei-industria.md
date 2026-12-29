@@ -6,7 +6,7 @@
 | **Settore** | industria lapidea e delle cave |
 | **Famiglia** | `materiali-estrattive` |
 | **Settore fiscale** | `industria` |
-| **Ultimo rinnovo** | 2022-11-24 |
+| **Ultimo rinnovo** | 2025-07-10 |
 | **Lavoratori** | 22.667 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 1. Vedi le [note di questo co
 
 | | |
 |---|---|
-| **Ultimo rinnovo** | 2022-11-24 |
+| **Ultimo rinnovo** | 2025-07-10 |
 | **Ultimo controllo** | 2026-12-23 |
 | **Ultimo aumento noto** | 2027-07-01 |
 

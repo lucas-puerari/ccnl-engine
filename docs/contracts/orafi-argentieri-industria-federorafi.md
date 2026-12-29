@@ -6,7 +6,7 @@
 | Lavoratori | 14.074 |
 |---|---|
 | **Codice CNEL** | C021 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 10 febbraio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 12 su 99 |
 | **Ultimo controllo** | 23 dicembre 2026 |

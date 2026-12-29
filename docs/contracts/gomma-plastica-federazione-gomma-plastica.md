@@ -6,7 +6,7 @@
 | Lavoratori | 161.320 |
 |---|---|
 | **Codice CNEL** | B371 |
-| **Ultimo rinnovo** | - |
+| **Ultimo rinnovo** | 10 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 155 su 155 |
 | **Ultimo controllo** | 28 dicembre 2026 |

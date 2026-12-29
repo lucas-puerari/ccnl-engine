@@ -18,6 +18,7 @@
       "CONFSAL-SNALS",
       "ANIEF"
     ],
+    "agreement_date": "2024-06-15",
     "sources": [
       {
         "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
@@ -5526,7 +5527,7 @@
     "effective_from": "2024-06-15",
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
-    "source_hash": "e87c9cc6f0a750f4c0ca05c0d24199910d9a249c5c4fc43831f49d2f681a4770",
+    "source_hash": "19fcd6571fc28e5413cf49275999149ac260988c066489c8be09c2487ff56442",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
