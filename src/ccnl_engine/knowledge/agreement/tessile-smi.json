@@ -756,6 +756,16 @@
       "yearly": {
         "periods": [
           {
+            "valid_from": "2024-01-01",
+            "valid_until": "2025-01-01",
+            "value": "200"
+          },
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": "2026-01-01",
+            "value": "200"
+          },
+          {
             "valid_from": "2026-01-01",
             "valid_until": "2027-01-01",
             "value": "200"
@@ -773,7 +783,7 @@
       "service_months_proportional": true,
       "fixed_term_contract_duration": true,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "tessile-smi-src-58c099d2",
@@ -784,17 +794,21 @@
           },
           "page": "38",
           "section": "Capitolo VI C - Strumenti di welfare",
-          "quote": "200 euro entro il 31 dicembre 2026; riproporzionati ai mesi di lavoro nell’anno 1/1 — 31/12 (considerando come mese intero la frazione pari o superiori a 15 giorni); Per i lavoratori part time gli importi saranno riproporzionati in relazione al minor orario ordinario contrattuale."
+          "quote": "200 euro entro il 31 dicembre 2024; 200 euro entro il 31 dicembre 2025; 200 euro entro il 31 dicembre 2026. Non hanno diritto a tali importi i lavoratori in aspettativa non retribuita. Valori omnicomprensivi ed esclusi dalla base di calcolo del TFR."
         },
-        "transformation": "Non-cash 200 euro times months with at least fifteen days / 12 times contracted weekly hours / full-time weekly hours; a fixed term must last at least six months. Entitlement snapshot is illegible in OCR.",
+        "transformation": "Annual non-cash EUR 200 in 2024, 2025 and 2026, with months of at least 15 days counted and part time prorated. No entitlement in probation, on unpaid leave or for fixed terms shorter than six months; employer confirms historical unpaid leave at year end. No payslip or TFR entry; declared reading of the year-end eligibility date from the page image.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-28T23:25:58+01:00",
           "effective_from": "2024-11-11",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "gpt-6-sol",
+          "verified_at": "2026-12-29T12:00:00Z",
+          "review_id": "2026-12-29-gpt-6-sol-b4-b6"
         }
-      }
+      },
+      "unpaid_leave_check": true
     }
   },
   "levels": [
@@ -1265,7 +1279,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -1560,7 +1575,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -1768,7 +1784,7 @@
               "section": "Capitolo VIII, Premio di produzione",
               "quote": "Level 1 annual EUR 779.31; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
             },
-            "transformation": "Previously awarded hire receives the full annual table from hiring; any destination-company collective superminimi are employer-stated individual elements, declared reading of monthly instalments.",
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -2956,7 +2972,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -3251,7 +3268,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -3459,7 +3477,7 @@
               "section": "Capitolo VIII, Premio di produzione",
               "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
             },
-            "transformation": "Previously awarded hire receives the full annual table from hiring; any destination-company collective superminimi are employer-stated individual elements, declared reading of monthly instalments.",
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -4069,6 +4087,787 @@
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "12.98033333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "25.96066666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "38.9410"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "51.92133333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "64.90166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 778.82; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "64.90166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table."
+          }
+        },
+        {
+          "code": "SILK_FINISH_SUPPLEMENT",
+          "description": "Silk finishing silk finish supplement",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "8.80"
+              }
+            ]
+          },
+          "role": "silk_finishing",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173",
+              "section": "Capitolo VIII, Finimento serico",
+              "quote": "in aggiunta ai minimi contrattuali, l’integrazione salariale con le misure in atto al 30 giugno 1983"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          }
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "12.98033333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "25.96066666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "38.9410"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "51.92133333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "64.90166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          }
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "64.90166666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table."
+          }
+        },
+        {
+          "code": "PHOTO_AWARD_6",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "14.3980"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 6,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          },
+          "service_months_until": 11
+        },
+        {
+          "code": "PHOTO_AWARD_12",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "28.7960"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "PHOTO_AWARD_24",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "43.1940"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "PHOTO_AWARD_30",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "71.99"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          }
+        },
+        {
+          "code": "PHOTO_AWARD_PREVIOUS",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "71.99"
+              }
+            ]
+          },
+          "role": "photogravure_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 2 annual EUR 863.88; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 2S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 2 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
           }
         }
@@ -4726,7 +5525,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -5131,7 +5931,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -5339,7 +6140,7 @@
               "section": "Capitolo VIII, Premio di produzione",
               "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
             },
-            "transformation": "Previously awarded hire receives the full annual table from hiring; any destination-company collective superminimi are employer-stated individual elements, declared reading of monthly instalments.",
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -5797,6 +6598,787 @@
               "verified_at": "2026-12-28T16:42:54+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-tessile-cash"
+            }
+          }
+        },
+        {
+          "code": "SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "14.13366666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "28.26733333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "42.4010"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "56.53466666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "70.66833333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "174-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Importo annuo EUR 848.02; Dal 13° al 18° mese 20%, dal 19° al 24° 40%, dal 25° al 30° 60%, dal 31° al 36° 80%, dal 37° mese 100%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          }
+        },
+        {
+          "code": "SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "70.66833333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-175",
+              "section": "Capitolo VIII, Premio di produzione serico",
+              "quote": "Per i lavoratori assunti dopo tale data, che già percepivano tale premio nel precedente rapporto di lavoro, verranno interamente corrisposti dal momento dell’assunzione i seguenti valori"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table."
+          }
+        },
+        {
+          "code": "SILK_FINISH_SUPPLEMENT",
+          "description": "Silk finishing silk finish supplement",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "9.39"
+              }
+            ]
+          },
+          "role": "silk_finishing",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173",
+              "section": "Capitolo VIII, Finimento serico",
+              "quote": "in aggiunta ai minimi contrattuali, l’integrazione salariale con le misure in atto al 30 giugno 1983"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          }
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_12",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "14.13366666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 17
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_18",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "28.26733333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 18,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_24",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "42.4010"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_30",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "56.53466666666666666666666667"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          },
+          "service_months_until": 35
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_36",
+          "description": "Silk annual production award paid in monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "70.66833333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 36,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading."
+          }
+        },
+        {
+          "code": "SILK_FINISH_SILK_AWARD_PREVIOUS",
+          "description": "Silk annual production award for a hire previously receiving the award",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "70.66833333333333333333333333"
+              }
+            ]
+          },
+          "role": "silk_finishing_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "173-174",
+              "section": "Capitolo VIII, Premio di produzione per il finimento serico",
+              "quote": "Importo annuo per livello; primi dodici mesi nessun importo; dal 13° 20%, dal 19° 40%, dal 25° 60%, dal 31° 80%, dal 37° 100%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table."
+          }
+        },
+        {
+          "code": "PHOTO_AWARD_6",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "15.2895"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 6,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          },
+          "service_months_until": 11
+        },
+        {
+          "code": "PHOTO_AWARD_12",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "30.579"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 12,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          },
+          "service_months_until": 23
+        },
+        {
+          "code": "PHOTO_AWARD_24",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "45.8685"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 24,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          },
+          "service_months_until": 29
+        },
+        {
+          "code": "PHOTO_AWARD_30",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "76.4475"
+              }
+            ]
+          },
+          "role": "photogravure_award_new_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
+            }
+          }
+        },
+        {
+          "code": "PHOTO_AWARD_PREVIOUS",
+          "description": "Photogravure production award, annual sum paid in twelve monthly instalments",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2022-01-31",
+                "valid_until": null,
+                "value": "76.4475"
+              }
+            ]
+          },
+          "role": "photogravure_award_previous_hire",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "service_months_threshold": 0,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "tessile-smi-testo-coordinato-2022",
+                "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+                "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+              },
+              "page": "176",
+              "section": "Capitolo VIII, Premio di produzione",
+              "quote": "Level 3 annual EUR 917.37; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
+            },
+            "transformation": "Level 3S is an economic subdivision, not an autonomous level (art. 52 p. 70): use the level 3 award or supplement. Employer states any destination-company collective superminimi; monthly award instalments are a declared reading. Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6-sol",
+              "extraction_timestamp": "2026-12-29T04:51:09+01:00",
+              "effective_from": "2022-01-31",
+              "verified_by": "gpt-6-sol",
+              "verified_at": "2026-12-29T12:00:00Z",
+              "verification_status": "verified",
+              "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
           }
         }
@@ -6440,7 +8022,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -6735,7 +8318,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -6943,7 +8527,7 @@
               "section": "Capitolo VIII, Premio di produzione",
               "quote": "Level 4 annual EUR 1016.69; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
             },
-            "transformation": "Previously awarded hire receives the full annual table from hiring; any destination-company collective superminimi are employer-stated individual elements, declared reading of monthly instalments.",
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -7565,7 +9149,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -7860,7 +9445,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -8068,7 +9654,7 @@
               "section": "Capitolo VIII, Premio di produzione",
               "quote": "Level 5 annual EUR 1164.72; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
             },
-            "transformation": "Previously awarded hire receives the full annual table from hiring; any destination-company collective superminimi are employer-stated individual elements, declared reading of monthly instalments.",
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -8600,7 +10186,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -8895,7 +10482,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -9103,7 +10691,7 @@
               "section": "Capitolo VIII, Premio di produzione",
               "quote": "Level 6 annual EUR 1329.29; Primi sei mesi Nessun importo; Dal 7° al 12° mese 20%; Dal 13° al 18° mese 40%; Dal 25° al 30° mese 60%; Dal 31° mese 100%."
             },
-            "transformation": "Previously awarded hire receives the full annual table from hiring; any destination-company collective superminimi are employer-stated individual elements, declared reading of monthly instalments.",
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table.",
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
@@ -9603,7 +11191,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -9898,7 +11487,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         }
       ],
@@ -10453,7 +12043,8 @@
               "verified_at": "2026-12-28T22:11:54.034451+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-textile-silk-131"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         },
         {
@@ -10708,7 +12299,8 @@
               "verified_at": "2026-12-28T22:18:07.175542+01:00",
               "verification_status": "verified",
               "review_id": "2026-12-28-ai-silk-finishing-6"
-            }
+            },
+            "transformation": "Destination-company collective superminimi are stated by the employer, not inferred from the level table."
           }
         }
       ],
@@ -11740,7 +13332,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "1480a7c1d3ffe7bbfa8c5aa0e2a12b835229fdaae25f1ff0cc1690dcc5940b80",
+    "source_hash": "71802671d9e9c26289b1dfb713563eead2e7413131c5c442bdabe94e10dd2049",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -22283,6 +23875,39 @@
         "findings": [
           "2022 p. 177 is under fishing nets, not photogravure; only intermediates and employees count service from 21 May 2010. The preceding photogravure ELBA and production-award provisions stay under photogravure.",
           "2022 p. 51 gives 64 + 8 = 72 annual hours after at least 50 actual nights on rotating-rest squads."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-b4-b6",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "b4 renewal p. 38 welfare years and exclusions; b6 signed 2022 pp. 70, 173-176 economic subdivisions and employer-stated superminimi.",
+        "checked": [
+          "parameters.welfare_credit",
+          "levels.2S.fixed_allowances",
+          "levels.3S.fixed_allowances",
+          "census.welfare_benefit_annual_2024",
+          "census.welfare_benefit_annual_2025",
+          "census.production_bonus_silk_new_hire",
+          "census.production_bonus_silk_finishing_new_hire",
+          "census.production_bonus_photogravure_new_hire"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Annual EUR 200 is due in 2024, 2025 and 2026, never in the TFR; employer confirms the unpaid-leave fact.",
+          "Economic subdivisions 2S and 3S receive respectively the 2 and 3 awards and finishing supplement; employer states company superminimi."
         ],
         "outcome": "corrected"
       }

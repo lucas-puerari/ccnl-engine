@@ -518,16 +518,18 @@
       "variant": "silk_finishing_supplement",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII; art. 52 p. 70 p. 173"
       },
       "discriminant": "silk_finishing_supplement",
       "rule": "ccnl/tessile-smi:base_salary",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_supplement_by_level[2-8.80]"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_supplement_by_level[2-8.80]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[2S-64.90-71.99-8.80-12.98-14.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]"
       ],
-      "remediation": "P. 173: finimento serico receives the stated level-specific monthly integration in addition to the minima."
+      "remediation": "T 173 and 70: 2S receives level 2 EUR 8.80 monthly and 3S level 3 EUR 9.39; neither is an autonomous level."
     },
     {
       "id": "bilateral_fund_moda_2026",
@@ -1512,7 +1514,7 @@
       "variant": "photogravure_new_hire",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII p. 176"
+        "section": "Capitolo VIII; art. 52 p. 70 p. 176"
       },
       "discriminant": "photogravure_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
@@ -1522,9 +1524,12 @@
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_new_hire_progression[hired3-expected3]",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_full_award_by_level[3-917.37-76.45]",
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_full_award_by_level[5-1164.72-97.06]",
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_previous_award_paid_on_hiring[3-917.37-76.45]"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_photo_award_rows_text.py::test_photogravure_previous_award_paid_on_hiring[3-917.37-76.45]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[2S-64.90-71.99-8.80-12.98-14.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_destination_collective_superminimo_is_employer_stated"
       ],
-      "remediation": "T 176: award at level 3 is EUR 917.37 / 12 = EUR 76.45 monthly, level 4 EUR 1,016.69 / 12 = EUR 84.72, level 5 EUR 1,164.72 / 12 = EUR 97.06, and level 6 EUR 1,329.29 / 12 = EUR 110.77. New hires without the award receive 0/20/40/60/100% by service; months 19-24 continue at 40%, declared reading. Hires already awarded receive the full level amount from day one; destination-company collective superminimi, if present, must be supplied by the employer. Monthly instalments are a declared reading."
+      "remediation": "T 176 and 70: the 2S full award is EUR 863.88 / 12 = EUR 71.99 and the 3S full award EUR 917.37 / 12 = EUR 76.45; new hires receive tenure tiers and previous recipients the full award at hire. Destination-company collective superminimi are employer-stated; months 19-24 continuing at 40% and monthly instalments are a declared reading."
     },
     {
       "id": "production_bonus_silk_finishing_legacy",
@@ -1549,16 +1554,19 @@
       "variant": "silk_finishing_new_hire",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII; art. 52 p. 70 p. 173-174"
       },
       "discriminant": "silk_finishing_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_award_tenure[hired1-12.98]"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_finishing_text.py::test_finishing_award_tenure[hired1-12.98]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[2S-64.90-71.99-8.80-12.98-14.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_destination_collective_superminimo_is_employer_stated"
       ],
-      "remediation": "Pp. 173-174: annual level awards pay monthly by completed tenure, or in full from hire for previous recipients."
+      "remediation": "T 173-174 and 70: the 2S full award is EUR 778.82 / 12 = EUR 64.90 and the 3S award EUR 848.02 / 12 = EUR 70.67, also for prior recipients on hiring. Employer states destination-company collective superminimi; monthly instalments are a declared reading."
     },
     {
       "id": "production_bonus_silk_legacy",
@@ -1583,16 +1591,19 @@
       "variant": "silk_new_hire",
       "source": {
         "document_id": "tessile-smi-testo-coordinato-2022",
-        "section": "Capitolo VIII"
+        "section": "Capitolo VIII; art. 52 p. 70 p. 174-175"
       },
       "discriminant": "silk_new_hire",
       "rule": "ccnl/tessile-smi:production_bonus",
       "calculation": "production_bonus",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_new_silk_hire_annual_award_progresses_by_service[hired1-expected1]"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_silk_rows_text.py::test_new_silk_hire_annual_award_progresses_by_service[hired1-expected1]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[2S-64.90-71.99-8.80-12.98-14.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_super_grade_awards_and_supplement[3S-70.67-76.45-9.39-14.13-15.29]",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_super_awards_text.py::test_destination_collective_superminimo_is_employer_stated"
       ],
-      "remediation": "pp. 174-175: \"Primi dodici mesi Nessun importo\" then 20%, 40%, 60%, 80%, 100%; annual level award divided into monthly instalments."
+      "remediation": "T 174-175 and 70: 2S receives level 2 EUR 778.82 / 12 = EUR 64.90 at full award, 3S receives level 3 EUR 848.02 / 12 = EUR 70.67; new hires take tenure tiers. Destination-company collective superminimi are employer-stated; monthly instalments are a declared reading."
     },
     {
       "id": "sales_commission_sales_reps_closed_deals",
@@ -2997,12 +3008,46 @@
       "remediation": "Art. 54 PDF p. 73: EUR 80 monthly and EUR 600 at end tested; caller must attest the 10% of net cap, not enforced by the engine."
     },
     {
+      "id": "welfare_benefit_annual_2024",
+      "institute": "welfare_benefit",
+      "variant": "annual_2024",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Capitolo VI C - Strumenti di welfare p. 38"
+      },
+      "discriminant": "annual_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.welfare_credit",
+      "calculation": "welfare_benefit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_each_signed_year_and_probation[2024]"
+      ],
+      "remediation": "R 38: EUR 200 non-cash in 2024, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading)."
+    },
+    {
+      "id": "welfare_benefit_annual_2025",
+      "institute": "welfare_benefit",
+      "variant": "annual_2025",
+      "source": {
+        "document_id": "tessile-smi-src-58c099d2",
+        "section": "Capitolo VI C - Strumenti di welfare p. 38"
+      },
+      "discriminant": "annual_2026",
+      "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.welfare_credit",
+      "calculation": "welfare_benefit",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_each_signed_year_and_probation[2025]"
+      ],
+      "remediation": "R 38: EUR 200 non-cash in 2025, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading)."
+    },
+    {
       "id": "welfare_benefit_annual_2026",
       "institute": "welfare_benefit",
       "variant": "annual_2026",
       "source": {
         "document_id": "tessile-smi-src-58c099d2",
-        "section": "Capitolo VI C"
+        "section": "Capitolo VI C - Strumenti di welfare p. 38"
       },
       "discriminant": "annual_2026",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#parameters.welfare_credit",
@@ -3010,9 +3055,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_is_prorated_for_service_and_part_time",
-        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_fixed_term_requires_six_months"
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_fixed_term_requires_six_months",
+        "tests/knowledge/ccnl_engine/compensation/test_textile_smi_six_open_rows_text.py::test_welfare_each_signed_year_and_probation[2026]"
       ],
-      "remediation": "Renewal p. 38: \"200 euro entro il 31 dicembre 2026\", \"frazione pari o superiori a 15 giorni\"; non-cash credit scales by service and part time."
+      "remediation": "R 38: EUR 200 non-cash in 2026, EUR 100 at half time for a full year; 15 days count as a service month. Exclude probation, unpaid leave and fixed terms under six months; confirm the historical leave fact, and keep welfare out of payslip and TFR (year-end eligibility is a declared reading)."
     },
     {
       "id": "welfare_ltc_employer_2_eur_monthly",
