@@ -1224,9 +1224,11 @@
       "discriminant": "school_dsga",
       "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for fixed_allowance_school_dsga established in the school-only bundle/engine. Implement Tabella A4 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2027-210.40-104.20-269.08]"
+      ],
+      "remediation": "Table A4 p. 17: DSGA role receives 3,229.00 EUR a year from 2027, divided by twelve."
     },
     {
       "id": "fixed_allowance_school_rpd",
@@ -1239,9 +1241,13 @@
       "discriminant": "school_rpd",
       "rule": "ccnl/istruzione-ricerca-aran:repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly",
       "calculation": "fixed_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/ccnl_engine/knowledge/agreement/istruzione-ricerca-aran.json#levels[DOCENTE_*].fixed_allowances[RPD_*].monthly encodes 194.80–328.60 EUR/month, 2022–2027 RPD tiers; engine reads this field. Verify every applicable cell against Tabella A3, confirm 2026–27 scope, and add/collect an exact CCNL-specific value-and-eligibility payroll pytest node for fixed_allowance_school_rpd; none established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired3-RPD_0-210.40]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired4-RPD_15-258.70]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_rpd_all_seniority_bands[2027-hired5-RPD_28-328.60]"
+      ],
+      "remediation": "Table A3 p. 17: teacher seniority selects 210.40, 258.70 or 328.60 EUR monthly from 2027."
     },
     {
       "id": "fixed_allowance_school_rpd_dsga_cia",
@@ -1254,9 +1260,11 @@
       "discriminant": "school_rpd_dsga_cia",
       "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "This combined fixed_allowance/school_rpd_dsga_cia obligation is not computed in full by the school-only bundle (individual partial component rows do not cover it). Encode all profiles/components and effective dates of Tabella A3, then add exact CCNL payroll tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2027-210.40-104.20-269.08]"
+      ],
+      "remediation": "Tables A3-A5 p. 17: role and level pay RPD, fixed DSGA direction and CIA at their 2027 rates."
     },
     {
       "id": "fixed_allowance_school_rpd_dsga_cia_2025",
@@ -1269,9 +1277,11 @@
       "discriminant": "school_rpd_dsga_cia_2025",
       "rule": "ccnl/istruzione-ricerca-aran:fixed_allowance",
       "calculation": "fixed_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 1 (Tabella A3) dated treatment is not represented by the later CCNL row. Encode its own rates/effective dates and add a CCNL-specific exact-value payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_a3_a4_a5_school_components[2026-205.10-97.80-252.66]"
+      ],
+      "remediation": "Tables A3-A5 p. 50: 2025 RPD, fixed DSGA direction and CIA remain in force in March 2026."
     },
     {
       "id": "hardship_allowance_technical_assistants",
@@ -1284,9 +1294,11 @@
       "discriminant": "technical_assistants",
       "rule": "ccnl/istruzione-ricerca-aran:hardship_allowance",
       "calculation": "hardship_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for hardship_allowance_technical_assistants established in the school-only bundle/engine. Implement Art. 30 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[ASSISTENTE-350.00]"
+      ],
+      "remediation": "Art. 30 c. 4(a6) p. 47 and Art. 77 p. 91: the local fund pays the agreed 350 to 800 EUR annual award supplied as an event."
     },
     {
       "id": "language_allowance_bilingual_school",
@@ -1299,9 +1311,12 @@
       "discriminant": "bilingual_school",
       "rule": "ccnl/istruzione-ricerca-aran:language_allowance",
       "calculation": "language_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for language_allowance_bilingual_school established in the school-only bundle/engine. Implement Art. 80 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[DOCENTE_INFANZIA_PRIMARIA-343.75]",
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[COLLABORATORE_SCOLASTICO-214.50]"
+      ],
+      "remediation": "Art. 80 c. 4 p. 94 and table E1.7 bis p. 256: local-fund bilingualism awards are paid from the supplied event."
     },
     {
       "id": "language_allowance_slovenian_ata",
@@ -1314,9 +1329,11 @@
       "discriminant": "slovenian_ata",
       "rule": "ccnl/istruzione-ricerca-aran:language_allowance",
       "calculation": "language_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for language_allowance_slovenian_ata established in the school-only bundle/engine. Implement Tabella E1.7 bis for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[COLLABORATORE_SCOLASTICO-214.50]"
+      ],
+      "remediation": "Table E1.7 bis p. 256: 214.50 EUR annual Slovenian ATA award is paid from the local-fund event."
     },
     {
       "id": "language_allowance_slovenian_teacher",
@@ -1329,9 +1346,11 @@
       "discriminant": "slovenian_teacher",
       "rule": "ccnl/istruzione-ricerca-aran:language_allowance",
       "calculation": "language_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific value and executable path for language_allowance_slovenian_teacher established in the school-only bundle/engine. Implement Tabella E1.7 bis for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/compensation/test_istruzione_school_allowances_group_text.py::test_local_fund_awards_are_paid_once[DOCENTE_INFANZIA_PRIMARIA-343.75]"
+      ],
+      "remediation": "Table E1.7 bis p. 256: 343.75 EUR annual Slovenian primary teacher award is paid from the local-fund event."
     },
     {
       "id": "marriage_leave_fixed_term",
@@ -1400,7 +1419,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_ata_daily established in the school-only bundle/engine. Implement Art. 69 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 69 c. 6 p. 85: up to EUR 97.80/month ATA CIA at stake; missing first-ten-day accessory-pay cut for daily medical leave."
     },
     {
       "id": "medical_leave_ata_hourly",
@@ -1413,9 +1432,9 @@
       "discriminant": "ata_hourly",
       "rule": "ccnl/istruzione-ricerca-aran:medical_leave",
       "calculation": "medical_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "No clause-specific value and executable path for medical_leave_ata_hourly established in the school-only bundle/engine. Implement Art. 69 for this profile, verify effective dates and amounts, and add an exact CCNL-specific payroll test."
+      "remediation": "Art. 69 c. 3(b) p. 85: 'non sono assoggettati alla decurtazione del trattamento economico accessorio'; no additional payroll pay is owed for hourly leave."
     },
     {
       "id": "medical_leave_illness_treatment",
