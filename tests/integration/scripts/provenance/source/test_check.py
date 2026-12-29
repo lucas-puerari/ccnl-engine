@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import urllib.request
 from email.message import Message
@@ -14,6 +16,7 @@ import pytest
 from scripts.provenance.source.check import (
     Result,
     check,
+    digest,
     fetch,
     fetch_robots,
     render,
@@ -141,3 +144,21 @@ def test_a_site_without_robots_is_open(
     else:
         with pytest.raises(HTTPError):
             fetch_robots("https://example.org")
+
+
+def test_a_pdf_inside_a_json_answer_is_hashed_alone() -> None:
+    """The time of the CNEL answer does not make its document a new one."""
+    pdf = b"%PDF-1.6 text"
+    model = {"fileContent": base64.b64encode(pdf).decode()}
+    answers = [
+        json.dumps({"timestamp": time, "model": model}).encode()
+        for time in ("11:32", "11:33")
+    ]
+
+    assert {digest(a) for a in answers} == {hashlib.sha256(pdf).hexdigest()}
+
+
+@pytest.mark.parametrize("body", [b"%PDF", b"{broken", b'{"model": null}', b"{}"])
+def test_any_other_body_is_hashed_whole(body: bytes) -> None:
+    """A PDF, a page or another JSON is taken as served."""
+    assert digest(body) == hashlib.sha256(body).hexdigest()

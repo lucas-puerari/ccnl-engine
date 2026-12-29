@@ -22,6 +22,8 @@ Run with::
 from __future__ import annotations
 
 import argparse
+import base64
+import contextlib
 import hashlib
 import json
 import sys
@@ -108,8 +110,23 @@ def sources(root: Path = KNOWLEDGE_DIR) -> Sources:
     return dict(sorted(found.items()))
 
 
+def digest(body: bytes) -> str:
+    """Return the SHA-256 of a document.
+
+    The CNEL archive serves a PDF in base64 inside a JSON answer that also
+    carries the time of the request: the document is the PDF alone.
+
+    Returns:
+        The hex digest.
+    """
+    if body.startswith(b"{"):
+        with contextlib.suppress(ValueError, KeyError, TypeError):
+            body = base64.b64decode(json.loads(body)["model"]["fileContent"])
+    return hashlib.sha256(body).hexdigest()
+
+
 def fetch(url: str) -> str:
-    """Download ``url`` and return the SHA-256 of its body.
+    """Download ``url`` and return the SHA-256 of the document.
 
     Returns:
         The hex digest.
@@ -121,11 +138,8 @@ def fetch(url: str) -> str:
         msg = f"not an http(s) URL: {url}"
         raise OSError(msg)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
-    digest = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
-        for chunk in iter(lambda: response.read(1 << 16), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+        return digest(response.read())
 
 
 def fetch_robots(site: str) -> str:
