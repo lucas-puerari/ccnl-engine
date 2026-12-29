@@ -862,7 +862,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "868410780e1988ec5eb2f10bf5269c674a6ac851c54743bc54fcfd94f299c74a",
+    "source_hash": "08ca485479121f81028f02412a7a1a311edd066ba06ca42f0941e98f3ecfb6dd",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1016,37 +1016,6 @@
         "transformation": "Entitlement and monthly accrual read directly from the signed university article."
       },
       "week_days_annual_days": [
-        {
-          "days": 6,
-          "annual_days": "32",
-          "entitlement_tiers": [
-            {
-              "service_months_min": 0,
-              "annual_days": "30"
-            },
-            {
-              "service_months_min": 36,
-              "annual_days": "32"
-            }
-          ],
-          "provenance": {
-            "status": "derived",
-            "location": {
-              "source_document": {
-                "document_id": "ccnl-ir-2019-2021",
-                "title": "CCNL Comparto Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
-                "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
-                "published_on": "2024-01-18",
-                "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
-              },
-              "page": "111",
-              "section": "Art. 95 cc. 2-4",
-              "quote": "La durata delle ferie è di 32 giorni lavorativi"
-            },
-            "transformation": "Entitlement and monthly accrual read directly from the signed university article."
-          }
-        },
         {
           "days": 6,
           "annual_days": "32",

@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
+from scripts.documentation.contract_page import clauses
 from scripts.documentation.contract_page.card import card_page
 from scripts.documentation.contract_page.clauses import TOPICS, clause_lines
 from scripts.documentation.contract_page.generate import DATA_DIR
@@ -193,9 +194,13 @@ def test_every_clause_of_the_census_is_counted_once() -> None:
     assert sum(counts) == 130
 
 
-def test_a_contract_without_a_census_says_so() -> None:
-    """A text nobody read clause by clause is not shown as empty."""
-    lines = clause_lines("universita-tecnologi-aran", {})
+def test_a_contract_without_a_census_says_so(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An agreement with a missing census is not shown as empty."""
+    # Every bundled agreement now has a census; simulate one without it.
+    monkeypatch.setattr(clauses, "load_census", lambda _ccnl_id: None)
+    lines = clause_lines("universita-aran", {})
     assert "Il testo non è ancora stato letto clausola per clausola." in lines
 
 

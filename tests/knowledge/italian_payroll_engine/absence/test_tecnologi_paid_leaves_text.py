@@ -65,7 +65,10 @@ def test_four_suppressed_holiday_days() -> None:
 
     On six days 4 * 6 / 12 = 2 hours monthly, with no pay supplement.
     """
-    for week, hours in ((5, Decimal("2.4")), (6, Decimal(2))):
+    for week, hours, ferie in (
+        (5, Decimal("2.4"), Decimal(28)),
+        (6, Decimal(2), Decimal(32)),
+    ):
         regular = _run(week=week)
         taken = _run(
             LeaveTakenEvent(date(2026, 3, 10), LeaveBucket.EX_FESTIVITA, Decimal(1)),
@@ -76,6 +79,10 @@ def test_four_suppressed_holiday_days() -> None:
                 LeaveBucket.EX_FESTIVITA, 2026
             ).accrued
             == hours
+        )
+        assert (
+            regular.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026).accrued
+            == ferie / 12
         )
         assert taken.period_gross == regular.period_gross == Decimal("2878.15")
 

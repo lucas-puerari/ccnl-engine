@@ -59,8 +59,9 @@ def test_technologist_tables_b1_and_b2(
     For the first band 33,000 / 12 + 128.15 = 2,878.15 in March 2026;
     in January 2027 33,000 / 12 + 326.87 = 3,076.87.
     Each later position is the tabular base plus its successive differences.
+    A higher band reached in 2025 is paid from January 2026 (Art. 6 c. 3).
     """
-    hire = date(2026 - years, 1, 1)
+    hire = date(2026 - years - (years > 0), 1, 1)
     for year, month, increase, annual in (
         (2026, 3, increase_2026, annual_2026),
         (2027, 1, increase_2027, annual_2027),

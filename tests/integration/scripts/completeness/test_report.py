@@ -350,7 +350,7 @@ _COMPLETE_CCNLS = [
 
 
 def _check_ccnls(built: report.Report) -> None:
-    """127 CCNLs have a survey; the census of thirty-seven files is closed."""
+    """129 CCNLs have a survey; the census of thirty-eight files is closed."""
     assert sorted(row.ccnl_id for row in built.complete) == [
         "acconciatura-estetica-confartigianato",
         "autoscuole-unasca",
@@ -389,8 +389,9 @@ def _check_ccnls(built: report.Report) -> None:
         "turismo-federalberghi",
         "turismo-federalberghi-alberghi-minori",
         "uneba-uneba",
+        "universita-tecnologi-aran",
     ]
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 9
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 8
     assert sorted(
         row.ccnl_id for row in built.rows if "survey missing" not in row.gaps
     ) == [
@@ -517,6 +518,7 @@ def _check_ccnls(built: report.Report) -> None:
         "turismo-federalberghi-alberghi-minori",
         "uneba-uneba",
         "universita-aran",
+        "universita-tecnologi-aran",
         "vetro-meccanizzato-assovetro",
         "vigilanza-privata-assiv",
         "vigilanza-privata-assiv-sf",
@@ -529,7 +531,7 @@ def _check_page(built: report.Report) -> None:
     """One table row per CCNL, the totals above it, and what is due by when."""
     page = report.render(built)
 
-    assert f"**Completi: 37/{len(built.rows)} CCNL**" in page
+    assert f"**Completi: 38/{len(built.rows)} CCNL**" in page
     assert "completi salvo residui dichiarati: 2." in page
     assert "| [anas](../contracts/anas.md) | `trasporti-logistica` |" in page
     assert "in attesa di pubblicazione" in page
