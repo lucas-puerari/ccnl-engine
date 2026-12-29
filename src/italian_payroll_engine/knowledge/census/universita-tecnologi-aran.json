@@ -1489,7 +1489,7 @@
       "calculation": "work_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 1, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Sequence art. 3(1), PDF p. 5: \"articolato su cinque o sei giorni\" with 7h12 or 6h convention. Employment.full_time_week_days supports a caller-stated 5/6 days, but no whole-day credit ledger supports the corresponding different daily hours (art. 3(5)); the normal week alone cannot implement both. No extra cash amount is prescribed; up to 1h12 difference per day."
     },
     {
       "id": "work_hours_flexible_self_scheduling",
@@ -1502,9 +1502,9 @@
       "discriminant": "flexible_self_scheduling",
       "rule": "autonoma determinazione del proprio tempo di lavoro nell’ambito dell’orario di",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 a, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Sequence art. 3(2)(a), PDF p. 5: \"autonoma determinazione del proprio tempo di lavoro nell’ambito dell’orario di servizio\". Scheduling within the assigned facility is not an extra payroll payment; salary stays EUR 2,878.15. No national allowance or pay reduction attaches to self-scheduling."
     },
     {
       "id": "work_hours_forty_eight_hour_six_month_average",
@@ -1517,9 +1517,9 @@
       "discriminant": "forty_eight_hour_six_month_average",
       "rule": "per il calcolo della durata media di quarantotto ore settimanali, è elevato a 6 mesi.",
       "calculation": "work_hours",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 3, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Sequence art. 3(3), PDF p. 5: the reference period for the 48-hour weekly maximum under D.Lgs. 66/2003 is extended from four to six months. This is a health/scheduling limit, not a premium or payroll deduction; EUR 0 before/after, no university overtime rate."
     },
     {
       "id": "work_hours_four_month_average",
@@ -1534,7 +1534,7 @@
       "calculation": "work_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Sequence art. 3(2)(b), PDF p. 5: the 36-hour week is measured as a quadrimester average and accumulated across periods. The engine has no quadrimester time-account balance; 20 deficit hours represent EUR 369.00 at 2,878.15 / 156 if erroneously converted into cash, but the text orders recovery, not a deduction."
     },
     {
       "id": "work_hours_twenty_hour_deficit",
@@ -1549,7 +1549,7 @@
       "calculation": "work_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 3 c. 2 b, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "remediation": "Sequence art. 3(2)(b), PDF p. 5: no more than 20 hours in deficit, recovered in the following quadrimester. The engine has no time-credit carry or next-quadrimester recovery condition; maximum 20h corresponds to EUR 369.00 at the entry-band hourly quota, not an authorized cash debt."
     },
     {
       "id": "work_hours_weekly",
@@ -1562,9 +1562,11 @@
       "discriminant": "weekly",
       "rule": "L’orario di lavoro dei tecnologi è di 36 ore settimanali",
       "calculation": "work_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 3 c. 1, PDF p. 5, for permanent university technologists; verify with a hand-calculated text test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_tecnologi_week_text.py::test_normal_week_proportions_entry_salary"
+      ],
+      "remediation": "Sequence art. 3(1) PDF p. 5: \"36 ore settimanali\". normal_week and the existing 156-hour divisor are set from the sequence; caller-declared 18/36 hours prorate EUR 2,878.15 to EUR 1,439.08. The caller must state the 36-hour full-time reference for part time; it is not inferred automatically for public employees."
     },
     {
       "id": "workplace_injury_full_pay",

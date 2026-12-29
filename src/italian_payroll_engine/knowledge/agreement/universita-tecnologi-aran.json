@@ -840,14 +840,42 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "7366309ad962bc253b3d8ecd703f26d0d816148ab5d51281b4542f644395ded7",
+    "source_hash": "6b6b494530543d980bbe250a87112d634eb231c4b375f2ecf48623d71336aeaf",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
-      "overtime_bands": []
+      "overtime_bands": [],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2026-02-25",
+              "valid_until": null,
+              "value": "36"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "sequenza-tecnologi-2026-02-24",
+              "title": "Sequenza contrattuale per i tecnologi a tempo indeterminato delle Università, 24 febbraio 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_24_CIR-TECNOLOGI-SEQ.pdf",
+              "sha256": "9d464fcfabd7c254ab6d9249a4900c3d1b0ed2543752e061b7c34771bad1275c"
+            },
+            "page": "5",
+            "section": "Art. 3 c. 1",
+            "quote": "L’orario di lavoro dei tecnologi è di 36 ore settimanali ed è articolato su cinque o sei giorni, con orario convenzionale rispettivamente di 7 ore e 12 minuti e di 6 ore."
+          },
+          "transformation": "The full-time week is 36 hours, without importing the university-area working time rules; 36 x 52 / 12 = 156 hours is the existing monthly divisor. Five/six-day time credit requires separate conditional accounting and is not inferred from this normal-week field."
+        }
+      },
+      "hourly_divisor_weekly_hours": "36"
     },
     "absence_rules": {
       "daily_divisor_method": "by_30",
