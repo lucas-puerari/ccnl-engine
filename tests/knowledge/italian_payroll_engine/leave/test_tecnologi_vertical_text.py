@@ -2,6 +2,7 @@
 
 from datetime import date
 from decimal import Decimal
+from typing import TypedDict
 
 import pytest
 
@@ -12,13 +13,21 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 
 
+class _Options(TypedDict):
+    ccnl_id: str
+    level_code: str
+    employment_period: EmploymentPeriod
+    weekly_hours: WeeklyHours
+    full_time_weekly_hours: WeeklyHours
+
+
 def test_vertical_week_prorates_leave_days() -> None:
     """2024 art. 109(9) pp. 131-132: 3 working days out of 5.
 
     2024 art. 95(5) p. 111: 28 days on a five-day week after 3 years.
     28 / 12 = 2.3333 days, and 28 / 12 x 3/5 = 1.4 days.
     """
-    options: dict[str, object] = {
+    options: _Options = {
         "ccnl_id": "universita-tecnologi-aran",
         "level_code": "TECNOLOGO",
         "employment_period": EmploymentPeriod(date(2020, 1, 1)),

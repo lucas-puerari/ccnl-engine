@@ -2,6 +2,7 @@
 
 from datetime import date
 from decimal import Decimal
+from typing import NotRequired, TypedDict
 
 import pytest
 
@@ -16,6 +17,16 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 
 pytestmark = pytest.mark.census("universita-tecnologi-aran")
 _ID = "universita-tecnologi-aran"
+
+
+class _Options(TypedDict):
+    ccnl_id: str
+    level_code: str
+    category: WorkerCategory
+    employment_period: EmploymentPeriod
+    weekly_hours: WeeklyHours
+    full_time_weekly_hours: WeeklyHours
+    work_pattern: NotRequired[WorkPattern]
 
 
 def test_half_time_fixed_salary_uses_technologist_table() -> None:
@@ -43,7 +54,7 @@ def test_local_award_is_not_automatically_halved() -> None:
     Sequence art. 5 p. 6 funds performance with third-party receipts and
     statutory resources; the institution determines the actual award.
     """
-    options: dict[str, object] = {
+    options: _Options = {
         "ccnl_id": _ID,
         "level_code": "TECNOLOGO",
         "category": WorkerCategory.IMPIEGATO,
@@ -73,7 +84,7 @@ def test_vertical_maternity_keeps_monthly_part_time_base() -> None:
             Decimal(0),
         )
     )
-    opts: dict[str, object] = {
+    opts: _Options = {
         "ccnl_id": _ID,
         "level_code": "TECNOLOGO",
         "category": WorkerCategory.IMPIEGATO,
