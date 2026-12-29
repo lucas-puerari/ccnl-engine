@@ -7,9 +7,10 @@ Every group measures its coverage, and the job that needs them all combines
 the measures and holds the sum to 100%.
 
 The files are those pytest collects by default (``test_*.py`` and
-``*_test.py``), split by size: a file goes, largest first, to the lightest
-group.  The split depends on the tree alone, so every job of a commit
-computes the same one.
+``*_test.py``), split by weight: a file goes, heaviest first, to the lightest
+group.  The weight is the size, plus the running time of the few files whose
+tests go through every agreement (``SLOW``).  The split depends on the tree
+alone, so every job of a commit computes the same one.
 
 Usage::
 
@@ -26,13 +27,29 @@ from typing import Final
 
 ROOT: Final = Path(__file__).resolve().parents[3]
 _PATTERNS: Final = ("test_*.py", "*_test.py")
+#: Seconds on one processor of the files that take far longer than their size
+#: tells, measured on 29 December 2026.  An old figure only makes the groups
+#: less even.
+SLOW: Final[dict[str, int]] = {
+    "tests/integration/ccnl_engine/api/test_series_coverage.py": 35,
+    "tests/knowledge/ccnl_engine/period/validation_packet/test_packets.py": 20,
+    "tests/integration/scripts/completeness/test_report.py": 16,
+    "tests/knowledge/ccnl_engine/leave/"
+    "test_unionchimica_sickness_past_comporto_text.py": 12,
+    "tests/integration/ccnl_engine/api/test_gate_a_pilots.py": 8,
+    "tests/integration/ccnl_engine/catalog/loaders/test_discovery_validity.py": 5,
+    "tests/integration/ccnl_engine/period/services/test_bundled_contracts.py": 4,
+}
+#: Bytes of ordinary tests that run in a second on the same processor.
+_BYTES_A_SECOND: Final = 80_000
 
 
 def suite_files(paths: tuple[str, ...], root: Path = ROOT) -> dict[str, int]:
-    """Return the test files under ``paths`` with their size in bytes.
+    """Return the test files under ``paths`` with their weight.
 
     Returns:
-        The size by path relative to ``root``, in path order.
+        The size in bytes, plus the time of a slow file as bytes, by path
+        relative to ``root``, in path order.
     """
     found = {
         file
@@ -40,8 +57,10 @@ def suite_files(paths: tuple[str, ...], root: Path = ROOT) -> dict[str, int]:
         for pattern in _PATTERNS
         for file in (root / path).rglob(pattern)
     }
+    names = {file.relative_to(root).as_posix(): file for file in sorted(found)}
     return {
-        file.relative_to(root).as_posix(): file.stat().st_size for file in sorted(found)
+        name: file.stat().st_size + SLOW.get(name, 0) * _BYTES_A_SECOND
+        for name, file in names.items()
     }
 
 

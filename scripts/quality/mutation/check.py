@@ -77,6 +77,7 @@ import subprocess  # noqa: S404
 import sys
 import tomllib
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 
 from mutmut.mutation.file_mutation import mutate_file_contents
@@ -180,7 +181,12 @@ def mutant_names(module: str, root: Path = ROOT) -> tuple[str, ...]:
     """
     code = (root / module).read_text(encoding="utf-8")
     prefix = mutant_glob(module).removesuffix("*")
-    return tuple(prefix + n for n in mutate_file_contents(module, code).mutant_names)
+    return tuple(prefix + name for name in _names(module, code))
+
+
+@lru_cache(maxsize=256)
+def _names(module: str, code: str) -> tuple[str, ...]:
+    return tuple(mutate_file_contents(module, code).mutant_names)
 
 
 def shard_names(mutants: int) -> list[str]:
@@ -257,7 +263,7 @@ def matching_modules(
     for module in perimeter:
         prefix = mutant_glob(module).removesuffix("*")
         code = (root / module).read_text(encoding="utf-8")
-        names = mutate_file_contents(module, code).mutant_names
+        names = _names(module, code)
         if any(
             fnmatch.fnmatch(prefix + name, glob) for name in names for glob in globs
         ):
