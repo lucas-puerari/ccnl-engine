@@ -2263,7 +2263,12 @@
         "reviewer_kind": "ai",
         "scope": "Complete arts. 53(c) p. 51 and wood 29 p. 32: 25% of annual ordinary hours and separate overtime limit.",
         "outcome": "confirmed",
-        "sources": [],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/83",
+            "sha256": "6982edcbf229c46f67d8d6737a889469b42bbc140fd4a21a543e5106968c6712"
+          }
+        ],
         "findings": [
           "Keep declared full-time 40 x 52 x 25% = 520 supplementary hours; alternative part-timer 20 x 52 x 25% = 260 hours, EUR 245.01 in 10% wood D premiums for 260 hours. Ordinary annual hours net of leave are another interpretation. Art. 29 caps wood genuine overtime separately at 250 hours; do not strip earned pay when a cap is exceeded."
         ],
@@ -11088,7 +11093,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf",
-    "source_hash": "1f4b9dd4734e6f9360ac75c0259a645a1d716903ddd6b2c8e4d399894ea089de",
+    "source_hash": "115f46628722d44b0a74900f03611fc50255767df261b07116ed09be88ad4f40",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
