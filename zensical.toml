@@ -9,6 +9,7 @@ nav = [
     { "Controlla la busta paga" = "start/check-a-payslip.md" },
     { "Simula un anno" = "start/simulate-a-year.md" },
     { "Quanto fidarti" = "start/how-far-to-trust-it.md" },
+    { "Privacy" = "privacy.md" },
   ]},
   { "Come funziona una busta paga" = [
     { "Dal lordo al netto" = "payslip/index.md" },

@@ -361,9 +361,15 @@ def test_the_documentation_asks_no_font_from_google() -> None:
 
 def test_the_notices_say_who_receives_the_address() -> None:
     """No page claims to collect nothing: its hosts receive the IP address."""
-    notices = [v for k, v in _LANGS["it"].items() if k.startswith("footer.privacy.")]
+    notices = [
+        text
+        for key, text in _LANGS["it"].items()
+        if key.startswith("footer.privacy.") and key != "footer.privacy.page"
+    ]
 
     assert len(notices) == 3
+    assert (_DEMO.parent / "docs" / "privacy.md").is_file()
+    assert all('href="../docs/privacy/"' in page for page in _PAGES.values())
     assert all("IP" in notice for notice in notices)
 
 
