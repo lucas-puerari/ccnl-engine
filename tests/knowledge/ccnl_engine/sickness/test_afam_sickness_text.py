@@ -80,15 +80,22 @@ def test_certified_therapy_keeps_full_pay() -> None:
     assert _pay(361, therapy=True) == 100
 
 
-def test_short_technical_illness_retains_cia_after_day_ten() -> None:
+@pytest.mark.parametrize(
+    ("last", "lost"), [(15, "42.33"), (22, "88.89")], ids=["ten_days", "fifteen_days"]
+)
+def test_short_technical_illness_retains_cia_after_day_ten(
+    last: int, lost: str
+) -> None:
     """2005 art. 11 c. 8(a), PDF p. 11: 10 weekdays in 14 calendar days.
 
     For a 14-day illness from March 2, the first ten lose CIA
     (EUR 126.98 x 10/30 = EUR 42.33); days 11-14 retain EUR 16.93
     (EUR 126.98 x 4/30), unlike a cut of EUR 59.26 over all 14 days.
+    From March 2 to 22 the working days are 15, no longer "inferiori a 15":
+    CIA is lost for all 21 days, EUR 126.98 x 21/30 = EUR 88.89.
     """
     result = commercio_run(
-        SicknessEpisode("march", date(2026, 3, 2), date(2026, 3, 15)),
+        SicknessEpisode("march", date(2026, 3, 2), date(2026, 3, last)),
         ccnl_id="afam-aran",
         level_code="ASSISTENTE",
         category=WorkerCategory.IMPIEGATO,
@@ -124,4 +131,4 @@ def test_first_ten_days_leave_out_accessory_pay() -> None:
     )
     assert sick == Decimal("566.17")
     assert withheld == Decimal("608.50")
-    assert withheld - sick == Decimal("42.33")
+    assert withheld - sick == Decimal(lost)

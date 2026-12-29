@@ -33,7 +33,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_universita_cashout_exception_text.py::test_cashout_requires_employer_certification"
-      ]
+      ],
+      "remediation": "2024 Art. 95 c. 15 and declaration 7 pp. 112-113: the days left are paid only when the employer states EmploymentPeriod.leave_cashout_eligible; a day is 1/30, a declared reading."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -1707,7 +1708,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_universita_protected_accessory_text.py::test_ordinary_and_certified_therapy_days"
-      ]
+      ],
+      "remediation": "2008 Art. 35 c. 14 p. 29: \"l'intera retribuzione\" on the certified therapy days, the Ateneo allowance included, outside the counters."
     },
     {
       "id": "solidarity_leave_donation",

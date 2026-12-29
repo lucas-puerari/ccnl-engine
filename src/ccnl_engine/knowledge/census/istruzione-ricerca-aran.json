@@ -134,7 +134,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[True-False]"
-      ]
+      ],
+      "remediation": "2024 Art. 35 c. 2 p. 54: the days left of a fixed term are paid when the caller states EmploymentPeriod.leave_cashout_eligible."
     },
     {
       "id": "annual_leave_overseas_48_days",
@@ -184,7 +185,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_eligible_short_term_or_probation_exit[False-True]"
-      ]
+      ],
+      "remediation": "2006-2009 Art. 45 c. 7 p. 49: the days accrued are paid to who leaves in the probation, stated by EmploymentPeriod.leave_cashout_eligible."
     },
     {
       "id": "annual_leave_school_prorated",
@@ -249,7 +251,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/leave/test_istruzione_school_cashout_text.py::test_declared_non_attributable_impossibility_pays"
-      ]
+      ],
+      "remediation": "2024 Art. 38 and joint declaration 2 p. 59: paid only for service needs or an impossibility not due to the worker, stated by EmploymentPeriod.leave_cashout_eligible; a day is 1/30, a declared reading."
     },
     {
       "id": "ata_allowance_functionaries_98",
@@ -903,7 +906,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/compensation/test_istruzione_ata_una_tantum_text.py::test_eligible_ata_and_half_time"
-      ]
+      ],
+      "remediation": "2025-2027 Art. 7 p. 5: EUR 110 in January 2027 in proportion to the part time, with the role ata_service_2025_26_eligible; nothing, with a notice, without it."
     },
     {
       "id": "bonus_school_functional_roles",
@@ -2530,7 +2534,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/ccnl_engine/sickness/test_istruzione_service_cause_text.py::test_service_cause_versus_ordinary"
-      ]
+      ],
+      "remediation": "2006-2009 Art. 20 cc. 2-3 p. 31: full pay for the whole period of protection when SicknessEpisode.service_cause is stated."
     },
     {
       "id": "sunday_holiday_educational_shift",

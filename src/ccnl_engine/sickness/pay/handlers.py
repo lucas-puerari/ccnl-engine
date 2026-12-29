@@ -250,8 +250,7 @@ def _short_accessory(
     )
     rate = segment.ccnl_rate
     share = segment.worker_rate if rate is None else rate
-    if rules.pay_share:
-        share /= rules.pay_share
+    share /= rules.pay_share or Decimal(1)
     return money(monthly * unit * share / quota.divisor)
 
 
