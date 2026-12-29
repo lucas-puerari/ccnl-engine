@@ -642,7 +642,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_cash_text.py::test_cash_handling_is_six_percent_of_ern",
         "tests/knowledge/italian_payroll_engine/compensation/test_textile_smi_cash_text.py::test_cash_allowance_applies_to_every_category[operaio]"
       ],
-      "remediation": "Renewal p. 34 says “Il lavoratore”: any worker with normal cash liability earns 6% of ERN, EUR 111.19 monthly at level 3. The old impiegati-only art. 110 ended in 2024."
+      "remediation": "2022 p. 108 restricts the old 6% ERN rule to clerks; p. 204 already covers sales representatives separately. Renewal p. 34 extends it to every worker from 11 November 2024 (art. 8 p. 2). Level 3 January 2025: 1798.45 x 6% = EUR 107.91; January 2026: 1853.17 x 6% = EUR 111.19."
     },
     {
       "id": "cash_handling_sales_reps_six_percent",
