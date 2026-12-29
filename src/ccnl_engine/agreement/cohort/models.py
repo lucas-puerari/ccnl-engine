@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -55,6 +56,8 @@ class HireCohort(BaseModel):
             keep them.
         annual_leave_days: Days of ferie a year in place of the CCNL's,
             ``None`` to keep them.
+        annual_leave_days_by_week: Replacement days for a stated full-time
+            working week of five or six days; absent days keep the general value.
         annual_leave_role: Role of ``Employment.roles`` that states the
             worker holds those days, ``None`` when the whole cohort does.
         apprenticeship: Tracks in place of the CCNL's for the destination
@@ -72,6 +75,9 @@ class HireCohort(BaseModel):
     seniority_increments: SeniorityIncrements | None = None
     sickness_rules: SicknessRules | None = None
     annual_leave_days: Decimal | None = Field(default=None, gt=0)
+    annual_leave_days_by_week: dict[int, Annotated[Decimal, Field(gt=0)]] = Field(
+        default_factory=dict
+    )
     annual_leave_role: str | None = Field(default=None, min_length=1)
     apprenticeship: tuple[ApprenticeshipTrack, ...] = ()
     provenance: RuleProvenance

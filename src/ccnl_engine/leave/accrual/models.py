@@ -92,6 +92,8 @@ class AccrualFacts:
             for :attr:`service`.
         paid_no_parental: The same days, those of a parental leave taken off
             too; ``None`` for :attr:`service`.
+        worked: The same days, less those of an ordinary sickness; ``None`` for
+            :attr:`service`.
         ferie_service: The days served that mature the ferie above the four
             weeks of the law, in a month with sick days past the comporto that
             mature those alone; ``None`` for :attr:`service`.
@@ -136,6 +138,7 @@ class AccrualFacts:
     parental_share: Decimal = Decimal(0)
     paid: MonthService | None = None
     paid_no_parental: MonthService | None = None
+    worked: MonthService | None = None
     ferie_service: MonthService | None = None
     permit_service: MonthService | None = None
     week_days: int = 5

@@ -1,7 +1,7 @@
 """Signed base Arts. 8 and 10; 2025 renewal Art. 10.
 
 Base PDF pp. 32 and 35; renewal PDF p. 30. At level I, one elastic hour
-costs 1,614.73 / 173 * 16% = EUR 1.49 in 2026 before rounding.
+costs (1,614.73 + 30) / 173 * 16% = EUR 1.52 in 2026 before rounding.
 The premium on a banked overtime hour is paid now, not banked.
 """
 
@@ -37,7 +37,7 @@ def test_elastic_part_time_premiums() -> None:
         "elastica_aumento": Decimal("0.16"),
         "elastica_aumento_breve_preavviso": Decimal("0.20"),
     }
-    assert Decimal("1614.73") / 173 * Decimal("0.16") > Decimal("1.49")
+    assert Decimal("1644.73") / 173 * Decimal("0.16") > Decimal("1.52")
 
 
 def test_half_of_overtime_goes_to_the_bank_but_premium_is_paid() -> None:

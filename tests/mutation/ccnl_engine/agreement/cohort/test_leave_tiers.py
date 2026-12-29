@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from ccnl_engine.agreement.cohort.rules import with_cohorts
+from ccnl_engine.agreement.cohort.rules import _annual_leave_days, with_cohorts
 from ccnl_engine.catalog.loaders import load_ccnl
 from ccnl_engine.employer.inputs import EmployerProfile, Headcount
 from ccnl_engine.employment.period.inputs import EmploymentPeriod
@@ -83,3 +83,28 @@ def test_cohort_preserves_role_entitlement_greater_than_legacy() -> None:
     assert actual.work_rules.leave_rules.annual_days(
         360, date(2026, 1, 31), request.roles
     ) == Decimal(30)
+
+
+@pytest.mark.parametrize(
+    ("week_days", "expected"), [(None, "27.5"), (5, "27.5"), (6, "33")]
+)
+def test_the_days_of_the_cohort_follow_the_working_week(
+    week_days: int | None, expected: str
+) -> None:
+    """27.5 days on five days a week are 27.5 / 5 x 6 = 33 on six."""
+    ccnl = load_ccnl("gomma-plastica-federazione-gomma-plastica")
+    hire_day = date(1996, 3, 30)
+    request = PeriodCalculationRequest(
+        employer=EmployerProfile(headcount=Headcount(20)),
+        ccnl_id="gomma-plastica-federazione-gomma-plastica",
+        level_code="C",
+        period_id=PeriodId(year=2026, month=1),
+        payment_date=date(2026, 1, 27),
+        employment_period=EmploymentPeriod(hire_day, None),
+        seniority=SeniorityFact.since(hire_day, SenioritySource.EMPLOYER_RECORDS),
+        roles=frozenset({"gruppi_1_2"}),
+        full_time_week_days=week_days,
+    )
+    assert ccnl.work_rules is not None
+    (cohort,) = (c for c in ccnl.work_rules.hire_cohorts if c.annual_leave_days_by_week)
+    assert _annual_leave_days(cohort, request) == Decimal(expected)

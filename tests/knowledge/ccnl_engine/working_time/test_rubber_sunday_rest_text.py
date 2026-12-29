@@ -65,3 +65,24 @@ def test_sunday_shift_premiums_are_additive() -> None:
     )
     amounts = [i.amount for i in result.pay_items if "_evt" in i.item_id]
     assert sum(amounts, Decimal(0)) == Decimal("21.66")
+
+
+def test_a_rotating_night_shift_on_a_sunday_with_compensatory_rest() -> None:
+    """28% + EUR 10.38 + 25%: 74.67 x 28% = 20.91, 74.67 x 25% = 18.67; 49.96."""
+    result = run(
+        "regular",
+        1,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        events=(
+            HolidayWorkEvent(
+                date(2026, 1, 4), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+            ),
+            ShiftWorkEvent(
+                date(2026, 1, 4), hours=Decimal(8), kind=ShiftKind.NIGHT, shifts=1
+            ),
+        ),
+        weekly_rest_day=Weekday.TUESDAY,
+        employment={"level_code": "I", "roles": frozenset()},
+    )
+    amounts = [i.amount for i in result.pay_items if "_evt" in i.item_id]
+    assert sum(amounts, Decimal(0)) == Decimal("49.96")
