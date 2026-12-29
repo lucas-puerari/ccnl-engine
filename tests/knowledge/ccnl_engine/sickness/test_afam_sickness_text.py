@@ -109,7 +109,7 @@ def test_short_technical_illness_retains_cia_after_day_ten(
         (item.amount for item in result.pay_items if item.kind == "absence_deduction"),
         Decimal(0),
     )
-    assert withheld - sick == Decimal("42.33")
+    assert withheld - sick == Decimal(lost)
 
 
 def test_first_ten_days_leave_out_accessory_pay() -> None:
@@ -131,4 +131,4 @@ def test_first_ten_days_leave_out_accessory_pay() -> None:
     )
     assert sick == Decimal("566.17")
     assert withheld == Decimal("608.50")
-    assert withheld - sick == Decimal(lost)
+    assert withheld - sick == Decimal("42.33")
