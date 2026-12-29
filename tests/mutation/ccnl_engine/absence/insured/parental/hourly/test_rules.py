@@ -193,3 +193,24 @@ def test_a_rate_of_the_monthly_pay_leaves_the_ratei_out() -> None:
     assert hourly_top_up(
         leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
     ) == (Decimal("1.00"), Decimal("0.5"))
+
+
+def test_a_step_raises_the_cap_of_its_days() -> None:
+    """The day before the step finds the cap used up, the half day after not."""
+    rule = ParentalTopUp.model_validate({
+        "rate": "0.5",
+        "max_days": 1,
+        "later_rates": [{"valid_from": "2026-03-03", "rate": "1", "max_days": 2}],
+        "provenance": {"status": "missing"},
+    })
+    days = HourlyDays({
+        date(2026, 3, 2): ((Fraction(1, 2), Decimal("0.3")),),
+        date(2026, 3, 3): ((Fraction(1, 2), Decimal("0.3")),),
+        date(2026, 3, 4): ((Fraction(1, 2), Decimal("0.3")),),
+    })
+    leave = replace(_leave("4", "4"), topped_up_days_before=Decimal("1.25"))
+    amount, covered = hourly_top_up(
+        leave, days, _MARCH, Decimal(100), rule, Decimal("0.3"), _PAY
+    )
+    # 70 a day on the half day of the 3rd and on the quarter left of the cap.
+    assert (amount, covered) == (Decimal("52.50"), Decimal("0.75"))

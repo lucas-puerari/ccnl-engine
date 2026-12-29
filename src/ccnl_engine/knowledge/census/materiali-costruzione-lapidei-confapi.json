@@ -835,7 +835,8 @@
       "calculation": "src/ccnl_engine: parental_leave",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/ccnl_engine/absence/insured/parental/test_handlers.py::test_lapidei_starts_in_july_and_excludes_enhanced_months"
+        "tests/mutation/ccnl_engine/absence/insured/parental/test_handlers.py::test_lapidei_starts_in_july_and_excludes_enhanced_months",
+        "tests/mutation/ccnl_engine/absence/insured/parental/test_handlers.py::test_lapidei_tops_up_to_the_whole_from_2027[whole]"
       ],
       "remediation": "Recheck the linked test and clause at next renewal."
     },

@@ -112,13 +112,12 @@ def _top_up_days(
     eligible = [
         day
         for day, rate in days.rates.items()
-        if day <= span[1]
-        and (rules.valid_from is None or day >= rules.valid_from)
-        and rate is not None
-        and (not rules.only_standard_rate or rate == standard_rate)
+        if day <= span[1] and rules.covers(day, rate, standard_rate)
     ]
-    remaining = max(0, rules.max_days - event.topped_up_days_before)
-    return [day for day in eligible[:remaining] if day >= span[0]]
+    counted = enumerate(eligible, start=event.topped_up_days_before)
+    return [
+        day for used, day in counted if used < rules.max_days_on(day) and day >= span[0]
+    ]
 
 
 def _handle_parental_leave(

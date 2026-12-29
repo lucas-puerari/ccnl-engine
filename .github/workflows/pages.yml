@@ -132,3 +132,20 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+
+      # The site is up when both pages answer and the demo is this build.
+      - name: The published site answers
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -fsSL --max-time 30 "${SITE}docs/" -o /dev/null \
+              && curl -fsSL --max-time 30 "${SITE}demo/?check=$GITHUB_RUN_ID-$attempt" -o demo.html \
+              && grep -q "build=${GITHUB_SHA::12}" demo.html; then
+              echo "Published: build ${GITHUB_SHA::12}"
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::the published site does not answer with build ${GITHUB_SHA::12}"
+          exit 1
