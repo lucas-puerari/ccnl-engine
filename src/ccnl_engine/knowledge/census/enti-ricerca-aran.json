@@ -73,9 +73,9 @@
       "discriminant": "payout_at_termination",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.leave_rules.entitlement_tiers; engine: src/ccnl_engine/leave/settlement/decision.py",
       "calculation": "annual_leave",
-      "state": "unverified",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Accrual exists; test the service-prevented-only payout at termination for this CCNL and statutory limits."
+      "remediation": "Art. 125 c. 1 p. 149: up to EUR 2,170.13/month of leave at stake; no service-prevented eligibility or research termination payout basis."
     },
     {
       "id": "annual_leave_probation_exit",
@@ -1441,9 +1441,11 @@
       "discriminant": "staged_pay",
       "rule": "src/ccnl_engine/knowledge/agreement/enti-ricerca-aran.json#work_rules.sickness_rules.cumulation.bands[0].steps; engine: src/ccnl_engine/sickness/services.py",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270 full, 90 at 90%, 180 at 50% are modeled from school provenance; verify boundaries and research-specific entitlement in exact CCNL tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_ricerca_suspension_sickness_text.py::test_eighteen_month_comporto_in_previous_three_years"
+      ],
+      "remediation": "Art. 17 c. 9, pp. 66-67: \"primi 9 mesi\", then 90% for three and 50% for six; rolling three-year boundaries pay at those rates."
     },
     {
       "id": "termination_notice_accrued_increases",
@@ -1456,9 +1458,11 @@
       "discriminant": "accrued_increases",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify notice indemnity basis includes only increases accrued by termination; test boundaries."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
+      ],
+      "remediation": "Art. 13 c. 2 p. 9: \"solo gli aumenti maturati alla data di cessazione\"; March 2026 notice uses the 2026 tabellare."
     },
     {
       "id": "termination_notice_death_indemnity",
@@ -1471,9 +1475,11 @@
       "discriminant": "death_indemnity",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay beneficiaries notice indemnity on death; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
+      ],
+      "remediation": "Art. 24 c. 3 p. 85: \"agli aventi diritto l’indennità sostitutiva\"; death pays two months at the current rate."
     },
     {
       "id": "termination_notice_fixed_term",
@@ -1488,7 +1494,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate term-worker notice one per 15 days, cap 30, half for resignations; test."
+      "remediation": "Art. 142 c. 4 p. 169: up to EUR 2,350.97/month at stake; fixed-term notice needs dynamic one day per 15 contract days, capped at 30."
     },
     {
       "id": "termination_notice_fixed_term_expiry",
@@ -1501,9 +1507,9 @@
       "discriminant": "fixed_term_expiry",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Exempt expiry or replacement-return from notice pay; test."
+      "remediation": "Art. 141 c. 11 p. 166: \"senza diritto al preavviso\" on expiry or replacement return; nothing owed by payroll."
     },
     {
       "id": "termination_notice_ill_health",
@@ -1516,24 +1522,26 @@
       "discriminant": "ill_health",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay notice indemnity on eligible medical inability discharge; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_death_and_medical_discharge_notice_at_current_rate"
+      ],
+      "remediation": "Art. 17 c. 5 p. 66: \"corrispondendo al dipendente l’indennità sostitutiva\"; employer-certified discharge pays dismissal notice."
     },
     {
       "id": "termination_notice_leave_restriction",
       "institute": "termination_notice",
       "variant": "leave_restriction",
       "source": {
-        "document_id": "aran-ricerca-2017-unsigned",
-        "section": "Art. 25"
+        "document_id": "ccnl-ricerca-1998-2001",
+        "section": "Art. 25, comma 7"
       },
       "discriminant": "leave_restriction",
-      "rule": "no computing bundle path; unsigned ARAN compilation reference only",
+      "rule": "CCNL 21 February 2002 Art. 25 c. 7; scheduling restriction",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Verify signed Art. 25; enforce restrictions on taking leave during notice and test."
+      "remediation": "Art. 25 c. 7 p. 86: \"non possono essere concesse ferie\" during notice; scheduling restriction alone owes nothing by payroll."
     },
     {
       "id": "termination_notice_no_return_from_leave",
@@ -1546,9 +1554,11 @@
       "discriminant": "no_return_from_leave",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No employer notice indemnity when employee fails to return from leave; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_failure_to_return_forfeits_employer_notice"
+      ],
+      "remediation": "Art. 15 c. 3 p. 71: \"senza diritto ad alcuna indennità sostitutiva\"; unjustified failure to return has no notice indemnity."
     },
     {
       "id": "termination_notice_probation_waiver",
@@ -1561,9 +1571,11 @@
       "discriminant": "probation_waiver",
       "rule": "ccnl/enti-ricerca-aran:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude substitute notice for probation-period exit after half of probation; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/ccnl_engine/termination/test_ricerca_selected_notice_text.py::test_trial_exit_and_expiry_owe_no_notice"
+      ],
+      "remediation": "Art. 124 c. 6 p. 148: \"senza obbligo di preavviso né di indennità\"; trial-period dismissal pays no notice."
     },
     {
       "id": "termination_notice_retirement_exemption",
