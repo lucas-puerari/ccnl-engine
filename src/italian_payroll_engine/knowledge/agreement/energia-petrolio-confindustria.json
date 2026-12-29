@@ -209,7 +209,171 @@
           "verification_status": "unverified"
         }
       }
-    }
+    },
+    "employer_funds": [
+      {
+        "code": "FONDENERGIA",
+        "description": "Fondenergia - Fondo pensione negoziale per i lavoratori del settore energia",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": null,
+              "value": "0.02775"
+            }
+          ]
+        },
+        "employee_min_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": null,
+              "value": "0.02",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245796",
+                    "title": "Accordo 27 luglio 2026, Parte X Previdenza complementare del CCNL Energia e Petrolio 16 aprile 2025 (Confindustria Energia, Filctem, Femca, Uiltec), archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245796",
+                    "published_on": "2026-07-27",
+                    "sha256": "3e21a0bbd2d477e70726da02178228f1d5da5719f60b269482eee25b92624e6f"
+                  },
+                  "page": "2",
+                  "section": "Parte X, Contribuzioni dovute a Fondi di previdenza complementare",
+                  "quote": "A carico azienda A carico lavoratore [...] 2,775% 2%"
+                },
+                "transformation": "Worker 2%, the same for both cohorts.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-energia-petrolio-confindustria-fondenergia"
+                }
+              }
+            }
+          ]
+        },
+        "pre_1996_rate": {
+          "periods": [
+            {
+              "valid_from": "2025-07-01",
+              "valid_until": null,
+              "value": "0.02725",
+              "provenance": {
+                "status": "verified",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-245796",
+                    "title": "Accordo 27 luglio 2026, Parte X Previdenza complementare del CCNL Energia e Petrolio 16 aprile 2025 (Confindustria Energia, Filctem, Femca, Uiltec), archivio CNEL",
+                    "kind": "associazione",
+                    "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245796",
+                    "published_on": "2026-07-27",
+                    "sha256": "3e21a0bbd2d477e70726da02178228f1d5da5719f60b269482eee25b92624e6f"
+                  },
+                  "page": "2",
+                  "section": "Parte X, Contribuzioni dovute a Fondi di previdenza complementare",
+                  "quote": "Dal 1 luglio 2020, per gli assunti con anzianità contributiva INPS ante 1.01.1996 2,725% 2%"
+                },
+                "transformation": "Employer 2.725% for a worker first insured before 1 January 1996.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "claude-opus-5-6",
+                  "extraction_timestamp": "2026-12-29T00:00:00Z",
+                  "verification_status": "verified",
+                  "effective_from": "2025-07-01",
+                  "verified_by": "claude-opus-5-6",
+                  "verified_at": "2026-12-29T00:00:00Z",
+                  "review_id": "2026-12-29-ai-energia-petrolio-confindustria-fondenergia"
+                }
+              }
+            }
+          ]
+        },
+        "contribution_base": "tfr_base",
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-245796",
+              "title": "Accordo 27 luglio 2026, Parte X Previdenza complementare del CCNL Energia e Petrolio 16 aprile 2025 (Confindustria Energia, Filctem, Femca, Uiltec), archivio CNEL",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245796",
+              "published_on": "2026-07-27",
+              "sha256": "3e21a0bbd2d477e70726da02178228f1d5da5719f60b269482eee25b92624e6f"
+            },
+            "page": "2",
+            "section": "Parte X, Contribuzioni dovute a Fondi di previdenza complementare",
+            "quote": "Dal 1 luglio 2020, per gli assunti con anzianità contributiva INPS post 31.12.1995 2,775% 2%"
+          },
+          "transformation": "Employer 2.775% of the pay useful for the TFR ('da computarsi sulla retribuzione utile per il calcolo del T.F.R').",
+          "note": "The agreement restates rates in force since 1 July 2020: valid_from is the start of the ruleset. Fondenergia publishes the same rates (scheda 'I destinatari e i contributi' in force from 24 September 2026, sha256 f70d8bf342608273dbd0059dede909779b1c9313f2579e59dfe24fb4e2cab3d5, p. 1). The employer contributes only for a member of Fondenergia. The identical agreement signed by UGL Chimici on the same day is CNEL 245797. Not held: the higher employer rates of company agreements (Eni: 0.2% more; a company with higher shares adds 0.075 or 0.125 points) and those of the Edison group in Fopen.",
+          "extraction": {
+            "method": "ai",
+            "model": "claude-opus-5-6",
+            "extraction_timestamp": "2026-12-29T00:00:00Z",
+            "verification_status": "verified",
+            "effective_from": "2025-07-01",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-29T00:00:00Z",
+            "review_id": "2026-12-29-ai-energia-petrolio-confindustria-fondenergia"
+          }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "12.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-01-01",
+                "valid_until": null,
+                "value": "3.00"
+              }
+            ]
+          },
+          "timing": "next_month",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fondenergia-scheda-costi-2026",
+                "title": "Fondenergia, Nota informativa, Parte I, Scheda 'I costi'",
+                "kind": "altro",
+                "url": "https://www.fondenergia.it/cms/resource/open/467/nota-informativa-parte-i-scheda-i-costi(1).pdf",
+                "sha256": "f1a429111b3e71e3e3b3bb3054ce6aea3f564831ae925fb5d51c7ed5f4f50a95"
+              },
+              "page": "1",
+              "section": "Spese di adesione",
+              "quote": "€ 15, di cui € 3 a carico del lavoratore e € 12 a carico dell’azienda, da versare in unica soluzione all’atto dell’adesione"
+            },
+            "transformation": "Worker 3.00 and employer 12.00, once, with the first contributions; the agreement of 27 July 2026 sets the same shares (p. 3).",
+            "note": "The contributions start on the first day of the month after the fund receives the request (scheda 'I destinatari e i contributi', p. 2): the fee is placed in the same pay. valid_from is the first day of the bundled tax year.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-opus-5-6",
+              "extraction_timestamp": "2026-12-29T00:00:00Z",
+              "verification_status": "verified",
+              "effective_from": "2026-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-29T00:00:00Z",
+              "review_id": "2026-12-29-ai-energia-petrolio-confindustria-fondenergia"
+            }
+          }
+        }
+      }
+    ]
   },
   "apprenticeship": [
     {
@@ -467,6 +631,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -696,6 +861,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -925,6 +1091,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1186,6 +1353,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1447,6 +1615,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1708,6 +1877,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -1969,6 +2139,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2230,6 +2401,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2491,6 +2663,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -2752,6 +2925,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3013,6 +3187,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3274,6 +3449,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3535,6 +3711,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -3796,6 +3973,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4057,6 +4235,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4318,6 +4497,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4579,6 +4759,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -4840,6 +5021,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5102,6 +5284,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5400,6 +5583,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5698,6 +5882,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -5996,6 +6181,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6294,6 +6480,7 @@
             ]
           },
           "apprenticeship_pct_relevant": false,
+          "tfr_relevant": false,
           "provenance": {
             "status": "verified",
             "location": {
@@ -6416,7 +6603,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
-    "source_hash": "315947aab46863674fd7f9cbe86220af0b81a95c127b28c989941fefc601cb7c",
+    "source_hash": "4d21bd973d0f959e2db360adddf422cf3350b1dd195f4bed44933bf186f5159f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8801,6 +8988,56 @@
         ],
         "findings": [
           "Art. 47 pays a work injury the whole pay for 4, 6 or 8 months and half for 3, 4 or 4: the file held the waiting days alone, in the probation too, and never topped up the INAIL indemnity."
+        ]
+      },
+      {
+        "id": "2026-12-29-ai-energia-petrolio-confindustria-fondenergia",
+        "date": "2026-12-29",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Parte X, supplementary pension: agreement of 27 July 2026, PDF pp. 2-3, the same rates in the CCNL text 2025-2027, and the scheda of Fondenergia.",
+        "independence": "same_process",
+        "checked": [
+          "parameters.employer_funds"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245796",
+            "sha256": "3e21a0bbd2d477e70726da02178228f1d5da5719f60b269482eee25b92624e6f"
+          },
+          {
+            "url": "https://www.fondenergia.it/cms/resource/open/1668/20260924-nota-informativa-parte-i-scheda-i-destinatari-e-i-contributi.pdf",
+            "sha256": "f70d8bf342608273dbd0059dede909779b1c9313f2579e59dfe24fb4e2cab3d5"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          }
+        ],
+        "findings": [
+          "The file held no pension fund: a member of Fondenergia had neither the employer share nor the withholding."
+        ]
+      },
+      {
+        "id": "2026-12-29-ai-energia-petrolio-confindustria-edr-tfr",
+        "date": "2026-12-29",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The E.D.R. IPCA in the pay useful for the TFR: art. 34 point 2 (p. 95) and art. 51 (p. 109).",
+        "independence": "same_process",
+        "checked": [
+          "levels.fixed_allowances.EDR_IPCA"
+        ],
+        "outcome": "corrected",
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          }
+        ],
+        "findings": [
+          "The TFR counted the E.D.R. IPCA: art. 34 gives it no effect on other institutes, \"ivi compreso il trattamento di fine rapporto\", and the closed list of art. 51 leaves it out. At level 4-1 it is 51.00 a month."
         ]
       }
     ]

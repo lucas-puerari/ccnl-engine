@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine import Employment, PayrollRun, PeriodInput
 from italian_payroll_engine.inputs import (
     Apprentice,
+    ContributionHistory,
     EmploymentPeriod,
     PensionFundEnrolment,
     Permanent,
@@ -43,10 +44,12 @@ def member_run(
     year: int = 2026,
     thirteenth: bool = False,
     category: WorkerCategory | None = None,
+    first_insured: date | None = None,
 ) -> PeriodResult:
     """Return the regular run of ``month`` of a member of ``fund``.
 
     ``fund`` is the code and the worker's rate; the TFR goes to the fund.
+    ``first_insured`` is the first contribution to a mandatory scheme.
     ``thirteenth`` asks for the run of the thirteenth paid in the month.
 
     Returns:
@@ -60,6 +63,9 @@ def member_run(
         seniority=new_hire(),
         contract_type=Apprentice(0) if apprentice else Permanent(),
         employment_period=EmploymentPeriod(hired),
+        contribution_history=None
+        if first_insured is None
+        else ContributionHistory(first_insured),
         pension_fund=PensionFundEnrolment(
             code,
             Decimal(rate),

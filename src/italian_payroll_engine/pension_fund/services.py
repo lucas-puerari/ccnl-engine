@@ -53,6 +53,19 @@ YOUNG_MEMBER_UNKNOWN = CalculationIssue(
     status=CalculationStatus.INCOMPLETE,
     fact="young_member",
 )
+#: A fund with a rate for workers insured before 1996 needs the first enrolment.
+PRE_1996_UNKNOWN = CalculationIssue(
+    code="pension_fund_first_insurance_unknown",
+    capability="pension_fund_contribution",
+    message=(
+        "the fund has an employer rate of its own for a worker first insured "
+        "before 1996 (Fondenergia: 2.725% instead of 2.775%) and the employment "
+        "does not state the first enrolment: the amounts shown use the rate of "
+        "a worker insured after 1995; state Employment.contribution_history"
+    ),
+    status=CalculationStatus.INCOMPLETE,
+    fact="contribution_history",
+)
 #: A fund with a sostegno all'occupazione rate needs the enrolment to state it.
 SUPPORT_CONTRACT_UNKNOWN = CalculationIssue(
     code="pension_fund_support_contract_unknown",

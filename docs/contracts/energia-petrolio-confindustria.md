@@ -8,8 +8,8 @@
 | **Codice CNEL** | B254 |
 | **Ultimo rinnovo** | 16 aprile 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 3 su 69 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Clausole con risposta** | 4 su 69 |
+| **Ultimo controllo** | 29 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -162,12 +162,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Part-time | Art. 4 | calcolata, lettura da confermare |
     | Part-time | Art. 4 | non ancora calcolata |
 
-??? note "Fondi, previdenza e welfare: 3 clausole, 0 calcolate"
+??? note "Fondi, previdenza e welfare: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Fondo sanitario | Parte IX | non ancora calcolata |
     | Fondo sanitario | Parte IX, Linee di finanziamento | non ancora calcolata |
-    | Previdenza complementare | Parte X | non ancora calcolata |
+    | Previdenza complementare | Parte X | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

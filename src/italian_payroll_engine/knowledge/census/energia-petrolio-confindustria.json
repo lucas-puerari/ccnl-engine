@@ -827,15 +827,18 @@
       "institute": "supplementary_pension",
       "variant": "fondenergia_employer_worker",
       "source": {
-        "document_id": "ccnl-2017.pdf",
+        "document_id": "cnel-245796",
         "section": "Parte X"
       },
       "discriminant": "enrollment and TFR-eligible wages",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#parameters.employer_funds",
       "calculation": "supplementary_pension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement employer 2.65% and worker 2% of TFR base from 2018 if still applicable; verify subsequent renewals and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_energia_fondenergia_text.py::test_the_employer_share_follows_the_first_insurance[before_1996]",
+        "tests/knowledge/italian_payroll_engine/pension_fund/test_energia_fondenergia_text.py::test_the_fee_is_paid_with_the_first_contribution"
+      ],
+      "remediation": "Recheck the rates of Fondenergia at the next renewal."
     },
     {
       "id": "termination_notice_dismissal_and_resignation",
@@ -880,7 +883,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement TFR base including CREA, ex scatti, turni and function, excluding EDR IPCA; test."
+      "remediation": "The E.D.R. IPCA is out of the TFR and the C.R.E.A. in it; still to test: former scatti, shift supplements (art. 25), leaving the shifts (art. 26), discontinuous work."
     },
     {
       "id": "termination_transfer_early_lease_termination",
