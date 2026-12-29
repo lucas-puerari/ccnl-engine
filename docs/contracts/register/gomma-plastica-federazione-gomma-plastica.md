@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-12-10 |
-| **Ultimo controllo** | 2026-12-28 |
+| **Ultimo controllo** | 2026-12-29 |
 | **Ultimo aumento noto** | 2028-12-01 |
 
 ## Storia dei controlli
@@ -171,7 +171,6 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
-| 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | confirmed |
@@ -188,6 +187,9 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-28 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-28 | claude-sonnet-5-6 (ai) | corrected |
 | 2026-12-28 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | confirmed |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The TEM minimi of the ten levels against the minimi tables of the renewals of 26 January 2023 (2023-2025) and 10 December 2025 (2026-2028), both published by FILCTEM-CGIL.
@@ -782,11 +784,6 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - The general three-year substitute begins January 2022, not September 2020. Before then Art. 24 c. 5 still pays eligible small firms; the current allowance cannot distinguish that cohort, and apprentice exclusion is also unresolved.
     - The declared readings for expired banked hours and the monthly damage cap now state opposing interpretations and amounts.
 
-??? note "Controllo 2026-12-28: gpt-6-sol"
-    **Ambito:** 2026-12-28T20:25:41+0100: compared selected declared readings and their alternatives with the signed clauses and conditional arithmetic.
-
-    - Recorded worker-favourable election and base readings with the competing interpretation and conditional euro amount; no new payroll event inferred.
-
 ??? note "Controllo 2026-12-28: claude-opus-5-6"
     **Ambito:** Renewal 2025 Art. 2 p. 19, base text 2020 Art. 3 c. 3 p. 24, Art. 4 par. C p. 27, Art. 12 pp. 37-39, Art. 22 norme transitorie c. 1.
 
@@ -909,6 +906,25 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - NOT ON THE PAGES: the INPS classification and the references outside the agreement.
     - LAST GROUP, 9 statements corrected by claude-opus-5-6 after the last reading: none contradicted. INCOMPLETE: the sums printed are of level I with no other element; EUR 74.67 for a day of leave is of the minimum alone, EUR 76.06 with the result substitute of art. 19 c. 2.
     - LAST GROUP, CHOICE: from 2026 'livello di inquadramento del rapporto di apprendistato' is read as the level of the run; the hire date stands for 'in forza' on 1 January 2026.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** Reading of 2026-12-29T23:04:46+01:00 of the ten declared readings against the signed base of 2021 (PDF pp. 24, 36, 40, 52, 58-59, 65-68, 99) and the renewals of 2023 (pp. 17-18) and 2025 (pp. 10, 13). It takes the place of the entry 2026-12-28-ai-rubber-choice-amounts of 28 December 2026, which named no text read.
+
+    - The texts state each entitlement and are silent on the choice between the two readings; none contradicts the declared one.
+    - The OCR hides the first percentage of base p. 36; it was not read by this reader.
+
+??? note "Controllo 2026-12-29: gpt-6-sol"
+    **Ambito:** The minimum piecework profit of ten levels re-proportioned at the increases of January 2021 and 2022: signed base Art. 17 p. 44, Art. 22 c. 2 p. 47 and Norma transitoria 1 p. 50; the renewals of 2023 and 2025 have no such clause.
+
+    - The single share of 8% paid EUR 129.70 a month at level I in 2026 instead of EUR 125.20.
+
+??? note "Controllo 2026-12-29: claude-opus-5-6"
+    **Ambito:** The values of the two entries of the same day compared with the same texts between 23:36 and 23:38, the page image of base p. 36 included; the twenty shares recomputed from the minima and increases of p. 44.
+
+    - CONFIRMED: the twenty shares to the twelfth decimal; the 173-hour profit is the same to the cent before and after both increases at every level.
+    - CONFIRMED on the page image: 16% and 50% of base Art. 10 c. 11, p. 36. The EUR 6.08 of the example counts the result substitute too.
+    - CORRECTED: the census quoted words of Art. 24 c. 6 that are not on p. 52; the signed words now stand there.
+    - CHOICE, the readings stay declared: function allowance and merit element, substitute without bargaining facts, cash allowance out of the TFR, 3+2+3 months of protection leave, gross maternity target, no second TFR on the part-time premium, paid safety permit, 21.625 and 173 as divisors of the shift average, sick pay past the fixed-term retention, first day of the neutral leave.
 
 ## Minimi con descrizione
 

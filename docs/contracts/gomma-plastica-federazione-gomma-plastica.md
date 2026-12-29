@@ -6,7 +6,7 @@
 | **Ultimo rinnovo** | 10 dicembre 2025 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 155 su 155 |
-| **Ultimo controllo** | 28 dicembre 2026 |
+| **Ultimo controllo** | 29 dicembre 2026 |
 
 ## Minimo per livello
 
