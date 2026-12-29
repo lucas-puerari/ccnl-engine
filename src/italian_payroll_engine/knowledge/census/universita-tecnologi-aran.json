@@ -163,9 +163,11 @@
       "discriminant": "band_0_a_5_2026_02_25",
       "rule": "33.000,00",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use signed Table A: 33.000,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_hire_on_first_table_day[2026-2750.00-550.00]"
+      ],
+      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6."
     },
     {
       "id": "base_salary_12_a_17_2026_02_25",
@@ -178,9 +180,11 @@
       "discriminant": "band_12_a_17_2026_02_25",
       "rule": "40.880,00",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use signed Table A: 40.880,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_hire_on_first_table_day[2013-3406.67-681.33]"
+      ],
+      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6."
     },
     {
       "id": "base_salary_18_a_23_2026_02_25",
@@ -193,9 +197,11 @@
       "discriminant": "band_18_a_23_2026_02_25",
       "rule": "44.820,00",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use signed Table A: 44.820,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_hire_on_first_table_day[2007-3735.00-747.00]"
+      ],
+      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6."
     },
     {
       "id": "base_salary_24_a_30_2026_02_25",
@@ -208,9 +214,11 @@
       "discriminant": "band_24_a_30_2026_02_25",
       "rule": "48.760,00",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use signed Table A: 48.760,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_hire_on_first_table_day[2001-4063.33-812.67]"
+      ],
+      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6."
     },
     {
       "id": "base_salary_31_in_poi_2026_02_25",
@@ -223,9 +231,11 @@
       "discriminant": "band_31_in_poi_2026_02_25",
       "rule": "52.700,00",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use signed Table A: 52.700,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_hire_on_first_table_day[1994-4391.67-878.33]"
+      ],
+      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6."
     },
     {
       "id": "base_salary_6_a_11_2026_02_25",
@@ -238,9 +248,11 @@
       "discriminant": "band_6_a_11_2026_02_25",
       "rule": "36.940,00",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use signed Table A: 36.940,00 annual for twelve monthly payments, plus a thirteenth; effective 25 February 2026, not March 2026."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_hire_on_first_table_day[2019-3078.33-615.67]"
+      ],
+      "remediation": "Sequence art. 1(3), PDF p. 4, and table A, PDF p. 9: hire on 25 February reads the table on that day and pays six thirtieths. The caller states any recognised earlier service; eligibility follows art. 6."
     },
     {
       "id": "base_salary_technologists_b1_0_a_5_2026_03_01",
@@ -1662,9 +1674,11 @@
       "discriminant": "accrued_salary",
       "rule": "Gli effetti della presente sequenza contrattuale decorrono dal giorno successivo alla",
       "calculation": "termination_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue sequence salary from 25 February 2026 up to exit; do not apply university-area raises."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_tecnologi_february_text.py::test_february_28_leaver_receives_accrued_salary"
+      ],
+      "remediation": "Sequence table A PDF p. 9 and university legal termination treatment: 25 to 28 February is six days of the commercial 30-day month, EUR 550.00, without an extra full salary."
     },
     {
       "id": "termination_notice_death",

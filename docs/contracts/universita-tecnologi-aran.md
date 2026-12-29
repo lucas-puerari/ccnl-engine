@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 50 su 132 |
+| **Clausole con risposta** | 57 su 132 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -27,13 +27,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 39 clausole, 27 calcolate"
+??? note "Paga base: 39 clausole, 33 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 7 c. 1 | calcolata |
     | Assegno ad personam | Art. 7 c. 2 | non ancora calcolata |
     | Minimo tabellare | Art. 8 c. 3 | calcolata |
-    | Minimo tabellare (6 clausole) | Tabella A | non ancora calcolata |
+    | Minimo tabellare (6 clausole) | Tabella A | calcolata |
     | Minimo tabellare (12 clausole) | Tabella B1 - Tecnologi a tempo indeterminato | calcolata |
     | Minimo tabellare (12 clausole) | Tabella B2 - Tecnologi a tempo indeterminato | calcolata |
     | Retribuzione durante la sospensione | Art. 26 c. 1 | non ancora calcolata |
@@ -154,11 +154,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 17 | non ancora calcolata |
     | Trattenute sindacali | Art. 13 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 14 clausole, 2 calcolate"
+??? note "Fine del rapporto e TFR: 14 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati per reintegro | Art. 28 c. 4 | non ancora calcolata |
-    | Indennità di fine rapporto | Art. 1 c. 3 | non ancora calcolata |
+    | Indennità di fine rapporto | Art. 1 c. 3 | calcolata |
     | Indennità di fine rapporto | Art. 9 c. 2 | calcolata |
     | Indennità di fine rapporto | Art. 9 c. 2 | non ancora calcolata |
     | Preavviso | Art. 35 c. 4 | non ancora calcolata |
