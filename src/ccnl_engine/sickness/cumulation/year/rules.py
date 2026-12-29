@@ -34,6 +34,8 @@ from ccnl_engine.sickness.cumulation.year.vertical.rules import vertical_beyond
 from ccnl_engine.sickness.day.episode_extension import (
     disability_limit,
     disability_window,
+    serious_limit,
+    serious_window,
 )
 from ccnl_engine.sickness.diagnosis import SeriousIllnessKind
 from ccnl_engine.sickness.event.rules import event_rate, event_unsure
@@ -193,8 +195,11 @@ class YearTreatment:
                     "window_days": max(1, int(days * self.vertical_ratio)),
                 }
             )
+        extended = serious_window(
+            window, self.episode.serious_illness, self.rules.serious_comporto_days
+        )
         return disability_window(
-            window, self.worker.disabled, self.rules.disabled_comporto_days
+            extended, self.worker.disabled, self.rules.disabled_comporto_days
         )
 
     @cached_property
@@ -227,6 +232,9 @@ class YearTreatment:
             ordinary = max(ordinary, extended)
         if self.vertical_ratio != 1:
             ordinary = max(1, int(ordinary * self.vertical_ratio))
+        ordinary = serious_limit(
+            ordinary, self.episode.serious_illness, self.rules.serious_comporto_days
+        )
         return disability_limit(
             ordinary, self.worker.disabled, self.rules.disabled_comporto_days
         )

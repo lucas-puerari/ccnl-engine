@@ -270,6 +270,8 @@ Derived from the capability registry. The scenario features and the ones outside
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
 | 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
+| 2026-12-29 | gpt-6-sol (ai) | corrected |
 
 ??? note "Review 2026-11-07: claude-opus-5-5"
     **Scope:** The monthly values of the levels against the primary tables (text layer).
@@ -1369,6 +1371,18 @@ Derived from the capability registry. The scenario features and the ones outside
     - Declared reading R 27: 80%, warning condition and point 3 struck; eight hours at level 3 retain EUR 84.24 rather than EUR 67.39, including when warned.
     - Declared reading R 12, 18, 33-34: TFR-only exclusion struck; parental month accrues EUR 137.27 TFR, EUR 154.43 thirteenth and one twelfth of annual leave.
 
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** a1, renewal p. 26 repeal and common replacement of 2022 chapters II-IV; checked census citations, discontinued art. 85 and maternity notes, common interruption, cash handling and extra leave.
+
+    - Renewal p. 26 ends arts. 81-116 on 1 January 2025; renewal pp. 27-36 supply the common successor articles.
+    - Art. 85 and maternity note 2 have no successors; p. 34 extends cash handling to every worker; p. 33 bars cash for four weeks only (declared reading for extra leave).
+
+??? note "Review 2026-12-29: gpt-6-sol"
+    **Scope:** a3 and a5: renewal art. 37 p. 12 and art. 62 B pp. 18-19, declared reading of the struck text on page images.
+
+    - The first 40 hours, not the struck 32, enter the bank, including supplementary hours of a part-time worker.
+    - The 456-day comporto applies to the certified serious illness as well as disability under L. 68/1999.
+
 ## Salary table
 
 Latest effective values per level (monthly gross, EUR).
@@ -1535,7 +1549,7 @@ Inspect the [result](../trust/reading-a-result.md#model-limitations) for applica
     
     Art. 57, signed 2022 PDF p. 75: "Le ore perdute per cause indipendenti dalla volontà delle parti possono essere recuperate, ove l’azienda ne ravvisi la necessità, a regime normale, previa definizione congiunta"; "Il recupero potrà essere effettuato entro i 60 giorni utili successivi". Transformation: with caller-attested agreement and eligible time window, pay one recovered hour at ordinary hourly rate (multiplier 1), level 3 March 2026 EUR 1,853.17 / 173 = EUR 10.71; do not claim a recovery outside the window. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
     
-    Art. 106, signed 2022 PDF p. 105: "Fatte salve le disposizioni vigenti in materia di cassa integrazione guadagni, in caso di diversa sospensione di lavoro o di riduzione della durata dell’orario di lavoro disposte dall’azienda, la retribuzione mensile non subirà riduzioni." Transformation: an impiegato kept from working by the employer without CIG retains EUR 1,853.17 monthly ERN at level 3 in March 2026; no unpaid absence event. Art. 97, p. 100 repeats this for intermedi, but the engine has no intermediate category and that row stays open. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
+    2022 art. 106 p. 105 and art. 97 p. 100 guaranteed full monthly pay on employer-ordered non-CIG stoppage through 2024. Renewal pp. 26-27 replace both with the common interruption article from 2025: first day retains 100% (EUR 84.24 of 8/176 hours at level 3); the old unconditional full-month guarantee does not survive.
     
     Art. 84, signed 2022 PDF p. 91: "Agli addetti a lavori discontinui o di semplice attesa o custodia non fruenti, nello stabilimento o immediate dipendenze, di alloggio e di altre eventuali agevolazioni a esso pertinenti, chiamati a prestare servizio in giorni di domenica con riposo compensativo, verrà corrisposta la percentuale di maggiorazione del 38%." Transformation: use the existing 38% ordinary Sunday band for eight hours of a caller-identified discontinuous worker without lodging with weekday rest: EUR 32.56 at level 3 (March 2026). This does not model the 50/72-hour ordinary week. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819 sha256 77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1.
     

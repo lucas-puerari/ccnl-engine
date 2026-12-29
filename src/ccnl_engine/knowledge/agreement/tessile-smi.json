@@ -11740,7 +11740,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "ac1e615b402e5ad9cc25fe0c5e10ce2e19d7d1fc7d18306ac84b51d016e02e93",
+    "source_hash": "ef2a3a072509996d1f05e01e1463698309e24608a363594da8558575b0e6ef8c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13705,17 +13705,18 @@
         "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "tessile-smi-testo-coordinato-2022",
-            "title": "CCNL Tessile Abbigliamento Moda (SMI), signed 31 January 2022",
+            "document_id": "filctem-tessile-rinnovo-2024-11-11",
+            "title": "Ipotesi di accordo di rinnovo del CCNL Tessile-Abbigliamento-Moda, 11 novembre 2024 (Filctem CGIL)",
             "kind": "associazione",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
-            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3",
+            "published_on": "2024-11-11"
           },
-          "page": "57",
+          "page": "12",
           "section": "Art. 37 - Banca delle ore",
-          "quote": "Ciascun lavoratore potrà far confluire in una banca individuale delle ore le prime 32 ore annue di lavoro straordinario che, su richiesta dell’interessato, saranno recuperate sotto forma di riposi compensativi, fatte salve le relative maggiorazioni che verranno corrisposte con la retribuzione afferente il mese in cui tali prestazioni sono state effettuate."
+          "quote": "Ciascun lavoratore potrà far confluire in una banca individuale delle ore le prime 32 40 ore annue di lavoro straordinario [...] Per i lavoratori a tempo parziale potranno confluire nella banca delle ore le prime 32 40 ore di lavoro supplementare."
         },
-        "transformation": "When banked, pay the full overtime premium of its own tier now, without paying its base hour now. The signed limit is 32 hours in a year; caller must state that the election and cap are satisfied.",
+        "transformation": "Declared reading of the page image: 32 is struck and 40 is added, both for overtime and supplementary part-time hours. Pay the tier premium now; bank the ordinary hour only within the first 40 elected hours of the year.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
@@ -14581,7 +14582,8 @@
             "verified_at": "2026-12-28T17:28:01.734227+01:00",
             "verification_status": "verified"
           }
-        }
+        },
+        "max_hours_per_year": "40"
       }
     },
     "sickness_rules": {
@@ -14679,7 +14681,8 @@
           }
         }
       },
-      "vertical_window_proportional": true
+      "vertical_window_proportional": true,
+      "serious_comporto_days": 456
     },
     "insured_absence": {
       "maternity": {
@@ -15049,7 +15052,8 @@
             }
           }
         },
-        "vertical_window_proportional": true
+        "vertical_window_proportional": true,
+        "serious_comporto_days": 456
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -15144,7 +15148,8 @@
             }
           }
         },
-        "vertical_window_proportional": true
+        "vertical_window_proportional": true,
+        "serious_comporto_days": 456
       }
     },
     "notice": {
@@ -16653,7 +16658,8 @@
           "missed_check_until_end": true
         },
         "after_probation": true,
-        "vertical_window_proportional": true
+        "vertical_window_proportional": true,
+        "serious_comporto_days": 456
       },
       "cotton_spinning_assistant": {
         "carenza_integration_rate": "1",
@@ -16709,7 +16715,8 @@
           "missed_check_until_end": true
         },
         "after_probation": true,
-        "vertical_window_proportional": true
+        "vertical_window_proportional": true,
+        "serious_comporto_days": 456
       },
       "cotton_finishing_printer": {
         "carenza_integration_rate": "1",
@@ -16765,7 +16772,8 @@
           "missed_check_until_end": true
         },
         "after_probation": true,
-        "vertical_window_proportional": true
+        "vertical_window_proportional": true,
+        "serious_comporto_days": 456
       },
       "silk_finishing_superspecialist": {
         "carenza_integration_rate": "1",
@@ -16839,7 +16847,8 @@
             }
           }
         },
-        "vertical_window_proportional": true
+        "vertical_window_proportional": true,
+        "serious_comporto_days": 456
       }
     },
     "commission_levels": {
@@ -16948,7 +16957,8 @@
           "owed": {
             "wage_guarantee": true
           },
-          "after_probation": true
+          "after_probation": true,
+          "serious_comporto_days": 456
         },
         "sickness_rules_by_category": {
           "impiegato": {
@@ -17016,7 +17026,8 @@
             "owed": {
               "wage_guarantee": true
             },
-            "after_probation": true
+            "after_probation": true,
+            "serious_comporto_days": 456
           },
           "quadro": {
             "carenza_integration_rate": "1",
@@ -17083,7 +17094,8 @@
             "owed": {
               "wage_guarantee": true
             },
-            "after_probation": true
+            "after_probation": true,
+            "serious_comporto_days": 456
           }
         }
       }
@@ -22117,6 +22129,35 @@
         "findings": [
           "Renewal p. 26 ends arts. 81-116 on 1 January 2025; renewal pp. 27-36 supply the common successor articles.",
           "Art. 85 and maternity note 2 have no successors; p. 34 extends cash handling to every worker; p. 33 bars cash for four weeks only (declared reading for extra leave)."
+        ],
+        "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-29-gpt-6-sol-a3-a5",
+        "date": "2026-12-29",
+        "reviewer": "gpt-6-sol",
+        "reviewer_kind": "ai",
+        "independence": "same_process",
+        "scope": "a3 and a5: renewal art. 37 p. 12 and art. 62 B pp. 18-19, declared reading of the struck text on page images.",
+        "checked": [
+          "work_rules.leave_rules.banked_overtime.max_hours_per_year",
+          "work_rules.time_supplements.overtime_bank_provenance",
+          "work_rules.sickness_rules.serious_comporto_days",
+          "work_rules.sickness_rules_by_category",
+          "work_rules.sickness_rules_by_role",
+          "work_rules.subsector_rules",
+          "census.overtime_time_bank",
+          "census.sickness_comporto_severe_15_month"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf",
+            "sha256": "58c099d2ebc5e86dfc136be93593d792a104c94458a96b5b2c66c93b9d78e8e3"
+          }
+        ],
+        "findings": [
+          "The first 40 hours, not the struck 32, enter the bank, including supplementary hours of a part-time worker.",
+          "The 456-day comporto applies to the certified serious illness as well as disability under L. 68/1999."
         ],
         "outcome": "corrected"
       }

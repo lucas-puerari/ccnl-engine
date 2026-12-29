@@ -1129,17 +1129,19 @@
       "institute": "overtime",
       "variant": "time_bank",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
-        "section": "Art. 37"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "Art. 37 p. 12"
       },
       "discriminant": "time_bank",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.leave_rules.banked_overtime",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_bank_text.py::test_two_tiers_keep_their_own_premium_when_banked"
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_bank_text.py::test_two_tiers_keep_their_own_premium_when_banked",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_bank_text.py::test_annual_bank_limit",
+        "tests/knowledge/ccnl_engine/working_time/test_textile_smi_bank_text.py::test_part_time_supplementary_hours_pay_premium_and_bank_base"
       ],
-      "remediation": "Art. 37 p. 57: six banked hours and 35%/45% premiums checked; election, 32-hour annual cap and maintenance exclusion need verification."
+      "remediation": "Declared reading: the first 40 overtime hours per year (also supplementary part-time hours) enter the bank; a 41st banked hour is rejected. At level 3, six banked weekday hours pay EUR 24.64 of premiums now (4 × EUR 1,853.17 / 173 × 35% = EUR 15.00, plus 2 × EUR 1,853.17 / 173 × 45% = EUR 9.64); the base hours are saved. Four part-time supplementary hours pay EUR 10.28 now and save four ordinary hours."
     },
     {
       "id": "overtime_time_bank_settlement",
@@ -1842,17 +1844,18 @@
       "institute": "sickness",
       "variant": "comporto_severe_15_month",
       "source": {
-        "document_id": "tessile-smi-src-58c099d2",
-        "section": "Art. 62 B"
+        "document_id": "tessile-smi-rinnovo-2024",
+        "section": "Art. 62 B p. 18-19"
       },
       "discriminant": "comporto_severe_15_month",
       "rule": "src/ccnl_engine/knowledge/agreement/tessile-smi.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
+        "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_serious_illness_comporto_in_every_block[True-456-False-0]",
         "tests/knowledge/ccnl_engine/sickness/test_tessile_sickness_text.py::test_the_comporto_over_909_days_and_with_a_disability"
       ],
-      "remediation": "Art. 62, renewal p. 18: 456 days for certified disability under L. 68/1999, not for the struck-out degenerative-illness clause; recheck after renewal."
+      "remediation": "Declared reading: certified serious degenerative illness needing life-saving therapy or causing disability above two thirds, as well as disability under L. 68/1999, keeps the job for 456 days in 909. At level 3 a day at the 50% band pays EUR 35.64 through day 456 and EUR 0 employer integration on day 457 (monthly EUR 1,853.17 / 26 × 50%)."
     },
     {
       "id": "sickness_cotton_finishing_printers",

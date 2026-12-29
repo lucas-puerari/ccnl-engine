@@ -72,6 +72,7 @@ class OvertimeBank(BaseModel):
     unused_extra: Decimal = Field(default=Decimal(0), ge=0)
     cashout_overtime: bool = False
     cashout_role: str | None = None
+    max_hours_per_year: Decimal | None = Field(default=None, gt=0)
 
     @model_validator(mode="after")
     def _own_account_has_a_deadline(self) -> Self:
